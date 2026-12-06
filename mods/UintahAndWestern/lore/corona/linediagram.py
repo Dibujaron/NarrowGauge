@@ -52,7 +52,7 @@ RED, BLUE = '#b00000', '#0055aa'
 ax.plot([0, 117], [0, 0], color=RED, lw=3, solid_capstyle='butt')
 for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
-ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Corona, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
+ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Corona, ~125 km (78 mi), 3 ft gauge, ruling grade 3% (stations at 4%-sketch km, to be relocated)',
         ha='center', fontsize=10, color=RED, fontweight='bold')
 # hub and branches: start at x = 117, fan to the right on separate rows
 X0 = 117; scale = 0.62
@@ -84,7 +84,7 @@ for km, el, name, kind in MAIN:
         pr.annotate(f'{name}\n{el} m', (km, el), xytext=(0, 8), textcoords='offset points', fontsize=7, ha='center')
 pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Ewing's Forge"); pr.set_ylabel('m'); pr.grid(alpha=.3)
 pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
-fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
+fig.text(0.6, 0.25, "Grades: 3% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Gate Canyon Jct. The copper branch climbs ~1,370 m to Dyer (~2,990 m);\n"
          "ore runs downhill loaded, under retainers. Branches from Corona are farm lines,\n"
          "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch is an option.", fontsize=9, va='top')

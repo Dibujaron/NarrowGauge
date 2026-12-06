@@ -6,7 +6,7 @@ The railroad is the Uintah & Western ([`naming.md`](naming.md)). *Ewing's Forge*
 
 ## Summary
 
-A 3 ft line from the **D&RGW at Wellington, Utah** to **Myton in the Uinta Basin**, about **117 km (73 mi)** of main line. It follows the **1886 Army freight road**: up **Soldier Creek**, over the West Tavaputs Plateau, down **Nine Mile Canyon**, up **Gate Canyon**, and down **Wells Draw** to Myton.
+A 3 ft line from the **D&RGW at Wellington, Utah** to **Myton in the Uinta Basin**, about **125 km (78 mi)** of main line at its 3% ruling grade (117 km on the 4% sketch that most figures below still come from). It follows the **1886 Army freight road**: up **Soldier Creek**, over the West Tavaputs Plateau, down **Nine Mile Canyon**, up **Gate Canyon**, and down **Wells Draw** to Myton.
 
 The grade-limited router was given only the two end points and found this same line by itself. The army surveyors picked the right route.
 
@@ -51,7 +51,7 @@ At 30 m: [upper Soldier Creek](terrain-survey/ninemile-zoom-soldier.jpg), [head 
 - **The extra 3% heavy-work spots sit in the same places as the 4% ones.** They are the narrow upper Soldier Creek canyon (km 21–27) and the Gate Canyon wall, plus two minor ones at the head of Nine Mile Canyon. At 3% the same canyons are simply too steep for longer stretches. The router can't build tunnels or spirals, so it marks them instead of developing distance there.
 - **Both routes share the best set-piece: a hairpin up the Gate Canyon wall (km 70–73).** The line leaves the canyon floor, doubles back up a side gully, and swings round onto the bench above. As drawn it is too tight to build. In the lore it becomes a horseshoe, a loop or a switchback.
 - So the drama comes from what we design at those spots, not from the ruling grade. At 3%, upper Soldier Creek would need real development, such as a loop or a spiral tunnel, where the 4% line just climbs the canyon.
-- The original concept had "the treacherous 4% grade up the gorge wall", so 4% also fits the story.
+- The original concept had "the treacherous 4% grade up the gorge wall". **Decision: 3% anyway** (see the open questions); the treachery can come from the ledges, not the grade.
 
 ## Stations and sidings (first cut)
 
@@ -135,7 +135,7 @@ To rerun: `python gnis.py -111.0 39.4 -109.85 40.4 gnis.json`, then `python nine
 
 - [x] **Name: Uintah & Western** (see [`naming.md`](naming.md)).
 - [ ] Hub: Myton, Duchesne, or Myton with Duchesne as the first branch?
-- [x] Ruling grade: **4%, as originally built.** The 3% line stays open for study wherever it is convenient, in case it turns out unexpectedly scenic (gorges, cliff-hung ledges, tunnels, bridges). Lore and gameplay: the 3% stretches become a **later line relocation**, built in the railroad's prosperous years to cut helper costs. Players could build it in game as a bypass, since the two lines differ only in a few stretches.
+- [x] Ruling grade: **3%, as built** (author, 2026-12-06). There is no later relocation. The reasoning: the first 4% vs 3% comparison came from a router that only allowed track where the ground itself was under the limit, which made 3% look much harder than it is. With cut and fill priced properly (`terrain-survey/locate.py`), the 3% line into Myton is easy. **Still to do:** locate the two climbs at 3% with `locate.py`, seeded from the old 3% route. Upper Soldier Creek and the top of Gate Canyon will need development (a loop, horseshoe or long ledges), which suits the story. Until then, the station kilometres, siding sites and curve figures in this doc come from the 4% survey (117 km; the 3% line is about 125 km). Helpers stay: 3% with ore trains still needs them.
 - [ ] Where are the loop or horseshoe at Gate Canyon (km 70–73 hairpin) and the helper bases?
 - [ ] Branches in the basin: which rivers, and what traffic each one carries.
 - [x] Interchange: a **transload dock at Wellington** (author, 2026-12-06). Copper ore drops from narrow-gauge into standard-gauge hoppers, and coal goes the other way. No gauge-swapping. Wellington rather than Price because it is where the line meets the Rio Grande. Reaching Price would mean 9 km of narrow gauge alongside the standard gauge, and more Rio Grande to build on the map.
