@@ -1,24 +1,27 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using HarmonyLib;
 using Map.Runtime;
 using Map.Runtime.Model;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
 namespace UintahAndWestern
 {
     /// <summary>
-    /// High-desert look for the U&W map only. The base map is never touched: everything is applied
-    /// to clones, and only while the active map is ours.
+    /// High-desert look for the U&W map only. Nothing global is changed: the terrain material is a
+    /// clone, vegetation is filtered per terrain, and ground-cover tints are restored on other maps.
     ///
     /// Ground: the "Railroader Terrain" MicroSplat material samples 8 ground textures from
     /// Texture2DArrays (_Diffuse, _NormalSAO) with per-texture settings in _PerTexProps (32x32
-    /// RGBAFloat, column = texture slice, row = property; row 1 = tint). We clone the material and
-    /// rebuild those three with some slices replaced, GPU-side, by other slices of the game's own
-    /// textures, so green grass becomes the game's buff gravel and tan sandy dirt.
+    /// RGBAFloat, column = texture slice, row = property; row 1 = tint). We clone the material,
+    /// rebuild the arrays with slices remapped GPU-side to the game's own dirt and sand textures,
+    /// remap the property columns to match, then override the tints.
     ///
-    /// Trees: the game's trees are eastern conifers and hardwoods; none on our map for now.
+    /// Settings come from desert.json in the mod folder and are re-read when the file changes.
     /// </summary>
     internal static class Desert
     {
@@ -26,49 +29,100 @@ namespace UintahAndWestern
 
         internal static bool Active => Game.ActiveMapDefinition.Identifier == MapId;
 
-        // Game slices (MicroSplatConfig_diff_tarray, 2026-12): 0 leaf litter, 1 ballast, 2 lawn grass,
-        // 3 rock, 4 buff gravelly dirt, 5 same, 6 tan sandy dirt, 7 meadow grass.
-        // SliceMap[dst] = src.
-        private static readonly int[] SliceMap = { 6, 1, 4, 3, 4, 5, 6, 6 };
+        internal sealed class Config
+        {
+            public int[] SliceMap = { 6, 1, 4, 3, 4, 5, 6, 6 };
+            public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
+            public bool Trees;
+            public string[] KeepDetails;            // null = keep all
+            public Color? DetailTint;
+        }
 
-        private static Material _source;
-        private static Material _desert;
+        private static Config _config = new Config();
+        private static DateTime _configStamp = DateTime.MinValue;
+
+        internal static Config Settings
+        {
+            get
+            {
+                string path = Path.Combine(Loader.Context.ModDirectory, "desert.json");
+                try
+                {
+                    DateTime stamp = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue;
+                    if (stamp != _configStamp)
+                    {
+                        _configStamp = stamp;
+                        _config = stamp == DateTime.MinValue ? new Config() : Parse(File.ReadAllText(path));
+                        Loader.Log("Read desert.json");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Loader.LogError("desert.json unreadable, keeping previous settings: " + ex.Message);
+                }
+                return _config;
+            }
+        }
+
+        private static Config Parse(string json)
+        {
+            var o = JObject.Parse(json);
+            var c = new Config();
+            if (o["sliceMap"] is JArray sm) c.SliceMap = sm.Select(t => (int)t).ToArray();
+            if (o["tints"] is JObject tints)
+                foreach (var p in tints.Properties()) c.Tints[int.Parse(p.Name)] = ToColor(p.Value);
+            c.Trees = (bool?)o["trees"] ?? false;
+            if (o["keepDetails"] is JArray kd) c.KeepDetails = kd.Select(t => (string)t).ToArray();
+            if (o["detailTint"] is JArray dt) c.DetailTint = ToColor(dt);
+            return c;
+        }
+
+        private static Color ToColor(JToken t)
+        {
+            var a = (JArray)t;
+            return new Color((float)a[0], (float)a[1], (float)a[2], a.Count > 3 ? (float)a[3] : 1f);
+        }
+
+        // ---------- ground ----------
+
+        private static Material _source, _desert;
+        private static string _builtSlices, _builtTints;
+        private static Color[] _sourceProps;
         private static bool _failed;
 
         internal static Material For(Material source)
         {
             if (source == null || source.shader == null || source.shader.name != "Railroader Terrain") return source;
-            if (source == _source) return _failed ? source : _desert;
-            _source = source;
-            _failed = false;
+            Config cfg = Settings;
+            string slices = string.Join(",", cfg.SliceMap);
+            string tints = string.Join(";", cfg.Tints.OrderBy(k => k.Key).Select(k => $"{k.Key}={k.Value}"));
+            if (source == _source && slices == _builtSlices && tints == _builtTints) return _failed ? source : _desert;
             try
             {
-                _desert = Build(source);
-                Loader.Log($"Desert terrain material built (slice map {string.Join(",", SliceMap)})");
+                if (source != _source || slices != _builtSlices || _desert == null)
+                {
+                    _desert = new Material(source) { name = source.name + " (U&W desert)" };
+                    _desert.SetTexture("_Diffuse", RemapArray(source.GetTexture("_Diffuse") as Texture2DArray, cfg.SliceMap));
+                    _desert.SetTexture("_NormalSAO", RemapArray(source.GetTexture("_NormalSAO") as Texture2DArray, cfg.SliceMap));
+                    _sourceProps = source.GetTexture("_PerTexProps") is Texture2D p ? ReadFloatPixels(p) : null;
+                }
+                if (_sourceProps != null && source.GetTexture("_PerTexProps") is Texture2D props)
+                    _desert.SetTexture("_PerTexProps", BuildProps(props, _sourceProps, cfg));
+                _source = source; _builtSlices = slices; _builtTints = tints; _failed = false;
+                Loader.Log($"Desert terrain material built: slices {slices}; tints {tints}");
                 return _desert;
             }
             catch (Exception ex)
             {
-                _failed = true;
+                _source = source; _builtSlices = slices; _builtTints = tints; _failed = true;
                 Loader.LogError("Could not build the desert terrain material; using the stock one. " + ex);
                 return source;
             }
         }
 
-        private static Material Build(Material source)
-        {
-            var mat = new Material(source) { name = source.name + " (U&W desert)" };
-            mat.SetTexture("_Diffuse", RemapArray(source.GetTexture("_Diffuse") as Texture2DArray));
-            mat.SetTexture("_NormalSAO", RemapArray(source.GetTexture("_NormalSAO") as Texture2DArray));
-            if (source.GetTexture("_PerTexProps") is Texture2D props)
-                mat.SetTexture("_PerTexProps", RemapProps(props));
-            return mat;
-        }
-
-        private static Texture2DArray RemapArray(Texture2DArray src)
+        private static Texture2DArray RemapArray(Texture2DArray src, int[] map)
         {
             if (src == null) throw new InvalidOperationException("terrain material has no texture array");
-            if (src.depth < SliceMap.Length) throw new InvalidOperationException($"{src.name} has {src.depth} slices, expected {SliceMap.Length}");
             var dst = new Texture2DArray(src.width, src.height, src.depth, src.graphicsFormat, TextureCreationFlags.MipChain, src.mipmapCount)
             {
                 name = src.name + " (U&W)",
@@ -78,18 +132,23 @@ namespace UintahAndWestern
                 mipMapBias = src.mipMapBias,
             };
             for (int s = 0; s < src.depth; s++)
-                Graphics.CopyTexture(src, s < SliceMap.Length ? SliceMap[s] : s, dst, s);
+                Graphics.CopyTexture(src, s < map.Length ? map[s] : s, dst, s);
             return dst;
         }
 
-        private static Texture2D RemapProps(Texture2D src)
+        private static Texture2D BuildProps(Texture2D src, Color[] px, Config cfg)
         {
             int w = src.width, h = src.height;
-            Color[] px = ReadFloatPixels(src);
             var outPx = (Color[])px.Clone();
             for (int y = 0; y < h; y++)
-                for (int s = 0; s < SliceMap.Length && s < w; s++)
-                    outPx[y * w + s] = px[y * w + SliceMap[s]];
+                for (int s = 0; s < cfg.SliceMap.Length && s < w; s++)
+                    outPx[y * w + s] = px[y * w + cfg.SliceMap[s]];
+            foreach (var kv in cfg.Tints)
+                if (kv.Key >= 0 && kv.Key < w)
+                {
+                    Color c = outPx[w + kv.Key];      // row 1 = tint; keep its alpha
+                    outPx[w + kv.Key] = new Color(kv.Value.r, kv.Value.g, kv.Value.b, c.a);
+                }
             var dst = new Texture2D(w, h, TextureFormat.RGBAFloat, false, true)
             {
                 name = src.name + " (U&W)",
@@ -98,7 +157,6 @@ namespace UintahAndWestern
             };
             dst.SetPixels(outPx);
             dst.Apply(false, false);
-            Loader.Log($"PerTexProps check: row0 col1 = {px[1].r} (expect 500), row1 col2 = {px[w + 2]} (expect ~0.90,0.84,0.63)");
             return dst;
         }
 
@@ -117,9 +175,47 @@ namespace UintahAndWestern
             tmp.Apply(false, false);
             RenderTexture.active = prev;
             RenderTexture.ReleaseTemporary(rt);
-            var px = tmp.GetPixels();
+            var result = tmp.GetPixels();
             UnityEngine.Object.Destroy(tmp);
-            return px;
+            return result;
+        }
+
+        // ---------- ground cover ----------
+
+        private static readonly Dictionary<Material, (string prop, Color color)> TintedOriginals = new Dictionary<Material, (string, Color)>();
+
+        internal static bool KeepDetail(GameObject prefab, Config cfg)
+        {
+            if (cfg.KeepDetails == null) return true;
+            string name = prefab ? prefab.name : "";
+            return cfg.KeepDetails.Any(k => name.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        internal static void ApplyDetailTints(IEnumerable<GameObject> prefabs, Color? tint)
+        {
+            RestoreDetailTints();
+            if (tint == null) return;
+            foreach (var prefab in prefabs)
+            {
+                if (!prefab) continue;
+                foreach (var r in prefab.GetComponentsInChildren<Renderer>(true))
+                    foreach (var m in r.sharedMaterials)
+                    {
+                        if (!m || TintedOriginals.ContainsKey(m)) continue;
+                        string prop = m.HasProperty("_BaseColor") ? "_BaseColor" : m.HasProperty("_Color") ? "_Color" : null;
+                        if (prop == null) continue;
+                        Color orig = m.GetColor(prop);
+                        TintedOriginals[m] = (prop, orig);
+                        m.SetColor(prop, new Color(orig.r * tint.Value.r, orig.g * tint.Value.g, orig.b * tint.Value.b, orig.a));
+                    }
+            }
+        }
+
+        internal static void RestoreDetailTints()
+        {
+            foreach (var kv in TintedOriginals)
+                if (kv.Key) kv.Key.SetColor(kv.Value.prop, kv.Value.color);
+            TintedOriginals.Clear();
         }
     }
 
@@ -142,10 +238,40 @@ namespace UintahAndWestern
             if (!_logged)
             {
                 _logged = true;
-                Loader.Log("Profile trees: " + string.Join("; ", __instance.trees.Select(t => $"{(t.prefab ? t.prefab.name : "null")} band={t.prominenceBand} mask={t.biomeMask:X}")));
-                Loader.Log("Profile details: " + string.Join("; ", __instance.details.Select(d => $"{(d.prefab ? d.prefab.name : "null")} band={d.prominenceBand} mask={d.biomeMask:X}")));
+                Loader.Log("Profile trees: " + string.Join("; ", __instance.trees.Select(t => $"{(t.prefab ? t.prefab.name : "null")} band={t.prominenceBand}")));
+                Loader.Log("Profile details: " + string.Join("; ", __instance.details.Select(d => $"{(d.prefab ? d.prefab.name : "null")} band={d.prominenceBand}")));
             }
-            if (Desert.Active) includeTrees = false;
+            if (Desert.Active && !Desert.Settings.Trees) includeTrees = false;
+        }
+
+        private static void Postfix(MapProfile __instance, TerrainData terrainData, ref MapProfile.PrototypeMapping __result)
+        {
+            try
+            {
+                if (!Desert.Active)
+                {
+                    Desert.RestoreDetailTints();
+                    return;
+                }
+                var cfg = Desert.Settings;
+                var protos = terrainData.detailPrototypes;
+                var keptIdx = new List<int>();
+                var keptProtos = new List<DetailPrototype>();
+                for (int i = 0; i < __result.DetailIndices.Length && i < protos.Length; i++)
+                {
+                    var detail = __instance.details[__result.DetailIndices[i]];
+                    if (!Desert.KeepDetail(detail.prefab, cfg)) continue;
+                    keptIdx.Add(__result.DetailIndices[i]);
+                    keptProtos.Add(protos[i]);
+                }
+                terrainData.detailPrototypes = keptProtos.ToArray();
+                __result = new MapProfile.PrototypeMapping(__result.TreeIndices, keptIdx.ToArray());
+                Desert.ApplyDetailTints(keptIdx.Select(i => __instance.details[i].prefab), cfg.DetailTint);
+            }
+            catch (Exception ex)
+            {
+                Loader.LogError("Ground-cover filter failed; leaving stock ground cover. " + ex.Message);
+            }
         }
     }
 }

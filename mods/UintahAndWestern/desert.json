@@ -1,0 +1,18 @@
+{
+    "_comment": "U&W desert look. Read by UintahAndWestern.dll; edit and re-open the map to see changes (no restart needed). Game ground slices: 0 leaf litter, 1 ballast, 2 lawn grass, 3 rock, 4 buff gravelly dirt, 5 same, 6 tan sandy dirt, 7 meadow grass.",
+    "sliceMap": [6, 1, 4, 3, 4, 5, 6, 6],
+    "_tints": "Per destination slice: MicroSplat per-texture tint (linear RGB multiplier, may exceed 1). The game dims its dirt slices to 0.28-0.46, which reads as dark badlands.",
+    "tints": {
+        "0": [1.45, 1.50, 1.35],
+        "2": [1.80, 1.70, 1.45],
+        "4": [1.70, 1.60, 1.40],
+        "5": [1.60, 1.55, 1.40],
+        "6": [1.50, 1.55, 1.40],
+        "7": [1.55, 1.60, 1.45]
+    },
+    "trees": false,
+    "_keepDetails": "Ground-cover prefabs kept on our map (substring match on prefab name). Everything else (ferns, ivy, maple, hazel, cherry, willow, flowers) is dropped.",
+    "keepDetails": ["dead_grass", "grass_meadow_01", "grass_meadow_03"],
+    "_detailTint": "Multiplies the kept ground-cover materials' base colour on our map (restored on other maps). null = leave stock.",
+    "detailTint": [1.25, 1.05, 0.65]
+}

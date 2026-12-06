@@ -28,6 +28,7 @@
     <Reference Include="Map.Runtime"><HintPath>$(RrManagedDir)\Map.Runtime.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(RrManagedDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(RrManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(RrManagedDir)\Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine.TerrainModule"><HintPath>$(RrManagedDir)\UnityEngine.TerrainModule.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>
 
