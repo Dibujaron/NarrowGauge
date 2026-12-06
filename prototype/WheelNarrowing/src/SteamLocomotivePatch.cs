@@ -18,7 +18,10 @@ namespace WheelNarrowing
                 if (Array.FindIndex(Targets, t => id.EndsWith(t, StringComparison.Ordinal)) < 0) return;
                 if (!(__instance.Definition is Model.Definition.Data.SteamLocomotiveDefinition def)) return;
                 float dia = def.Wheelsets[def.MainDriverIndex].Diameter;
-                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia);
+                var others = new System.Collections.Generic.List<float>();
+                for (int i = 0; i < def.Wheelsets.Count; i++)
+                    if (i != def.MainDriverIndex) others.Add(def.Wheelsets[i].Diameter);
+                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia, others.ToArray());
             }
             catch (Exception ex)
             {

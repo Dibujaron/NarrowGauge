@@ -70,8 +70,15 @@ def classify(A, F):
                      a0=np.abs(x).min() if not (x.min() < 0 < x.max()) else 0.0, a1=np.abs(x).max(),
                      rmin=r[m].min(), rmax=r[m].max(), n=int(m.sum()), right=x.max() > 0)
     tyres = [s for s in st.values() if not s["both"] and s["rmax"] >= 0.95 * R]
-    if not tyres: return None
-    ti = min(s["a0"] for s in tyres)                       # tyre inner face |x|
+    if tyres:
+        ti = min(s["a0"] for s in tyres)                   # tyre inner face |x|
+    else:
+        # Fallback: wheelset welded into one piece. Tyre faces from rim vertices, if they form a circle.
+        rim = (r >= 0.9 * R) & (np.abs(A[:, 0]) > 0.3)
+        bins = set(((np.degrees(np.arctan2(A[rim, 2], A[rim, 1])) + 180) // 10).astype(int))
+        if rim.sum() < 20 or len(bins) < 30: return None
+        ti = np.abs(A[rim, 0]).min()
+        tyres = [dict(a0=ti, a1=np.abs(A[rim, 0]).max())]
     plain = [s["a1"] for s in tyres if s["a1"] < ti + 0.3]  # tyre outer face |x| (ignore tyres fused with crank parts)
     to = max(plain) if plain else ti + 0.14
     zi, so = ti - SLAB_SLACK_IN, to + SLAB_SLACK_OUT
@@ -116,7 +123,7 @@ def main():
                 w = (M @ pts.T).T[:, :3]
                 lo, hi = w.min(0), w.max(0); ctr = (lo + hi) / 2; size = hi - lo
                 if (abs(size[1] - dia) < 0.12 * dia and abs(size[2] - dia) < 0.12 * dia and lo[0] < -0.6 and hi[0] > 0.6
-                        and abs(ctr[0]) < 0.05 and abs(ctr[1] - dia / 2) < 0.15):
+                        and abs(ctr[0]) < 0.15 and abs(ctr[1] - dia / 2) < 0.15):
                     found.append((path, mesh, M.copy(), ctr))
             except Exception:
                 pass

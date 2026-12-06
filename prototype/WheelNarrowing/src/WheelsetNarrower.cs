@@ -29,15 +29,18 @@ namespace WheelNarrowing
 
         private static readonly Dictionary<Mesh, NarrowResult> Cache = new Dictionary<Mesh, NarrowResult>();
 
-        public static void Apply(Transform body, string carIdentifier, float driverDiameter)
+        /// Narrows driver wheelsets (with generated outside frame and cranks) and other wheelsets
+        /// (pony/trailing trucks: wheels only).
+        public static void Apply(Transform body, string carIdentifier, float driverDiameter, float[] otherDiameters)
         {
-            int replaced = 0, candidates = 0;
+            int drivers = 0, others = 0;
             var lod0 = new List<(MeshFilter, NarrowResult)>();
             foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
             {
                 Mesh src = mf.sharedMesh;
-                if (src == null || !LooksLikeDriverWheelset(body, mf, src, driverDiameter)) continue;
-                candidates++;
+                if (src == null) continue;
+                bool isDriver = LooksLikeWheelset(body, mf, src, driverDiameter);
+                if (!isDriver && Array.FindIndex(otherDiameters, d => LooksLikeWheelset(body, mf, src, d)) < 0) continue;
                 if (!Cache.TryGetValue(src, out NarrowResult res))
                 {
                     res = Narrow(src, BodyFromMesh(body, mf));
@@ -45,10 +48,14 @@ namespace WheelNarrowing
                 }
                 if (res == null) continue;
                 mf.sharedMesh = res.Mesh;
-                replaced++;
-                if (!IsLowerLod(src.name)) lod0.Add((mf, res));
+                if (isDriver)
+                {
+                    drivers++;
+                    if (!IsLowerLod(src.name)) lod0.Add((mf, res));
+                }
+                else others++;
             }
-            Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}, {candidates} wheelset meshes found, {replaced} narrowed, {lod0.Count} full-detail");
+            Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes");
             OutsideFrameBuilder.Build(body, lod0);
         }
 
@@ -58,7 +65,7 @@ namespace WheelNarrowing
         private static Matrix4x4 BodyFromMesh(Transform body, MeshFilter mf) => body.worldToLocalMatrix * mf.transform.localToWorldMatrix;
 
         /// About one driver diameter tall and long, spanning both sides, roughly centred, at axle height.
-        private static bool LooksLikeDriverWheelset(Transform body, MeshFilter mf, Mesh mesh, float dia)
+        private static bool LooksLikeWheelset(Transform body, MeshFilter mf, Mesh mesh, float dia)
         {
             Bounds b = mesh.bounds;
             Matrix4x4 m = BodyFromMesh(body, mf);
@@ -108,10 +115,14 @@ namespace WheelNarrowing
                 float ti = float.MaxValue, to = float.MinValue;
                 foreach (IslandStats s in stats.Values)
                     if (!s.SpansBothSides && s.RMax >= 0.95f * rMax) ti = Mathf.Min(ti, s.AbsXMin);
-                if (ti == float.MaxValue) throw new InvalidOperationException("no tyre island found");
-                foreach (IslandStats s in stats.Values)
-                    if (!s.SpansBothSides && s.RMax >= 0.95f * rMax && s.AbsXMax < ti + 0.3f) to = Mathf.Max(to, s.AbsXMax);
-                if (to == float.MinValue) to = ti + 0.14f;
+                if (ti != float.MaxValue)
+                {
+                    foreach (IslandStats s in stats.Values)
+                        if (!s.SpansBothSides && s.RMax >= 0.95f * rMax && s.AbsXMax < ti + 0.3f) to = Mathf.Max(to, s.AbsXMax);
+                    if (to == float.MinValue) to = ti + 0.14f;
+                }
+                else if (!TyreFacesFromRim(pos, r, rMax, out ti, out to))
+                    throw new InvalidOperationException("no tyre found");
                 float zoneInner = ti - SlabSlackIn, slabOuter = to + SlabSlackOut;
                 float newOuterFace = slabOuter - Delta;
                 float outboardLimit = newOuterFace + MinFrameSpace;
@@ -199,6 +210,26 @@ namespace WheelNarrowing
                 Loader.LogError($"{src.name}: could not narrow: {ex}");
                 return null;
             }
+        }
+
+        /// Fallback for wheelsets welded into one piece: take the tyre faces from the rim vertices,
+        /// provided they form a near-complete circle (so a wheel-sized non-wheel mesh is rejected).
+        private static bool TyreFacesFromRim(Vector3[] pos, float[] r, float rMax, out float ti, out float to)
+        {
+            ti = float.MaxValue; to = float.MinValue;
+            ulong mask = 0; int count = 0;
+            for (int i = 0; i < pos.Length; i++)
+            {
+                float ax = Mathf.Abs(pos[i].x);
+                if (r[i] < 0.9f * rMax || ax < 0.3f) continue;
+                count++;
+                ti = Mathf.Min(ti, ax); to = Mathf.Max(to, ax);
+                float a = Mathf.Atan2(pos[i].z, pos[i].y) * Mathf.Rad2Deg + 180f;
+                mask |= 1UL << Mathf.Clamp((int)(a / 10f), 0, 35);
+            }
+            int bins = 0;
+            for (ulong m = mask; m != 0; m &= m - 1) bins++;
+            return count >= 20 && bins >= 30;
         }
 
         /// Continuous |x| map for pieces welded across zones: the axle scales, the wheel slab shifts by Delta,
