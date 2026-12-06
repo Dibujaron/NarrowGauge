@@ -36,6 +36,7 @@ namespace UintahAndWestern
             public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
             public List<DetailRule> Trees;          // null = no trees on our map; rules as for ground cover (scale ignored)
             public List<DetailRule> Details;        // null = keep all ground cover unchanged
+            public bool StockVegetation;            // "vegetation": "stock" turns off all vegetation changes
         }
 
         internal sealed class DetailRule
@@ -80,6 +81,7 @@ namespace UintahAndWestern
                 foreach (var p in tints.Properties()) c.Tints[int.Parse(p.Name)] = ToColor(p.Value);
             c.Trees = o["trees"] is JArray ts ? ParseRules(ts) : null;
             if (o["details"] is JArray ds) c.Details = ParseRules(ds);
+            c.StockVegetation = string.Equals((string)o["vegetation"], "stock", StringComparison.OrdinalIgnoreCase);
             return c;
         }
 
@@ -271,8 +273,8 @@ namespace UintahAndWestern
                     _treeMasks = __instance.trees.Select(t => t.biomeMask).ToArray();
                     _detailMasks = __instance.details.Select(d => d.biomeMask).ToArray();
                 }
-                bool active = Desert.Active;
                 var cfg = Desert.Settings;
+                bool active = Desert.Active && !cfg.StockVegetation;
                 int keptTrees = 0, keptDetails = 0;
                 for (int i = 0; i < __instance.trees.Count && i < _treeMasks.Length; i++)
                 {
@@ -307,8 +309,8 @@ namespace UintahAndWestern
             try
             {
                 Desert.RestoreDetailTints();
-                if (!Desert.Active) return;
                 var cfg = Desert.Settings;
+                if (!Desert.Active || cfg.StockVegetation) return;
                 var protos = terrainData.detailPrototypes;
                 for (int i = 0; i < __result.DetailIndices.Length && i < protos.Length; i++)
                 {
@@ -332,6 +334,22 @@ namespace UintahAndWestern
             {
                 Loader.LogError("Vegetation size/tint failed. " + ex.Message);
             }
+        }
+    }
+
+    /// <summary>Diagnostic: per-tile vegetation actually planted on our map.</summary>
+    [HarmonyPatch(typeof(MapTerrain), "ApplyVegetationToGPUI")]
+    internal static class VegetationStatsPatch
+    {
+        private static int _logged;
+
+        private static void Prefix(MapTerrain __instance)
+        {
+            if (!Desert.Active || _logged >= 12) return;
+            _logged++;
+            var trees = Traverse.Create(__instance).Field("TreeInstances").GetValue<TreeInstance[]>();
+            var details = Traverse.Create(__instance).Field("DetailSource").GetValue();
+            Loader.Log($"Tile {__instance.TilePosition}: {trees?.Length ?? -1} trees planted, ground cover {(details != null ? "generated" : "none")}");
         }
     }
 }
