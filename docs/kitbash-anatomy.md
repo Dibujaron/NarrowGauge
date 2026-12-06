@@ -89,3 +89,15 @@ python tools/unity/meshprofile.py <Bundle> <Mesh> [out.obj] # vertex histogram |
 ```
 
 Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/AssetPacks/<pack>/Bundle`.
+
+## Prototype result (2026-12-06)
+
+`prototype/WheelNarrowing` ran in game on the G-24. Findings:
+
+- **Non-readable bundle meshes can be copied at runtime** via `Mesh.GetVertexBuffer`/`GetIndexBuffer` + `GraphicsBuffer.GetData`. All 12 wheelset meshes (3 axles × 4 LODs) narrowed without errors. Runtime kitbash is viable: no game meshes need to be redistributed.
+- The look was approved ("looks AMAZING"). The first version flattened the counterweights too thin (clamped to the old wheel face).
+- Classification rules that work on every LOD (v2):
+  - **Axle:** spans both sides; shorten.
+  - **Moves:** sits in the wheel zone (outboard of the tyre's inner face) and covers the full 360°. These are the tyre and wheel centre; move in by Δ. The first version tested "reaches the hub", which failed on LOD1+ because those wheel centres have no hub vertices.
+  - **Outboard:** in the wheel zone but a partial circle (counterweight, crank pin). Kept as is, compressed only where it intrudes on the frame space (moved wheel face + 0.10 m). On the G-24 this leaves the counterweights at their full ~0.20 m thickness.
+  - **Fixed:** inboard of the wheel zone (inside eccentrics on `Driversnstuff_03`); untouched.
