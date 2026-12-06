@@ -1,5 +1,5 @@
 """Draw plan.json over the in-game terrain (hillshade, 1 m contours, land cover, river).
-usage (from the mod folder): python lore/ewings-forge/render.py"""
+usage (from the mod folder): python lore/corona/render.py"""
 import sys, os, json, math
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.colors import LightSource
@@ -50,7 +50,7 @@ def render(out, X0, X1, Z0, Z1, f, minor, major, label_tracks, size):
                     bbox=dict(fc='white', ec='0.5', lw=0.4, alpha=0.85, pad=1.2))
     ax.set_xlim(X0, X1); ax.set_ylim(Z0, Z1); ax.set_aspect('equal'); ax.grid(alpha=0.25)
     ax.set_xlabel('x, m east of the map origin'); ax.set_ylabel('z, m north')
-    ax.set_title("Ewing's Forge (Myton): proposed track plan on the in-game terrain", fontsize=12)
+    ax.set_title("Corona (Myton): proposed track plan on the in-game terrain", fontsize=12)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], color=c, lw=w, label=k) for k, (c, w) in
                        {'Main line, Vernal line': STYLE['main'], 'Passing / A-D track': STYLE['pass'], 'Yard': STYLE['yard'],

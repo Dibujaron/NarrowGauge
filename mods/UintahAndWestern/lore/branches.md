@@ -50,10 +50,10 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 
 - **Myton** is the centre: main yard, shops (the rebuild program), engine terminal, and the junction for every line. The original concept's *Corona*.
 - **Vernal** is the second terminal: the ore yard, helper base for the copper branch, and the town that generates the most general freight.
-- **Wellington** is the interchange with the standard-gauge Rio Grande. At the **transload dock**, ore drops from narrow-gauge hoppers into standard-gauge hoppers, and coal comes back the other way. Boxcar freight is handled across a platform. No car changes gauge. The original concept's *Ewing's Forge*.
+- **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. No car changes gauge. The original concept's *Ewing's Forge*.
 - **Helper bases:** the foot of Soldier Creek and the Gate Canyon / Nine Mile junction (main line, the original concept's *Dutch*), plus Vernal (copper branch).
 - Trains:
-  - **ore trains** from Dyer to Vernal, then Myton, then over both summits to Wellington;
+  - **ore trains** from Dyer to Vernal, then Myton, then over both summits to the smelter at Wellington;
   - coal trains back;
   - a daily passenger or mixed train;
   - branch locals;
@@ -63,7 +63,7 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 
 ## Possible build order for the map
 
-1. **Main line Wellington – Myton**, with the Wellington transload dock and Myton yard.
+1. **Main line Wellington – Myton**, with the Wellington smelter and transload dock, and Myton yard.
 2. **Vernal line**, then the **copper branch**: the reason the road exists.
 3. **Duchesne and Roosevelt branches**: short and easy, and they give Myton something to switch.
 4. Options: timber branch, the 3% main-line relocation.
@@ -73,7 +73,7 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 - [ ] Station list and sidings for the Vernal line and the copper branch, as done for the main line.
 - [ ] A closer look at the Uinta front climb (km 21–37): where the switchbacks or loops go, and whether the 30 m data shows a better line up Dry Fork or Brush Creek.
 - [ ] Is the timber branch in or out?
-- [ ] Industries: the mine and concentrator at Dyer, the Wellington transload dock, coal docks, stock pens, grain elevators.
+- [ ] Industries: the mine and concentrator at Dyer, the Wellington smelter and transload dock, coal docks, stock pens, grain elevators.
 - [x] Verified the Moon Lake, Whiterocks agency, Vernal parcel-post and Dyer mine details.
 
 Sources:

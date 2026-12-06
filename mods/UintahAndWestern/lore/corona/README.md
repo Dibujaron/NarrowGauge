@@ -1,4 +1,4 @@
-# Ewing's Forge (Myton): track plan
+# Corona (Myton): track plan
 
 A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron/uintah-and-western` test map, origin at Myton, 5.5 km square). Status: **proposal**, not yet laid in `Data/Map.json`.
 
@@ -6,11 +6,11 @@ A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron
 |---|---|
 | [`plan-overview.jpg`](plan-overview.jpg) | The whole test map: main line, yard, branches, the Bridge, North Junction, on hillshade with 1 m contours |
 | [`plan-yard.jpg`](plan-yard.jpg) | Close-up of the yard, engine terminal, shops and town end |
-| [`line-diagram-ewings-forge.png`](line-diagram-ewings-forge.png) | Terminal schematic (straight-line track diagram) |
+| [`line-diagram-corona.png`](line-diagram-corona.png) | Terminal schematic (straight-line track diagram) |
 | [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile |
 | `plan.py` → `plan.json` | The layout as code (track polylines in map metres). `render.py` and `linediagram.py` draw the pictures. Geometry helpers: `tools/trackgeom.py` |
 
-Regenerate from the mod folder: `python lore/ewings-forge/plan.py && python lore/ewings-forge/render.py && python lore/ewings-forge/linediagram.py`.
+Regenerate from the mod folder: `python lore/corona/plan.py && python lore/corona/render.py && python lore/corona/linediagram.py`.
 
 ## Why it's laid out this way
 

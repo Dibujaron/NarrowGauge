@@ -39,13 +39,16 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 
 | Real place | Role | Original-concept name |
 |---|---|---|
-| Wellington | Rio Grande interchange and transload dock | **Ewing's Forge** in the original concept; now probably stays **Wellington** |
-| Myton | Hub: yard, shops, junction | **Ewing's Forge** (author's leaning, 2026-12-06; was *Corona*) |
+| Wellington | Rio Grande interchange, copper smelter | **Ewing's Forge** (author, 2026-12-06), as in the original concept, where it is MP 0. Applies to whichever town the interchange lands at, Wellington or Price |
+| Myton | Hub: yard, shops, junction | **Corona** (author, 2026-12-06), as in the original concept |
 | Gate Canyon / Nine Mile junction | Canyon-bottom station, helper base | **Dutch** |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |
 | The copper mountain above Dyer | The mine and the company | **Mount Royal** (Mount Royal Copper) |
 | Duchesne River | The river through the hub | *Falconer River*, if renaming rivers too |
 
-**Myton → Ewing's Forge (leaning, 2026-12-06).** "Myton" is too weak a name for the centre of the line. The original concept's best name moves from the interchange (its MP 0) to the hub. The lore fits: the real Myton was founded only in 1905, when the reservation opened to settlement, and named for the Indian agent H. P. Myton **(real)**. The U&W reaches the basin before that, so its shop town has its own name from the start. "Forge" suits a place with the road's shops. *Corona* is free for another place.
+**Ewing's Forge at the interchange, Corona at the hub (author, 2026-12-06).** Both keep their roles from the original concept. A brief earlier leaning moved Ewing's Forge to Myton; the copper smelter at the break of gauge (see [`premise.md`](premise.md)) put it back.
+
+- **Why "Forge" for a smelter town.** Strictly, a forge shapes metal and a smelter extracts it, so the name is older than the smelter. Ewing (a Scottish and Scots-Irish surname) kept a blacksmith's forge on the Army's 1886 Nine Mile freight road, near where it left the Rio Grande, shoeing mules and mending freight wagons. The railroad's junction took the name of the place everyone already knew, and the smelter came later. Freighters' landmarks naming railroad towns is common in the West.
+- **Corona** is the railroad's own town at the Bridge. The real Myton was only founded in 1905 and named for the Indian agent H. P. Myton **(real)**; the U&W is there before that, so its shop town has its own name from the start.
 
 Mixing works as well: keep real names for the towns, and use the original names for railroad-made places such as the transfer, the helper base, the horseshoe and the mining company. Real names on the copper branch are worth keeping anyway: **Dyer**, **Bullionville** and Dry Fork are better than anything invented.

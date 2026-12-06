@@ -24,8 +24,8 @@ The lean 1890s taught the Myton shops to make do. The road stayed scrappy after 
 
 The parent never sells, because the road is **worth more to the Rio Grande than its own books show**:
 
-- **Copper ore** is a heavy, steady, long-haul load. It travels about 240 km on the road (Dyer to Wellington), then on the parent's standard gauge to the Salt Lake Valley smelters.
-- **Coal** comes from the Carbon County mines on the Rio Grande around Wellington and Price. It fuels the mine, the mill, the basin towns and the road's own engines. The parent hauls it to the transfer, and the road carries it up the hill.
+- **Copper ore** is a heavy, steady, long-haul load. It travels about 240 km on the road, from Dyer to the smelter at Wellington. The parent then carries the copper on to market, and the coke in.
+- **Coke and coal** come from the Carbon County mines on the Rio Grande around Wellington and Price. Coke goes to the smelter; coal fuels the mine, the mill, the basin towns and the road's own engines. The parent hauls the coal to the transfer, and the road carries it up the hill.
 - So **loads run both ways**, which is rare and valuable for a mountain feeder.
 - From 1905, farm produce, wool and stock also funnel onto the parent at Wellington.
 - Keeping it a separate company limits the parent's liability. It also lets the road set its own local rates, and keeps its narrow-gauge accounts out of the parent's main-line books.
@@ -64,7 +64,10 @@ So the road is chartered by the Utah company in 1888, and its stock passes to th
 
 - **Real:** Lewis R. Dyer opened copper mines high in the Uinta Mountains, about 26 miles north of Vernal at about **3,000 m**. Copper was found there in 1887, and the first production is recorded for 1897. The ore was rich: chalcocite and malachite in limestone, and one local history says it averaged about 50% copper. The camp, Dyer, was nicknamed "Camp Misery". Without a railroad, ore went out by wagon, and the mines closed around 1900. Locals long believed that "copper in paying quantities is still to be found there" **(real)**.
 - **Fiction:** in our world the railroad reaches the district around 1903, and the locals turn out to be right. With cheap rail haul, a larger company (working name **Mount Royal Copper**, which gives the original concept's mountain a home) develops the deeper ore. It builds a concentrator at the railhead, and the district runs for decades.
-- **Shipping:** ore or concentrate goes down the mine branch by narrow gauge, through Vernal and Myton and over both summits to **Wellington**. At the **transload dock** there, narrow-gauge hoppers dump through a trestle into standard-gauge hoppers below, which go on to the Salt Lake Valley smelters. This is the MR&S's ore dock. Coal crosses the same dock the other way. Cars never change gauge: everything is transloaded.
+- **Shipping:** concentrate goes down the mine branch by narrow gauge, through Vernal and Myton and over both summits to **Mount Royal's smelter at Wellington** (fiction, about 1904). Narrow-gauge hoppers run straight onto the smelter's ore trestle, so the ore never changes gauge. The smelter ships blister copper out on the Rio Grande, a small fraction of the ore's weight, and takes coke in from the RGW's own Utah Fuel Company ovens at **Sunnyside**, built in 1902 to supply smelters **(real)**.
+  - **Why Wellington and not the basin:** smelters went to their fuel, and the coke is here. It also keeps the smoke out of the farm valleys: from 1904, Salt Lake Valley farmers sued the smelters over sulphur smoke, and several Midvale copper smelters closed **(real)**. Mount Royal builds in dry country next to the coal field instead.
+  - **The cost:** loaded ore trains must climb both summits. That is the railroad's problem, not the smelter company's.
+  - **The transload dock** stays, for coal for the road's own engines and the basin, and for boxcar freight across a platform. Cars never change gauge.
 - **In game: confirmed.** `rr/copper-ore` is a stock load (`AssetPacksCore/loads/Definitions.json`, carried in `HM*` open-top hoppers, with a visible ore load model). The base map already uses it at its Bryson-area industries. So the road's main cargo needs no new load content, only **3 ft hoppers in the `HM` class** (a rolling-stock item). Coal exists too.
 
 The mine branch is a **fourth mountain district**. It climbs about 1,370 m from Vernal to a railhead near 3,000 m, about as high as Cumbres Pass. See [`branches.md`](branches.md).
@@ -77,7 +80,7 @@ The mine branch is a **fourth mountain district**. It climbs about 1,370 m from 
 4. **And it was never worth converting later.**
    - **The alignment is narrow-gauge.** Tight canyons and sharp curves (down to about 71 m radius at the Gate Canyon hairpin, and the same on the copper branch's climb up the Uinta front) would have meant a new railroad, not a re-gauged one.
    - **It paid the bills as it was.**
-   - **The break of gauge costs little.** Its big traffic is bulk: copper ore and coal. Both go cheaply across the transload dock at Wellington, unlike merchandise, which has to be handled piece by piece.
+   - **The break of gauge costs little.** Its biggest traffic, copper ore, never changes gauge at all: it is smelted at the break. Coal goes cheaply across the transload dock, unlike merchandise, which has to be handled piece by piece.
 
 The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new alignment with the Gilluly Loops **(real)**. The road's own 4% grades were standard practice when it was built, and its later 3% relocation follows the same pattern.
 
@@ -96,6 +99,7 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | ~1897–1900 | **Extension east** from Myton through Fort Duchesne to **Vernal** in Ashley Valley, the basin's largest settlement. |
 | 1901 | The D&RG takes control of the RGW **(real)**, and with it the road. |
 | ~1902–04 | **The mine branch** up the Uinta front to Dyer. Mount Royal Copper reopens and expands the district. (Real: the mines had closed around 1900.) |
+| ~1904 | Mount Royal blows in its **smelter at Wellington** (Ewing's Forge), on Sunnyside coke. |
 | **1905** | **The Uintah Reservation opens to homesteading** (proclamation of July 14, entry on August 28) **(real)**. Myton, Duchesne (first called Theodore) and Randlett townsites are created **(real)**. Boom. |
 | 1906–14 | Farm branches spread across the basin. Main shops and yard at Myton. |
 | 1908 | The RGW is merged into the D&RG **(real)**. The road keeps its own charter and name. |
@@ -257,3 +261,6 @@ Sources:
 - [History to Go: the Ute trek to South Dakota, 1906](https://historytogo.utah.gov/ute-trek/)
 - [Utah History Encyclopedia: Uintah-Ouray Reservation](https://www.uen.org/utah_history_encyclopedia/u/UINTAH-OURAY_INDIAN_RESERVATION.shtml)
 - [Ute judgment, 402 U.S. 159 (1971)](https://caselaw.findlaw.com/court/us-supreme-court/402/159.html)
+- [History to Go: the Salt Lake Valley smelter war](https://historytogo.utah.gov/smelter-war)
+- [utahrails: Salt Lake Valley smelters closed](https://utahrails.net/mining/smelters-1908-closure.php)
+- [utahrails: Sunnyside coal mines and coke ovens](https://utahrails.net/utahcoal/sunnyside.php)

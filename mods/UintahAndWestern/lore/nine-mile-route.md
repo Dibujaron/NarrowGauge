@@ -61,7 +61,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 
 | km | Elev | Site (real name) | Proposed role | Original-concept name |
 |---|---|---|---|---|
-| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **transload dock** (narrow-gauge hoppers dumping through a trestle into standard-gauge hoppers, coal the other way), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
+| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
 | 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
 | 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up | *Gorge Entrance* |
 | 10 | 1,730 m | Fish Creek | Siding, water | |
@@ -111,12 +111,12 @@ So the fictional railroad is the one that was talked about for a century and nev
 
 | MR&S (original concept) | Nine Mile route |
 |---|---|
-| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington: interchange with the D&RGW, a transload dock between the two gauges (D5) |
+| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington (*Ewing's Forge*): interchange with the D&RGW, the copper smelter, a transload dock between the two gauges (D5) |
 | The Painted Desert run | Desert benches out of Wellington, plus the Wells Draw / Pleasant Valley run into Myton |
 | Gorge entrance with a helper wye | Foot of Soldier Creek, and again at the foot of Gate Canyon |
 | Bull Creek Bridge, the turnback up a side canyon | The loop or horseshoe needed at the Gate Canyon mouth |
 | Dutch, the helper shop at the top of the falls | A helper base at the Gate Canyon / Nine Mile junction or at Soldier summit |
-| Corona: hub, main shops, mills, branches | Myton (or Duchesne): hub, main shops, branches up the basin rivers |
+| Corona: hub, main shops, mills, branches | Myton (*Corona*): hub, main shops, branches up the basin rivers |
 | Mount Royal over the north end | The Uinta Mountains on the northern skyline |
 
 ## Method and limits

@@ -1,6 +1,6 @@
-"""Ewing's Forge (Myton) track plan on the in-game terrain.
-usage (from the mod folder): python lore/ewings-forge/plan.py
-Writes lore/ewings-forge/plan.json (track polylines) and plan-overview.jpg / plan-yard.jpg."""
+"""Corona (Myton) track plan on the in-game terrain.
+usage (from the mod folder): python lore/corona/plan.py
+Writes lore/corona/plan.json (track polylines) and plan-overview.jpg / plan-yard.jpg."""
 import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
@@ -15,7 +15,7 @@ tracks, features = [], []
 def T(p): tracks.append(p); return p
 
 # ---- main line --------------------------------------------------------------------------------
-south = Path(float(AX[0]), float(AZ[0]), 0, 'Main line (from Wellington)', 'main')
+south = Path(float(AX[0]), float(AZ[0]), 0, "Main line (from Ewing's Forge)", 'main')
 south.pts = [(float(x), float(z)) for x, z in zip(AX[AZ >= -2600][:], AZ[AZ >= -2600][:])][:]  # approach inside the map
 south.pts = [p for p in south.pts if p[1] <= AZ[i]]
 T(south)

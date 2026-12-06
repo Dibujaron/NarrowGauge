@@ -1,5 +1,5 @@
-"""Straight-line diagrams: the U&W system, and the Ewing's Forge terminal.
-usage (from the mod folder): python lore/ewings-forge/linediagram.py"""
+"""Straight-line diagrams: the U&W system, and the Corona terminal.
+usage (from the mod folder): python lore/corona/linediagram.py"""
 import os, math
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- the system ------------------------------------------------------------------------------
 # (km, elev, name, kind) from nine-mile-route.md; kind: T terminal, S station, P passing siding,
 # s spur/short siding, X summit
-MAIN = [(0, 1650, 'Wellington', 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 1710, 'Foot of Soldier Cr.', 'S'),
+MAIN = [(0, 1650, "Ewing's Forge", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 1710, 'Foot of Soldier Cr.', 'S'),
         (10, 1730, 'Fish Creek', 'P'), (18, 1930, 'Bitter Creek bench', 'P'), (20.5, 1980, 'Pine Canyon', 's'),
         (24.5, 2145, 'upper Soldier Cr.', 'P'), (29.4, 2210, 'Soldier Cr. bench', 'P'), (32, 2275, 'Soldier Cr. summit', 'X'),
         (38, 2105, 'Minnie Maud', 'S'), (40, 2080, 'Big Sulphur Cyn', 'P'), (43.5, 2020, 'Cow Canyon', 's'),
@@ -16,11 +16,11 @@ MAIN = [(0, 1650, 'Wellington', 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 17
         (57.5, 1825, 'Trail Canyon', 's'), (60, 1805, 'Currant Canyon', 'P'), (64.3, 1765, 'Gate Canyon Jct', 'S'),
         (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Canyon summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
         (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite Draw', 'S'), (103, 1715, '', 'P'),
-        (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Ewing's Forge", 'T')]
-NOTES = {'Wellington': 'D&RGW interchange,\ntransload dock', 'Foot of Soldier Cr.': 'helpers on, wye, water',
+        (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Corona", 'T')]
+NOTES = {"Ewing's Forge": 'D&RGW interchange,\nsmelter', 'Foot of Soldier Cr.': 'helpers on, wye, water',
          'Soldier Cr. summit': 'helpers off, wye', 'Gate Canyon Jct': 'helper base,\nengine house, wye',
-         'Gate Canyon summit': 'helpers off, wye', "Ewing's Forge": 'yard, shops,\nengine terminal'}
-NOTE_DX = {"Ewing's Forge": -3, 'Foot of Soldier Cr.': 4, 'Wellington': -1}
+         'Gate Canyon summit': 'helpers off, wye', "Corona": 'yard, shops,\nengine terminal'}
+NOTE_DX = {"Corona": -3, 'Foot of Soldier Cr.': 4, "Ewing's Forge": -1}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
     ('Vernal line', 58, [(21, 'Fort Duchesne', 'S'), (58, 'Vernal', 'T')], 1.0, 'main'),
     ('Copper branch (from Vernal)', 65, [(21, 'foot of the Uinta front', 'P'), (37, 'top of the front', 'P'),
@@ -52,7 +52,7 @@ RED, BLUE = '#b00000', '#0055aa'
 ax.plot([0, 117], [0, 0], color=RED, lw=3, solid_capstyle='butt')
 for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
-ax.text(58, -0.85, 'MAIN LINE  Wellington - Ewing\'s Forge, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
+ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Corona, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
         ha='center', fontsize=10, color=RED, fontweight='bold')
 # hub and branches: start at x = 117, fan to the right on separate rows
 X0 = 117; scale = 0.62
@@ -70,7 +70,7 @@ for name, L, stops, y, style in BRANCHES:
     ax.text(xs + L * scale + 1.2, y, f'{name}, {L} km', fontsize=9, color=col, va='center', fontweight='bold')
     for km, sn, kind in stops:
         stn(ax, xs + km * scale, y, sn, kind, col, above=(y >= 0), fs=7.5)
-ax.text(X0 + 3, 0.55, 'ore trains: Dyer - Vernal - Ewing\'s Forge - Wellington', fontsize=8, style='italic', color=RED)
+ax.text(X0 + 3, 0.55, 'ore trains: Dyer - Vernal - Corona - Ewing\'s Forge (smelter)', fontsize=8, style='italic', color=RED)
 ax.set_xlim(-4, X0 + 3 + 123 * scale + 30); ax.set_ylim(-4.2, 3.6); ax.axis('off')
 ax.set_title("Uintah & Western Railway: straight-line diagram (not to scale across lines; main line to scale by km)", fontsize=14, loc='left')
 leg = [('station', 'T'), ('passing siding', 'P'), ('spur / short siding', 's'), ('summit', 'X')]
@@ -82,15 +82,15 @@ pr.fill_between(kms, 1500, els, color='#e8d9b5'); pr.plot(kms, els, color=RED, l
 for km, el, name, kind in MAIN:
     if kind in ('T', 'X') or name in ('Gate Canyon Jct', 'Minnie Maud', 'Gilsonite Draw'):
         pr.annotate(f'{name}\n{el} m', (km, el), xytext=(0, 8), textcoords='offset points', fontsize=7, ha='center')
-pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel('km from Wellington'); pr.set_ylabel('m'); pr.grid(alpha=.3)
+pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Ewing's Forge"); pr.set_ylabel('m'); pr.grid(alpha=.3)
 pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Gate Canyon Jct. The copper branch climbs ~1,370 m to Dyer (~2,990 m);\n"
-         "ore runs downhill loaded, under retainers. Branches from Ewing's Forge are farm lines,\n"
+         "ore runs downhill loaded, under retainers. Branches from Corona are farm lines,\n"
          "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch is an option.", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))
 
-# ---- Ewing's Forge terminal, schematic ----------------------------------------------------------
+# ---- Corona terminal, schematic ----------------------------------------------------------
 from matplotlib.patches import Ellipse
 W, Hh, XL, YL = 22, 10, (-1, 122), (-4.6, 4.8)
 fig, ax = plt.subplots(figsize=(W, Hh), dpi=100); fig.subplots_adjust(0.01, 0.01, 0.99, 0.99)
@@ -101,8 +101,8 @@ def lab(x, y, t, **k): ax.text(x, y, t, fontsize=k.pop('fs', 9), **k)
 def bldg(x, y, w, h, t, fc='#f2e2b0', ec='k', **k):
     ax.add_patch(plt.Rectangle((x, y), w, h, fc=fc, ec=ec, lw=k.pop('lw', 1))); lab(x + w / 2, y + h / 2, t, ha='center', va='center', **k)
 PUR, ORG = '#7a3db8', '#d07000'
-# main line: south (Wellington) at left, north (the Bridge) at right
-L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, '< Main line to Wellington (MP 0)', color=RED, fontweight='bold')
+# main line: south (Ewing's Forge) at left, north (the Bridge) at right
+L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, "< Main line to Ewing's Forge (MP 0)", color=RED, fontweight='bold')
 # stock pens, east side (above), south of everything
 L([(3, 0), (5, 0.7), (12, 0.7)], PUR); bldg(6, 0.9, 5, 0.6, 'Stock pens', fs=8)
 # Duchesne branch: leaves the south throat on the west side and runs off the bottom of the sheet
@@ -140,7 +140,7 @@ bldg(29, 0.35, 7, 0.55, 'Car shop', fs=8)
 L([(70, 0), (72, 0.7), (86, 0.7)], PUR)
 bldg(73, 0.9, 5, 0.6, 'Freight house', fs=8); lab(80, 0.85, 'Team track', fs=8)
 bldg(79, -0.75, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
-lab(78, -1.65, "town of Ewing's Forge", fs=9, style='italic', color='0.35')
+lab(78, -1.65, "town of Corona", fs=9, style='italic', color='0.35')
 # the Bridge and North Junction
 ax.add_patch(plt.Rectangle((89, -0.45), 4, 0.9, fc='#9cc3ff', ec='none')); L([(89, 0), (93, 0)], RED, 6)
 lab(91, -0.6, 'THE BRIDGE\nDuchesne River', ha='center', va='top', fs=8, fontweight='bold', color='#2a6fdb')
@@ -148,8 +148,8 @@ L([(100, 0), (106, 1.6)], RED, 3.5); L([(100, 0), (106, -1.6)], BLUE, 2.5)
 lab(100, -0.45, 'North Jct', fs=9, fontweight='bold', ha='center', va='top')
 lab(106.3, 1.6, 'Vernal line >\nFort Duchesne, Vernal\n(copper branch to Dyer)', color=RED, fontweight='bold', va='center')
 lab(106.3, -1.6, 'Roosevelt - Whiterocks\nbranch >', color=BLUE, fontweight='bold', va='center')
-lab(1, 4.3, "EWING'S FORGE (Myton), MP 117: terminal schematic", fs=15, fontweight='bold')
-lab(1, 3.75, 'South (Wellington) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
+lab(1, 4.3, "CORONA (Myton), MP 117: terminal schematic", fs=15, fontweight='bold')
+lab(1, 3.75, 'South (Ewing\'s Forge) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
              'Not to scale: see plan-yard.jpg for the surveyed layout.', fs=9, color='0.3', va='top')
 ax.set_xlim(*XL); ax.set_ylim(*YL); ax.axis('off')
-fig.savefig(os.path.join(HERE, 'line-diagram-ewings-forge.png'))
+fig.savefig(os.path.join(HERE, 'line-diagram-corona.png'))
