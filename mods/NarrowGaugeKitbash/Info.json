@@ -3,11 +3,18 @@
     "version": "0.1.0",
     "name": "Narrow Gauge Kitbash",
     "author": "dibujaron",
-    "description": "Base-game steam locos rebuilt for 3 ft gauge, outside-frame style: G-16, G-24, T-17 (as a 4-4-0), C-25 and K-35. The conversion happens at load time; no game meshes are redistributed.",
-    "assemblies": [ "NarrowGaugeKitbash.dll" ],
+    "description": "Base-game steam locos rebuilt for 3 ft gauge, outside-frame style, as new locos alongside the stock ones: Gn-16, Gn-24, An-17 (the T-17 as a 4-4-0), Cn-25 and Kn-35. Built at load time from the stock models; no game assets are redistributed.",
+    "assemblies": [
+        "NarrowGaugeKitbash.dll"
+    ],
     "dependencies": {
         "required": [
-            "rr/game >=0.6.3"
+            "rr/game >=0.6.3",
+            "rr/ls-262-g16",
+            "rr/ls-260-g24",
+            "rr/ls-460-t17",
+            "rr/ls-280-c25",
+            "rr/ls-282-k35"
         ]
     }
 }

@@ -13,7 +13,7 @@
 How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU readback, so non-readable bundle meshes work), moves the wheels in to 3 ft, keeps counterweights and crank pins outboard, and generates the outside frame and Hartford-style cranks. Brake shoes and pony/trailing wheels move in too. Nothing from the game is redistributed. Design notes: `docs/kitbash-anatomy.md`.
 
 Status (0.1.0):
-- Converts the **stock** locos in place. Making the five into separate locos, so stock and narrow versions coexist, is planned.
+- The five are separate locos (`dibujaron/ls-262-gn16`, `ls-260-gn24`, `ls-440-an17`, `ls-280-cn25`, `ls-282-kn35`, each with a `dibujaron/lt-…` tender). `Scripts/Data.rl` defines them as variants of the stock definitions (`definitions.modifyAs`), so they reuse the stock models and options; the stock locos are untouched.
 - Tenders are not narrowed yet.
 - Track is still standard gauge: narrow track is the base mod's job (`dibujaron/narrow-gauge`). This mod will require it once it exists.
 

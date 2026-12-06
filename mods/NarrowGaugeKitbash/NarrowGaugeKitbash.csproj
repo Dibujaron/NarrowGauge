@@ -32,6 +32,7 @@
   <Target Name="AssembleMod" AfterTargets="Build">
     <MakeDir Directories="$(ModOutputDir)" />
     <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)Info.json" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Scripts\Data.rl" DestinationFolder="$(ModOutputDir)\Scripts" />
   </Target>
 
 </Project>
