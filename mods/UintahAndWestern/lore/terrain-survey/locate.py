@@ -1,0 +1,141 @@
+"""Railroad location by optimisation, the way a locating engineer works: a smooth
+alignment, a grade line fitted to it, and cut and fill paid for.
+
+The old router (align.py) only let track go where the smoothed ground itself was under
+the ruling grade, so it zig-zagged at every bench. Here:
+
+* Horizontal alignment: a clamped cubic B-spline through control points every --ctrl m,
+  sampled every --ds m. Pattern search moves control points to cut total cost.
+* Vertical: for a given alignment, the best grade line is found exactly by dynamic
+  programming over elevation (0.1 m bins): grade between samples is limited to the
+  ruling grade minus curve compensation (--comp % per degree of curve, D = 1746.4 / R m).
+* Cost (m3-equivalent per metre of line): earthwork b|h| + 1.5 h^2 (5 m roadbed, 1.5:1
+  slopes), growing only linearly past --cap m (trestle or tunnel instead); + --len per
+  metre of line; + --curv per degree of curvature; radius under --rmin is heavily
+  penalised.
+
+usage: python locate.py ROUTE_NAME_IN_KML --from-z -16000 [--to-z 0] --gmax 0.03 --out NAME
+Writes NAME.json (x, z, ground, grade line, lat/lon) and prints a summary.
+"""
+import argparse, json, math, re, sys, time
+import numpy as np
+from scipy.ndimage import gaussian_filter, map_coordinates, minimum_filter1d
+import dem
+
+ap = argparse.ArgumentParser()
+ap.add_argument('route'); ap.add_argument('--out', required=True)
+ap.add_argument('--from-z', type=float, default=-16000); ap.add_argument('--to-z', type=float, default=1e9)
+ap.add_argument('--gmax', type=float, default=0.03); ap.add_argument('--comp', type=float, default=0.035)
+ap.add_argument('--rmin', type=float, default=100); ap.add_argument('--ds', type=float, default=50)
+ap.add_argument('--ctrl', type=float, default=400); ap.add_argument('--len', type=float, default=20)
+ap.add_argument('--curv', type=float, default=15); ap.add_argument('--cap', type=float, default=15)
+ap.add_argument('--end-z', type=float, help='fixed grade-line elevation at the end (default: ground)')
+ap.add_argument('--init', help='start from this NAME.json instead of the KML route')
+ap.add_argument('--straight', action='store_true', help='start from a straight line between the KML section ends')
+a = ap.parse_args()
+
+# ---- initial line -----------------------------------------------------------------------
+if a.init:
+    r = json.load(open(a.init)); P = np.c_[r['x'], r['z']]
+else:
+    s = open('system.kml', encoding='utf-8').read()
+    for m in re.finditer(r'<Placemark>(.*?)</Placemark>', s, re.S):
+        b = m.group(1)
+        if a.route in re.search(r'<name>(.*?)</name>', b, re.S).group(1):
+            c = np.array([list(map(float, t.split(',')[:2])) for t in re.search(r'<coordinates>(.*?)</coordinates>', b, re.S).group(1).split()])
+            break
+    else: sys.exit('route not found')
+    x, z = dem.xy(c[:, 1], c[:, 0]); P = np.c_[x, z]
+    i0 = np.argmax(P[:, 1] >= a.from_z); i1 = len(P) if a.to_z > 1e8 else np.argmax(P[:, 1] >= a.to_z) + 1
+    P = P[i0:i1]
+if a.straight: P = np.linspace(P[0], P[-1], 50)
+L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+nc = max(4, int(L[-1] / a.ctrl) + 1)
+C = np.c_[np.interp(np.linspace(0, L[-1], nc), L, P[:, 0]), np.interp(np.linspace(0, L[-1], nc), L, P[:, 1])]
+
+# ---- terrain ----------------------------------------------------------------------------
+lat_a, lon_a = dem.latlon(C[:, 0].min() - 4000, C[:, 1].min() - 4000)
+lat_b, lon_b = dem.latlon(C[:, 0].max() + 4000, C[:, 1].max() + 4000)
+Zd, (top, left, px) = dem.load((float(lat_a), float(lat_b), float(lon_a), float(lon_b)))
+Zd = gaussian_filter(Zd, 0.7)
+def ground(X, Z):
+    la, lo = dem.latlon(X, Z)
+    return map_coordinates(Zd, [(top - la) / px, (lo - left) / px], order=1, mode='nearest')
+
+# ---- B-spline ---------------------------------------------------------------------------
+def bspline(C, n):
+    """Clamped uniform cubic B-spline through/near control points C, n samples."""
+    k = 3; m = len(C)
+    t = np.r_[[0]*k, np.linspace(0, 1, m - k + 1), [1]*k]
+    from scipy.interpolate import BSpline
+    return BSpline(t, C, k)(np.linspace(0, 1, n))
+
+def alignment(C):
+    approx = bspline(C, 400)
+    Lc = np.sum(np.hypot(*np.diff(approx, axis=0).T))
+    n = max(20, int(Lc / a.ds) + 1)
+    S = bspline(C, 4 * n)                                      # resample to even spacing
+    l = np.r_[0, np.cumsum(np.hypot(*np.diff(S, axis=0).T))]
+    q = np.linspace(0, l[-1], n)
+    return np.c_[np.interp(q, l, S[:, 0]), np.interp(q, l, S[:, 1])], l[-1] / (n - 1)
+
+BIN = 0.1
+def earth(h):
+    ah = np.abs(h); c = np.minimum(ah, a.cap)
+    return 5 * c + 1.5 * c * c + (5 + 3 * a.cap) * 3 * np.maximum(ah - a.cap, 0)
+
+def evaluate(C, want_profile=False):
+    A, ds = alignment(C)
+    th = np.unwrap(np.arctan2(np.diff(A[:, 1]), np.diff(A[:, 0])))
+    dth = np.r_[0, np.abs(np.diff(th)), 0]                       # per sample
+    R = np.where(dth > 1e-9, ds / np.maximum(dth, 1e-9), 1e9)
+    D = 1746.4 / R                                               # degree of curve
+    cost_curve = a.curv * np.degrees(dth).sum() + 1e5 * np.sum(np.maximum(a.rmin / R - 1, 0) ** 2)
+    g = ground(A[:, 0], A[:, 1])
+    gmax = np.maximum(a.gmax - a.comp / 100 * np.maximum(D[:-1], D[1:]), 0.002)   # per step
+    lo, hi = g.min() - 40, g.max() + 40
+    E = np.arange(lo, hi, BIN); K = len(E)
+    start = int(round((g[0] - lo) / BIN))
+    endz = a.end_z if a.end_z is not None else g[-1]; end = int(round((endz - lo) / BIN))
+    INF = 1e18
+    cost = np.full(K, INF); cost[start] = 0
+    keep = [] if want_profile else None
+    for i in range(1, len(A)):
+        w = int(gmax[i-1] * ds / BIN)
+        cost = minimum_filter1d(cost, 2 * w + 1, mode='constant', cval=INF) + earth(E - g[i]) * ds
+        if keep is not None: keep.append(cost.copy())
+    total = cost[end] + a.len * ds * (len(A) - 1) + cost_curve
+    if not want_profile: return total
+    # backtrack
+    idx = [end]
+    for i in range(len(A) - 2, 0, -1):
+        w = int(gmax[i] * ds / BIN); j = idx[-1]
+        lo_j, hi_j = max(0, j - w), min(K, j + w + 1)
+        idx.append(lo_j + int(np.argmin(keep[i-1][lo_j:hi_j])))
+    idx.append(start); e = E[np.array(idx[::-1])]
+    return total, A, ds, g, e, R, gmax
+
+# ---- pattern search ---------------------------------------------------------------------
+t0 = time.time(); best = evaluate(C); print(f'initial cost {best:,.0f}  ({len(C)} control points)', flush=True)
+dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)]
+for step in (640, 320, 160, 80, 40, 20):
+    improved = True; rounds = 0
+    while improved and rounds < 6:
+        improved = False; rounds += 1
+        for i in range(2, len(C) - 2):                          # first/last two fixed: keep end headings
+            for dx, dz in dirs:
+                T = C.copy(); T[i] += (dx * step, dz * step)
+                c = evaluate(T)
+                if c < best - 1: best, C, improved = c, T, True; break
+    print(f'step {step:4d} m: cost {best:,.0f}  ({time.time()-t0:.0f} s)', flush=True)
+
+total, A, ds, g, e, R, gmax = evaluate(C, True)
+h = e - g; grade = np.diff(e) / ds
+la, lo = dem.latlon(A[:, 0], A[:, 1])
+json.dump({'x': A[:, 0].round(1).tolist(), 'z': A[:, 1].round(1).tolist(), 'ground': g.round(2).tolist(),
+           'rail': e.round(2).tolist(), 'radius': np.minimum(R, 1e5).round(0).tolist(), 'lat': la.tolist(), 'lon': lo.tolist(),
+           'ds': ds, 'ctrl': C.round(1).tolist(), 'params': vars(a)}, open(a.out + '.json', 'w'))
+cut = np.sum(np.where(h < 0, earth(h), 0)) * ds; fill = np.sum(np.where(h > 0, earth(h), 0)) * ds
+print(f'{a.out}: {len(A)*ds/1000:.2f} km, {g[0]:.0f} -> {g[-1]:.0f} m, max grade {np.abs(grade).max()*100:.2f}%, '
+      f'min radius {R.min():.0f} m, curvature {np.degrees(np.abs(np.diff(np.unwrap(np.arctan2(np.diff(A[:,1]), np.diff(A[:,0])))))).sum():.0f} deg, '
+      f'max cut {-h.min():.1f} m, max fill {h.max():.1f} m, earthwork ~{(cut+fill)/1000:,.0f}k m3 (cut {cut/1000:,.0f}k, fill {fill/1000:,.0f}k)')

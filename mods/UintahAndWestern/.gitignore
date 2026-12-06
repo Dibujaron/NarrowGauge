@@ -6,3 +6,4 @@ obj/
 *.dll
 *.pdb
 Paths.user
+lore/terrain-survey/dem30/
