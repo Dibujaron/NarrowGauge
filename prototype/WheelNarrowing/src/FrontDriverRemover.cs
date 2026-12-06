@@ -66,7 +66,7 @@ namespace WheelNarrowing
             // Running gear left in the gap (axle boxes, spring hangers, shoes): remove every island lying
             // entirely inside it. Frame bars and pipes that pass through the gap extend beyond it and stay.
             var zoneLo = new Vector3(-1.0f, -0.2f, brakeCut);
-            var zoneHi = new Vector3(1.0f, front.y + 0.75f * rMax, front.z + 0.75f * rMax);
+            var zoneHi = new Vector3(1.0f, front.y + 1.05f * rMax, front.z + 0.75f * rMax); // up to the frame top: leaf springs and hangers sit on it
             // Skip the animated running gear (everything under the drivers' common ancestor): rods and valve
             // gear only pass through the gap.
             Transform gear = allDrivers[0].mf.transform;
