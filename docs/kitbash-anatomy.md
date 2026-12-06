@@ -169,3 +169,25 @@ Offline, this moves the shoes on all five locos: G-24 `Frame_01/02/03/12`, T-17 
 - [ ] **Inside Stephenson valve gear:** the eccentrics (`Driversnstuff_03` "fixed" islands, |x| 0.25–0.45) are left in place, but the moved wheel's inner face is now at |x| ≈ 0.42. The outer eccentric probably overlaps the wheel hub by up to ~3 cm. It wasn't visible in game. A proper fix narrows the inside valve gear too (eccentrics and eccentric rods, `Rods_07`–`Rods_11`).
 - [x] Counterweights hovered → crank built in the counterweight's outer plane.
 - [x] Crank shape: a full disc read as a second wheel. Replaced with a Hartford-style **arm** (hub → pin, counterweight opposite) with a pin boss. Approved in game ("counterweights look great now").
+
+## Packaging: Narrow Gauge Kitbash 0.1.0 (2026-12-06)
+
+The code lives in `mods/NarrowGaugeKitbash` (assembly and namespace `NarrowGaugeKitbash`, deploying to `Documents\Railroader\ModDev\NarrowGaugeKitbash`). Do not reuse the old `ModDev\NarrowGaugeWheelNarrowing` folder: the map editor once saved a map into it. The U&W map has its own dev pack, `ModDev\UintahAndWestern`, a junction to `mods/UintahAndWestern`. Builds and clean-ups must never touch that path.
+
+**Separate locos via a data script.** `Scripts/Data.rl` runs `definitions.modifyAs(stockId, newId, fn)` (decompile: `Game.Scripting.Modding.DefineContext`), which deep-copies a stock definition. `AssetPackManager.LoadDefinitions` attaches each copy to the pack that holds the base identifier, so `./` references (model, G-16 options with names shared across packs, builder photos) resolve in the stock pack. Copying the JSON into our own Definitions.json would not work, because `rr/<name>` resolves to the first `rr/*` pack that has an asset of that name. `Info.json` requires the five stock packs so they load before the script runs.
+
+| Kitbash | Identifier | Tender |
+|---|---|---|
+| Gn-16 Prairie | `dibujaron/ls-262-gn16` | `dibujaron/lt-262-gn16`, `dibujaron/lt-460-an17` |
+| Gn-24 Mogul | `dibujaron/ls-260-gn24` | `dibujaron/lt-260-gn24` |
+| An-17 American | `dibujaron/ls-440-an17` | `dibujaron/lt-460-an17` |
+| Cn-25 Consolidation | `dibujaron/ls-280-cn25` | `dibujaron/lt-280-cn25` |
+| Kn-35 Logging Mikado | `dibujaron/ls-282-kn35` | `dibujaron/lt-282-kn35` |
+
+- **An-17:** the driver wheelset is changed to 2 axles with `length` = one spacing (2.181 m), and its `offset` (the group's centre) moves back half a spacing. `weightOnDrivers` is cut to 2/3.
+- **Tender pairings:** `retender` copies each pairing's settings onto the new tender ID. The T-17, C-25 and K-35 use the legacy `tenderIdentifier`, which deserialisation migrates into `tenders`.
+- **Narrowing scope:** `SteamLocomotivePatch` matches the exact kitbash IDs, so stock locos are untouched.
+
+**Status:** deployed but not yet tested in game. The Relay syntax is inferred from the demo and stock scripts (there are no language docs). If the locos are missing, check `Player.log` for `narrow-gauge-kitbash/Data.rl` errors.
+
+**Next: narrow the tenders.** The tender variants exist but are not narrowed. Add a Harmony hook for tender cars, filtered on the `dibujaron/lt-*` IDs, that moves the truck wheelsets and brake gear in by Δ. Tenders are kind `Car`, so `SteamLocomotive.DidLoadModels` does not fire for them. Find the equivalent car or truck model-load hook in the decompile.
