@@ -1,9 +1,20 @@
-# Wheel narrowing prototype (throwaway)
+# Narrow Gauge Kitbash
 
-Narrows the G-24 Mogul's driver wheelsets to 3 ft at load time, outside-frame style: tyre and wheel centre move in by ~0.26 m, counterweight and crank pin stay outboard, axle shortens. See `docs/kitbash-anatomy.md`.
+`dibujaron/narrow-gauge-kitbash`: base-game steam locos rebuilt for 3 ft gauge, outside-frame style, the way a narrow-gauge shop would rebuild second-hand standard-gauge engines.
 
-Tests two things: (1) whether non-readable bundle meshes can be copied via GPU readback (`Mesh.GetVertexBuffer`), and (2) how the conversion looks in game.
+| Stock | Kitbash | |
+|---|---|---|
+| G-16 (2-6-2) | Gn-16 | |
+| G-24 (2-6-0) | Gn-24 | |
+| T-17 (4-6-0) | An-17 (4-4-0) | front driver removed |
+| C-25 (2-8-0) | Cn-25 | |
+| K-35 (2-8-2) | Kn-35 | |
 
-Not included: narrow track, outside frame, cranks, pony/tender trucks, brake shoes.
+How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU readback, so non-readable bundle meshes work), moves the wheels in to 3 ft, keeps counterweights and crank pins outboard, and generates the outside frame and Hartford-style cranks. Brake shoes and pony/trailing wheels move in too. Nothing from the game is redistributed. Design notes: `docs/kitbash-anatomy.md`.
 
-Build: copy `Paths.user.example` to `Paths.user`, set `ModOutputDir`, then `dotnet build -c Release`. Log lines are prefixed `[WheelNarrowing]` in `Player.log`.
+Status (0.1.0):
+- Converts the **stock** locos in place. Making the five into separate locos, so stock and narrow versions coexist, is planned.
+- Tenders are not narrowed yet.
+- Track is still standard gauge: narrow track is the base mod's job (`dibujaron/narrow-gauge`). This mod will require it once it exists.
+
+Build: copy `Paths.user.example` to `Paths.user`, set `ModOutputDir` (e.g. `Documents\Railroader\ModDev\NarrowGaugeKitbash`), then `dotnet build -c Release`. Log lines are prefixed `[NarrowGaugeKitbash]` in `Player.log`.

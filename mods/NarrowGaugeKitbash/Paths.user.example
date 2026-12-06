@@ -2,6 +2,6 @@
 	<PropertyGroup>
 		<RrInstallDir>D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
 		<!-- Deploy straight into the game's ModDev folder -->
-		<!-- <ModOutputDir>C:\Users\you\Documents\Railroader\ModDev\NarrowGaugeWheelNarrowing</ModOutputDir> -->
+		<!-- <ModOutputDir>C:\Users\you\Documents\Railroader\ModDev\NarrowGaugeKitbash</ModOutputDir> -->
 	</PropertyGroup>
 </Project>

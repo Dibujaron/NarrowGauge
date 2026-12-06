@@ -96,7 +96,7 @@ Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/
 
 ## Prototype result (2026-12-06)
 
-`prototype/WheelNarrowing` ran in game on the G-24. Findings:
+The prototype (now `mods/NarrowGaugeKitbash`) ran in game on the G-24. Findings:
 
 - **Non-readable bundle meshes can be copied at runtime** via `Mesh.GetVertexBuffer`/`GetIndexBuffer` + `GraphicsBuffer.GetData`. All 12 wheelset meshes (3 axles × 4 LODs) narrowed without errors. Runtime kitbash is viable: no game meshes need to be redistributed.
 - The look was approved ("looks AMAZING"). The first version flattened the counterweights too thin (clamped to the old wheel face).

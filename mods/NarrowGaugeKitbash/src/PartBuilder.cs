@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Builds simple generated geometry (boxes, cylinders along X) into one mesh with up to two submeshes.
     /// Every vertex in a submesh gets the same UV, so the part takes a single colour from the source

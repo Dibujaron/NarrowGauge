@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Per-side crank data (side index 0 = left / -x, 1 = right / +x). Angles are about the X axis,
     /// measured from +Y towards +Z, in axle space.

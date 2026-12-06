@@ -3,7 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using Railroader.Modding;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     public class Loader : IModEntryPoint
     {
@@ -42,7 +42,7 @@ namespace WheelNarrowing
             Harmony?.UnpatchAll(Context?.ModIdentifier);
         }
 
-        internal static void Log(string message) => Context?.Log.Info($"[WheelNarrowing] {message}");
-        internal static void LogError(string message) => Context?.Log.Error($"[WheelNarrowing] {message}");
+        internal static void Log(string message) => Context?.Log.Info($"[NarrowGaugeKitbash] {message}");
+        internal static void LogError(string message) => Context?.Log.Error($"[NarrowGaugeKitbash] {message}");
     }
 }

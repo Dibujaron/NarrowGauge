@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Generates the outside frame (one bar per side with a journal box at each driving axle) and the
     /// cranks (on each axle end, turning with the wheel: hub boss + crank web in the counterweight's outer

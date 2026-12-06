@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Moves brake shoes (and the beams between them) in with the wheels. Only meshes under a transform
     /// named "Brake Rig..." are touched. Per island, in body space:

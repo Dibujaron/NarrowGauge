@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Outside-frame conversion of driver wheelsets (see docs/kitbash-anatomy.md), v3 rules:
     ///

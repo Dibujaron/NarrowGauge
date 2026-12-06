@@ -2,7 +2,7 @@ using System;
 using HarmonyLib;
 using Model;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// After a steam loco's model is instantiated, narrow its driver wheelsets (prototype: the five kitbash picks).
     [HarmonyPatch(typeof(SteamLocomotive), "DidLoadModels")]

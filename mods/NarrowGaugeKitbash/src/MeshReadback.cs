@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Copies a mesh, including non-readable (Read/Write disabled) asset bundle meshes, by reading its
     /// vertex and index buffers back from the GPU. Returns raw buffers so callers can edit positions

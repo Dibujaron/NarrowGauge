@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace WheelNarrowing
+namespace NarrowGaugeKitbash
 {
     /// Turns a 4-6-0 into a 4-4-0 (visual only): hides the front driving axle, trims the side rods just
     /// ahead of the next pin, and drops brake gear forward of the gap.

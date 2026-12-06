@@ -1,10 +1,10 @@
 {
-    "identifier": "dibujaron/narrowgauge-wheelnarrowing-prototype",
-    "version": "0.0.1",
-    "name": "NarrowGauge: wheel narrowing prototype",
+    "identifier": "dibujaron/narrow-gauge-kitbash",
+    "version": "0.1.0",
+    "name": "Narrow Gauge Kitbash",
     "author": "dibujaron",
-    "description": "Throwaway prototype: narrows the G-24 Mogul's driver wheelsets to 3 ft at load time, leaving counterweights and crank pins outboard.",
-    "assemblies": [ "WheelNarrowing.dll" ],
+    "description": "Base-game steam locos rebuilt for 3 ft gauge, outside-frame style: G-16, G-24, T-17 (as a 4-4-0), C-25 and K-35. The conversion happens at load time; no game meshes are redistributed.",
+    "assemblies": [ "NarrowGaugeKitbash.dll" ],
     "dependencies": {
         "required": [
             "rr/game >=0.6.3"

@@ -5,9 +5,9 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>WheelNarrowing</AssemblyName>
-    <RootNamespace>WheelNarrowing</RootNamespace>
-    <Version>0.0.1</Version>
+    <AssemblyName>NarrowGaugeKitbash</AssemblyName>
+    <RootNamespace>NarrowGaugeKitbash</RootNamespace>
+    <Version>0.1.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
