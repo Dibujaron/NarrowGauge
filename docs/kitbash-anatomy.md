@@ -105,7 +105,7 @@ Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/
 ## Open issues from in-game testing (G-24)
 
 - [ ] **Brake shoes hover** at the old wheel positions, over where the standard-gauge rails were. They need to move in with the wheels (`Frame_NN` brake rigging, per side).
-- [ ] **Curved part hanging behind the second driver**, as if it hugged the back of the wheel (screenshot 2026-12-06 11:43). Unidentified: sand pipe, splasher or brake hanger. Find which mesh it is and move it with the wheels.
+- [ ] **Sand pipe hovering over the old rail** in front of the second driver (screenshots 2026-12-06 11:43 and 11:50). It is not a separate mesh: no standalone part reaches rail level, so it must be baked into `Engine_LOD0` (217k verts, 1678 islands). Engine_LOD0 has its own local transform (offset and probably a Blender axis rotation), so finding it needs island analysis in body space; `bounds.py` has the transform maths. Fix: move the pipe islands' lower ends inward by Δ, blended up the pipe, so they aim at the narrow-gauge railhead.
 - [ ] **Inside Stephenson valve gear:** the eccentrics (`Driversnstuff_03` "fixed" islands, |x| 0.25–0.45) are left in place, but the moved wheel's inner face is now at |x| ≈ 0.42. The outer eccentric probably overlaps the wheel hub by up to ~3 cm. It wasn't visible in game. A proper fix narrows the inside valve gear too (eccentrics and eccentric rods, `Rods_07`–`Rods_11`).
 - [x] Counterweights hovered → crank built in the counterweight's outer plane.
-- [~] Crank shape: a full disc read as a second wheel. Replaced with a Hartford-style **arm** (hub → pin, counterweight opposite) with a pin boss.
+- [x] Crank shape: a full disc read as a second wheel. Replaced with a Hartford-style **arm** (hub → pin, counterweight opposite) with a pin boss. Approved in game ("counterweights look great now").
