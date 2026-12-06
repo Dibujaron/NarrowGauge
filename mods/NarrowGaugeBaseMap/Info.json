@@ -1,0 +1,14 @@
+{
+    "identifier": "dibujaron/narrow-gauge-base-map",
+    "version": "0.1.0",
+    "name": "Narrow Gauge Base Map (test)",
+    "author": "dibujaron",
+    "description": "For testing: the base game map as a separate map with all track 3 ft gauge. It layers over the base map (rr/bushnell-whittier) and ships no copy of its data; the stock map is unchanged.",
+    "dependencies": {
+        "required": [
+            "rr/game >=0.6.3",
+            "rr/nc-bryson-terrain",
+            "dibujaron/narrow-gauge"
+        ]
+    }
+}
