@@ -1,0 +1,13 @@
+{
+    "identifier": "dibujaron/narrowgauge-wheelnarrowing-prototype",
+    "version": "0.0.1",
+    "name": "NarrowGauge: wheel narrowing prototype",
+    "author": "dibujaron",
+    "description": "Throwaway prototype: narrows the G-24 Mogul's driver wheelsets to 3 ft at load time, leaving counterweights and crank pins outboard.",
+    "assemblies": [ "WheelNarrowing.dll" ],
+    "dependencies": {
+        "required": [
+            "rr/game >=0.6.3"
+        ]
+    }
+}

@@ -1,0 +1,114 @@
+using System;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace WheelNarrowing
+{
+    /// Copies a mesh, including non-readable (Read/Write disabled) asset bundle meshes, by reading its
+    /// vertex and index buffers back from the GPU. Returns raw buffers so callers can edit positions
+    /// in place without decoding the other vertex attributes.
+    internal sealed class RawMesh
+    {
+        public Mesh Source;
+        public VertexAttributeDescriptor[] Attributes;
+        public byte[][] VertexStreams;   // one byte array per vertex stream
+        public int[] Strides;
+        public byte[] IndexBytes;
+        public IndexFormat IndexFormat;
+        public int IndexCount;
+        public SubMeshDescriptor[] SubMeshes;
+        public int VertexCount;
+
+        public int PositionStream, PositionOffset;
+
+        public static RawMesh Read(Mesh src)
+        {
+            var raw = new RawMesh
+            {
+                Source = src,
+                Attributes = src.GetVertexAttributes(),
+                VertexCount = src.vertexCount,
+                IndexFormat = src.indexFormat,
+            };
+
+            if (src.GetVertexAttributeFormat(VertexAttribute.Position) != VertexAttributeFormat.Float32
+                || src.GetVertexAttributeDimension(VertexAttribute.Position) != 3)
+                throw new NotSupportedException($"{src.name}: position is {src.GetVertexAttributeFormat(VertexAttribute.Position)}x{src.GetVertexAttributeDimension(VertexAttribute.Position)}, expected Float32x3");
+            raw.PositionStream = src.GetVertexAttributeStream(VertexAttribute.Position);
+            raw.PositionOffset = src.GetVertexAttributeOffset(VertexAttribute.Position);
+
+            int streams = src.vertexBufferCount;
+            raw.VertexStreams = new byte[streams][];
+            raw.Strides = new int[streams];
+            for (int s = 0; s < streams; s++)
+            {
+                using (GraphicsBuffer gb = src.GetVertexBuffer(s))
+                {
+                    raw.Strides[s] = gb.stride;
+                    var data = new byte[gb.count * gb.stride];
+                    gb.GetData(data);
+                    raw.VertexStreams[s] = data;
+                }
+            }
+
+            using (GraphicsBuffer ib = src.GetIndexBuffer())
+            {
+                raw.IndexCount = ib.count;
+                raw.IndexBytes = new byte[ib.count * ib.stride];
+                ib.GetData(raw.IndexBytes);
+            }
+
+            raw.SubMeshes = new SubMeshDescriptor[src.subMeshCount];
+            for (int i = 0; i < raw.SubMeshes.Length; i++) raw.SubMeshes[i] = src.GetSubMesh(i);
+            return raw;
+        }
+
+        public Vector3 GetPosition(int v)
+        {
+            byte[] b = VertexStreams[PositionStream];
+            int o = v * Strides[PositionStream] + PositionOffset;
+            return new Vector3(BitConverter.ToSingle(b, o), BitConverter.ToSingle(b, o + 4), BitConverter.ToSingle(b, o + 8));
+        }
+
+        public void SetX(int v, float x)
+        {
+            byte[] b = VertexStreams[PositionStream];
+            int o = v * Strides[PositionStream] + PositionOffset;
+            byte[] xb = BitConverter.GetBytes(x);
+            Buffer.BlockCopy(xb, 0, b, o, 4);
+        }
+
+        /// Triangle vertex indices (absolute, base vertex applied) for all triangle submeshes.
+        public int[] GetTriangles()
+        {
+            var tris = new System.Collections.Generic.List<int>(IndexCount);
+            bool wide = IndexFormat == IndexFormat.UInt32;
+            foreach (SubMeshDescriptor sm in SubMeshes)
+            {
+                if (sm.topology != MeshTopology.Triangles) continue;
+                for (int i = sm.indexStart; i < sm.indexStart + sm.indexCount; i++)
+                {
+                    int idx = wide ? (int)BitConverter.ToUInt32(IndexBytes, i * 4) : BitConverter.ToUInt16(IndexBytes, i * 2);
+                    tris.Add(idx + sm.baseVertex);
+                }
+            }
+            return tris.ToArray();
+        }
+
+        public Mesh ToMesh(string name)
+        {
+            const MeshUpdateFlags flags = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontNotifyMeshUsers;
+            var m = new Mesh { name = name };
+            m.SetVertexBufferParams(VertexCount, Attributes);
+            for (int s = 0; s < VertexStreams.Length; s++)
+                m.SetVertexBufferData(VertexStreams[s], 0, 0, VertexStreams[s].Length, s, flags);
+            m.SetIndexBufferParams(IndexCount, IndexFormat);
+            m.SetIndexBufferData(IndexBytes, 0, 0, IndexBytes.Length, flags);
+            m.subMeshCount = SubMeshes.Length;
+            for (int i = 0; i < SubMeshes.Length; i++) m.SetSubMesh(i, SubMeshes[i], flags);
+            m.bounds = Source.bounds;
+            m.UploadMeshData(markNoLongerReadable: true);
+            return m;
+        }
+    }
+}
