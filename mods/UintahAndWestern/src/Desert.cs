@@ -34,8 +34,14 @@ namespace UintahAndWestern
             public int[] SliceMap = { 6, 1, 4, 3, 4, 5, 6, 6 };
             public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
             public bool Trees;
-            public string[] KeepDetails;            // null = keep all
-            public Color? DetailTint;
+            public List<DetailRule> Details;        // null = keep all ground cover unchanged
+        }
+
+        internal sealed class DetailRule
+        {
+            public string Match;                    // substring of the prefab name
+            public Color? Tint;                     // multiplies the material base colour
+            public float Scale = 1f;                // multiplies min/max width and height
         }
 
         private static Config _config = new Config();
@@ -72,8 +78,13 @@ namespace UintahAndWestern
             if (o["tints"] is JObject tints)
                 foreach (var p in tints.Properties()) c.Tints[int.Parse(p.Name)] = ToColor(p.Value);
             c.Trees = (bool?)o["trees"] ?? false;
-            if (o["keepDetails"] is JArray kd) c.KeepDetails = kd.Select(t => (string)t).ToArray();
-            if (o["detailTint"] is JArray dt) c.DetailTint = ToColor(dt);
+            if (o["details"] is JArray ds)
+                c.Details = ds.OfType<JObject>().Select(d => new DetailRule
+                {
+                    Match = (string)d["match"],
+                    Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
+                    Scale = (float?)d["scale"] ?? 1f,
+                }).ToList();
             return c;
         }
 
@@ -182,33 +193,28 @@ namespace UintahAndWestern
 
         // ---------- ground cover ----------
 
-        private static readonly Dictionary<Material, (string prop, Color color)> TintedOriginals = new Dictionary<Material, (string, Color)>();
+        internal static readonly Dictionary<Material, (string prop, Color color)> TintedOriginals = new Dictionary<Material, (string, Color)>();
 
-        internal static bool KeepDetail(GameObject prefab, Config cfg)
+        internal static DetailRule RuleFor(GameObject prefab, Config cfg)
         {
-            if (cfg.KeepDetails == null) return true;
+            if (cfg.Details == null) return new DetailRule();
             string name = prefab ? prefab.name : "";
-            return cfg.KeepDetails.Any(k => name.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0);
+            return cfg.Details.FirstOrDefault(r => r.Match != null && name.IndexOf(r.Match, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-        internal static void ApplyDetailTints(IEnumerable<GameObject> prefabs, Color? tint)
+        internal static void TintPrefab(GameObject prefab, Color tint)
         {
-            RestoreDetailTints();
-            if (tint == null) return;
-            foreach (var prefab in prefabs)
-            {
-                if (!prefab) continue;
-                foreach (var r in prefab.GetComponentsInChildren<Renderer>(true))
-                    foreach (var m in r.sharedMaterials)
-                    {
-                        if (!m || TintedOriginals.ContainsKey(m)) continue;
-                        string prop = m.HasProperty("_BaseColor") ? "_BaseColor" : m.HasProperty("_Color") ? "_Color" : null;
-                        if (prop == null) continue;
-                        Color orig = m.GetColor(prop);
-                        TintedOriginals[m] = (prop, orig);
-                        m.SetColor(prop, new Color(orig.r * tint.Value.r, orig.g * tint.Value.g, orig.b * tint.Value.b, orig.a));
-                    }
-            }
+            if (!prefab) return;
+            foreach (var r in prefab.GetComponentsInChildren<Renderer>(true))
+                foreach (var m in r.sharedMaterials)
+                {
+                    if (!m || TintedOriginals.ContainsKey(m)) continue;
+                    string prop = m.HasProperty("_BaseColor") ? "_BaseColor" : m.HasProperty("_Color") ? "_Color" : null;
+                    if (prop == null) continue;
+                    Color orig = m.GetColor(prop);
+                    TintedOriginals[m] = (prop, orig);
+                    m.SetColor(prop, new Color(orig.r * tint.r, orig.g * tint.g, orig.b * tint.b, orig.a));
+                }
         }
 
         internal static void RestoreDetailTints()
@@ -257,16 +263,21 @@ namespace UintahAndWestern
                 var protos = terrainData.detailPrototypes;
                 var keptIdx = new List<int>();
                 var keptProtos = new List<DetailPrototype>();
+                Desert.RestoreDetailTints();
                 for (int i = 0; i < __result.DetailIndices.Length && i < protos.Length; i++)
                 {
                     var detail = __instance.details[__result.DetailIndices[i]];
-                    if (!Desert.KeepDetail(detail.prefab, cfg)) continue;
+                    var rule = Desert.RuleFor(detail.prefab, cfg);
+                    if (rule == null) continue;
+                    var proto = protos[i];
+                    proto.minWidth *= rule.Scale; proto.maxWidth *= rule.Scale;
+                    proto.minHeight *= rule.Scale; proto.maxHeight *= rule.Scale;
+                    if (rule.Tint.HasValue) Desert.TintPrefab(detail.prefab, rule.Tint.Value);
                     keptIdx.Add(__result.DetailIndices[i]);
-                    keptProtos.Add(protos[i]);
+                    keptProtos.Add(proto);
                 }
                 terrainData.detailPrototypes = keptProtos.ToArray();
                 __result = new MapProfile.PrototypeMapping(__result.TreeIndices, keptIdx.ToArray());
-                Desert.ApplyDetailTints(keptIdx.Select(i => __instance.details[i].prefab), cfg.DetailTint);
             }
             catch (Exception ex)
             {
