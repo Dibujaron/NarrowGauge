@@ -108,6 +108,8 @@ Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/
 
 ## Naming: distinct locos (2026-12-06)
 
+The conversions will ship as their own mod, **Narrow Gauge Conversions** (`dibujaron/narrow-gauge-conversions`, depending on the base `dibujaron/narrow-gauge`), with converted cars alongside the locos. Mod identifiers are hyphenated.
+
 Each conversion becomes its own loco, with its own definition and identifier, rather than replacing the stock one. Class names insert an **n** after the wheel-arrangement letter, following the modellers' convention (On30, HOn3):
 
 | Stock | Narrow | Notes |
