@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<RrInstallDir>D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
+		<ModOutputDir>C:\Users\YOU\Documents\Railroader\ModDev\NarrowGauge</ModOutputDir>
+	</PropertyGroup>
+</Project>

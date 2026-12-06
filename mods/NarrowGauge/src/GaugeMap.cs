@@ -1,0 +1,183 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using Track;
+
+namespace NarrowGauge
+{
+    /// <summary>
+    /// The gauge of every segment on the loaded map: a map-wide default plus per-segment overrides.
+    ///
+    /// Stored as a top-level section of the map's Map.json, which the game keeps intact through loading,
+    /// layer composition and the map editor's save (MapDTO has [JsonExtensionData]):
+    ///
+    ///   "narrowGauge": {
+    ///     "default": "3ft",
+    ///     "segments": { "S1a2b3c": "standard" }
+    ///   }
+    ///
+    /// Track only changes in the map editor, so this is map data: every multiplayer client loads the same
+    /// file, and nothing needs to go into saves or over the network.
+    /// </summary>
+    internal static class GaugeMap
+    {
+        internal const string SectionName = "narrowGauge";
+
+        private static readonly object Lock = new object();
+        private static float _defaultInside = Track.Gauge.Standard.Inside;
+        private static readonly Dictionary<string, float> Overrides = new Dictionary<string, float>(StringComparer.Ordinal);
+
+        internal static float DefaultInside
+        {
+            get { lock (Lock) return _defaultInside; }
+        }
+
+        /// <summary>True once any non-standard gauge is in play, so standard-only maps skip all lookups.</summary>
+        internal static bool AnyNonStandard { get; private set; }
+
+        internal static float InsideOf(TrackSegment segment)
+        {
+            if (segment == null) return Track.Gauge.Standard.Inside;
+            lock (Lock)
+            {
+                return Overrides.TryGetValue(segment.id, out float inside) ? inside : _defaultInside;
+            }
+        }
+
+        internal static Gauge Of(TrackSegment segment)
+        {
+            if (!AnyNonStandard) return Track.Gauge.Standard;
+            return Gauges.WithInside(InsideOf(segment));
+        }
+
+        /// <summary>The gauge at a node: that of its first connected segment.</summary>
+        internal static Gauge OfNode(TrackNode node)
+        {
+            if (!AnyNonStandard || node == null) return Track.Gauge.Standard;
+            Graph graph = Graph.Shared;
+            if (graph == null) return Gauges.WithInside(DefaultInside);
+            IReadOnlyList<TrackSegment> segments = graph.SegmentsConnectedTo(node);
+            return segments != null && segments.Count > 0 ? Of(segments[0]) : Gauges.WithInside(DefaultInside);
+        }
+
+        internal static bool HasOverride(string segmentId)
+        {
+            lock (Lock) return Overrides.ContainsKey(segmentId);
+        }
+
+        /// <summary>Sets a segment's gauge. Null, or the map default, removes its override.</summary>
+        internal static void Set(string segmentId, float? inside)
+        {
+            lock (Lock)
+            {
+                if (inside == null || Math.Abs(inside.Value - _defaultInside) < 0.0005f)
+                    Overrides.Remove(segmentId);
+                else
+                    Overrides[segmentId] = inside.Value;
+                RecomputeAnyNonStandard();
+            }
+        }
+
+        /// <summary>The override for a segment, if it has one.</summary>
+        internal static float? GetOverride(string segmentId)
+        {
+            lock (Lock) return Overrides.TryGetValue(segmentId, out float v) ? v : (float?)null;
+        }
+
+        /// <summary>
+        /// Changes the map default. Every segment without an override follows it; overrides equal to the new
+        /// default are dropped.
+        /// </summary>
+        internal static void SetDefault(float inside)
+        {
+            lock (Lock)
+            {
+                _defaultInside = inside;
+                foreach (string id in Overrides.Where(kv => Math.Abs(kv.Value - inside) < 0.0005f).Select(kv => kv.Key).ToList())
+                    Overrides.Remove(id);
+                RecomputeAnyNonStandard();
+            }
+        }
+
+        /// <summary>Like <see cref="SetDefault"/> but leaves overrides alone; used by undo.</summary>
+        internal static void RestoreDefault(float inside, Dictionary<string, float> overrides)
+        {
+            lock (Lock)
+            {
+                _defaultInside = inside;
+                Overrides.Clear();
+                foreach (var kv in overrides) Overrides[kv.Key] = kv.Value;
+                RecomputeAnyNonStandard();
+            }
+        }
+
+        internal static Dictionary<string, float> SnapshotOverrides()
+        {
+            lock (Lock) return new Dictionary<string, float>(Overrides, StringComparer.Ordinal);
+        }
+
+        private static void RecomputeAnyNonStandard()
+        {
+            AnyNonStandard = !Gauges.IsStandard(_defaultInside) || Overrides.Values.Any(v => !Gauges.IsStandard(v));
+        }
+
+        // ---- Map.json ----
+
+        internal static void LoadFrom(JToken section)
+        {
+            lock (Lock)
+            {
+                _defaultInside = Track.Gauge.Standard.Inside;
+                Overrides.Clear();
+                int bad = 0;
+                if (section is JObject obj)
+                {
+                    string def = obj.Value<string>("default");
+                    if (def != null)
+                    {
+                        if (Gauges.TryParse(def, out float d)) _defaultInside = d;
+                        else Loader.LogError($"Map.json {SectionName}.default: unknown gauge '{def}'; using standard");
+                    }
+                    if (obj["segments"] is JObject segs)
+                    {
+                        foreach (JProperty p in segs.Properties())
+                        {
+                            if (p.Value.Type == JTokenType.Null) continue;
+                            if (Gauges.TryParse(p.Value.ToString(), out float g))
+                            {
+                                if (Math.Abs(g - _defaultInside) >= 0.0005f) Overrides[p.Name] = g;
+                            }
+                            else bad++;
+                        }
+                    }
+                }
+                RecomputeAnyNonStandard();
+                Loader.Log($"Map gauge: default {Gauges.Label(_defaultInside)}, {Overrides.Count} segment override(s)" +
+                           (bad > 0 ? $", {bad} unreadable" : ""));
+            }
+        }
+
+        /// <summary>
+        /// The section to write back into Map.json, or null if the map is all standard gauge with no overrides
+        /// (so maps that never use this mod stay byte-identical). Overrides for segments that no longer exist
+        /// are dropped.
+        /// </summary>
+        internal static JObject ToJson(Graph graph)
+        {
+            lock (Lock)
+            {
+                var segs = new JObject();
+                foreach (var kv in Overrides.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+                {
+                    if (graph != null && graph.GetSegment(kv.Key) == null) continue;
+                    segs[kv.Key] = Gauges.Format(kv.Value);
+                }
+                if (Gauges.IsStandard(_defaultInside) && segs.Count == 0) return null;
+                var obj = new JObject { ["default"] = Gauges.Format(_defaultInside) };
+                if (segs.Count > 0) obj["segments"] = segs;
+                return obj;
+            }
+        }
+    }
+}

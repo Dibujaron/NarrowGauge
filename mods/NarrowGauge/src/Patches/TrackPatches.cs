@@ -1,0 +1,162 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using Game.MapEditor;
+using HarmonyLib;
+using Newtonsoft.Json.Linq;
+using Track;
+using Track.Data;
+using Track.Serialization;
+using UnityEngine;
+
+namespace NarrowGauge.Patches
+{
+    /// <summary>Rewrites Gauge.Standard reads in the track builders to GaugeScope.Current.</summary>
+    [HarmonyPatch]
+    internal static class StandardGaugeTranspiler
+    {
+        private static readonly FieldInfo Standard = AccessTools.Field(typeof(Gauge), nameof(Gauge.Standard));
+
+        static IEnumerable<MethodBase> TargetMethods()
+        {
+            var types = new[] { typeof(TrackObjectBuilder), typeof(SwitchGeometry), typeof(DiamondGeometry) };
+            foreach (var t in types)
+            foreach (var m in AccessTools.GetDeclaredMethods(t))
+            {
+                // Junction tie scale is relative to the standard tie prefab; leave it standard.
+                if (m.Name == "CreateJunctionTies" || m.IsAbstract || m.GetMethodBody() == null) continue;
+                bool uses;
+                try { uses = PatchProcessor.GetOriginalInstructions(m).Any(ci => Equals(ci.operand, Standard)); }
+                catch { continue; }
+                if (uses) yield return m;
+            }
+        }
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
+        {
+            bool tieScaleDone = original.Name != "CreateTies";
+            var one = AccessTools.PropertyGetter(typeof(Vector3), nameof(Vector3.one));
+            foreach (var ci in instructions)
+            {
+                if (Equals(ci.operand, Standard))
+                {
+                    if (ci.opcode == OpCodes.Ldsfld) { ci.opcode = OpCodes.Call; ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.Current)); }
+                    else if (ci.opcode == OpCodes.Ldsflda) { ci.opcode = OpCodes.Call; ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.CurrentRef)); }
+                }
+                else if (!tieScaleDone && ci.Calls(one))
+                {
+                    // First Vector3.one in CreateTies is the tie instance scale (tie plates come later).
+                    ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.TieScale));
+                    tieScaleDone = true;
+                }
+                yield return ci;
+            }
+        }
+    }
+
+    // ---- Entry points: push the gauge of what is being built ----
+
+    [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateSegmentObject))]
+    internal static class SegmentObjectScope
+    {
+        static void Prefix(SegmentProxy proxy) => GaugeScope.Push(GaugeMap.Of(proxy.Segment));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.RefreshSegmentModel))]
+    internal static class SegmentRefreshScope
+    {
+        static void Prefix(SegmentProxy proxy) => GaugeScope.Push(GaugeMap.Of(proxy.Segment));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateSwitchObject))]
+    internal static class SwitchObjectScope
+    {
+        static void Prefix(TrackNode node) => GaugeScope.Push(GaugeMap.OfNode(node));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateBumperObject))]
+    internal static class BumperObjectScope
+    {
+        static void Prefix(TrackNode node) => GaugeScope.Push(GaugeMap.OfNode(node));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch(typeof(SwitchGeometry), nameof(SwitchGeometry.Calculate))]
+    internal static class SwitchCalculateScope
+    {
+        static void Prefix(SegmentProxy a) => GaugeScope.Push(GaugeMap.Of(a.Segment));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch]
+    internal static class SwitchMeasureScope
+    {
+        static IEnumerable<MethodBase> TargetMethods() => new MethodBase[]
+        {
+            AccessTools.Method(typeof(SwitchGeometry), nameof(SwitchGeometry.MeasureLegZones)),
+            AccessTools.Method(typeof(SwitchGeometry), nameof(SwitchGeometry.MeasureRailApproach)),
+            AccessTools.Method(typeof(SwitchGeometry), nameof(SwitchGeometry.Validate)),
+        };
+        static void Prefix(object[] __args) =>
+            GaugeScope.Push(GaugeMap.Of(__args.OfType<TrackSegment>().FirstOrDefault()));
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    /// <summary>Diamonds: same-gauge only. The geometry is a struct, so remember its gauge by centre.</summary>
+    [HarmonyPatch(typeof(DiamondGeometry), nameof(DiamondGeometry.Calculate))]
+    internal static class DiamondCalculateScope
+    {
+        internal static readonly Dictionary<Vector3, Gauge> ByCentre = new Dictionary<Vector3, Gauge>();
+        static void Prefix(List<SegmentProxy> trackASegments) =>
+            GaugeScope.Push(GaugeMap.Of(trackASegments.Count > 0 ? trackASegments[0].Segment : null));
+        static void Postfix(DiamondGeometry __result) { lock (ByCentre) ByCentre[__result.center] = GaugeScope.Current(); }
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateDiamondObject))]
+    internal static class DiamondObjectScope
+    {
+        static void Prefix(DiamondGeometry geometry)
+        {
+            Gauge g;
+            lock (DiamondCalculateScope.ByCentre)
+                if (!DiamondCalculateScope.ByCentre.TryGetValue(geometry.center, out g)) g = Gauge.Standard;
+            GaugeScope.Push(g);
+        }
+        static void Finalizer() => GaugeScope.Pop();
+    }
+
+    // ---- Map.json ----
+
+    [HarmonyPatch(typeof(MapSerializer), nameof(MapSerializer.Deserialize))]
+    internal static class LoadGaugeSection
+    {
+        internal static readonly AccessTools.FieldRef<MapDTO, IDictionary<string, JToken>> Extra =
+            AccessTools.FieldRefAccess<MapDTO, IDictionary<string, JToken>>("_extraSections");
+
+        static void Prefix(MapDTO mapData)
+        {
+            JToken section = null;
+            Extra(mapData)?.TryGetValue(GaugeMap.SectionName, out section);
+            GaugeMap.LoadFrom(section);
+        }
+    }
+
+    [HarmonyPatch(typeof(MapEditor), nameof(MapEditor.Save))]
+    internal static class SaveGaugeSection
+    {
+        static void Prefix(MapEditor __instance)
+        {
+            MapDTO dto = __instance.BaseMapData;
+            var extra = LoadGaugeSection.Extra(dto);
+            if (extra == null) LoadGaugeSection.Extra(dto) = extra = new Dictionary<string, JToken>();
+            JObject json = GaugeMap.ToJson(__instance.GraphEditor.Graph);
+            if (json == null) extra.Remove(GaugeMap.SectionName);
+            else extra[GaugeMap.SectionName] = json;
+        }
+    }
+}
