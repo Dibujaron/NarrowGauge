@@ -78,6 +78,33 @@ namespace WheelNarrowing
             Buffer.BlockCopy(xb, 0, b, o, 4);
         }
 
+        public Vector2 GetUV0(int v)
+        {
+            if (!Source.HasVertexAttribute(VertexAttribute.TexCoord0)) return Vector2.zero;
+            int stream = Source.GetVertexAttributeStream(VertexAttribute.TexCoord0);
+            int o = v * Strides[stream] + Source.GetVertexAttributeOffset(VertexAttribute.TexCoord0);
+            byte[] b = VertexStreams[stream];
+            switch (Source.GetVertexAttributeFormat(VertexAttribute.TexCoord0))
+            {
+                case VertexAttributeFormat.Float32:
+                    return new Vector2(BitConverter.ToSingle(b, o), BitConverter.ToSingle(b, o + 4));
+                case VertexAttributeFormat.Float16:
+                    return new Vector2(Mathf.HalfToFloat(BitConverter.ToUInt16(b, o)), Mathf.HalfToFloat(BitConverter.ToUInt16(b, o + 2)));
+                case VertexAttributeFormat.UNorm16:
+                    return new Vector2(BitConverter.ToUInt16(b, o) / 65535f, BitConverter.ToUInt16(b, o + 2) / 65535f);
+                default:
+                    throw new NotSupportedException($"{Source.name}: UV0 format {Source.GetVertexAttributeFormat(VertexAttribute.TexCoord0)}");
+            }
+        }
+
+        /// Index of the first submesh whose vertex range contains v (-1 if none).
+        public int SubMeshOfVertex(int v)
+        {
+            for (int i = 0; i < SubMeshes.Length; i++)
+                if (v >= SubMeshes[i].firstVertex && v < SubMeshes[i].firstVertex + SubMeshes[i].vertexCount) return i;
+            return -1;
+        }
+
         /// Triangle vertex indices (absolute, base vertex applied) for all triangle submeshes.
         public int[] GetTriangles()
         {

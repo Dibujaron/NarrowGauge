@@ -5,8 +5,8 @@ using UnityEngine;
 namespace WheelNarrowing
 {
     /// Outside-frame conversion of driver wheelsets (see docs/kitbash-anatomy.md):
-    /// tyre and wheel centre move inward to 3 ft gauge; counterweight and crank pin stay outboard,
-    /// clamped to the old wheel's outer face; the axle is shortened.
+    /// tyre and wheel centre move inward to 3 ft gauge; counterweight and crank pin stay outboard
+    /// (compressed only where they intrude on frame space); the axle is shortened.
     internal static class WheelsetNarrower
     {
         private const float StandardGauge = 1.435f;
@@ -17,27 +17,28 @@ namespace WheelNarrowing
         // Wheelset meshes on the G-24 (all LODs). Prototype-specific.
         private static readonly string[] WheelsetPrefixes = { "Driversnstuff_03_", "Driversnstuff_04_", "Driversnstuff_05_" };
 
-        private static readonly Dictionary<Mesh, Mesh> Cache = new Dictionary<Mesh, Mesh>();
+        private static readonly Dictionary<Mesh, NarrowResult> Cache = new Dictionary<Mesh, NarrowResult>();
 
         public static void Apply(Transform body, string carIdentifier)
         {
             int replaced = 0;
+            var lod0 = new List<(MeshFilter, NarrowResult)>();
             foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
             {
                 Mesh src = mf.sharedMesh;
                 if (src == null || !IsWheelset(src.name)) continue;
-                if (!Cache.TryGetValue(src, out Mesh narrowed))
+                if (!Cache.TryGetValue(src, out NarrowResult res))
                 {
-                    narrowed = Narrow(src);
-                    Cache[src] = narrowed;
+                    res = Narrow(src);
+                    Cache[src] = res;
                 }
-                if (narrowed != null)
-                {
-                    mf.sharedMesh = narrowed;
-                    replaced++;
-                }
+                if (res == null) continue;
+                mf.sharedMesh = res.Mesh;
+                replaced++;
+                if (src.name.EndsWith("_LOD0", StringComparison.Ordinal)) lod0.Add((mf, res));
             }
             Loader.Log($"{carIdentifier}: replaced {replaced} wheelset meshes");
+            OutsideFrameBuilder.Build(body, lod0);
         }
 
         private static bool IsWheelset(string name)
@@ -47,7 +48,7 @@ namespace WheelNarrowing
             return false;
         }
 
-        private static Mesh Narrow(Mesh src)
+        private static NarrowResult Narrow(Mesh src)
         {
             try
             {
@@ -130,13 +131,46 @@ namespace WheelNarrowing
                 }
 
                 Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moved {moved}, outboard {outboard}, axle {axle}, fixed {fixedCount}; wheel inner {wheelInner:F3}, new outer face {newOuterFace:F3}, outboard limit {outboardLimit:F3}");
-                return raw.ToMesh(src.name + "_narrow");
+                // Data for the generated outside frame and cranks.
+                var res = new NarrowResult
+                {
+                    Mesh = raw.ToMesh(src.name + "_narrow"),
+                    NewOuterFace = newOuterFace,
+                    OutboardLimit = outboardLimit,
+                    RMax = rMax,
+                };
+                // Crank pin: the outboard island reaching furthest out. Counterweight: the other outboard island with the largest radius.
+                int pin = -1, cw = -1, axleIsland = -1;
+                foreach (var kv in stats)
+                {
+                    Kind k = kind[kv.Key];
+                    if (k == Kind.Axle && axleIsland < 0) axleIsland = kv.Key;
+                    if (k != Kind.Outboard || kv.Value.XMax < 0) continue; // right side only
+                    if (pin < 0 || kv.Value.AbsXMax > stats[pin].AbsXMax) pin = kv.Key;
+                }
+                foreach (var kv in stats)
+                    if (kind[kv.Key] == Kind.Outboard && kv.Value.XMax > 0 && kv.Key != pin && (cw < 0 || kv.Value.RMax > stats[cw].RMax)) cw = kv.Key;
+                res.CrankRadius = pin >= 0 ? stats[pin].RMax + 0.03f : 0.4f * rMax;
+                int paintVert = FirstVertexOf(island, cw >= 0 ? cw : pin);
+                int steelVert = FirstVertexOf(island, axleIsland);
+                if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
+                if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
+                else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
+                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
+                return res;
             }
             catch (Exception ex)
             {
                 Loader.LogError($"{src.name}: could not narrow: {ex}");
                 return null;
             }
+        }
+
+        private static int FirstVertexOf(int[] island, int root)
+        {
+            if (root < 0) return -1;
+            for (int i = 0; i < island.Length; i++) if (island[i] == root) return i;
+            return -1;
         }
 
         private enum Kind { Moves, Outboard, Axle, Fixed }

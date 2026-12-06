@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace WheelNarrowing
+{
+    /// Builds simple generated geometry (boxes, cylinders along X) into one mesh with up to two submeshes.
+    /// Every vertex in a submesh gets the same UV, so the part takes a single colour from the source
+    /// material's texture atlas (e.g. a spot of black paint or bare steel on the wheelset).
+    internal sealed class PartBuilder
+    {
+        private readonly List<Vector3> _v = new List<Vector3>();
+        private readonly List<Vector3> _n = new List<Vector3>();
+        private readonly List<Vector2> _uv = new List<Vector2>();
+        private readonly List<int>[] _tris = { new List<int>(), new List<int>() };
+        private readonly Vector2[] _subUv;
+
+        public PartBuilder(Vector2 uv0, Vector2 uv1) { _subUv = new[] { uv0, uv1 }; }
+
+        private int Vert(Vector3 p, Vector3 n, int sub)
+        {
+            _v.Add(p); _n.Add(n); _uv.Add(_subUv[sub]);
+            return _v.Count - 1;
+        }
+
+        private void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 n, int sub)
+        {
+            // a-b-c-d must be clockwise when viewed from the side n points to (Unity front faces are clockwise)
+            int i = Vert(a, n, sub), j = Vert(b, n, sub), k = Vert(c, n, sub), l = Vert(d, n, sub);
+            var t = _tris[sub];
+            t.Add(i); t.Add(j); t.Add(k);
+            t.Add(i); t.Add(k); t.Add(l);
+        }
+
+        public void AddBox(Vector3 min, Vector3 max, int sub)
+        {
+            Vector3 p000 = new Vector3(min.x, min.y, min.z), p100 = new Vector3(max.x, min.y, min.z),
+                    p010 = new Vector3(min.x, max.y, min.z), p110 = new Vector3(max.x, max.y, min.z),
+                    p001 = new Vector3(min.x, min.y, max.z), p101 = new Vector3(max.x, min.y, max.z),
+                    p011 = new Vector3(min.x, max.y, max.z), p111 = new Vector3(max.x, max.y, max.z);
+            Quad(p000, p010, p110, p100, Vector3.back, sub);
+            Quad(p101, p111, p011, p001, Vector3.forward, sub);
+            Quad(p001, p011, p010, p000, Vector3.left, sub);
+            Quad(p100, p110, p111, p101, Vector3.right, sub);
+            Quad(p010, p011, p111, p110, Vector3.up, sub);
+            Quad(p001, p000, p100, p101, Vector3.down, sub);
+        }
+
+        /// Cylinder along X from x0 to x1, axis through (y, z), with end caps.
+        public void AddCylinderX(float x0, float x1, float y, float z, float radius, int sub, int segments = 32)
+        {
+            var t = _tris[sub];
+            for (int s = 0; s < segments; s++)
+            {
+                float a0 = 2 * Mathf.PI * s / segments, a1 = 2 * Mathf.PI * (s + 1) / segments;
+                Vector3 d0 = new Vector3(0, Mathf.Cos(a0), Mathf.Sin(a0)), d1 = new Vector3(0, Mathf.Cos(a1), Mathf.Sin(a1));
+                Vector3 c = new Vector3(0, y, z);
+                Vector3 a = c + d0 * radius + Vector3.right * x0, b = c + d1 * radius + Vector3.right * x0;
+                Vector3 e = c + d1 * radius + Vector3.right * x1, f = c + d0 * radius + Vector3.right * x1;
+                // side
+                int i0 = Vert(a, d0, sub), i1 = Vert(b, d1, sub), i2 = Vert(e, d1, sub), i3 = Vert(f, d0, sub);
+                t.Add(i0); t.Add(i1); t.Add(i2);
+                t.Add(i0); t.Add(i2); t.Add(i3);
+                // caps
+                int c0 = Vert(c + Vector3.right * x0, Vector3.left, sub), ca = Vert(a, Vector3.left, sub), cb = Vert(b, Vector3.left, sub);
+                t.Add(c0); t.Add(cb); t.Add(ca);
+                int c1 = Vert(c + Vector3.right * x1, Vector3.right, sub), cf = Vert(f, Vector3.right, sub), ce = Vert(e, Vector3.right, sub);
+                t.Add(c1); t.Add(cf); t.Add(ce);
+            }
+        }
+
+        public Mesh ToMesh(string name)
+        {
+            var m = new Mesh { name = name, indexFormat = _v.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            m.SetVertices(_v);
+            m.SetNormals(_n);
+            m.SetUVs(0, _uv);
+            m.subMeshCount = 2;
+            m.SetTriangles(_tris[0], 0);
+            m.SetTriangles(_tris[1], 1);
+            m.RecalculateBounds();
+            m.RecalculateTangents();
+            return m;
+        }
+    }
+}

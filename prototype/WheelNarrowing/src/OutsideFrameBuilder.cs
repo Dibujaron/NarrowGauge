@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace WheelNarrowing
+{
+    /// Generates the outside frame (one bar per side with a journal box at each driving axle) and the
+    /// cranks (a disc on each axle end, turning with the wheel, joining the counterweight and crank pin).
+    internal static class OutsideFrameBuilder
+    {
+        private const string PartName = "NarrowGauge_Generated";
+        private const float CrankThickness = 0.035f;
+        private const float JournalRadius = 0.085f;
+
+        public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels)
+        {
+            if (wheels.Count == 0) return;
+
+            // Cranks: children of each wheelset's LOD0 transform, so they rotate with the wheel.
+            foreach (var (mf, res) in wheels)
+            {
+                var pb = new PartBuilder(res.PaintUV, res.SteelUV);
+                foreach (float side in new[] { -1f, 1f })
+                {
+                    AddCylinder(pb, side, res.NewOuterFace - 0.01f, res.OutboardLimit + 0.01f, 0f, 0f, JournalRadius, 1);
+                    AddCylinder(pb, side, res.OutboardLimit, res.OutboardLimit + CrankThickness, 0f, 0f, res.CrankRadius, 0);
+                }
+                Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
+            }
+
+            // Frame: in body space, spanning all driving axles.
+            NarrowResult r0 = wheels[0].res;
+            float frameIn = r0.NewOuterFace + 0.012f, frameOut = r0.OutboardLimit - 0.006f;
+            float zMin = float.MaxValue, zMax = float.MinValue, ySum = 0f;
+            var axles = new List<Vector3>();
+            foreach (var (mf, _) in wheels)
+            {
+                Vector3 p = body.InverseTransformPoint(mf.transform.position);
+                axles.Add(p);
+                zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); ySum += p.y;
+            }
+            float y = ySum / wheels.Count;
+            float reach = 0.85f * r0.RMax;
+
+            var frame = new PartBuilder(r0.PaintUV, r0.SteelUV);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                // Main bar.
+                AddBox(frame, side, frameIn, frameOut, y - 0.10f, y + 0.24f, zMin - reach, zMax + reach);
+                // Journal boxes / pedestals at each axle, slightly proud of the bar.
+                foreach (Vector3 a in axles)
+                    AddBox(frame, side, frameIn - 0.006f, frameOut + 0.004f, a.y - 0.24f, a.y + 0.30f, a.z - 0.16f, a.z + 0.16f);
+            }
+            Attach(body, frame.ToMesh("NarrowGauge_OutsideFrame"), wheels[0].mf, r0);
+
+            Loader.Log($"Built outside frame: {axles.Count} axles, z [{zMin:F2},{zMax:F2}], axle y {y:F2}, frame |x| [{frameIn:F3},{frameOut:F3}]");
+        }
+
+        private static void AddCylinder(PartBuilder pb, float side, float absX0, float absX1, float y, float z, float radius, int sub)
+        {
+            if (side > 0) pb.AddCylinderX(absX0, absX1, y, z, radius, sub);
+            else pb.AddCylinderX(-absX1, -absX0, y, z, radius, sub);
+        }
+
+        private static void AddBox(PartBuilder pb, float side, float absX0, float absX1, float y0, float y1, float z0, float z1)
+        {
+            float x0 = side > 0 ? absX0 : -absX1, x1 = side > 0 ? absX1 : -absX0;
+            pb.AddBox(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1), 0);
+        }
+
+        /// Adds a renderer for the generated mesh under `parent`, borrowing materials, layer and
+        /// rendering settings from the wheelset renderer.
+        private static void Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res)
+        {
+            var go = new GameObject(PartName);
+            go.layer = source.gameObject.layer;
+            go.transform.SetParent(parent, worldPositionStays: false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            var srcRenderer = source.GetComponent<MeshRenderer>();
+            if (srcRenderer != null)
+            {
+                Material[] mats = srcRenderer.sharedMaterials;
+                Material Pick(int i) => mats.Length == 0 ? null : mats[Mathf.Clamp(i, 0, mats.Length - 1)];
+                mr.sharedMaterials = new[] { Pick(res.PaintSub), Pick(res.SteelSub) };
+                mr.shadowCastingMode = srcRenderer.shadowCastingMode;
+                mr.receiveShadows = srcRenderer.receiveShadows;
+                mr.renderingLayerMask = srcRenderer.renderingLayerMask;
+                mr.lightProbeUsage = srcRenderer.lightProbeUsage;
+                mr.reflectionProbeUsage = srcRenderer.reflectionProbeUsage;
+            }
+        }
+    }
+}
