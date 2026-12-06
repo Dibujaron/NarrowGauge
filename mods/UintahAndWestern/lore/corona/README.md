@@ -41,7 +41,7 @@ Across the basin the two lines are nearly the same: this part of the route only 
 
 ## Open questions
 
-- ~~3% or 4% approach~~: **3%** (author, 2026-12-06), for the whole main line. The climbs still need locating at 3%.
+- 3% or 4% approach (they share the same tangent into town, so the yard doesn't depend on it).
 - Run `locate.py` over the whole main line and the branches. It is local (pattern search), so in the canyons it needs a sensible starting line, such as the historic road.
 - Timber branch: left off this plan.
 - Track centres are 4.5 m (standard gauge, for now); tighten for 3 ft when the base mod exists.

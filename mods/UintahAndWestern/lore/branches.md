@@ -8,11 +8,11 @@ Map: [basin-branches.jpg](terrain-survey/basin-branches.jpg). Whole system for G
 
 ## The lines
 
-All are sketch routes at a 4% limit (the main line was later fixed at 3%; branches may stay steeper).
+All are sketch routes at the same 4% / curvature limits as the main line.
 
 | Line | Route | Length | Profile | Era (fiction) | Traffic |
 |---|---|---|---|---|---|
-| **Main line** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | ~125 km | Two summits, 3% | 1888–89 | Everything |
+| **Main line** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
 | **Vernal line** | Myton – **Fort Duchesne** (21 km) – **Vernal** (58) | 58 km | Rolling, short pitches to 4% over the benches between rivers | ~1897–1900 | The ore trains' route to the main line. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. Effectively a **second main line**. |
 | **Copper branch** | Vernal – up the Uinta front – **Dyer** | 65 km | **Climbs about 1,370 m** to about 2,990 m. Heavy work at km 21–37 | ~1902–04 | **Copper ore** down; coal, timber and mine supplies up. The road's money-maker. |
 | **Duchesne branch** | Myton – Bridgeland – **Duchesne** | 31 km | Easy river grade up the Duchesne, max 1.2% | ~1906 | Farm produce, stock, the county seat after 1914. |
@@ -66,7 +66,7 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 1. **Main line Wellington – Myton**, with the Wellington smelter and transload dock, and Myton yard.
 2. **Vernal line**, then the **copper branch**: the reason the road exists.
 3. **Duchesne and Roosevelt branches**: short and easy, and they give Myton something to switch.
-4. Option: the timber branch.
+4. Options: timber branch, the 3% main-line relocation.
 
 ## Open
 

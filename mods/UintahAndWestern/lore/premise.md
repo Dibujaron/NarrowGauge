@@ -14,7 +14,7 @@ The railroad is the **Uintah & Western** (U&W), decided 2026-12-06; see [`naming
 
 In 1888 the Rio Grande's Utah company chartered a separate 3 ft railroad to the Uinta Basin. The road followed the Army's Nine Mile wagon road: Soldier Creek, Nine Mile Canyon, Gate Canyon, Wells Draw. It had its own name and officers, but the Rio Grande held its stock and named its managers. Rails reached the Duchesne River at the Bridge (later Myton) in 1889.
 
-In 1890 the parent converted its Utah main line to standard gauge. Converting the new canyon line would have meant rebuilding both mountain climbs, so it stayed 3 ft: a **narrow-gauge vassal** of a standard-gauge parent, with a break of gauge at Wellington.
+In 1890 the parent converted its Utah main line to standard gauge. Converting the new canyon line would have meant rebuilding both 4% climbs, so it stayed 3 ft: a **narrow-gauge vassal** of a standard-gauge parent, with a break of gauge at Wellington.
 
 The road then pushed east to Vernal and up the Uinta front to the **Dyer copper district**, which the railroad turned from a wagon-haul prospect into a big, long-lived mine. Copper ore went out to the parent's standard-gauge cars at Wellington, and Carbon County coal came back. Those were two long hauls for the parent, both originating on its own rails, so the Rio Grande had every reason to keep the road and none to sell it. From 1905, with the reservation open, the road was also the basin's railroad.
 
@@ -82,7 +82,7 @@ The mine branch is a **fourth mountain district**. It climbs about 1,370 m from 
    - **It paid the bills as it was.**
    - **The break of gauge costs little.** Its biggest traffic, copper ore, never changes gauge at all: it is smelted at the break. Coal goes cheaply across the transload dock, unlike merchandise, which has to be handled piece by piece.
 
-The Rio Grande's own first Soldier Summit line had a 4% grade, replaced in 1891 by a new alignment with the Gilluly Loops **(real)**. The road was located at 3% from the start, buying the easier grade with loops and ledges at the two hard spots.
+The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new alignment with the Gilluly Loops **(real)**. The road's own 4% grades were standard practice when it was built, and its later 3% relocation follows the same pattern.
 
 ## Timeline
 
@@ -92,7 +92,7 @@ The Rio Grande's own first Soldier Summit line had a 4% grade, replaced in 1891 
 | 1886 | Fort Duchesne established. The 9th Cavalry builds the Nine Mile Road from Price **(real)**. |
 | 1887 | Copper found in the eastern Uintas north of Vernal: the Dyer mines **(real)**. |
 | 1888 | The Denver & Rio Grande Western Railway (Utah, 3 ft) charters the road as a subsidiary and surveys it along the Army road. |
-| 1888–89 | Construction. 3% grades up Soldier Creek and the Gate Canyon wall, with development in upper Soldier Creek and the Gate Canyon horseshoe. Rails reach the Bridge (later Myton) in 1889. |
+| 1888–89 | Construction. 4% grades up Soldier Creek and the Gate Canyon wall, with the Gate Canyon horseshoe. Rails reach the Bridge (later Myton) in 1889. |
 | 1889 | The parent is reorganised as the **Rio Grande Western** **(real)**. The road's stock goes with it. |
 | 1890 | The RGW standard-gauges its main line **(real)**. The road stays 3 ft, and the Wellington transload dock is built. Its first power is surplus Rio Grande 3 ft engines left over from the conversion. |
 | 1890s | Modest years: army and agency freight, wool, stock. The Dyer mines start shipping in 1897 **(real)**, by wagon to the railhead. |
@@ -106,6 +106,7 @@ The Rio Grande's own first Soldier Summit line had a 4% grade, replaced in 1891 
 | 1912 | Army leaves Fort Duchesne, and the Indian agency moves there from Whiterocks **(real)**. |
 | 1914 | Duchesne County created. Roosevelt, Myton and Duchesne fight over the county seat, and Duchesne wins **(real)**. The road stays at Myton. |
 | ~1916–29 | **The rebuild program** (see below). Copper prices during the First World War pay for it. |
+| 1920s | **The 3% line relocation** in upper Soldier Creek and at the top of Gate Canyon, to cut helper costs. In game, a bypass players can build. |
 | 1930s | Depression: copper prices collapse and the mine works part-time. Trucks on improved highways. The road survives on coal, farm traffic and the mine's slow years. |
 | later | Open. Copper recovers in the 1940s; then oil, decline, abandonment, preservation, as in the MR&S's 1971 end and 1981 revival. Depends on the era the map represents. |
 
