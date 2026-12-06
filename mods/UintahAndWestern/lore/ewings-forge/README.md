@@ -1,0 +1,47 @@
+# Ewing's Forge (Myton): track plan
+
+A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron/uintah-and-western` test map, origin at Myton, 5.5 km square). Status: **proposal**, not yet laid in `Data/Map.json`.
+
+| File | What it is |
+|---|---|
+| [`plan-overview.jpg`](plan-overview.jpg) | The whole test map: main line, yard, branches, the Bridge, North Junction, on hillshade with 1 m contours |
+| [`plan-yard.jpg`](plan-yard.jpg) | Close-up of the yard, engine terminal, shops and town end |
+| [`line-diagram-ewings-forge.png`](line-diagram-ewings-forge.png) | Terminal schematic (straight-line track diagram) |
+| [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile |
+| `plan.py` → `plan.json` | The layout as code (track polylines in map metres). `render.py` and `linediagram.py` draw the pictures. Geometry helpers: `tools/trackgeom.py` |
+
+Regenerate from the mod folder: `python lore/ewings-forge/plan.py && python lore/ewings-forge/render.py && python lore/ewings-forge/linediagram.py`.
+
+## Why it's laid out this way
+
+- **The approach is surveyed, not sketched.** The last 18 km into town come from `terrain-survey/locate.py` (see below). The line comes off the last bench southwest of town in one descent, then runs a **1.9 km tangent** at bearing about 21° straight into town. That tangent is the obvious place for the yard: flat plain, falling only about 5 m over its length (about 0.5%, a little steep for a yard; ease it in the grading).
+- **Yard west, engine terminal and shops east.** Six classification tracks plus a passing / arrival-departure track, about 600 m clear, with ladders at both ends. It is switched from the town end (yard lead). The roundhouse (9 stalls), turntable, coal, water and sand, the **back shops (the rebuild program)** and the car shop sit about 75 m east of the main, clear of the yard.
+- **Town end.** The depot, freight house, house track and team track are at the north end, where the town grew up around the railroad after 1905.
+- **The Bridge.** The main crosses the Duchesne about 650 m north of the depot, where the river runs straight. The line was "the Bridge" before it was Myton.
+- **North Junction**, just over the river: the **Vernal line** (the ore route, effectively a second main) swings east, and the **Roosevelt–Whiterocks branch** goes north-northeast.
+- **Duchesne branch** leaves the south throat and runs west-northwest up the river plain (Duchesne lies upriver). It clears the toe of the bench southwest of town. The flour mill and elevator and the lumber and coal dealer are on it. Engines turn on the turntable, so there is no wye in town.
+- **Stockyard** at the south throat, east side, away from town.
+
+## The new survey: `terrain-survey/locate.py`
+
+The old routes (`align.py`) came from a grid search that only allowed track where the smoothed ground itself was under the ruling grade. Real railroads cut and fill, so those routes zig-zagged at every bench; the 3% line's detour southeast and back north through a butte was one example. `locate.py` locates a line the way a locating engineer does:
+
+- a smooth alignment (B-spline through movable control points);
+- the best grade line for that alignment, solved exactly, with **curve compensation** (0.035% per degree of curve);
+- a price on cut and fill (5 m roadbed, 1.5:1 slopes, trestle or tunnel beyond 15 m), on length and on curvature, with a hard minimum radius of 100 m.
+
+Results for the last 18 km into Myton ([`../terrain-survey/approach-located.jpg`](../terrain-survey/approach-located.jpg)):
+
+| | Length | Max grade | Curvature | Max cut / fill | Earthwork |
+|---|---|---|---|---|---|
+| 3% line | 18.1 km | 2.99% | 403° | 6 m / 8 m | ~125k m³ |
+| 4% line | 17.5 km | 3.99% | 228° | 5 m / 4 m | ~55k m³ |
+
+Across the basin the two lines are nearly the same: this part of the route only falls about 1.2% on average, so the ruling grade matters only on the short bench descents. Both have a 20–25 m adverse hump around km 11–12.5 that a wider search might avoid.
+
+## Open questions
+
+- 3% or 4% approach (they share the same tangent into town, so the yard doesn't depend on it).
+- Run `locate.py` over the whole main line and the branches. It is local (pattern search), so in the canyons it needs a sensible starting line, such as the historic road.
+- Timber branch: left off this plan.
+- Track centres are 4.5 m (standard gauge, for now); tighten for 3 ft when the base mod exists.
