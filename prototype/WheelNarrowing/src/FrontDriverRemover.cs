@@ -78,8 +78,8 @@ namespace WheelNarrowing
                 if (mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0 || (gear != null && mf.transform.IsChildOf(gear))) continue;
                 WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
                 if (lo.x < -1.05f || hi.x > 1.05f) continue;
-                if (hi.z < zoneLo.z || lo.z > zoneHi.z || lo.y > zoneHi.y) continue;
-                if (RemoveIslandsInZone(body, mf, zoneLo, zoneHi)) gapMeshes++;
+                if (hi.z < next.z || lo.z > front.z + rMax + 0.3f || lo.y > zoneHi.y) continue;
+                if (RemoveIslandsInZone(body, mf, zoneLo, zoneHi, next.z, front.y, front.z + rMax + 0.15f)) gapMeshes++;
             }
 
             Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap");
@@ -100,7 +100,16 @@ namespace WheelNarrowing
 
         private static readonly Dictionary<Mesh, Mesh> ZoneCache = new Dictionary<Mesh, Mesh>();
 
-        private static bool RemoveIslandsInZone(Transform body, MeshFilter mf, Vector3 zlo, Vector3 zhi)
+        private struct IslandBox
+        {
+            public Vector3 Min, Max, Lowest; public double SumZ; public int Count;
+        }
+
+        /// Removes islands that belong to the missing axle:
+        ///   A. lying entirely inside the gap (axle boxes, small hangers);
+        ///   B. pipes whose lowest point is at rail level in the gap (sand pipes);
+        ///   C. spring gear centred in the gap, confined between the next axle and the front of the gap.
+        private static bool RemoveIslandsInZone(Transform body, MeshFilter mf, Vector3 zlo, Vector3 zhi, float nextZ, float axleY, float pipeZMax)
         {
             Mesh src = mf.sharedMesh;
             if (!ZoneCache.TryGetValue(src, out Mesh result))
@@ -114,17 +123,35 @@ namespace WheelNarrowing
                     var local = new Vector3[n];
                     for (int i = 0; i < n; i++) local[i] = raw.GetPosition(i);
                     int[] island = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
-                    var outside = new HashSet<int>();
+                    var boxes = new Dictionary<int, IslandBox>();
                     for (int i = 0; i < n; i++)
                     {
                         Vector3 p = m.MultiplyPoint3x4(local[i]);
-                        if (p.x < zlo.x || p.x > zhi.x || p.y < zlo.y || p.y > zhi.y || p.z < zlo.z || p.z > zhi.z) outside.Add(island[i]);
+                        if (!boxes.TryGetValue(island[i], out IslandBox b))
+                            b = new IslandBox { Min = p, Max = p, Lowest = p };
+                        b.Min = Vector3.Min(b.Min, p); b.Max = Vector3.Max(b.Max, p);
+                        if (p.y < b.Lowest.y) b.Lowest = p;
+                        b.SumZ += p.z; b.Count++;
+                        boxes[island[i]] = b;
                     }
-                    int removed = raw.RemoveTriangles(v => !outside.Contains(island[v]));
+                    var remove = new HashSet<int>();
+                    int a = 0, bCount = 0, c = 0;
+                    foreach (var kv in boxes)
+                    {
+                        IslandBox b = kv.Value;
+                        if (b.Min.x < zlo.x || b.Max.x > zhi.x) continue;
+                        float cz = (float)(b.SumZ / b.Count);
+                        bool inside = b.Min.y >= zlo.y && b.Max.y <= zhi.y && b.Min.z >= zlo.z && b.Max.z <= zhi.z;
+                        bool pipe = b.Lowest.y < 0.3f && b.Lowest.z >= zlo.z && b.Lowest.z <= pipeZMax && b.Max.z - b.Min.z < 2f; // sand pipes end just ahead of the wheel
+                        bool spring = cz >= zlo.z + 0.15f && cz <= zhi.z && b.Min.z >= nextZ && b.Max.z <= zhi.z + 0.3f && b.Min.y < axleY + 0.2f && b.Max.y <= zhi.y;
+                        if (inside) a++; else if (pipe) bCount++; else if (spring) c++; else continue;
+                        remove.Add(kv.Key);
+                    }
+                    int removed = remove.Count == 0 ? 0 : raw.RemoveTriangles(v => remove.Contains(island[v]));
                     if (removed > 0)
                     {
                         result = raw.IndexCount == 0 ? Empty : raw.ToMesh(src.name + "_gap");
-                        Loader.Log($"  {src.name}: removed {removed} triangles of running gear in the gap");
+                        Loader.Log($"  {src.name}: removed {remove.Count} islands ({a} inside, {bCount} pipes, {c} spring gear), {removed} triangles");
                     }
                 }
                 catch (Exception ex) { Loader.LogError($"{src.name}: could not clear gap: {ex}"); }
