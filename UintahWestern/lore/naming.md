@@ -39,7 +39,7 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 
 | Real place | Role | Original-concept name |
 |---|---|---|
-| Wellington | Rio Grande interchange, ore dock, transfer | **Ewing's Forge** |
+| Wellington | Rio Grande interchange and transload dock | **Ewing's Forge** |
 | Myton | Hub: yard, shops, junction | **Corona** |
 | Gate Canyon / Nine Mile junction | Canyon-bottom station, helper base | **Dutch** |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |

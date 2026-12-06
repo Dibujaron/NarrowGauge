@@ -14,7 +14,7 @@ Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/op
 
 ## Short version
 
-A 3 ft line chartered in 1888 as a Rio Grande subsidiary, built along the Army's 1886 Nine Mile freight road from Wellington, Utah to the Uinta Basin. In 1890 the parent standard-gauged its main line, but the road stayed 3 ft: a narrow-gauge vassal with a break of gauge at Wellington. It reached the Dyer copper district in the Uintas north of Vernal and made the district pay. With copper ore going out and Carbon County coal coming in, it was too valuable for the Rio Grande ever to sell.
+A 3 ft line chartered in 1888 as a Rio Grande subsidiary, built along the Army's 1886 Nine Mile freight road from Wellington, Utah to the Uinta Basin. In 1890 the parent standard-gauged its main line, but the road stayed 3 ft: a narrow-gauge vassal with a break of gauge and a transload dock at Wellington. It reached the Dyer copper district in the Uintas north of Vernal and made the district pay. With copper ore going out and Carbon County coal coming in, it was too valuable for the Rio Grande ever to sell.
 
 The main line is 117 km over two summits: Soldier Creek at 2,275 m and Gate Canyon at 2,177 m, with Nine Mile Canyon between them. From Myton, lines fan out across the basin. The Vernal line leads to the copper branch, which climbs to about 2,990 m. The road's heavy power is second-hand standard-gauge locomotives rebuilt in its own shops as outside-frame 3 ft engines.
 

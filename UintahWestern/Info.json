@@ -1,5 +1,5 @@
 {
-    "identifier": "dibujaron/uintah-western",
+    "identifier": "dibujaron/uintah-and-western",
     "version": "0.0.1",
     "name": "Uintah & Western",
     "author": "dibujaron",
@@ -7,7 +7,7 @@
     "dependencies": {
         "required": [
             "rr/game >=0.6.3",
-            "dibujaron/narrowgauge"
+            "dibujaron/narrow-gauge"
         ]
     }
 }

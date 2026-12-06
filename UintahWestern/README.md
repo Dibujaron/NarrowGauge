@@ -10,13 +10,13 @@ This is one of the NarrowGauge project's mods (D13, D18 in [`../docs/open-questi
 
 | Mod | What it is |
 |---|---|
-| `NarrowGauge` (base) | Gauge system, track, map support |
-| Kitbashed stock (working name) | Narrowed base-game locos and cars: Gn-16, Gn-24, An-17, Cn-25, Kn-35 |
+| `dibujaron/narrow-gauge` (base) | Gauge system, track, map support |
+| `dibujaron/narrow-gauge-conversions` (stock) | Narrowed base-game locos and cars: Gn-16, Gn-24, An-17, Cn-25, Kn-35 |
 | **`UintahWestern` (this)** | The U&W map, its industries and its lore. **Requires the base mod. Does not require any particular stock mod**: any 3 ft equipment works, ours or someone else's. |
 
 The dependency runs one way only: the map needs 3 ft track (base mod), but not our locomotives. Lore and the locomotive rebuild story are written for the U&W, and our kitbashed stock is the recommended companion. Still, someone else could build better narrow-gauge equipment, and the map should work with it. The stock mod stays railroad-neutral too, so it can be used on any map.
 
-The base mod's identifier `dibujaron/narrowgauge` in `Info.json` is **provisional** until the base mod exists.
+The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provisional** until the base mod exists.
 
 ## Contents
 

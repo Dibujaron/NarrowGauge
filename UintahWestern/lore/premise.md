@@ -64,7 +64,7 @@ So the road is chartered by the Utah company in 1888, and its stock passes to th
 
 - **Real:** Lewis R. Dyer opened copper mines high in the Uinta Mountains, about 26 miles north of Vernal at about **3,000 m**. Copper was found there in 1887, and the first production is recorded for 1897. The ore was rich: chalcocite and malachite in limestone, and one local history says it averaged about 50% copper. The camp, Dyer, was nicknamed "Camp Misery". Without a railroad, ore went out by wagon, and the mines closed around 1900. Locals long believed that "copper in paying quantities is still to be found there" **(real)**.
 - **Fiction:** in our world the railroad reaches the district around 1903, and the locals turn out to be right. With cheap rail haul, a larger company (working name **Mount Royal Copper**, which gives the original concept's mountain a home) develops the deeper ore. It builds a concentrator at the railhead, and the district runs for decades.
-- **Shipping:** ore or concentrate goes down the mine branch by narrow gauge, through Vernal and Myton and over both summits to **Wellington**. There it is dumped into standard-gauge cars for the Salt Lake Valley smelters. Wellington gets an **ore transfer**, the MR&S's ore dock.
+- **Shipping:** ore or concentrate goes down the mine branch by narrow gauge, through Vernal and Myton and over both summits to **Wellington**. At the **transload dock** there, narrow-gauge hoppers dump through a trestle into standard-gauge hoppers below, which go on to the Salt Lake Valley smelters. This is the MR&S's ore dock. Coal crosses the same dock the other way. Cars never change gauge: everything is transloaded.
 - **In game: confirmed.** `rr/copper-ore` is a stock load (`AssetPacksCore/loads/Definitions.json`, carried in `HM*` open-top hoppers, with a visible ore load model). The base map already uses it at its Bryson-area industries. So the road's main cargo needs no new load content, only **3 ft hoppers in the `HM` class** (a rolling-stock item). Coal exists too.
 
 The mine branch is a **fourth mountain district**. It climbs about 1,370 m from Vernal to a railhead near 3,000 m, about as high as Cumbres Pass. See [`branches.md`](branches.md).
@@ -77,7 +77,7 @@ The mine branch is a **fourth mountain district**. It climbs about 1,370 m from 
 4. **And it was never worth converting later.**
    - **The alignment is narrow-gauge.** Tight canyons and sharp curves (down to about 71 m radius at the Gate Canyon hairpin, and the same on the copper branch's climb up the Uinta front) would have meant a new railroad, not a re-gauged one.
    - **It paid the bills as it was.**
-   - **The break of gauge costs little.** Its big traffic is bulk: copper ore and coal. Both go cheaply across a dump trestle or ore dock at Wellington, unlike merchandise, which has to be handled piece by piece.
+   - **The break of gauge costs little.** Its big traffic is bulk: copper ore and coal. Both go cheaply across the transload dock at Wellington, unlike merchandise, which has to be handled piece by piece.
 
 The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new alignment with the Gilluly Loops **(real)**. The road's own 4% grades were standard practice when it was built, and its later 3% relocation follows the same pattern.
 
@@ -91,7 +91,7 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | 1888 | The Denver & Rio Grande Western Railway (Utah, 3 ft) charters the road as a subsidiary and surveys it along the Army road. |
 | 1888–89 | Construction. 4% grades up Soldier Creek and the Gate Canyon wall, with the Gate Canyon horseshoe. Rails reach the Bridge (later Myton) in 1889. |
 | 1889 | The parent is reorganised as the **Rio Grande Western** **(real)**. The road's stock goes with it. |
-| 1890 | The RGW standard-gauges its main line **(real)**. The road stays 3 ft, and the Wellington transfer is built. Its first power is surplus Rio Grande 3 ft engines left over from the conversion. |
+| 1890 | The RGW standard-gauges its main line **(real)**. The road stays 3 ft, and the Wellington transload dock is built. Its first power is surplus Rio Grande 3 ft engines left over from the conversion. |
 | 1890s | Modest years: army and agency freight, wool, stock. The Dyer mines start shipping in 1897 **(real)**, by wagon to the railhead. |
 | ~1897–1900 | **Extension east** from Myton through Fort Duchesne to **Vernal** in Ashley Valley, the basin's largest settlement. |
 | 1901 | The D&RG takes control of the RGW **(real)**, and with it the road. |
@@ -120,6 +120,8 @@ This is the lore behind D11 and D14.
 - Where the result was too long for the curves, the shops took out an axle.
 
 The first one was an experiment. Each one after it came out better, and the shops became known for it. The result looked unlike anything else on narrow gauge, and was cheaper and stronger than buying new. A few years later the parent rebuilt standard-gauge C-41 Consolidations into its **K-37s** **(real precedent, 1928–30)**, perhaps with an eye on what its little Utah subsidiary had done.
+
+**Cars too.** The shops treated rolling stock the same way. Instead of ordering narrow-gauge cars, they bought **small, cheap standard-gauge cars**: short boxcars, flats, hoppers, gondolas and cabooses retired by other roads. They put them on **narrow-gauge wheels and trucks**, and they stayed narrow gauge for good. The body stays a little wide for 3 ft, which gives U&W trains their slightly oversized look. Standard-gauge cars never ran on the road: foreign cars stopped at Wellington, and loads crossed the dock.
 
 Order of rebuilding, from the D11 kitbash set (dates are placeholders):
 

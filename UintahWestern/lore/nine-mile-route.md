@@ -2,7 +2,7 @@
 
 Status: first alignment study, 2026-12-06. Owner: the worldbuilding session. Decision D15 chose this corridor; see [`terrain-survey.md`](terrain-survey.md) for why.
 
-The railroad's name is open. *Ewing's Forge*, *Corona*, *Dutch* and the other names from [the original concept](original-concept-mrs.md) are available as fictional names for real places. Below, real places carry their real names.
+The railroad is the Uintah & Western ([`naming.md`](naming.md)). *Ewing's Forge*, *Corona*, *Dutch* and the other names from [the original concept](original-concept-mrs.md) are available as fictional names for real places. Below, real places carry their real names.
 
 ## Summary
 
@@ -61,7 +61,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 
 | km | Elev | Site (real name) | Proposed role | Original-concept name |
 |---|---|---|---|---|
-| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande, transfer platform, small yard, engine house | *Ewing's Forge* |
+| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **transload dock** (narrow-gauge hoppers dumping through a trestle into standard-gauge hoppers, coal the other way), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
 | 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
 | 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up | *Gorge Entrance* |
 | 10 | 1,730 m | Fish Creek | Siding, water | |
@@ -111,7 +111,7 @@ So the fictional railroad is the one that was talked about for a century and nev
 
 | MR&S (original concept) | Nine Mile route |
 |---|---|
-| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington: interchange with the D&RGW, a transfer for loads between the two gauges (D5) |
+| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington: interchange with the D&RGW, a transload dock between the two gauges (D5) |
 | The Painted Desert run | Desert benches out of Wellington, plus the Wells Draw / Pleasant Valley run into Myton |
 | Gorge entrance with a helper wye | Foot of Soldier Creek, and again at the foot of Gate Canyon |
 | Bull Creek Bridge, the turnback up a side canyon | The loop or horseshoe needed at the Gate Canyon mouth |
@@ -138,6 +138,6 @@ To rerun: `python gnis.py -111.0 39.4 -109.85 40.4 gnis.json`, then `python nine
 - [x] Ruling grade: **4%, as originally built.** The 3% line stays open for study wherever it is convenient, in case it turns out unexpectedly scenic (gorges, cliff-hung ledges, tunnels, bridges). Lore and gameplay: the 3% stretches become a **later line relocation**, built in the railroad's prosperous years to cut helper costs. Players could build it in game as a bypass, since the two lines differ only in a few stretches.
 - [ ] Where are the loop or horseshoe at Gate Canyon (km 70–73 hairpin) and the helper bases?
 - [ ] Branches in the basin: which rivers, and what traffic each one carries.
-- [ ] How does the interchange at Wellington work? Copper ore needs an ore dock or transfer (narrow-gauge cars dumping into standard-gauge cars, like the MR&S). Carbon County coal goes the other way.
+- [x] Interchange: a **transload dock at Wellington** (author, 2026-12-06). Copper ore drops from narrow-gauge into standard-gauge hoppers, and coal goes the other way. No gauge-swapping. Wellington rather than Price because it is where the line meets the Rio Grande. Reaching Price would mean 9 km of narrow gauge alongside the standard gauge, and more Rio Grande to build on the map.
 - [x] Premise and timeline: see [`premise.md`](premise.md).
 - [ ] How many sidings go on the climbs at first (see "Stations and sidings")?
