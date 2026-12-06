@@ -82,7 +82,18 @@ namespace WheelNarrowing
                 if (RemoveIslandsInZone(body, mf, zoneLo, zoneHi, next.z, front.y, front.z + rMax + 0.15f)) gapMeshes++;
             }
 
-            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap");
+            // Inside bar frames have an open pedestal jaw for the missing axle: close it with a binder at
+            // the bottom rail, so the stretch reads as an ordinary frame window.
+            int jaws = 0;
+            foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+            {
+                if (mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0 || (gear != null && mf.transform.IsChildOf(gear))) continue;
+                WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
+                if (lo.z > front.z - 0.62f * rMax || hi.z < front.z + 0.62f * rMax || lo.x < -1.05f || hi.x > 1.05f) continue;
+                jaws += CloseJaws(body, mf, front, rMax);
+            }
+
+            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap, closed {jaws} frame jaws");
         }
 
         private static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
@@ -144,14 +155,16 @@ namespace WheelNarrowing
                         bool inside = b.Min.y >= zlo.y && b.Max.y <= zhi.y && b.Min.z >= zlo.z && b.Max.z <= zhi.z;
                         bool pipe = b.Lowest.y < 0.3f && b.Lowest.z >= zlo.z && b.Lowest.z <= pipeZMax && b.Max.z - b.Min.z < 2f; // sand pipes end just ahead of the wheel
                         bool spring = cz >= zlo.z + 0.15f && cz <= zhi.z && b.Min.z >= nextZ && b.Max.z <= zhi.z + 0.3f && b.Min.y < axleY + 0.2f && b.Max.y <= zhi.y;
-                        if (inside) a++; else if (pipe) bCount++; else if (spring) c++; else continue;
+                        // Equalizer beam from the next axle's spring towards the missing one, with its pivot stand.
+                        bool equalizer = b.Min.y >= axleY + 0.35f && b.Min.z >= nextZ + 0.3f && b.Max.z > zlo.z && b.Max.z <= zhi.z + 0.3f && b.Max.y <= zhi.y;
+                        if (inside) a++; else if (pipe) bCount++; else if (spring || equalizer) c++; else continue;
                         remove.Add(kv.Key);
                     }
                     int removed = remove.Count == 0 ? 0 : raw.RemoveTriangles(v => remove.Contains(island[v]));
                     if (removed > 0)
                     {
                         result = raw.IndexCount == 0 ? Empty : raw.ToMesh(src.name + "_gap");
-                        Loader.Log($"  {src.name}: removed {remove.Count} islands ({a} inside, {bCount} pipes, {c} spring gear), {removed} triangles");
+                        Loader.Log($"  {src.name}: removed {remove.Count} islands ({a} inside, {bCount} pipes, {c} spring gear/equalizers), {removed} triangles");
                     }
                 }
                 catch (Exception ex) { Loader.LogError($"{src.name}: could not clear gap: {ex}"); }
@@ -160,6 +173,81 @@ namespace WheelNarrowing
             if (result == null) return false;
             mf.sharedMesh = result;
             return true;
+        }
+
+        private struct Jaw { public float X0, X1, Y0, Y1, Z0, Z1; }
+        private static readonly Dictionary<Mesh, (List<Jaw> jaws, Vector2 uv, int sub)> JawCache = new Dictionary<Mesh, (List<Jaw>, Vector2, int)>();
+
+        /// Finds frame-bar islands (long, inside |x| 0.35..0.75, spanning the missing axle) and the open jaw in
+        /// them: the widest gap along z between their lower vertices near the axle. Adds a binder bar there.
+        private static int CloseJaws(Transform body, MeshFilter mf, Vector3 front, float rMax)
+        {
+            Mesh src = mf.sharedMesh;
+            if (!JawCache.TryGetValue(src, out var found))
+            {
+                found = (new List<Jaw>(), Vector2.zero, 0);
+                try
+                {
+                    RawMesh raw = RawMesh.Read(src);
+                    int n = raw.VertexCount;
+                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
+                    var local = new Vector3[n]; var p = new Vector3[n];
+                    for (int i = 0; i < n; i++) { local[i] = raw.GetPosition(i); p[i] = m.MultiplyPoint3x4(local[i]); }
+                    int[] island = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
+                    var lo = new Dictionary<int, Vector3>(); var hi = new Dictionary<int, Vector3>();
+                    for (int i = 0; i < n; i++)
+                    {
+                        int k = island[i];
+                        lo[k] = lo.TryGetValue(k, out Vector3 a) ? Vector3.Min(a, p[i]) : p[i];
+                        hi[k] = hi.TryGetValue(k, out Vector3 b) ? Vector3.Max(b, p[i]) : p[i];
+                    }
+                    float win = 0.62f * rMax;
+                    foreach (int k in lo.Keys)
+                    {
+                        Vector3 l = lo[k], h = hi[k];
+                        bool oneSide = l.x > 0.3f || h.x < -0.3f;
+                        if (!oneSide || Mathf.Max(Mathf.Abs(l.x), Mathf.Abs(h.x)) > 0.75f || Mathf.Min(Mathf.Abs(l.x), Mathf.Abs(h.x)) < 0.35f) continue;
+                        if (l.z > front.z - win || h.z < front.z + win || h.z - l.z < 3f * rMax) continue;
+                        // Lower vertices of this bar around the missing axle.
+                        var zs = new List<float>(); float yBottom = float.MaxValue, xa = float.MaxValue, xb = float.MinValue; int uvVert = -1;
+                        for (int i = 0; i < n; i++)
+                        {
+                            if (island[i] != k || Mathf.Abs(p[i].z - front.z) > win || p[i].y > front.y) continue;
+                            zs.Add(p[i].z); yBottom = Mathf.Min(yBottom, p[i].y);
+                            xa = Mathf.Min(xa, Mathf.Abs(p[i].x)); xb = Mathf.Max(xb, Mathf.Abs(p[i].x));
+                            if (uvVert < 0) uvVert = i;
+                        }
+                        if (zs.Count < 4) continue;
+                        zs.Sort();
+                        float gap = 0f, z0 = 0f, z1 = 0f;
+                        for (int i = 1; i < zs.Count; i++) if (zs[i] - zs[i - 1] > gap) { gap = zs[i] - zs[i - 1]; z0 = zs[i - 1]; z1 = zs[i]; }
+                        if (gap < 0.15f) continue;
+                        float sign = h.x > 0 ? 1f : -1f;
+                        found.jaws.Add(new Jaw { X0 = sign > 0 ? xa : -xb, X1 = sign > 0 ? xb : -xa, Y0 = yBottom, Y1 = yBottom + 0.15f, Z0 = z0 - 0.01f, Z1 = z1 + 0.01f });
+                        found.uv = raw.GetUV0(uvVert); found.sub = Mathf.Max(0, raw.SubMeshOfVertex(uvVert));
+                    }
+                    foreach (Jaw j in found.jaws) Loader.Log($"  {src.name}: closing jaw x [{j.X0:F2},{j.X1:F2}] y [{j.Y0:F2},{j.Y1:F2}] z [{j.Z0:F2},{j.Z1:F2}]");
+                }
+                catch (Exception ex) { Loader.LogError($"{src.name}: could not close jaws: {ex}"); }
+                JawCache[src] = found;
+            }
+            if (found.jaws.Count == 0) return 0;
+            var pb = new PartBuilder(found.uv, found.uv);
+            foreach (Jaw j in found.jaws) pb.AddBox(new Vector3(j.X0, j.Y0, j.Z0), new Vector3(j.X1, j.Y1, j.Z1), 0);
+            var go = new GameObject("NarrowGauge_JawBinder");
+            go.layer = mf.gameObject.layer;
+            go.transform.SetParent(body, worldPositionStays: false);
+            go.AddComponent<MeshFilter>().sharedMesh = pb.ToMesh("NarrowGauge_JawBinder");
+            var mr = go.AddComponent<MeshRenderer>();
+            var src2 = mf.GetComponent<MeshRenderer>();
+            if (src2 != null)
+            {
+                Material mat = src2.sharedMaterials[Mathf.Clamp(found.sub, 0, src2.sharedMaterials.Length - 1)];
+                mr.sharedMaterials = new[] { mat, mat };
+                mr.shadowCastingMode = src2.shadowCastingMode; mr.receiveShadows = src2.receiveShadows;
+                mr.renderingLayerMask = src2.renderingLayerMask; mr.lightProbeUsage = src2.lightProbeUsage; mr.reflectionProbeUsage = src2.reflectionProbeUsage;
+            }
+            return found.jaws.Count;
         }
 
         /// Removes triangles with any vertex forward of body z = cut. Returns true if anything was removed.
