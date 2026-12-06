@@ -1,5 +1,5 @@
-# Narrow and Broad Gauges
+# NarrowGauge
 
-A Railroader mod (MoW experimental branch) to add track gauges other than standard gauge: narrow and broad.
+A Railroader mod (MoW experimental branch). Many of the most scenic and most operationally interesting railroads were narrow gauge; this mod brings them to Railroader.
 
-Early planning stage. Nothing to build yet.
+Early design stage. See [docs/open-questions.md](docs/open-questions.md).
