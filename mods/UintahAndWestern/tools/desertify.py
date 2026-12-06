@@ -1,47 +1,80 @@
-"""Thin the land cover of editor terrain tiles toward high-desert scrub (experiment).
+"""Remap fetched land cover toward high-desert scrub (experiment).
 
-Rewrites the RBIO (biome code) chunk of each Terrain/tile_*.riff in place. Codes from
-Map.Runtime.Biome.BiomeCode: 10 Water, 20 Bare, 30 Grass, 40 Shrub, 50 Trees, 70 Crops.
-Grass and Shrub cells become Bare except a deterministic random fraction, so vegetation
-is sparse and scattered. Water, Trees (riparian) and Crops (irrigated) are left alone.
-Idempotent only if run on freshly fetched tiles: running twice thins twice.
+Reads each tile's RBIO (biome code) grid from a pristine copy of the fetched tiles and
+writes the remapped grid into the live tiles, so runs don't compound. Codes from
+Map.Runtime.Biome.BiomeCode: 10 Water, 20 Bare, 22 Dirt, 30 Grass, 40 Shrub, 50 Trees,
+60 Wetland, 70 Crops. Palette (trees, shrubs, grass, water) from BiomePalette.Default:
+Shrub (0.1, 1, 0.44), Trees (1, 0.4, 0.25), Wetland (0, 0.35, 0.6), Grass (0, 0.15, 1),
+Bare (0, 0, 0.1); Dirt is undeclared (no vegetation) and is what the base map's yard and
+road masks stamp.
 
-usage: python tools/desertify.py Terrain [--keep-grass 0.15] [--keep-shrub 0.35]
+Rules:
+  Grass  -> Bare, keeping --keep-grass as Grass (scattered)
+  Shrub  -> Bare, keeping --keep-shrub as Wetland (brush with no trees: avoids pines)
+  Trees  -> Wetland (riparian brush; the game's trees are conifers)
+  Bare   -> Dirt in noise patches covering about --dirt of it
+  Water, Crops, Built unchanged.
+
+usage: python tools/desertify.py PRISTINE_DIR Terrain
 """
 import argparse, glob, os, struct
 import numpy as np
 
-BARE, GRASS, SHRUB = 20, 30, 40
+WATER, BARE, DIRT, GRASS, SHRUB, TREES, WETLAND = 10, 20, 22, 30, 40, 50, 60
 
-def rewrite(path, keep_grass, keep_shrub, seed):
-    b = bytearray(open(path, 'rb').read())
+def find_rbio(b):
     i = 12
     while i < len(b):
         cid, n = bytes(b[i:i+4]), struct.unpack('<I', b[i+4:i+8])[0]
         if cid == b'RBIO':
             w, h = struct.unpack('<II', b[i+12:i+20])
-            off = i + 20
-            bio = np.frombuffer(bytes(b[off:off+w*h]), 'u1').reshape(h, w).copy()
-            rng = np.random.default_rng(seed)
-            r = rng.random(bio.shape)
-            bio[(bio == GRASS) & (r >= keep_grass)] = BARE
-            bio[(bio == SHRUB) & (r >= keep_shrub)] = BARE
-            b[off:off+w*h] = bio.tobytes()
-            tmp = path + '.tmp'
-            open(tmp, 'wb').write(b)
-            os.replace(tmp, path)
-            return np.bincount(bio.ravel(), minlength=256)
+            return i + 20, w, h
         i += 8 + n + (n & 1)
-    raise ValueError('no RBIO chunk in ' + path)
+    raise ValueError('no RBIO chunk')
+
+def patches(shape, rng, cell=12):
+    """Smooth value noise in [0,1): random grid every `cell` samples, bilinear upsampled."""
+    h, w = shape
+    g = rng.random((h // cell + 2, w // cell + 2))
+    y, x = np.mgrid[0:h, 0:w] / cell
+    y0, x0 = y.astype(int), x.astype(int)
+    fy, fx = y - y0, x - x0
+    fy, fx = fy * fy * (3 - 2 * fy), fx * fx * (3 - 2 * fx)
+    return (g[y0, x0] * (1 - fx) * (1 - fy) + g[y0, x0 + 1] * fx * (1 - fy)
+            + g[y0 + 1, x0] * (1 - fx) * fy + g[y0 + 1, x0 + 1] * fx * fy)
+
+def remap(src, rng, keep_grass, keep_shrub, dirt):
+    out = src.copy()
+    r = rng.random(src.shape)
+    out[src == GRASS] = np.where(r[src == GRASS] < keep_grass, GRASS, BARE)
+    out[src == SHRUB] = np.where(r[src == SHRUB] < keep_shrub, WETLAND, BARE)
+    out[src == TREES] = WETLAND
+    p = patches(src.shape, rng)
+    out[(out == BARE) & (p < dirt)] = DIRT
+    return out
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
+    ap.add_argument('pristine_dir')
     ap.add_argument('terrain_dir')
     ap.add_argument('--keep-grass', type=float, default=0.15)
     ap.add_argument('--keep-shrub', type=float, default=0.35)
+    ap.add_argument('--dirt', type=float, default=0.45)
     a = ap.parse_args()
     total = np.zeros(256, int)
-    for k, p in enumerate(sorted(glob.glob(os.path.join(a.terrain_dir, 'tile_*.riff')))):
-        total += rewrite(p, a.keep_grass, a.keep_shrub, seed=k)
+    for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
+        src = open(p, 'rb').read()
+        off, w, h = find_rbio(src)
+        bio = np.frombuffer(src[off:off+w*h], 'u1').reshape(h, w)
+        dst_path = os.path.join(a.terrain_dir, os.path.basename(p))
+        dst = bytearray(open(dst_path, 'rb').read())
+        doff, dw, dh = find_rbio(dst)
+        assert (dw, dh) == (w, h)
+        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt)
+        dst[doff:doff+w*h] = new.tobytes()
+        tmp = dst_path + '.tmp'
+        open(tmp, 'wb').write(dst)
+        os.replace(tmp, dst_path)
+        total += np.bincount(new.ravel(), minlength=256)
     s = total.sum()
-    print({c: '%.1f%%' % (100 * total[c] / s) for c in np.nonzero(total)[0]})
+    print({int(c): '%.1f%%' % (100 * total[c] / s) for c in np.nonzero(total)[0]})
