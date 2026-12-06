@@ -1,0 +1,34 @@
+{
+  "objects": [
+    {
+      "identifier": "dibujaron/uintahandwestern",
+      "metadata": {
+        "name": "dibujaron/uintahandwestern",
+        "description": "A new item",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Map",
+        "mapData": "./Map.json",
+        "terrainTileSets": [
+          "dibujaron/uintah-and-western-terrain"
+        ]
+      }
+    },
+    {
+      "identifier": "dibujaron/uintah-and-western-terrain",
+      "metadata": {
+        "name": "Uintah & Western Terrain",
+        "description": "Elevation tiles fetched from Mapterhorn.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "TerrainTileSet",
+        "path": "Terrain",
+        "attribution": "Elevation: Mapterhorn (mapterhorn.com/attribution)"
+      }
+    }
+  ]
+}
