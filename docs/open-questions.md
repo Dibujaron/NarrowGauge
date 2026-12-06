@@ -21,6 +21,9 @@ Narrow gauge is the product. The emphasis is American (D&RG, Maine 2 ft), but no
 | D7 | MoW loads custom models and custom maps (confirmed by the author). |
 | D8 | We want **a real, distinct new map**, not another branch off the base map. Difficulty is unknown; see Q3. |
 | D9 | The project is named **NarrowGauge**. |
+| D10 | **Proof-of-concept route: the freelance Ewing & Northern**, a 3 ft line on real terrain in the Uintah Railway's area (eastern Utah / western Colorado). The real Uintah is ruled out: its curves are too tight for the game. |
+| D11 | **First kitbash locos, narrowed from base-game stock:** K-35 Logging Mikado, T-17 Ten Wheeler, C-25 Consolidation, G-24 Mogul, G-16 Prairie. See `model-sourcing.md`. |
+| D12 | **Non-commercial (NC) model licenses are acceptable.** The mod is free. No-derivatives (ND) licenses are not, because we modify models. See `model-sourcing.md` for conditions. |
 
 Prior art: [FUSE Narrow Gauge](https://github.com/F-U-S-E-E/Narrow_Gauge) (AGPL-3.0, last release v0.4.1 on 2026-08-23, targets 2025.1.x, needs the FUSE framework). We treat it as dead. It does track only (narrow, dual-gauge, special trackwork) and no rolling stock. Most of its code deals with dual-gauge turnouts and crossings, which D4 lets us skip. Because of the license, we can read it for ideas but should not copy its code into a differently licensed project.
 

@@ -6,7 +6,7 @@ The question: which models can we easily get to run a first, exemplary map? The 
 
 ## Summary
 
-1. **Free, modifiable models of prototype narrow-gauge locos barely exist.** No usable K-27, K-36, C-16, T-12 or Maine forney turned up as .blend/.fbx/.obj with a license that allows modifying and redistributing. Most hits are 3D-printing STLs (wrong topology, scale-specific, varied licenses) or NC-licensed models. One Sketchfab pack ([Narrow Gauge Railway Locomotive Pack (WIP)](https://sketchfab.com/3d-models/narrow-gauge-railway-locomotive-pack-wip-71889a62198f4860a1bd25295e78c92a), CC-BY) is generic and unfinished. **We should assume prototype D&RG and Maine stock is not available for free.**
+1. **Free models of prototype American narrow-gauge locos barely exist, whatever the license.** No K-27, K-36, C-16, T-12 or Maine forney turned up as .blend/.fbx/.obj. Most hits are 3D-printing STLs (dense print geometry, scale-specific, varied licenses). The narrow-gauge models that do exist are European (e.g. the German BR 99 222, CC-BY-NC) or generic: [Narrow Gauge Railway Locomotive Pack (WIP)](https://sketchfab.com/3d-models/narrow-gauge-railway-locomotive-pack-wip-71889a62198f4860a1bd25295e78c92a), CC-BY, unfinished. **We should assume prototype D&RG and Maine stock is not available for free.** The obstacle is that the models don't exist, not their licenses (see "License policy").
 2. **The base game roster is a rich kitbash source** (see below). Its K-35 Logging Mikado weighs about the same as a D&RG K-36.
 3. **Geared and articulated community locos are the easiest conversions.** A Shay or Climax drives through its trucks, so there is no outside-frame problem: narrow the trucks and you are done. Railroader already has community Shay, Climax and 2-6-6-2ST mods. These need their authors' permission.
 4. **The real Uintah Railway fits almost exactly.** It is a real 3 ft line with real terrain (Baxter Pass), and its roster was Shays, 2-8-0s and Baldwin 2-6-6-2Ts. Every one of those has a kitbash path (see "Candidate: the Uintah").
@@ -39,6 +39,16 @@ Base cars that are already near narrow-gauge length (D&RG freight cars were abou
 
 These are still standard-gauge width (about 3 m against about 2.4 m for narrow-gauge cars). For cars, scaling the whole body along its width is probably acceptable. Cars are simple boxes, unlike locos.
 
+## License policy for third-party models
+
+The mod is free, so **NC (non-commercial) licenses are fine**. Conditions:
+
+- **Don't let the mod earn money.** Opt files that contain NC assets out of Nexus Donation Points, and don't accept paid early access, Patreon-gated builds and the like for them. Ordinary Nexus hosting with ads is standard practice and is not our commercial use.
+- **ND (no derivatives) is a blocker.** We must at least re-rig, re-scale and narrow models.
+- **SA (share-alike)** applies to the model files only. Our derived model must carry the same license; our code can be licensed separately.
+- **Attribution** is required by all CC-BY variants. Keep a credits file with the source URL, author and license for every model.
+- 3D-printing STLs are legally usable when licensed this way, but they are rarely practical: print geometry needs retopology before it works in a game.
+
 ## Licensing: base game assets
 
 The base packs' `Info.json` have `"license": ""`. Redistributing modified copies of the game's meshes is legally murky.
@@ -58,7 +68,12 @@ Known from the Nexus and Steam listings (not all pages could be fetched, so auth
 
 Any narrow-gauge version of these needs the author's permission. We could ship it as a patch that requires their mod, rather than redistributing their files.
 
-## Candidate: the Uintah
+## Decision: kitbash list and route
+
+- First locos to narrow: **K-35, T-17, C-25, G-24, G-16** (D11).
+- The real Uintah is ruled out: its curves are too tight for the game. The route is the freelance **Ewing & Northern** in the same area, on real terrain (D10). The Uintah notes below remain as reference for the E&N's character and roster.
+
+## Reference: the Uintah
 
 Real 3 ft line, Mack CO to Dragon/Watson UT, built to haul gilsonite. Famous for Baxter Pass: about 7.5 % grades and extremely tight curves.
 
