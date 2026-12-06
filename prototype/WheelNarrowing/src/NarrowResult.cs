@@ -20,6 +20,7 @@ namespace WheelNarrowing
     internal sealed class NarrowResult
     {
         public Mesh Mesh;
+        public System.Collections.Generic.Dictionary<Mesh, Mesh> Parts = new System.Collections.Generic.Dictionary<Mesh, Mesh>(); // companion meshes, narrowed
         // All |x|, radii and pin positions below are in axle space: body axes, origin on the axle.
         public Vector3 AxleLocal;          // axle centre in the wheelset mesh's local coordinates
         public Matrix4x4 MeshFromAxle;     // axle space -> mesh local, as measured (generated parts use this)

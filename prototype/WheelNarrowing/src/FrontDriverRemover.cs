@@ -28,6 +28,12 @@ namespace WheelNarrowing
                 mf.sharedMesh = Empty;
                 hidden++;
             }
+            // ...and anything that turned with it (companion meshes).
+            var frontParts = new HashSet<Mesh>();
+            foreach (var (mf, r) in allDrivers)
+                if (Mathf.Abs(AxleBody(mf, r).z - front.z) <= 0.1f) foreach (Mesh m in r.Parts.Values) frontParts.Add(m);
+            foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+                if (mf.sharedMesh != null && frontParts.Contains(mf.sharedMesh)) { mf.sharedMesh = Empty; hidden++; }
             lod0.RemoveAt(0);
 
             // Side rods: one-sided meshes in the rod plane, reaching the front pin but not far beyond it (the main
@@ -57,7 +63,26 @@ namespace WheelNarrowing
                 foreach (MeshFilter mf in t.GetComponentsInChildren<MeshFilter>(includeInactive: true))
                     if (mf.sharedMesh != null && TrimForward(body, mf, brakeCut)) brakes++;
             }
-            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes");
+            // Running gear left in the gap (axle boxes, spring hangers, shoes): remove every island lying
+            // entirely inside it. Frame bars and pipes that pass through the gap extend beyond it and stay.
+            var zoneLo = new Vector3(-1.0f, -0.2f, brakeCut);
+            var zoneHi = new Vector3(1.0f, front.y + 0.75f * rMax, front.z + 0.75f * rMax);
+            // Skip the animated running gear (everything under the drivers' common ancestor): rods and valve
+            // gear only pass through the gap.
+            Transform gear = allDrivers[0].mf.transform;
+            while (gear != null && gear != body && !allDrivers.TrueForAll(d => d.mf.transform.IsChildOf(gear))) gear = gear.parent;
+            if (gear == body) gear = null;
+            int gapMeshes = 0;
+            foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+            {
+                if (mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0 || (gear != null && mf.transform.IsChildOf(gear))) continue;
+                WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
+                if (lo.x < -1.05f || hi.x > 1.05f) continue;
+                if (hi.z < zoneLo.z || lo.z > zoneHi.z || lo.y > zoneHi.y) continue;
+                if (RemoveIslandsInZone(body, mf, zoneLo, zoneHi)) gapMeshes++;
+            }
+
+            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap");
         }
 
         private static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
@@ -71,6 +96,43 @@ namespace WheelNarrowing
                 Vector3 p = m.MultiplyPoint3x4(c);
                 lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
             }
+        }
+
+        private static readonly Dictionary<Mesh, Mesh> ZoneCache = new Dictionary<Mesh, Mesh>();
+
+        private static bool RemoveIslandsInZone(Transform body, MeshFilter mf, Vector3 zlo, Vector3 zhi)
+        {
+            Mesh src = mf.sharedMesh;
+            if (!ZoneCache.TryGetValue(src, out Mesh result))
+            {
+                result = null;
+                try
+                {
+                    RawMesh raw = RawMesh.Read(src);
+                    int n = raw.VertexCount;
+                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
+                    var local = new Vector3[n];
+                    for (int i = 0; i < n; i++) local[i] = raw.GetPosition(i);
+                    int[] island = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
+                    var outside = new HashSet<int>();
+                    for (int i = 0; i < n; i++)
+                    {
+                        Vector3 p = m.MultiplyPoint3x4(local[i]);
+                        if (p.x < zlo.x || p.x > zhi.x || p.y < zlo.y || p.y > zhi.y || p.z < zlo.z || p.z > zhi.z) outside.Add(island[i]);
+                    }
+                    int removed = raw.RemoveTriangles(v => !outside.Contains(island[v]));
+                    if (removed > 0)
+                    {
+                        result = raw.IndexCount == 0 ? Empty : raw.ToMesh(src.name + "_gap");
+                        Loader.Log($"  {src.name}: removed {removed} triangles of running gear in the gap");
+                    }
+                }
+                catch (Exception ex) { Loader.LogError($"{src.name}: could not clear gap: {ex}"); }
+                ZoneCache[src] = result;
+            }
+            if (result == null) return false;
+            mf.sharedMesh = result;
+            return true;
         }
 
         /// Removes triangles with any vertex forward of body z = cut. Returns true if anything was removed.

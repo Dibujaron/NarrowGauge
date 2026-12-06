@@ -33,22 +33,32 @@ namespace WheelNarrowing
         /// (pony/trailing trucks: wheels only).
         public static void Apply(Transform body, string carIdentifier, float driverDiameter, float[] otherDiameters, bool dropFrontDriver)
         {
-            int drivers = 0, others = 0;
+            int drivers = 0, others = 0, companions = 0;
             var lod0 = new List<(MeshFilter, NarrowResult)>();
             var allDrivers = new List<(MeshFilter mf, NarrowResult res)>();
-            foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+            var filters = body.GetComponentsInChildren<MeshFilter>(includeInactive: true);
+            var all = new float[otherDiameters.Length + 1];
+            all[0] = driverDiameter; Array.Copy(otherDiameters, 0, all, 1, otherDiameters.Length);
+            foreach (MeshFilter mf in filters)
             {
                 Mesh src = mf.sharedMesh;
                 if (src == null) continue;
                 bool isDriver = LooksLikeWheelset(body, mf, src, driverDiameter);
-                if (!isDriver && Array.FindIndex(otherDiameters, d => LooksLikeWheelset(body, mf, src, d)) < 0) continue;
+                float dia = isDriver ? driverDiameter : Array.Find(otherDiameters, d => LooksLikeWheelset(body, mf, src, d));
+                if (!isDriver && dia == 0f) continue;
+                // Other meshes turning with this wheelset (G-16: wheel centres and counterweights are separate).
+                List<MeshFilter> parts = FindCompanions(body, mf, dia, all);
                 if (!Cache.TryGetValue(src, out NarrowResult res))
                 {
-                    res = Narrow(src, BodyFromMesh(body, mf));
+                    var input = new List<(Mesh, Matrix4x4)> { (src, BodyFromMesh(body, mf)) };
+                    foreach (MeshFilter c in parts) input.Add((c.sharedMesh, BodyFromMesh(body, c)));
+                    res = Narrow(input);
                     Cache[src] = res;
                 }
                 if (res == null) continue;
                 mf.sharedMesh = res.Mesh;
+                foreach (MeshFilter c in parts)
+                    if (c.sharedMesh != null && res.Parts.TryGetValue(c.sharedMesh, out Mesh narrowed)) { c.sharedMesh = narrowed; companions++; }
                 if (isDriver)
                 {
                     drivers++;
@@ -57,10 +67,53 @@ namespace WheelNarrowing
                 }
                 else others++;
             }
-            Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes");
+            Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes, {companions} companion meshes");
             if (dropFrontDriver) FrontDriverRemover.Apply(body, allDrivers, lod0);
             OutsideFrameBuilder.Build(body, lod0);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
+        }
+
+        private static int LodLevel(string name)
+        {
+            int i = name.IndexOf("_LOD", StringComparison.Ordinal);
+            return i >= 0 && i + 4 < name.Length && char.IsDigit(name[i + 4]) ? name[i + 4] - '0' : 0;
+        }
+
+        /// Meshes under the same rotating transform as the wheelset, centred on its axle and within its
+        /// diameter, reaching the wheel zone, at the same LOD level.
+        private static List<MeshFilter> FindCompanions(Transform body, MeshFilter master, float dia, float[] allDiameters)
+        {
+            var result = new List<MeshFilter>();
+            Transform parent = master.transform.parent;
+            if (parent == null || parent == body) return result;
+            GetBodyBounds(body, master, out Vector3 mlo, out Vector3 mhi);
+            Vector3 mc = (mlo + mhi) / 2f;
+            int lod = LodLevel(master.sharedMesh.name);
+            foreach (MeshFilter c in parent.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+            {
+                if (c == master || c.sharedMesh == null || LodLevel(c.sharedMesh.name) != lod) continue;
+                if (Array.Exists(allDiameters, d => LooksLikeWheelset(body, c, c.sharedMesh, d))) continue;
+                GetBodyBounds(body, c, out Vector3 lo, out Vector3 hi);
+                Vector3 ctr = (lo + hi) / 2f, size = hi - lo;
+                if (Mathf.Abs(ctr.y - mc.y) > 0.12f || Mathf.Abs(ctr.z - mc.z) > 0.12f) continue;
+                if (size.y > 1.12f * dia || size.z > 1.12f * dia) continue;
+                if (Mathf.Max(-lo.x, hi.x) < 0.6f) continue;
+                result.Add(c);
+            }
+            return result;
+        }
+
+        internal static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
+        {
+            Bounds b = mf.sharedMesh.bounds;
+            Matrix4x4 m = BodyFromMesh(body, mf);
+            lo = Vector3.positiveInfinity; hi = Vector3.negativeInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 c = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                Vector3 p = m.MultiplyPoint3x4(c);
+                lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
+            }
         }
 
         private static bool IsLowerLod(string name) =>
@@ -85,23 +138,43 @@ namespace WheelNarrowing
                 && lo.x < -0.6f && hi.x > 0.6f && Mathf.Abs(ctr.x) < 0.15f && Mathf.Abs(ctr.y - dia / 2f) < 0.15f;
         }
 
-        private static NarrowResult Narrow(Mesh src, Matrix4x4 bodyFromMesh)
+        /// Narrows a wheelset: the first mesh is the main one (defines the axle); the rest are companions
+        /// turning with it. All are analysed together in axle space.
+        private static NarrowResult Narrow(List<(Mesh mesh, Matrix4x4 bodyFromMesh)> input)
         {
+            Mesh src = input[0].mesh;
             try
             {
-                RawMesh raw = RawMesh.Read(src);
-                int n = raw.VertexCount;
+                int partCount = input.Count;
+                var raws = new RawMesh[partCount];
+                var offset = new int[partCount + 1];
+                for (int p = 0; p < partCount; p++) { raws[p] = RawMesh.Read(input[p].mesh); offset[p + 1] = offset[p] + raws[p].VertexCount; }
+                int n = offset[partCount];
+                var part = new int[n];
                 var local = new Vector3[n];
                 var pos = new Vector3[n]; // axle space
-                for (int i = 0; i < n; i++) { local[i] = raw.GetPosition(i); pos[i] = bodyFromMesh.MultiplyPoint3x4(local[i]); }
+                for (int p = 0; p < partCount; p++)
+                    for (int i = 0; i < raws[p].VertexCount; i++)
+                    {
+                        int g = offset[p] + i;
+                        part[g] = p; local[g] = raws[p].GetPosition(i); pos[g] = input[p].bodyFromMesh.MultiplyPoint3x4(local[g]);
+                    }
 
-                // Axle centre (body space): middle of the y/z extents.
+                // Axle centre (body space): middle of the main mesh's y/z extents.
                 float yMin = float.MaxValue, yMax = float.MinValue, zMin = float.MaxValue, zMax = float.MinValue;
-                foreach (Vector3 p in pos) { yMin = Mathf.Min(yMin, p.y); yMax = Mathf.Max(yMax, p.y); zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); }
+                for (int g = 0; g < offset[1]; g++) { Vector3 p = pos[g]; yMin = Mathf.Min(yMin, p.y); yMax = Mathf.Max(yMax, p.y); zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); }
                 var axleBody = new Vector3(0f, (yMin + yMax) / 2f, (zMin + zMax) / 2f);
-                for (int i = 0; i < n; i++) pos[i] -= axleBody;
+                for (int g = 0; g < n; g++) pos[g] -= axleBody;
 
-                int[] island = FindIslands(local, raw.GetTriangles());
+                var island = new int[n];
+                for (int p = 0; p < partCount; p++)
+                {
+                    var pl = new Vector3[raws[p].VertexCount];
+                    Array.Copy(local, offset[p], pl, 0, pl.Length);
+                    int[] isl = FindIslands(pl, raws[p].GetTriangles());
+                    for (int i = 0; i < isl.Length; i++) island[offset[p] + i] = isl[i] + offset[p];
+                }
+                RawMesh raw = raws[0];
 
                 float rMax = 0f;
                 var r = new float[n];
@@ -140,6 +213,7 @@ namespace WheelNarrowing
                     else if (s.AbsXMin < zoneInner) k = Kind.Fixed;
                     else if (s.AbsXMax <= slabOuter) k = Kind.Moves;
                     else if (s.RMax >= 0.95f * rMax) k = Kind.Welded;
+                    else if (s.Sectors >= 34 && s.RMax >= 0.5f * rMax && s.AbsXMax <= slabOuter + 0.06f) k = Kind.Moves; // whole wheel centre
                     else k = Kind.Outboard;
                     kind[kv.Key] = k;
                 }
@@ -199,7 +273,9 @@ namespace WheelNarrowing
                     cs.CrankOuter = cw >= 0 ? Mathf.Min(stats[cw].AbsXMax, slabOuter + 0.06f) : slabOuter;
                 }
 
-                Matrix4x4 meshFromBody = bodyFromMesh.inverse;
+                var meshFromBodyPart = new Matrix4x4[partCount];
+                for (int p = 0; p < partCount; p++) meshFromBodyPart[p] = input[p].bodyFromMesh.inverse;
+                Matrix4x4 meshFromBody = meshFromBodyPart[0];
                 var counts = new int[4];
                 for (int i = 0; i < n; i++)
                 {
@@ -221,7 +297,7 @@ namespace WheelNarrowing
                             break;
                     }
                     if (newAx != ax)
-                        raw.SetPosition(i, local[i] + meshFromBody.MultiplyVector(new Vector3(sign * (newAx - ax), 0f, 0f)));
+                        raws[part[i]].SetPosition(i - offset[part[i]], local[i] + meshFromBodyPart[part[i]].MultiplyVector(new Vector3(sign * (newAx - ax), 0f, 0f)));
                 }
 
                 var res = new NarrowResult
@@ -236,19 +312,24 @@ namespace WheelNarrowing
                     SlabOuter = slabOuter,
                 };
 
+                for (int p = 1; p < partCount; p++) res.Parts[input[p].mesh] = raws[p].ToMesh(input[p].mesh.name + "_narrow");
                 res.Sides = sides;
                 for (int side = 0; side < 2; side++)
                     if (sides[side].HasPin) sides[side].PinLocal = res.MeshFromAxle.MultiplyPoint3x4(new Vector3(side == 0 ? -1f : 1f, sides[side].PinCentre.x, sides[side].PinCentre.y));
                 int steelIsland = -1;
                 foreach (var kv in stats) if (kind[kv.Key] == Kind.Welded && kv.Value.SpansBothSides) { steelIsland = kv.Key; break; }
                 int paintSrc = cwIsland[1] >= 0 ? cwIsland[1] : cwIsland[0] >= 0 ? cwIsland[0] : pinIsland[1];
+                // Generated parts use the main mesh's materials, so sample UVs only from it.
                 int paintVert = FirstVertexOf(island, paintSrc);
+                if (paintVert >= offset[1]) paintVert = FirstVertexOf(island, pinIsland[1]);
+                if (paintVert >= offset[1]) paintVert = -1;
                 int steelVert = FirstVertexOf(island, steelIsland);
+                if (steelVert >= offset[1]) steelVert = -1;
                 if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
                 if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
 
-                Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moves {counts[(int)Kind.Moves]}, outboard {counts[(int)Kind.Outboard]}, welded {counts[(int)Kind.Welded]}, fixed {counts[(int)Kind.Fixed]}; " +
+                Loader.Log($"{src.name} (+{partCount - 1} parts): {n} verts, {stats.Count} islands, moves {counts[(int)Kind.Moves]}, outboard {counts[(int)Kind.Outboard]}, welded {counts[(int)Kind.Welded]}, fixed {counts[(int)Kind.Fixed]}; " +
                            $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, limit {outboardLimit:F3}");
                 for (int side = 0; side < 2; side++)
                 {
