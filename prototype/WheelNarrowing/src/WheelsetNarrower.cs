@@ -12,6 +12,7 @@ namespace WheelNarrowing
         private const float StandardGauge = 1.435f;
         private const float NarrowGauge = 0.914f;
         private const float Delta = (StandardGauge - NarrowGauge) / 2f; // ~0.26 m per side
+        private const float MinFrameSpace = 0.10f; // room between the moved wheel and the outboard parts
 
         // Wheelset meshes on the G-24 (all LODs). Prototype-specific.
         private static readonly string[] WheelsetPrefixes = { "Driversnstuff_03_", "Driversnstuff_04_", "Driversnstuff_05_" };
@@ -71,47 +72,64 @@ namespace WheelNarrowing
                 for (int i = 0; i < n; i++)
                 {
                     if (!stats.TryGetValue(island[i], out IslandStats s)) s = IslandStats.Empty;
-                    s.Add(pos[i].x, r[i]);
+                    s.Add(pos[i], r[i]);
                     stats[island[i]] = s;
                 }
 
-                // Classify. Moving islands reach the rim (tyre) or the hub (wheel centre).
+                // Wheel zone: the tyre islands (reach the rim). Its inner face (|x|) bounds the zone.
+                float wheelInner = float.MaxValue;
+                foreach (IslandStats s in stats.Values)
+                    if (!s.SpansBothSides && s.RMax >= 0.95f * rMax) wheelInner = Mathf.Min(wheelInner, s.AbsXMin);
+                if (wheelInner == float.MaxValue) throw new InvalidOperationException("no tyre island found");
+                float zoneInner = wheelInner - 0.02f;
+
+                // Classify:
+                //   Axle     spans both sides                                  -> shorten
+                //   Moves    in the wheel zone and goes all the way round      -> tyre, wheel centre: move in by Delta
+                //   Outboard in the wheel zone, partial circle                  -> counterweight, crank pin: stay
+                //   Fixed    inboard of the wheel zone (eccentrics etc.)        -> untouched
                 var kind = new Dictionary<int, Kind>();
-                float outerFaceL = 0f, outerFaceR = 0f; // old wheel outer face per side (|x|)
+                float newOuterFace = 0f;
                 foreach (var kv in stats)
                 {
                     IslandStats s = kv.Value;
                     Kind k;
-                    if (s.XMin < -0.1f && s.XMax > 0.1f) k = Kind.Axle;
-                    else if (s.RMax >= 0.95f * rMax || s.RMin <= 0.1f * rMax) k = Kind.Moves;
-                    else k = Kind.Stays;
+                    if (s.SpansBothSides) k = Kind.Axle;
+                    else if (s.AbsXMin < zoneInner) k = Kind.Fixed;
+                    else if (s.FullCircle) k = Kind.Moves;
+                    else k = Kind.Outboard;
                     kind[kv.Key] = k;
-                    if (k == Kind.Moves)
-                    {
-                        if (s.XMax < 0) outerFaceL = Mathf.Max(outerFaceL, -s.XMin);
-                        else outerFaceR = Mathf.Max(outerFaceR, s.XMax);
-                    }
+                    if (k == Kind.Moves) newOuterFace = Mathf.Max(newOuterFace, s.AbsXMax - Delta);
                 }
+                // Outboard parts must clear the moved wheel plus room for the outside frame.
+                float outboardLimit = newOuterFace + MinFrameSpace;
 
-                int moved = 0, stayed = 0, axle = 0;
+                int moved = 0, outboard = 0, axle = 0, fixedCount = 0;
                 for (int i = 0; i < n; i++)
                 {
                     float x = pos[i].x, sign = Mathf.Sign(x), ax = Mathf.Abs(x);
+                    IslandStats s = stats[island[i]];
                     switch (kind[island[i]])
                     {
                         case Kind.Moves:
                             raw.SetX(i, x - sign * Delta); moved++; break;
-                        case Kind.Stays:
-                            float face = x < 0 ? outerFaceL : outerFaceR;
-                            raw.SetX(i, sign * Mathf.Max(ax, face)); stayed++; break;
+                        case Kind.Outboard:
+                            // Keep shape; only compress the island's inboard end if it intrudes on the frame space.
+                            if (s.AbsXMin < outboardLimit)
+                            {
+                                float t = (ax - s.AbsXMin) / Mathf.Max(1e-5f, s.AbsXMax - s.AbsXMin);
+                                raw.SetX(i, sign * Mathf.Lerp(outboardLimit, s.AbsXMax, t));
+                            }
+                            outboard++; break;
                         case Kind.Axle:
-                            IslandStats s = stats[island[i]];
                             float half = Mathf.Max(-s.XMin, s.XMax);
                             raw.SetX(i, x * (1f - Delta / half)); axle++; break;
+                        default:
+                            fixedCount++; break;
                     }
                 }
 
-                Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moved {moved}, stayed {stayed}, axle {axle}, outer faces {outerFaceL:F3}/{outerFaceR:F3}");
+                Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moved {moved}, outboard {outboard}, axle {axle}, fixed {fixedCount}; wheel inner {wheelInner:F3}, new outer face {newOuterFace:F3}, outboard limit {outboardLimit:F3}");
                 return raw.ToMesh(src.name + "_narrow");
             }
             catch (Exception ex)
@@ -121,16 +139,40 @@ namespace WheelNarrowing
             }
         }
 
-        private enum Kind { Moves, Stays, Axle }
+        private enum Kind { Moves, Outboard, Axle, Fixed }
+
+        private const int AngleBins = 36;
 
         private struct IslandStats
         {
             public float XMin, XMax, RMin, RMax;
+            public ulong AngleMask; // which 10-degree sectors around the axle the island covers
+
             public static IslandStats Empty => new IslandStats { XMin = float.MaxValue, XMax = float.MinValue, RMin = float.MaxValue, RMax = float.MinValue };
-            public void Add(float x, float r)
+
+            public void Add(Vector3 p, float r)
             {
-                XMin = Mathf.Min(XMin, x); XMax = Mathf.Max(XMax, x);
+                XMin = Mathf.Min(XMin, p.x); XMax = Mathf.Max(XMax, p.x);
                 RMin = Mathf.Min(RMin, r); RMax = Mathf.Max(RMax, r);
+                if (r > 1e-3f)
+                {
+                    float a = Mathf.Atan2(p.z, p.y) * Mathf.Rad2Deg + 180f;
+                    AngleMask |= 1UL << Mathf.Clamp((int)(a / (360f / AngleBins)), 0, AngleBins - 1);
+                }
+            }
+
+            public bool SpansBothSides => XMin < -0.1f && XMax > 0.1f;
+            public float AbsXMin => XMax < 0 ? -XMax : XMin;
+            public float AbsXMax => XMax < 0 ? -XMin : XMax;
+
+            public bool FullCircle
+            {
+                get
+                {
+                    int bits = 0;
+                    for (ulong m = AngleMask; m != 0; m &= m - 1) bits++;
+                    return bits >= AngleBins - 2;
+                }
             }
         }
 
