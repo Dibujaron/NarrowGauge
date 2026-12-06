@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="Paths.user" Condition="Exists('Paths.user')" />
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>UintahAndWestern</AssemblyName>
+    <RootNamespace>UintahAndWestern</RootNamespace>
+    <Version>0.0.1</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
+    <RrManagedDir>$(RrInstallDir)\Railroader_Data\Managed</RrManagedDir>
+    <!-- This folder is the mod pack (ModDev\UintahAndWestern is a junction to it), so the DLL goes next to Info.json. -->
+    <ModOutputDir Condition="'$(ModOutputDir)' == ''">$(MSBuildThisFileDirectory)</ModOutputDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(RrManagedDir)\0Harmony.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Map.Runtime"><HintPath>$(RrManagedDir)\Map.Runtime.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(RrManagedDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(RrManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.TerrainModule"><HintPath>$(RrManagedDir)\UnityEngine.TerrainModule.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="AssembleMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
+  </Target>
+
+</Project>

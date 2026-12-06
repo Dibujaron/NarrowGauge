@@ -1,2 +1,8 @@
 Terrain/*.riff
 Terrain/*.writing
+Terrain/*.tmp
+bin/
+obj/
+*.dll
+*.pdb
+Paths.user
