@@ -81,9 +81,10 @@ func shortenCar(item, halfCut, keptFraction) {
     }
 }
 
-func shortPullman(definitions, newId, halfCut, label) {
-    definitions.modifyAs("rr/pb-pullman-lw-wood-19xx", newId, (item) => {
-        item["metadata"]["name"] = "Pullman 1900 Open Platform Coach, " + label + " (3 ft)"
+// stockId: the coach (rr/pb-…) or its stock MoW conversion (rr/mwx-…, own model, same body and length).
+func shortPullman(definitions, stockId, newId, halfCut, kind, label) {
+    definitions.modifyAs(stockId, newId, (item) => {
+        item["metadata"]["name"] = "Pullman 1900 Open Platform " + kind + ", " + label + " (3 ft)"
         shortenCar(item, halfCut, (19.85 - 2 * halfCut) / 19.85)
     })
 }
@@ -91,8 +92,11 @@ func shortPullman(definitions, newId, halfCut, label) {
 func modifyDefinitions(definitions) {
     // Pullman 1900 coach (stock 20 windows, 19.85 m), shortened. halfCut must be a window-post centre and match
     // CarShortener.cs: 16 windows 1.769, 14 windows 2.632, 12 windows 3.4945, 10 windows 4.357.
-    shortPullman(definitions, "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", 1.769, "53 ft")
-    shortPullman(definitions, "dibujaron/pb-pullman-lw-wood-19xx-n3", 3.4945, "42 ft")
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", 1.769, "Coach", "53 ft")
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-n3", 3.4945, "Coach", "42 ft")
+    // The stock work-car conversion of the coach, cut the same way as the coaches.
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", 1.769, "Work Car", "53 ft")
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", 3.4945, "Work Car", "42 ft")
 
     // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
     narrowCar(definitions, "rr/hma-hopper-u18", "dibujaron/hma-hopper-u18-n3")

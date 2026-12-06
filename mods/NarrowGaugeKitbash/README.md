@@ -16,7 +16,7 @@ Status (0.1.0):
 - The five are separate locos (`dibujaron/ls-262-gn16`, `ls-260-gn24`, `ls-440-an17`, `ls-280-cn25`, `ls-282-kn35`, each with a `dibujaron/lt-…` tender). `Scripts/Data.rl` defines them as variants of the stock definitions (`definitions.modifyAs`), so they reuse the stock models and options; the stock locos are untouched.
 - Tender trucks are narrowed (`TruckNarrower`: outboard parts move in by Δ, the parts between the wheels are compressed).
 - Freight cars and cabooses under 40 ft come as `dibujaron/<stock id>-n3` variants: the stock car on narrowed trucks, at stock body width (the locos keep standard-gauge width too). Their stock paint and lettering options don't carry over, because those scripts match on the stock identifiers.
-- The Pullman 1900 open-platform coach also comes shortened (`CarShortener`: window bays cut out of the middle, underframe squeezed). There are two versions: 16 windows (53 ft) and 12 windows (42 ft).
+- The Pullman 1900 open-platform coach also comes shortened (`CarShortener`: window bays cut out of the middle, underframe squeezed). There are two versions: 16 windows (53 ft) and 12 windows (42 ft). The stock MoW conversion of the coach (Pullman 1900 Open Platform Work Car) comes the same two ways: `dibujaron/mwx-pullman-lw-wood-19xx-16w-n3` (53 ft) and `dibujaron/mwx-pullman-lw-wood-19xx-n3` (42 ft).
 - Track is still standard gauge: narrow track is the base mod's job (`dibujaron/narrow-gauge`). This mod will require it once it exists.
 
 Build: copy `Paths.user.example` to `Paths.user`, set `ModOutputDir` (e.g. `Documents\Railroader\ModDev\NarrowGaugeKitbash`), then `dotnet build -c Release`. Log lines are prefixed `[NarrowGaugeKitbash]` in `Player.log`.

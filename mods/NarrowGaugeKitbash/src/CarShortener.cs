@@ -34,6 +34,8 @@ namespace NarrowGaugeKitbash
             // 20 windows -> 12: posts at 0, 0.886, 1.769, 2.632, 3.495, 4.357 m.
             ["dibujaron/pb-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f },  // 16 windows, 53 ft
             ["dibujaron/pb-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f },     // 12 windows, 42 ft
+            ["dibujaron/mwx-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f }, // MoW work car, 53 ft
+            ["dibujaron/mwx-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f },    // MoW work car, 42 ft
         };
 
         private static void Prefix(Car __instance)
