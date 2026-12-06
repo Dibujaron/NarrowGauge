@@ -4,3 +4,4 @@ build/
 Paths.user
 *.user
 .vs/
+__pycache__/
