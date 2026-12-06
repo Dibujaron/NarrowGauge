@@ -3,11 +3,10 @@
     "version": "0.0.1",
     "name": "Uintah & Western",
     "author": "dibujaron",
-    "description": "The Uintah & Western: a freelance 3 ft railroad on real terrain in Utah's Uinta Basin, from the Rio Grande at Wellington over Nine Mile Canyon to Myton, Vernal and the Dyer copper district. Placeholder: no content yet.",
+    "description": "The Uintah & Western: a freelance 3 ft railroad on real terrain in Utah's Uinta Basin, from the Rio Grande at Wellington over Nine Mile Canyon to the hub at Ewing's Forge (Myton), Vernal and the Dyer copper district. Early test map: standard-gauge track until the narrow-gauge base mod exists.",
     "dependencies": {
         "required": [
-            "rr/game >=0.6.3",
-            "dibujaron/narrow-gauge"
+            "rr/game >=0.6.3"
         ]
     }
 }

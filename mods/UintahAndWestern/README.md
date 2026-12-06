@@ -24,4 +24,5 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 |---|---|
 | [`lore/`](lore/README.md) | Premise, route, basin lines, naming, history, terrain survey |
 | [`lore/terrain-survey/`](lore/terrain-survey/) | Survey scripts, maps, and KML for Google Earth (`system.kml` = whole system) |
-| `Info.json` | Mod manifest (placeholder) |
+| `Info.json` | Mod manifest. The base-mod dependency is left out until `dibujaron/narrow-gauge` exists, so the test map loads now. |
+| `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `DocumentsRailroaderModDevINTAHANDWESTERN` IS A JUNCTION TO THIS FOLDER. TERRAIN TILES (`*.RIFF`) ARE GIT-IGNORED FOR NOW; THEY CAN BE FETCHED AGAIN FROM MAPTERHORN. |
