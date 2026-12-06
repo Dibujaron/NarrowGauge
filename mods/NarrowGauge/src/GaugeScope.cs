@@ -64,5 +64,8 @@ namespace NarrowGauge
 
         /// <summary>Replacement for the far-LOD tie half-length constant (1.295 m).</summary>
         public static float TieHalfLength(float standardHalfLength) => standardHalfLength * TieLengthScale();
+
+        /// <summary>Scales a standard-gauge width across the track (e.g. the selection highlight) with the ties.</summary>
+        public static float ScaleByTie(float standardWidth) => standardWidth * TieLengthScale();
     }
 }

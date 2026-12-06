@@ -62,7 +62,9 @@ namespace NarrowGauge
             }
         }
 
-        internal static bool IsStandard(float inside) => Math.Abs(inside - Gauge.Standard.Inside) < 0.0005f;
+        internal static bool IsStandard(float inside) => Same(inside, Gauge.Standard.Inside);
+
+        internal static bool Same(float a, float b) => Math.Abs(a - b) < 0.0005f;
 
         /// <summary>
         /// Parses a Map.json gauge value: a key from <see cref="All"/> ("3ft"), or a number in metres (0.914).

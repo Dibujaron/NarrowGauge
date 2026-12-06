@@ -36,6 +36,15 @@ namespace NarrowGauge
         /// <summary>True once any non-standard gauge is in play, so standard-only maps skip all lookups.</summary>
         internal static bool AnyNonStandard { get; private set; }
 
+        /// <summary>Raised after the map's gauges change: a map load or an editor edit (including undo).</summary>
+        internal static event Action Changed;
+
+        private static void RaiseChanged()
+        {
+            try { Changed?.Invoke(); }
+            catch (Exception e) { Loader.LogError($"Gauge change listener failed: {e}"); }
+        }
+
         internal static float InsideOf(TrackSegment segment)
         {
             if (segment == null) return Track.Gauge.Standard.Inside;
@@ -77,6 +86,7 @@ namespace NarrowGauge
                     Overrides[segmentId] = inside.Value;
                 RecomputeAnyNonStandard();
             }
+            RaiseChanged();
         }
 
         /// <summary>The override for a segment, if it has one.</summary>
@@ -98,6 +108,7 @@ namespace NarrowGauge
                     Overrides.Remove(id);
                 RecomputeAnyNonStandard();
             }
+            RaiseChanged();
         }
 
         /// <summary>Like <see cref="SetDefault"/> but leaves overrides alone; used by undo.</summary>
@@ -110,6 +121,7 @@ namespace NarrowGauge
                 foreach (var kv in overrides) Overrides[kv.Key] = kv.Value;
                 RecomputeAnyNonStandard();
             }
+            RaiseChanged();
         }
 
         internal static Dictionary<string, float> SnapshotOverrides()
@@ -156,6 +168,7 @@ namespace NarrowGauge
                 Loader.Log($"Map gauge: default {Gauges.Label(_defaultInside)}, {Overrides.Count} segment override(s)" +
                            (bad > 0 ? $", {bad} unreadable" : ""));
             }
+            RaiseChanged();
         }
 
         /// <summary>
