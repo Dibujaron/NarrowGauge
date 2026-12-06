@@ -236,12 +236,19 @@ namespace UintahAndWestern
         }
     }
 
+    /// <summary>
+    /// Vegetation on our map. Unwanted trees and ground cover are switched off by zeroing their
+    /// biomeMask, which TerrainBuilder.AddTrees checks before planting; the prototype lists stay
+    /// intact so they keep matching the shared GPU Instancer prototypes (removing entries from the
+    /// per-terrain lists made all vegetation disappear). Masks are restored on other maps.
+    /// </summary>
     [HarmonyPatch(typeof(MapProfile), nameof(MapProfile.ApplyTreeDetailPrototypes))]
     internal static class DesertVegetationPatch
     {
         private static bool _logged;
+        private static uint[] _treeMasks, _detailMasks;
 
-        private static void Prefix(MapProfile __instance, ref bool includeTrees)
+        private static void Prefix(MapProfile __instance)
         {
             if (!_logged)
             {
@@ -249,55 +256,65 @@ namespace UintahAndWestern
                 Loader.Log("Profile trees: " + string.Join("; ", __instance.trees.Select(t => $"{(t.prefab ? t.prefab.name : "null")} band={t.prominenceBand}")));
                 Loader.Log("Profile details: " + string.Join("; ", __instance.details.Select(d => $"{(d.prefab ? d.prefab.name : "null")} band={d.prominenceBand}")));
             }
-            if (Desert.Active && (Desert.Settings.Trees == null || Desert.Settings.Trees.Count == 0)) includeTrees = false;
+            try
+            {
+                if (_treeMasks == null)
+                {
+                    _treeMasks = __instance.trees.Select(t => t.biomeMask).ToArray();
+                    _detailMasks = __instance.details.Select(d => d.biomeMask).ToArray();
+                }
+                bool active = Desert.Active;
+                var cfg = Desert.Settings;
+                int keptTrees = 0, keptDetails = 0;
+                for (int i = 0; i < __instance.trees.Count && i < _treeMasks.Length; i++)
+                {
+                    bool keep = !active || (cfg.Trees != null && Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees) != null);
+                    __instance.trees[i].biomeMask = keep ? _treeMasks[i] : 0u;
+                    if (keep) keptTrees++;
+                }
+                for (int i = 0; i < __instance.details.Count && i < _detailMasks.Length; i++)
+                {
+                    bool keep = !active || Desert.RuleFor(__instance.details[i].prefab, cfg.Details) != null;
+                    __instance.details[i].biomeMask = keep ? _detailMasks[i] : 0u;
+                    if (keep) keptDetails++;
+                }
+                if (active) Loader.Log($"Vegetation: {keptTrees}/{__instance.trees.Count} trees, {keptDetails}/{__instance.details.Count} ground cover enabled");
+            }
+            catch (Exception ex)
+            {
+                Loader.LogError("Vegetation filter failed; leaving stock vegetation. " + ex.Message);
+            }
         }
 
-        private static void Postfix(MapProfile __instance, TerrainData terrainData, ref MapProfile.PrototypeMapping __result)
+        private static void Postfix(MapProfile __instance, TerrainData terrainData, MapProfile.PrototypeMapping __result)
         {
             try
             {
-                if (!Desert.Active)
-                {
-                    Desert.RestoreDetailTints();
-                    return;
-                }
+                Desert.RestoreDetailTints();
+                if (!Desert.Active) return;
                 var cfg = Desert.Settings;
                 var protos = terrainData.detailPrototypes;
-                var keptIdx = new List<int>();
-                var keptProtos = new List<DetailPrototype>();
-                Desert.RestoreDetailTints();
                 for (int i = 0; i < __result.DetailIndices.Length && i < protos.Length; i++)
                 {
                     var detail = __instance.details[__result.DetailIndices[i]];
                     var rule = Desert.RuleFor(detail.prefab, cfg.Details);
                     if (rule == null) continue;
-                    var proto = protos[i];
-                    proto.minWidth *= rule.Scale; proto.maxWidth *= rule.Scale;
-                    proto.minHeight *= rule.Scale; proto.maxHeight *= rule.Scale;
+                    protos[i].minWidth *= rule.Scale; protos[i].maxWidth *= rule.Scale;
+                    protos[i].minHeight *= rule.Scale; protos[i].maxHeight *= rule.Scale;
                     if (rule.Tint.HasValue) Desert.TintPrefab(detail.prefab, rule.Tint.Value);
-                    keptIdx.Add(__result.DetailIndices[i]);
-                    keptProtos.Add(proto);
                 }
-                terrainData.detailPrototypes = keptProtos.ToArray();
-
-                var treeProtos = terrainData.treePrototypes;
-                var keptTreeIdx = new List<int>();
-                var keptTreeProtos = new List<TreePrototype>();
-                for (int i = 0; i < __result.TreeIndices.Length && i < treeProtos.Length; i++)
-                {
-                    var tree = __instance.trees[__result.TreeIndices[i]];
-                    var rule = cfg.Trees == null ? null : Desert.RuleFor(tree.prefab, cfg.Trees);
-                    if (rule == null) continue;
-                    if (rule.Tint.HasValue) Desert.TintPrefab(tree.prefab, rule.Tint.Value);
-                    keptTreeIdx.Add(__result.TreeIndices[i]);
-                    keptTreeProtos.Add(treeProtos[i]);
-                }
-                terrainData.treePrototypes = keptTreeProtos.ToArray();
-                __result = new MapProfile.PrototypeMapping(keptTreeIdx.ToArray(), keptIdx.ToArray());
+                terrainData.detailPrototypes = protos;
+                if (cfg.Trees != null)
+                    for (int i = 0; i < __result.TreeIndices.Length; i++)
+                    {
+                        var tree = __instance.trees[__result.TreeIndices[i]];
+                        var rule = Desert.RuleFor(tree.prefab, cfg.Trees);
+                        if (rule?.Tint != null) Desert.TintPrefab(tree.prefab, rule.Tint.Value);
+                    }
             }
             catch (Exception ex)
             {
-                Loader.LogError("Ground-cover filter failed; leaving stock ground cover. " + ex.Message);
+                Loader.LogError("Vegetation size/tint failed. " + ex.Message);
             }
         }
     }
