@@ -1,0 +1,84 @@
+# Model Sourcing for the Proof-of-Concept Map
+
+Status: first survey, 2026-12-06.
+
+The question: which models can we easily get to run a first, exemplary map? The answer decides between a **real line** (needs stock that matches it) and a **freelance line** (kitbashed stock, but then the map is the hard part, because this game favours real terrain).
+
+## Summary
+
+1. **Free, modifiable models of prototype narrow-gauge locos barely exist.** No usable K-27, K-36, C-16, T-12 or Maine forney turned up as .blend/.fbx/.obj with a license that allows modifying and redistributing. Most hits are 3D-printing STLs (wrong topology, scale-specific, varied licenses) or NC-licensed models. One Sketchfab pack ([Narrow Gauge Railway Locomotive Pack (WIP)](https://sketchfab.com/3d-models/narrow-gauge-railway-locomotive-pack-wip-71889a62198f4860a1bd25295e78c92a), CC-BY) is generic and unfinished. **We should assume prototype D&RG and Maine stock is not available for free.**
+2. **The base game roster is a rich kitbash source** (see below). Its K-35 Logging Mikado weighs about the same as a D&RG K-36.
+3. **Geared and articulated community locos are the easiest conversions.** A Shay or Climax drives through its trucks, so there is no outside-frame problem: narrow the trucks and you are done. Railroader already has community Shay, Climax and 2-6-6-2ST mods. These need their authors' permission.
+4. **The real Uintah Railway fits almost exactly.** It is a real 3 ft line with real terrain (Baxter Pass), and its roster was Shays, 2-8-0s and Baldwin 2-6-6-2Ts. Every one of those has a kitbash path (see "Candidate: the Uintah").
+
+## The base game roster
+
+From `Railroader_Data/StreamingAssets/AssetPacks/*/Definitions.json`. Weights are engine only (`weightEmpty`, lb). For comparison, a D&RG K-36 engine is about 187,000 lb and a K-27 about 135,000 lb.
+
+| Pack | Loco | Weight (lb) | Narrow-gauge kitbash notes |
+|---|---|---|---|
+| `ls-282-k35` | K-35 Logging Mikado | 179,000 | **K-36-sized.** Outside-frame conversion gives a freelance K-37/K-36-style Mikado. |
+| `ls-282-k28t` | K-28T Logging Tank Mikado | 168,000 | Tank 2-8-2; Uintah 2-8-2T analogue. |
+| `ls-280-c25` | C-25 Consolidation | 123,600 | Narrow-gauge 2-8-0 (Uintah, D&RG C-class-ish). |
+| `ls-260-g24` | G-24 Mogul | 112,000 | Narrow-gauge mogul. |
+| `ls-262-g16` | G-16 Prairie | 90,000 | Small; good narrow-gauge size. |
+| `ls-460-t17` | T-17 Ten Wheeler | 87,250 | **Closest base loco to a T-12.** |
+| `ls-060-s23` | S-23 Switcher | 130,500 | Yard engine. |
+| `ls-2442-l27` | L-27 Articulated (2-4-4-2) | — | Logging Mallet. |
+
+Base cars that are already near narrow-gauge length (D&RG freight cars were about 30 ft / 9.1 m) and mostly ride on archbar trucks:
+
+| Pack | Car | Length (m) | Truck |
+|---|---|---|---|
+| `ne-usra-wood` | Wood caboose | 9.1 | archbar.small |
+| `ne-caboose01` | Caboose | 9.4 | andrews.type-a |
+| `fm-flatcar03` | Flatcar | 10.45 | archbar.tatum |
+| `gb-gondola03` | Gondola | 10.69 | archbar.tatum |
+| `xm-boxcar05` | Boxcar | 10.98 | archbar.diamond |
+| `xm-sou-class-su-36ft` | Boxcar | 11.3 | archbar.diamond |
+
+These are still standard-gauge width (about 3 m against about 2.4 m for narrow-gauge cars). For cars, scaling the whole body along its width is probably acceptable. Cars are simple boxes, unlike locos.
+
+## Licensing: base game assets
+
+The base packs' `Info.json` have `"license": ""`. Redistributing modified copies of the game's meshes is legally murky.
+
+**Runtime kitbash** avoids that. The mod ships no meshes. At load time it takes the game's own prefab and changes it: moves wheel transforms inward, narrows trucks, moves cylinder and rod groups, and if needed edits mesh vertices in memory. That brings back a small version of the "algorithmic conversion" idea, done per loco by recipe rather than automatically for every loco. Whether it is feasible depends on how the prefabs are split into parts (open question).
+
+## Community mods
+
+Known from the Nexus and Steam listings (not all pages could be fetched, so authors and licenses are unverified):
+
+- Lima C-60-3 Shay, 60 t (Nexus)
+- Climax C-70, 70 t (Nexus)
+- "Lima Shay Class B" by HuskyDynamics (Steam)
+- Baldwin 2-6-6-2ST Articulated Logger by MarquetteCreations ([Nexus 1033](https://www.nexusmods.com/railroader/mods/1033)), installed locally; packs `ls-2662-l42a`, `ls-2662-l50`
+- Green Fox Works 0-4-0VB vertical-boiler geared loco
+- Raider Locomotive Works freelance 2-6-6 tank
+
+Any narrow-gauge version of these needs the author's permission. We could ship it as a patch that requires their mod, rather than redistributing their files.
+
+## Candidate: the Uintah
+
+Real 3 ft line, Mack CO to Dragon/Watson UT, built to haul gilsonite. Famous for Baxter Pass: about 7.5 % grades and extremely tight curves.
+
+| Uintah power | Role | Kitbash path |
+|---|---|---|
+| Shays | Baxter Pass freight | Community Shay with narrowed trucks (needs permission) |
+| 2-8-0s | Atchee to Mack freight | Base `ls-280-c25`, narrowed |
+| Baldwin 2-6-6-2T #50/#51 (1926/1928) | Replaced Shays over the pass | MarquetteCreations 2-6-6-2ST, narrowed (needs permission) |
+| 2-8-2T | | Base `ls-282-k28t`, narrowed |
+
+Sources: [Wikipedia](https://en.wikipedia.com/wiki/Uintah_Railway), [UtahRails](https://utahrails.net/utahrails/uintah.php).
+
+Concerns:
+- **Operations.** It is mostly a single-commodity line (gilsonite) plus passengers and general freight to the Uintah Basin. Is it more fun to operate than the WP&Y? Possibly: helper districts, a switchback-grade pass and a terminal-to-terminal mine run are distinctive. It still needs checking against the "not one giant gold mine" goal.
+- **Curvature.** Baxter Pass curves were far tighter than the game's `CarDefinition.PermissiveMaximumCurveDegrees` (40°). We need to check what the game's track tools and physics accept.
+- It is close to the "Ewing & Northern" idea: Uintah-like, but real, with real terrain.
+
+## To explore
+
+- [ ] Look at base loco prefab hierarchies (needs UnityPy or AssetRipper). Are drivers, rods, cylinders and frame separate transforms or meshes? This decides whether runtime kitbash works.
+- [ ] Check authors and licenses for the Shay, Climax and 2-6-6-2ST mods. Contact the authors if the Uintah is the route.
+- [ ] How tight can track curves be in-game, and how do the game's curve limits behave below 40°?
+- [ ] Look for any community modellers already doing narrow-gauge work (Railroader Discord).
