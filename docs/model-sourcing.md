@@ -110,3 +110,4 @@ Concerns:
 - [ ] How tight can track curves be in-game, and how do the game's curve limits behave below 40°?
 - [ ] Look for any community modellers already doing narrow-gauge work (Railroader Discord).
 - [ ] **3 ft open-top ore hopper** for the main train (lore: copper ore). The game's `rr/copper-ore` load only goes in `HM*` car types, so the narrowed hopper must keep an HM class. Start from the base game's HM hoppers (narrowed trucks).
+- [ ] **3 ft stock car** if we run stock trains. The base game has no stock car and no livestock loads. The community mod SCOLD (Standard Catalog of Load IDs) defines Sheep, Cows, Pigs, Livestock and Wool. Gilsonite, if used, would be our own sacked load carried in boxcars.
