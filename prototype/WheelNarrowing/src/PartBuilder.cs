@@ -32,6 +32,37 @@ namespace WheelNarrowing
             t.Add(i); t.Add(k); t.Add(l);
         }
 
+        /// Quad with winding chosen from the outward normal n (front faces are clockwise in Unity:
+        /// cross(b - a, c - a) points along n).
+        private void QuadAuto(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 n, int sub)
+        {
+            if (Vector3.Dot(Vector3.Cross(b - a, c - a), n) < 0) Quad(a, d, c, b, n, sub);
+            else Quad(a, b, c, d, n, sub);
+        }
+
+        /// Annular sector plate along X from x0 to x1: radii rIn..rOut around the axis through the origin,
+        /// angles centreDeg ± halfDeg (measured about X from +Y towards +Z).
+        public void AddSectorX(float x0, float x1, float rIn, float rOut, float centreDeg, float halfDeg, int sub, int segments = 16)
+        {
+            Vector3 Dir(float deg) { float a = deg * Mathf.Deg2Rad; return new Vector3(0f, Mathf.Cos(a), Mathf.Sin(a)); }
+            Vector3 X0 = Vector3.right * x0, X1 = Vector3.right * x1;
+            float start = centreDeg - halfDeg, step = 2f * halfDeg / segments;
+            for (int i = 0; i < segments; i++)
+            {
+                Vector3 d0 = Dir(start + i * step), d1 = Dir(start + (i + 1) * step);
+                Vector3 o0 = d0 * rOut, o1 = d1 * rOut, i0 = d0 * rIn, i1 = d1 * rIn;
+                Vector3 mid = (Dir(start + (i + 0.5f) * step));
+                QuadAuto(X0 + o0, X0 + o1, X0 + i1, X0 + i0, Vector3.left, sub);   // inner face (towards the wheel)
+                QuadAuto(X1 + o0, X1 + o1, X1 + i1, X1 + i0, Vector3.right, sub);  // outer face
+                QuadAuto(X0 + o0, X0 + o1, X1 + o1, X1 + o0, mid, sub);            // rim
+                if (rIn > 1e-4f) QuadAuto(X0 + i0, X0 + i1, X1 + i1, X1 + i0, -mid, sub);
+            }
+            Vector3 ds = Dir(start), de = Dir(start + 2f * halfDeg);
+            Vector3 ns = new Vector3(0f, ds.z, -ds.y), ne = new Vector3(0f, -de.z, de.y); // face away from the sector
+            QuadAuto(X0 + ds * rIn, X0 + ds * rOut, X1 + ds * rOut, X1 + ds * rIn, ns, sub);
+            QuadAuto(X0 + de * rIn, X0 + de * rOut, X1 + de * rOut, X1 + de * rIn, ne, sub);
+        }
+
         public void AddBox(Vector3 min, Vector3 max, int sub)
         {
             Vector3 p000 = new Vector3(min.x, min.y, min.z), p100 = new Vector3(max.x, min.y, min.z),

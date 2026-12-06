@@ -21,7 +21,9 @@ namespace WheelNarrowing
                 var others = new System.Collections.Generic.List<float>();
                 for (int i = 0; i < def.Wheelsets.Count; i++)
                     if (i != def.MainDriverIndex) others.Add(def.Wheelsets[i].Diameter);
-                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia, others.ToArray());
+                // The T-17 reads as too long in the wheelbase for narrow gauge; as a 4-4-0 it looks right.
+                bool dropFrontDriver = id.EndsWith("ls-460-t17", StringComparison.Ordinal);
+                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia, others.ToArray(), dropFrontDriver);
             }
             catch (Exception ex)
             {

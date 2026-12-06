@@ -131,6 +131,48 @@ namespace WheelNarrowing
             return tris.ToArray();
         }
 
+        /// Drops every triangle that has a vertex for which `drop` is true. Vertices stay (unreferenced).
+        /// Returns the number of triangles removed.
+        public int RemoveTriangles(Func<int, bool> drop)
+        {
+            bool wide = IndexFormat == IndexFormat.UInt32;
+            int size = wide ? 4 : 2;
+            var outBytes = new byte[IndexBytes.Length];
+            int written = 0, removed = 0;
+            for (int si = 0; si < SubMeshes.Length; si++)
+            {
+                SubMeshDescriptor sm = SubMeshes[si];
+                int newStart = written;
+                if (sm.topology != MeshTopology.Triangles)
+                {
+                    Buffer.BlockCopy(IndexBytes, sm.indexStart * size, outBytes, written * size, sm.indexCount * size);
+                    written += sm.indexCount;
+                }
+                else
+                {
+                    for (int i = sm.indexStart; i + 2 < sm.indexStart + sm.indexCount; i += 3)
+                    {
+                        bool gone = false;
+                        for (int j = 0; j < 3 && !gone; j++)
+                        {
+                            int idx = wide ? (int)BitConverter.ToUInt32(IndexBytes, (i + j) * 4) : BitConverter.ToUInt16(IndexBytes, (i + j) * 2);
+                            gone = drop(idx + sm.baseVertex);
+                        }
+                        if (gone) { removed++; continue; }
+                        Buffer.BlockCopy(IndexBytes, i * size, outBytes, written * size, 3 * size);
+                        written += 3;
+                    }
+                }
+                sm.indexStart = newStart;
+                sm.indexCount = written - newStart;
+                SubMeshes[si] = sm;
+            }
+            IndexCount = written;
+            IndexBytes = new byte[written * size];
+            Buffer.BlockCopy(outBytes, 0, IndexBytes, 0, IndexBytes.Length);
+            return removed;
+        }
+
         public Mesh ToMesh(string name)
         {
             const MeshUpdateFlags flags = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontNotifyMeshUsers;

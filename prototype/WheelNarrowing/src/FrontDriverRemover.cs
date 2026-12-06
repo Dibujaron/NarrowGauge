@@ -1,0 +1,100 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace WheelNarrowing
+{
+    /// Turns a 4-6-0 into a 4-4-0 (visual only): hides the front driving axle, trims the side rods just
+    /// ahead of the next pin, and drops brake gear forward of the gap.
+    internal static class FrontDriverRemover
+    {
+        private static readonly Dictionary<Mesh, Mesh> Cache = new Dictionary<Mesh, Mesh>();
+
+        public static void Apply(Transform body, List<(MeshFilter mf, NarrowResult res)> allDrivers, List<(MeshFilter mf, NarrowResult res)> lod0)
+        {
+            if (lod0.Count < 3) { Loader.Log("Front driver removal: fewer than 3 driving axles, skipped"); return; }
+            Vector3 AxleBody(MeshFilter mf, NarrowResult r) => body.InverseTransformPoint(mf.transform.TransformPoint(r.AxleLocal));
+            lod0.Sort((a, b) => AxleBody(b.mf, b.res).z.CompareTo(AxleBody(a.mf, a.res).z)); // front first
+            Vector3 front = AxleBody(lod0[0].mf, lod0[0].res), next = AxleBody(lod0[1].mf, lod0[1].res);
+            float rMax = lod0[0].res.RMax;
+
+            // Hide every LOD of the front axle.
+            int hidden = 0;
+            foreach (var (mf, r) in allDrivers)
+            {
+                if (Mathf.Abs(AxleBody(mf, r).z - front.z) > 0.1f) continue;
+                var mr = mf.GetComponent<MeshRenderer>();
+                if (mr != null) { mr.enabled = false; hidden++; }
+            }
+            lod0.RemoveAt(0);
+
+            // Side rods: one-sided meshes in the rod plane, reaching the front pin but not far beyond it (the main
+            // rod runs on to the crosshead). Cut just ahead of the next axle's pin.
+            int rods = 0;
+            foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+            {
+                Mesh src = mf.sharedMesh;
+                if (src == null || allDrivers.Exists(d => d.mf == mf)) continue;
+                GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
+                bool oneSide = lo.x > 0.75f || hi.x < -0.75f;
+                if (!oneSide || lo.z > next.z || hi.z < front.z - 0.1f || hi.z > front.z + 0.7f) continue;
+                if (hi.y > front.y + rMax || lo.y < front.y - rMax) continue;
+                int side = hi.x > 0 ? 1 : 0;
+                CrankSide cs = lod0[0].res.Sides[side];
+                float pinZ = cs.HasPin ? body.InverseTransformPoint(lod0[0].mf.transform.TransformPoint(cs.PinLocal)).z : next.z;
+                float cut = pinZ + cs.PinBossRadius + 0.06f;
+                if (TrimForward(body, mf, cut)) rods++;
+            }
+
+            // Brake gear forward of the gap between the front and next axle.
+            int brakes = 0;
+            float brakeCut = (front.z + next.z) / 2f;
+            foreach (Transform t in body.GetComponentsInChildren<Transform>(includeInactive: true))
+            {
+                if (!t.name.StartsWith("Brake Rig", StringComparison.OrdinalIgnoreCase)) continue;
+                foreach (MeshFilter mf in t.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+                    if (mf.sharedMesh != null && TrimForward(body, mf, brakeCut)) brakes++;
+            }
+            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes");
+        }
+
+        private static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
+        {
+            Bounds b = mf.sharedMesh.bounds;
+            Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
+            lo = Vector3.positiveInfinity; hi = Vector3.negativeInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 c = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                Vector3 p = m.MultiplyPoint3x4(c);
+                lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
+            }
+        }
+
+        /// Removes triangles with any vertex forward of body z = cut. Returns true if anything was removed.
+        private static bool TrimForward(Transform body, MeshFilter mf, float cut)
+        {
+            Mesh src = mf.sharedMesh;
+            if (!Cache.TryGetValue(src, out Mesh trimmed))
+            {
+                try
+                {
+                    RawMesh raw = RawMesh.Read(src);
+                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
+                    int removed = raw.RemoveTriangles(v => m.MultiplyPoint3x4(raw.GetPosition(v)).z > cut);
+                    trimmed = removed > 0 ? raw.ToMesh(src.name + "_trim") : null;
+                    if (removed > 0) Loader.Log($"  {src.name}: removed {removed} triangles forward of z {cut:F2}");
+                }
+                catch (Exception ex)
+                {
+                    Loader.LogError($"{src.name}: could not trim: {ex}");
+                    trimmed = null;
+                }
+                Cache[src] = trimmed;
+            }
+            if (trimmed == null) return false;
+            mf.sharedMesh = trimmed;
+            return true;
+        }
+    }
+}

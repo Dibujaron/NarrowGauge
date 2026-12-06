@@ -18,34 +18,64 @@ namespace WheelNarrowing
         {
             if (wheels.Count == 0) return;
 
+            // Wheels with no pin found on a side borrow it from another driver (all cranks on a side share phasing).
+            for (int side = 0; side < 2; side++)
+            {
+                CrankSide donor = null;
+                foreach (var (_, r) in wheels) if (r.Sides[side].HasPin) { donor = r.Sides[side]; break; }
+                if (donor == null) continue;
+                foreach (var (_, r) in wheels)
+                {
+                    CrankSide cs = r.Sides[side];
+                    if (cs.HasPin) continue;
+                    cs.HasPin = true; cs.PinCentre = donor.PinCentre; cs.PinBossRadius = donor.PinBossRadius;
+                    cs.PinLocal = r.MeshFromAxle.MultiplyPoint3x4(new Vector3(side == 0 ? -1f : 1f, cs.PinCentre.x, cs.PinCentre.y));
+                }
+            }
+
             // Cranks: children of each wheelset's LOD0 transform, so they rotate with the wheel.
             foreach (var (mf, res) in wheels)
             {
                 var pb = new PartBuilder(res.PaintUV, res.SteelUV);
-                foreach (float side in new[] { -1f, 1f })
+                for (int side = 0; side < 2; side++)
                 {
-                    float outer = res.CounterweightOuter;
-                    // Axle end, out through the frame to the crank's outer face (steel).
-                    AddCylinder(pb, side, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 1);
-                    // Hub boss pressed on the axle, from the frame out to the crank's outer plane.
-                    AddCylinder(pb, side, res.OutboardLimit, outer, 0f, 0f, HubRadius, 0);
-                    // Crank arm in the outer plane: from the counterweight crescent, through the hub, out to the pin.
+                    CrankSide cs = res.Sides[side];
+                    float sign = side == 0 ? -1f : 1f;
+                    if (!cs.HasPin) continue;
+                    float outer = Mathf.Max(cs.CrankOuter, res.OutboardLimit + CrankThickness + 0.02f);
                     float x0 = outer - CrankThickness, x1 = outer - 0.002f;
-                    float pinDist = res.PinCentre.magnitude;
-                    float angle = Mathf.Atan2(res.PinCentre.y, res.PinCentre.x) * Mathf.Rad2Deg; // (y,z) -> rotation about X from +Y
-                    float bx0 = side > 0 ? x0 : -x1, bx1 = side > 0 ? x1 : -x0;
-                    pb.AddBoxRotatedX(new Vector3(bx0, -(res.CounterweightInnerR + 0.03f), -ArmHalfWidth),
-                                      new Vector3(bx1, pinDist, ArmHalfWidth), angle, 0);
+                    float pinDist = cs.PinCentre.magnitude;
+                    float pinAngle = Mathf.Atan2(cs.PinCentre.y, cs.PinCentre.x) * Mathf.Rad2Deg;
+                    // Axle end, out through the frame to the crank's outer face (steel).
+                    AddCylinder(pb, sign, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 1);
+                    // Hub boss pressed on the axle, from the frame out to the crank's outer plane.
+                    AddCylinder(pb, sign, res.OutboardLimit, outer, 0f, 0f, HubRadius, 0);
+                    // Crank arm in the outer plane, from the hub out to the pin.
+                    float bx0 = sign > 0 ? x0 : -x1, bx1 = sign > 0 ? x1 : -x0;
+                    pb.AddBoxRotatedX(new Vector3(bx0, 0f, -ArmHalfWidth), new Vector3(bx1, pinDist, ArmHalfWidth), pinAngle, 0);
                     // Boss around the crank pin.
-                    AddCylinder(pb, side, x0, x1, res.PinCentre.x, res.PinCentre.y, res.PinBossRadius, 0);
+                    AddCylinder(pb, sign, x0, x1, cs.PinCentre.x, cs.PinCentre.y, cs.PinBossRadius, 0);
+
+                    // Counterweight opposite the pin. Existing ones get a web from the hub out to them, so they are
+                    // visibly carried by the crank; missing ones are generated (crescent + web).
+                    float cwAngle = cs.HasCounterweight ? cs.CwAngle : pinAngle + 180f;
+                    float half = cs.HasCounterweight ? cs.CwHalfAngle : 55f;
+                    float cwIn = cs.HasCounterweight ? cs.CwInnerR : 0.42f * res.RMax;
+                    float wx0 = sign > 0 ? x0 : -x1, wx1 = sign > 0 ? x1 : -x0;
+                    pb.AddSectorX(wx0, wx1, 0f, cwIn + 0.04f, cwAngle, half * 0.85f, 0);
+                    if (!cs.HasCounterweight)
+                    {
+                        float cx0 = outer - 0.075f, cx1 = outer;
+                        pb.AddSectorX(sign > 0 ? cx0 : -cx1, sign > 0 ? cx1 : -cx0, cwIn, 0.82f * res.RMax, cwAngle, half, 0);
+                    }
                 }
                 // Place the crank in axle space (body-aligned, origin on the axle) but parented to the
                 // rotating wheelset so it turns with the wheel.
                 GameObject crank = Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
-                crank.transform.position = mf.transform.TransformPoint(res.AxleLocal);
-                crank.transform.rotation = body.rotation;
-                Vector3 ps = mf.transform.lossyScale, bs = body.lossyScale;
-                crank.transform.localScale = new Vector3(bs.x / ps.x, bs.y / ps.y, bs.z / ps.z);
+                // Fixed in the wheel mesh's frame as measured, so it stays in phase whatever pose the wheel is in now.
+                crank.transform.localPosition = res.AxleLocal;
+                crank.transform.localRotation = res.MeshFromAxle.rotation;
+                crank.transform.localScale = res.MeshFromAxle.lossyScale;
             }
 
             // Frame: in body space, spanning all driving axles.

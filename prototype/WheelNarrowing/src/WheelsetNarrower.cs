@@ -31,10 +31,11 @@ namespace WheelNarrowing
 
         /// Narrows driver wheelsets (with generated outside frame and cranks) and other wheelsets
         /// (pony/trailing trucks: wheels only).
-        public static void Apply(Transform body, string carIdentifier, float driverDiameter, float[] otherDiameters)
+        public static void Apply(Transform body, string carIdentifier, float driverDiameter, float[] otherDiameters, bool dropFrontDriver)
         {
             int drivers = 0, others = 0;
             var lod0 = new List<(MeshFilter, NarrowResult)>();
+            var allDrivers = new List<(MeshFilter mf, NarrowResult res)>();
             foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
             {
                 Mesh src = mf.sharedMesh;
@@ -51,11 +52,13 @@ namespace WheelNarrowing
                 if (isDriver)
                 {
                     drivers++;
+                    allDrivers.Add((mf, res));
                     if (!IsLowerLod(src.name)) lod0.Add((mf, res));
                 }
                 else others++;
             }
             Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes");
+            if (dropFrontDriver) FrontDriverRemover.Apply(body, allDrivers, lod0);
             OutsideFrameBuilder.Build(body, lod0);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
@@ -141,6 +144,61 @@ namespace WheelNarrowing
                     kind[kv.Key] = k;
                 }
 
+                // Crank pin and counterweight, per side (the sides are quartered, so they differ).
+                var sides = new CrankSide[2];
+                var cwIsland = new int[] { -1, -1 };
+                var pinIsland = new int[] { -1, -1 };
+                for (int side = 0; side < 2; side++)
+                {
+                    var cs = sides[side] = new CrankSide();
+                    // Pin: a compact outboard island, the one whose centre is furthest from the axle.
+                    int pin = -1;
+                    foreach (var kv in stats)
+                    {
+                        IslandStats st = kv.Value;
+                        if (st.SpansBothSides || st.Side != side || kind[kv.Key] != Kind.Outboard || st.Extent > 0.3f * rMax || st.Count < 8) continue;
+                        if (pin < 0) { pin = kv.Key; continue; }
+                        float d = Mathf.Round(st.Centroid.magnitude * 50f), dp = Mathf.Round(stats[pin].Centroid.magnitude * 50f);
+                        if (d > dp || (d == dp && st.AbsXMax > stats[pin].AbsXMax)) pin = kv.Key;
+                    }
+                    pinIsland[side] = pin;
+                    // Counterweight: a crescent (>= 80 degrees, not a spoke) at the rim side, opposite the pin.
+                    // It may be a separate outboard piece or cast into the wheel centre (then classified Moves).
+                    int cw = -1;
+                    foreach (var kv in stats)
+                    {
+                        IslandStats st = kv.Value;
+                        Kind k = kind[kv.Key];
+                        if (st.SpansBothSides || st.Side != side || (k != Kind.Outboard && k != Kind.Moves) || kv.Key == pin) continue;
+                        if (st.RMax < 0.6f * rMax || st.RMin < 0.15f * rMax || st.Sectors < 8 || st.Sectors > 24 || st.Extent < 0.3f * rMax) continue;
+                        if (pin >= 0 && Vector2.Dot(st.Centroid, stats[pin].Centroid) >= 0) continue;
+                        if (cw < 0 || st.Count > stats[cw].Count) cw = kv.Key;
+                    }
+                    cwIsland[side] = cw;
+                    if (pin >= 0)
+                    {
+                        cs.HasPin = true;
+                        cs.PinCentre = stats[pin].Centroid;
+                        cs.PinBossRadius = Mathf.Clamp((stats[pin].RMax - stats[pin].RMin) / 2f + 0.025f, 0.05f, 0.14f);
+                    }
+                    if (cw >= 0)
+                    {
+                        IslandStats st = stats[cw];
+                        cs.HasCounterweight = true;
+                        cs.CwInnerR = st.RMin; cs.CwOuterR = st.RMax;
+                        cs.CwAngle = Mathf.Atan2(st.Centroid.y, st.Centroid.x) * Mathf.Rad2Deg;
+                        cs.CwHalfAngle = Mathf.Clamp(st.Sectors * 5f, 30f, 75f);
+                        if (!cs.HasPin)
+                        {
+                            cs.HasPin = true;
+                            cs.PinCentre = -st.Centroid.normalized * 0.52f * rMax;
+                        }
+                        // Keep a cast-in counterweight outboard on the crank instead of moving it in with the wheel.
+                        kind[cw] = Kind.Outboard;
+                    }
+                    cs.CrankOuter = cw >= 0 ? Mathf.Min(stats[cw].AbsXMax, slabOuter + 0.06f) : slabOuter;
+                }
+
                 Matrix4x4 meshFromBody = bodyFromMesh.inverse;
                 var counts = new int[4];
                 for (int i = 0; i < n; i++)
@@ -173,39 +231,31 @@ namespace WheelNarrowing
                     OutboardLimit = outboardLimit,
                     RMax = rMax,
                     AxleLocal = meshFromBody.MultiplyPoint3x4(axleBody),
+                    MeshFromAxle = meshFromBody * Matrix4x4.Translate(axleBody),
                     TyreInner = ti,
                     SlabOuter = slabOuter,
                 };
 
-                // Crank pin: the outboard island reaching furthest out. Counterweight: the other outboard island with the largest radius.
-                int pin = -1, cw = -1, steelIsland = -1;
-                foreach (var kv in stats)
-                {
-                    if (kind[kv.Key] == Kind.Welded && kv.Value.SpansBothSides && steelIsland < 0) steelIsland = kv.Key;
-                    if (kind[kv.Key] != Kind.Outboard || kv.Value.XMax < 0) continue; // right side only
-                    if (pin < 0 || kv.Value.AbsXMax > stats[pin].AbsXMax) pin = kv.Key;
-                }
-                foreach (var kv in stats)
-                    if (kind[kv.Key] == Kind.Outboard && kv.Value.XMax > 0 && kv.Key != pin && (cw < 0 || kv.Value.RMax > stats[cw].RMax)) cw = kv.Key;
-                res.CounterweightOuter = cw >= 0 ? stats[cw].AbsXMax : Mathf.Max(outboardLimit + 0.15f, pin >= 0 ? stats[pin].AbsXMin + 0.15f : 0f);
-                res.CounterweightInnerR = cw >= 0 ? stats[cw].RMin : 0.35f * rMax;
-                if (pin >= 0)
-                {
-                    Vector2 sum = Vector2.zero; int cnt = 0;
-                    for (int i = 0; i < n; i++) if (island[i] == pin) { sum += new Vector2(pos[i].y, pos[i].z); cnt++; }
-                    res.PinCentre = sum / cnt;
-                    res.PinBossRadius = Mathf.Clamp((stats[pin].RMax - stats[pin].RMin) / 2f + 0.025f, 0.05f, 0.14f);
-                }
-                else { res.PinCentre = new Vector2(0.5f * rMax, 0f); res.PinBossRadius = 0.08f; }
-
-                int paintVert = FirstVertexOf(island, cw >= 0 ? cw : pin);
+                res.Sides = sides;
+                for (int side = 0; side < 2; side++)
+                    if (sides[side].HasPin) sides[side].PinLocal = res.MeshFromAxle.MultiplyPoint3x4(new Vector3(side == 0 ? -1f : 1f, sides[side].PinCentre.x, sides[side].PinCentre.y));
+                int steelIsland = -1;
+                foreach (var kv in stats) if (kind[kv.Key] == Kind.Welded && kv.Value.SpansBothSides) { steelIsland = kv.Key; break; }
+                int paintSrc = cwIsland[1] >= 0 ? cwIsland[1] : cwIsland[0] >= 0 ? cwIsland[0] : pinIsland[1];
+                int paintVert = FirstVertexOf(island, paintSrc);
                 int steelVert = FirstVertexOf(island, steelIsland);
                 if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
                 if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
 
                 Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moves {counts[(int)Kind.Moves]}, outboard {counts[(int)Kind.Outboard]}, welded {counts[(int)Kind.Welded]}, fixed {counts[(int)Kind.Fixed]}; " +
-                           $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, limit {outboardLimit:F3}; pin {res.PinCentre} boss {res.PinBossRadius:F3}, cw outer {res.CounterweightOuter:F3}");
+                           $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, limit {outboardLimit:F3}");
+                for (int side = 0; side < 2; side++)
+                {
+                    CrankSide cs = sides[side];
+                    Loader.Log($"  {(side == 0 ? "L" : "R")}: pin {(cs.HasPin ? cs.PinCentre.ToString("F2") : "none")} boss {cs.PinBossRadius:F3}; counterweight " +
+                               (cs.HasCounterweight ? $"r [{cs.CwInnerR:F2},{cs.CwOuterR:F2}] at {cs.CwAngle:F0}±{cs.CwHalfAngle:F0} deg" : "none (generated)") + $"; crank outer {cs.CrankOuter:F3}");
+                }
                 return res;
             }
             catch (Exception ex)
@@ -256,19 +306,38 @@ namespace WheelNarrowing
 
         private struct IslandStats
         {
-            public float XMin, XMax, RMin, RMax;
+            public float XMin, XMax, RMin, RMax, YMin, YMax, ZMin, ZMax;
+            public double SumY, SumZ;
+            public int Count;
+            public ulong AngleMask; // 10-degree sectors around the axle
 
-            public static IslandStats Empty => new IslandStats { XMin = float.MaxValue, XMax = float.MinValue, RMin = float.MaxValue, RMax = float.MinValue };
+            public static IslandStats Empty => new IslandStats
+            {
+                XMin = float.MaxValue, XMax = float.MinValue, RMin = float.MaxValue, RMax = float.MinValue,
+                YMin = float.MaxValue, YMax = float.MinValue, ZMin = float.MaxValue, ZMax = float.MinValue,
+            };
 
             public void Add(Vector3 p, float r)
             {
                 XMin = Mathf.Min(XMin, p.x); XMax = Mathf.Max(XMax, p.x);
                 RMin = Mathf.Min(RMin, r); RMax = Mathf.Max(RMax, r);
+                YMin = Mathf.Min(YMin, p.y); YMax = Mathf.Max(YMax, p.y);
+                ZMin = Mathf.Min(ZMin, p.z); ZMax = Mathf.Max(ZMax, p.z);
+                SumY += p.y; SumZ += p.z; Count++;
+                if (r > 1e-3f)
+                {
+                    float a = Mathf.Atan2(p.z, p.y) * Mathf.Rad2Deg + 180f;
+                    AngleMask |= 1UL << Mathf.Clamp((int)(a / 10f), 0, 35);
+                }
             }
 
             public bool SpansBothSides => XMin < -0.1f && XMax > 0.1f;
+            public int Side => XMax > 0 ? 1 : 0;
             public float AbsXMin => SpansBothSides ? 0f : (XMax < 0 ? -XMax : XMin);
             public float AbsXMax => XMax < 0 ? -XMin : Mathf.Max(XMax, -XMin);
+            public Vector2 Centroid => new Vector2((float)(SumY / Count), (float)(SumZ / Count));
+            public float Extent => Mathf.Max(YMax - YMin, ZMax - ZMin);
+            public int Sectors { get { int b = 0; for (ulong m = AngleMask; m != 0; m &= m - 1) b++; return b; } }
         }
 
         /// Union-find over triangles, with vertices also welded by position (split normals/UVs).

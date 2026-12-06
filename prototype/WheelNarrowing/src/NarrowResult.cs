@@ -2,20 +2,32 @@ using UnityEngine;
 
 namespace WheelNarrowing
 {
+    /// Per-side crank data (side index 0 = left / -x, 1 = right / +x). Angles are about the X axis,
+    /// measured from +Y towards +Z, in axle space.
+    internal sealed class CrankSide
+    {
+        public bool HasPin;
+        public Vector2 PinCentre;        // (y, z)
+        public Vector3 PinLocal;         // pin centre in the wheelset mesh's local coordinates
+        public float PinBossRadius = 0.08f;
+        public bool HasCounterweight;    // false: the builder generates one
+        public float CwInnerR, CwOuterR; // crescent radii
+        public float CwAngle;            // direction of the crescent's centroid, degrees
+        public float CwHalfAngle = 50f;  // half its angular span, degrees
+        public float CrankOuter;         // |x| of the crank's outer face
+    }
+
     internal sealed class NarrowResult
     {
         public Mesh Mesh;
         // All |x|, radii and pin positions below are in axle space: body axes, origin on the axle.
-        public Vector3 AxleLocal;
-        public float TyreInner, SlabOuter; // wheel slab |x| before narrowing    // axle centre in the wheelset mesh's local coordinates
-        public float NewOuterFace;   // |x| of the moved wheel's outer face
-        public float OutboardLimit;  // |x| where the outboard parts (counterweight, crank pin) begin
-        public float RMax;           // wheel radius
-        public float CrankRadius;    // crank web radius (covers the crank pin)
-        public Vector2 PinCentre;    // crank pin centre in (y, z), wheel-local
-        public float PinBossRadius;
-        public float CounterweightInnerR; // inner radius of the counterweight crescent
-        public float CounterweightOuter; // |x| of the counterweight's outer face: the crank's outer plane
+        public Vector3 AxleLocal;          // axle centre in the wheelset mesh's local coordinates
+        public Matrix4x4 MeshFromAxle;     // axle space -> mesh local, as measured (generated parts use this)
+        public float TyreInner, SlabOuter; // wheel slab |x| before narrowing
+        public float NewOuterFace;         // |x| of the moved wheel's outer face
+        public float OutboardLimit;        // |x| where the outboard parts (counterweight, crank pin) begin
+        public float RMax;                 // wheel radius
+        public CrankSide[] Sides = { new CrankSide(), new CrankSide() };
         public Vector2 PaintUV, SteelUV;
         public int PaintSub, SteelSub;
     }
