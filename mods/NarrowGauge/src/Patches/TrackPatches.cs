@@ -55,6 +55,34 @@ namespace NarrowGauge.Patches
         }
     }
 
+    /// <summary>
+    /// Far-LOD ties: the ribbon draws plain-track tie runs with a hardcoded half-length of 1.295 m (the standard
+    /// tie, TieImpostor.HalfLength), used for both the ribbon width and the tie length the shader draws.
+    /// Scale it by the current gauge, as the near ties are. (Switch long ties go through AddTieCells, which already
+    /// sizes them from the narrow geometry.)
+    /// </summary>
+    [HarmonyPatch]
+    internal static class LodTieRunLength
+    {
+        static MethodBase TargetMethod() => AccessTools.Method("Track.Lod.TrackLodRibbonBuilder:AddTieRun");
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            var scale = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.TieHalfLength));
+            int replaced = 0;
+            foreach (var ci in instructions)
+            {
+                yield return ci;
+                if (ci.opcode == OpCodes.Ldc_R4 && ci.operand is float f && System.Math.Abs(f - Track.Lod.TieImpostor.HalfLength) < 1e-4f)
+                {
+                    yield return new CodeInstruction(OpCodes.Call, scale);
+                    replaced++;
+                }
+            }
+            if (replaced != 2) Loader.LogError($"LodTieRunLength: expected 2 tie half-lengths in AddTieRun, found {replaced}");
+        }
+    }
+
     // ---- Entry points: push the gauge of what is being built ----
 
     [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateSegmentObject))]
