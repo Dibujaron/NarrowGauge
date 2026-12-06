@@ -33,7 +33,7 @@ namespace UintahAndWestern
         {
             public int[] SliceMap = { 6, 1, 4, 3, 4, 5, 6, 6 };
             public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
-            public bool Trees;
+            public List<DetailRule> Trees;          // null = no trees on our map; rules as for ground cover (scale ignored)
             public List<DetailRule> Details;        // null = keep all ground cover unchanged
         }
 
@@ -77,16 +77,18 @@ namespace UintahAndWestern
             if (o["sliceMap"] is JArray sm) c.SliceMap = sm.Select(t => (int)t).ToArray();
             if (o["tints"] is JObject tints)
                 foreach (var p in tints.Properties()) c.Tints[int.Parse(p.Name)] = ToColor(p.Value);
-            c.Trees = (bool?)o["trees"] ?? false;
-            if (o["details"] is JArray ds)
-                c.Details = ds.OfType<JObject>().Select(d => new DetailRule
-                {
-                    Match = (string)d["match"],
-                    Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
-                    Scale = (float?)d["scale"] ?? 1f,
-                }).ToList();
+            c.Trees = o["trees"] is JArray ts ? ParseRules(ts) : null;
+            if (o["details"] is JArray ds) c.Details = ParseRules(ds);
             return c;
         }
+
+        private static List<DetailRule> ParseRules(JArray rules) =>
+            rules.OfType<JObject>().Select(d => new DetailRule
+            {
+                Match = (string)d["match"],
+                Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
+                Scale = (float?)d["scale"] ?? 1f,
+            }).ToList();
 
         private static Color ToColor(JToken t)
         {
@@ -195,11 +197,11 @@ namespace UintahAndWestern
 
         internal static readonly Dictionary<Material, (string prop, Color color)> TintedOriginals = new Dictionary<Material, (string, Color)>();
 
-        internal static DetailRule RuleFor(GameObject prefab, Config cfg)
+        internal static DetailRule RuleFor(GameObject prefab, List<DetailRule> rules)
         {
-            if (cfg.Details == null) return new DetailRule();
+            if (rules == null) return new DetailRule();
             string name = prefab ? prefab.name : "";
-            return cfg.Details.FirstOrDefault(r => r.Match != null && name.IndexOf(r.Match, StringComparison.OrdinalIgnoreCase) >= 0);
+            return rules.FirstOrDefault(r => r.Match != null && name.IndexOf(r.Match, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
         internal static void TintPrefab(GameObject prefab, Color tint)
@@ -247,7 +249,7 @@ namespace UintahAndWestern
                 Loader.Log("Profile trees: " + string.Join("; ", __instance.trees.Select(t => $"{(t.prefab ? t.prefab.name : "null")} band={t.prominenceBand}")));
                 Loader.Log("Profile details: " + string.Join("; ", __instance.details.Select(d => $"{(d.prefab ? d.prefab.name : "null")} band={d.prominenceBand}")));
             }
-            if (Desert.Active && !Desert.Settings.Trees) includeTrees = false;
+            if (Desert.Active && (Desert.Settings.Trees == null || Desert.Settings.Trees.Count == 0)) includeTrees = false;
         }
 
         private static void Postfix(MapProfile __instance, TerrainData terrainData, ref MapProfile.PrototypeMapping __result)
@@ -267,7 +269,7 @@ namespace UintahAndWestern
                 for (int i = 0; i < __result.DetailIndices.Length && i < protos.Length; i++)
                 {
                     var detail = __instance.details[__result.DetailIndices[i]];
-                    var rule = Desert.RuleFor(detail.prefab, cfg);
+                    var rule = Desert.RuleFor(detail.prefab, cfg.Details);
                     if (rule == null) continue;
                     var proto = protos[i];
                     proto.minWidth *= rule.Scale; proto.maxWidth *= rule.Scale;
@@ -277,7 +279,21 @@ namespace UintahAndWestern
                     keptProtos.Add(proto);
                 }
                 terrainData.detailPrototypes = keptProtos.ToArray();
-                __result = new MapProfile.PrototypeMapping(__result.TreeIndices, keptIdx.ToArray());
+
+                var treeProtos = terrainData.treePrototypes;
+                var keptTreeIdx = new List<int>();
+                var keptTreeProtos = new List<TreePrototype>();
+                for (int i = 0; i < __result.TreeIndices.Length && i < treeProtos.Length; i++)
+                {
+                    var tree = __instance.trees[__result.TreeIndices[i]];
+                    var rule = cfg.Trees == null ? null : Desert.RuleFor(tree.prefab, cfg.Trees);
+                    if (rule == null) continue;
+                    if (rule.Tint.HasValue) Desert.TintPrefab(tree.prefab, rule.Tint.Value);
+                    keptTreeIdx.Add(__result.TreeIndices[i]);
+                    keptTreeProtos.Add(treeProtos[i]);
+                }
+                terrainData.treePrototypes = keptTreeProtos.ToArray();
+                __result = new MapProfile.PrototypeMapping(keptTreeIdx.ToArray(), keptIdx.ToArray());
             }
             catch (Exception ex)
             {

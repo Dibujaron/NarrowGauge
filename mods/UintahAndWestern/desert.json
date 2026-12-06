@@ -10,42 +10,55 @@
         6,
         6
     ],
-    "_tints": "Per destination slice: MicroSplat per-texture tint (linear RGB multiplier, may exceed 1). The game dims its dirt slices to 0.28-0.46, which reads as dark badlands.",
+    "_tints": "Per destination slice: MicroSplat per-texture tint (linear RGB multiplier, may exceed 1). The game dims its dirt slices to 0.28-0.46, which reads as dark badlands. v1 (1.45-1.8, warm) read as orange sand; now greyer buff.",
     "tints": {
         "0": [
-            1.45,
-            1.5,
+            1.15,
+            1.25,
             1.35
         ],
         "2": [
-            1.8,
-            1.7,
-            1.45
+            1.35,
+            1.35,
+            1.3
         ],
         "4": [
-            1.7,
-            1.6,
-            1.4
+            1.3,
+            1.3,
+            1.3
         ],
         "5": [
-            1.6,
-            1.55,
-            1.4
+            1.25,
+            1.28,
+            1.3
         ],
         "6": [
-            1.5,
-            1.55,
-            1.4
+            1.15,
+            1.25,
+            1.35
         ],
         "7": [
-            1.55,
-            1.6,
-            1.45
+            1.2,
+            1.28,
+            1.35
         ]
     },
-    "trees": false,
+    "trees": [
+        {
+            "match": "Poplar"
+        }
+    ],
     "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Game bushes tinted grey-green stand in for sagebrush until real models exist. Tints are multipliers on green foliage: boost red and blue for sage grey-green, boost red for straw.",
     "details": [
+        {
+            "match": "grey_willow",
+            "tint": [
+                1.1,
+                1.0,
+                1.0
+            ],
+            "scale": 1.0
+        },
         {
             "match": "maple_bush",
             "tint": [
@@ -91,5 +104,6 @@
             ],
             "scale": 0.8
         }
-    ]
+    ],
+    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Only poplars (Fremont cottonwood stand-ins); they grow where land cover is Trees, which desertify.py now keeps along the river."
 }

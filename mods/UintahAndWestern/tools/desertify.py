@@ -11,7 +11,8 @@ road masks stamp.
 Rules:
   Grass  -> Bare, keeping --keep-grass as Grass (scattered)
   Shrub  -> Bare, keeping --keep-shrub as Wetland (brush with no trees: avoids pines)
-  Trees  -> Wetland (riparian brush; the game's trees are conifers)
+  Trees  -> kept (the code mod lets only poplars grow: riparian cottonwoods);
+            --no-trees turns them into Wetland brush instead
   Bare   -> Dirt in noise patches covering about --dirt of it
   Water, Crops, Built unchanged.
 
@@ -43,12 +44,13 @@ def patches(shape, rng, cell=12):
     return (g[y0, x0] * (1 - fx) * (1 - fy) + g[y0, x0 + 1] * fx * (1 - fy)
             + g[y0 + 1, x0] * (1 - fx) * fy + g[y0 + 1, x0 + 1] * fx * fy)
 
-def remap(src, rng, keep_grass, keep_shrub, dirt):
+def remap(src, rng, keep_grass, keep_shrub, dirt, keep_trees=True):
     out = src.copy()
     r = rng.random(src.shape)
     out[src == GRASS] = np.where(r[src == GRASS] < keep_grass, GRASS, BARE)
     out[src == SHRUB] = np.where(r[src == SHRUB] < keep_shrub, WETLAND, BARE)
-    out[src == TREES] = WETLAND
+    if not keep_trees:
+        out[src == TREES] = WETLAND
     p = patches(src.shape, rng)
     out[(out == BARE) & (p < dirt)] = DIRT
     return out
@@ -60,6 +62,7 @@ if __name__ == '__main__':
     ap.add_argument('--keep-grass', type=float, default=0.15)
     ap.add_argument('--keep-shrub', type=float, default=0.35)
     ap.add_argument('--dirt', type=float, default=0.45)
+    ap.add_argument('--no-trees', action='store_true')
     a = ap.parse_args()
     total = np.zeros(256, int)
     for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
@@ -70,7 +73,7 @@ if __name__ == '__main__':
         dst = bytearray(open(dst_path, 'rb').read())
         doff, dw, dh = find_rbio(dst)
         assert (dw, dh) == (w, h)
-        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt)
+        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees)
         dst[doff:doff+w*h] = new.tobytes()
         tmp = dst_path + '.tmp'
         open(tmp, 'wb').write(dst)
