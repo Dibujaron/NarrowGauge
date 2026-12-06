@@ -18,8 +18,8 @@ namespace NarrowGauge.Patches
             "(narrowGauge section) by name or in metres.";
 
         internal const string BreakTooltip =
-            "Track of different gauges meets here, so the rails don't line up. Trains still run through " +
-            "for now; set both sides to one gauge unless the break is meant.";
+            "Track of different gauges meets here, so the rails don't line up, and cars derail running " +
+            "through. Set both sides to one gauge unless the break is meant.";
 
         /// <summary>The editor's gauge choices, plus <paramref name="current"/> if it is some other gauge.</summary>
         private static List<float> Choices(float? current)

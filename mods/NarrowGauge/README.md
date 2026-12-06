@@ -6,6 +6,8 @@ A map has a **default gauge**, and any segment can **override** it. Track is dra
 
 The mod doesn't touch saves or multiplayer. Gauge is map data, and every client loads the same map.
 
+**Cars run on one gauge.** A car on track of another gauge derails as soon as it moves, and the car placer refuses to put it there. Cars are standard gauge unless a mod registers them as something else (see below).
+
 ## In the map editor
 
 - **Track panel** (nothing selected): **Map Gauge** sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
@@ -34,7 +36,7 @@ A top-level `narrowGauge` section:
 
 ## For other mods
 
-Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.2.0` to the dependencies in your `Info.json`. The API is the public static class `NarrowGauge.TrackGauge`:
+Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dependencies in your `Info.json`. The API is the public static class `NarrowGauge.TrackGauge`:
 
 | Member | What it gives |
 | --- | --- |
@@ -43,6 +45,8 @@ Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.2.0` to the dep
 | `MapDefault`, `Standard`, `AnyNonStandard` | The map default, standard gauge (1.435), and whether any track is other than standard. |
 | `BreakAt(TrackNode)` | The gauges meeting at a node, if they differ; empty otherwise. |
 | `Same`, `Label`, `TryParse` | Compare, display and parse gauges. |
+| `SetCarGauge(definitionId, gauge)` | Registers the gauge a car definition runs on. Call it when your mod loads. Unregistered cars are standard. |
+| `OfCar(Car)`, `OfCarDefinition(id)` | The gauge a car runs on. |
 | `Changed` | Event raised after a map load or a gauge edit in the editor. |
 
 ## How it works
@@ -53,7 +57,7 @@ The rail head and rail height stay standard, so cars ride at the same height.
 
 ## Not done yet
 
-- **Cars aren't restricted to a gauge.** Trains run through gauge breaks as if they weren't there.
+- **Spawned cars aren't checked.** Interchanges and industries spawn whatever their map asks for, so stock standard-gauge cars can turn up on narrow track. They derail when moved.
 - **Diamonds** between tracks of different gauges.
 - **Dual-gauge track.**
 - **Far-detail tie plates.** These are drawn by the tie shader at the standard rail spacing, so they sit a few centimetres off the rails. That is only visible at a distance where it doesn't matter.

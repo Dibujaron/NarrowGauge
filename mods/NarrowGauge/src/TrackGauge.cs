@@ -41,6 +41,19 @@ namespace NarrowGauge
         /// </summary>
         public static bool TryParse(string text, out float gauge) => Gauges.TryParse(text, out gauge);
 
+        /// <summary>
+        /// Registers the gauge a car definition runs on (by its identifier, e.g. "dibujaron/ls-282-kn35").
+        /// Unregistered cars are standard gauge. A car on track of another gauge derails when it moves, and
+        /// the car placer won't put it there. Call this when your mod loads.
+        /// </summary>
+        public static void SetCarGauge(string definitionIdentifier, float gauge) => CarGauges.Set(definitionIdentifier, gauge);
+
+        /// <summary>The gauge a car runs on: as registered, else standard.</summary>
+        public static float OfCar(Model.Car car) => CarGauges.Of(car);
+
+        /// <summary>The gauge a car definition runs on: as registered, else standard.</summary>
+        public static float OfCarDefinition(string definitionIdentifier) => CarGauges.Of(definitionIdentifier);
+
         /// <summary>Raised on the main thread after the map's gauges change: map load, or an edit in the map editor.</summary>
         public static event Action Changed
         {
