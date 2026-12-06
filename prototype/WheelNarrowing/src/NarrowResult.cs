@@ -9,6 +9,9 @@ namespace WheelNarrowing
         public float OutboardLimit;  // |x| where the outboard parts (counterweight, crank pin) begin
         public float RMax;           // wheel radius
         public float CrankRadius;    // crank web radius (covers the crank pin)
+        public Vector2 PinCentre;    // crank pin centre in (y, z), wheel-local
+        public float PinBossRadius;
+        public float CounterweightInnerR; // inner radius of the counterweight crescent
         public float CounterweightOuter; // |x| of the counterweight's outer face: the crank's outer plane
         public Vector2 PaintUV, SteelUV;
         public int PaintSub, SteelSub;

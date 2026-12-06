@@ -152,12 +152,22 @@ namespace WheelNarrowing
                     if (kind[kv.Key] == Kind.Outboard && kv.Value.XMax > 0 && kv.Key != pin && (cw < 0 || kv.Value.RMax > stats[cw].RMax)) cw = kv.Key;
                 res.CrankRadius = pin >= 0 ? stats[pin].RMax + 0.03f : 0.4f * rMax;
                 res.CounterweightOuter = cw >= 0 ? stats[cw].AbsXMax : outboardLimit + 0.2f;
+                res.CounterweightInnerR = cw >= 0 ? stats[cw].RMin : 0.35f * rMax;
+                if (pin >= 0)
+                {
+                    // Pin centre: mean (y, z) of the pin island's vertices; boss radius from its radial extent.
+                    Vector2 sum = Vector2.zero; int cnt = 0;
+                    for (int i = 0; i < n; i++) if (island[i] == pin) { sum += new Vector2(pos[i].y, pos[i].z); cnt++; }
+                    res.PinCentre = sum / cnt;
+                    res.PinBossRadius = (stats[pin].RMax - stats[pin].RMin) / 2f + 0.025f;
+                }
+                else { res.PinCentre = new Vector2(0.5f * rMax, 0f); res.PinBossRadius = 0.08f; }
                 int paintVert = FirstVertexOf(island, cw >= 0 ? cw : pin);
                 int steelVert = FirstVertexOf(island, axleIsland);
                 if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
                 if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
-                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, counterweight outer {res.CounterweightOuter:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
+                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, counterweight outer {res.CounterweightOuter:F3}, pin {res.PinCentre} boss {res.PinBossRadius:F3}, cw inner r {res.CounterweightInnerR:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
                 return res;
             }
             catch (Exception ex)

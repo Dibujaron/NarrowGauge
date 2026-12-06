@@ -101,3 +101,11 @@ Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/
   - **Moves:** sits in the wheel zone (outboard of the tyre's inner face) and covers the full 360°. These are the tyre and wheel centre; move in by Δ. The first version tested "reaches the hub", which failed on LOD1+ because those wheel centres have no hub vertices.
   - **Outboard:** in the wheel zone but a partial circle (counterweight, crank pin). Kept as is, compressed only where it intrudes on the frame space (moved wheel face + 0.10 m). On the G-24 this leaves the counterweights at their full ~0.20 m thickness.
   - **Fixed:** inboard of the wheel zone (inside eccentrics on `Driversnstuff_03`); untouched.
+
+## Open issues from in-game testing (G-24)
+
+- [ ] **Brake shoes hover** at the old wheel positions, over where the standard-gauge rails were. They need to move in with the wheels (`Frame_NN` brake rigging, per side).
+- [ ] **Curved part hanging behind the second driver**, as if it hugged the back of the wheel (screenshot 2026-12-06 11:43). Unidentified: sand pipe, splasher or brake hanger. Find which mesh it is and move it with the wheels.
+- [ ] **Inside Stephenson valve gear:** the eccentrics (`Driversnstuff_03` "fixed" islands, |x| 0.25–0.45) are left in place, but the moved wheel's inner face is now at |x| ≈ 0.42. The outer eccentric probably overlaps the wheel hub by up to ~3 cm. It wasn't visible in game. A proper fix narrows the inside valve gear too (eccentrics and eccentric rods, `Rods_07`–`Rods_11`).
+- [x] Counterweights hovered → crank built in the counterweight's outer plane.
+- [~] Crank shape: a full disc read as a second wheel. Replaced with a Hartford-style **arm** (hub → pin, counterweight opposite) with a pin boss.

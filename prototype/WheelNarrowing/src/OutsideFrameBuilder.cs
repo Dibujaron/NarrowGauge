@@ -5,12 +5,13 @@ namespace WheelNarrowing
 {
     /// Generates the outside frame (one bar per side with a journal box at each driving axle) and the
     /// cranks (on each axle end, turning with the wheel: hub boss + crank web in the counterweight's outer
-    /// plane, so counterweight and crank pin read as one Hartford-style crank pressed on the axle).
+    /// plane: an arm from the counterweight through the hub to the crank pin, Hartford style).
     internal static class OutsideFrameBuilder
     {
         private const string PartName = "NarrowGauge_Generated";
         private const float CrankThickness = 0.04f;
         private const float HubRadius = 0.16f;
+        private const float ArmHalfWidth = 0.09f;
         private const float JournalRadius = 0.085f;
 
         public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels)
@@ -28,8 +29,15 @@ namespace WheelNarrowing
                     AddCylinder(pb, side, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 1);
                     // Hub boss pressed on the axle, from the frame out to the crank's outer plane.
                     AddCylinder(pb, side, res.OutboardLimit, outer, 0f, 0f, HubRadius, 0);
-                    // Crank web in the outer plane, joining hub, crank pin boss and counterweight.
-                    AddCylinder(pb, side, outer - CrankThickness, outer - 0.002f, 0f, 0f, res.CrankRadius, 0);
+                    // Crank arm in the outer plane: from the counterweight crescent, through the hub, out to the pin.
+                    float x0 = outer - CrankThickness, x1 = outer - 0.002f;
+                    float pinDist = res.PinCentre.magnitude;
+                    float angle = Mathf.Atan2(res.PinCentre.y, res.PinCentre.x) * Mathf.Rad2Deg; // (y,z) -> rotation about X from +Y
+                    float bx0 = side > 0 ? x0 : -x1, bx1 = side > 0 ? x1 : -x0;
+                    pb.AddBoxRotatedX(new Vector3(bx0, -(res.CounterweightInnerR + 0.03f), -ArmHalfWidth),
+                                      new Vector3(bx1, pinDist, ArmHalfWidth), angle, 0);
+                    // Boss around the crank pin.
+                    AddCylinder(pb, side, x0, x1, res.PinCentre.x, res.PinCentre.y, res.PinBossRadius, 0);
                 }
                 Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
             }

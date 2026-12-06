@@ -46,6 +46,15 @@ namespace WheelNarrowing
             Quad(p001, p000, p100, p101, Vector3.down, sub);
         }
 
+        /// Box given in a local frame, then rotated about the X axis (through the origin) by `angleDeg`.
+        public void AddBoxRotatedX(Vector3 min, Vector3 max, float angleDeg, int sub)
+        {
+            int start = _v.Count;
+            AddBox(min, max, sub);
+            Quaternion q = Quaternion.AngleAxis(angleDeg, Vector3.right);
+            for (int i = start; i < _v.Count; i++) { _v[i] = q * _v[i]; _n[i] = q * _n[i]; }
+        }
+
         /// Cylinder along X from x0 to x1, axis through (y, z), with end caps.
         public void AddCylinderX(float x0, float x1, float y, float z, float radius, int sub, int segments = 32)
         {
