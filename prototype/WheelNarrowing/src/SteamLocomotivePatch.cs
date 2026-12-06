@@ -4,19 +4,21 @@ using Model;
 
 namespace WheelNarrowing
 {
-    /// After a steam loco's model is instantiated, narrow its driver wheelsets (prototype: G-24 only).
+    /// After a steam loco's model is instantiated, narrow its driver wheelsets (prototype: the five kitbash picks).
     [HarmonyPatch(typeof(SteamLocomotive), "DidLoadModels")]
     internal static class SteamLocomotivePatch
     {
-        private const string TargetIdentifier = "ls-260-g24";
+        private static readonly string[] Targets = { "ls-260-g24", "ls-460-t17", "ls-280-c25", "ls-262-g16", "ls-282-k35" };
 
         private static void Postfix(SteamLocomotive __instance)
         {
             try
             {
                 string id = __instance.DefinitionInfo.Identifier ?? "";
-                if (!id.EndsWith(TargetIdentifier, StringComparison.Ordinal)) return;
-                WheelsetNarrower.Apply(__instance.BodyTransform, id);
+                if (Array.FindIndex(Targets, t => id.EndsWith(t, StringComparison.Ordinal)) < 0) return;
+                if (!(__instance.Definition is Model.Definition.Data.SteamLocomotiveDefinition def)) return;
+                float dia = def.Wheelsets[def.MainDriverIndex].Diameter;
+                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia);
             }
             catch (Exception ex)
             {

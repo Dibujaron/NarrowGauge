@@ -39,7 +39,13 @@ namespace WheelNarrowing
                     // Boss around the crank pin.
                     AddCylinder(pb, side, x0, x1, res.PinCentre.x, res.PinCentre.y, res.PinBossRadius, 0);
                 }
-                Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
+                // Place the crank in axle space (body-aligned, origin on the axle) but parented to the
+                // rotating wheelset so it turns with the wheel.
+                GameObject crank = Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
+                crank.transform.position = mf.transform.TransformPoint(res.AxleLocal);
+                crank.transform.rotation = body.rotation;
+                Vector3 ps = mf.transform.lossyScale, bs = body.lossyScale;
+                crank.transform.localScale = new Vector3(bs.x / ps.x, bs.y / ps.y, bs.z / ps.z);
             }
 
             // Frame: in body space, spanning all driving axles.
@@ -47,9 +53,9 @@ namespace WheelNarrowing
             float frameIn = r0.NewOuterFace + 0.012f, frameOut = r0.OutboardLimit - 0.006f;
             float zMin = float.MaxValue, zMax = float.MinValue, ySum = 0f;
             var axles = new List<Vector3>();
-            foreach (var (mf, _) in wheels)
+            foreach (var (mf, res) in wheels)
             {
-                Vector3 p = body.InverseTransformPoint(mf.transform.position);
+                Vector3 p = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal));
                 axles.Add(p);
                 zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); ySum += p.y;
             }
@@ -84,7 +90,7 @@ namespace WheelNarrowing
 
         /// Adds a renderer for the generated mesh under `parent`, borrowing materials, layer and
         /// rendering settings from the wheelset renderer.
-        private static void Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res)
+        private static GameObject Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res)
         {
             var go = new GameObject(PartName);
             go.layer = source.gameObject.layer;
@@ -103,6 +109,7 @@ namespace WheelNarrowing
                 mr.lightProbeUsage = srcRenderer.lightProbeUsage;
                 mr.reflectionProbeUsage = srcRenderer.reflectionProbeUsage;
             }
+            return go;
         }
     }
 }

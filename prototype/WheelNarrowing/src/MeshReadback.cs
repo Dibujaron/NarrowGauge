@@ -70,6 +70,15 @@ namespace WheelNarrowing
             return new Vector3(BitConverter.ToSingle(b, o), BitConverter.ToSingle(b, o + 4), BitConverter.ToSingle(b, o + 8));
         }
 
+        public void SetPosition(int v, Vector3 p)
+        {
+            byte[] b = VertexStreams[PositionStream];
+            int o = v * Strides[PositionStream] + PositionOffset;
+            Buffer.BlockCopy(BitConverter.GetBytes(p.x), 0, b, o, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(p.y), 0, b, o + 4, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(p.z), 0, b, o + 8, 4);
+        }
+
         public void SetX(int v, float x)
         {
             byte[] b = VertexStreams[PositionStream];

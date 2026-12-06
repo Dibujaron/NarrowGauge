@@ -4,71 +4,98 @@ using UnityEngine;
 
 namespace WheelNarrowing
 {
-    /// Outside-frame conversion of driver wheelsets (see docs/kitbash-anatomy.md):
-    /// tyre and wheel centre move inward to 3 ft gauge; counterweight and crank pin stay outboard
-    /// (compressed only where they intrude on frame space); the axle is shortened.
+    /// Outside-frame conversion of driver wheelsets (see docs/kitbash-anatomy.md), v3 rules:
+    ///
+    /// Work happens in *axle space*: body axes (x across track, y up, z forward) with the origin on the
+    /// axle. That makes it independent of how the mesh was authored (the K-35's drivers are ~3x scale
+    /// with the axle along local Z).
+    ///
+    /// The tyre (islands reaching the rim) defines the wheel slab [tyre inner face, tyre outer face + slack].
+    ///   Welded   spans both sides (axle, possibly wheel centres)   -> continuous per-vertex map
+    ///   Fixed    starts inboard of the slab (inside eccentrics)     -> untouched
+    ///   Moves    entirely within the slab (tyre, spokes, centre)    -> move in by Delta
+    ///   Welded   tyre fused with crank parts                        -> continuous per-vertex map
+    ///   Outboard crank pin, boss, proud counterweight               -> stay (compressed only where they
+    ///                                                                 intrude on the frame space)
     internal static class WheelsetNarrower
     {
         private const float StandardGauge = 1.435f;
         private const float NarrowGauge = 0.914f;
-        private const float Delta = (StandardGauge - NarrowGauge) / 2f; // ~0.26 m per side
-        private const float MinFrameSpace = 0.10f; // room between the moved wheel and the outboard parts
-
-        // Wheelset meshes on the G-24 (all LODs). Prototype-specific.
-        private static readonly string[] WheelsetPrefixes = { "Driversnstuff_03_", "Driversnstuff_04_", "Driversnstuff_05_" };
+        internal const float Delta = (StandardGauge - NarrowGauge) / 2f; // ~0.26 m per side
+        private const float MinFrameSpace = 0.10f;  // room between the moved wheel and the outboard parts
+        private const float SlabSlackIn = 0.02f;
+        private const float SlabSlackOut = 0.03f;   // hub bosses sit slightly proud of the tyre
+        private const float Blend = 0.05f;          // stretch zone for welded pieces beyond the slab
 
         private static readonly Dictionary<Mesh, NarrowResult> Cache = new Dictionary<Mesh, NarrowResult>();
 
-        public static void Apply(Transform body, string carIdentifier)
+        public static void Apply(Transform body, string carIdentifier, float driverDiameter)
         {
-            int replaced = 0;
+            int replaced = 0, candidates = 0;
             var lod0 = new List<(MeshFilter, NarrowResult)>();
             foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
             {
                 Mesh src = mf.sharedMesh;
-                if (src == null || !IsWheelset(src.name)) continue;
+                if (src == null || !LooksLikeDriverWheelset(body, mf, src, driverDiameter)) continue;
+                candidates++;
                 if (!Cache.TryGetValue(src, out NarrowResult res))
                 {
-                    res = Narrow(src);
+                    res = Narrow(src, BodyFromMesh(body, mf));
                     Cache[src] = res;
                 }
                 if (res == null) continue;
                 mf.sharedMesh = res.Mesh;
                 replaced++;
-                if (src.name.EndsWith("_LOD0", StringComparison.Ordinal)) lod0.Add((mf, res));
+                if (!IsLowerLod(src.name)) lod0.Add((mf, res));
             }
-            Loader.Log($"{carIdentifier}: replaced {replaced} wheelset meshes");
+            Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}, {candidates} wheelset meshes found, {replaced} narrowed, {lod0.Count} full-detail");
             OutsideFrameBuilder.Build(body, lod0);
         }
 
-        private static bool IsWheelset(string name)
+        private static bool IsLowerLod(string name) =>
+            name.Contains("_LOD1") || name.Contains("_LOD2") || name.Contains("_LOD3");
+
+        private static Matrix4x4 BodyFromMesh(Transform body, MeshFilter mf) => body.worldToLocalMatrix * mf.transform.localToWorldMatrix;
+
+        /// About one driver diameter tall and long, spanning both sides, roughly centred, at axle height.
+        private static bool LooksLikeDriverWheelset(Transform body, MeshFilter mf, Mesh mesh, float dia)
         {
-            foreach (string p in WheelsetPrefixes)
-                if (name.StartsWith(p, StringComparison.Ordinal)) return true;
-            return false;
+            Bounds b = mesh.bounds;
+            Matrix4x4 m = BodyFromMesh(body, mf);
+            Vector3 lo = Vector3.positiveInfinity, hi = Vector3.negativeInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 c = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                Vector3 p = m.MultiplyPoint3x4(c);
+                lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
+            }
+            Vector3 size = hi - lo, ctr = (lo + hi) / 2f;
+            return Mathf.Abs(size.y - dia) < 0.12f * dia && Mathf.Abs(size.z - dia) < 0.12f * dia
+                && lo.x < -0.6f && hi.x > 0.6f && Mathf.Abs(ctr.x) < 0.15f && Mathf.Abs(ctr.y - dia / 2f) < 0.15f;
         }
 
-        private static NarrowResult Narrow(Mesh src)
+        private static NarrowResult Narrow(Mesh src, Matrix4x4 bodyFromMesh)
         {
             try
             {
                 RawMesh raw = RawMesh.Read(src);
                 int n = raw.VertexCount;
-                var pos = new Vector3[n];
-                for (int i = 0; i < n; i++) pos[i] = raw.GetPosition(i);
+                var local = new Vector3[n];
+                var pos = new Vector3[n]; // axle space
+                for (int i = 0; i < n; i++) { local[i] = raw.GetPosition(i); pos[i] = bodyFromMesh.MultiplyPoint3x4(local[i]); }
 
-                int[] island = FindIslands(pos, raw.GetTriangles());
+                // Axle centre (body space): middle of the y/z extents.
+                float yMin = float.MaxValue, yMax = float.MinValue, zMin = float.MaxValue, zMax = float.MinValue;
+                foreach (Vector3 p in pos) { yMin = Mathf.Min(yMin, p.y); yMax = Mathf.Max(yMax, p.y); zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); }
+                var axleBody = new Vector3(0f, (yMin + yMax) / 2f, (zMin + zMax) / 2f);
+                for (int i = 0; i < n; i++) pos[i] -= axleBody;
 
-                // Axle is the local origin in Y/Z. Measure the wheel radius.
+                int[] island = FindIslands(local, raw.GetTriangles());
+
                 float rMax = 0f;
                 var r = new float[n];
-                for (int i = 0; i < n; i++)
-                {
-                    r[i] = new Vector2(pos[i].y, pos[i].z).magnitude;
-                    rMax = Mathf.Max(rMax, r[i]);
-                }
+                for (int i = 0; i < n; i++) { r[i] = new Vector2(pos[i].y, pos[i].z).magnitude; rMax = Mathf.Max(rMax, r[i]); }
 
-                // Per-island stats.
                 var stats = new Dictionary<int, IslandStats>();
                 for (int i = 0; i < n; i++)
                 {
@@ -77,97 +104,94 @@ namespace WheelNarrowing
                     stats[island[i]] = s;
                 }
 
-                // Wheel zone: the tyre islands (reach the rim). Its inner face (|x|) bounds the zone.
-                float wheelInner = float.MaxValue;
+                // Tyre faces.
+                float ti = float.MaxValue, to = float.MinValue;
                 foreach (IslandStats s in stats.Values)
-                    if (!s.SpansBothSides && s.RMax >= 0.95f * rMax) wheelInner = Mathf.Min(wheelInner, s.AbsXMin);
-                if (wheelInner == float.MaxValue) throw new InvalidOperationException("no tyre island found");
-                float zoneInner = wheelInner - 0.02f;
+                    if (!s.SpansBothSides && s.RMax >= 0.95f * rMax) ti = Mathf.Min(ti, s.AbsXMin);
+                if (ti == float.MaxValue) throw new InvalidOperationException("no tyre island found");
+                foreach (IslandStats s in stats.Values)
+                    if (!s.SpansBothSides && s.RMax >= 0.95f * rMax && s.AbsXMax < ti + 0.3f) to = Mathf.Max(to, s.AbsXMax);
+                if (to == float.MinValue) to = ti + 0.14f;
+                float zoneInner = ti - SlabSlackIn, slabOuter = to + SlabSlackOut;
+                float newOuterFace = slabOuter - Delta;
+                float outboardLimit = newOuterFace + MinFrameSpace;
 
-                // Classify:
-                //   Axle     spans both sides                                  -> shorten
-                //   Moves    in the wheel zone and goes all the way round      -> tyre, wheel centre: move in by Delta
-                //   Outboard in the wheel zone, partial circle                  -> counterweight, crank pin: stay
-                //   Fixed    inboard of the wheel zone (eccentrics etc.)        -> untouched
                 var kind = new Dictionary<int, Kind>();
-                float newOuterFace = 0f;
                 foreach (var kv in stats)
                 {
                     IslandStats s = kv.Value;
                     Kind k;
-                    if (s.SpansBothSides) k = Kind.Axle;
+                    if (s.SpansBothSides) k = Kind.Welded;
                     else if (s.AbsXMin < zoneInner) k = Kind.Fixed;
-                    else if (s.FullCircle) k = Kind.Moves;
+                    else if (s.AbsXMax <= slabOuter) k = Kind.Moves;
+                    else if (s.RMax >= 0.95f * rMax) k = Kind.Welded;
                     else k = Kind.Outboard;
                     kind[kv.Key] = k;
-                    if (k == Kind.Moves) newOuterFace = Mathf.Max(newOuterFace, s.AbsXMax - Delta);
                 }
-                // Outboard parts must clear the moved wheel plus room for the outside frame.
-                float outboardLimit = newOuterFace + MinFrameSpace;
 
-                int moved = 0, outboard = 0, axle = 0, fixedCount = 0;
+                Matrix4x4 meshFromBody = bodyFromMesh.inverse;
+                var counts = new int[4];
                 for (int i = 0; i < n; i++)
                 {
                     float x = pos[i].x, sign = Mathf.Sign(x), ax = Mathf.Abs(x);
                     IslandStats s = stats[island[i]];
-                    switch (kind[island[i]])
+                    Kind k = kind[island[i]];
+                    counts[(int)k]++;
+                    float newAx = ax;
+                    switch (k)
                     {
-                        case Kind.Moves:
-                            raw.SetX(i, x - sign * Delta); moved++; break;
+                        case Kind.Moves: newAx = ax - Delta; break;
+                        case Kind.Welded: newAx = VertexMap(ax, ti, slabOuter); break;
                         case Kind.Outboard:
-                            // Keep shape; only compress the island's inboard end if it intrudes on the frame space.
                             if (s.AbsXMin < outboardLimit)
                             {
                                 float t = (ax - s.AbsXMin) / Mathf.Max(1e-5f, s.AbsXMax - s.AbsXMin);
-                                raw.SetX(i, sign * Mathf.Lerp(outboardLimit, s.AbsXMax, t));
+                                newAx = Mathf.Lerp(outboardLimit, s.AbsXMax, t);
                             }
-                            outboard++; break;
-                        case Kind.Axle:
-                            float half = Mathf.Max(-s.XMin, s.XMax);
-                            raw.SetX(i, x * (1f - Delta / half)); axle++; break;
-                        default:
-                            fixedCount++; break;
+                            break;
                     }
+                    if (newAx != ax)
+                        raw.SetPosition(i, local[i] + meshFromBody.MultiplyVector(new Vector3(sign * (newAx - ax), 0f, 0f)));
                 }
 
-                Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moved {moved}, outboard {outboard}, axle {axle}, fixed {fixedCount}; wheel inner {wheelInner:F3}, new outer face {newOuterFace:F3}, outboard limit {outboardLimit:F3}");
-                // Data for the generated outside frame and cranks.
                 var res = new NarrowResult
                 {
                     Mesh = raw.ToMesh(src.name + "_narrow"),
                     NewOuterFace = newOuterFace,
                     OutboardLimit = outboardLimit,
                     RMax = rMax,
+                    AxleLocal = meshFromBody.MultiplyPoint3x4(axleBody),
                 };
+
                 // Crank pin: the outboard island reaching furthest out. Counterweight: the other outboard island with the largest radius.
-                int pin = -1, cw = -1, axleIsland = -1;
+                int pin = -1, cw = -1, steelIsland = -1;
                 foreach (var kv in stats)
                 {
-                    Kind k = kind[kv.Key];
-                    if (k == Kind.Axle && axleIsland < 0) axleIsland = kv.Key;
-                    if (k != Kind.Outboard || kv.Value.XMax < 0) continue; // right side only
+                    if (kind[kv.Key] == Kind.Welded && kv.Value.SpansBothSides && steelIsland < 0) steelIsland = kv.Key;
+                    if (kind[kv.Key] != Kind.Outboard || kv.Value.XMax < 0) continue; // right side only
                     if (pin < 0 || kv.Value.AbsXMax > stats[pin].AbsXMax) pin = kv.Key;
                 }
                 foreach (var kv in stats)
                     if (kind[kv.Key] == Kind.Outboard && kv.Value.XMax > 0 && kv.Key != pin && (cw < 0 || kv.Value.RMax > stats[cw].RMax)) cw = kv.Key;
-                res.CrankRadius = pin >= 0 ? stats[pin].RMax + 0.03f : 0.4f * rMax;
-                res.CounterweightOuter = cw >= 0 ? stats[cw].AbsXMax : outboardLimit + 0.2f;
+                res.CounterweightOuter = cw >= 0 ? stats[cw].AbsXMax : Mathf.Max(outboardLimit + 0.15f, pin >= 0 ? stats[pin].AbsXMin + 0.15f : 0f);
                 res.CounterweightInnerR = cw >= 0 ? stats[cw].RMin : 0.35f * rMax;
                 if (pin >= 0)
                 {
-                    // Pin centre: mean (y, z) of the pin island's vertices; boss radius from its radial extent.
                     Vector2 sum = Vector2.zero; int cnt = 0;
                     for (int i = 0; i < n; i++) if (island[i] == pin) { sum += new Vector2(pos[i].y, pos[i].z); cnt++; }
                     res.PinCentre = sum / cnt;
-                    res.PinBossRadius = (stats[pin].RMax - stats[pin].RMin) / 2f + 0.025f;
+                    res.PinBossRadius = Mathf.Clamp((stats[pin].RMax - stats[pin].RMin) / 2f + 0.025f, 0.05f, 0.14f);
                 }
                 else { res.PinCentre = new Vector2(0.5f * rMax, 0f); res.PinBossRadius = 0.08f; }
+
                 int paintVert = FirstVertexOf(island, cw >= 0 ? cw : pin);
-                int steelVert = FirstVertexOf(island, axleIsland);
+                int steelVert = FirstVertexOf(island, steelIsland);
                 if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
                 if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
-                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, counterweight outer {res.CounterweightOuter:F3}, pin {res.PinCentre} boss {res.PinBossRadius:F3}, cw inner r {res.CounterweightInnerR:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
+
+                Loader.Log($"{src.name}: {n} verts, {stats.Count} islands, moves {counts[(int)Kind.Moves]}, outboard {counts[(int)Kind.Outboard]}, welded {counts[(int)Kind.Welded]}, fixed {counts[(int)Kind.Fixed]}; " +
+                           $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, limit {outboardLimit:F3}; pin {res.PinCentre} boss {res.PinBossRadius:F3}, cw outer {res.CounterweightOuter:F3}");
                 return res;
             }
             catch (Exception ex)
@@ -177,6 +201,16 @@ namespace WheelNarrowing
             }
         }
 
+        /// Continuous |x| map for pieces welded across zones: the axle scales, the wheel slab shifts by Delta,
+        /// a short blend zone stretches back to unchanged outboard.
+        private static float VertexMap(float ax, float tyreInner, float slabOuter)
+        {
+            if (ax < tyreInner) return ax * (tyreInner - Delta) / tyreInner;
+            if (ax <= slabOuter) return ax - Delta;
+            if (ax < slabOuter + Blend) return (slabOuter - Delta) + (ax - slabOuter) * (Blend + Delta) / Blend;
+            return ax;
+        }
+
         private static int FirstVertexOf(int[] island, int root)
         {
             if (root < 0) return -1;
@@ -184,14 +218,11 @@ namespace WheelNarrowing
             return -1;
         }
 
-        private enum Kind { Moves, Outboard, Axle, Fixed }
-
-        private const int AngleBins = 36;
+        private enum Kind { Moves = 0, Outboard = 1, Welded = 2, Fixed = 3 }
 
         private struct IslandStats
         {
             public float XMin, XMax, RMin, RMax;
-            public ulong AngleMask; // which 10-degree sectors around the axle the island covers
 
             public static IslandStats Empty => new IslandStats { XMin = float.MaxValue, XMax = float.MinValue, RMin = float.MaxValue, RMax = float.MinValue };
 
@@ -199,26 +230,11 @@ namespace WheelNarrowing
             {
                 XMin = Mathf.Min(XMin, p.x); XMax = Mathf.Max(XMax, p.x);
                 RMin = Mathf.Min(RMin, r); RMax = Mathf.Max(RMax, r);
-                if (r > 1e-3f)
-                {
-                    float a = Mathf.Atan2(p.z, p.y) * Mathf.Rad2Deg + 180f;
-                    AngleMask |= 1UL << Mathf.Clamp((int)(a / (360f / AngleBins)), 0, AngleBins - 1);
-                }
             }
 
             public bool SpansBothSides => XMin < -0.1f && XMax > 0.1f;
-            public float AbsXMin => XMax < 0 ? -XMax : XMin;
-            public float AbsXMax => XMax < 0 ? -XMin : XMax;
-
-            public bool FullCircle
-            {
-                get
-                {
-                    int bits = 0;
-                    for (ulong m = AngleMask; m != 0; m &= m - 1) bits++;
-                    return bits >= AngleBins - 2;
-                }
-            }
+            public float AbsXMin => SpansBothSides ? 0f : (XMax < 0 ? -XMax : XMin);
+            public float AbsXMax => XMax < 0 ? -XMin : Mathf.Max(XMax, -XMin);
         }
 
         /// Union-find over triangles, with vertices also welded by position (split normals/UVs).
