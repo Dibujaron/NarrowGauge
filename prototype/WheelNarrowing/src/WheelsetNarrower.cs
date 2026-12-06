@@ -57,12 +57,13 @@ namespace WheelNarrowing
             }
             Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes");
             OutsideFrameBuilder.Build(body, lod0);
+            if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
 
         private static bool IsLowerLod(string name) =>
             name.Contains("_LOD1") || name.Contains("_LOD2") || name.Contains("_LOD3");
 
-        private static Matrix4x4 BodyFromMesh(Transform body, MeshFilter mf) => body.worldToLocalMatrix * mf.transform.localToWorldMatrix;
+        internal static Matrix4x4 BodyFromMesh(Transform body, MeshFilter mf) => body.worldToLocalMatrix * mf.transform.localToWorldMatrix;
 
         /// About one driver diameter tall and long, spanning both sides, roughly centred, at axle height.
         private static bool LooksLikeWheelset(Transform body, MeshFilter mf, Mesh mesh, float dia)
@@ -172,6 +173,8 @@ namespace WheelNarrowing
                     OutboardLimit = outboardLimit,
                     RMax = rMax,
                     AxleLocal = meshFromBody.MultiplyPoint3x4(axleBody),
+                    TyreInner = ti,
+                    SlabOuter = slabOuter,
                 };
 
                 // Crank pin: the outboard island reaching furthest out. Counterweight: the other outboard island with the largest radius.
@@ -234,7 +237,7 @@ namespace WheelNarrowing
 
         /// Continuous |x| map for pieces welded across zones: the axle scales, the wheel slab shifts by Delta,
         /// a short blend zone stretches back to unchanged outboard.
-        private static float VertexMap(float ax, float tyreInner, float slabOuter)
+        internal static float VertexMap(float ax, float tyreInner, float slabOuter)
         {
             if (ax < tyreInner) return ax * (tyreInner - Delta) / tyreInner;
             if (ax <= slabOuter) return ax - Delta;
@@ -269,7 +272,7 @@ namespace WheelNarrowing
         }
 
         /// Union-find over triangles, with vertices also welded by position (split normals/UVs).
-        private static int[] FindIslands(Vector3[] pos, int[] tris)
+        internal static int[] FindIslands(Vector3[] pos, int[] tris)
         {
             int n = pos.Length;
             var parent = new int[n];

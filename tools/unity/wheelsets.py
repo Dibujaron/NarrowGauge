@@ -154,4 +154,5 @@ def main():
         plt.tight_layout(); plt.savefig(sys.argv[4], dpi=50)
 
 
-main()
+if __name__ == "__main__":
+    main()
