@@ -1,5 +1,6 @@
 """Find driver wheelset meshes in a loco prefab and simulate the outside-frame conversion
-(v3 rules; mirror of prototype/WheelNarrowing/src/WheelsetNarrower.cs).
+(v3 rules: an early mirror of mods/NarrowGaugeKitbash/src/WheelsetNarrower.cs, which has since gained
+companion meshes and per-side pin/counterweight detection).
 
 Works in *axle space*: body-space axes (x across track, y up, z forward) with the origin on the axle,
 so it handles meshes authored at any scale/rotation (e.g. the K-35's drivers have their axle along
