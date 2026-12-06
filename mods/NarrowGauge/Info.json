@@ -1,6 +1,6 @@
 {
     "identifier": "dibujaron/narrow-gauge",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "name": "Narrow Gauge",
     "author": "dibujaron",
     "description": "Track of any gauge. A map sets a default gauge and per-segment overrides in its Map.json, editable from the map editor's track inspector. Plain track, switches, bumpers and same-gauge diamonds are drawn at their gauge. Cars and locos are not restricted to a gauge.",

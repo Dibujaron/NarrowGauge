@@ -8,7 +8,7 @@ Early design stage. See [docs/open-questions.md](docs/open-questions.md).
 
 The project ships three mods, each its own folder under `mods/`:
 
-- **NarrowGauge** (`dibujaron/narrow-gauge`, base): gauge system, track and map support. Not started.
+- **[Narrow Gauge](mods/NarrowGauge/README.md)** (`dibujaron/narrow-gauge`, base): track of any gauge, set per map and per segment, editable in the map editor. Comes with a test map, **[Narrow Gauge Base Map (test)](mods/NarrowGaugeBaseMap)**: the vanilla base map at 3 ft.
 - **[Narrow Gauge Kitbash](mods/NarrowGaugeKitbash/README.md)** (`dibujaron/narrow-gauge-kitbash`, name not final): narrowed base-game locos.
 - **[Uintah & Western](mods/UintahAndWestern/README.md)** (`dibujaron/uintah-and-western`): the proof-of-concept 3 ft railroad on real Utah terrain (map and lore).
 
