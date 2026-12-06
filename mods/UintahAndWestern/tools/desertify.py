@@ -10,7 +10,8 @@ road masks stamp.
 
 Rules:
   Grass  -> Bare, keeping --keep-grass as Grass (scattered)
-  Shrub  -> Bare, keeping --keep-shrub as Wetland (brush with no trees: avoids pines)
+  Shrub  -> Bare, keeping --keep-shrub as Shrub (pines are blocked by name in the code mod,
+            so Shrub's tree weight no longer matters)
   Trees  -> kept (the code mod lets only poplars grow: riparian cottonwoods);
             --no-trees turns them into Wetland brush instead
   Bare   -> Dirt in noise patches covering about --dirt of it
@@ -48,7 +49,7 @@ def remap(src, rng, keep_grass, keep_shrub, dirt, keep_trees=True):
     out = src.copy()
     r = rng.random(src.shape)
     out[src == GRASS] = np.where(r[src == GRASS] < keep_grass, GRASS, BARE)
-    out[src == SHRUB] = np.where(r[src == SHRUB] < keep_shrub, WETLAND, BARE)
+    out[src == SHRUB] = np.where(r[src == SHRUB] < keep_shrub, SHRUB, BARE)
     if not keep_trees:
         out[src == TREES] = WETLAND
     p = patches(src.shape, rng)

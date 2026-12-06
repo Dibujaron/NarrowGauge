@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using HarmonyLib;
 using Map.Runtime;
+using Map.Runtime.Density;
 using Map.Runtime.Model;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -245,8 +246,15 @@ namespace UintahAndWestern
     [HarmonyPatch(typeof(MapProfile), nameof(MapProfile.ApplyTreeDetailPrototypes))]
     internal static class DesertVegetationPatch
     {
-        private static bool _logged;
+        private static bool _logged, _graphsLogged;
         private static uint[] _treeMasks, _detailMasks;
+
+        private static string Inputs(DensityGraph g)
+        {
+            if (g == null) return "(no graph)";
+            return g.name + " [" + string.Join(", ", g.nodes.Where(n => n is SampleBiomeWeightNode || n is SampleBiomeChannelNode || n is SubgraphNode
+                || n is SampleSplatNode || n is SampleMaskNode || n is SampleComputedNode || n is SampleSlopeNode || n is SampleHeightNode).Select(n => n.Title)) + "]";
+        }
 
         private static void Prefix(MapProfile __instance)
         {
@@ -278,7 +286,15 @@ namespace UintahAndWestern
                     __instance.details[i].biomeMask = keep ? _detailMasks[i] : 0u;
                     if (keep) keptDetails++;
                 }
-                if (active) Loader.Log($"Vegetation: {keptTrees}/{__instance.trees.Count} trees, {keptDetails}/{__instance.details.Count} ground cover enabled");
+                if (active && !_graphsLogged)
+                {
+                    _graphsLogged = true;
+                    Loader.Log($"Vegetation: {keptTrees}/{__instance.trees.Count} trees, {keptDetails}/{__instance.details.Count} ground cover enabled");
+                    foreach (var t in __instance.trees.Where(t => t.biomeMask != 0))
+                        Loader.Log($"  tree {(t.prefab ? t.prefab.name : "null")}: {Inputs(t.densityGraph)}");
+                    foreach (var d in __instance.details.Where(d => d.biomeMask != 0))
+                        Loader.Log($"  detail {(d.prefab ? d.prefab.name : "null")} density={d.density} maxPerCell={d.maxPerCell}: {Inputs(d.densityGraph)}");
+                }
             }
             catch (Exception ex)
             {
