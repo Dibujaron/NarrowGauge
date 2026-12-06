@@ -24,6 +24,8 @@ Narrow gauge is the product. The emphasis is American (D&RG, Maine 2 ft), but no
 | D10 | **Proof-of-concept route: the freelance Ewing & Northern**, a 3 ft line on real terrain in the Uintah Railway's area (eastern Utah / western Colorado). The real Uintah is ruled out: its curves are too tight for the game. |
 | D11 | **First kitbash locos, narrowed from base-game stock:** K-35 Logging Mikado, T-17 Ten Wheeler, C-25 Consolidation, G-24 Mogul, G-16 Prairie. See `model-sourcing.md`. |
 | D12 | **Non-commercial (NC) model licenses are acceptable.** The mod is free. No-derivatives (ND) licenses are not, because we modify models. See `model-sourcing.md` for conditions. |
+| D13 | **Two mods.** `NarrowGauge` is the base mod (gauge system, track, map support). The kitbashed stock ships as a separate dependent mod (working name: KitbashedNarrowGauge / BasicNarrowGaugeStock / NarrowedRollingStock). |
+| D14 | **All narrowed steam is outside-frame, done properly.** Wheels move in. Cylinders, rods, crank pins and counterweights stay where they are. Outside frames and cranks are added. No inside-frame squeeze. Visual reference: Bachmann On30 outside-frame models. See `kitbash-anatomy.md`. |
 
 Prior art: [FUSE Narrow Gauge](https://github.com/F-U-S-E-E/Narrow_Gauge) (AGPL-3.0, last release v0.4.1 on 2026-08-23, targets 2025.1.x, needs the FUSE framework). We treat it as dead. It does track only (narrow, dual-gauge, special trackwork) and no rolling stock. Most of its code deals with dual-gauge turnouts and crossings, which D4 lets us skip. Because of the license, we can read it for ideas but should not copy its code into a differently licensed project.
 

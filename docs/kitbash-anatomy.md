@@ -22,25 +22,40 @@ Coordinates: X is across the track (left negative), Y is up, Z is forward. Metre
 
 Standard gauge puts the wheel treads at about ±0.72. A 3 ft gauge puts them at about ±0.46, so each side moves inward by **Δ ≈ 0.26 m**.
 
-## What this means for runtime kitbash
+## Conversion approach: outside-frame (decision D14)
 
-**An inside-frame narrow-gauge look (T-12/C-16 style) can be done with one deformation, without hand modelling.** The wheels, frame, cylinders and rods move in under a full-width boiler, cab and running boards, which is how real inside-frame narrow-gauge locos look. The deformation is a height-dependent lateral squeeze applied to every mesh and bone below the running boards:
+All narrowed steam becomes **outside-frame**. Only the wheels move in. Cylinders, rods, valve gear, crank pins and counterweights stay where they are, and an outside frame fills the gap between them. Visual reference: Bachmann On30 outside-frame locos (2-6-0, 2-8-0), and the D&RG K-27/K-28/K-36/K-37.
 
-- Below about Y 1.3 (top of the cylinders): pull geometry inward by Δ. Points near the centreline (|x| < Δ) are scaled instead of shifted, so nothing crosses over.
-- Blend to zero by running-board height. The boiler, cab and tender body above stay unchanged.
+This touches *less* of the existing model than an inside-frame squeeze would:
 
-How each kind of part takes the squeeze:
-- **Per-side parts** (rods, valve gear, crank pins): move the transform. Cheap.
-- **Parts spanning both sides** (wheelsets, frame, pilot, brake rigging): deform the vertices at load time. Cheap, done once per mesh, per LOD.
-- **`Engine_LOD0`** (cylinders inside the body mesh): vertex deformation with the height blend. This is the riskiest part, because pipes and the saddle run through the blend zone and may smear. It needs checking visually.
+| Part | Change |
+|---|---|
+| `Engine_LOD0` (body, cylinders, saddle) | **None.** That avoids the riskiest deformation. |
+| Rods, valve gear, crank pins (per-side bones) | **None.** Animation overrides stop being a concern for these. |
+| Driver wheelsets (`Driversnstuff_03/04/05`, one mesh per axle) | **Split by vertex.** Wheel disc, tread and flange move in by Δ ≈ 0.26 m. Counterweight and crank boss stay. They overlap in X on the outer wheel face, so the split needs care, possibly per vertex with a radius test (counterweight sits within the spoke area, the tread at the rim). |
+| Pony and trailing trucks, tender trucks | Narrow (move wheels in). The tender may use shared `TruckDefinition` trucks, which become narrow-gauge truck variants. |
+| Frame members spanning both sides (`Frame_NN`, brake rigging) | Probably narrow, or leave them hidden inside the new outside frame. |
+| **New: outside frame** | A frame member each side between the wheels and the cranks, with journal boxes at each driving axle. |
+| **New: cranks** | A Hartford-style crank arm and counterweight on each axle end, replacing the counterweight that used to be cast into the wheel centre. |
 
-This is the "algorithmic conversion" idea brought back for **inside-frame** locos. It may apply to all the base steam locos, not just the five picks.
+### The new parts
 
-**Outside-frame (K-class) still needs new parts.** It narrows the wheels while leaving the frame, counterweights and rods outboard, which requires outside frames and Hartford cranks that don't exist in any base model. For the K-35 that means modelled add-on meshes (Blender, small) on top of the same deformation.
+The outside frame and cranks are simple shapes (beams, boxes, discs, crank arms). Two options:
+
+1. **Generate them procedurally in code,** sized from the wheelset definitions (axle positions, diameters) and the existing crank-pin positions. No asset files at all, and in principle it works on any base steam loco. That is the "convert anything" idea, now outside-frame.
+2. **Model them in Blender** for each loco (light Blender work, D6). Better looking, but needs per-loco assets.
+
+Start with option 1 and fall back to option 2 for any loco where it looks bad.
+
+### Still unknown
+
+- Whether the counterweight can be cleanly separated from the wheel in the wheelset mesh. Do this check first: if it fails, the wheelsets need replacement meshes.
+- What the inside of the loco looks like once wheels move in. Brake shoes and hangers (`Frame_NN`) line up with the old wheel position and must move with the wheels.
 
 ## Risks and checks
 
-- [ ] **Animation overrides.** If the rod animation clips keyframe local X positions, they will overwrite our transform shifts every frame. Fixes: add an offset parent transform, rewrite the clip curves at load, or reapply the shift in `LateUpdate`. Check the clips.
+- [ ] **Wheel/counterweight separation** in the `Driversnstuff_03/04/05` meshes (see above). Highest priority.
+- [ ] **Animation.** Wheels rotate via bones. Check that moving the wheel vertices doesn't disturb the rotation axis (it shouldn't; the axle is on the centreline).
 - [ ] **Do all LODs and collision meshes deform consistently?** `collision` (±1.49) probably doesn't matter for narrowing; check clearances anyway.
 - [ ] **Shared meshes.** If a mesh asset is shared with an unmodified standard-gauge loco, deforming it in place changes both. Deform a copy.
 - [ ] **Multiplayer.** Deformation is purely visual and deterministic, so no sync is needed beyond "this car is the narrow-gauge variant".
