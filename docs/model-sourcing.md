@@ -49,6 +49,18 @@ The mod is free, so **NC (non-commercial) licenses are fine**. Conditions:
 - **Attribution** is required by all CC-BY variants. Keep a credits file with the source URL, author and license for every model.
 - 3D-printing STLs are legally usable when licensed this way, but they are rarely practical: print geometry needs retopology before it works in a game.
 
+## Other games' mods
+
+The well-loved D&RG engines exist mostly as **paid** content (Trainz payware, Train Sim Classic DLC like Clear Creek Narrow Gauge, Railroads Online's own roster). Free hobby modellers have largely gone to Minecraft's Immersive Railroading. Anything from another game needs its author's permission. Ripping game assets or other people's mods is out.
+
+| Source | What | License | Usability |
+|---|---|---|---|
+| [D&RGW Narrow Gauge Locomotive Pack (IR)](https://www.curseforge.com/minecraft/texture-packs/d-rgw-narrow-gauge-locomotive-pack-ir) | D&RGW locos "from 0-6-0Ts to 2-8-2 Mikados" | "Custom License" (terms unread) | **Best lead.** IR models are OBJ, so they convert easily. Detail is Minecraft-grade but better than nothing. Read the license and ask the author. |
+| [D&RGW Narrow Gauge Rolling Stock Pack (IR)](https://www.curseforge.com/minecraft/texture-packs/d-rgw-narrow-gauge-pack-ir) | D&RGW freight cars | "Custom License" | Same as above. |
+| [IR – North American Narrow Gauge (Modrinth)](https://modrinth.com/resourcepack/ir-north-american-narrow-gauge) | Includes a K-36 | All rights reserved | Only with explicit permission. |
+| [International Narrow Gauge 2ft Pack (IR)](https://www.curseforge.com/minecraft/texture-packs/international-narrow-gauge-2ft-pack) | 2 ft stock, possibly Maine | unchecked | Check for forneys. |
+| Trainz DLS ([K-27 example](https://community.trainz.com/MT-0162575/Accucraft-12-830-Dog-House-K-27-Mudhen/)) | Many D&RG assets | Per-asset, usually no redistribution | Ask individual authors. |
+
 ## Licensing: base game assets
 
 The base packs' `Info.json` have `"license": ""`. Redistributing modified copies of the game's meshes is legally murky.
