@@ -151,12 +151,13 @@ namespace WheelNarrowing
                 foreach (var kv in stats)
                     if (kind[kv.Key] == Kind.Outboard && kv.Value.XMax > 0 && kv.Key != pin && (cw < 0 || kv.Value.RMax > stats[cw].RMax)) cw = kv.Key;
                 res.CrankRadius = pin >= 0 ? stats[pin].RMax + 0.03f : 0.4f * rMax;
+                res.CounterweightOuter = cw >= 0 ? stats[cw].AbsXMax : outboardLimit + 0.2f;
                 int paintVert = FirstVertexOf(island, cw >= 0 ? cw : pin);
                 int steelVert = FirstVertexOf(island, axleIsland);
                 if (paintVert >= 0) { res.PaintUV = raw.GetUV0(paintVert); res.PaintSub = raw.SubMeshOfVertex(paintVert); }
                 if (steelVert >= 0) { res.SteelUV = raw.GetUV0(steelVert); res.SteelSub = raw.SubMeshOfVertex(steelVert); }
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
-                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
+                Loader.Log($"{src.name}: crank radius {res.CrankRadius:F3}, counterweight outer {res.CounterweightOuter:F3}, paint uv {res.PaintUV} sub {res.PaintSub}, steel uv {res.SteelUV} sub {res.SteelSub}");
                 return res;
             }
             catch (Exception ex)

@@ -4,11 +4,13 @@ using UnityEngine;
 namespace WheelNarrowing
 {
     /// Generates the outside frame (one bar per side with a journal box at each driving axle) and the
-    /// cranks (a disc on each axle end, turning with the wheel, joining the counterweight and crank pin).
+    /// cranks (on each axle end, turning with the wheel: hub boss + crank web in the counterweight's outer
+    /// plane, so counterweight and crank pin read as one Hartford-style crank pressed on the axle).
     internal static class OutsideFrameBuilder
     {
         private const string PartName = "NarrowGauge_Generated";
-        private const float CrankThickness = 0.035f;
+        private const float CrankThickness = 0.04f;
+        private const float HubRadius = 0.16f;
         private const float JournalRadius = 0.085f;
 
         public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels)
@@ -21,8 +23,13 @@ namespace WheelNarrowing
                 var pb = new PartBuilder(res.PaintUV, res.SteelUV);
                 foreach (float side in new[] { -1f, 1f })
                 {
-                    AddCylinder(pb, side, res.NewOuterFace - 0.01f, res.OutboardLimit + 0.01f, 0f, 0f, JournalRadius, 1);
-                    AddCylinder(pb, side, res.OutboardLimit, res.OutboardLimit + CrankThickness, 0f, 0f, res.CrankRadius, 0);
+                    float outer = res.CounterweightOuter;
+                    // Axle end, out through the frame to the crank's outer face (steel).
+                    AddCylinder(pb, side, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 1);
+                    // Hub boss pressed on the axle, from the frame out to the crank's outer plane.
+                    AddCylinder(pb, side, res.OutboardLimit, outer, 0f, 0f, HubRadius, 0);
+                    // Crank web in the outer plane, joining hub, crank pin boss and counterweight.
+                    AddCylinder(pb, side, outer - CrankThickness, outer - 0.002f, 0f, 0f, res.CrankRadius, 0);
                 }
                 Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
             }
