@@ -106,6 +106,24 @@ Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/
   - **Outboard:** in the wheel zone but a partial circle (counterweight, crank pin). Kept as is, compressed only where it intrudes on the frame space (moved wheel face + 0.10 m). On the G-24 this leaves the counterweights at their full ~0.20 m thickness.
   - **Fixed:** inboard of the wheel zone (inside eccentrics on `Driversnstuff_03`); untouched.
 
+## Naming: distinct locos (2026-12-06)
+
+Each conversion becomes its own loco, with its own definition and identifier, rather than replacing the stock one. Class names insert an **n** after the wheel-arrangement letter, following the modellers' convention (On30, HOn3):
+
+| Stock | Narrow | Notes |
+|---|---|---|
+| G-16 (2-6-2) | Gn-16 | |
+| G-24 (2-6-0) | Gn-24 | |
+| T-17 (4-6-0) | **An-17** (4-4-0) | front driver removed; the letter changes with the wheel arrangement |
+| C-25 (2-8-0) | Cn-25 | |
+| K-35 (2-8-2) | Kn-35 | |
+
+Consequences:
+- Stock locos stay untouched, and both versions can coexist.
+- The patch keys off our own identifiers instead of the stock ones.
+- The An-17's definition can declare 2 driving axles, so physics and animation match what's drawn. The prototype only hides the third axle visually.
+- The number stays as the stock tractive effort, since cylinders and drivers are unchanged. The An-17 has less weight on drivers, though.
+
 ## Generalised to all five kitbash locos (v3, 2026-12-06)
 
 v2 only worked on the G-24. The others are built differently:
