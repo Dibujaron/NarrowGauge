@@ -47,14 +47,33 @@ The outside frame and cranks are simple shapes (beams, boxes, discs, crank arms)
 
 Start with option 1 and fall back to option 2 for any loco where it looks bad.
 
+### Wheelset split: confirmed (G-24 `Driversnstuff_04_LOD0`)
+
+The wheelset mesh is made of separate **islands** (connected pieces), and they line up with the parts we need. Per side:
+
+| Island | Verts | Lateral extent | Radius | Part | Action |
+|---|---|---|---|---|---|
+| A | 694 | 0.68–0.82 | 0.55–0.65 | tyre | move in by Δ |
+| B | 3275 | 0.68–0.85 | 0–0.56 | wheel centre (spokes, hub, axle stub) | move in by Δ |
+| C | 146 | 0.69–0.89 | 0.22–0.53 | **counterweight** | stay, flattened outboard of the frame |
+| D | 397 + 30 | 0.68–1.02 | 0.25–0.40 | crank pin and cap | stay, flattened outboard of the frame |
+
+![G-24 wheelset before and after](img/g24-wheelset-split.png)
+
+So the outside-frame split is **code only** for this wheelset. Islands are found by union-find over triangles, with vertices welded by position. Classification here is by radius (tyre and centre reach the rim; counterweight and crank do not), which a generic rule would need to confirm on other locos.
+
+Remaining for wheelsets:
+- The axle stub belongs to island B. It needs scaling along X (not moving) so it still spans the narrowed wheels.
+- Flattening the counterweight and crank pin outboard (x ≥ 0.86) leaves room for a frame about 0.14 m wide between 0.72 and 0.86. Check against the rods: the main and side rods sit at about 0.9–1.2, so they still clear.
+- The old counterweight face that was inside the wheel becomes a free-standing crescent. A new crank boss/arm connecting the axle end to it is part of the generated crank (see above).
+
 ### Still unknown
 
-- Whether the counterweight can be cleanly separated from the wheel in the wheelset mesh. Do this check first: if it fails, the wheelsets need replacement meshes.
 - What the inside of the loco looks like once wheels move in. Brake shoes and hangers (`Frame_NN`) line up with the old wheel position and must move with the wheels.
 
 ## Risks and checks
 
-- [ ] **Wheel/counterweight separation** in the `Driversnstuff_03/04/05` meshes (see above). Highest priority.
+- [x] **Wheel/counterweight separation**: works by mesh island for `Driversnstuff_04` (see above). Check `03`/`05` and the other locos.
 - [ ] **Animation.** Wheels rotate via bones. Check that moving the wheel vertices doesn't disturb the rotation axis (it shouldn't; the axle is on the centreline).
 - [ ] **Do all LODs and collision meshes deform consistently?** `collision` (±1.49) probably doesn't matter for narrowing; check clearances anyway.
 - [ ] **Shared meshes.** If a mesh asset is shared with an unmodified standard-gauge loco, deforming it in place changes both. Deform a copy.
@@ -66,6 +85,7 @@ Start with option 1 and fall back to option 2 for any loco where it looks bad.
 ```
 python tools/unity/tree.py   <Bundle> [maxdepth]          # hierarchy with components and mesh names
 python tools/unity/bounds.py <Bundle> <prefab> [ymax]     # LOD0 mesh world-space X/Y extents, L/R/BOTH
+python tools/unity/meshprofile.py <Bundle> <Mesh> [out.obj] # vertex histogram |x| vs radius; optional OBJ export
 ```
 
 Requires `pip install UnityPy`. Bundles are at `Railroader_Data/StreamingAssets/AssetPacks/<pack>/Bundle`.
