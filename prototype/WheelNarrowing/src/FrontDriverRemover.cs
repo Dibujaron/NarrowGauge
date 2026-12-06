@@ -9,6 +9,7 @@ namespace WheelNarrowing
     internal static class FrontDriverRemover
     {
         private static readonly Dictionary<Mesh, Mesh> Cache = new Dictionary<Mesh, Mesh>();
+        internal static readonly Mesh Empty = new Mesh { name = "NarrowGauge_Removed" };
 
         public static void Apply(Transform body, List<(MeshFilter mf, NarrowResult res)> allDrivers, List<(MeshFilter mf, NarrowResult res)> lod0)
         {
@@ -23,8 +24,9 @@ namespace WheelNarrowing
             foreach (var (mf, r) in allDrivers)
             {
                 if (Mathf.Abs(AxleBody(mf, r).z - front.z) > 0.1f) continue;
-                var mr = mf.GetComponent<MeshRenderer>();
-                if (mr != null) { mr.enabled = false; hidden++; }
+                // Swap in an empty mesh: the game toggles renderer.enabled itself, so disabling doesn't stick.
+                mf.sharedMesh = Empty;
+                hidden++;
             }
             lod0.RemoveAt(0);
 
@@ -82,7 +84,7 @@ namespace WheelNarrowing
                     RawMesh raw = RawMesh.Read(src);
                     Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
                     int removed = raw.RemoveTriangles(v => m.MultiplyPoint3x4(raw.GetPosition(v)).z > cut);
-                    trimmed = removed > 0 ? raw.ToMesh(src.name + "_trim") : null;
+                    trimmed = removed == 0 ? null : raw.IndexCount == 0 ? Empty : raw.ToMesh(src.name + "_trim");
                     if (removed > 0) Loader.Log($"  {src.name}: removed {removed} triangles forward of z {cut:F2}");
                 }
                 catch (Exception ex)

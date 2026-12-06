@@ -24,7 +24,7 @@ namespace WheelNarrowing
                 foreach (MeshFilter mf in t.GetComponentsInChildren<MeshFilter>(includeInactive: true))
                 {
                     Mesh src = mf.sharedMesh;
-                    if (src == null) continue;
+                    if (src == null || src.vertexCount == 0) continue;
                     if (!Cache.TryGetValue(src, out Mesh narrowed))
                     {
                         narrowed = Narrow(src, WheelsetNarrower.BodyFromMesh(body, mf), tyreInner, slabOuter);
