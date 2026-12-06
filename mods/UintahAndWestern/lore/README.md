@@ -1,6 +1,6 @@
 # Lore: the Uintah & Western
 
-Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/open-questions.md`](../../docs/open-questions.md)). The railroad is the **Uintah & Western** (U&W); see [`naming.md`](naming.md).
+Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/open-questions.md`](../../../docs/open-questions.md)). The railroad is the **Uintah & Western** (U&W); see [`naming.md`](naming.md).
 
 | Doc | What it holds |
 |---|---|
@@ -23,4 +23,4 @@ The main line is 117 km over two summits: Soldier Creek at 2,275 m and Gate Cany
 - **(real)** marks a fact checked against sources, cited in each doc. Everything else is fiction.
 - Road numbers, paint and the railroad's in-game name are **the player's choice**. The lore names the road for our own use only.
 - Era: about **1900 to the 1930s**.
-- Decisions that affect the mod go in the decisions table in `../../docs/open-questions.md`.
+- Decisions that affect the mod go in the decisions table in `../../../docs/open-questions.md`.

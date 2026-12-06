@@ -6,7 +6,7 @@ Status: **lore and route survey only**. There is no map content yet, and `Info.j
 
 ## Relationship to the other mods
 
-This is one of the NarrowGauge project's mods (D13, D18 in [`../docs/open-questions.md`](../docs/open-questions.md)):
+This is one of the NarrowGauge project's mods (D13, D18 in [`docs/open-questions.md`](../../docs/open-questions.md)):
 
 | Mod | What it is |
 |---|---|
