@@ -2,7 +2,7 @@
 
 The author's earlier writeup of the idea that became the Ewing & Northern: a mock Wikipedia article, transcribed here from the original RTF. The text is unchanged apart from formatting. It ends at "Class A", as the original does.
 
-It is **source material, not canon.** Where it conflicts with project decisions (D10, D11, D14 in `../open-questions.md`), the decisions win. The current canon lives in the other files under `docs/lore/`.
+It is **source material, not canon.** Where it conflicts with project decisions (D10, D11, D14 in `../../docs/open-questions.md`), the decisions win. The current canon lives in the other files under `docs/lore/`.
 
 A notes header at the top of the original listed candidate names: *Ditch, Corona, Greenwood.*
 

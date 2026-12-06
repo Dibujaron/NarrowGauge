@@ -1,0 +1,13 @@
+{
+    "identifier": "dibujaron/uintah-western",
+    "version": "0.0.1",
+    "name": "Uintah & Western",
+    "author": "dibujaron",
+    "description": "The Uintah & Western: a freelance 3 ft railroad on real terrain in Utah's Uinta Basin, from the Rio Grande at Wellington over Nine Mile Canyon to Myton, Vernal and the Dyer copper district. Placeholder: no content yet.",
+    "dependencies": {
+        "required": [
+            "rr/game >=0.6.3",
+            "dibujaron/narrowgauge"
+        ]
+    }
+}
