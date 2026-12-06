@@ -39,11 +39,13 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 
 | Real place | Role | Original-concept name |
 |---|---|---|
-| Wellington | Rio Grande interchange and transload dock | **Ewing's Forge** |
-| Myton | Hub: yard, shops, junction | **Corona** |
+| Wellington | Rio Grande interchange and transload dock | **Ewing's Forge** in the original concept; now probably stays **Wellington** |
+| Myton | Hub: yard, shops, junction | **Ewing's Forge** (author's leaning, 2026-12-06; was *Corona*) |
 | Gate Canyon / Nine Mile junction | Canyon-bottom station, helper base | **Dutch** |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |
 | The copper mountain above Dyer | The mine and the company | **Mount Royal** (Mount Royal Copper) |
 | Duchesne River | The river through the hub | *Falconer River*, if renaming rivers too |
+
+**Myton → Ewing's Forge (leaning, 2026-12-06).** "Myton" is too weak a name for the centre of the line. The original concept's best name moves from the interchange (its MP 0) to the hub. The lore fits: the real Myton was founded only in 1905, when the reservation opened to settlement, and named for the Indian agent H. P. Myton **(real)**. The U&W reaches the basin before that, so its shop town has its own name from the start. "Forge" suits a place with the road's shops. *Corona* is free for another place.
 
 Mixing works as well: keep real names for the towns, and use the original names for railroad-made places such as the transfer, the helper base, the horseshoe and the mining company. Real names on the copper branch are worth keeping anyway: **Dyer**, **Bullionville** and Dry Fork are better than anything invented.
