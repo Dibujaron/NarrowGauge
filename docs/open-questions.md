@@ -18,7 +18,7 @@ Narrow gauge is the product. The emphasis is American (D&RG, Maine 2 ft), but no
 | D4 | **No dual gauge and no standard/narrow interaction in the first milestone.** Most of the operations we're aiming for don't mix the two. |
 | D5 | Interchange happens without three-rail track: **transhipment** points where loads move between gauges, or the narrow-gauge line is simply captive. |
 | D6 | **The goal of converting any steam loco automatically is dropped.** Narrowed versions of existing game locos are fine for freelance stock (precedent: the D&RGW K-37s were rebuilt from standard-gauge C-41 2-8-0s). Prototype locos come from existing open-source models where they exist. The author can do light Blender work, not models from scratch. |
-| D7 | MoW loads custom models (confirmed by the author from experience). |
+| D7 | MoW loads custom models and custom maps (confirmed by the author). |
 | D8 | We want **a real, distinct new map**, not another branch off the base map. Difficulty is unknown; see Q3. |
 | D9 | The project is named **NarrowGauge**. |
 
@@ -93,4 +93,4 @@ Candidates:
 
 ### To explore
 
-- [ ] **Can MoW load custom maps, and what does making one involve?** (`MapDefinition`, `Game.MapEditor`, `TerrainTileSetDefinition`). Terrain, track, industries, scenery. This is the largest unknown in the project.
+- [ ] **What does making a map involve?** Loading works (D7); the cost of authoring one is unknown. Look at `MapDefinition`, `Game.MapEditor`, `TerrainTileSetDefinition` and existing community maps: how terrain is produced (DEM import?), how track, industries and scenery are placed, and how big a credible first map has to be. This is the largest unknown in the project.
