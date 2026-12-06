@@ -173,7 +173,8 @@ namespace NarrowGaugeKitbash
             return removed;
         }
 
-        public Mesh ToMesh(string name)
+        /// keepReadable: leave a CPU copy (MeshCollider needs one).
+        public Mesh ToMesh(string name, bool keepReadable = false)
         {
             const MeshUpdateFlags flags = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontNotifyMeshUsers;
             var m = new Mesh { name = name };
@@ -185,7 +186,7 @@ namespace NarrowGaugeKitbash
             m.subMeshCount = SubMeshes.Length;
             for (int i = 0; i < SubMeshes.Length; i++) m.SetSubMesh(i, SubMeshes[i], flags);
             m.bounds = Source.bounds;
-            m.UploadMeshData(markNoLongerReadable: true);
+            m.UploadMeshData(markNoLongerReadable: !keepReadable);
             return m;
         }
     }

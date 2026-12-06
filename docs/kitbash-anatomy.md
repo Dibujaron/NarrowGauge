@@ -191,3 +191,23 @@ The code lives in `mods/NarrowGaugeKitbash` (assembly and namespace `NarrowGauge
 **Status:** deployed but not yet tested in game. The Relay syntax is inferred from the demo and stock scripts (there are no language docs). If the locos are missing, check `Player.log` for `narrow-gauge-kitbash/Data.rl` errors.
 
 **Next: narrow the tenders.** The tender variants exist but are not narrowed. Add a Harmony hook for tender cars, filtered on the `dibujaron/lt-*` IDs, that moves the truck wheelsets and brake gear in by Δ. Tenders are kind `Car`, so `SteamLocomotive.DidLoadModels` does not fire for them. Find the equivalent car or truck model-load hook in the decompile.
+
+## Trucks and rolling stock (2026-12-06)
+
+**Truck narrowing** (`TruckNarrower`, hooked after `Car.SetupTrucks`). This covers tenders as well as cars. It is one per-vertex map in truck space. Anything at |x| ≥ 0.64 m, just inside the wheel backs, moves in by Δ without changing shape: wheels, side frames, journal boxes, brake shoes. Anything between the wheels is compressed to fit: axles, bolster, brake beams. On the archbar trucks the side frames go from ±1.17 m to ±0.91 m.
+
+**Narrow-truck cars.** Car bodies stay at stock width, because the kitbash locos keep their standard-gauge width too. Freight cars and cabooses under 40 ft are `dibujaron/<stock id>-n3` variants. The DLL narrows the trucks of any `dibujaron/*-n3` car. Their stock paint and lettering UI doesn't carry over, because those scripts match on the stock IDs.
+
+## Shortening cars: Pullman 1900 coach (2026-12-06)
+
+The Pullman is narrowed and also shortened from 20 windows to 12: 19.85 m → 12.86 m (42 ft). The model has no LODs. Four big meshes sit at the car origin: body, colorable panels, frame, side glass. The doors, gates and handbrake are separate groups at the ends. Their animation clips only rotate the inner `Bone`s, so moving the group transforms is safe. The brake rigging clip also moves `Bone.003` and `Controller`, but only by small offsets local to the rigging.
+
+The cut is done by `CarShortener`, hooked before `Car.SetupTrucks`, so it runs ahead of the couplers and trucks:
+- **Above the floor (y ≥ 1.15 m):** the band z ∈ (−a, a) is removed. Outboard of it, everything moves in by a. Inside it, everything collapses onto z = 0.
+- **Where to cut:** a must be a window-post centre, so the two half-posts either side of the band join into one whole post. Post centres are at 0, 0.886, 1.769, 2.632, 3.495 and 4.357 m. The clerestory windows are centred about 0.02–0.08 m away from those posts, which is close enough. Joined windows keep their width.
+- **Below the floor:** the underframe is squeezed evenly between ±6.4 m and moves rigidly outboard of that, so the bolsters (±7.18 m) and steps keep their shape. Both maps agree outboard of 6.4 m.
+- **Animated groups:** any transform without its own mesh whose whole subtree lies beyond the band on one side moves rigidly. That keeps the hinges.
+- **Definition (`Data.rl` `shortenCar`):** length and truckSeparation shrink by 2a. Seats and ladders move by the same map; seats inside the band are parked at ±0.5 m. Seat rows keep the rows outside the band. Capacity, weight and price scale by the kept length.
+- **Variants:** two are built, 16 windows (a = 1.769, 53 ft, `…-16w-n3`) and 12 windows (a = 3.4945, 42 ft, `…-n3`). Also possible: 14 windows (2.632) and 10 (4.357). Each is one `shortPullman` line in Data.rl plus one `Specs` entry in CarShortener.cs.
+
+Analysis used UnityPy on the pack's `Bundle`, reading meshes and the transform hierarchy in body space, plus matplotlib side-view renders. The scripts were in a session scratchpad.

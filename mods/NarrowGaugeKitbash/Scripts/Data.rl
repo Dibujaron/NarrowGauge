@@ -26,7 +26,88 @@ func tender(definitions, stockId, newId, name, description) {
     definitions.modifyAs(stockId, newId, (item) => { named(item, name, description) })
 }
 
+// A stock car on narrowed trucks; the body keeps its stock width. IDs end in "-n3": NarrowGaugeKitbash.dll
+// narrows the trucks of any dibujaron/*-n3 car.
+func narrowCar(definitions, stockId, newId) {
+    definitions.modifyAs(stockId, newId, (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
+    })
+}
+
+// Shortened cars: NarrowGaugeKitbash.dll cuts the band (-halfCut, +halfCut) out of the body mesh (CarShortener.cs,
+// same halfCut). Here the definition follows: everything outboard of the band moves in by halfCut.
+func cutZ(z, halfCut) {
+    if z >= halfCut { return z - halfCut }
+    if z <= -halfCut { return z + halfCut }
+    // Inside the removed band: park beside the centre, keeping the side.
+    return z >= 0 ? 0.5 : -0.5
+}
+
+func cutPosition(component, halfCut) {
+    let p = component["transform"]["position"]
+    component["transform"]["position"] = [p[0], p[1], cutZ(p[2], halfCut)]
+}
+
+// keptFraction: share of the body length (and so of seats, weight, price) that remains.
+func shortenCar(item, halfCut, keptFraction) {
+    let d = item["definition"]
+    d["length"] = d["length"] - 2 * halfCut
+    d["truckSeparation"] = d["truckSeparation"] - 2 * halfCut
+    d["weightEmpty"] = d["weightEmpty"] * keptFraction
+    d["basePrice"] = d["basePrice"] * keptFraction
+    for slot in d["loadSlots"] ?? [] {
+        slot["maximumCapacity"] = slot["maximumCapacity"] * keptFraction
+    }
+    let components = d["components"]
+    for key in components {
+        let c = components[key]
+        if c["kind"] == "Seat" || c["kind"] == "Ladder" { cutPosition(c, halfCut) }
+        if c["kind"] == "DetailModel" && c["count"] != null && c["offset"] != null {
+            // A row of detail models (seat rows): keep the rows outside the band, closed up.
+            let p = c["transform"]["position"]
+            let step = c["offset"][2]
+            var kept = 0
+            var first = null
+            for i in 0..<c["count"] {
+                let z = p[2] + i * step
+                if z >= halfCut || z <= -halfCut {
+                    kept = kept + 1
+                    if first == null { first = cutZ(z, halfCut) }
+                }
+            }
+            c["count"] = kept
+            if first != null { c["transform"]["position"] = [p[0], p[1], first] }
+        }
+    }
+}
+
+func shortPullman(definitions, newId, halfCut, label) {
+    definitions.modifyAs("rr/pb-pullman-lw-wood-19xx", newId, (item) => {
+        item["metadata"]["name"] = "Pullman 1900 Open Platform Coach, " + label + " (3 ft)"
+        shortenCar(item, halfCut, (19.85 - 2 * halfCut) / 19.85)
+    })
+}
+
 func modifyDefinitions(definitions) {
+    // Pullman 1900 coach (stock 20 windows, 19.85 m), shortened. halfCut must be a window-post centre and match
+    // CarShortener.cs: 16 windows 1.769, 14 windows 2.632, 12 windows 3.4945, 10 windows 4.357.
+    shortPullman(definitions, "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", 1.769, "53 ft")
+    shortPullman(definitions, "dibujaron/pb-pullman-lw-wood-19xx-n3", 3.4945, "42 ft")
+
+    // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
+    narrowCar(definitions, "rr/hma-hopper-u18", "dibujaron/hma-hopper-u18-n3")
+    narrowCar(definitions, "rr/hm-hopper02", "dibujaron/hm-hopper02-n3")
+    narrowCar(definitions, "rr/hmr-hopper03", "dibujaron/hmr-hopper03-n3")
+    narrowCar(definitions, "rr/tm-tankcar02", "dibujaron/tm-tankcar02-n3")
+    narrowCar(definitions, "rr/tm-utccicc104", "dibujaron/tm-utccicc104-n3")
+    narrowCar(definitions, "rr/fm-flatcar03", "dibujaron/fm-flatcar03-n3")
+    narrowCar(definitions, "rr/gb-gondola3", "dibujaron/gb-gondola3-n3")
+    narrowCar(definitions, "rr/gs-gondola06", "dibujaron/gs-gondola06-n3")
+    narrowCar(definitions, "rr/xm-boxcar05", "dibujaron/xm-boxcar05-n3")
+    narrowCar(definitions, "rr/xm-sou-class-su-36ft", "dibujaron/xm-sou-class-su-36ft-n3")
+    narrowCar(definitions, "rr/ne-caboose01", "dibujaron/ne-caboose01-n3")
+    narrowCar(definitions, "rr/ne-caboose03", "dibujaron/ne-caboose03-n3")
+
     tender(definitions, "rr/lt-262-g16", "dibujaron/lt-262-gn16", "Gn-16 Tender", "Tender for the Gn-16, 3 ft gauge")
     tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24 Tender", "Tender for the Gn-24, 3 ft gauge")
     tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "An-17 Tender", "Tender for the An-17, 3 ft gauge")
