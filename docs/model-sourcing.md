@@ -105,7 +105,8 @@ Concerns:
 
 ## To explore
 
-- [ ] Look at base loco prefab hierarchies (needs UnityPy or AssetRipper). Are drivers, rods, cylinders and frame separate transforms or meshes? This decides whether runtime kitbash works.
+- [x] Look at base loco prefab hierarchies. Done: runtime kitbash works (see kitbash-anatomy.md).
 - [ ] Check authors and licenses for the Shay, Climax and 2-6-6-2ST mods. Contact the authors if the Uintah is the route.
 - [ ] How tight can track curves be in-game, and how do the game's curve limits behave below 40°?
 - [ ] Look for any community modellers already doing narrow-gauge work (Railroader Discord).
+- [ ] **3 ft open-top ore hopper** for the main train (lore: copper ore). The game's `rr/copper-ore` load only goes in `HM*` car types, so the narrowed hopper must keep an HM class. Start from the base game's HM hoppers (narrowed trucks).
