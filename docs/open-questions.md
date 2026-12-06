@@ -2,6 +2,14 @@
 
 Status: first pass, 2026-12-06. Targets Railroader MoW experimental branch (game DLLs dated 2026-11-17).
 
+## Pitch
+
+Many of America's most scenic and most operationally interesting railroads were narrow gauge. This mod brings them to Railroader.
+
+Narrow gauge is the product. Broad gauge is not a goal. At most we provide a foundation others could build on: the gauge system should accept any width, but we won't ship broad-gauge content or put effort into it.
+
+---
+
 Each question records our framing, then what we have found so far ("Findings") and what still needs checking ("To explore"). Findings come from a decompile of `Railroader.dll`; class names are given so they can be found again after game updates.
 
 Prior art: [FUSE Narrow Gauge](https://github.com/F-U-S-E-E/Narrow_Gauge) (AGPL-3.0, last release v0.4.1 on 2026-08-23, targets 2025.1.x, needs the FUSE framework). We treat it as dead. It does track only (narrow, dual-gauge, special trackwork) and no rolling stock. Most of its code deals with dual-gauge turnouts and crossings, which tells us where the hard part is. Because of the license, we can read it for ideas but should not copy its code into a differently licensed project.
@@ -68,7 +76,7 @@ Depends on question 3.
 
 - **2bi. 3 ft:** D&RG T-12 (top priority), a C-16, maybe a mogul, one of the K classes (K-27/K-28/K-36/K-37). Maybe EBT. White Pass, which has good narrow-gauge diesels.
 - **2bii. 2 ft:** one or two Maine forneys.
-- **2biii. Broad gauge:** not a priority (this is America), but supported in theory because track support comes almost free with narrow gauge. Drop it if it gets hard.
+- **2biii. Broad gauge:** out of scope (see Pitch). We ship no broad-gauge stock. The track gauge system stays width-agnostic so others can add it.
 
 ### To explore
 
