@@ -22,21 +22,21 @@ Railroader maps are built on real terrain, so the E&N story has to start from a 
 - **Lowest possible pass:** the lowest summit that *any* route between the interchange and the hub has to cross (a minimax path). **This is the number to trust.** From it come the minimum climb and descent, and the **minimum length of 4% grade**, (climb + descent) / 40 m per km.
 - **Sketch route:** a least-cost path that penalises grades above 4% and every metre of rise, drawn on a shaded-relief map with an elevation profile. **It is only a rough idea, not an alignment.** It knows nothing about curvature or loops and often wanders. Use it to see the general corridor.
 
-Run it with `python survey.py <outdir> [candidate ...]`. It needs numpy, scipy, rasterio, matplotlib and scikit-image, and caches DEM tiles next to the script.
+Run it with `python survey.py <outdir> [candidate ...]` (only the chosen site's map is kept here; the others are in git history before this cleanup). It needs numpy, scipy, rasterio, matplotlib and scikit-image, and caches DEM tiles next to the script.
 
 ## Results
 
 | Candidate | Interchange (road) | Lowest pass | Min climb / descent | Min 4% grade | Lake at hub | Desert straight | Branches fan out |
 |---|---|---|---|---|---|---|---|
-| [Mono Basin](terrain-survey/terrain-mono.jpg) | Hawthorne NV (SP, ex-C&C) | 2,193 m | 874 / 122 m | 25 km | **Mono Lake** | **Yes** (Walker Lake / Hawthorne flats, Adobe Valley) | **Yes**: Bodie, Aurora, Lundy, Mono Mills timber |
-| [Bear Lake](terrain-survey/terrain-bear-lake.jpg) | Logan UT (UP, ex-Utah & Northern) | 2,194 m | 813 / 375 m | 30 km | **Bear Lake** | Weak (Cache Valley is farmland) | Yes, valleys round the lake; real phosphate |
-| [Rabbit Valley / Fish Lake](terrain-survey/terrain-fish-lake.jpg) | Sigurd UT (D&RGW Marysvale branch) | 2,404 m | 809 / 252 m | 27 km | Fish Lake is *on the climb*, not at the hub | Weak | Yes: Fremont River valleys (Loa, Bicknell, Torrey) |
+| Mono Basin | Hawthorne NV (SP, ex-C&C) | 2,193 m | 874 / 122 m | 25 km | **Mono Lake** | **Yes** (Walker Lake / Hawthorne flats, Adobe Valley) | **Yes**: Bodie, Aurora, Lundy, Mono Mills timber |
+| Bear Lake | Logan UT (UP, ex-Utah & Northern) | 2,194 m | 813 / 375 m | 30 km | **Bear Lake** | Weak (Cache Valley is farmland) | Yes, valleys round the lake; real phosphate |
+| Rabbit Valley / Fish Lake | Sigurd UT (D&RGW Marysvale branch) | 2,404 m | 809 / 252 m | 27 km | Fish Lake is *on the climb*, not at the hub | Weak | Yes: Fremont River valleys (Loa, Bicknell, Torrey) |
 | [Uinta Basin via Nine Mile Canyon](terrain-survey/terrain-nine-mile.jpg) | Wellington/Price UT (D&RGW) | 2,275 m | 624 / 725 m | 34 km | No | **Yes** (Uinta Basin flats) | **Best**: Duchesne, Strawberry, Lake Fork, Uinta, Whiterocks, Ashley |
-| [Uinta Basin via Strawberry Valley](terrain-survey/terrain-strawberry.jpg) | Heber UT (D&RGW Heber branch) | 2,440 m | 732 / 759 m | 37 km | Strawberry, but a reservoir from 1913 | Basin end only | As Nine Mile |
-| [Uinta Basin over the Book Cliffs](terrain-survey/terrain-book-cliffs.jpg) | Mack CO (D&RGW) | 2,376 m | 996 / 750 m | 44 km | No | **Yes** | As Nine Mile |
-| [Panguitch](terrain-survey/terrain-panguitch.jpg) | Cedar City UT (UP/LA&SL) | 2,461 m | 675 / 442 m | 28 km | Panguitch Lake, on the climb | No | Weak |
-| [Ruby Valley](terrain-survey/terrain-ruby.jpg) | Elko NV (SP / WP) | 1,970 m | 424 / 144 m | 14 km | Ruby Lake (marsh) | **Yes** | Weak: one long linear valley |
-| [Over the Uinta Mountains](terrain-survey/terrain-uinta-mtns.jpg) | Green River WY (UP Overland) | 2,086 m* | 223 / 459 m* | 17 km* | No | **Yes**, 100+ km of Wyoming | As Nine Mile, from the north |
+| Uinta Basin via Strawberry Valley | Heber UT (D&RGW Heber branch) | 2,440 m | 732 / 759 m | 37 km | Strawberry, but a reservoir from 1913 | Basin end only | As Nine Mile |
+| Uinta Basin over the Book Cliffs | Mack CO (D&RGW) | 2,376 m | 996 / 750 m | 44 km | No | **Yes** | As Nine Mile |
+| Panguitch | Cedar City UT (UP/LA&SL) | 2,461 m | 675 / 442 m | 28 km | Panguitch Lake, on the climb | No | Weak |
+| Ruby Valley | Elko NV (SP / WP) | 1,970 m | 424 / 144 m | 14 km | Ruby Lake (marsh) | **Yes** | Weak: one long linear valley |
+| Over the Uinta Mountains | Green River WY (UP Overland) | 2,086 m* | 223 / 459 m* | 17 km* | No | **Yes**, 100+ km of Wyoming | As Nine Mile, from the north |
 
 \* The Green River cuts *through* the Uintas (Red Canyon / Browns Park, now partly under Flaming Gorge Reservoir), so the "lowest pass" is a water-level canyon route, not a mountain crossing. Crossing the range over the top (the US-191 line) means a summit around 2,500 m and well over 1,000 m of climb.
 
