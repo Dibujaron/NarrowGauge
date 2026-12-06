@@ -1,0 +1,191 @@
+[
+ {
+  "name": "bear-lake",
+  "lowest_pass_m": 2194,
+  "min_climb_m": 813,
+  "min_descent_m": 375,
+  "min_grade_km_at_4pct": 29.7,
+  "route_km": 136.8,
+  "interchange_m": 1384,
+  "summit_m": 2673,
+  "summit_km": 79.4,
+  "hub_m": 1817,
+  "climb_m": 1289,
+  "descent_m": 856,
+  "min_km_at_4pct": 53.6,
+  "km_over_4pct": 1.7,
+  "max_1km_grade_pct": 4.6,
+  "summit_latlon": [
+   42.062,
+   -111.565
+  ]
+ },
+ {
+  "name": "mono",
+  "lowest_pass_m": 2193,
+  "min_climb_m": 874,
+  "min_descent_m": 122,
+  "min_grade_km_at_4pct": 24.9,
+  "route_km": 124.0,
+  "interchange_m": 1325,
+  "summit_m": 2487,
+  "summit_km": 66.5,
+  "hub_m": 2069,
+  "climb_m": 1161,
+  "descent_m": 417,
+  "min_km_at_4pct": 39.5,
+  "km_over_4pct": 0.0,
+  "max_1km_grade_pct": 3.4,
+  "summit_latlon": [
+   38.092,
+   -118.695
+  ]
+ },
+ {
+  "name": "fish-lake",
+  "lowest_pass_m": 2404,
+  "min_climb_m": 809,
+  "min_descent_m": 252,
+  "min_grade_km_at_4pct": 26.5,
+  "route_km": 117.7,
+  "interchange_m": 1593,
+  "summit_m": 2592,
+  "summit_km": 88.0,
+  "hub_m": 2153,
+  "climb_m": 998,
+  "descent_m": 438,
+  "min_km_at_4pct": 35.9,
+  "km_over_4pct": 0.0,
+  "max_1km_grade_pct": 3.5,
+  "summit_latlon": [
+   38.402,
+   -111.86
+  ]
+ },
+ {
+  "name": "ruby",
+  "lowest_pass_m": 1970,
+  "min_climb_m": 424,
+  "min_descent_m": 144,
+  "min_grade_km_at_4pct": 14.2,
+  "route_km": 145.4,
+  "interchange_m": 1545,
+  "summit_m": 1960,
+  "summit_km": 73.0,
+  "hub_m": 1824,
+  "climb_m": 414,
+  "descent_m": 135,
+  "min_km_at_4pct": 13.8,
+  "km_over_4pct": 0.4,
+  "max_1km_grade_pct": 4.1,
+  "summit_latlon": [
+   40.817,
+   -115.2
+  ]
+ },
+ {
+  "name": "panguitch",
+  "lowest_pass_m": 2461,
+  "min_climb_m": 675,
+  "min_descent_m": 442,
+  "min_grade_km_at_4pct": 27.9,
+  "route_km": 133.6,
+  "interchange_m": 1775,
+  "summit_m": 2449,
+  "summit_km": 88.1,
+  "hub_m": 2015,
+  "climb_m": 674,
+  "descent_m": 434,
+  "min_km_at_4pct": 27.7,
+  "km_over_4pct": 2.1,
+  "max_1km_grade_pct": 4.9,
+  "summit_latlon": [
+   37.907,
+   -112.638
+  ]
+ },
+ {
+  "name": "strawberry",
+  "lowest_pass_m": 2440,
+  "min_climb_m": 732,
+  "min_descent_m": 759,
+  "min_grade_km_at_4pct": 37.3,
+  "route_km": 159.5,
+  "interchange_m": 1711,
+  "summit_m": 3002,
+  "summit_km": 49.2,
+  "hub_m": 1682,
+  "climb_m": 1291,
+  "descent_m": 1319,
+  "min_km_at_4pct": 65.3,
+  "km_over_4pct": 0.7,
+  "max_1km_grade_pct": 4.6,
+  "summit_latlon": [
+   40.413,
+   -111.178
+  ]
+ },
+ {
+  "name": "book-cliffs",
+  "lowest_pass_m": 2376,
+  "min_climb_m": 996,
+  "min_descent_m": 750,
+  "min_grade_km_at_4pct": 43.7,
+  "route_km": 227.8,
+  "interchange_m": 1375,
+  "summit_m": 2537,
+  "summit_km": 75.9,
+  "hub_m": 1623,
+  "climb_m": 1161,
+  "descent_m": 913,
+  "min_km_at_4pct": 51.9,
+  "km_over_4pct": 5.5,
+  "max_1km_grade_pct": 6.7,
+  "summit_latlon": [
+   39.443,
+   -109.165
+  ]
+ },
+ {
+  "name": "nine-mile",
+  "lowest_pass_m": 2275,
+  "min_climb_m": 624,
+  "min_descent_m": 725,
+  "min_grade_km_at_4pct": 33.7,
+  "route_km": 194.2,
+  "interchange_m": 1650,
+  "summit_m": 2267,
+  "summit_km": 37.7,
+  "hub_m": 1550,
+  "climb_m": 617,
+  "descent_m": 716,
+  "min_km_at_4pct": 33.4,
+  "km_over_4pct": 2.2,
+  "max_1km_grade_pct": 4.6,
+  "summit_latlon": [
+   39.742,
+   -110.558
+  ]
+ },
+ {
+  "name": "uinta-mtns",
+  "lowest_pass_m": 2086,
+  "min_climb_m": 223,
+  "min_descent_m": 459,
+  "min_grade_km_at_4pct": 17.1,
+  "route_km": 275.3,
+  "interchange_m": 1855,
+  "summit_m": 3224,
+  "summit_km": 197.6,
+  "hub_m": 1628,
+  "climb_m": 1368,
+  "descent_m": 1596,
+  "min_km_at_4pct": 74.1,
+  "km_over_4pct": 4.0,
+  "max_1km_grade_pct": 4.7,
+  "summit_latlon": [
+   40.793,
+   -109.802
+  ]
+ }
+]

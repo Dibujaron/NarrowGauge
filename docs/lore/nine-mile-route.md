@@ -1,0 +1,143 @@
+# The Nine Mile Route
+
+Status: first alignment study, 2026-12-06. Owner: the worldbuilding session. Decision D15 chose this corridor; see [`terrain-survey.md`](terrain-survey.md) for why.
+
+The railroad's name is open. *Ewing's Forge*, *Corona*, *Dutch* and the other names from [the original concept](original-concept-mrs.md) are available as fictional names for real places. Below, real places carry their real names.
+
+## Summary
+
+A 3 ft line from the **D&RGW at Wellington, Utah** to **Myton in the Uinta Basin**, about **117 km (73 mi)** of main line. It follows the **1886 Army freight road**: up **Soldier Creek**, over the West Tavaputs Plateau, down **Nine Mile Canyon**, up **Gate Canyon**, and down **Wells Draw** to Myton.
+
+The grade-limited router was given only the two end points and found this same line by itself. The army surveyors picked the right route.
+
+It is **two climbs, not one**:
+
+| Section | km | Elevation | Character |
+|---|---|---|---|
+| Wellington (D&RGW interchange) | 0 | 1,650 m | Desert benches below the Book Cliffs. Coal country: Sunnyside, Columbia and Castle Gate nearby. |
+| Desert approach | 0–8 | 1,650–1,710 m | Gentle and fairly straight. |
+| **Soldier Creek climb** | 8–32 | to **2,275 m** | 565 m rise, 2.3% average, about 3.5% on the upper part. Heavy work in the upper canyon (km 21–23). **Helper district 1.** |
+| Soldier Creek summit | 32 | 2,275 m | Top of the West Tavaputs. Near the GNIS "Nine Mile Fill". |
+| **Nine Mile Canyon** | 32–65 | 2,275 → 1,760 m | 33 km down the canyon at 1.6% average, past Minnie Maud Creek and Argyle Canyon. Fremont rock art and the Harper stage-station ghost town. The scenic heart of the line. |
+| Foot of Gate Canyon | 65 | 1,760 m | Junction of Gate Canyon and Nine Mile. Natural site for a canyon-bottom station and helper base. |
+| **Gate Canyon climb** | 65–77 | to **2,177 m** | 417 m in 12 km, 3.4% average, with a **7.6% pitch at the canyon mouth** that needs a loop, horseshoe or switchback. **Helper district 2.** |
+| Gate Canyon summit | 77 | 2,177 m | |
+| **Wells Draw descent** | 77–112 | 2,177 → 1,600 m | 35 km at 1.6% average, opening out onto the basin. |
+| Basin run to Myton | 100–117 | 1,745 → 1,550 m | **The long straight desert run**, down Wells Draw and across Pleasant Valley. |
+| Myton ("the Bridge") | 117 | 1,550 m | Hub on the Duchesne River. Branches fan out to Duchesne, Roosevelt, Fort Duchesne and up the rivers toward the Uintas. |
+
+Images: [overview map](terrain-survey/ninemile-overview.jpg), [elevation profiles](terrain-survey/ninemile-profiles.jpg). For Google Earth or Google My Maps: [`terrain-survey/ninemile-routes.kml`](terrain-survey/ninemile-routes.kml).
+
+### Grades favour the outbound loads
+
+The steep sides face the interchange: Soldier Creek climbs northbound, Gate Canyon climbs northbound. The long, gentle sides face the basin. Traffic out of the basin (copper ore, farm produce, livestock, wool) climbs only about 1.6% and goes down the steep pitches under brakes. Inbound traffic (Carbon County coal, merchandise, empties) is what needs the helpers. Coal inbound and ore outbound means loads both ways.
+
+That is a good operating shape, and it gives the two helper districts a reason to exist.
+
+### Alternatives studied
+
+| Option | Length | Result |
+|---|---|---|
+| Free route, 4% max | 117 km | The historic road (above). |
+| Free route, **3% max** | 125 km | Same corridor, 7 km longer from extra development. Ten heavy-work spots instead of five, mostly in upper Soldier Creek and Gate Canyon. **3% is possible but costs the builders a lot more.** See "3% vs 4% up close" below. |
+| Historic road via waypoints, 4% | 117 km | Identical to the free route. |
+| To **Duchesne** instead of Myton, 4% | 127 km | Same line to the Gate Canyon summit, then west across the basin. Duchesne works as the hub or as the first branch. |
+
+### 3% vs 4% up close
+
+At 30 m: [upper Soldier Creek](terrain-survey/ninemile-zoom-soldier.jpg), [head of Nine Mile Canyon](terrain-survey/ninemile-zoom-ninemile.jpg), [Gate Canyon](terrain-survey/ninemile-zoom-gate.jpg).
+
+- **The two routes are almost the same line.** The 3% route's extra 7 km come from two modest detours: a hook in lower Soldier Creek (km 17–20) and a longer way round the top of Gate Canyon (km 76–84). Neither is dramatic.
+- **The extra 3% heavy-work spots sit in the same places as the 4% ones.** They are the narrow upper Soldier Creek canyon (km 21–27) and the Gate Canyon wall, plus two minor ones at the head of Nine Mile Canyon. At 3% the same canyons are simply too steep for longer stretches. The router can't build tunnels or spirals, so it marks them instead of developing distance there.
+- **Both routes share the best set-piece: a hairpin up the Gate Canyon wall (km 70–73).** The line leaves the canyon floor, doubles back up a side gully, and swings round onto the bench above. As drawn it is too tight to build. In the lore it becomes a horseshoe, a loop or a switchback.
+- So the drama comes from what we design at those spots, not from the ruling grade. At 3%, upper Soldier Creek would need real development, such as a loop or a spiral tunnel, where the 4% line just climbs the canyon.
+- The original concept had "the treacherous 4% grade up the gorge wall", so 4% also fits the story.
+
+## Stations and sidings (first cut)
+
+`terrain-survey/sidings.py` scans the 4% line for near-level stretches (at least 500 m at no more than about 1.2%) and names each after the nearest GNIS feature. Summit stations are added by hand: a real railroad would cut a level spot there for helpers to cut off and turn.
+
+Sidings don't need level ground, though. A passing track can sit on the grade if three things hold: the stretch is easy enough for a train to stop and restart (2–3% rather than the full 4%), the curves are gentle, and the hillside is not so steep that a second track means a huge cut. `terrain-survey/sidings2.py` scans the two climbs on those terms: at most 3% over 400 m, with a sidehill of at most 28°. It finds good sites on both climbs (rows marked *on grade* below). Builders typically eased the grade through a siding and made it up on either side, so these spots are where the 4% gets steeper around a breather.
+
+| km | Elev | Site (real name) | Proposed role | Original-concept name |
+|---|---|---|---|---|
+| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande, transfer platform, small yard, engine house | *Ewing's Forge* |
+| 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
+| 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up | *Gorge Entrance* |
+| 10 | 1,730 m | Fish Creek | Siding, water | |
+| 18 | 1,930 m | Bitter Creek bench | Passing siding on the climb (sharp curve) | |
+| 20.5 | 1,980 m | Pine Canyon | Short siding, the last before the summit | |
+| 24.5 | 2,145 m | upper Soldier Creek | Passing siding *on grade* (about 1.8% over 900 m, sidehill about 17°). Mid-climb meet point | |
+| 26.3 | 2,185 m | upper Soldier Creek | Short siding *on grade*, or a water stop | |
+| 29.4 | 2,210 m | Soldier Creek bench | Passing siding, almost level (1 km at 1%, open ground). The last breather before the summit pitch | |
+| 32 | 2,275 m | **Soldier Creek summit** | Summit: helpers cut off, wye, water, snow equipment | |
+| 38 | 2,105 m | **Minnie Maud** (confluence) | Station: first canyon stop | |
+| 40 | 2,080 m | Big Sulphur Canyon | Passing siding | |
+| 43.5 | 2,020 m | Cow Canyon | Siding | |
+| 48 | 1,940 m | Sheep Canyon | Passing siding | |
+| 54 | 1,860 m | **Argyle Creek** | Station; possible branch junction up Argyle Canyon | |
+| 55.3 | 1,850 m | Harmon Canyon | Siding (rock-art country) | |
+| 57.5 | 1,825 m | Trail Canyon | Siding | |
+| 60 | 1,805 m | Currant Canyon | Passing siding | |
+| 64.3 | 1,765 m | **Gate Canyon junction** | Canyon-bottom station and **helper base**: wye, water, engine house | *Dutch* |
+| 69.7 | 1,970 m | Gate Canyon wall | Short siding *on grade* (spur or setout track) | |
+| 71.5 | 2,005 m | **The hairpin** | Passing siding *on grade* (900 m at about 1.5%) **inside the horseshoe**. Trains meet on the curve, with the other train in view across the gully | *Bull Creek* |
+| 73.8 | 2,060 m | above the hairpin | Short siding *on grade* | |
+| 77 | 2,177 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
+| 84 | 2,110 m | Fivemile Canyon | Passing siding | |
+| 88.5 | 2,030 m | Horner Knoll | Siding | |
+| 101 | 1,740 m | **Gilsonite Draw** *(real name)* | Station; the desert straight begins | |
+| 103 | 1,715 m | | Passing siding | |
+| 109 | 1,610 m | South Myton Bench | Siding | |
+| 113 | 1,615 m | | Passing siding | |
+| 117 | 1,550 m | **Myton** | Hub: yard, shops, engine terminal, branch junction | *Corona* |
+
+An earlier draft said the two climbs had 11–12 km with nowhere to pass. That came from scanning only for level ground and was wrong: both climbs have siding sites on the grade. How many to build is now a **design choice**:
+
+- **Build them** for a line that runs a lot of trains, with meets on the mountain.
+- **Leave the climbs bare at first**, as the original concept's gorge was ("no siding until the far end"), so each summit is worked one train at a time. The mid-climb sidings then come later, as traffic grows, and the player can build them in game.
+
+## Real history the lore can lean on
+
+Verified 2026-12-06:
+
+- **The Nine Mile Road** was built in **1886** by the **9th Cavalry (Buffalo Soldiers)**. It supplied the roughly 300 soldiers at the new **Fort Duchesne** from the nearest railhead, **Price**. It ran through Nine Mile and Gate Canyons to "the Bridge", later Myton. Stage, mail, freight and telegraph traffic for the basin used it **until the Uintah Railway arrived around 1905**. A Price settler, John A. Powell, reportedly helped the Army locate the route. ([UHQ 1981](https://issuu.com/utah10/docs/uhq_volume49_1981_number1/s/133705), [HMDB marker](https://www.hmdb.org/m.asp?m=72729), [Visit Utah](https://www.visitutah.com/Articles/Buffalo-Soldier-Historic-Trail))
+- **The Uinta Basin never got a railroad** apart from the Uintah Railway on its eastern edge. A 1919 proposal, Bamberger's Salt Lake & Denver from Provo to Craig, was rejected for lack of traffic. The UP and the D&RGW both claimed plans of their own and built neither. ([utahrails: Salt Lake & Denver](https://utahrails.net/utahrails/salt-lake-denver.php))
+- **The modern Uinta Basin Railway** (approved 2021, since held up in court) studied a **"Wells Draw Alternative"**, which partly retraces the old road. ([Wikipedia](https://en.wikipedia.org/wiki/Uinta_Basin_Rail), [Trains](https://www.trains.com/trn/news-reviews/news-wire/stb-clears-path-for-uinta-basin-railway-project))
+
+So the fictional railroad is the one that was talked about for a century and never built. Ours got built, on the Army's road.
+
+## How the original concept maps onto this
+
+| MR&S (original concept) | Nine Mile route |
+|---|---|
+| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington: interchange with the D&RGW, a transfer for loads between the two gauges (D5) |
+| The Painted Desert run | Desert benches out of Wellington, plus the Wells Draw / Pleasant Valley run into Myton |
+| Gorge entrance with a helper wye | Foot of Soldier Creek, and again at the foot of Gate Canyon |
+| Bull Creek Bridge, the turnback up a side canyon | The loop or horseshoe needed at the Gate Canyon mouth |
+| Dutch, the helper shop at the top of the falls | A helper base at the Gate Canyon / Nine Mile junction or at Soldier summit |
+| Corona: hub, main shops, mills, branches | Myton (or Duchesne): hub, main shops, branches up the basin rivers |
+| Mount Royal over the north end | The Uinta Mountains on the northern skyline |
+
+## Method and limits
+
+`terrain-survey/align.py` and `ninemile.py` search on Copernicus GLO-30 elevation data, resampled to 60 m and smoothed to stand in for modest cut and fill:
+
+- The search tracks the line's heading, so curves are limited to 45° of turn per step.
+- The grade limit is soft. Steps over the limit cost a lot per metre of excess, and very steep steps are forbidden. "Heavy-work spots" (X on the map) are where at least 8 m of over-limit height builds up within 1 km. Expect a tunnel, a deep cut, or a loop there.
+- GLO-30 is a surface model that includes trees and rock, so short-range grades are noisy. Trust averages over a kilometre or more, not 60 m spikes.
+- **Curves fit the game.** `terrain-survey/curves.py` measures radius over a 120 m span. The tightest curve on the 4% main line is about **71 m (24.5°)**, at the Gate Canyon hairpin (km 70.8). That is just past `CarDefinition`'s 23° default (about 76 m) and well inside the 40° permissive limit (about 44 m). The basin lines: 147 m on the Vernal line, and 73 m on the copper branch's Uinta front climb (km 23–27) and at the top of the timber branch. This is at sketch resolution, and real alignment work will change it.
+- Tunnels and bridges are not modelled. This is a sketch: real station sites, curve radii and loop locations need a closer look.
+
+To rerun: `python gnis.py -111.0 39.4 -109.85 40.4 gnis.json`, then `python ninemile.py <outdir> gnis.json`. It needs numpy, scipy, rasterio, matplotlib and numba.
+
+## Open questions
+
+- [x] **Name: Uintah & Western** (see [`naming.md`](naming.md)).
+- [ ] Hub: Myton, Duchesne, or Myton with Duchesne as the first branch?
+- [x] Ruling grade: **4%, as originally built.** The 3% line stays open for study wherever it is convenient, in case it turns out unexpectedly scenic (gorges, cliff-hung ledges, tunnels, bridges). Lore and gameplay: the 3% stretches become a **later line relocation**, built in the railroad's prosperous years to cut helper costs. Players could build it in game as a bypass, since the two lines differ only in a few stretches.
+- [ ] Where are the loop or horseshoe at Gate Canyon (km 70–73 hairpin) and the helper bases?
+- [ ] Branches in the basin: which rivers, and what traffic each one carries.
+- [ ] How does the interchange at Wellington work? Copper ore needs an ore dock or transfer (narrow-gauge cars dumping into standard-gauge cars, like the MR&S). Carbon County coal goes the other way.
+- [x] Premise and timeline: see [`premise.md`](premise.md).
+- [ ] How many sidings go on the climbs at first (see "Stations and sidings")?
