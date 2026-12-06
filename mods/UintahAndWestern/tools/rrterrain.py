@@ -32,6 +32,19 @@ class Terrain:
         self.size = self.meta['tileDimension']
         self.res = self.meta['heightmapResolution']
         self.tiles = {(t['x'], t['y']): None for t in self.meta['tiles']}
+        o = self.meta['origin']
+        self.origin = (o['latitude'], o['longitude'])
+
+    def height(self, x, z):
+        """Bilinear terrain height at world (x east, z north)."""
+        tx, ty = int(np.floor(x / self.size)), int(np.floor(z / self.size))
+        h = self.tile(tx, ty)['height']
+        c = (x - tx * self.size) / self.size * (self.res - 1)
+        r = (z - ty * self.size) / self.size * (self.res - 1)
+        c0, r0 = min(int(c), self.res - 2), min(int(r), self.res - 2)
+        fc, fr = c - c0, r - r0
+        return (h[r0, c0] * (1 - fc) * (1 - fr) + h[r0, c0 + 1] * fc * (1 - fr)
+                + h[r0 + 1, c0] * (1 - fc) * fr + h[r0 + 1, c0 + 1] * fc * fr)
 
     def tile(self, tx, ty):
         if self.tiles.get((tx, ty)) is None:
@@ -41,3 +54,16 @@ class Terrain:
 
 def fmt(v):
     return ('-%03d' % -v) if v < 0 else ('%03d' % v)
+
+
+M_PER_DEG = 111111.0  # Map.Runtime.LatLng
+
+def latlng_to_world(lat, lon, origin):
+    """Map.Runtime.MapStore.GamePositionAt: returns (x east, z north) in metres."""
+    lat0, lon0 = origin
+    return ((lon - lon0) * M_PER_DEG * np.cos(np.radians(lat0)), (lat - lat0) * M_PER_DEG)
+
+def world_to_latlng(x, z, origin):
+    """Map.Runtime.MapStore.LatLngAt."""
+    lat0, lon0 = origin
+    return (lat0 + z / M_PER_DEG, lon0 + x / (M_PER_DEG * np.cos(np.radians(lat0))))
