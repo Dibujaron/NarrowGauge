@@ -255,7 +255,10 @@ namespace UintahAndWestern
         {
             if (g == null) return "(no graph)";
             return g.name + " [" + string.Join(", ", g.nodes.Where(n => n is SampleBiomeWeightNode || n is SampleBiomeChannelNode || n is SubgraphNode
-                || n is SampleSplatNode || n is SampleMaskNode || n is SampleComputedNode || n is SampleSlopeNode || n is SampleHeightNode).Select(n => n.Title)) + "]";
+                || n is SampleSplatNode || n is SampleMaskNode || n is SampleComputedNode || n is SampleSlopeNode || n is SampleHeightNode)
+                .Select(n => n is SubgraphNode sg && sg.arguments.Count > 0
+                    ? $"{n.Title}({string.Join(" ", sg.arguments.Select(a => $"{a.name}={a.value}"))})"
+                    : n.Title)) + "]";
         }
 
         private static void Prefix(MapProfile __instance)
@@ -288,13 +291,13 @@ namespace UintahAndWestern
                     __instance.details[i].biomeMask = keep ? _detailMasks[i] : 0u;
                     if (keep) keptDetails++;
                 }
-                if (active && !_graphsLogged)
+                if (Desert.Active && !_graphsLogged)
                 {
                     _graphsLogged = true;
                     Loader.Log($"Vegetation: {keptTrees}/{__instance.trees.Count} trees, {keptDetails}/{__instance.details.Count} ground cover enabled");
-                    foreach (var t in __instance.trees.Where(t => t.biomeMask != 0))
+                    foreach (var t in __instance.trees)
                         Loader.Log($"  tree {(t.prefab ? t.prefab.name : "null")}: {Inputs(t.densityGraph)}");
-                    foreach (var d in __instance.details.Where(d => d.biomeMask != 0))
+                    foreach (var d in __instance.details)
                         Loader.Log($"  detail {(d.prefab ? d.prefab.name : "null")} density={d.density} maxPerCell={d.maxPerCell}: {Inputs(d.densityGraph)}");
                 }
             }
@@ -345,7 +348,7 @@ namespace UintahAndWestern
 
         private static void Prefix(MapTerrain __instance)
         {
-            if (!Desert.Active || _logged >= 12) return;
+            if (!Desert.Active || _logged >= 200) return;
             _logged++;
             var trees = Traverse.Create(__instance).Field("TreeInstances").GetValue<TreeInstance[]>();
             var details = Traverse.Create(__instance).Field("DetailSource").GetValue();
