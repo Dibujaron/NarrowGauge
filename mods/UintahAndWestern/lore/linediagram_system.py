@@ -20,14 +20,14 @@ NOTES = {"Ewing's Forge": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot
          'Soldier Cr. summit': 'helpers off, wye', 'Dutch': 'helper base,\nengine house, wye',
          'Gate Canyon summit': 'helpers off, wye', "Corona": 'yard, shops,\nengine terminal'}
 NOTE_DX = {"Corona": -3, 'Foot of Soldier Cr.': 4, "Ewing's Forge": -1}
-BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
+BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front', 'Mountain Home': 'third hub: sawmill,\nengine house, yard'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
     ('Vernal line: Myton - Vernal - Dyer', 123, [(21, 'Fort Duchesne', 'S'), (58, 'Vernal', 'T'),
-                                                (79, 'foot of the Uinta front', 'P'), (95, 'top of the front', 'P'),
+                                                (79, 'foot of the Uinta front', 'P'), (95, 'top of the front', 'P'), (104, 'tie camp', 's'),
                                                 (118, 'Bullionville', 's'), (123, 'Dyer', 'T')], 1.0, 'main'),
     ('Roosevelt - Whiterocks branch', 37, [(15, 'Roosevelt', 'S'), (37, 'Whiterocks', 'T')], -1.0, 'branch'),
     ('Theodore branch', 31, [(10, 'Bridgeland', 'S'), (31, 'Theodore', 'T')], -2.0, 'branch'),
-    ('Timber branch (option)', 62, [(15, 'Upalco', 's'), (28, 'Altamont', 'S'), (45, 'Mountain Home', 's'), (62, 'Moon Lake', 'T')], -3.0, 'option')]
+    ('Timber branch (from Lake Fork Jct)', 62, [(15, 'Upalco', 's'), (28, 'Altamont', 'S'), (45, 'Mountain Home', 'S'), (62, 'Moon Lake', 'T')], -3.0, 'branch')]
 
 def stn(ax, x, y, name, kind, color, above=True, note=None, fs=7.5, dx=0):
     if kind in ('T', 'S'):
@@ -82,5 +82,5 @@ pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Dutch. Above Vernal the line climbs ~1,370 m to Dyer (~2,990 m);\n"
          "ore runs downhill loaded, under retainers. Branches from Corona are farm lines,\n"
-         "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch is an option.", fontsize=9, va='top')
+         "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch: sawmill at Mountain Home.", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))

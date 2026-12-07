@@ -75,6 +75,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Dutch, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
 | Vernal line, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | Theodore, Roosevelt–Whiterocks branches | Not built | One milestone each, after "1905" |
+| Timber branch to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
 | 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
 
 Without a few sidings at the helper bases, helpers have nowhere to cut off and trains have nowhere to run around, so a truly bare main line doesn't work. These few are the "maybe one".
@@ -90,4 +91,4 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Ballast: the **Soldier Creek gravel pit** at the foot of Soldier Creek; no tie plant (author, 2026-12-07). See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [ ] Move the stockyard from Corona to Minnie Maud?
-- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the timber branch if it stays.
+- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home sawmill and its log loaders, the plateau tie camp.
