@@ -38,7 +38,7 @@ s_south, s_north = sO - 1380, sO - 380
 T(ladder_track(M, s_south, s_north, -4.5, name='Passing track / arrival-departure', kind='pass'))
 for k in range(6):
     off = -9.0 - 4.5 * k
-    T(ladder_track(M, s_south + 30 + 10 * k, s_north - 30 - 10 * k, off, R=120, frog=12, name=f'Yard {k+1}', kind='yard'))
+    Y = T(ladder_track(M, s_south + 30 + 10 * k, s_north - 30 - 10 * k, off, R=120, frog=12, name=f'Yard {k+1}', kind='yard'))
 T(turnout_to_offset(M, s_north + 15, -40, 100, R=120, frog=12, name='Yard lead (switching from the town end)', kind='yard'))
 
 # ---- town end: the town lies west of the main around the depot; industries face it across the tracks ----
@@ -49,32 +49,34 @@ features.append(('Town of Corona', *beside(M, sO - 50, -190), 420, 320))
 T(ladder_track(M, sO - 200, sO - 20, -5, name='Station track (passenger train)', kind='pass'))
 x, z, b = beside(M, sO - 110, -14); features.append(('Depot', x, z, b, 30, 9))
 # east side, south to north: stock pens (edge of town, downwind), flour mill, house track, lumber and coal
-T(turnout_to_offset(M, sO - 480, 9, 60, name='Stock pens', kind='spur'))
-features.append(('Stockyard', *beside(M, sO - 400, 30), 70, 30))
-T(turnout_to_offset(M, sO - 360, 9, 60, name='Flour mill and elevator', kind='spur'))
-features.append(('Flour mill', *beside(M, sO - 290, 28), 45, 22))
-T(turnout_to_offset(M, sO - 240, 8, 150, name='House track (freight house, team track)', kind='spur'))
-T(turnout_to_offset(M, sO - 30, 8, 90, name='Lumber and coal dealer', kind='spur'))
-features.append(('Lumber and coal', *beside(M, sO + 60, 26), 70, 20))
+T(turnout_to_offset(M, sO - 360, 9, 60, name='Stock pens (points face away from the yard)', kind='spur', reverse=True))
+features.append(('Stockyard', *beside(M, sO - 430, 30), 70, 30))
+T(ladder_track(M, sO - 345, sO - 200, 9, name='Flour mill and elevator (double-ended)', kind='spur'))
+features.append(('Flour mill', *beside(M, sO - 272, 28), 45, 22))
+T(turnout_to_offset(M, sO - 190, 8, 110, name='House track (freight house, team track)', kind='spur'))
+T(turnout_to_offset(M, sO + 110, 8, 60, name='Lumber and coal dealer (points face away from the yard)', kind='spur', reverse=True))
+features.append(('Lumber and coal', *beside(M, sO + 45, 26), 60, 20))
 x, z, b = beside(M, sO - 170, 20); features.append(('Freight house', x, z, b, 45, 12))
 x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6))
 
-# ---- engine terminal and shops (east of the main, mid-yard) -------------------------------------
-lead = T(turnout_to_offset(M, sO - 520, 75, 0, R=100, frog=40, name='Engine lead', kind='engine', reverse=True))
+# ---- engine terminal and shops: west of the yard, alongside its north half ------------------------
+# The engine lead leaves the outside yard track near the north ladder and runs back south, so engines
+# off arriving trains reach coal, water and the turntable through the yard, without crossing the main.
+lead = T(turnout_to_offset(Y, Y.length() - 190, -28, 0, R=100, frog=30, name='Engine lead', kind='engine', reverse=True))
 lead.straight(60).mark('Coal, water, sand')
-features.append(('Coal, water, sand', *beside(lead, lead.length() - 20, 10), 0, 0))
+features.append(('Coal, water, sand', *beside(lead, lead.length() - 20, 8), 0, 0))
 tt_r = 10; bl = math.radians(lead.b)
 x2, z2 = lead.end[0] + tt_r * math.sin(bl), lead.end[1] + tt_r * math.cos(bl)
 features.append(('Turntable', x2, z2, 0, 2 * tt_r, 2 * tt_r))
-east = (B_MAIN + 90) % 360
+west = (B_MAIN - 90) % 360
 for k, ang in enumerate(np.linspace(-30, 30, 5)):
-    a = math.radians(east + ang)
-    T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), east + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
-features.append(('Roundhouse (5 stalls)', x2 + 40 * math.sin(math.radians(east)), z2 + 40 * math.cos(math.radians(east)), 0, 0, 0))
+    a = math.radians(west + ang)
+    T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), west + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
+features.append(('Roundhouse (5 stalls)', x2 + 40 * math.sin(math.radians(west)), z2 + 40 * math.cos(math.radians(west)), 0, 0, 0))
 a = math.radians(lead.b)
 shop = T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), lead.b, 'Back shop track', 'engine')).straight(170)
-features.append(('Back shops: locomotive rebuilds', *beside(shop, 100, -18), 90, 24))
-features.append(('Car shop: car rebuilds', *beside(shop, 100, 16), 60, 14))
+features.append(('Back shops: locomotive rebuilds', *beside(shop, 75, 18), 90, 24))
+features.append(('Car shop: car rebuilds', *beside(shop, 160, 14), 50, 14))
 
 # ---- Theodore branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
 D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='Theodore branch (to Bridgeland, Theodore)', kind='branch', reverse=True))

@@ -92,7 +92,7 @@ fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))
 
 # ---- Corona terminal, schematic ----------------------------------------------------------
 from matplotlib.patches import Ellipse
-W, Hh, XL, YL = 22, 10, (-1, 122), (-4.6, 4.8)
+W, Hh, XL, YL = 22, 12, (-1, 122), (-7.3, 4.8)
 fig, ax = plt.subplots(figsize=(W, Hh), dpi=100); fig.subplots_adjust(0.01, 0.01, 0.99, 0.99)
 K = (Hh / (YL[1] - YL[0])) / (W / (XL[1] - XL[0]))      # inches per y unit / inches per x unit
 def L(pts, c='k', w=1.6, ls='-'):
@@ -121,23 +121,23 @@ lab(44, ys[-1] - 0.55, 'CLASSIFICATION YARD: 6 tracks, about 600 m clear', ha='c
 # yard lead (switching from the town end)
 L([(Ns[0], -0.5), (Ns[0] + 2, -1.0)]); L([(Ns[0] + 2, -1.0), (70, -1.0)])
 lab(62.5, -1.35, 'Yard lead (switching from the town end)', fs=8)
-# engine terminal: east side (above)
-L([(54, 0), (51, 1.2), (44.2, 1.2)], ORG, 2); lab(48.5, 1.35, 'coal, water, sand', fs=7.5, ha='center')
-tx, ty, tr = 42.6, 1.2, 1.6
+# engine terminal: west of the yard (below), off the outside yard track
+L([(54, ys[-1]), (51, -4.8), (44.2, -4.8)], ORG, 2); lab(48.5, -4.7, 'coal, water, sand', fs=7.5, ha='center', va='bottom')
+tx, ty, tr = 42.6, -4.8, 1.6
 ax.add_patch(Ellipse((tx, ty), tr, tr / K, fc=ORG, ec='k', lw=0.8)); lab(tx, ty, 'TT', ha='center', va='center', fs=7.5, color='white', fontweight='bold')
 for a in range(-30, 31, 15):
-    r = math.radians(90 - a); dx, dy = math.cos(r), math.sin(r) / K
+    r = math.radians(-90 - a); dx, dy = math.cos(r), math.sin(r) / K
     L([(tx + 0.5 * tr * dx, ty + 0.5 * tr * dy), (tx + 3.2 * dx, ty + 3.2 * dy)], ORG, 1.3)
-lab(tx + 1.0, ty + 3.4 / K + 0.25, 'Roundhouse, 5 stalls', ha='left', fontweight='bold')
+lab(tx + 1.2, ty - 3.4 / K - 0.1, 'Roundhouse, 5 stalls', ha='left', va='top', fontweight='bold')
 L([(tx - tr / 2, ty), (27, ty)], ORG, 2)
-bldg(26.5, 1.45, 13, 0.9, 'BACK SHOPS\nlocomotive rebuilds', fs=8, fontweight='bold')
-bldg(29, 0.35, 7, 0.55, 'Car shop: car rebuilds', fs=7.5)
+bldg(27.5, -6.05, 12, 0.85, 'BACK SHOPS\nlocomotive rebuilds', fs=8, fontweight='bold')
+bldg(28.5, -6.95, 9, 0.55, 'Car shop: car rebuilds', fs=7.5)
 # town end: house track (east), freight house, team track; depot (west)
 # east side, facing the town across the tracks: stock pens, flour mill, house track, lumber & coal
-L([(56.5, 0), (58, 0.7), (62.5, 0.7)], PUR); bldg(58.2, 0.9, 4, 0.6, 'Stock pens', fs=7.5)
-L([(63.5, 0), (65, 0.7), (69, 0.7)], PUR); bldg(65, 0.9, 4, 0.6, 'Flour mill', fs=7.5)
+L([(62.5, 0), (61, 0.7), (56.5, 0.7)], PUR); bldg(57, 0.9, 4, 0.6, 'Stock pens', fs=7.5)   # points face away from the yard
+L([(63.5, 0), (65, 0.7), (68, 0.7), (69.5, 0)], PUR); bldg(64.5, 0.9, 4, 0.6, 'Flour mill', fs=7.5)   # double-ended
 L([(70.5, 0), (72, 0.7), (80.5, 0.7)], PUR); bldg(72.2, 0.9, 4.5, 0.6, 'Freight house', fs=7.5); lab(77, 0.85, 'Team track', fs=7.5)
-L([(81.5, 0), (83, 0.7), (87.5, 0.7)], PUR); bldg(83, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)
+L([(87.5, 0), (86, 0.7), (81.5, 0.7)], PUR); bldg(82, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)   # points face away from the yard
 # west side: station track and depot, with the town behind them
 L([(71, 0), (72.5, -0.5), (80.5, -0.5), (82, 0)], RED, 2); lab(76.5, -0.45, 'Station track', fs=7.5, color=RED, ha='center', va='bottom')
 bldg(74, -1.3, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
@@ -152,6 +152,6 @@ lab(106.3, 1.6, 'Vernal line >\nFort Duchesne, Vernal\n(copper branch to Dyer)',
 lab(106.3, -1.6, 'Roosevelt - Whiterocks\nbranch >', color=BLUE, fontweight='bold', va='center')
 lab(1, 4.3, "CORONA (Myton), MP 117: terminal schematic", fs=15, fontweight='bold')
 lab(1, 3.75, 'South (Ewing\'s Forge) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
-             'Not to scale: see plan-yard.jpg for the surveyed layout.', fs=9, color='0.3', va='top')
+             'Not to scale: see plan-yard.jpg for the surveyed layout. Spurs mix facing and trailing points: stock pens and lumber & coal need a run-around.', fs=9, color='0.3', va='top')
 ax.set_xlim(*XL); ax.set_ylim(*YL); ax.axis('off')
 fig.savefig(os.path.join(HERE, 'line-diagram-corona.png'))
