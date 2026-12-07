@@ -48,9 +48,9 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 
 ## Operating picture
 
-- **Myton** is the centre: main yard, shops (the rebuild program), engine terminal, and the junction for every line. The original concept's *Corona*.
+- **Myton** is the centre and main base: main yard, shops (repairs and overhauls of the 3 ft fleet), engine terminal, and the junction for every line. The original concept's *Corona*.
 - **Vernal** is the second terminal: the ore yard, helper base for the copper branch, and the town that generates the most general freight.
-- **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. No car changes gauge. The original concept's *Ewing's Forge*.
+- **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. The **Ewing Locomotive Works** converts standard-gauge engines and cars to 3 ft (the rebuild program). **In game, new stock arrives here.** No car changes gauge. The original concept's *Ewing's Forge*.
 - **Helper bases:** the foot of Soldier Creek and the Gate Canyon / Nine Mile junction (main line, the original concept's *Dutch*), plus Vernal (copper branch).
 - Trains:
   - **ore trains** from Dyer to Vernal, then Myton, then over both summits to the smelter at Wellington;

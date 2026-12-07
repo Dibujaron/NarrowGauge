@@ -91,7 +91,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 
 | km | Elev | Site (real name) | Proposed role | Original-concept name |
 |---|---|---|---|---|
-| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
+| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, **Ewing Locomotive Works** (converts standard-gauge engines and cars; in game, new stock arrives here), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
 | 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
 | 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up | *Gorge Entrance* |
 | 10 | 1,730 m | Fish Creek | Siding, water | |

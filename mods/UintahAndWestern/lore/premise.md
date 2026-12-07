@@ -105,7 +105,7 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | 1908 | The RGW is merged into the D&RG **(real)**. The road keeps its own charter and name. |
 | 1912 | Army leaves Fort Duchesne, and the Indian agency moves there from Whiterocks **(real)**. |
 | 1914 | Duchesne County created. Roosevelt, Myton and Duchesne fight over the county seat, and Duchesne wins **(real)**. The road stays at Myton. |
-| ~1916–29 | **The rebuild program** (see below). Copper prices during the First World War pay for it. |
+| ~1916–29 | **The rebuild program** (see below), at the Ewing Locomotive Works. Copper prices during the First World War pay for it. |
 | 1920s | **The 3% line relocation** in upper Soldier Creek and at the top of Gate Canyon, to cut helper costs. In game, a bypass players can build. |
 | 1930s | Depression: copper prices collapse and the mine works part-time. Trucks on improved highways. The road survives on coal, farm traffic and the mine's slow years. |
 | later | Open. Copper recovers in the 1940s; then oil, decline, abandonment, preservation, as in the MR&S's 1971 end and 1981 revival. Depends on the era the map represents. |
@@ -123,9 +123,11 @@ This is the lore behind D11 and D14.
 - **Outside frames and Hartford-style cranks** are added.
 - Where the result was too long for the curves, the shops took out an axle.
 
-The first one was an experiment. Each one after it came out better, and the shops became known for it. The result looked unlike anything else on narrow gauge, and was cheaper and stronger than buying new. A few years later the parent rebuilt standard-gauge C-41 Consolidations into its **K-37s** **(real precedent, 1928–30)**, perhaps with an eye on what its little Utah subsidiary had done.
+The first one was an experiment. Each one after it came out better, and the shops became known for it. The result looked unlike anything else on narrow gauge, and was cheaper and stronger than buying new. **Where: the Ewing Locomotive Works** at Ewing's Forge (Wellington). A standard-gauge engine can't easily reach Myton, so the conversions are done at the interchange, where engines arrive on their own wheels on the Rio Grande. Ewing's blacksmith forge grew into a small works that does the job under contract, and the road's engines and cars **arrive at Corona already converted**. Corona remains the road's main base: running repairs and heavy overhauls of the 3 ft fleet. **In game, new stock arrives at Ewing's Forge**, ready to run.
 
-**Cars too.** The shops treated rolling stock the same way. Instead of ordering narrow-gauge cars, they bought **small, cheap standard-gauge cars**: short boxcars, flats, hoppers, gondolas and cabooses retired by other roads. They put them on **narrow-gauge wheels and trucks**, and they stayed narrow gauge for good. The body stays a little wide for 3 ft, which gives U&W trains their slightly oversized look. Standard-gauge cars never ran on the road: foreign cars stopped at Wellington, and loads crossed the dock.
+A few years later the parent rebuilt standard-gauge C-41 Consolidations into its **K-37s** **(real precedent, 1928–30)**, perhaps with an eye on what its little Utah subsidiary had done.
+
+**Cars too.** The shops treated rolling stock the same way. Instead of ordering narrow-gauge cars, they bought **small, cheap standard-gauge cars**: short boxcars, flats, hoppers, gondolas and cabooses retired by other roads. They put them on **narrow-gauge wheels and trucks**, also at the Ewing works, and they stayed narrow gauge for good. The body stays a little wide for 3 ft, which gives U&W trains their slightly oversized look. Standard-gauge cars never ran on the road: foreign cars stopped at Wellington, and loads crossed the dock.
 
 Order of rebuilding, from the D11 kitbash set (dates are placeholders):
 

@@ -17,7 +17,7 @@ MAIN = [(0, 1650, "Ewing's Forge", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8,
         (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Canyon summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
         (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite Draw', 'S'), (103, 1715, '', 'P'),
         (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Corona", 'T')]
-NOTES = {"Ewing's Forge": 'D&RGW interchange,\nsmelter', 'Foot of Soldier Cr.': 'helpers on, wye, water',
+NOTES = {"Ewing's Forge": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of Soldier Cr.': 'helpers on, wye, water',
          'Soldier Cr. summit': 'helpers off, wye', 'Gate Canyon Jct': 'helper base,\nengine house, wye',
          'Gate Canyon summit': 'helpers off, wye', "Corona": 'yard, shops,\nengine terminal'}
 NOTE_DX = {"Corona": -3, 'Foot of Soldier Cr.': 4, "Ewing's Forge": -1}
@@ -136,9 +136,9 @@ lab(tx + 1.2, ty - 3.4 / K - 0.1, 'Roundhouse, 5 stalls', ha='left', va='top', f
 L([(tx - tr / 2, ty), (31.5, ty), (34.5, ys[-1])], ORG, 2); lab(31.3, -4.1, 'shop lead', fs=7.5, color=ORG, ha='right')
 L([(40.8, ty), (39.8, -5.45), (34.2, -5.45)], ORG, 1.6)      # back shop track 2
 SHOPC = (0.95, 0.89, 0.69, 0.8)
-bldg(34.4, -5.75, 5.6, 1.25, 'BACK SHOPS\nlocomotive\nrebuilds', fc=SHOPC, fs=7.5, fontweight='bold')
+bldg(34.4, -5.75, 5.6, 1.25, 'BACK SHOPS\nheavy\nrepairs', fc=SHOPC, fs=7.5, fontweight='bold')
 L([(31.5, ty), (24.5, ty)], ORG, 1.6); L([(30.5, ty), (29.5, -5.4), (24.5, -5.4)], ORG, 1.6)   # car shop tracks
-bldg(24.3, -5.65, 5, 1.1, 'Car shop\ncar rebuilds', fc=SHOPC, fs=7.5)
+bldg(24.3, -5.65, 5, 1.1, 'Car shop\ncar repairs', fc=SHOPC, fs=7.5)
 # town end: house track (east), freight house, team track; depot (west)
 # east side, facing the town across the tracks: house track with freight house, team track, lumber & coal
 L([(70.5, 0), (72, 0.7), (86, 0.7), (87.5, 0)], PUR); bldg(72.2, 0.9, 4.5, 0.6, 'Freight house', fs=7.5); lab(77.3, 0.85, 'Team track', fs=7.5)

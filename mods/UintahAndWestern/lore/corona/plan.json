@@ -11809,7 +11809,7 @@
    "l": 0
   },
   {
-   "name": "Back shops: locomotive rebuilds (2 tracks)",
+   "name": "Back shops: heavy repairs (2 tracks)",
    "x": -378.1,
    "z": -855.3,
    "bearing": -159.0,
@@ -11817,7 +11817,7 @@
    "l": 12
   },
   {
-   "name": "Car shop: car rebuilds (2 tracks)",
+   "name": "Car shop: car repairs (2 tracks)",
    "x": -384.9,
    "z": -831.2,
    "bearing": -159.0,
