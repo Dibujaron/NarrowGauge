@@ -39,22 +39,26 @@ T(ladder_track(M, s_south, s_north, -4.5, name='Passing track / arrival-departur
 for k in range(6):
     off = -9.0 - 4.5 * k
     Y = T(ladder_track(M, s_south + 30 + 10 * k, s_north - 30 - 10 * k, off, R=120, frog=12, name=f'Yard {k+1}', kind='yard'))
-T(turnout_to_offset(M, s_north + 15, -40, 100, R=120, frog=12, name='Yard lead (switching from the town end)', kind='yard'))
+YL = T(turnout_to_offset(M, s_north + 15, -40, 0, R=120, frog=12, name='Yard lead', kind='yard'))
+features.append(('Yard lead (switching from the town end)', *YL.end, 0, 0, 0))
 
 # ---- town end: the town lies west of the main around the depot; industries face it across the tracks ----
 def beside(path, s, off):
     x, z, b = point_on(path, s); r = math.radians(b)
     return x + off * math.cos(r), z - off * math.sin(r), b
-features.append(('Town of Corona', *beside(M, sO - 50, -190), 420, 320))
+# industry spur off the yard lead, curving west along the south edge of town: flour mill, then the stockyard at the far end
+IS = T(Path(*point_on(YL, 60)[:2], point_on(YL, 60)[2], 'Industry spur (flour mill, stockyard)', 'spur'))
+IS.to_bearing(B_MAIN - 90, 110).straight(260)
+features.append(('Flour mill and elevator', *beside(IS, IS.length() - 200, -20), 45, 22))
+features.append(('Stockyard', *beside(IS, IS.length() - 40, -24), 70, 30))
+u = (math.sin(math.radians(B_MAIN)), math.cos(math.radians(B_MAIN)))
+s_edge = M.pts[0][0] * 0 + max((p[0] - M.pts[0][0]) * u[0] + (p[1] - M.pts[0][1]) * u[1] for p in IS.pts[-60:]) + 25  # town starts north of the spur
+s_top = sO + 160
+features.append(('Town of Corona', *beside(M, (s_edge + s_top) / 2, -190), s_top - s_edge, 320))
 T(ladder_track(M, sO - 200, sO - 20, -5, name='Station track (passenger train)', kind='pass'))
 x, z, b = beside(M, sO - 110, -14); features.append(('Depot', x, z, b, 30, 9))
 # east side, south to north: stock pens (edge of town, downwind), flour mill, house track, lumber and coal
-T(turnout_to_offset(M, sO - 360, 9, 60, name='Stock pens (points face away from the yard)', kind='spur', reverse=True))
-features.append(('Stockyard', *beside(M, sO - 430, 30), 70, 30))
-T(ladder_track(M, sO - 345, sO - 200, 9, name='Flour mill and elevator (double-ended)', kind='spur'))
-features.append(('Flour mill', *beside(M, sO - 272, 28), 45, 22))
-T(turnout_to_offset(M, sO - 190, 8, 110, name='House track (freight house, team track)', kind='spur'))
-T(turnout_to_offset(M, sO + 110, 8, 60, name='Lumber and coal dealer (points face away from the yard)', kind='spur', reverse=True))
+T(ladder_track(M, sO - 190, sO + 110, 8, name='House track (freight house, team track, lumber and coal; double-ended)', kind='spur'))
 features.append(('Lumber and coal', *beside(M, sO + 45, 26), 60, 20))
 x, z, b = beside(M, sO - 170, 20); features.append(('Freight house', x, z, b, 45, 12))
 x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6))

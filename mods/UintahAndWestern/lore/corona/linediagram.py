@@ -120,7 +120,10 @@ for k, y in enumerate(ys):
 lab(44, ys[-1] - 0.55, 'CLASSIFICATION YARD: 6 tracks, about 600 m clear', ha='center', fontweight='bold')
 # yard lead (switching from the town end)
 L([(Ns[0], -0.5), (Ns[0] + 2, -1.0)]); L([(Ns[0] + 2, -1.0), (70, -1.0)])
-lab(62.5, -1.35, 'Yard lead (switching from the town end)', fs=8)
+lab(62.5, -1.35, 'Yard lead', fs=8)
+# industry spur off the yard lead, along the south (left) edge of town
+L([(66, -1.0), (68.3, -1.9), (68.3, -3.6)], PUR); lab(68.6, -3.55, 'industry spur', fs=7.5, color=PUR, rotation=90, va='bottom')
+bldg(64.5, -2.6, 3.4, 0.6, 'Flour mill', fs=7.5); bldg(64.5, -3.5, 3.4, 0.6, 'Stockyard', fs=7.5)
 # engine terminal: west of the yard (below), off the outside yard track
 L([(54, ys[-1]), (51, -4.8), (44.2, -4.8)], ORG, 2); lab(48.5, -4.7, 'coal, water, sand', fs=7.5, ha='center', va='bottom')
 tx, ty, tr = 42.6, -4.8, 1.6
@@ -133,11 +136,9 @@ L([(tx - tr / 2, ty), (27, ty)], ORG, 2)
 bldg(27.5, -6.05, 12, 0.85, 'BACK SHOPS\nlocomotive rebuilds', fs=8, fontweight='bold')
 bldg(28.5, -6.95, 9, 0.55, 'Car shop: car rebuilds', fs=7.5)
 # town end: house track (east), freight house, team track; depot (west)
-# east side, facing the town across the tracks: stock pens, flour mill, house track, lumber & coal
-L([(62.5, 0), (61, 0.7), (56.5, 0.7)], PUR); bldg(57, 0.9, 4, 0.6, 'Stock pens', fs=7.5)   # points face away from the yard
-L([(63.5, 0), (65, 0.7), (68, 0.7), (69.5, 0)], PUR); bldg(64.5, 0.9, 4, 0.6, 'Flour mill', fs=7.5)   # double-ended
-L([(70.5, 0), (72, 0.7), (80.5, 0.7)], PUR); bldg(72.2, 0.9, 4.5, 0.6, 'Freight house', fs=7.5); lab(77, 0.85, 'Team track', fs=7.5)
-L([(87.5, 0), (86, 0.7), (81.5, 0.7)], PUR); bldg(82, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)   # points face away from the yard
+# east side, facing the town across the tracks: house track with freight house, team track, lumber & coal
+L([(70.5, 0), (72, 0.7), (86, 0.7), (87.5, 0)], PUR); bldg(72.2, 0.9, 4.5, 0.6, 'Freight house', fs=7.5); lab(77.3, 0.85, 'Team track', fs=7.5)
+bldg(81.5, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)   # house track is double-ended
 # west side: station track and depot, with the town behind them
 L([(71, 0), (72.5, -0.5), (80.5, -0.5), (82, 0)], RED, 2); lab(76.5, -0.45, 'Station track', fs=7.5, color=RED, ha='center', va='bottom')
 bldg(74, -1.3, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
@@ -152,6 +153,6 @@ lab(106.3, 1.6, 'Vernal line >\nFort Duchesne, Vernal\n(copper branch to Dyer)',
 lab(106.3, -1.6, 'Roosevelt - Whiterocks\nbranch >', color=BLUE, fontweight='bold', va='center')
 lab(1, 4.3, "CORONA (Myton), MP 117: terminal schematic", fs=15, fontweight='bold')
 lab(1, 3.75, 'South (Ewing\'s Forge) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
-             'Not to scale: see plan-yard.jpg for the surveyed layout. Spurs mix facing and trailing points: stock pens and lumber & coal need a run-around.', fs=9, color='0.3', va='top')
+             'Not to scale: see plan-yard.jpg for the surveyed layout. House track double-ended; the industry spur (flour mill, stockyard) is worked off the yard lead.', fs=9, color='0.3', va='top')
 ax.set_xlim(*XL); ax.set_ylim(*YL); ax.axis('off')
 fig.savefig(os.path.join(HERE, 'line-diagram-corona.png'))
