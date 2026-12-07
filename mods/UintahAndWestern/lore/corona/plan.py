@@ -78,9 +78,18 @@ for k, ang in enumerate(np.linspace(-30, 30, 5)):
     T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), west + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
 features.append(('Roundhouse (5 stalls)', x2 + 40 * math.sin(math.radians(west)), z2 + 40 * math.cos(math.radians(west)), 0, 0, 0))
 a = math.radians(lead.b)
-shop = T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), lead.b, 'Back shop track', 'engine')).straight(170)
-features.append(('Back shops: locomotive rebuilds', *beside(shop, 75, 18), 90, 24))
-features.append(('Car shop: car rebuilds', *beside(shop, 160, 14), 50, 14))
+# Shop lead: from the outside yard track's south end, so cars and dead engines reach the shops without the turntable.
+SL = T(turnout_to_offset(Y, 250, -28, 0, R=100, frog=30, name='Shop lead (from the south end of the yard)', kind='engine'))
+sx, sz = x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a); ex, ez = SL.end
+shop = T(Path(sx, sz, lead.b, 'Shop track (turntable to shop lead)', 'engine')).straight((ex - sx) * math.sin(a) + (ez - sz) * math.cos(a))
+shop.pts[-1] = SL.end
+# back shops: two tracks through the building (east side of the shop track)
+T(turnout_to_offset(shop, 15, -6, 100, name='Back shop track 2', kind='engine'))
+features.append(('Back shops: locomotive rebuilds (2 tracks)', *beside(shop, 105, -4), 90, 12))
+# car shop: two stub tracks (west side), entered from the shop lead end
+T(turnout_to_offset(shop, shop.length() - 8, 8, 60, R=60, frog=20, name='Car shop track 1', kind='engine', reverse=True))
+T(turnout_to_offset(shop, shop.length() - 8, 13, 60, R=60, frog=20, name='Car shop track 2', kind='engine', reverse=True))
+features.append(('Car shop: car rebuilds (2 tracks)', *beside(shop, 85, 11), 50, 14))
 
 # ---- Theodore branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
 D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='Theodore branch (to Bridgeland, Theodore)', kind='branch', reverse=True))
