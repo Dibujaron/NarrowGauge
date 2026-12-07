@@ -12,12 +12,16 @@ Rules:
   Grass  -> Bare, keeping --keep-grass as Grass (scattered)
   Shrub  -> Bare, keeping --keep-shrub as Shrub (pines are blocked by name in the code mod,
             so Shrub's tree weight no longer matters)
-  Trees  -> kept (the code mod lets only poplars grow: riparian cottonwoods);
-            --no-trees turns them into Wetland brush instead
+  Trees  -> kept in valley bottoms (the code mod lets only poplars grow: riparian
+            cottonwoods); with --riparian, Trees more than that many metres above the lowest
+            ground within --riparian-window m become Shrub instead (pinyon-juniper on slopes
+            and mesas reads as the dwarf-pine junipers). --no-trees turns all Trees into Wetland.
   Bare   -> Dirt in noise patches covering about --dirt of it
   Water, Crops, Built unchanged.
 
-usage: python tools/desertify.py PRISTINE_DIR Terrain
+usage: python tools/desertify.py PRISTINE_DIR Terrain [--riparian 4 --riparian-window 200]
+Only the tiles in PRISTINE_DIR are rewritten. Pristine copy of the corridor tiles:
+C:/Users/dibuj/dev/uw-terrain-pristine (outside the repo).
 """
 import argparse, glob, os, struct
 import numpy as np
@@ -45,8 +49,10 @@ def patches(shape, rng, cell=12):
     return (g[y0, x0] * (1 - fx) * (1 - fy) + g[y0, x0 + 1] * fx * (1 - fy)
             + g[y0 + 1, x0] * (1 - fx) * fy + g[y0 + 1, x0 + 1] * fx * fy)
 
-def remap(src, rng, keep_grass, keep_shrub, dirt, keep_trees=True):
+def remap(src, rng, keep_grass, keep_shrub, dirt, keep_trees=True, valley=None):
     out = src.copy()
+    if valley is not None:
+        out[(src == TREES) & ~valley] = SHRUB
     r = rng.random(src.shape)
     out[src == GRASS] = np.where(r[src == GRASS] < keep_grass, GRASS, BARE)
     out[src == SHRUB] = np.where(r[src == SHRUB] < keep_shrub, SHRUB, BARE)
@@ -64,6 +70,8 @@ if __name__ == '__main__':
     ap.add_argument('--keep-shrub', type=float, default=0.35)
     ap.add_argument('--dirt', type=float, default=0.45)
     ap.add_argument('--no-trees', action='store_true')
+    ap.add_argument('--riparian', type=float, help='keep Trees only this many metres or less above the valley bottom')
+    ap.add_argument('--riparian-window', type=float, default=200)
     a = ap.parse_args()
     total = np.zeros(256, int)
     for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
@@ -74,7 +82,15 @@ if __name__ == '__main__':
         dst = bytearray(open(dst_path, 'rb').read())
         doff, dw, dh = find_rbio(dst)
         assert (dw, dh) == (w, h)
-        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees)
+        valley = None
+        if a.riparian is not None:
+            import sys; sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
+            from scipy import ndimage
+            H = rt.read_tile(p)['height']; n = H.shape[0]
+            rel = H - ndimage.minimum_filter(H, size=max(3, int(a.riparian_window / 500 * n)), mode='nearest')
+            rows = (np.arange(h) + .5) / h * (n - 1); cols = (np.arange(w) + .5) / w * (n - 1)
+            valley = rel[np.ix_(rows.round().astype(int), cols.round().astype(int))] <= a.riparian
+        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees, valley)
         dst[doff:doff+w*h] = new.tobytes()
         tmp = dst_path + '.tmp'
         open(tmp, 'wb').write(dst)
