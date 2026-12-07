@@ -9,12 +9,19 @@ node every --step metres with the alignment's heading and grade reproduces the c
   negative going uphill (Unity's x rotation tips the forward vector down).
 - Segments whose fill is over --trestle metres get the Bridge flag (2): the game's
   AutoTrestle builds a timber trestle under them. Bridges are all timber (author, 2026-12-06).
+- On bridges, consecutive 50 m segments are merged into the longest segments whose game curve
+  (TrackSegment.ComputeBezierHandles, reproduced here) stays within --bridge-tol of the
+  alignment: where two bridge segments meet, each trestle ends in a bent plus two close extra
+  bents, so a node every 50 m bunched bents every 50 m (2026-12-06).
+- Saves the game's track curve every metre (lore/terrain-survey/mainline-rail.npy: x, z, rail,
+  bridge) for tools/roadbed.py.
 - Fits the grade line to the game's own terrain where its tiles are fetched (the survey used
   30 m data), and lifts it --lift m onto a roadbed.
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
 - Only writes track where the terrain tiles are fetched (--anywhere to override): the
   game crashed loading 117 km of track with no ground under most of it.
-- Node and segment ids carry a hash: N-ml-<4 hex>-<index>. The game collects segments by
+- Node and segment ids carry a hash and the distance from Wellington in metres:
+  N-ml-<4 hex>-<metres>. The game collects segments by
   walking the nodes in id order (TrackDescriptorBuilder.Build), and
   puts each one's masks into an AABB tree (Core.AABBTree) that never rebalances and inserts
   recursively; loaded in order along the line, the tree went ~2,300 deep and the game died of
@@ -34,6 +41,8 @@ ap.add_argument('--step', type=float, default=50, help='node spacing (m)')
 ap.add_argument('--trestle', type=float, default=10, help='fill height (m) above which a segment is a bridge')
 ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this stretch (km from Wellington)')
 ap.add_argument('--lift', type=float, default=0.6, help='roadbed: raise the rail this far above the surveyed grade line (m)')
+ap.add_argument('--bridge-tol', type=float, nargs=2, default=(1.0, 0.25), help='max horizontal, vertical miss (m) of a merged bridge segment')
+ap.add_argument('--wash', type=float, default=2.0, help='trestle over washes: a dip in the ground at least this far below the rail (0 = off)')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -66,7 +75,9 @@ ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
 # where the game's tiles exist, then lift it onto a roadbed.
 import sys; sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
 from scipy.ndimage import gaussian_filter1d
-T = rt.Terrain(os.path.join(a.root, 'Terrain'))
+# Ground for the fit: the pre-carve copy if roadbed.py has made one, so the line doesn't chase its own cuts.
+PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+T = rt.Terrain(PRECARVE if os.path.isdir(PRECARVE) else os.path.join(a.root, 'Terrain'))
 dg = np.array([T.height(X[j], Z[j]) - G[j] if on_terrain(X[j], Z[j], 0) else np.nan for j in range(len(q))])
 have = ~np.isnan(dg)
 if have.any():
@@ -74,22 +85,111 @@ if have.any():
     E = E + gaussian_filter1d(dg, 300 / a.step / 2, mode='nearest'); G = G + dg
 E = E + a.lift
 pitch = -np.degrees(np.arctan(np.gradient(E, q)))
-ids = []
-for j in range(len(q)):
-    nid = f"N-ml-{hashlib.md5(('N' + str(j)).encode()).hexdigest()[:4]}-{j:05d}"; ids.append(nid)
-    if not ok[j]: continue
-    gr['nodes'][nid] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
-                        'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
-nb = 0
+# Washes: the game has no culverts, so a short pile trestle crosses each dry wash instead of
+# an embankment damming it (author, 2026-12-06). A wash is a low point of the ground along the
+# line (lowest within +-25 m) at least --wash below the rail, with the ground rising at least
+# 1.5 m within 40 m on both sides. Its trestle spans the channel: ground within 1.5 m of the
+# bottom, at most 25 m either side, plus 2 m; at least 12 m. Nodes are placed at its ends.
+spans = []
+if a.wash > 0:
+    q5 = np.arange(q[0], q[-1], 5.0)
+    X5, Z5 = np.interp(q5, L, x), np.interp(q5, L, z)
+    G5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else np.nan for i in range(len(q5))])
+    F5 = np.interp(q5, q, E) - G5
+    for i in range(8, len(q5) - 8):
+        w = G5[i - 5:i + 6]
+        if np.isnan(w).any() or G5[i] > w.min() or F5[i] < a.wash: continue
+        if G5[i - 8:i].max() - G5[i] < 1.5 or G5[i + 1:i + 9].max() - G5[i] < 1.5: continue
+        lo = i
+        while lo > 0 and i - lo < 5 and G5[lo - 1] <= G5[i] + 1.5: lo -= 1
+        hi = i
+        while hi < len(q5) - 1 and hi - i < 5 and G5[hi + 1] <= G5[i] + 1.5: hi += 1
+        qa, qb = q5[lo] - 2.0, q5[hi] + 2.0
+        if qb - qa < 12: qa, qb = (qa + qb) / 2 - 6, (qa + qb) / 2 + 6
+        if spans and qa <= spans[-1][1]: spans[-1][1] = max(spans[-1][1], qb)
+        else: spans.append([qa, qb])
+# Re-space the nodes: every --step m, plus a node at each end of a wash trestle (none inside
+# it, none within 15 m of its ends).
+if spans:
+    edges = np.array([v for sp in spans for v in sp])
+    inside = np.zeros(len(q), bool)
+    for qa, qb in spans: inside |= (q > qa - 15) & (q < qb + 15)
+    inside[[0, -1]] = False
+    q2 = np.sort(np.r_[q[~inside], edges])
+    E = np.interp(q2, q, E); G = np.interp(q2, q, G); q = q2
+    X, Z = np.interp(q, L, x), np.interp(q, L, z)
+    xa, za = (np.interp(np.clip(q - d, L[0], L[-1]), L, v) for v in (x, z))
+    xb, zb = (np.interp(np.clip(q + d, L[0], L[-1]), L, v) for v in (x, z))
+    yaw = np.degrees(np.arctan2(xb - xa, zb - za)) % 360
+    pitch = -np.degrees(np.arctan(np.gradient(E, q)))
+    ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
+# Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95).
+ids = [f"N-ml-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}-{int(round(v)):06d}" for v in q]
+bridge = np.zeros(len(q) - 1, bool); wash = np.zeros(len(q) - 1, bool)
 for j in range(len(q) - 1):
-    if not (ok[j] and ok[j + 1]): continue
     mid = (q[j] + q[j + 1]) / 2
-    fill = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1])
-    seg = {'a': ids[j], 'b': ids[j + 1]}
-    if fill > a.trestle: seg['flags'] = 2; nb += 1
-    gr['segments'][f"S-ml-{hashlib.md5(str(j).encode()).hexdigest()[:4]}-{j:05d}"] = seg
+    bridge[j] = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1]) > a.trestle
+    wash[j] = any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in spans)
+washes = np.flatnonzero(wash & ~bridge)
+bridge |= wash
+
+# The game's curve between two nodes (Track.TrackSegment.ComputeBezierHandles).
+def fwd(j):
+    p, y = np.radians(pitch[j]), np.radians(yaw[j])
+    return np.array([np.sin(y) * np.cos(p), -np.sin(p), np.cos(y) * np.cos(p)])
+P3 = np.c_[X, E, Z]
+def angle(u, v): return np.degrees(np.arccos(np.clip(np.dot(u, v) / np.linalg.norm(u) / np.linalg.norm(v), -1, 1)))
+def game_curve(i, k, n=60):
+    A, B = P3[i], P3[k]; v = B - A; m = np.linalg.norm(v); u = v / m
+    ta = fwd(i) if np.dot(fwd(i), v) >= 0 else -fwd(i)
+    tb = fwd(k) if np.dot(fwd(k), -v) >= 0 else -fwd(k)
+    n1, n2 = angle(ta, u), angle(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1)
+    c = np.cos(np.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * m * (f + skew); p2 = B + tb * m * (f - skew)
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+qd = np.arange(q[0], q[-1], 1.0); Xd, Zd = np.interp(qd, L, x), np.interp(qd, L, z); Ed = np.interp(qd, q, E)
+def miss(i, k):
+    C = game_curve(i, k); lo_, hi_ = np.searchsorted(qd, q[i]), np.searchsorted(qd, q[k]) + 1
+    dx = C[:, 0, None] - Xd[None, lo_:hi_]; dz = C[:, 2, None] - Zd[None, lo_:hi_]
+    d2 = dx * dx + dz * dz; nn = d2.argmin(1)
+    return np.sqrt(d2[np.arange(len(C)), nn]).max(), np.abs(C[:, 1] - Ed[lo_:hi_][nn]).max()
+keep = np.ones(len(q), bool)
+j = 0
+while j < len(q) - 1:
+    if not bridge[j]: j += 1; continue
+    e_ = j
+    while e_ < len(q) - 1 and bridge[e_]: e_ += 1          # run of bridge steps j..e_-1, nodes j..e_
+    i = j
+    while i < e_:
+        k = i + 1
+        while k + 1 <= e_ and all(m <= t for m, t in zip(miss(i, k + 1), a.bridge_tol)): k += 1
+        keep[i + 1:k] = False; i = k
+    j = e_
+for j in range(len(q)):
+    if not (ok[j] and keep[j]): continue
+    gr['nodes'][ids[j]] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
+                           'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
+nb = nseg = 0; kept = np.flatnonzero(keep)
+for i, k in zip(kept[:-1], kept[1:]):
+    if not (ok[i] and ok[k]): continue
+    seg = {'a': ids[i], 'b': ids[k]}
+    if bridge[i]: seg['flags'] = 2; nb += 1
+    gr['segments'][f"S-ml-{hashlib.md5(str(int(round(q[i]))).encode()).hexdigest()[:4]}-{int(round(q[i])):06d}"] = seg
+    nseg += 1
+# The game's track curve every ~1 m, for roadbed.py: x, z, rail height, bridge flag.
+rail = []
+for i, k in zip(kept[:-1], kept[1:]):
+    if not (ok[i] and ok[k]): continue
+    C = game_curve(i, k, n=max(4, int(q[k] - q[i]) + 1))
+    rail.append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, float(bridge[i]))])
+if rail:
+    np.save(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline-rail.npy'), np.vstack(rail).astype(np.float32))
 M.setdefault('narrowGauge', {})['default'] = '3ft'
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
-nseg = int(np.sum(ok[:-1] & ok[1:]))
-if have.any(): d = (E - G)[have]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')
-print(f'{mp}: {ok.sum()} nodes, {nseg} segments ({nseg * a.step / 1000:.1f} km of {(q[-1] - q[0]) / 1000:.1f} km on fetched terrain), {nb} bridge segments')
+if ok.any(): d = (E - G)[ok]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')
+wl = [q[j + 1] - q[j] for j in washes]
+if len(wl): print(f'{len(wl)} wash trestles, {np.median(wl):.0f} m median ({min(wl):.0f}-{max(wl):.0f} m), {sum(wl) / 1000:.1f} km in all')
+print(f'{mp}: {(ok & keep).sum()} nodes, {nseg} segments, {nb} bridge segments ')

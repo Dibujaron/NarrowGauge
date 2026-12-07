@@ -28,6 +28,23 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 | `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. |
 | `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored for now; they can be fetched again from Mapterhorn. |
 
+## Field notes: first ride over the full line (author, 2026-12-06)
+
+Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 2026-12-06; before that the suffix was the 50 m index, so `01508` = km 75.4). Click a node in the editor to name a spot.
+
+- [ ] **Summit approach, km 74–76: too cutty.** Around old node `01489` (km 74.45) the line is "unrealistic: should go curvier and less cutty"; old `01508` (km 75.4) sits in a cut 22 m deep and 115 m long, "probably too deep". Relocate section G's upper end with more curvature: `locate.py --pis` with a heavier cut penalty, or hand PIs following the contours.
+- [ ] **Gate Canyon climb, km 63–68: deep sidehill cuts**, 25–40 m at km 63.7, 64.3, 65.8, 66.2, 67.0, 67.4, 67.8 (40 m, 95 m long). Same treatment, or a short spur tunnel or two (the game has a Tunnel flag, 8).
+- [ ] **Cut faces must read as rock, not sand.** `roadbed.py` now cuts at 1/2:1 (63 deg); check that the game's slope-driven rock texture shows. If not, paint cut faces with a rockier land cover.
+- [ ] **Fills look sandy, "like they'd blow away".** `roadbed.py` marks cut and fill surfaces as Dirt (22); check in game.
+- [ ] **Washes.** The author found three within 1 km (km 78–79, "very washy area"). `mainline_to_map.py` now detects washes and spans each channel with a short pile trestle (254 of them, 12–54 m, median 22 m), the game having no culverts. Check they look right.
+- [ ] **Bare from a distance, green close up** (desert west of the basin). Distant terrain colour and the near ground cover disagree; find which ground cover is green there.
+- [ ] **Livelier climate.** "It's awfully bare out here." Ideas: water in some washes and the canyon creeks (Nine Mile Creek is perennial, with cottonwoods and hay fields; Minnie Maud and Gate Canyon creeks too) as small river splines with riparian trees; denser sagebrush and greasewood; more bunchgrass. The long desert section itself is liked: "awesome".
+- [ ] **Trestles bunched at every node.** Two bridge segments meeting at a node each end in a bent plus two extra bents, so bents clustered every 50 m. Fixed by merging bridge segments (longest game curve within 1 m of the line); check, especially on tight curves where segments stay ~50 m.
+- [x] **Seam south of Myton**: a cliff about 1/3 tree high along the old-block edge (smooth.py had lowered the old tiles). Fixed by `seam.py`.
+- [x] **Buried track** where the line cut through rises: the game's roadbed cuts at most 1 m. Fixed by `roadbed.py`.
+- [x] **Cottonwoods too tall and piney** (the poplars are columnar). Beeches now stand in; check.
+- [x] **Map-load crash** with the full line: the game's AABB tree of track masks overflowed the stack when segments loaded in order. Fixed with hashed ids.
+
 ## Before release
 
 - [ ] **Desert colouring and flora.** Required to ship (author, 2026-12-06). The Uinta Basin is sagebrush, greasewood, pinyon-juniper and bare shale, not Smokies forest. With the default palette, even fetched land cover renders "quite green".
