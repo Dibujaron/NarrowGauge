@@ -14,11 +14,12 @@ node every --step metres with the alignment's heading and grade reproduces the c
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
 - Only writes track where the terrain tiles are fetched (--anywhere to override): the
   game crashed loading 117 km of track with no ground under most of it.
-- Segment ids carry a hash: S-ml-<4 hex>-<index>. The game loads segments sorted by id and
+- Node and segment ids carry a hash: N-ml-<4 hex>-<index>. The game collects segments by
+  walking the nodes in id order (TrackDescriptorBuilder.Build), and
   puts each one's masks into an AABB tree (Core.AABBTree) that never rebalances and inserts
   recursively; loaded in order along the line, the tree went ~2,300 deep and the game died of
-  a native stack overflow at segment 930 (2026-12-06). Hashed ids load in effectively random
-  order: depth 22.
+  a native stack overflow at segment 930 (2026-12-06; hashing only the segment ids did not
+  help). Hashed node ids load in effectively random order: depth 22 in simulation.
 - Replaces any earlier main-line nodes and segments (ids starting N-ml / S-ml); keeps the rest
   of Map.json (the river, anything placed in the editor).
 
@@ -75,7 +76,7 @@ E = E + a.lift
 pitch = -np.degrees(np.arctan(np.gradient(E, q)))
 ids = []
 for j in range(len(q)):
-    nid = f'N-ml{j:05d}'; ids.append(nid)
+    nid = f"N-ml-{hashlib.md5(('N' + str(j)).encode()).hexdigest()[:4]}-{j:05d}"; ids.append(nid)
     if not ok[j]: continue
     gr['nodes'][nid] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
                         'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
