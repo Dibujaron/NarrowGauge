@@ -7,8 +7,7 @@ A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron
 | [`plan-overview.jpg`](plan-overview.jpg) | The whole test map: main line, yard, branches, the Bridge, North Junction, on hillshade with 1 m contours |
 | [`plan-yard.jpg`](plan-yard.jpg) | Close-up of the yard, engine terminal, shops and town end |
 | [`line-diagram-corona.png`](line-diagram-corona.png) | Terminal schematic (straight-line track diagram) |
-| [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile |
-| `plan.py` → `plan.json` | The layout as code (track polylines in map metres). `render.py` and `linediagram.py` draw the pictures. Geometry helpers: `tools/trackgeom.py` |
+| `plan.py` → `plan.json` | The layout as code (track polylines in map metres). `render.py` and `linediagram.py` draw the pictures. The whole-system diagram is one level up: [`../line-diagram-system.png`](../line-diagram-system.png). Geometry helpers: `tools/trackgeom.py` |
 
 Regenerate from the mod folder: `python lore/corona/plan.py && python lore/corona/render.py && python lore/corona/linediagram.py`.
 

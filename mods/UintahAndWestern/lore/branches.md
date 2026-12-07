@@ -4,7 +4,7 @@ Status: second sketch, 2026-12-06 (copper premise). Owner: the worldbuilding ses
 
 From the hub at Myton the lines fan out across the Uinta Basin, the way the original concept's branches fanned out from Corona. The Uinta Mountains stand along the northern skyline. The big change from the first sketch: the road's reason to be is now **copper from the Uintas north of Vernal**, not gilsonite in the eastern desert. The eastern extension to Ouray and Bonanza is dropped.
 
-Map: [basin-branches.jpg](terrain-survey/basin-branches.jpg). Whole system for Google Earth or My Maps: [system.kml](terrain-survey/system.kml) (main line at 4% and 3%, plus all basin lines).
+Map: [basin-branches.jpg](terrain-survey/basin-branches.jpg). Straight-line diagram: [line-diagram-system.png](line-diagram-system.png). Whole system for Google Earth or My Maps: [system.kml](terrain-survey/system.kml) (main line at 4% and 3%, plus all basin lines).
 
 ## The lines
 
