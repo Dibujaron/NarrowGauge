@@ -1,0 +1,88 @@
+# Progression and industry scale
+
+Status: first draft, 2026-12-07. Owner: the worldbuilding session. Story: [`premise.md`](premise.md). Lines: [`nine-mile-route.md`](nine-mile-route.md), [`branches.md`](branches.md).
+
+The U&W has to work as a game as well as a history: the player should grow the road from a small, run-down operation into a busy one. This doc holds the two systems that do that. **Contracts** set how much traffic an industry offers. **Milestones** set what is built.
+
+## How the game does it (checked 2026-12-07)
+
+From the decompiled game (`Railroader.dll`, MoW experimental branch):
+
+- **Contracts.** An industry with `usesContract` offers traffic at a share of its listed rates, set by the contract tier the player signs (`ContractExtensions.NumbersForTier`):
+
+  | Tier | T1 | T2 | T3 | T4 | T5 |
+  |---|---|---|---|---|---|
+  | Share of listed rates | 12.5% | 25% | 50% | 75% | 100% |
+
+  So a map's listed rates (`productionRate`, `storageConsumptionRate`, the formula's `unitsPerDay`) are its **T5**. Storage is not scaled.
+- **Milestones.** A `Milestone` takes deliveries (e.g. ties, rails, ballast to a `ProgressionIndustryComponent` "site", like the base map's *Alarka Jct Site*) and, when complete, unlocks `MapFeature`s. A feature can enable **track groups**, map objects, whole areas, single industries or single industry components. In the base game these are Unity objects in the scene, **not data in `Map.json`**. A custom map can't declare them in JSON on this build. U&W already ships a C# plugin, so we can build them at load time, but that is a project of its own and not yet tried.
+
+## Industry scale
+
+**Rule: at T5, a U&W industry ships about half as many cars per day as its base-game equivalent** (author, 2026-12-07: "our T5 ≈ base T3"). Our trains are shorter and the base game gets dense. We do this by **listing lower rates**; the game's tier percentages are untouched.
+
+- **Measure in cars, not pounds.** Rates are in pounds per day, so the car counts depend on car capacity. Kitbash's 3 ft freight cars currently keep their stock capacities (boxcars 60–80k lb; the 80-ton ore hopper `hma-hopper-u18` 154k; the 36 ft 2-bay coal hopper `hm-hopper02` 100k; covered hopper 154k; flat 80k; gondolas 80–100k; log car 49.5k). A D&RG 3 ft car of the 1890s was rated about 25 tons (the Colorado Railroad Museum's 1898 stock car), so the ore hopper carries about three times what a real 3 ft car would, the coal hopper about twice, the boxcars a little over one and a half times. If capacities are ever cut, the rates below must be cut with them to keep the car counts.
+- **Floor: at least one car a week at T1** (author, 2026-12-07). Since T1 is 12.5%, that means **at least 8 cars a week at T5**: about 91,000 lb/day for an 80k boxcar, 114,000 lb/day for a 100k hopper. Small industries get the floor even where half the base rate would be lower.
+
+### First cut
+
+Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts use an 80k boxcar, the 154k ore hopper for copper ore (Kitbash's `hma-hopper-u18-n3`, the 3 ft version of the game's 80-ton ore hopper) and the 100k 2-bay hopper for coal. `rr/copper-ore` accepts any `HM*` car, so the 2-bay hopper can carry ore too; `rr/coal` takes `HM` and `HT`.
+
+| Industry | Load | Base equivalent | Base rate /day | **U&W T5 /day** | T5 cars/day | T1 cars/week |
+|---|---|---|---|---|---|---|
+| **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **900,000** | 6 ore hoppers | 5 |
+| | `rr/mining-supplies` in | Alarka Copper M1 + M2 | 140,000 | **91,000** (floor) | 1.1 | 1 |
+| **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **900,000** | 6 ore hoppers | 5 |
+| **Corona flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
+| | `rr/farming-supplies` in | Tatham Grain & Seed | 100,000 | **91,000** (floor) | 1.1 | 1 |
+| **Corona stockyard** | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Corona lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
+| | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
+| **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
+| | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
+
+Copper dominates, as the lore says it should: at T5 it is about a train of ore a day over both summits, plus the empties back. Interchanges and engine-service facilities don't use contracts and aren't scaled.
+
+Open: stock traffic is seasonal in reality (fall shipping); the game has no seasons, so for now it is flat.
+
+## Milestones: building the road back up
+
+### The idea (author, 2026-12-07, a sketch)
+
+The player starts with the main line open but bare: **no passing sidings, or only one**, and the branches unbuilt, except perhaps one, probably the copper branch. **Each passing siding is its own buildable milestone.** The feel: the old management never invested in the road and it is in bad shape, but now it's yours, and the copper mine has just hit it big.
+
+### How it fits the lore
+
+The timeline already has most of this:
+
+- **The lean 1890s** ([premise](premise.md#the-rebuild-program)): army and agency freight and little else, a road that made do with nothing.
+- **1901: the D&RG takes control of the RGW (real), and with it the road.** The new owners look at their little Utah subsidiary and find it run down.
+- **~1902–04: copper.** Mount Royal reopens Dyer, and the branch goes in.
+- **1905: the reservation opens (real).** The farm branches (Theodore, Roosevelt–Whiterocks) *can't* exist before this: the land was reservation. They are natural later milestones with a real date behind them.
+
+So a natural start is **about 1903**. As in Railroader generally, there is no strong "you": **the protagonist is the company**. The story is the road's: neglected through the 1890s, it gets a **new president sent over from the D&RG** after the 1901 takeover, and copper gives it the money to rebuild. The road stays a fairly independent subsidiary with its own name, charter and habits (author, 2026-12-07); the parent supplies the president and the capital, not the day-to-day running.
+
+**Why there are no sidings:** the old management **lifted the sidings to patch the main line**, robbing rail and ties to keep the main running. Their roadbed is still there. In game, each milestone site can show the old siding grade, so the player sees where the next siding goes.
+
+### Starting state (proposal)
+
+| | At the start (~1903) | Milestones |
+|---|---|---|
+| Main line Wellington – Myton | Open, worn | One milestone per passing siding |
+| Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Gate Canyon junction, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
+| Vernal line | Open (built ~1897–1900) | Sidings |
+| Copper branch | **Open** (author, 2026-12-07), just finished; mine at its first contract tier | Sidings, the plateau water stops |
+| Theodore, Roosevelt–Whiterocks branches | Not built | One milestone each, after "1905" |
+| 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
+
+Without a few sidings at the helper bases, helpers have nowhere to cut off and trains have nowhere to run around, so a truly bare main line doesn't work. These few are the "maybe one".
+
+Station kilometres past km 61 are provisional: the mainline session is still choosing the Gate Canyon line (2026-12-07).
+
+## Open
+
+- [x] Copper branch: open at the start (author, 2026-12-07).
+- [x] Who the player is: nobody in particular; the company is the protagonist. A new president from the D&RG marks the turn (author, 2026-12-07).
+- [ ] Does the parent ever sell? The premise says "never sells"; that came from Claude's reading of "a subsidiary from the start" and isn't firmly the author's. Open.
+- [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.
+- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the timber branch if it stays.
