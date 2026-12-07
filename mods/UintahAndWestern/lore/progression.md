@@ -44,7 +44,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 
 **Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore hoppers a day is two 15-car trains; 45 would be three. That is about 2.5× the base game's Alarka Copper M1 + M2 in pounds, but the game's ore hopper carries about three times what a real 3 ft car did. A real 3 ft road would move the same 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
 
-Each ore train runs about 240 km, Dyer to Wellington, with helpers on the copper branch and on both main-line summits, and the empties come back the same way. Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
+Each ore train runs about 240 km, Dyer to Wellington, with helpers on the Uinta front and on both main-line summits, and the empties come back the same way. Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
 
 Open: stock traffic is seasonal in reality (fall shipping); the game has no seasons, so for now it is flat.
 
@@ -72,9 +72,8 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | | At the start (~1903) | Milestones |
 |---|---|---|
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
-| Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Gate Canyon junction, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
-| Vernal line | Open (built ~1897–1900) | Sidings |
-| Copper branch | **Open** (author, 2026-12-07), just finished; mine at its first contract tier | Sidings, the plateau water stops |
+| Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Dutch, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
+| Vernal line, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | Theodore, Roosevelt–Whiterocks branches | Not built | One milestone each, after "1905" |
 | 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
 
@@ -84,7 +83,7 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 
 ## Open
 
-- [x] Copper branch: open at the start (author, 2026-12-07).
+- [x] The line to Dyer: open at the start (author, 2026-12-07).
 - [x] Who the player is: nobody in particular; the company is the protagonist. A new president from the D&RG marks the turn (author, 2026-12-07).
 - [ ] Does the parent ever sell? The premise says "never sells"; that came from Claude's reading of "a subsidiary from the start" and isn't firmly the author's. Open.
 - [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.

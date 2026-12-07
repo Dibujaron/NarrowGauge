@@ -41,7 +41,7 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 |---|---|---|
 | Wellington | Rio Grande interchange, copper smelter | **Ewing's Forge** (author, 2026-12-06), as in the original concept, where it is MP 0. Applies to whichever town the interchange lands at, Wellington or Price |
 | Myton | Hub: yard, shops, junction | **Corona** (author, 2026-12-06), as in the original concept |
-| Gate Canyon / Nine Mile junction | Canyon-bottom station, helper base | **Dutch** |
+| Foot of Gate Canyon, where it meets Nine Mile | Canyon-bottom station, helper base | **Dutch** (in use from 2026-12-07; it is not a railroad junction, so "Gate Canyon Jct" was dropped) |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |
 | The copper mountain above Dyer | The mine and the company | **Mount Royal** (Mount Royal Copper) |
 | Duchesne (town) | Terminus of the Theodore branch | **Theodore**, its real name from 1905 (author, 2026-12-06). Avoids two towns called Duchesne alongside **Fort Duchesne** on the Vernal line. In our world it never takes the river's name |

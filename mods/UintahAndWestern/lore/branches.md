@@ -13,15 +13,16 @@ All are sketch routes at the same 4% / curvature limits as the main line.
 | Line | Route | Length | Profile | Era (fiction) | Traffic |
 |---|---|---|---|---|---|
 | **Main line** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
-| **Vernal line** | Myton – **Fort Duchesne** (21 km) – **Vernal** (58) | 58 km | Rolling, short pitches to 4% over the benches between rivers | ~1897–1900 | The ore trains' route to the main line. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. Effectively a **second main line**. |
-| **Copper branch** | Vernal – up the Uinta front – **Dyer** | 65 km | **Climbs about 1,370 m** to about 2,990 m. Heavy work at km 21–37 | ~1902–04 | **Copper ore** down; coal, timber and mine supplies up. The road's money-maker. |
+| **Vernal line** | Myton – **Fort Duchesne** (21 km) – **Vernal** (58) – up the Uinta front – **Dyer** (123) | 123 km | To Vernal: rolling, short pitches to 4% over the benches between rivers. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 79–95 | To Vernal ~1897–1900; on to Dyer ~1902–04 | The road's **second main line**, and every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
 | **Theodore branch** | Myton – Bridgeland – **Theodore** (real Duchesne) | 31 km | Easy river grade up the Duchesne, max 1.2% | ~1906 | Farm produce, stock, the county seat after 1914. |
 | **Roosevelt–Whiterocks branch** | Myton – **Roosevelt** (15 km) – **Whiterocks** (37) | 37 km | Climbs gently to the Uinta foothills, 3.5% | ~1906–08 | Roosevelt farm country; the agency at Whiterocks until 1912. |
 | *Timber branch (option)* | Myton – Upalco – Altamont – Mountain Home – **Moon Lake** | 62 km | Climbs about 1,000 m to 2,475 m, max 3.7% | ~1910s | Lumber, ties, mine props; summer tourists to Moon Lake. **Maybe redundant**: the copper branch is already a Uinta climb with forests. |
 
 Total: about **310 km** without the timber branch, 370 km with it.
 
-### The copper branch
+### Above Vernal: the climb to Dyer
+
+The Vernal line's mountain district (formerly "the copper branch"; built as an extension, ~1902–04, but run as one line with the rest). Kilometres below are from Vernal; add 58 for the line's own kilometres from Myton.
 
 The fourth mountain district, and maybe the best. From the [map](terrain-survey/basin-branches.jpg):
 
@@ -49,9 +50,9 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 ## Operating picture
 
 - **Myton** is the centre and main base: main yard, shops (repairs and overhauls of the 3 ft fleet), engine terminal, and the junction for every line. The original concept's *Corona*.
-- **Vernal** is the second terminal: the ore yard, helper base for the copper branch, and the town that generates the most general freight.
+- **Vernal** is the **second hub**, not an afterthought (author, 2026-12-07): the basin's largest town, the ore yard where trains off the mountain are made up for Myton, an engine terminal, the helper base for the Uinta front, and the town that generates the most general freight. The line runs through it, not around it; it is also the flatter way, up Ashley Valley farmland rather than across the benches (sketch routes; a direct cutoff from Fort Duchesne was considered and dropped).
 - **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. The **Ewing Locomotive Works** converts standard-gauge engines and cars to 3 ft (the rebuild program). **In game, new stock arrives here.** No car changes gauge. The original concept's *Ewing's Forge*.
-- **Helper bases:** the foot of Soldier Creek and the Gate Canyon / Nine Mile junction (main line, the original concept's *Dutch*), plus Vernal (copper branch).
+- **Helper bases:** the foot of Soldier Creek and **Dutch** at the foot of Gate Canyon (main line), plus Vernal (for the Uinta front).
 - Trains:
   - **ore trains** from Dyer to Vernal, then Myton, then over both summits to the smelter at Wellington;
   - coal trains back;
@@ -64,13 +65,13 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 ## Possible build order for the map
 
 1. **Main line Wellington – Myton**, with the Wellington smelter and transload dock, and Myton yard.
-2. **Vernal line**, then the **copper branch**: the reason the road exists.
+2. **Vernal line** to Vernal, then on up the Uinta front to Dyer: the reason the road exists.
 3. **Theodore and Roosevelt branches**: short and easy, and they give Myton something to switch.
 4. Options: timber branch, the 3% main-line relocation.
 
 ## Open
 
-- [ ] Station list and sidings for the Vernal line and the copper branch, as done for the main line.
+- [ ] Station list and sidings for the Vernal line (Myton – Vernal – Dyer) and the farm branches, as done for the main line.
 - [ ] A closer look at the Uinta front climb (km 21–37): where the switchbacks or loops go, and whether the 30 m data shows a better line up Dry Fork or Brush Creek.
 - [ ] Is the timber branch in or out?
 - [ ] Industries: the mine and concentrator at Dyer, the Wellington smelter and transload dock, coal docks, stock pens, grain elevators.

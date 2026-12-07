@@ -129,7 +129,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 55.3 | 1,850 m | Harmon Canyon | Siding (rock-art country) | |
 | 57.5 | 1,825 m | Trail Canyon | Siding | |
 | 60 | 1,805 m | Currant Canyon | Passing siding | |
-| 61.2 | 1,763 m | **Gate Canyon junction** (mouth of the side canyon) | Canyon-bottom station and **helper base**: wye, water, engine house | *Dutch* |
+| 61.2 | 1,763 m | **Dutch** (foot of Gate Canyon, mouth of the side canyon) | Canyon-bottom station and **helper base**: wye, water, engine house. Not a junction, so not "Gate Canyon Jct" | *Dutch* |
 | ~64 | 1,855 m | **The horseshoe** (head of the side canyon) | Meet point on the climb if a siding fits: trains in view of each other across the canyon, and of the track 113 m below. Sidings on the new climb are still to be scanned (`sidings2.py`) | *Bull Creek* |
 | 76.2 | 2,174 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
 | 84 | 2,110 m | Fivemile Canyon | Passing siding | |
