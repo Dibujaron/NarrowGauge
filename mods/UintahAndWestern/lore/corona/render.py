@@ -38,7 +38,11 @@ def render(out, X0, X1, Z0, Z1, f, minor, major, label_tracks, size):
     for f_ in plan['features']:
         x, z, b, w, l = f_['x'], f_['z'], math.radians(f_['bearing']), f_['w'], f_['l']
         if not (X0 < x < X1 and Z0 < z < Z1): continue
-        if f_['name'] == 'Turntable':
+        if f_['name'].startswith('Town'):
+            u = np.array([math.sin(b), math.cos(b)]); v = np.array([math.cos(b), -math.sin(b)])
+            c = np.array([x, z]); P = [c + u*w/2 + v*l/2, c - u*w/2 + v*l/2, c - u*w/2 - v*l/2, c + u*w/2 - v*l/2]
+            ax.add_patch(Polygon(P, fc=(1, 1, 1, 0.25), ec='0.3', lw=0.8, ls='--', hatch='..', zorder=2))
+        elif f_['name'] == 'Turntable':
             ax.add_patch(Circle((x, z), w / 2, fc='#d07000', ec='k', lw=0.6, zorder=4))
         elif w > 0:
             u = np.array([math.sin(b), math.cos(b)]); v = np.array([math.cos(b), -math.sin(b)])

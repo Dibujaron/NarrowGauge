@@ -6,7 +6,7 @@ Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/op
 |---|---|
 | [`premise.md`](premise.md) | Why the road exists and why the Rio Grande keeps it, why it is 3 ft, the copper, the timeline, the locomotive rebuild program, traffic, alternative premises |
 | [`nine-mile-route.md`](nine-mile-route.md) | Main line Wellington – Myton: profile, the two summits, 3% vs 4%, stations and sidings (including sidings on the grade), history |
-| [`branches.md`](branches.md) | Basin lines from Myton: the Vernal line, the copper branch to Dyer, Duchesne, Roosevelt–Whiterocks, timber option |
+| [`branches.md`](branches.md) | Basin lines from Myton: the Vernal line, the copper branch to Dyer, Theodore (Duchesne), Roosevelt–Whiterocks, timber option |
 | [`corona/`](corona/README.md) | Track plan for the hub (Myton, *Corona*) on the in-game terrain, terminal and system straight-line diagrams, and the new survey (`terrain-survey/locate.py`) |
 | [`naming.md`](naming.md) | Name options for the railroad and its places |
 | [`terrain-survey.md`](terrain-survey.md) | How the location was chosen: nine candidates compared |

@@ -44,6 +44,7 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 | Gate Canyon / Nine Mile junction | Canyon-bottom station, helper base | **Dutch** |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |
 | The copper mountain above Dyer | The mine and the company | **Mount Royal** (Mount Royal Copper) |
+| Duchesne (town) | Terminus of the Theodore branch | **Theodore**, its real name from 1905 (author, 2026-12-06). Avoids two towns called Duchesne alongside **Fort Duchesne** on the Vernal line. In our world it never takes the river's name |
 | Duchesne River | The river through the hub | *Falconer River*, if renaming rivers too |
 
 **Ewing's Forge at the interchange, Corona at the hub (author, 2026-12-06).** Both keep their roles from the original concept. A brief earlier leaning moved Ewing's Forge to Myton; the copper smelter at the break of gauge (see [`premise.md`](premise.md)) put it back.

@@ -26,7 +26,7 @@ BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
     ('Copper branch (from Vernal)', 65, [(21, 'foot of the Uinta front', 'P'), (37, 'top of the front', 'P'),
                                          (60, 'Bullionville', 's'), (65, 'Dyer', 'T')], 2.2, 'branch'),
     ('Roosevelt - Whiterocks branch', 37, [(15, 'Roosevelt', 'S'), (37, 'Whiterocks', 'T')], -1.0, 'branch'),
-    ('Duchesne branch', 31, [(10, 'Bridgeland', 'S'), (31, 'Duchesne', 'T')], -2.0, 'branch'),
+    ('Theodore branch', 31, [(10, 'Bridgeland', 'S'), (31, 'Theodore', 'T')], -2.0, 'branch'),
     ('Timber branch (option)', 62, [(15, 'Upalco', 's'), (28, 'Altamont', 'S'), (45, 'Mountain Home', 's'), (62, 'Moon Lake', 'T')], -3.0, 'option')]
 
 def stn(ax, x, y, name, kind, color, above=True, note=None, fs=7.5, dx=0):
@@ -103,13 +103,9 @@ def bldg(x, y, w, h, t, fc='#f2e2b0', ec='k', **k):
 PUR, ORG = '#7a3db8', '#d07000'
 # main line: south (Ewing's Forge) at left, north (the Bridge) at right
 L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, "< Main line to Ewing's Forge (MP 0)", color=RED, fontweight='bold')
-# stock pens, east side (above), south of everything
-L([(3, 0), (5, 0.7), (12, 0.7)], PUR); bldg(6, 0.9, 5, 0.6, 'Stock pens', fs=8)
-# Duchesne branch: leaves the south throat on the west side and runs off the bottom of the sheet
+# Theodore branch: leaves the south throat on the west side and runs off the bottom of the sheet
 L([(14, 0), (17, -1.0), (17, -4.5)], BLUE, 2.5)
-lab(17.4, -4.3, 'Duchesne branch v\nto Bridgeland, Duchesne', color=BLUE, fontweight='bold', va='bottom')
-L([(17, -1.9), (15.6, -2.5), (15.6, -3.5)], PUR); bldg(12.3, -3.4, 3, 0.8, 'Flour mill\n& elevator', fs=7.5)
-L([(17, -2.6), (18.4, -3.2), (18.4, -3.9)], PUR); lab(18.7, -3.6, 'Lumber & coal', fs=7.5)
+lab(17.4, -4.3, 'Theodore branch v\nto Bridgeland, Theodore', color=BLUE, fontweight='bold', va='bottom')
 # passing / arrival-departure track
 L([(21, 0), (24, -0.5), (64, -0.5), (67, 0)], RED, 2)
 lab(44, -0.45, 'Passing track / arrival-departure', fs=8, color=RED, ha='center', va='bottom')
@@ -123,24 +119,30 @@ for k, y in enumerate(ys):
     L([(xa, y), (xb, y)]); lab((xa + xb) / 2, y + 0.03, f'Yard {k+1}', fs=7.5, ha='center', va='bottom', color='0.35')
 lab(44, ys[-1] - 0.55, 'CLASSIFICATION YARD: 6 tracks, about 600 m clear', ha='center', fontweight='bold')
 # yard lead (switching from the town end)
-L([(Ns[0], -0.5), (Ns[0] + 2, -1.0)]); L([(Ns[0] + 2, -1.0), (78, -1.0)])
-lab(66, -1.35, 'Yard lead (switching from the town end)', fs=8)
+L([(Ns[0], -0.5), (Ns[0] + 2, -1.0)]); L([(Ns[0] + 2, -1.0), (70, -1.0)])
+lab(62.5, -1.35, 'Yard lead (switching from the town end)', fs=8)
 # engine terminal: east side (above)
 L([(54, 0), (51, 1.2), (44.2, 1.2)], ORG, 2); lab(48.5, 1.35, 'coal, water, sand', fs=7.5, ha='center')
 tx, ty, tr = 42.6, 1.2, 1.6
 ax.add_patch(Ellipse((tx, ty), tr, tr / K, fc=ORG, ec='k', lw=0.8)); lab(tx, ty, 'TT', ha='center', va='center', fs=7.5, color='white', fontweight='bold')
-for a in range(-60, 61, 15):
+for a in range(-30, 31, 15):
     r = math.radians(90 - a); dx, dy = math.cos(r), math.sin(r) / K
     L([(tx + 0.5 * tr * dx, ty + 0.5 * tr * dy), (tx + 3.2 * dx, ty + 3.2 * dy)], ORG, 1.3)
-lab(tx + 1.0, ty + 3.4 / K + 0.25, 'Roundhouse, 9 stalls', ha='left', fontweight='bold')
+lab(tx + 1.0, ty + 3.4 / K + 0.25, 'Roundhouse, 5 stalls', ha='left', fontweight='bold')
 L([(tx - tr / 2, ty), (27, ty)], ORG, 2)
-bldg(26.5, 1.45, 13, 0.9, 'BACK SHOPS\nthe rebuild program', fs=8, fontweight='bold')
-bldg(29, 0.35, 7, 0.55, 'Car shop', fs=8)
+bldg(26.5, 1.45, 13, 0.9, 'BACK SHOPS\nlocomotive rebuilds', fs=8, fontweight='bold')
+bldg(29, 0.35, 7, 0.55, 'Car shop: car rebuilds', fs=7.5)
 # town end: house track (east), freight house, team track; depot (west)
-L([(70, 0), (72, 0.7), (86, 0.7)], PUR)
-bldg(73, 0.9, 5, 0.6, 'Freight house', fs=8); lab(80, 0.85, 'Team track', fs=8)
-bldg(79, -0.75, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
-lab(78, -1.65, "town of Corona", fs=9, style='italic', color='0.35')
+# east side, facing the town across the tracks: stock pens, flour mill, house track, lumber & coal
+L([(56.5, 0), (58, 0.7), (62.5, 0.7)], PUR); bldg(58.2, 0.9, 4, 0.6, 'Stock pens', fs=7.5)
+L([(63.5, 0), (65, 0.7), (69, 0.7)], PUR); bldg(65, 0.9, 4, 0.6, 'Flour mill', fs=7.5)
+L([(70.5, 0), (72, 0.7), (80.5, 0.7)], PUR); bldg(72.2, 0.9, 4.5, 0.6, 'Freight house', fs=7.5); lab(77, 0.85, 'Team track', fs=7.5)
+L([(81.5, 0), (83, 0.7), (87.5, 0.7)], PUR); bldg(83, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)
+# west side: station track and depot, with the town behind them
+L([(71, 0), (72.5, -0.5), (80.5, -0.5), (82, 0)], RED, 2); lab(76.5, -0.45, 'Station track', fs=7.5, color=RED, ha='center', va='bottom')
+bldg(74, -1.3, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
+ax.add_patch(plt.Rectangle((70, -3.6), 18, 2.0, fc='none', ec='0.4', ls='--', hatch='..', lw=0.8))
+lab(79, -2.6, 'town of Corona', fs=10, style='italic', color='0.3', ha='center', va='center')
 # the Bridge and North Junction
 ax.add_patch(plt.Rectangle((89, -0.45), 4, 0.9, fc='#9cc3ff', ec='none')); L([(89, 0), (93, 0)], RED, 6)
 lab(91, -0.6, 'THE BRIDGE\nDuchesne River', ha='center', va='top', fs=8, fontweight='bold', color='#2a6fdb')

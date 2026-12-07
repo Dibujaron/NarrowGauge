@@ -181,7 +181,7 @@ See [`branches.md`](branches.md). In short:
 
 - **Vernal line:** Myton – Fort Duchesne – Vernal. Effectively a second main line.
 - **Copper (mine) branch:** Vernal – the Uinta front – Dyer. The fourth mountain district.
-- **Duchesne branch**, **Roosevelt – Whiterocks branch**: farm branches.
+- **Theodore branch** (to the real Duchesne), **Roosevelt – Whiterocks branch**: farm branches.
 - **Timber branch to Moon Lake:** optional. It is now a second Uinta climb, so it may be redundant.
 
 ## The Utes and the road

@@ -39,14 +39,23 @@ T(ladder_track(M, s_south, s_north, -4.5, name='Passing track / arrival-departur
 for k in range(6):
     off = -9.0 - 4.5 * k
     T(ladder_track(M, s_south + 30 + 10 * k, s_north - 30 - 10 * k, off, R=120, frog=12, name=f'Yard {k+1}', kind='yard'))
-T(turnout_to_offset(M, s_north + 15, -40, 160, R=120, frog=12, name='Yard lead (switching from the town end)', kind='yard'))
+T(turnout_to_offset(M, s_north + 15, -40, 100, R=120, frog=12, name='Yard lead (switching from the town end)', kind='yard'))
 
-# ---- house track, freight house, depot (north end, by the town) --------------------------------
-T(turnout_to_offset(M, sO - 260, 8, 200, name='House track (freight house, team track)', kind='spur'))
+# ---- town end: the town lies west of the main around the depot; industries face it across the tracks ----
 def beside(path, s, off):
     x, z, b = point_on(path, s); r = math.radians(b)
     return x + off * math.cos(r), z - off * math.sin(r), b
-x, z, b = beside(M, sO - 120, -12); features.append(('Depot', x, z, b, 30, 9))
+features.append(('Town of Corona', *beside(M, sO - 50, -190), 420, 320))
+T(ladder_track(M, sO - 200, sO - 20, -5, name='Station track (passenger train)', kind='pass'))
+x, z, b = beside(M, sO - 110, -14); features.append(('Depot', x, z, b, 30, 9))
+# east side, south to north: stock pens (edge of town, downwind), flour mill, house track, lumber and coal
+T(turnout_to_offset(M, sO - 480, 9, 60, name='Stock pens', kind='spur'))
+features.append(('Stockyard', *beside(M, sO - 400, 30), 70, 30))
+T(turnout_to_offset(M, sO - 360, 9, 60, name='Flour mill and elevator', kind='spur'))
+features.append(('Flour mill', *beside(M, sO - 290, 28), 45, 22))
+T(turnout_to_offset(M, sO - 240, 8, 150, name='House track (freight house, team track)', kind='spur'))
+T(turnout_to_offset(M, sO - 30, 8, 90, name='Lumber and coal dealer', kind='spur'))
+features.append(('Lumber and coal', *beside(M, sO + 60, 26), 70, 20))
 x, z, b = beside(M, sO - 170, 20); features.append(('Freight house', x, z, b, 45, 12))
 x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6))
 
@@ -58,27 +67,19 @@ tt_r = 10; bl = math.radians(lead.b)
 x2, z2 = lead.end[0] + tt_r * math.sin(bl), lead.end[1] + tt_r * math.cos(bl)
 features.append(('Turntable', x2, z2, 0, 2 * tt_r, 2 * tt_r))
 east = (B_MAIN + 90) % 360
-for k, ang in enumerate(np.linspace(-45, 45, 9)):
+for k, ang in enumerate(np.linspace(-30, 30, 5)):
     a = math.radians(east + ang)
     T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), east + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
-features.append(('Roundhouse (9 stalls)', x2 + 40 * math.sin(math.radians(east)), z2 + 40 * math.cos(math.radians(east)), 0, 0, 0))
+features.append(('Roundhouse (5 stalls)', x2 + 40 * math.sin(math.radians(east)), z2 + 40 * math.cos(math.radians(east)), 0, 0, 0))
 a = math.radians(lead.b)
 shop = T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), lead.b, 'Back shop track', 'engine')).straight(170)
-features.append(('Back shops: the rebuild program', *beside(shop, 100, -18), 90, 24))
-features.append(('Car shop', *beside(shop, 100, 16), 60, 14))
+features.append(('Back shops: locomotive rebuilds', *beside(shop, 100, -18), 90, 24))
+features.append(('Car shop: car rebuilds', *beside(shop, 100, 16), 60, 14))
 
-# ---- stockyard (south end, east side) -----------------------------------------------------------
-T(turnout_to_offset(M, sO - 1560, 9, 150, name='Stock pens', kind='spur'))
-features.append(('Stockyard', *beside(M, sO - 1480, 32), 110, 30))
-
-# ---- Duchesne branch: leaves the south throat, west-northwest up the river plain (Duchesne lies upriver) ------------------
-D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='Duchesne branch (to Bridgeland, Duchesne)', kind='branch', reverse=True))
+# ---- Theodore branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
+D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='Theodore branch (to Bridgeland, Theodore)', kind='branch', reverse=True))
 D.to_bearing(302, 220)
 D.straight(2200)
-T(turnout_to_offset(D, 450, 8, 160, name='Flour mill and elevator', kind='spur'))
-features.append(('Flour mill', *beside(D, 540, 28), 50, 25))
-T(turnout_to_offset(D, 800, -8, 140, name='Lumber and coal dealer', kind='spur'))
-features.append(('Lumber and coal', *beside(D, 880, -28), 80, 20))
 
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 
