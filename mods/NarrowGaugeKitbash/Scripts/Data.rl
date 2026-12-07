@@ -134,14 +134,19 @@ func modifyDefinitions(definitions) {
         named(item, "An-17 American", "4-4-0 Steam Locomotive, 3 ft gauge (kitbashed T-17, front driver removed)")
         retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17"]])
         // Drivers: the T-17's three axles, 2.181 m apart, become the rear two. The group's centre moves back
-        // by half a spacing, and adhesion drops with the axle.
+        // by half a spacing.
         let d = item["definition"]
         let drivers = d["wheelsets"][d["mainDriverIndex"]]
         let spacing = drivers["length"] / (drivers["numberOfAxles"] - 1)
         drivers["offset"] = drivers["offset"] - spacing / 2
         drivers["length"] = spacing
         drivers["numberOfAxles"] = 2
-        d["weightOnDrivers"] = d["weightOnDrivers"] * 2 / 3
+        // Adhesion: the game slips when tractive effort > weightOnDrivers * friction (0.33 dry at a standstill,
+        // ~0.28 at speed), and once slipping the grip falls to 10% of that weight. With the cylinders unchanged
+        // (~16,900 lbf), cutting the T-17's 66,000 lb to 2/3 (44,000 lb) slipped at any heavy throttle. The
+        // weight goes to the bogie and the remaining drivers instead: 60,000 lb (69% of the engine, normal for
+        // a 4-4-0), factor of adhesion ~3.6.
+        d["weightOnDrivers"] = 60000
     })
     definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25", (item) => {
         named(item, "Cn-25 Consolidation", "2-8-0 Steam Locomotive, 3 ft gauge (kitbashed C-25)")
