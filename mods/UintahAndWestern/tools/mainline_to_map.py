@@ -10,6 +10,8 @@ node every --step metres with the alignment's heading and grade reproduces the c
 - Segments whose fill is over --trestle metres get the Bridge flag (2): the game's
   AutoTrestle builds a timber trestle under them. Bridges are all timber (author, 2026-12-06).
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
+- Only writes track where the terrain tiles are fetched (--anywhere to override): the
+  game crashed loading 117 km of track with no ground under most of it.
 - Replaces any earlier main-line nodes and segments (ids starting N-ml / S-ml); keeps the rest
   of Map.json (the river, anything placed in the editor).
 
@@ -23,6 +25,7 @@ ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..'))
 ap.add_argument('--step', type=float, default=50, help='node spacing (m)')
 ap.add_argument('--trestle', type=float, default=10, help='fill height (m) above which a segment is a bridge')
 ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this stretch (km from Wellington)')
+ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
 m = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline.json')))
@@ -45,13 +48,19 @@ gr = M.setdefault('graph', {})
 for k in ('groups', 'nodes', 'segments', 'turntables'): gr.setdefault(k, {})
 gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not k.startswith('N-ml')}
 gr['segments'] = {k: v for k, v in gr['segments'].items() if not k.startswith('S-ml')}
+tiles = {(t['x'], t['y']) for t in json.load(open(os.path.join(a.root, 'Terrain', 'Terrain.json')))['tiles']}
+def on_terrain(px, pz, pad=100):   # the node and the ground around it are fetched
+    return all((int((px + dx) // 500), int((pz + dz) // 500)) in tiles for dx in (-pad, pad) for dz in (-pad, pad))
+ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
 ids = []
 for j in range(len(q)):
     nid = f'N-ml{j:05d}'; ids.append(nid)
+    if not ok[j]: continue
     gr['nodes'][nid] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
                         'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
 nb = 0
 for j in range(len(q) - 1):
+    if not (ok[j] and ok[j + 1]): continue
     mid = (q[j] + q[j + 1]) / 2
     fill = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1])
     seg = {'a': ids[j], 'b': ids[j + 1]}
@@ -59,5 +68,5 @@ for j in range(len(q) - 1):
     gr['segments'][f'S-ml{j:05d}'] = seg
 M.setdefault('narrowGauge', {})['default'] = '3ft'
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
-print(f'{mp}: {len(q)} nodes, {len(q) - 1} segments ({(q[-1] - q[0]) / 1000:.1f} km), {nb} bridge segments; '
-      f'x {X.min():.0f}..{X.max():.0f}, z {Z.min():.0f}..{Z.max():.0f}')
+nseg = int(np.sum(ok[:-1] & ok[1:]))
+print(f'{mp}: {ok.sum()} nodes, {nseg} segments ({nseg * a.step / 1000:.1f} km of {(q[-1] - q[0]) / 1000:.1f} km on fetched terrain), {nb} bridge segments')
