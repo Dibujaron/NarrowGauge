@@ -43,9 +43,18 @@
             1.35
         ]
     },
-    "trees": [],
-    "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass.",
+    "trees": [
+        {
+            "match": "Poplar",
+            "band": 4
+        }
+    ],
+    "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass. Grey willow ('band': 4) grows only beside water, so it lines the Duchesne.",
     "details": [
+        {
+            "match": "grey_willow",
+            "band": 4
+        },
         {
             "match": "heath",
             "tint": [
@@ -87,7 +96,7 @@
             "scale": 0.8
         }
     ],
-    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Only poplars (Fremont cottonwood stand-ins); they grow where land cover is Trees, which desertify.py now keeps along the river.",
+    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Poplars stand in for Fremont cottonwoods along the Duchesne: they grow on Trees land cover, which survives along the river (29% of the ground within 30 m). 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude).",
     "vegetation": "custom",
-    "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here."
+    "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only."
 }

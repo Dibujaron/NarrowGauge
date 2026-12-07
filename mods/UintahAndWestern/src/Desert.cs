@@ -44,6 +44,7 @@ namespace UintahAndWestern
             public string Match;                    // substring of the prefab name
             public Color? Tint;                     // multiplies the material base colour
             public float Scale = 1f;                // multiplies min/max width and height
+            public int? Band;                       // altitude band (1-6) to use on our map instead of the plant's own
         }
 
         private static Config _config = new Config();
@@ -91,6 +92,7 @@ namespace UintahAndWestern
                 Match = (string)d["match"],
                 Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
                 Scale = (float?)d["scale"] ?? 1f,
+                Band = (int?)d["band"],
             }).ToList();
 
         private static Color ToColor(JToken t)
@@ -261,6 +263,33 @@ namespace UintahAndWestern
                     : n.Title)) + "]";
         }
 
+        // Every stock plant's density graph has an "Altitude Band" subgraph (argument "band", 1-6)
+        // tuned for the Smokies; at our 1,530-1,610 m only band 4-6 plants grow. A rule's "band"
+        // swaps the argument on our map (poplars as cottonwoods, willows along the river); the
+        // original is restored on other maps. Graphs compile per tile after this hook
+        // (TerrainBuilder.AddTrees), so the change takes effect on the next tile build.
+        private static readonly Dictionary<SubgraphNode, float> _bandOriginals = new Dictionary<SubgraphNode, float>();
+
+        private static int Reband(DensityGraph g, int? band)
+        {
+            if (g == null) return 0;
+            int changed = 0;
+            foreach (var sg in g.nodes.OfType<SubgraphNode>())
+            {
+                int k = sg.arguments.FindIndex(a => a.name == "band");
+                if (k < 0 || !sg.Title.Contains("Altitude")) continue;
+                var key = sg;
+                if (!_bandOriginals.ContainsKey(key)) _bandOriginals[key] = sg.arguments[k].value;
+                float want = band ?? _bandOriginals[key];
+                if (sg.arguments[k].value != want)
+                {
+                    var arg = sg.arguments[k]; arg.value = want; sg.arguments[k] = arg;
+                }
+                if (band.HasValue) changed++;
+            }
+            return changed;
+        }
+
         private static void Prefix(MapProfile __instance)
         {
             if (!_logged)
@@ -291,6 +320,12 @@ namespace UintahAndWestern
                     __instance.details[i].biomeMask = keep ? _detailMasks[i] : 0u;
                     if (keep) keptDetails++;
                 }
+                int rebanded = 0;
+                for (int i = 0; i < __instance.trees.Count; i++)
+                    rebanded += Reband(__instance.trees[i].densityGraph, active && cfg.Trees != null ? Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees)?.Band : null);
+                for (int i = 0; i < __instance.details.Count; i++)
+                    rebanded += Reband(__instance.details[i].densityGraph, active ? Desert.RuleFor(__instance.details[i].prefab, cfg.Details)?.Band : null);
+                if (Desert.Active && !_graphsLogged && rebanded > 0) Loader.Log($"Altitude band overridden on {rebanded} plant graph(s)");
                 if (Desert.Active && !_graphsLogged)
                 {
                     _graphsLogged = true;
