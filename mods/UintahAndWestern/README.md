@@ -30,7 +30,7 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 
 ## Field notes: first ride over the full line (author, 2026-12-06)
 
-**Where we stopped (2026-12-06, late):** relocation runs for the climb at curvature 5 m3/deg, rmin 75 m, `--cut-cap 1e9`: `lore/terrain-survey/mainline/F-r1.json` (F, hand PIs slid) and `F-r2.json` (F, B-spline every 200 m) are done; `G-r1.json` (G, B-spline) was still running. Next: compare them (deepest cut, tallest trestle under 45 m, earthwork, curvature), render on the terrain map, author picks, then splice, add tunnels and extended trestle ends, rerun `mainline_to_map.py` and `roadbed.py`.
+**Where we stopped (2026-12-07):** the 2026-12-06 reruns `F-r1` and `F-r2` made the cuts worse (twice as much cut over 15 m as F), for two reasons. (1) `--cut-cap 1e9` made deep cuts *cheaper*: past the cap, cuts had cost a flat 150 m3 per metre of depth, and the quadratic only passes that at 48 m. (2) `dem.load` returned the unsnapped bbox corner, so the ground was shifted by up to half a pixel (~15 m east-west); on steep sidehill that is 10-15 m of elevation. Both fixed: `locate.py --cut-deep 10 --cut-k 10` (cuts over 10 m priced 10x steeper; a 15 m cut now costs more per metre than a trestle) and `--fill-max 42`; `dem.py` returns the snapped corner. Rerunning F (rmin 75 and 60) and G as `F-r3`, `F-r4`, `G-r1` (B-spline, ctrl 200 m, steps from 320 m).
 
 Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 2026-12-06; before that the suffix was the 50 m index, so `01508` = km 75.4). Click a node in the editor to name a spot.
 

@@ -44,6 +44,9 @@ ap.add_argument('--clear', type=float, default=20, help='--pis: min distance (m)
 ap.add_argument('--fixed', action='store_true', help='take the --init alignment exactly as given (hand.py); fit the grade line only')
 ap.add_argument('--start-z', type=float, help='rail elevation at the start (default: ground)')
 ap.add_argument('--cut-cap', type=float, help='as --cap but for cuts (default: --cap). Nothing replaces a deep cut but a tunnel, so 1e9 keeps cuts quadratic at any depth (2026-12-06: 40 m cuts read as "tryhard")')
+ap.add_argument('--cut-deep', type=float, help='cuts deeper than this (m) get --cut-k times the quadratic growth: a narrow-gauge locator curves round a spur rather than dig (2026-12-07: --cut-cap 1e9 alone made deep cuts cheaper, not dearer)')
+ap.add_argument('--cut-k', type=float, default=10, help='see --cut-deep')
+ap.add_argument('--fill-max', type=float, help='fills (trestles) taller than this (m) are heavily penalised (AutoTrestle finds ground only within 50 m)')
 ap.add_argument('--rpen', type=float, default=1e5, help='penalty weight on radius under --rmin (1e8 = practically hard)')
 a = ap.parse_args()
 
@@ -123,7 +126,10 @@ def bands(gm, ds):
 def earth(h):
     cap = np.where(h < 0, a.cut_cap if a.cut_cap is not None else a.cap, a.cap)
     ah = np.abs(h); c = np.minimum(ah, cap)
-    return 5 * c + 1.5 * c * c + (5 + 3 * cap) * 3 * np.maximum(ah - cap, 0)
+    out = 5 * c + 1.5 * c * c + (5 + 3 * cap) * 3 * np.maximum(ah - cap, 0)
+    if a.cut_deep is not None: out = out + np.where(h < 0, 1.5 * (a.cut_k - 1) * np.maximum(ah - a.cut_deep, 0) ** 2, 0)
+    if a.fill_max is not None: out = out + np.where(h > 0, 1e4 * np.maximum(ah - a.fill_max, 0), 0)
+    return out
 
 def evaluate(C, want_profile=False):
     A, ds = alignment(C)

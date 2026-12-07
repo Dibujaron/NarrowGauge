@@ -20,7 +20,10 @@ def load(bbox):
             for la in range(math.floor(lat1 - 1e-9), math.floor(lat0) - 1, -1)]
     big = np.vstack(rows); north = math.floor(lat1 - 1e-9) + 1; west = math.floor(lon0)
     r0, r1 = round((north - lat1) / px), round((north - lat0) / px); c0, c1 = round((lon0 - west) / px), round((lon1 - west) / px)
-    return big[r0:r1, c0:c1].astype(np.float32), (lat1, lon0, px)
+    # Tiles are PixelIsPoint: pixel centres sit on whole multiples of px. Return the
+    # snapped corner, not the requested one (was off by up to half a pixel, ~15 m,
+    # which on steep sidehill moved the ground under a line by 10-15 m; fixed 2026-12-07).
+    return big[r0:r1, c0:c1].astype(np.float32), (north - r0 * px, west + c0 * px, px)
 
 def xy(lat, lon):
     return (np.asarray(lon) - LON0) * M * math.cos(math.radians(LAT0)), (np.asarray(lat) - LAT0) * M
