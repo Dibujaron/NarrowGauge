@@ -32,7 +32,8 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 
 Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 2026-12-06; before that the suffix was the 50 m index, so `01508` = km 75.4). Click a node in the editor to name a spot.
 
-- [ ] **Summit approach, km 74–76: too cutty.** Around old node `01489` (km 74.45) the line is "unrealistic: should go curvier and less cutty"; old `01508` (km 75.4) sits in a cut 22 m deep and 115 m long, "probably too deep". Relocate section G's upper end with more curvature: `locate.py --pis` with a heavier cut penalty, or hand PIs following the contours.
+- [ ] **Summit approach, km 73–76: too engineered.** Old node `01462` (km 73.1) and around: "too sophisticated for an NG railroad. That's serious engineering. I think they'd probably follow the terrain more."
+  Also too cutty. Around old node `01489` (km 74.45) the line is "unrealistic: should go curvier and less cutty"; old `01508` (km 75.4) sits in a cut 22 m deep and 115 m long, "probably too deep". Relocate section G's upper end with more curvature: `locate.py --pis` with a heavier cut penalty, or hand PIs following the contours.
 - [ ] **Gate Canyon climb, km 63–68: deep sidehill cuts**, 25–40 m at km 63.7, 64.3, 65.8, 66.2, 67.0, 67.4, 67.8 (40 m, 95 m long). Same treatment, or a short spur tunnel or two (the game has a Tunnel flag, 8).
 - [ ] **Cut faces must read as rock, not sand.** `roadbed.py` now cuts at 1/2:1 (63 deg); check that the game's slope-driven rock texture shows. If not, paint cut faces with a rockier land cover.
 - [ ] **Fills look sandy, "like they'd blow away".** `roadbed.py` marks cut and fill surfaces as Dirt (22); check in game.
