@@ -122,8 +122,13 @@ namespace NarrowGaugeKitbash
                 Material[] m = r.sharedMaterials;
                 return m.Length == 0 ? null : m[Mathf.Clamp(w.res.PaintSub, 0, m.Length - 1)];
             }
+            // Near-identical wheel meshes (P-18 front and rear) sample slightly different spots: match within a
+            // small UV distance, and materials by name (instances can differ).
             bool Same((MeshFilter mf, NarrowResult res) a, (MeshFilter mf, NarrowResult res) b) =>
-                PaintMat(a) == PaintMat(b) && (a.res.PaintUV - b.res.PaintUV).sqrMagnitude < 1e-8f;
+                PaintMat(a)?.name == PaintMat(b)?.name && (a.res.PaintUV - b.res.PaintUV).sqrMagnitude < 0.02f * 0.02f;
+
+            foreach (var w in wheels)
+                Loader.Log($"  paint sample {w.mf.sharedMesh.name}: uv {w.res.PaintUV.x:F4},{w.res.PaintUV.y:F4} sub {w.res.PaintSub} material {PaintMat(w)?.name ?? "none"}");
 
             foreach (var donor in wheels)
             {
@@ -135,7 +140,7 @@ namespace NarrowGaugeKitbash
                 {
                     if (Same(donor, w)) continue;
                     var r = w.mf.GetComponent<MeshRenderer>();
-                    int sub = r == null ? -1 : System.Array.IndexOf(r.sharedMaterials, mat);
+                    int sub = r == null ? -1 : System.Array.FindIndex(r.sharedMaterials, m => m != null && m.name == mat?.name);
                     if (sub < 0) continue;
                     Loader.Log($"  {w.mf.sharedMesh.name}: paint sample taken from {donor.mf.sharedMesh.name} ({agree} of {wheels.Count} drivers agree)");
                     w.res.PaintUV = donor.res.PaintUV;
