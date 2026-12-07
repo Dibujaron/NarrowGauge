@@ -14,12 +14,17 @@ node every --step metres with the alignment's heading and grade reproduces the c
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
 - Only writes track where the terrain tiles are fetched (--anywhere to override): the
   game crashed loading 117 km of track with no ground under most of it.
+- Segment ids carry a hash: S-ml-<4 hex>-<index>. The game loads segments sorted by id and
+  puts each one's masks into an AABB tree (Core.AABBTree) that never rebalances and inserts
+  recursively; loaded in order along the line, the tree went ~2,300 deep and the game died of
+  a native stack overflow at segment 930 (2026-12-06). Hashed ids load in effectively random
+  order: depth 22.
 - Replaces any earlier main-line nodes and segments (ids starting N-ml / S-ml); keeps the rest
   of Map.json (the river, anything placed in the editor).
 
 usage: python tools/mainline_to_map.py [--step 50] [--trestle 10] [--km 0 117] [--root .]
 """
-import argparse, json, math, os
+import argparse, hashlib, json, math, os
 import numpy as np
 
 ap = argparse.ArgumentParser()
@@ -81,7 +86,7 @@ for j in range(len(q) - 1):
     fill = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1])
     seg = {'a': ids[j], 'b': ids[j + 1]}
     if fill > a.trestle: seg['flags'] = 2; nb += 1
-    gr['segments'][f'S-ml{j:05d}'] = seg
+    gr['segments'][f"S-ml-{hashlib.md5(str(j).encode()).hexdigest()[:4]}-{j:05d}"] = seg
 M.setdefault('narrowGauge', {})['default'] = '3ft'
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 nseg = int(np.sum(ok[:-1] & ok[1:]))

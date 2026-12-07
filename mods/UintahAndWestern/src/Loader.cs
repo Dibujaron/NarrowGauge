@@ -20,6 +20,7 @@ namespace UintahAndWestern
                 try { Harmony.CreateClassProcessor(type).Patch(); }
                 catch (Exception ex) { modContext.Log.Error(ex, $"[U&W] Failed to apply {type.Name}"); }
             }
+            LoadTrace.Install(Harmony, modContext.ModDirectory);
             Log("Loaded");
         }
 

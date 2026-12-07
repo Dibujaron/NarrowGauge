@@ -7,3 +7,5 @@ obj/
 *.pdb
 Paths.user
 lore/terrain-survey/dem30/
+trace.txt
+trace.log
