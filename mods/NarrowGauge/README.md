@@ -10,6 +10,10 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 
 **Industries order cars of their own track's gauge.** An industry on 3 ft track orders only 3 ft cars, and one on standard track only standard cars. If no car of the right gauge exists for an order's car type, the order fails with the game's "Could not order cars" message, naming the gauge. Waybills and the auto-destination picker also leave out industries on track of another gauge.
 
+**Bought equipment goes to an interchange with track of its gauge.** The equipment window's **Deliver to** list only offers interchanges with track of the equipment's gauge, and the tender's too. An interchange can have track of more than one gauge. Equipment fits if its gauge is one of them, and on delivery it is placed on track of its own gauge. If no interchange fits, the window says so and **Purchase** stays disabled. The host also refuses an order for an interchange of the wrong gauge.
+
+**Delivery points** are for a narrow-gauge system with no narrow-gauge connection. A delivery point is an interchange that only receives equipment you buy: the track where a standard-gauge train sets out the flatcar with your narrow-gauge stock on it. Industries don't order cars from it or ship cars to it, and other roads' cars can't be waybilled there. You can still buy equipment for delivery there and sell your own equipment from there. In the map editor, set an Interchange component's **Use** to **Equipment Only**.
+
 ## In the map editor
 
 - **Track panel** (nothing selected): **Map Gauge** sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
@@ -28,11 +32,13 @@ A top-level `narrowGauge` section:
 ```json
 "narrowGauge": {
   "default": "3ft",
-  "segments": { "S1a2b3c": "standard" }
+  "segments": { "S1a2b3c": "standard" },
+  "deliveryOnly": [ "some-industry.interchange" ]
 }
 ```
 
 - **Gauge names**: `standard` (1.435 m), `3ft`, `2ft`, `3ft6in`, `metre`, `2ft6in`, `2ft3in`. A number in metres, such as `0.914`, also works.
+- **deliveryOnly**: the interchanges that are delivery points, by identifier (`industry.component`). Renaming the industry or component in the editor updates the list.
 - **No section** means all standard gauge. The editor doesn't write a section for an all-standard map, so maps that never use this mod are left unchanged.
 - **Layered maps**: the section works in a map's own `Map.json` on top of `mapLayers`. [Narrow Gauge Base Map (test)](../NarrowGaugeBaseMap) is the vanilla base map with `"default": "3ft"`, rebuilt from the current base map on every load.
 
