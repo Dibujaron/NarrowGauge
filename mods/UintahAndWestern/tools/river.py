@@ -2,6 +2,7 @@
 as a 'river' builtin (the same object the map editor's river path tool makes).
 
 usage: python tools/river.py --id duchesne-river [--zmin 300 --zmax 1300] [--step 60]
+       python tools/river.py --rewidth 1.8 22 34   (re-width the existing river only)
 
 Takes the largest connected Water region inside the z band, bins it along x every
 --step metres, and places one spline point per bin at the water's mean z, with width from
@@ -21,7 +22,26 @@ ap.add_argument('--zmin', type=float, default=300); ap.add_argument('--zmax', ty
 ap.add_argument('--step', type=float, default=60)
 ap.add_argument('--min-width', type=float, default=8); ap.add_argument('--max-width', type=float, default=25)
 ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..'))
+ap.add_argument('--rewidth', type=float, nargs=3, metavar=('SCALE', 'MIN', 'MAX'),
+                help='only re-width the existing object: smooth its widths along the river, scale, clamp; keep the points')
 a = ap.parse_args()
+
+if a.rewidth:
+    # The game's river (Map.Runtime.MaskComponents.RiverPath) carves a flat bed (width - 10) m
+    # wide at the water level plus a 6 m bank falloff, so a width of 8 m carves next to nothing.
+    # WorldCover water widths are patchy (8, 25, 8, 25...) and modern (after irrigation
+    # diversions); the 1900 Duchesne was bigger (author, 2026-12-06: "more of a creek").
+    sc, lo, hi = a.rewidth
+    mp = os.path.join(a.root, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8'))
+    pts = d['objects'][a.id]['params']['points']; keys = sorted(pts)
+    w = np.array([pts[k]['width'] for k in keys], float)
+    ws = ndimage.gaussian_filter1d(w, 4, mode='nearest')
+    new = np.clip(ws * sc, lo, hi)
+    for k, v in zip(keys, new): pts[k]['width'] = round(float(v), 2)
+    json.dump(d, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2)
+    print(f'{a.id}: widths {w.min():.0f}..{w.max():.0f} (mean {w.mean():.1f}) -> {new.min():.0f}..{new.max():.0f} (mean {new.mean():.1f}) m; '
+          f'carved bed {new.min() - 10:.0f}..{new.max() - 10:.0f} m')
+    sys.exit()
 
 tiles = {}
 for f in glob.glob(os.path.join(a.root, 'Terrain', 'tile_*.riff')):
