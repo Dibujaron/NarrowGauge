@@ -20,6 +20,9 @@ on the pre-carve copy, not the live tiles, or delete the copy to retake it.
 Needs lore/terrain-survey/mainline-rail.npy from tools/mainline_to_map.py (the game's own
 track curve). Updates the tile headers and Terrain.json min/max.
 
+Only tiles near the line are written: after changing the pre-carve tiles elsewhere (green.py,
+desertify.py), copy them all to Terrain/ first, then run this.
+
 usage: python tools/roadbed.py [--precarve C:/Users/dibuj/dev/uw-terrain-precarve]
 """
 import argparse, glob, json, os, shutil, struct, sys
