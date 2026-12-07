@@ -30,18 +30,21 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 
 | Industry | Load | Base equivalent | Base rate /day | **U&W T5 /day** | T5 cars/day | T1 cars/week |
 |---|---|---|---|---|---|---|
-| **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **900,000** | 6 ore hoppers | 5 |
+| **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **4,600,000** (exception, see below) | 30 ore hoppers | 26 |
 | | `rr/mining-supplies` in | Alarka Copper M1 + M2 | 140,000 | **91,000** (floor) | 1.1 | 1 |
-| **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **900,000** | 6 ore hoppers | 5 |
+| **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **4,600,000** | 30 ore hoppers | 26 |
 | **Corona flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
 | | `rr/farming-supplies` in | Tatham Grain & Seed | 100,000 | **91,000** (floor) | 1.1 | 1 |
-| **Corona stockyard** | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Stock pens** (Minnie Maud; Corona's stockyard may move there) | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
 | **Corona lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
+| **Soldier Creek gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
 
-Copper dominates, as the lore says it should: at T5 it is about a train of ore a day over both summits, plus the empties back. Interchanges and engine-service facilities don't use contracts and aren't scaled.
+**Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore hoppers a day is two 15-car trains; 45 would be three. That is about 2.5× the base game's Alarka Copper M1 + M2 in pounds, but the game's ore hopper carries about three times what a real 3 ft car did. A real 3 ft road would move the same 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
+
+Each ore train runs about 240 km, Dyer to Wellington, with helpers on the copper branch and on both main-line summits, and the empties come back the same way. Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
 
 Open: stock traffic is seasonal in reality (fall shipping); the game has no seasons, so for now it is flat.
 
@@ -85,4 +88,7 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Who the player is: nobody in particular; the company is the protagonist. A new president from the D&RG marks the turn (author, 2026-12-07).
 - [ ] Does the parent ever sell? The premise says "never sells"; that came from Claude's reading of "a subsidiary from the start" and isn't firmly the author's. Open.
 - [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.
+- [x] Ballast: the **Soldier Creek gravel pit** at the foot of Soldier Creek; no tie plant (author, 2026-12-07). See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
+- [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
+- [ ] Move the stockyard from Corona to Minnie Maud?
 - [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the timber branch if it stays.

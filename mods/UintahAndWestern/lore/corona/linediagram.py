@@ -12,10 +12,10 @@ MAIN = [(0, 1650, "Ewing's Forge", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8,
         (10, 1730, 'Fish Creek', 'P'), (18, 1930, 'Bitter Creek bench', 'P'), (20.5, 1980, 'Pine Canyon', 's'),
         (24.5, 2145, 'upper Soldier Cr.', 'P'), (29.4, 2210, 'Soldier Cr. bench', 'P'), (32, 2275, 'Soldier Cr. summit', 'X'),
         (38, 2105, 'Minnie Maud', 'S'), (40, 2080, 'Big Sulphur Cyn', 'P'), (43.5, 2020, 'Cow Canyon', 's'),
-        (48, 1940, 'Sheep Canyon', 'P'), (54, 1860, 'Argyle Creek', 'S'), (55.3, 1850, 'Harmon Canyon', 's'),
+        (48, 1940, 'Sheep Canyon', 'P'), (54, 1860, 'Harper', 'S'), (55.3, 1850, 'Harmon Canyon', 's'),
         (57.5, 1825, 'Trail Canyon', 's'), (60, 1805, 'Currant Canyon', 'P'), (64.3, 1765, 'Gate Canyon Jct', 'S'),
         (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Canyon summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
-        (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite Draw', 'S'), (103, 1715, '', 'P'),
+        (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite', 'S'), (103, 1715, '', 'P'),
         (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Corona", 'T')]
 NOTES = {"Ewing's Forge": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of Soldier Cr.': 'helpers on, wye, water',
          'Soldier Cr. summit': 'helpers off, wye', 'Gate Canyon Jct': 'helper base,\nengine house, wye',
@@ -80,7 +80,7 @@ for i, (lbl, kind) in enumerate(leg):
 kms = [m[0] for m in MAIN]; els = [m[1] for m in MAIN]
 pr.fill_between(kms, 1500, els, color='#e8d9b5'); pr.plot(kms, els, color=RED, lw=2)
 for km, el, name, kind in MAIN:
-    if kind in ('T', 'X') or name in ('Gate Canyon Jct', 'Minnie Maud', 'Gilsonite Draw'):
+    if kind in ('T', 'X') or name in ('Gate Canyon Jct', 'Minnie Maud', 'Harper', 'Gilsonite'):
         pr.annotate(f'{name}\n{el} m', (km, el), xytext=(0, 8), textcoords='offset points', fontsize=7, ha='center')
 pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Ewing's Forge"); pr.set_ylabel('m'); pr.grid(alpha=.3)
 pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')

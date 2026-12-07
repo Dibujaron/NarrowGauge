@@ -113,7 +113,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 |---|---|---|---|---|
 | 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, **Ewing Locomotive Works** (converts standard-gauge engines and cars; in game, new stock arrives here), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
 | 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
-| 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up | *Gorge Entrance* |
+| 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up. **Soldier Creek gravel pit** (ballast), see below | *Gorge Entrance* |
 | 10 | 1,730 m | Fish Creek | Siding, water | |
 | 18 | 1,930 m | Bitter Creek bench | Passing siding on the climb (sharp curve) | |
 | 20.5 | 1,980 m | Pine Canyon | Short siding, the last before the summit | |
@@ -121,11 +121,11 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 26.3 | 2,185 m | upper Soldier Creek | Short siding *on grade*, or a water stop | |
 | 29.4 | 2,210 m | Soldier Creek bench | Passing siding, almost level (1 km at 1%, open ground). The last breather before the summit pitch | |
 | 32 | 2,275 m | **Soldier Creek summit** | Summit: helpers cut off, wye, water, snow equipment | |
-| 38 | 2,105 m | **Minnie Maud** (confluence) | Station: first canyon stop | |
+| 38 | 2,105 m | **Minnie Maud** (confluence) | **Settlement** and station: first canyon stop. Ranch country, see below | |
 | 40 | 2,080 m | Big Sulphur Canyon | Passing siding | |
 | 43.5 | 2,020 m | Cow Canyon | Siding | |
 | 48 | 1,940 m | Sheep Canyon | Passing siding | |
-| 54 | 1,860 m | **Argyle Creek** | Station; possible branch junction up Argyle Canyon | |
+| 54 | 1,860 m | **Harper** (mouth of Argyle Canyon) | **Settlement** and station: the old stage stop. Possible branch junction up Argyle Canyon. Was "Argyle Creek" | |
 | 55.3 | 1,850 m | Harmon Canyon | Siding (rock-art country) | |
 | 57.5 | 1,825 m | Trail Canyon | Siding | |
 | 60 | 1,805 m | Currant Canyon | Passing siding | |
@@ -134,11 +134,22 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 76.2 | 2,174 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
 | 84 | 2,110 m | Fivemile Canyon | Passing siding | |
 | 88.5 | 2,030 m | Horner Knoll | Siding | |
-| 101 | 1,740 m | **Gilsonite Draw** *(real name)* | Station; the desert straight begins | |
+| 101 | 1,740 m | **Gilsonite** (at Gilsonite Draw, *real name*) | Station; the desert straight begins | |
 | 103 | 1,715 m | | Passing siding | |
 | 109 | 1,610 m | South Myton Bench | Siding | |
 | 113 | 1,615 m | | Passing siding | |
 | 117 | 1,550 m | **Myton** | Hub: yard, shops, engine terminal, branch junction | *Corona* |
+
+### Settlements and line-side industry
+
+Draft, 2026-12-07. Myton has most of the action and the main line too little (author), so the line gets two small towns and an industry of its own. Kilometres are the sketch's. On the current line (`terrain-survey/mainline.json`, 2026-12-06) Minnie Maud Creek comes in at km 36.8 and Argyle Creek at km 52.1.
+
+- **Minnie Maud** (km 38). Ranches where Minnie Maud Creek joins Nine Mile: a depot, a store, a few houses, a water tank. The canyon floor was irrigated hay and cattle country *(real character; specific ranches still to check)*. The obvious place for a **stock pen**: cattle off the canyon ranches and the Minnie Maud range load here, which also takes livestock off Myton (see below).
+- **Harper** (km 52, the mouth of Argyle Canyon). **(Real)**: a stage stop on the Nine Mile Road, first called Lee Station after Ed Lee, who bought Tom Taylor's homestead. It had an inn, a big barn for the stage teams, a school and a post office, and took the name Harper when the post office opened. It was abandoned by the 1920s–30s, and its log buildings still stand. Sources differ on dates (1886 or 1905). **In our world the railroad keeps it alive**: the stage barn becomes a freight house, and the inn serves train crews and the canyon ranches. It is the canyon's main town, halfway between the summits. The **Argyle** name stays with the canyon, and with the branch junction if a spur ever goes up it.
+- **Gilsonite** (km 101). A station and section house at the head of the desert straight, named for the draw, not for any mine. A siding, a water tank and a couple of houses.
+- **Soldier Creek gravel pit** (km 8, at the helper station). The road's **ballast**: a pit in the gravel benches where Soldier Creek leaves the Book Cliffs, a short spur, and a loading tipple. Gravel-capped benches are common around Price and Wellington *(general geology; the exact site is still to pick)*. In game it loads `rr/ballast` (hoppers and gondolas, `HM,HT,GB,GS`). The model is the base map's Rock Products at Dillsboro (1.5 million lb/day at T5); half scale is about 750,000 lb/day, roughly seven hopper loads. Ballast rolls both ways from here, to every siding milestone on the line. A tie plant is less likely: ties come in over the transload dock at Wellington, or from the copper branch's forests.
+
+**Taking load off Myton:** the stockyard is the easiest industry to move out of Corona. Stock pens at Minnie Maud (and later on the branches, where the farms are) are more realistic than one big yard in town. Corona would keep the flour mill and elevator, the freight house, the team track and the lumber and coal dealer.
 
 An earlier draft said the two climbs had 11–12 km with nowhere to pass. That came from scanning only for level ground and was wrong: both climbs have siding sites on the grade. How many to build is now a **design choice**:
 
@@ -152,6 +163,8 @@ Verified 2026-12-06:
 - **The Nine Mile Road** was built in **1886** by the **9th Cavalry (Buffalo Soldiers)**. It supplied the roughly 300 soldiers at the new **Fort Duchesne** from the nearest railhead, **Price**. It ran through Nine Mile and Gate Canyons to "the Bridge", later Myton. Stage, mail, freight and telegraph traffic for the basin used it **until the Uintah Railway arrived around 1905**. A Price settler, John A. Powell, reportedly helped the Army locate the route. ([UHQ 1981](https://issuu.com/utah10/docs/uhq_volume49_1981_number1/s/133705), [HMDB marker](https://www.hmdb.org/m.asp?m=72729), [Visit Utah](https://www.visitutah.com/Articles/Buffalo-Soldier-Historic-Trail))
 - **The Uinta Basin never got a railroad** apart from the Uintah Railway on its eastern edge. A 1919 proposal, Bamberger's Salt Lake & Denver from Provo to Craig, was rejected for lack of traffic. The UP and the D&RGW both claimed plans of their own and built neither. ([utahrails: Salt Lake & Denver](https://utahrails.net/utahrails/salt-lake-denver.php))
 - **The modern Uinta Basin Railway** (approved 2021, since held up in court) studied a **"Wells Draw Alternative"**, which partly retraces the old road. ([Wikipedia](https://en.wikipedia.org/wiki/Uinta_Basin_Rail), [Trains](https://www.trains.com/trn/news-reviews/news-wire/stb-clears-path-for-uinta-basin-railway-project))
+
+- **Harper** was a stage stop at the mouth of Argyle Canyon, first Lee Station, later a post office town; its log buildings survive. ([Wikipedia](https://en.wikipedia.org/wiki/Harper,_Utah), [Legends of America](https://www.legendsofamerica.com/harper-utah/), [Utah Outdoor Activities](https://utahoutdooractivities.com/ninemileharper.html))
 
 So the fictional railroad is the one that was talked about for a century and never built. Ours got built, on the Army's road.
 
