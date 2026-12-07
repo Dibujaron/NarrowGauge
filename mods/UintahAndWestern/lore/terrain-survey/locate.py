@@ -38,6 +38,12 @@ ap.add_argument('--init', help='start from this NAME.json instead of the KML rou
 ap.add_argument('--straight', action='store_true', help='start from a straight line between the KML section ends')
 ap.add_argument('--from-km', type=float); ap.add_argument('--to-km', type=float)
 ap.add_argument('--gpen', default='', help='grade penalties, e.g. 0.02:15,0.03:40')
+ap.add_argument('--steps', default='640,320,160,80,40,20', help='pattern-search step sizes (m); empty = no plan optimisation')
+ap.add_argument('--pis', action='store_true', help='--init is a hand.py alignment: slide its PIs (true circular curves) instead of B-spline control points')
+ap.add_argument('--clear', type=float, default=20, help='--pis: min distance (m) between parts of the line more than 300 m apart along it (no knots)')
+ap.add_argument('--fixed', action='store_true', help='take the --init alignment exactly as given (hand.py); fit the grade line only')
+ap.add_argument('--start-z', type=float, help='rail elevation at the start (default: ground)')
+ap.add_argument('--rpen', type=float, default=1e5, help='penalty weight on radius under --rmin (1e8 = practically hard)')
 a = ap.parse_args()
 
 # ---- initial line -----------------------------------------------------------------------
@@ -66,6 +72,10 @@ nc = max(4, int(L[-1] / a.ctrl) + 1)
 C = np.c_[np.interp(np.linspace(0, L[-1], nc), L, P[:, 0]), np.interp(np.linspace(0, L[-1], nc), L, P[:, 1])]
 
 # ---- terrain ----------------------------------------------------------------------------
+if a.fixed: a.steps = ''; C = P[np.linspace(0, len(P) - 1, max(4, len(P) // 20)).astype(int)]
+if a.pis:
+    import hand
+    PR = np.array(r['pi'])[:, 2]; C = np.array(r['pi'])[:, :2]
 lat_a, lon_a = dem.latlon(C[:, 0].min() - 4000, C[:, 1].min() - 4000)
 lat_b, lon_b = dem.latlon(C[:, 0].max() + 4000, C[:, 1].max() + 4000)
 Zd, (top, left, px) = dem.load((float(lat_a), float(lat_b), float(lon_a), float(lon_b)))
@@ -83,6 +93,13 @@ def bspline(C, n):
     return BSpline(t, C, k)(np.linspace(0, 1, n))
 
 def alignment(C):
+    if a.pis:
+        S, ov = hand.build(C, PR, a.ds / 4); l = np.r_[0, np.cumsum(np.hypot(*np.diff(S, axis=0).T))]
+        n = max(20, int(l[-1] / a.ds) + 1); q = np.linspace(0, l[-1], n); alignment.overlap = ov
+        return np.c_[np.interp(q, l, S[:, 0]), np.interp(q, l, S[:, 1])], l[-1] / (n - 1)
+    if a.fixed:
+        l = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; n = max(20, int(l[-1] / a.ds) + 1); q = np.linspace(0, l[-1], n)
+        return np.c_[np.interp(q, l, P[:, 0]), np.interp(q, l, P[:, 1])], l[-1] / (n - 1)
     approx = bspline(C, 400)
     Lc = np.sum(np.hypot(*np.diff(approx, axis=0).T))
     n = max(20, int(Lc / a.ds) + 1)
@@ -112,12 +129,13 @@ def evaluate(C, want_profile=False):
     dth = np.r_[0, np.abs(np.diff(th)), 0]                       # per sample
     R = np.where(dth > 1e-9, ds / np.maximum(dth, 1e-9), 1e9)
     D = 1746.4 / R                                               # degree of curve
-    cost_curve = a.curv * np.degrees(dth).sum() + 1e5 * np.sum(np.maximum(a.rmin / R - 1, 0) ** 2)
+    if a.pis: dth[:] = 0; dth[1:-1] = np.abs(np.diff(th)); dth = np.minimum(dth, ds / a.rmin * 1.0001)  # true arcs: radius is set by the PIs
+    cost_curve = a.curv * np.degrees(dth).sum() + a.rpen * np.sum(np.maximum(a.rmin / R - 1, 0) ** 2)
     g = ground(A[:, 0], A[:, 1])
     gmax = np.maximum(a.gmax - a.comp / 100 * np.maximum(D[:-1], D[1:]), 0.002)   # per step
     lo, hi = g.min() - 40, g.max() + 40
     E = np.arange(lo, hi, BIN); K = len(E)
-    start = int(round((g[0] - lo) / BIN))
+    start = int(round(((a.start_z if a.start_z is not None else g[0]) - lo) / BIN))
     endz = a.end_z if a.end_z is not None else g[-1]; end = int(round((endz - lo) / BIN))
     INF = 1e18
     cost = np.full(K, INF); cost[start] = 0
@@ -129,7 +147,11 @@ def evaluate(C, want_profile=False):
             nxt = c if nxt is None else np.minimum(nxt, c)
         cost = nxt + earth(E - g[i]) * ds
         if keep is not None: keep.append(cost.copy())
-    total = cost[end] + a.len * ds * (len(A) - 1) + cost_curve
+    knot = 0.0
+    if a.pis:
+        k = int(300 / ds); D2 = np.hypot(A[:, None, 0] - A[None, :, 0], A[:, None, 1] - A[None, :, 1])
+        far = np.triu(np.ones_like(D2, bool), k); knot = np.sum(np.maximum(a.clear - D2[far], 0))
+    total = cost[end] + a.len * ds * (len(A) - 1) + cost_curve + (1e6 * (alignment.overlap + knot) if a.pis else 0)
     if not want_profile: return total
     # backtrack
     idx = [end]
@@ -145,23 +167,23 @@ def evaluate(C, want_profile=False):
 # ---- pattern search ---------------------------------------------------------------------
 t0 = time.time(); best = evaluate(C); print(f'initial cost {best:,.0f}  ({len(C)} control points)', flush=True)
 dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (-.7, .7), (.7, -.7), (-.7, -.7)]
-for step in (640, 320, 160, 80, 40, 20):
+for step in [float(q) for q in a.steps.split(',') if q]:
     improved = True; rounds = 0
     while improved and rounds < 6:
         improved = False; rounds += 1
-        for i in range(2, len(C) - 2):                          # first/last two fixed: keep end headings
+        for i in range(2, len(C) - 2):                          # first/last two fixed: keep end headings (PIs: place the 2nd and 2nd-last on the neighbours' headings)
             for dx, dz in dirs:
                 T = C.copy(); T[i] += (dx * step, dz * step)
                 c = evaluate(T)
                 if c < best - 1: best, C, improved = c, T, True; break
-    print(f'step {step:4d} m: cost {best:,.0f}  ({time.time()-t0:.0f} s)', flush=True)
+    print(f'step {step:4.0f} m: cost {best:,.0f}  ({time.time()-t0:.0f} s)', flush=True)
 
 total, A, ds, g, e, R, gmax = evaluate(C, True)
 h = e - g; grade = np.diff(e) / ds
 la, lo = dem.latlon(A[:, 0], A[:, 1])
 json.dump({'x': A[:, 0].round(1).tolist(), 'z': A[:, 1].round(1).tolist(), 'ground': g.round(2).tolist(),
            'rail': e.round(2).tolist(), 'radius': np.minimum(R, 1e5).round(0).tolist(), 'lat': la.tolist(), 'lon': lo.tolist(),
-           'ds': ds, 'ctrl': C.round(1).tolist(), 'params': vars(a)}, open(a.out + '.json', 'w'))
+           'ds': ds, 'ctrl': C.round(1).tolist(), **({'pi': np.c_[C, PR].round(1).tolist()} if a.pis else {}), 'params': vars(a)}, open(a.out + '.json', 'w'))
 cut = np.sum(np.where(h < 0, earth(h), 0)) * ds; fill = np.sum(np.where(h > 0, earth(h), 0)) * ds
 print(f'{a.out}: {len(A)*ds/1000:.2f} km, {g[0]:.0f} -> {g[-1]:.0f} m, max grade {np.abs(grade).max()*100:.2f}%, '
       f'min radius {R.min():.0f} m, curvature {np.degrees(np.abs(np.diff(np.unwrap(np.arctan2(np.diff(A[:,1]), np.diff(A[:,0])))))).sum():.0f} deg, '

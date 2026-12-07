@@ -9,8 +9,8 @@ from matplotlib.collections import LineCollection
 import dem
 
 NAMES = {'A': 'Wellington - foot of Soldier Creek', 'B': 'Lower Soldier Creek', 'C': 'Upper Soldier Creek to the summit',
-         'D': 'Upper Nine Mile Canyon', 'E': 'Nine Mile Canyon to Gate Canyon Jct', 'F': 'Gate Canyon climb to the summit',
-         'G': 'Gate Canyon summit to the basin', 'H': 'Approach to Myton'}
+         'D': 'Upper Nine Mile Canyon', 'E': 'Nine Mile Canyon to the side canyon', 'F': 'Side-canyon horseshoe and Gate Canyon climb',
+         'G': 'Over the summit to the basin', 'H': 'Approach to Myton'}
 secs = [(k, json.load(open(f'mainline/{k}.json'))) for k in string.ascii_uppercase if os.path.exists(f'mainline/{k}.json')]
 
 def earth(h, cap=15):
@@ -110,5 +110,5 @@ cut = lambda a, b: [r for r in rows if a <= r[0] <= b]
 kB = [r[2] for r in rows if r[0] == 'B'][0]; kD = [r[2] for r in rows if r[0] == 'D'][0]
 kF = [r[2] for r in rows if r[0] == 'F'][0]; kG = [r[2] for r in rows if r[0] == 'G'][0]
 mapplot('mainline-soldier.jpg', kB, kD, 1200, (14, 14), 'Soldier Creek climb (sections B, C)')
-mapplot('mainline-gate.jpg', kF - 1, kG + 3, 1200, (14, 14), 'Gate Canyon climb (section F)')
+mapplot('mainline-gate.jpg', kF - 1, kG + 3, 1200, (14, 14), 'Gate Canyon climb (section F): side-canyon horseshoe, then up the bench west of Gate Canyon')
 print('wrote mainline.json, mainline.kml, mainline-located.jpg, mainline-soldier.jpg, mainline-gate.jpg, mainline-profile.png')

@@ -70,18 +70,38 @@ At 30 m: [upper Soldier Creek](terrain-survey/ninemile-zoom-soldier.jpg), [head 
 | B | Lower Soldier Creek | 8.0 | 12.1 km | 1715 → 1983 m | 4.00% | 6.6 / 5.0 / 0.6 | 88 m | 516° | 10 / 18 m | 170k m³ |
 | C | Upper Soldier Creek to the summit | 20.1 | 11.1 km | 1983 → 2276 m | 3.98% | 3.0 / 3.9 / 4.2 | 111 m | 458° | 15 / 16 m | 332k m³ |
 | D | Upper Nine Mile Canyon | 31.2 | 15.3 km | 2275 → 1924 m | 3.99% | 8.2 / 5.1 / 2.0 | 158 m | 549° | 6 / 7 m | 207k m³ |
-| E | Nine Mile Canyon to Gate Canyon Jct | 46.4 | 15.7 km | 1925 → 1751 m | 3.00% | 14.7 / 1.0 / 0.0 | 131 m | 682° | 3 / 2 m | 34k m³ |
-| F | Gate Canyon climb to the summit | 62.1 | 17.5 km | 1750 → 2168 m | 3.99% | 5.1 / 4.9 / 7.5 | 40 m | 2775° | 17 / 28 m | 1,412k m³ |
-| G | Gate Canyon summit to the basin | 79.6 | 21.8 km | 2167 → 1773 m | 3.99% | 9.0 / 11.4 / 1.5 | 109 m | 462° | 9 / 8 m | 286k m³ |
-| H | Approach to Myton | 101.5 | 17.9 km | 1774 → 1550 m | 3.99% | 13.0 / 4.5 / 0.5 | 192 m | 363° | 6 / 7 m | 130k m³ |
-| | **Whole line** | | **119.4 km** | 1650 → 1550 m | 4.00% | 67.3 / 36.0 / 16.1 | 40 m | 5865° | | 2,586k m³ |
+| E | Nine Mile Canyon to the side canyon | 46.4 | 14.8 km | 1925 → 1762 m | 3.00% | 13.9 / 1.0 / 0.0 | 131 m | 649° | 3 / 2 m | 30k m³ |
+| F | Side-canyon horseshoe and Gate Canyon climb | 61.2 | 10.8 km | 1763 → 2032 m | 3.99% | 1.3 / 1.9 / 7.7 | 90 m | 2148° | 31 / 46 m | 2,933k m³ |
+| G | Over the summit to the basin | 72.0 | 26.6 km | 2033 → 1774 m | 3.99% | 13.9 / 10.2 / 2.4 | 97 m | 511° | 18 / 16 m | 1,238k m³ |
+| H | Approach to Myton | 98.6 | 18.3 km | 1774 → 1550 m | 3.00% | 16.1 / 2.2 / 0.0 | 104 m | 439° | 7 / 11 m | 200k m³ |
+| | **Whole line** | | **116.8 km** | 1650 → 1550 m | 4.00% | 70.7 / 29.4 / 16.8 | 88 m | 5329° | | 5,125k m³ |
+
+Sections E–H were relocated the same day (below); A–D are unchanged.
 
 **What it shows**
-- **Only about 16 km of the 119 km is steeper than 3%.** That is mainly upper Soldier Creek (km 21–27) and Gate Canyon. More than half the line is at 2% or less.
+- **Only about 17 km of the 117 km is steeper than 3%.** That is mainly upper Soldier Creek (km 21–27) and the Gate Canyon climb (km 61–76). More than half the line is at 2% or less.
 - **Soldier Creek reads like a real railroad.** The line follows the canyon up, with a horseshoe at km 18–19 to gain height, and runs at 4% only in the narrow upper canyon. Earthwork is modest.
-- **Gate Canyon is the problem, as expected.** Even the best run (seeded from the old 3% sketch, control points every 200 m, 70 m minimum radius) zig-zags up the canyon mouth (km 63–69). It has 40 m curves and 1.4 million m³ of earthwork, more than half the whole line's. The optimiser improves a line locally and cannot invent a loop, so this is where the **Bull Creek set-piece gets designed by hand**: a horseshoe up a side canyon, a loop, or a switchback.
-- **Two adverse humps** are worth a wider search: about 15 m just before the Soldier Creek summit (km 27–28), and about 50 m on the descent from Gate Canyon (km 84–86).
-- Station kilometres in the table below are still from the old sketch: add about 2.5 km after Gate Canyon.
+- **Gate Canyon is the line's one heavy piece of work**: about 3 of its 5 million m³, and most of its trestles. See below.
+- **Adverse humps** left to look at: about 15 m just before the Soldier Creek summit (km 27–28), and two of 16 m and 26 m just past the Gate Canyon summit (km 81–83).
+- Station kilometres in the table below are still from the old sketch past km 61; the Gate Canyon stations are re-placed by hand there.
+
+### Gate Canyon: why here, and how the climb was laid out
+
+**Why Gate Canyon.** The basin's south rim gets lower to the east, but Nine Mile Canyon's floor drops just as fast, so the climb out stays about 450–500 m from Gate Canyon to 6 km east of Myton (measured north–south every 2 km). Gate Canyon is as good a place to leave as any, and it is where the 1886 Army freight road climbed out **(real)**. On the basin side the land is cut by parallel draws running northeast. The chosen line (G) runs down them, along one ridge and then Wells Draw. A line swinging east has to cross them all: the best eastern run was 46 km with 13.3 million m³ of earthwork. The one real alternative is a **water-level route** down Nine Mile to the Green River and up the Green: no summit, but 75–85 km against about 50. Not taken.
+
+**Why by hand.** The canyon floor rises too fast (6–9%) to follow, and the 1,750 m canyon bottom and the 2,033 m bench are only 5 km apart, so a 4% line needs about 3 km of extra distance. The automatic locator found it by tying knots, which can't be built. With 60–90 m curves forced on, it tunnelled instead (cuts up to 117 m). A grade-contour tracer and the grid router up the side canyon failed too.
+
+**How.** A locating engineer chooses the route and then refines it. `hand.py` builds an alignment from turning points joined by true circular curves, and `locate.py --pis` slides the turning points to cut cost. Every turning point is about 200 m apart and every curve is at least 90 m. The line may not pass within 20 m of itself more than 300 m further on, so it can't knot. The route:
+
+1. Leave the Nine Mile floor at the mouth of the side canyon west of Gate Canyon (km 61.2, 1,763 m).
+2. Climb the side canyon's west wall and horseshoe round its head (about km 64, 1,855 m).
+3. Come back out down the east wall, still climbing. Near the canyon mouth the line passes **129 m from its own track and 113 m above it**: from the bottom, a train is visible on two levels.
+4. Wind east along the face above Nine Mile, round the spur into Gate Canyon, and up the bench west of it.
+5. Cross the head of Gate Canyon on a **46 m trestle** (km 70.2), and on over the summit (km 76.2, 2,174 m).
+
+It is about 10 km of nearly continuous 4% with almost no tangent track. It is the bad spot the grade policy allows, and the place for helpers and a later 3% relocation. Runs rejected along the way: a short-ledge version (A3: 4.0 million m³, less dramatic) and straight-legged versions (7.3 million m³).
+
+**Bridges are timber trestles.** They are the only bridges the game's map editor has, and they suit an 1888 narrow gauge. The cost model prices any fill above 15 m at a flat rate per metre of height, which stands in for a trestle. There are about 18 fills over 12 m on the line, 13 of them on the Gate Canyon climb, mostly 50–150 m long and 13–24 m high. The two big ones are at the foot of the horseshoe (km 62.0, 275 m long, 20 m high) and at the head of Gate Canyon (km 70.2, 250 m long, 46 m high). Where the earthwork gets heavy, a longer trestle is the answer.
 
 ## Stations and sidings (first cut)
 
@@ -109,11 +129,9 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 55.3 | 1,850 m | Harmon Canyon | Siding (rock-art country) | |
 | 57.5 | 1,825 m | Trail Canyon | Siding | |
 | 60 | 1,805 m | Currant Canyon | Passing siding | |
-| 64.3 | 1,765 m | **Gate Canyon junction** | Canyon-bottom station and **helper base**: wye, water, engine house | *Dutch* |
-| 69.7 | 1,970 m | Gate Canyon wall | Short siding *on grade* (spur or setout track) | |
-| 71.5 | 2,005 m | **The hairpin** | Passing siding *on grade* (900 m at about 1.5%) **inside the horseshoe**. Trains meet on the curve, with the other train in view across the gully | *Bull Creek* |
-| 73.8 | 2,060 m | above the hairpin | Short siding *on grade* | |
-| 77 | 2,177 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
+| 61.2 | 1,763 m | **Gate Canyon junction** (mouth of the side canyon) | Canyon-bottom station and **helper base**: wye, water, engine house | *Dutch* |
+| ~64 | 1,855 m | **The horseshoe** (head of the side canyon) | Meet point on the climb if a siding fits: trains in view of each other across the canyon, and of the track 113 m below. Sidings on the new climb are still to be scanned (`sidings2.py`) | *Bull Creek* |
+| 76.2 | 2,174 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
 | 84 | 2,110 m | Fivemile Canyon | Passing siding | |
 | 88.5 | 2,030 m | Horner Knoll | Siding | |
 | 101 | 1,740 m | **Gilsonite Draw** *(real name)* | Station; the desert straight begins | |
