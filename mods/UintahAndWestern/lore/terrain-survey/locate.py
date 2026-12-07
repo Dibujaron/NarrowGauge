@@ -13,6 +13,10 @@ the ruling grade, so it zig-zagged at every bench. Here:
   slopes), growing only linearly past --cap m (trestle or tunnel instead); + --len per
   metre of line; + --curv per degree of curvature; radius under --rmin is heavily
   penalised.
+* Grade is not free (--gpen): extra cost per metre of line on grade steeper than each
+  threshold, e.g. "0.02:15,0.03:40" = +15 above 2%, +15+40 above 3%. It stands for the
+  operating cost of steep grade (helpers, tonnage), so 4% is used only where it saves
+  real construction. Applied both ways, since loads move in both directions.
 
 usage: python locate.py ROUTE_NAME_IN_KML --from-z -16000 [--to-z 0] --gmax 0.03 --out NAME
 Writes NAME.json (x, z, ground, grade line, lat/lon) and prints a summary.
@@ -32,6 +36,8 @@ ap.add_argument('--curv', type=float, default=15); ap.add_argument('--cap', type
 ap.add_argument('--end-z', type=float, help='fixed grade-line elevation at the end (default: ground)')
 ap.add_argument('--init', help='start from this NAME.json instead of the KML route')
 ap.add_argument('--straight', action='store_true', help='start from a straight line between the KML section ends')
+ap.add_argument('--from-km', type=float); ap.add_argument('--to-km', type=float)
+ap.add_argument('--gpen', default='', help='grade penalties, e.g. 0.02:15,0.03:40')
 a = ap.parse_args()
 
 # ---- initial line -----------------------------------------------------------------------
@@ -48,6 +54,12 @@ else:
     x, z = dem.xy(c[:, 1], c[:, 0]); P = np.c_[x, z]
     i0 = np.argmax(P[:, 1] >= a.from_z); i1 = len(P) if a.to_z > 1e8 else np.argmax(P[:, 1] >= a.to_z) + 1
     P = P[i0:i1]
+    if a.from_km is not None or a.to_km is not None:
+        Lk = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))] / 1000
+        k0, k1 = (a.from_km or 0), (a.to_km if a.to_km is not None else Lk[-1])
+        keep_ = (Lk >= k0) & (Lk <= k1)
+        P = np.r_[[[np.interp(k0, Lk, P[:, 0]), np.interp(k0, Lk, P[:, 1])]], P[keep_],
+                  [[np.interp(k1, Lk, P[:, 0]), np.interp(k1, Lk, P[:, 1])]]]
 if a.straight: P = np.linspace(P[0], P[-1], 50)
 L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
 nc = max(4, int(L[-1] / a.ctrl) + 1)
@@ -80,6 +92,16 @@ def alignment(C):
     return np.c_[np.interp(q, l, S[:, 0]), np.interp(q, l, S[:, 1])], l[-1] / (n - 1)
 
 BIN = 0.1
+TH = [(float(t), float(p)) for t, p in (q.split(':') for q in a.gpen.split(',') if q)]   # (threshold grade, extra cost/m)
+def bands(gm, ds):
+    """[(window in bins, cumulative penalty per metre)] for one step with max grade gm."""
+    w = int(gm * ds / BIN); out = []; pen = 0.0; lo = 0
+    for t, p in TH:
+        wt = min(w, int(t * ds / BIN))
+        if wt > lo: out.append((wt, pen)); lo = wt
+        pen += p
+    out.append((w, pen))
+    return out
 def earth(h):
     ah = np.abs(h); c = np.minimum(ah, a.cap)
     return 5 * c + 1.5 * c * c + (5 + 3 * a.cap) * 3 * np.maximum(ah - a.cap, 0)
@@ -101,17 +123,22 @@ def evaluate(C, want_profile=False):
     cost = np.full(K, INF); cost[start] = 0
     keep = [] if want_profile else None
     for i in range(1, len(A)):
-        w = int(gmax[i-1] * ds / BIN)
-        cost = minimum_filter1d(cost, 2 * w + 1, mode='constant', cval=INF) + earth(E - g[i]) * ds
+        nxt = None
+        for w, pen in bands(gmax[i-1], ds):
+            c = minimum_filter1d(cost, 2 * w + 1, mode='constant', cval=INF) + pen * ds
+            nxt = c if nxt is None else np.minimum(nxt, c)
+        cost = nxt + earth(E - g[i]) * ds
         if keep is not None: keep.append(cost.copy())
     total = cost[end] + a.len * ds * (len(A) - 1) + cost_curve
     if not want_profile: return total
     # backtrack
     idx = [end]
     for i in range(len(A) - 2, 0, -1):
-        w = int(gmax[i] * ds / BIN); j = idx[-1]
+        bd = bands(gmax[i], ds); w = bd[-1][0]; j = idx[-1]
         lo_j, hi_j = max(0, j - w), min(K, j + w + 1)
-        idx.append(lo_j + int(np.argmin(keep[i-1][lo_j:hi_j])))
+        dj = np.abs(np.arange(lo_j, hi_j) - j); pen = np.full(len(dj), np.inf)
+        for wb, pb in reversed(bd): pen[dj <= wb] = pb * ds
+        idx.append(lo_j + int(np.argmin(keep[i-1][lo_j:hi_j] + pen)))
     idx.append(start); e = E[np.array(idx[::-1])]
     return total, A, ds, g, e, R, gmax
 
@@ -139,3 +166,5 @@ cut = np.sum(np.where(h < 0, earth(h), 0)) * ds; fill = np.sum(np.where(h > 0, e
 print(f'{a.out}: {len(A)*ds/1000:.2f} km, {g[0]:.0f} -> {g[-1]:.0f} m, max grade {np.abs(grade).max()*100:.2f}%, '
       f'min radius {R.min():.0f} m, curvature {np.degrees(np.abs(np.diff(np.unwrap(np.arctan2(np.diff(A[:,1]), np.diff(A[:,0])))))).sum():.0f} deg, '
       f'max cut {-h.min():.1f} m, max fill {h.max():.1f} m, earthwork ~{(cut+fill)/1000:,.0f}k m3 (cut {cut/1000:,.0f}k, fill {fill/1000:,.0f}k)')
+ag = np.abs(grade) * 100
+print('  grade bands (km): ' + ', '.join(f'{lo}-{hi}%: {np.sum((ag > lo) & (ag <= hi + 1e-6)) * ds / 1000:.1f}' for lo, hi in ((-1, 1), (1, 2), (2, 3), (3, 4.5))))

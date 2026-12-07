@@ -53,6 +53,36 @@ At 30 m: [upper Soldier Creek](terrain-survey/ninemile-zoom-soldier.jpg), [head 
 - So the drama comes from what we design at those spots, not from the ruling grade. At 3%, upper Soldier Creek would need real development, such as a loop or a spiral tunnel, where the 4% line just climbs the canyon.
 - The original concept had "the treacherous 4% grade up the gorge wall", so 4% also fits the story.
 
+## The located main line (2026-12-06)
+
+`terrain-survey/locate.py` located the whole main line in eight sections, split at the summits and canyon bottoms. Each section was seeded from the old 4% sketch, except H, which is the 3% approach already located. It follows the grade policy above: 4% is the limit, and grade has a running cost (+15 per metre above 2%, +40 more above 3%), so the line uses 4% only where that saves real construction. `terrain-survey/mainline.py` joins the sections and draws them.
+
+| File | What |
+|---|---|
+| [`mainline-located.jpg`](terrain-survey/mainline-located.jpg) | Whole line, coloured by grade |
+| [`mainline-profile.png`](terrain-survey/mainline-profile.png) | Profile, coloured by grade |
+| [`mainline-soldier.jpg`](terrain-survey/mainline-soldier.jpg), [`mainline-gate.jpg`](terrain-survey/mainline-gate.jpg) | The two climbs |
+| `terrain-survey/mainline.kml` | For Google Earth |
+
+| Sec | Section | km | Length | Elev | Max grade | km at ≤2% / 2–3% / 3–4% | Min radius | Curvature | Max cut / fill | Earthwork |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | Wellington - foot of Soldier Creek | 0.0 | 8.0 km | 1650 → 1715 m | 2.99% | 7.8 / 0.2 / 0.0 | 206 m | 60° | 5 / 2 m | 14k m³ |
+| B | Lower Soldier Creek | 8.0 | 12.1 km | 1715 → 1983 m | 4.00% | 6.6 / 5.0 / 0.6 | 88 m | 516° | 10 / 18 m | 170k m³ |
+| C | Upper Soldier Creek to the summit | 20.1 | 11.1 km | 1983 → 2276 m | 3.98% | 3.0 / 3.9 / 4.2 | 111 m | 458° | 15 / 16 m | 332k m³ |
+| D | Upper Nine Mile Canyon | 31.2 | 15.3 km | 2275 → 1924 m | 3.99% | 8.2 / 5.1 / 2.0 | 158 m | 549° | 6 / 7 m | 207k m³ |
+| E | Nine Mile Canyon to Gate Canyon Jct | 46.4 | 15.7 km | 1925 → 1751 m | 3.00% | 14.7 / 1.0 / 0.0 | 131 m | 682° | 3 / 2 m | 34k m³ |
+| F | Gate Canyon climb to the summit | 62.1 | 17.5 km | 1750 → 2168 m | 3.99% | 5.1 / 4.9 / 7.5 | 40 m | 2775° | 17 / 28 m | 1,412k m³ |
+| G | Gate Canyon summit to the basin | 79.6 | 21.8 km | 2167 → 1773 m | 3.99% | 9.0 / 11.4 / 1.5 | 109 m | 462° | 9 / 8 m | 286k m³ |
+| H | Approach to Myton | 101.5 | 17.9 km | 1774 → 1550 m | 3.99% | 13.0 / 4.5 / 0.5 | 192 m | 363° | 6 / 7 m | 130k m³ |
+| | **Whole line** | | **119.4 km** | 1650 → 1550 m | 4.00% | 67.3 / 36.0 / 16.1 | 40 m | 5865° | | 2,586k m³ |
+
+**What it shows**
+- **Only about 16 km of the 119 km is steeper than 3%.** That is mainly upper Soldier Creek (km 21–27) and Gate Canyon. More than half the line is at 2% or less.
+- **Soldier Creek reads like a real railroad.** The line follows the canyon up, with a horseshoe at km 18–19 to gain height, and runs at 4% only in the narrow upper canyon. Earthwork is modest.
+- **Gate Canyon is the problem, as expected.** Even the best run (seeded from the old 3% sketch, control points every 200 m, 70 m minimum radius) zig-zags up the canyon mouth (km 63–69). It has 40 m curves and 1.4 million m³ of earthwork, more than half the whole line's. The optimiser improves a line locally and cannot invent a loop, so this is where the **Bull Creek set-piece gets designed by hand**: a horseshoe up a side canyon, a loop, or a switchback.
+- **Two adverse humps** are worth a wider search: about 15 m just before the Soldier Creek summit (km 27–28), and about 50 m on the descent from Gate Canyon (km 84–86).
+- Station kilometres in the table below are still from the old sketch: add about 2.5 km after Gate Canyon.
+
 ## Stations and sidings (first cut)
 
 `terrain-survey/sidings.py` scans the 4% line for near-level stretches (at least 500 m at no more than about 1.2%) and names each after the nearest GNIS feature. Summit stations are added by hand: a real railroad would cut a level spot there for helpers to cut off and turn.
