@@ -9,6 +9,8 @@ node every --step metres with the alignment's heading and grade reproduces the c
   negative going uphill (Unity's x rotation tips the forward vector down).
 - Segments whose fill is over --trestle metres get the Bridge flag (2): the game's
   AutoTrestle builds a timber trestle under them. Bridges are all timber (author, 2026-12-06).
+- Fits the grade line to the game's own terrain where its tiles are fetched (the survey used
+  30 m data), and lifts it --lift m onto a roadbed.
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
 - Only writes track where the terrain tiles are fetched (--anywhere to override): the
   game crashed loading 117 km of track with no ground under most of it.
@@ -25,6 +27,7 @@ ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..'))
 ap.add_argument('--step', type=float, default=50, help='node spacing (m)')
 ap.add_argument('--trestle', type=float, default=10, help='fill height (m) above which a segment is a bridge')
 ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this stretch (km from Wellington)')
+ap.add_argument('--lift', type=float, default=0.6, help='roadbed: raise the rail this far above the surveyed grade line (m)')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -52,6 +55,19 @@ tiles = {(t['x'], t['y']) for t in json.load(open(os.path.join(a.root, 'Terrain'
 def on_terrain(px, pz, pad=100):   # the node and the ground around it are fetched
     return all((int((px + dx) // 500), int((pz + dz) // 500)) in tiles for dx in (-pad, pad) for dz in (-pad, pad))
 ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
+# The survey's ground is 30 m Copernicus; the game's is finer lidar, a few metres different.
+# Shift the grade line by the smoothed difference (over about 300 m, so the grade stays even)
+# where the game's tiles exist, then lift it onto a roadbed.
+import sys; sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
+from scipy.ndimage import gaussian_filter1d
+T = rt.Terrain(os.path.join(a.root, 'Terrain'))
+dg = np.array([T.height(X[j], Z[j]) - G[j] if on_terrain(X[j], Z[j], 0) else np.nan for j in range(len(q))])
+have = ~np.isnan(dg)
+if have.any():
+    dg = np.interp(np.arange(len(q)), np.flatnonzero(have), dg[have])
+    E = E + gaussian_filter1d(dg, 300 / a.step / 2, mode='nearest'); G = G + dg
+E = E + a.lift
+pitch = -np.degrees(np.arctan(np.gradient(E, q)))
 ids = []
 for j in range(len(q)):
     nid = f'N-ml{j:05d}'; ids.append(nid)
@@ -69,4 +85,5 @@ for j in range(len(q) - 1):
 M.setdefault('narrowGauge', {})['default'] = '3ft'
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 nseg = int(np.sum(ok[:-1] & ok[1:]))
+if have.any(): d = (E - G)[have]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')
 print(f'{mp}: {ok.sum()} nodes, {nseg} segments ({nseg * a.step / 1000:.1f} km of {(q[-1] - q[0]) / 1000:.1f} km on fetched terrain), {nb} bridge segments')
