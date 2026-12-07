@@ -10,8 +10,8 @@ seams):
 - north-facing = how much the slope faces north, times its steepness
 
 and from those a moisture score. Bare and Dirt cells (and Grass, Shrub) are then re-drawn:
-Shrub with a probability rising with moisture, Grass on the wetter floors, Trees (the
-beech-cottonwoods) in the deepest, widest draws. Open dry ground is left as it was. Water,
+Shrub with a probability rising with moisture, Grass on the wetter floors, and optionally
+Trees (the beech-cottonwoods) in the deepest, widest draws (--trees; off by default). Open dry ground is left as it was. Water,
 Crops and Built are never touched.
 
 Reads land cover from a snapshot made on the first run (--base, a copy of the tiles' land cover
@@ -35,7 +35,7 @@ ap.add_argument('--hollow', type=float, default=1.5, help='hollowness (m) for fu
 ap.add_argument('--north', type=float, default=0.5, help='weight of north-facing slopes')
 ap.add_argument('--shrub', type=float, default=0.85, help='shrub chance at full moisture')
 ap.add_argument('--grass', type=float, default=0.25, help='grass chance at full moisture')
-ap.add_argument('--trees', type=float, default=7.0, help='hollowness (m) at 3x --scale where trees grow')
+ap.add_argument('--trees', type=float, default=1e9, help='hollowness (m) at 3x --scale where trees grow (default: none; the stock trees read as forest, author 2026-12-06; 7 = biggest draws)')
 a = ap.parse_args()
 
 if not os.path.isdir(a.base):

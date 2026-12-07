@@ -34,7 +34,7 @@ namespace UintahAndWestern
         {
             public int[] SliceMap = { 6, 1, 4, 3, 4, 5, 6, 6 };
             public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
-            public List<DetailRule> Trees;          // null = no trees on our map; rules as for ground cover (scale ignored)
+            public List<DetailRule> Trees;          // null = no trees on our map; rules as for ground cover ("scale" = height, "width" = width)
             public List<DetailRule> Details;        // null = keep all ground cover unchanged
             public bool StockVegetation;            // "vegetation": "stock" turns off all vegetation changes
         }
@@ -44,6 +44,7 @@ namespace UintahAndWestern
             public string Match;                    // substring of the prefab name
             public Color? Tint;                     // multiplies the material base colour
             public float Scale = 1f;                // multiplies min/max width and height
+            public float? Width;                    // trees: width multiplier (default: Scale)
             public int? Band;                       // altitude band (1-6) to use on our map instead of the plant's own
         }
 
@@ -93,6 +94,7 @@ namespace UintahAndWestern
                 Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
                 Scale = (float?)d["scale"] ?? 1f,
                 Band = (int?)d["band"],
+                Width = (float?)d["width"],
             }).ToList();
 
         private static Color ToColor(JToken t)
@@ -381,13 +383,43 @@ namespace UintahAndWestern
     {
         private static int _logged;
 
+        // Arrays already resized: the game may hand the same array over more than once.
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<TreeInstance[], object> _sized =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<TreeInstance[], object>();
+
         private static void Prefix(MapTerrain __instance)
         {
+            if (Desert.Active) SizeTrees(__instance);
             if (!Desert.Active || _logged >= 200) return;
             _logged++;
             var trees = Traverse.Create(__instance).Field("TreeInstances").GetValue<TreeInstance[]>();
             var details = Traverse.Create(__instance).Field("DetailSource").GetValue();
             Loader.Log($"Tile {__instance.TilePosition}: {trees?.Length ?? -1} trees planted, ground cover {(details != null ? "generated" : "none")}");
+        }
+
+        /// <summary>Tree rules' "scale" (height) and "width" applied to the planted instances.</summary>
+        private static void SizeTrees(MapTerrain tile)
+        {
+            try
+            {
+                var cfg = Desert.Settings;
+                if (cfg.Trees == null || cfg.StockVegetation) return;
+                var trees = Traverse.Create(tile).Field("TreeInstances").GetValue<TreeInstance[]>();
+                if (trees == null || trees.Length == 0 || _sized.TryGetValue(trees, out _)) return;
+                _sized.Add(trees, null);
+                var protos = tile.GetComponent<Terrain>()?.terrainData?.treePrototypes;
+                if (protos == null) return;
+                var rules = protos.Select(p => Desert.RuleFor(p.prefab, cfg.Trees)).ToArray();
+                for (int i = 0; i < trees.Length; i++)
+                {
+                    int k = trees[i].prototypeIndex;
+                    var r = k >= 0 && k < rules.Length ? rules[k] : null;
+                    if (r == null || (r.Scale == 1f && r.Width == null)) continue;
+                    trees[i].heightScale *= r.Scale;
+                    trees[i].widthScale *= r.Width ?? r.Scale;
+                }
+            }
+            catch (Exception ex) { Loader.LogError("Tree sizing failed: " + ex.Message); }
         }
     }
 }
