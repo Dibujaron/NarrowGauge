@@ -45,7 +45,7 @@
     },
     "trees": [
         {
-            "match": "Poplar",
+            "match": "beech_tree",
             "band": 4
         }
     ],
@@ -96,7 +96,7 @@
             "scale": 0.8
         }
     ],
-    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Poplars stand in for Fremont cottonwoods along the Duchesne: they grow on Trees land cover, which survives along the river (29% of the ground within 30 m). 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude).",
+    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Beeches stand in for Fremont cottonwoods along the Duchesne (broad, spreading crowns; the game's poplars are columnar and read as pines, author 2026-12-06). They grow on Trees land cover, which desertify.py keeps only in valley bottoms. 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude).",
     "vegetation": "custom",
     "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only."
 }
