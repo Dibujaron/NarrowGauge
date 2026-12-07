@@ -40,7 +40,7 @@ Across the basin the two lines are nearly the same: this part of the route only 
 
 ## Open questions
 
-- 3% or 4% approach (they share the same tangent into town, so the yard doesn't depend on it).
+- ~~3% or 4% approach~~: **the 3% line** (author, 2026-12-06). It costs barely more than the 4% one, so the builders would have taken it (see the grade policy in [`../nine-mile-route.md`](../nine-mile-route.md)).
 - Run `locate.py` over the whole main line and the branches. It is local (pattern search), so in the canyons it needs a sensible starting line, such as the historic road.
 - Timber branch: left off this plan.
 - Track centres are 4.5 m (standard gauge, for now); tighten for 3 ft when the base mod exists.
