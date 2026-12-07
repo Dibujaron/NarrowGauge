@@ -25,7 +25,7 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 | [`lore/`](lore/README.md) | Premise, route, basin lines, naming, history, terrain survey |
 | [`lore/terrain-survey/`](lore/terrain-survey/) | Survey scripts, maps, and KML for Google Earth (`system.kml` = whole system) |
 | `Info.json` | Mod manifest. The base-mod dependency is left out until `dibujaron/narrow-gauge` exists, so the test map loads now. |
-| `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. |
+| `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. |
 | `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored for now; they can be fetched again from Mapterhorn. |
 
 ## Before release
