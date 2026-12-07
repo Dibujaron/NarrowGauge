@@ -16,7 +16,7 @@ namespace NarrowGaugeKitbash
         private static readonly HashSet<string> Tenders = new HashSet<string>
         {
             "dibujaron/lt-262-gn16", "dibujaron/lt-260-gn24", "dibujaron/lt-460-an17",
-            "dibujaron/lt-280-cn25", "dibujaron/lt-282-kn35",
+            "dibujaron/lt-280-cn25", "dibujaron/lt-282-kn35", "dibujaron/lt-462-pn18", "dibujaron/lt-2442-ln27",
         };
 
         private static bool IsTarget(string id) =>

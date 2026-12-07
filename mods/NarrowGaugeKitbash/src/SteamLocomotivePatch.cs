@@ -1,18 +1,28 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using Model;
+using Model.Definition.Data;
+using UnityEngine;
 
 namespace NarrowGaugeKitbash
 {
     /// After a kitbash loco's model is instantiated, narrow its driver wheelsets and build the outside frame.
     /// The kitbash locos are variants of stock ones, defined in Scripts/Data.rl; stock locos are left alone.
+    ///
+    /// Articulated locos (L-27): ArticulatedSteamLocomotive.DidLoadModels resolves the engine-set bodies, then
+    /// calls this method, so they are available here. Each engine set is its own child of the model root (not
+    /// under BodyTransform), so each is narrowed separately in its own space, with its own frame.
     [HarmonyPatch(typeof(SteamLocomotive), "DidLoadModels")]
     internal static class SteamLocomotivePatch
     {
         internal const string An17 = "dibujaron/ls-440-an17";
 
         private static readonly string[] Targets =
-            { "dibujaron/ls-262-gn16", "dibujaron/ls-260-gn24", An17, "dibujaron/ls-280-cn25", "dibujaron/ls-282-kn35" };
+        {
+            "dibujaron/ls-262-gn16", "dibujaron/ls-260-gn24", An17, "dibujaron/ls-280-cn25", "dibujaron/ls-282-kn35",
+            "dibujaron/ls-462-pn18", "dibujaron/ls-2442-ln27",
+        };
 
         private static void Postfix(SteamLocomotive __instance)
         {
@@ -20,20 +30,35 @@ namespace NarrowGaugeKitbash
             {
                 string id = __instance.DefinitionInfo.Identifier ?? "";
                 if (Array.IndexOf(Targets, id) < 0) return;
-                if (!(__instance.Definition is Model.Definition.Data.SteamLocomotiveDefinition def)) return;
-                float dia = def.Wheelsets[def.MainDriverIndex].Diameter;
-                var others = new System.Collections.Generic.List<float>();
-                for (int i = 0; i < def.Wheelsets.Count; i++)
-                    if (i != def.MainDriverIndex) others.Add(def.Wheelsets[i].Diameter);
+                if (!(__instance.Definition is SteamLocomotiveDefinition def)) return;
                 // The T-17 reads as too long in the wheelbase for narrow gauge; as a 4-4-0 it looks right.
                 // Its definition declares two drivers (Data.rl); the model still has three, and the front one is hidden.
                 bool dropFrontDriver = id == An17;
-                WheelsetNarrower.Apply(__instance.BodyTransform, id, dia, others.ToArray(), dropFrontDriver);
+                Narrow(__instance.BodyTransform, id, def.Wheelsets, def.MainDriverIndex, dropFrontDriver);
+
+                if (__instance is ArticulatedSteamLocomotive art && def is ArticulatedSteamLocomotiveDefinition adef)
+                {
+                    foreach (SteamEngineSetDefinition set in adef.EngineSets)
+                    {
+                        Transform setBody = art.GetEngineSetBody(set.Identifier);
+                        if (setBody == null) { Loader.LogError($"{id}: engine set '{set.Identifier}' has no body; not narrowed"); continue; }
+                        Narrow(setBody, id + "#" + set.Identifier, set.Wheelsets, set.DriverWheelsetIndex, false);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 Loader.LogError($"Narrowing failed: {ex}");
             }
+        }
+
+        private static void Narrow(Transform body, string label, List<WheelsetDefinition> wheelsets, int driverIndex, bool dropFrontDriver)
+        {
+            float dia = wheelsets[driverIndex].Diameter;
+            var others = new List<float>();
+            for (int i = 0; i < wheelsets.Count; i++)
+                if (i != driverIndex) others.Add(wheelsets[i].Diameter);
+            WheelsetNarrower.Apply(body, label, dia, others.ToArray(), dropFrontDriver);
         }
     }
 }

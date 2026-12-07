@@ -29,6 +29,14 @@ namespace NarrowGaugeKitbash
                         modContext.Log.Error(ex, $"Failed to apply {type.Name}");
                     }
                 }
+                try
+                {
+                    GaugeRegistration.Register();
+                }
+                catch (Exception ex)
+                {
+                    modContext.Log.Error(ex, "Failed to register car gauges with dibujaron/narrow-gauge");
+                }
                 Log("Loaded");
             }
             catch (Exception ex)

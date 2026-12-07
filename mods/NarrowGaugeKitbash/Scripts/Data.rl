@@ -109,6 +109,8 @@ func modifyDefinitions(definitions) {
     narrowCar(definitions, "rr/gs-gondola06", "dibujaron/gs-gondola06-n3")
     narrowCar(definitions, "rr/xm-boxcar05", "dibujaron/xm-boxcar05-n3")
     narrowCar(definitions, "rr/xm-sou-class-su-36ft", "dibujaron/xm-sou-class-su-36ft-n3")
+    // Skeleton log car (40 ft, just over the cutoff): log industries on a 3 ft map need one to order.
+    narrowCar(definitions, "rr/fl-skeleton01", "dibujaron/fl-skeleton01-n3")
     narrowCar(definitions, "rr/ne-caboose01", "dibujaron/ne-caboose01-n3")
     narrowCar(definitions, "rr/ne-caboose03", "dibujaron/ne-caboose03-n3")
 
@@ -117,6 +119,8 @@ func modifyDefinitions(definitions) {
     tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "An-17 Tender", "Tender for the An-17, 3 ft gauge")
     tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25 Tender", "Tender for the Cn-25, 3 ft gauge")
     tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35 Tender", "Tender for the Kn-35, 3 ft gauge")
+    tender(definitions, "rr/lt-462-p18", "dibujaron/lt-462-pn18", "Pn-18 Tender", "Tender for the Pn-18, 3 ft gauge")
+    tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27 Tender", "Tender for the Ln-27, 3 ft gauge")
 
     definitions.modifyAs("rr/ls-262-g16", "dibujaron/ls-262-gn16", (item) => {
         named(item, "Gn-16 Prairie", "2-6-2 Steam Locomotive, 3 ft gauge (kitbashed G-16)")
@@ -146,5 +150,17 @@ func modifyDefinitions(definitions) {
     definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35", (item) => {
         named(item, "Kn-35 Logging Mikado", "2-8-2 Steam Locomotive, 3 ft gauge (kitbashed K-35)")
         retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35"]])
+    })
+    definitions.modifyAs("rr/ls-462-p18", "dibujaron/ls-462-pn18", (item) => {
+        named(item, "Pn-18 Pacific", "4-6-2 Steam Locomotive, 3 ft gauge (kitbashed P-18)")
+        // The P-18's JSON uses the legacy tenderIdentifier field, but the game migrates it into the tenders
+        // map on load, before this script runs, so retender works as for the others.
+        retender(item, [["rr/lt-462-p18", "dibujaron/lt-462-pn18"]])
+    })
+    // Articulated (2-4-4-2 Mallet): NarrowGaugeKitbash.dll narrows the rear engine (main body) and the front
+    // engine set ("front") separately. The stock L-27 takes most stock tenders; keep the ones we have 3 ft versions of.
+    definitions.modifyAs("rr/ls-2442-l27", "dibujaron/ls-2442-ln27", (item) => {
+        named(item, "Ln-27 Mallet", "2-4-4-2 Articulated Steam Locomotive, 3 ft gauge (kitbashed L-27)")
+        retender(item, [["rr/lt-2442-l27", "dibujaron/lt-2442-ln27"], ["rr/lt-280-c25", "dibujaron/lt-280-cn25"], ["rr/lt-282-k35", "dibujaron/lt-282-kn35"], ["rr/lt-462-p18", "dibujaron/lt-462-pn18"], ["rr/lt-460-t17", "dibujaron/lt-460-an17"]])
     })
 }

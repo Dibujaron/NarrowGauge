@@ -33,6 +33,8 @@ namespace NarrowGaugeKitbash
                 }
             }
 
+            SharePaint(wheels);
+
             // Cranks: children of each wheelset's LOD0 transform, so they rotate with the wheel.
             foreach (var (mf, res) in wheels)
             {
@@ -104,6 +106,43 @@ namespace NarrowGaugeKitbash
             Attach(body, frame.ToMesh("NarrowGauge_OutsideFrame"), wheels[0].mf, r0);
 
             Loader.Log($"Built outside frame: {axles.Count} axles, z [{zMin:F2},{zMax:F2}], axle y {y:F2}, frame |x| [{frameIn:F3},{frameOut:F3}]");
+        }
+
+        /// Each wheel samples its paint colour from its own mesh (counterweight, else crank pin). A main driver
+        /// modelled differently can land on another part of the texture (P-18: its pin maps to a near-black
+        /// texel), so its cranks come out a different shade. When most drivers agree on a paint sample (same
+        /// material, same UV), the rest take it too.
+        private static void SharePaint(List<(MeshFilter mf, NarrowResult res)> wheels)
+        {
+            if (wheels.Count < 3) return;
+            Material PaintMat((MeshFilter mf, NarrowResult res) w)
+            {
+                var r = w.mf.GetComponent<MeshRenderer>();
+                if (r == null) return null;
+                Material[] m = r.sharedMaterials;
+                return m.Length == 0 ? null : m[Mathf.Clamp(w.res.PaintSub, 0, m.Length - 1)];
+            }
+            bool Same((MeshFilter mf, NarrowResult res) a, (MeshFilter mf, NarrowResult res) b) =>
+                PaintMat(a) == PaintMat(b) && (a.res.PaintUV - b.res.PaintUV).sqrMagnitude < 1e-8f;
+
+            foreach (var donor in wheels)
+            {
+                int agree = 0;
+                foreach (var w in wheels) if (Same(donor, w)) agree++;
+                if (agree * 2 <= wheels.Count) continue;
+                Material mat = PaintMat(donor);
+                foreach (var w in wheels)
+                {
+                    if (Same(donor, w)) continue;
+                    var r = w.mf.GetComponent<MeshRenderer>();
+                    int sub = r == null ? -1 : System.Array.IndexOf(r.sharedMaterials, mat);
+                    if (sub < 0) continue;
+                    Loader.Log($"  {w.mf.sharedMesh.name}: paint sample taken from {donor.mf.sharedMesh.name} ({agree} of {wheels.Count} drivers agree)");
+                    w.res.PaintUV = donor.res.PaintUV;
+                    w.res.PaintSub = sub;
+                }
+                return;
+            }
         }
 
         private static void AddCylinder(PartBuilder pb, float side, float absX0, float absX1, float y, float z, float radius, int sub)

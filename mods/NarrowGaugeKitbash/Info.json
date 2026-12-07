@@ -3,18 +3,21 @@
     "version": "0.1.0",
     "name": "Narrow Gauge Kitbash",
     "author": "dibujaron",
-    "description": "Base-game steam locos rebuilt for 3 ft gauge, outside-frame style, as new locos alongside the stock ones: Gn-16, Gn-24, An-17 (the T-17 as a 4-4-0), Cn-25 and Kn-35. Built at load time from the stock models; no game assets are redistributed.",
+    "description": "Base-game steam locos rebuilt for 3 ft gauge, outside-frame style, as new locos alongside the stock ones: Gn-16, Gn-24, An-17 (the T-17 as a 4-4-0), Cn-25, Kn-35, Pn-18 and the Ln-27 Mallet. Built at load time from the stock models; no game assets are redistributed.",
     "assemblies": [
         "NarrowGaugeKitbash.dll"
     ],
     "dependencies": {
         "required": [
             "rr/game >=0.6.3",
+            "dibujaron/narrow-gauge >=0.4.0",
             "rr/ls-262-g16",
             "rr/ls-260-g24",
             "rr/ls-460-t17",
             "rr/ls-280-c25",
             "rr/ls-282-k35",
+            "rr/ls-462-p18",
+            "rr/ls-2442-l27",
             "rr/hma-hopper-u18",
             "rr/hm-hopper02",
             "rr/hmr-hopper03",
@@ -25,6 +28,7 @@
             "rr/gs-gondola06",
             "rr/xm-boxcar05",
             "rr/xm-sou-class-su-36ft",
+            "rr/fl-skeleton01",
             "rr/ne-caboose01",
             "rr/ne-caboose03",
             "rr/pb-pullman-lw-wood-19xx"

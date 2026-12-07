@@ -27,7 +27,9 @@ namespace NarrowGaugeKitbash
         private const float SlabSlackOut = 0.03f;   // hub bosses sit slightly proud of the tyre
         private const float Blend = 0.05f;          // stretch zone for welded pieces beyond the slab
 
-        private static readonly Dictionary<Mesh, NarrowResult> Cache = new Dictionary<Mesh, NarrowResult>();
+        // Keyed by mesh and body: an articulated loco's engines can share a driver mesh
+        // while sitting differently in their own bodies (body "body" vs engine set "front").
+        private static readonly Dictionary<(Mesh, string), NarrowResult> Cache = new Dictionary<(Mesh, string), NarrowResult>();
 
         /// Narrows driver wheelsets (with generated outside frame and cranks) and other wheelsets
         /// (pony/trailing trucks: wheels only).
@@ -48,12 +50,13 @@ namespace NarrowGaugeKitbash
                 if (!isDriver && dia == 0f) continue;
                 // Other meshes turning with this wheelset (G-16: wheel centres and counterweights are separate).
                 List<MeshFilter> parts = FindCompanions(body, mf, dia, all);
-                if (!Cache.TryGetValue(src, out NarrowResult res))
+                var key = (src, body.name);
+                if (!Cache.TryGetValue(key, out NarrowResult res))
                 {
                     var input = new List<(Mesh, Matrix4x4)> { (src, BodyFromMesh(body, mf)) };
                     foreach (MeshFilter c in parts) input.Add((c.sharedMesh, BodyFromMesh(body, c)));
                     res = Narrow(input);
-                    Cache[src] = res;
+                    Cache[key] = res;
                 }
                 if (res == null) continue;
                 mf.sharedMesh = res.Mesh;
