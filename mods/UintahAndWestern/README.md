@@ -30,6 +30,8 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 
 ## Field notes: first ride over the full line (author, 2026-12-06)
 
+**Where we stopped (2026-12-06, late):** relocation runs for the climb at curvature 5 m3/deg, rmin 75 m, `--cut-cap 1e9`: `lore/terrain-survey/mainline/F-r1.json` (F, hand PIs slid) and `F-r2.json` (F, B-spline every 200 m) are done; `G-r1.json` (G, B-spline) was still running. Next: compare them (deepest cut, tallest trestle under 45 m, earthwork, curvature), render on the terrain map, author picks, then splice, add tunnels and extended trestle ends, rerun `mainline_to_map.py` and `roadbed.py`.
+
 Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 2026-12-06; before that the suffix was the 50 m index, so `01508` = km 75.4). Click a node in the editor to name a spot.
 
 - [ ] **Old node `01438` (km 71.9): cuts "too tryhard".** Cause found: sections F and G were located with curvature priced at 300 and 1,000 m3 per degree, and cuts over 15 m got the linear cost meant for trestles. Relocating F and G at 5 m3 per degree, rmin 75 m, `--cut-cap 1e9` (2026-12-06).

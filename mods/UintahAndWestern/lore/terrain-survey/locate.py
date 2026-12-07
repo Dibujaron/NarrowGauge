@@ -10,7 +10,7 @@ the ruling grade, so it zig-zagged at every bench. Here:
   programming over elevation (0.1 m bins): grade between samples is limited to the
   ruling grade minus curve compensation (--comp % per degree of curve, D = 1746.4 / R m).
 * Cost (m3-equivalent per metre of line): earthwork b|h| + 1.5 h^2 (5 m roadbed, 1.5:1
-  slopes), growing only linearly past --cap m (trestle or tunnel instead); + --len per
+  slopes), growing only linearly past --cap m (trestle or tunnel instead; --cut-cap for cuts); + --len per
   metre of line; + --curv per degree of curvature; radius under --rmin is heavily
   penalised.
 * Grade is not free (--gpen): extra cost per metre of line on grade steeper than each
@@ -43,6 +43,7 @@ ap.add_argument('--pis', action='store_true', help='--init is a hand.py alignmen
 ap.add_argument('--clear', type=float, default=20, help='--pis: min distance (m) between parts of the line more than 300 m apart along it (no knots)')
 ap.add_argument('--fixed', action='store_true', help='take the --init alignment exactly as given (hand.py); fit the grade line only')
 ap.add_argument('--start-z', type=float, help='rail elevation at the start (default: ground)')
+ap.add_argument('--cut-cap', type=float, help='as --cap but for cuts (default: --cap). Nothing replaces a deep cut but a tunnel, so 1e9 keeps cuts quadratic at any depth (2026-12-06: 40 m cuts read as "tryhard")')
 ap.add_argument('--rpen', type=float, default=1e5, help='penalty weight on radius under --rmin (1e8 = practically hard)')
 a = ap.parse_args()
 
@@ -120,8 +121,9 @@ def bands(gm, ds):
     out.append((w, pen))
     return out
 def earth(h):
-    ah = np.abs(h); c = np.minimum(ah, a.cap)
-    return 5 * c + 1.5 * c * c + (5 + 3 * a.cap) * 3 * np.maximum(ah - a.cap, 0)
+    cap = np.where(h < 0, a.cut_cap if a.cut_cap is not None else a.cap, a.cap)
+    ah = np.abs(h); c = np.minimum(ah, cap)
+    return 5 * c + 1.5 * c * c + (5 + 3 * cap) * 3 * np.maximum(ah - cap, 0)
 
 def evaluate(C, want_profile=False):
     A, ds = alignment(C)
