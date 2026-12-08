@@ -12181,7 +12181,7 @@
  ],
  "features": [
   {
-   "name": "Lake Fork Jct (wye to add)",
+   "name": "Lake Fork Jct",
    "x": 21.5,
    "z": 1251.6,
    "bearing": 36.0,
@@ -12291,6 +12291,14 @@
    "bearing": -159.0,
    "w": 50,
    "l": 14
+  },
+  {
+   "name": "River Jct (wye to add)",
+   "x": -511.0,
+   "z": -1357.0,
+   "bearing": 21.0,
+   "w": 0,
+   "l": 0
   },
   {
    "name": "North yard limit",

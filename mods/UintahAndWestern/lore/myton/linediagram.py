@@ -17,8 +17,9 @@ def bldg(x, y, w, h, t, fc='#f2e2b0', ec='k', **k):
 PUR, ORG = '#7a3db8', '#d07000'
 # main line: south (Wellington) at left, north (the Bridge) at right
 L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, "< Main line to Wellington (MP 0)", color=RED, fontweight='bold')
-# River Branch: leaves the south throat on the west side and runs off the bottom of the sheet
-L([(14, 0), (17, -1.0), (17, -4.5)], BLUE, 2.5)
+# River Branch: leaves the south throat on the west side at River Jct, with a wye, and runs off the bottom of the sheet
+L([(14, 0), (17, -1.0), (17, -4.5)], BLUE, 2.5); L([(20, 0), (17, -1.0)], BLUE, 2.5)
+lab(17, 0.3, 'River Jct (wye)', fs=9, fontweight='bold', ha='center', va='bottom', color=BLUE)
 lab(17.4, -4.3, 'River Branch v\nto Theodore, Tabiona, Hanna', color=BLUE, fontweight='bold', va='bottom')
 # passing / arrival-departure track
 L([(21, 0), (24, -0.5), (64, -0.5), (67, 0)], RED, 2)
@@ -62,15 +63,14 @@ L([(71, 0), (72.5, -0.5), (80.5, -0.5), (82, 0)], RED, 2); lab(76.5, -0.45, 'Sta
 bldg(74, -1.3, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
 ax.add_patch(plt.Rectangle((70, -3.6), 18, 2.0, fc='none', ec='0.4', ls='--', hatch='..', lw=0.8))
 lab(79, -2.6, 'town of Myton', fs=10, style='italic', color='0.3', ha='center', va='center')
-# the Bridge, then one line north; Lake Fork Jct with its wye
+# the Bridge, then one line north; Lake Fork Jct
 ax.add_patch(plt.Rectangle((89, -0.45), 4, 0.9, fc='#9cc3ff', ec='none')); L([(89, 0), (93, 0)], RED, 6)
 lab(91, -0.6, 'THE BRIDGE\nDuchesne River', ha='center', va='top', fs=8, fontweight='bold', color='#2a6fdb')
 L([(93, 0), (112, 0)], RED, 3.5)
-L([(100, 0), (104, -1.6), (110, -1.6)], BLUE, 2.5); L([(106, 0), (104.5, -1.4)], BLUE, 1.6, '--')
+L([(100, 0), (104, -1.6), (110, -1.6)], BLUE, 2.5)
 lab(100, -0.35, 'Lake Fork Jct', fs=9, fontweight='bold', ha='right', va='top')
-lab(105.5, -0.55, 'wye leg', fs=7.5, color=BLUE, ha='left')
 lab(108, 0.35, 'Vernal Subdivision >  Roosevelt, Fort Duchesne, Vernal, Dyer', color=RED, fontweight='bold', va='bottom', ha='center', fs=8.5)
-lab(110.3, -1.6, 'Mountain Home\nline >', color=BLUE, fontweight='bold', va='center')
+lab(110.3, -1.6, 'Mountain Home\nBranch >', color=BLUE, fontweight='bold', va='center')
 lab(1, 4.3, "MYTON, MP 117: terminal schematic", fs=15, fontweight='bold')
 lab(1, 3.75, 'South (Wellington) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
              'Not to scale: see plan-yard.jpg for the surveyed layout. House track double-ended; the industry spur (flour mill, stockyard) is worked off the yard lead.', fs=9, color='0.3', va='top')

@@ -43,7 +43,7 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 
 Draft, 2026-12-07. Called the **Mountain Home Branch**, not the timber branch: it is a real line serving the Lake Fork farm towns as well as the woods (author).
 
-- **Junction.** The line leaves the **Vernal Subdivision at Lake Fork Jct**, a few hundred metres north of the Myton bridge (author: no three-way split at the bridge). A **wye** there lets Mountain Home – Vernal trains run through without reversing in Myton, and turns engines. It then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Myton plan](myton/README.md).
+- **Junction.** The line leaves the **Vernal Subdivision at Lake Fork Jct**, a few hundred metres north of the Myton bridge (author: no three-way split at the bridge). A plain junction, no wye (author, 2026-12-07): Mountain Home trains run the 2 km into Myton, where everything is sorted; there is little traffic that would go straight on to Vernal without passing through Myton. The line then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Myton plan](myton/README.md).
 - **The line.** Up the Lake Fork farm country past Upalco and Altamont, to **Mountain Home** at the foot of the climb, then on up to Moon Lake. Real GNIS names along the way worth keeping: **Upalco**, **Bluebell**, **Altamont**, **Boneta**, **Talmage**, **Mountain Home**.
 - **Mountain Home is the line's base, and the road's third hub** after Myton and Vernal: the **sawmill**, an engine house and a small yard. **Logs** come down to it from logging spurs in the forest above (steep, temporary, Shay country, which suits the base game's logging engines). **Lumber, ties and mine timbers** go out down the branch. Keeping the mill here takes traffic away from Myton rather than adding to it.
 - **Why ~1906–10.** The 1905 opening of the reservation **(real)** put thousands of homesteaders into a nearly treeless basin, and they all needed lumber. In the progression it is a post-1905 milestone, like the farm branches.
@@ -52,6 +52,7 @@ Draft, 2026-12-07. Called the **Mountain Home Branch**, not the timber branch: i
 
 Draft, 2026-12-07. The old Theodore branch, carried on up the Duchesne River to Tabiona and Hanna (author).
 
+- **Junction: River Jct, with a wye** (author, 2026-12-07), about 1.5 km south of Myton station at the south end of the yard. The branch turnout as sketched faces Wellington, so the wye's second leg is the one into the yard. Day to day, branch trains run into Myton yard and their cars go on in main-line trains; the wye also lets a Hanna lumber train or a through stock train head straight for Wellington, and turns branch engines without a trip to the turntable.
 - **The line.** It leaves the south end of Myton and follows the Duchesne River upstream the whole way: Bridgeland, **Theodore** (the real Duchesne; county seat from 1914, **real**), then up the river past Utahn and the mouth of Rock Creek to **Tabiona** and **Hanna**. It never leaves the river, so it never needs more than about 1.3% (rough least-cost path on the 30 m model, 2026-12-07: Duchesne 1,682 m to Hanna 2,062 m in about 45 km).
 - **Its character:** the easy line. Flat, short-radius river curves, mixed trains. It makes a good **first branch** for a player: farm traffic and the county seat at Theodore, then timber at the top.
 - **Hanna sawmill.** Hanna is the railhead nearest the timber in the hills around the upper Duchesne, so its sawmill takes logs from spurs above the town and ships lumber down the river. It is the road's second mill, smaller than Mountain Home's. Tabiona is the bigger farm town just below it.
@@ -89,7 +90,7 @@ Kilometres from Myton, by Roosevelt (author, 2026-12-07). Past Fort Duchesne the
 | km | Elev | Site | Role |
 |---|---|---|---|
 | 0 | 1,549 m | **Myton** | Hub |
-| 0.3 | 1,549 m | **Lake Fork Jct** | Junction and wye: the Mountain Home Branch |
+| 0.3 | 1,549 m | **Lake Fork Jct** | Junction: the Mountain Home Branch |
 | 8 | ~1,545 m | | Passing siding |
 | 15 | 1,555 m | **Roosevelt** | Station, passing siding, freight house; farm town |
 | 19 | ~1,530 m | Ballard | Siding |
@@ -116,7 +117,7 @@ Kilometres from Myton (Lake Fork Jct is at about km 0.3).
 
 | km | Elev | Site | Role |
 |---|---|---|---|
-| 0.3 | 1,549 m | **Lake Fork Jct** | Junction with the Vernal Subdivision; wye |
+| 0.3 | 1,549 m | **Lake Fork Jct** | Junction with the Vernal Subdivision |
 | 2–6 | | Flattop Butte | Climb onto the bench, 2–3% |
 | 9 | 1,663 m | Ioka | Passing siding |
 | 17.6 | 1,754 m | **Upalco** | Station, passing siding |
@@ -174,7 +175,7 @@ Kilometres from Myton. Above Theodore the positions come from a rough least-cost
 - [x] First-cut stations and sidings for the Vernal Subdivision and the Mountain Home Branch (above).
 - [x] First-cut stations and sidings for the River Branch.
 - [x] Roosevelt on the Vernal Subdivision; no Whiterocks branch (author, 2026-12-07).
-- [ ] Fit the wye at Lake Fork Jct in the Myton plan.
+- [ ] Fit the wye at River Jct (south end of Myton yard) in the Myton plan.
 - [ ] A closer look at the Uinta front climb (Vernal-line km ~87–103): where the switchbacks or loops go, and whether the 30 m data shows a better line up Dry Fork or Brush Creek.
 - [x] The Mountain Home Branch is in, with its mill at Mountain Home (author, 2026-12-07).
 - [ ] Industries: the mine and concentrator at Dyer, the Wellington smelter and transload dock, coal docks, stock pens, grain elevators.

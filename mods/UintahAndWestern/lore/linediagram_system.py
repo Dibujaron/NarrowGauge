@@ -78,10 +78,10 @@ for name, L, stops, y, style in BRANCHES:
     ax.text(xs + L * scale + 1.2, y, f'{name}, {L} km', fontsize=9, color=col, va='center', fontweight='bold')
     for km, sn, kind in stops:
         stn(ax, xs + km * scale, y, sn, kind, col, above=(y >= 0), fs=7.5, note=BRANCH_NOTES.get(sn))
-# Lake Fork Jct and its wye leg
-ax.plot([X0 + 4.2, X0 + 3.6], [0, -1.0], color=BLUE, lw=1.2, ls='--')
-ax.text(X0 + 4.4, -0.45, 'Lake Fork Jct\n(wye)', fontsize=7.5, color=BLUE, fontweight='bold', va='center')
-ax.text(113.8, -1.9, 'south end\nof yard', fontsize=6.5, color=BLUE, style='italic', ha='right')
+# Lake Fork Jct (plain); River Jct with its wye leg back toward Wellington
+ax.plot([113.6, 115.6], [0, -0.75], color=BLUE, lw=1.6)
+ax.text(X0 + 4.4, -0.45, 'Lake Fork Jct', fontsize=7.5, color=BLUE, fontweight='bold', va='center')
+ax.text(113.8, -1.9, 'River Jct (wye),\nsouth end of yard', fontsize=6.5, color=BLUE, style='italic', ha='right')
 ax.text(X0 + 14, -0.95, 'ore trains: Dyer - Vernal - Myton - Wellington (smelter)', fontsize=8, style='italic', color=RED, va='top')
 ax.set_xlim(-4, X0 + 3 + 130 * scale + 44); ax.set_ylim(-4.6, 3.6); ax.axis('off')
 ax.set_title("Uintah & Western Railway: straight-line diagram (not to scale across lines; main line to scale by km)", fontsize=14, loc='left')
@@ -99,5 +99,5 @@ pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Dutch. Above Vernal the line climbs ~1,370 m to Dyer (~2,990 m);\n"
          "ore runs downhill loaded, under retainers. The River Branch and Mountain Home Branch are farm and timber lines;\n"
-         "sawmills at Mountain Home and Hanna. The Mountain Home Branch leaves the Vernal Subdivision at Lake Fork Jct (wye).", fontsize=9, va='top')
+         "sawmills at Mountain Home and Hanna. The River Branch joins at River Jct (wye), the Mountain Home Branch at Lake Fork Jct.", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))

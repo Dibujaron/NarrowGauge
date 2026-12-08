@@ -33,11 +33,11 @@ M.straight(d_cross - 55).mark('Bridge S').straight(110).mark('Bridge N').straigh
 V = T(Path(*M.end, M.b, 'Vernal Subdivision (to Roosevelt, Fort Duchesne, Vernal)', 'main'))
 V.curve(320, 47).straight(2200)
 # Mountain Home Branch: leaves the Vernal Subdivision a few hundred metres past the Bridge at Lake Fork Jct, then swings
-# west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home. A wye at the junction
-# (leg still to fit) lets Mountain Home - Vernal trains run through without reversing in Myton.
+# west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home. Plain junction, no wye:
+# its trains run into Myton (author, 2026-12-07).
 TB = T(turnout_to_offset(V, 320, -6, 0, name='Mountain Home Branch (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
 TB.to_bearing(280, 350); TB.straight(2800)
-features.append(('Lake Fork Jct (wye to add)', *point_on(V, 320), 0, 0))
+features.append(('Lake Fork Jct', *point_on(V, 320), 0, 0))
 
 # ---- yard (west of the main) -------------------------------------------------------------------
 s_south, s_north = sO - 1380, sO - 380
@@ -100,6 +100,8 @@ features.append(('Car shop: car repairs (2 tracks)', *beside(shop, 85, 11), 50, 
 # ---- River Branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
 D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
 D.to_bearing(302, 220)
+# River Jct: the turnout faces Wellington; a wye leg into the yard (still to fit) lets branch trains run either way.
+features.append(('River Jct (wye to add)', *point_on(M, sO - 1450), 0, 0))
 D.straight(2200)
 
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
