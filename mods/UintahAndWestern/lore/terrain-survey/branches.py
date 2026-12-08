@@ -19,12 +19,10 @@ P = {  # GNIS
     "Moon Lake": (40.56134, -110.49239), "Upalco": (40.27802, -110.21822),
 }
 # key, title, colour, waypoints (main line junction first)
-BR = [
-    ("duchesne", "Duchesne branch", "#ff60ff", ["Myton", "Duchesne"]),
-    ("whiterocks", "Roosevelt - Whiterocks branch", "#ffd000", ["Myton", "Roosevelt", "Whiterocks"]),
-    ("vernal", "Vernal line: Myton - Fort Duchesne - Vernal", "#ff3030", ["Myton", "Fort Duchesne", "Vernal"]),
-    ("copper", "Copper branch: Vernal - Uinta front - Dyer", "#ff9a30", ["Vernal", "Dyer"]),
-    ("timber", "Timber branch (option): Lake Fork to Moon Lake", "#60ff60", ["Myton", "Upalco", "Altamont", "Mountain Home", "Moon Lake"]),
+BR = [   # network as renamed 2026-12-07 (lore session); outputs (system.kml, basin-branches.jpg) not yet regenerated
+    ("river", "River Branch: Myton - Duchesne (Theodore), on to Tabiona and Hanna", "#ff60ff", ["Myton", "Duchesne"]),
+    ("vernal", "Vernal line: Myton - Roosevelt - Fort Duchesne - Vernal - Dyer", "#ff3030", ["Myton", "Roosevelt", "Fort Duchesne", "Vernal", "Dyer"]),
+    ("mtnhome", "Mountain Home line: Lake Fork Jct - Upalco - Altamont - Mountain Home - Moon Lake", "#60ff60", ["Myton", "Upalco", "Altamont", "Mountain Home", "Moon Lake"]),
 ]
 
 def to_rc(ll, geo):
