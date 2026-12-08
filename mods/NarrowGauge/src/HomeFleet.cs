@@ -1,0 +1,228 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Core;
+using Game;
+using Game.State;
+using HarmonyLib;
+using Model;
+using Model.Ops;
+using Model.Ops.AutoDestinations;
+using Model.Ops.Definition;
+using Network;
+using Track;
+using UnityEngine;
+
+namespace NarrowGauge
+{
+    /// <summary>
+    /// Home fleet: on an interchange marked for it, industry orders are filled by cars the player owns,
+    /// not by cars spawned at the interchange. See README "Home fleet".
+    ///
+    /// The interchange keeps the game's order list: industries still order through it, and the game's own
+    /// accounting (QuantityOnOrder, AvailableCapacityInCars) still sees the orders. What changes:
+    /// - At service, the interchange's orders are filled from free owned cars, and unfilled orders stay
+    ///   open until the next service instead of being dropped.
+    /// - A car the player owns that an industry releases (an empty after unloading, a load after loading)
+    ///   is not waybilled to the interchange. It goes to the oldest open order it can fill, or stays free.
+    ///
+    /// A free car is one the player owns, with no waybill and no standing auto destination, outside bardo.
+    ///
+    /// Stored in Map.json as interchange identifiers: "narrowGauge": { "homeFleet": [ "wellington.desk" ] }
+    /// </summary>
+    internal static class HomeFleet
+    {
+        internal static readonly InterchangeSet Interchanges = new InterchangeSet("homeFleet", "Home-fleet interchanges");
+
+        internal static bool Any => Interchanges.Any;
+
+        internal static bool Is(Interchange interchange) => interchange != null && Interchanges.Contains(interchange.Identifier);
+
+        private static OpsController Ops => OpsController.Shared;
+
+        private static readonly MethodInfo TryGetInterchangeForPositionMethod =
+            AccessTools.Method(typeof(OpsController), "TryGetInterchangeForPosition");
+
+        /// <summary>The interchange the game would use for an order or a car at <paramref name="position"/>.</summary>
+        internal static Interchange InterchangeFor(OpsCarPosition position, OpsCarPosition? origin)
+        {
+            if (Ops == null || TryGetInterchangeForPositionMethod == null) return null;
+            object[] args = { position, origin, null };
+            bool ok = (bool)TryGetInterchangeForPositionMethod.Invoke(Ops, args);
+            return ok ? args[2] as Interchange : null;
+        }
+
+        internal static IEnumerable<Interchange> All =>
+            Ops == null ? Enumerable.Empty<Interchange>() : Ops.AllInterchanges.Where(Is);
+
+        // ---- Free cars ----
+
+        internal static bool IsFree(Car car)
+        {
+            if (car == null || !car.IsOwnedByPlayer || car.IsInBardo) return false;
+            if (car.Waybill.HasValue) return false;
+            if (car.HasAutoDestination(AutoDestinationType.Empty) || car.HasAutoDestination(AutoDestinationType.Load)) return false;
+            return car.Definition.LoadSlots.Count > 0;
+        }
+
+        internal static bool IsEmpty(Car car)
+        {
+            int n = car.Definition.LoadSlots.Count;
+            for (int i = 0; i < n; i++)
+            {
+                CarLoadInfo? info = car.GetLoadInfo(i);
+                if (info.HasValue && info.Value.Quantity > 0.001f) return false;
+            }
+            return true;
+        }
+
+        internal static bool Fits(Car car, Order order)
+        {
+            OrderCriteria c = order.Criteria;
+            if (c.CarTypeFilter != null && !c.CarTypeFilter.Matches(car.Definition.CarType)) return false;
+            if (c.Load != null && !car.Definition.TryGetLoadSlotIndex(c.Load, out _)) return false;
+            if (c.IsEmpty)
+            {
+                if (!IsEmpty(car)) return false;
+            }
+            else
+            {
+                if (c.Load == null) return false;
+                CarLoadInfo? info = car.GetLoadInfo(c.Load.id, out _);
+                if (!info.HasValue || info.Value.Quantity <= 0.001f) return false;
+            }
+            return Ops.CanWaybillTo(car, order.Destination);
+        }
+
+        /// <summary>How much of the order one car fills: its load (or capacity) for an amount, else one car.</summary>
+        internal static OrderQuantity Share(Car car, Order order)
+        {
+            if (order.Quantity.QuantityType == OrderQuantityType.CarCount) return OrderQuantity.CarCount(1);
+            Load load = order.Criteria.Load;
+            if (load == null) return OrderQuantity.LoadAmount(order.Quantity.Amount);
+            (float quantity, float capacity) q = new OpsCarAdapter(car, Ops).QuantityOfLoad(load);
+            return OrderQuantity.LoadAmount(order.Criteria.IsEmpty ? q.capacity : q.quantity);
+        }
+
+        private static Vector3? PointOf(OpsCarPosition position)
+        {
+            TrackSpan[] spans = position.Spans;
+            if (spans == null || spans.Length == 0 || !spans[0].lower.HasValue) return null;
+            try
+            {
+                return spans[0].GetCenterPoint();
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        private static readonly MethodInfo IndustryIdForPositionMethod =
+            AccessTools.Method(typeof(OpsController), "IndustryIdForPosition");
+
+        private static string IndustryIdFor(OpsCarPosition? position) =>
+            IndustryIdForPositionMethod?.Invoke(Ops, new object[] { position }) as string;
+
+        // ---- Filling orders ----
+
+        /// <summary>
+        /// Fills the interchange's orders from free cars, oldest order first, nearest car first. Orders that
+        /// are left stay in the list.
+        /// </summary>
+        internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled)
+        {
+            List<Car> free = TrainController.Shared.Cars.Where(IsFree).ToList();
+            int assigned = 0;
+            for (int i = 0; i < orders.Count; i++)
+            {
+                Order order = orders[i];
+                while (!order.Quantity.IsZero() && free.Count > 0)
+                {
+                    Car car = Nearest(free.Where(c => Fits(c, order)), order.Destination);
+                    if (car == null) break;
+                    free.Remove(car);
+                    Assign(car, order, interchange, null);
+                    assigned++;
+                    order.Quantity = order.Quantity.Subtracting(Share(car, order)).ClampAbove0();
+                }
+                orders[i] = order;
+            }
+            orders.RemoveAll(o => o.Quantity.IsZero());
+            unfilled = orders.Count;
+            return assigned;
+        }
+
+        /// <summary>
+        /// A car an industry has just released: give it the oldest open order it can fill, on any home-fleet
+        /// interchange. Returns false if none fits; the car stays free until the next service.
+        /// </summary>
+        internal static bool TryAssignReleased(Car car, OpsCarPosition releasedAt)
+        {
+            foreach (Interchange interchange in All)
+            {
+                List<IOrder> orders = interchange.Orders;
+                for (int i = 0; i < orders.Count; i++)
+                {
+                    if (!(orders[i] is Order order) || order.Quantity.IsZero() || !Fits(car, order)) continue;
+                    Assign(car, order, interchange, releasedAt);
+                    order.Quantity = order.Quantity.Subtracting(Share(car, order)).ClampAbove0();
+                    if (order.Quantity.IsZero()) orders.RemoveAt(i);
+                    else orders[i] = order;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static Car Nearest(IEnumerable<Car> cars, OpsCarPosition destination)
+        {
+            Vector3? target = PointOf(destination);
+            if (target == null) return cars.FirstOrDefault();
+            Car best = null;
+            float bestDist = float.MaxValue;
+            foreach (Car car in cars)
+            {
+                float d = (car.GetCenterPosition() - target.Value).sqrMagnitude;
+                if (d < bestDist)
+                {
+                    best = car;
+                    bestDist = d;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// Waybills the car to the order's destination. A load is paid by the industry that unloads it, from
+        /// where it was loaded (IndustryUnloader's freight payment), so its waybill pays nothing on arrival;
+        /// an empty is paid like the game's own empties.
+        /// </summary>
+        private static void Assign(Car car, Order order, Interchange interchange, OpsCarPosition? from)
+        {
+            OpsCarPosition origin = from ?? interchange;
+            int payment = 0;
+            if (order.Criteria.IsEmpty && !order.NoPayment)
+            {
+                int tons = Mathf.CeilToInt(car.Definition.WeightEmpty / 2000f);
+                if (!Ops.TryPaymentForMove(origin, order.Destination, tons, out payment)) payment = 0;
+            }
+            int graceDays = Ops.CalculateGraceDays(origin, order.Destination);
+            var waybill = new Waybill(TimeWeather.Now, origin, order.Destination, payment, completed: false, order.Tag, graceDays);
+            car.SetWaybill(waybill);
+            StateManager.Shared.OpsHistory.RecordWaybillCreated(car.id, waybill,
+                IndustryIdFor(waybill.Origin), IndustryIdFor(waybill.Destination));
+            Loader.Log($"Home fleet: {car.DisplayName} -> {order.Destination.Identifier} ({order.Criteria})");
+        }
+
+        internal static void Announce(Interchange interchange, int assigned, int unfilled)
+        {
+            if (assigned == 0 && unfilled == 0) return;
+            Hyperlink link = Hyperlink.To(interchange.Industry);
+            string text = $"{link}: {assigned.Pluralize("car")} assigned";
+            if (unfilled > 0) text += $"; {unfilled.Pluralize("order")} waiting for cars";
+            Multiplayer.Broadcast(text + ".");
+        }
+    }
+}

@@ -15,7 +15,8 @@ namespace NarrowGauge
     ///   "narrowGauge": {
     ///     "default": "3ft",
     ///     "segments": { "S1a2b3c": "standard" },
-    ///     "deliveryOnly": [ "industry.interchange" ]   (see DeliveryPoints)
+    ///     "deliveryOnly": [ "industry.interchange" ],  (see DeliveryPoints)
+    ///     "homeFleet": [ "industry.interchange" ]      (see HomeFleet)
     ///   }
     ///
     /// Track only changes in the map editor, so this is map data: every multiplayer client loads the same
@@ -166,6 +167,7 @@ namespace NarrowGauge
                     }
                 }
                 DeliveryPoints.LoadFrom((section as JObject)?[DeliveryPoints.Key]);
+                HomeFleet.Interchanges.LoadFrom((section as JObject)?[HomeFleet.Interchanges.Key]);
                 RecomputeAnyNonStandard();
                 Loader.Log($"Map gauge: default {Gauges.Label(_defaultInside)}, {Overrides.Count} segment override(s)" +
                            (bad > 0 ? $", {bad} unreadable" : ""));
@@ -189,10 +191,12 @@ namespace NarrowGauge
                     segs[kv.Key] = Gauges.Format(kv.Value);
                 }
                 JArray deliveryOnly = DeliveryPoints.ToJson();
-                if (Gauges.IsStandard(_defaultInside) && segs.Count == 0 && deliveryOnly == null) return null;
+                JArray homeFleet = HomeFleet.Interchanges.ToJson();
+                if (Gauges.IsStandard(_defaultInside) && segs.Count == 0 && deliveryOnly == null && homeFleet == null) return null;
                 var obj = new JObject { ["default"] = Gauges.Format(_defaultInside) };
                 if (segs.Count > 0) obj["segments"] = segs;
                 if (deliveryOnly != null) obj[DeliveryPoints.Key] = deliveryOnly;
+                if (homeFleet != null) obj[HomeFleet.Interchanges.Key] = homeFleet;
                 return obj;
             }
         }

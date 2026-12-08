@@ -58,11 +58,16 @@ namespace NarrowGauge.Patches
 
     // ---- Map editor ----
 
-    /// <summary>A "Use" field on an Interchange component: Freight, or Equipment Only (a delivery point).</summary>
+    /// <summary>A "Use" field on an Interchange component: Freight, Home Fleet, or Equipment Only (a delivery point).</summary>
     [HarmonyPatch(typeof(OpsInspector), "BuildComponentInspector")]
     internal static class DeliveryPointField
     {
+        private enum Use { Freight, HomeFleet, EquipmentOnly }
+
         private const string Tooltip =
+            "Freight: the game's interchange; cars from other roads arrive and leave here.\n" +
+            "Home Fleet: orders placed here are filled by cars you own, and nothing spawns. Your released " +
+            "cars go to the oldest open order they can fill. For a narrow-gauge line with its own fleet.\n" +
             "Equipment Only: an interchange that only receives equipment you buy, such as the track where a " +
             "standard-gauge train sets out narrow-gauge stock on flatcars. Industries don't order cars from it " +
             "or ship cars to it. You can still sell your own equipment there.";
@@ -73,28 +78,35 @@ namespace NarrowGauge.Patches
             if (!OpsInspectorModel.TryLocateComponent(context.MapEditor.OpsEditor.Ops, component, out _, out string industryId, out string key))
                 return;
             string id = industryId + "." + key;
-            bool current = DeliveryPoints.IsDeliveryOnly(id);
+            Use current = Get(id);
             InspectorField.AddChoiceField(builder, "Use", Tooltip, false, strip =>
             {
-                foreach (bool choice in new[] { false, true })
+                foreach (Use choice in new[] { Use.Freight, Use.HomeFleet, Use.EquipmentOnly })
                 {
-                    bool value = choice;
-                    InspectorField.AddChoiceSegment(strip, value ? "Equipment Only" : "Freight", current == value, () =>
+                    Use value = choice;
+                    InspectorField.AddChoiceSegment(strip, Label(value), current == value, () =>
                     {
                         if (current == value) return;
                         MapEditor editor = context.MapEditor;
-                        editor.PerformUndoable(value ? "Make Delivery Point" : "Make Freight Interchange", () => Set(editor, id, value));
+                        editor.PerformUndoable("Make Interchange " + Label(value), () => Set(editor, id, value));
                         context.Rebuild();
                     });
                 }
             });
         }
 
-        private static void Set(MapEditor editor, string id, bool value)
+        private static string Label(Use use) =>
+            use == Use.HomeFleet ? "Home Fleet" : use == Use.EquipmentOnly ? "Equipment Only" : "Freight";
+
+        private static Use Get(string id) =>
+            DeliveryPoints.IsDeliveryOnly(id) ? Use.EquipmentOnly : HomeFleet.Interchanges.Contains(id) ? Use.HomeFleet : Use.Freight;
+
+        private static void Set(MapEditor editor, string id, Use value)
         {
-            bool old = DeliveryPoints.IsDeliveryOnly(id);
+            Use old = Get(id);
             editor.UndoManager.RegisterUndo(() => Set(editor, id, old), "Change Interchange Use " + id);
-            DeliveryPoints.Set(id, value);
+            DeliveryPoints.Set(id, value == Use.EquipmentOnly);
+            HomeFleet.Interchanges.Set(id, value == Use.HomeFleet);
         }
     }
 
@@ -102,13 +114,20 @@ namespace NarrowGauge.Patches
     [HarmonyPatch(typeof(OpsEditor), nameof(OpsEditor.RenameComponent))]
     internal static class DeliveryPointFollowsComponentRename
     {
-        static void Postfix(string industryId, string oldKey, string newKey) =>
+        static void Postfix(string industryId, string oldKey, string newKey)
+        {
             DeliveryPoints.Rename(industryId + "." + oldKey, industryId + "." + newKey, wholeId: true);
+            HomeFleet.Interchanges.Rename(industryId + "." + oldKey, industryId + "." + newKey, wholeId: true);
+        }
     }
 
     [HarmonyPatch(typeof(OpsEditor), nameof(OpsEditor.RenameIndustry))]
     internal static class DeliveryPointFollowsIndustryRename
     {
-        static void Postfix(string oldId, string newId) => DeliveryPoints.Rename(oldId, newId, wholeId: false);
+        static void Postfix(string oldId, string newId)
+        {
+            DeliveryPoints.Rename(oldId, newId, wholeId: false);
+            HomeFleet.Interchanges.Rename(oldId, newId, wholeId: false);
+        }
     }
 }

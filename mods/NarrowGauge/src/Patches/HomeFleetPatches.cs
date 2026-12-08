@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Model;
+using Model.Ops;
+
+namespace NarrowGauge.Patches
+{
+    /// <summary>
+    /// At a home-fleet interchange's service, its orders are filled from the player's free cars instead of
+    /// spawned. The game still serves everything else there: bought equipment and loads bought off-map
+    /// (bardo returns), and selling. Unfilled orders stay in the interchange's list until the next service,
+    /// so a car released in the meantime can take one (see ReleasedCarsStayHome).
+    /// </summary>
+    [HarmonyPatch(typeof(Interchange), nameof(Interchange.ServeInterchange))]
+    internal static class HomeFleetServe
+    {
+        static void Prefix(Interchange __instance, out List<Order> __state)
+        {
+            __state = null;
+            if (!HomeFleet.Is(__instance)) return;
+            __state = __instance.Orders.OfType<Order>().ToList();
+            __instance.Orders.RemoveAll(o => o is Order);
+        }
+
+        static void Postfix(Interchange __instance, List<Order> __state)
+        {
+            if (__state == null) return;
+            int assigned = HomeFleet.FillOrders(__instance, __state, out int unfilled);
+            foreach (Order order in __state) __instance.Orders.Add(order);
+            HomeFleet.Announce(__instance, assigned, unfilled);
+        }
+    }
+
+    /// <summary>
+    /// A car the player owns that an industry releases (OrderAwayEmpty, OrderAwayLoaded) is not waybilled to
+    /// a home-fleet interchange. It follows its standing auto destination if it has one (the game's captive
+    /// service); otherwise it takes the oldest open order it can fill, or stays free.
+    /// </summary>
+    [HarmonyPatch(typeof(OpsController), "WaybillCarToInterchange")]
+    internal static class ReleasedCarsStayHome
+    {
+        static bool Prefix(OpsController __instance, IOpsCar car, OpsCarPosition carPosition)
+        {
+            if (!HomeFleet.Any || car == null || !car.IsOwnedByPlayer) return true;
+            if (!HomeFleet.Is(HomeFleet.InterchangeFor(carPosition, car.Waybill?.Origin))) return true;
+            if (!TrainController.Shared.TryGetCarForId(car.Id, out Car model)) return true;
+            model.SetWaybillAuto(null, __instance);
+            if (!model.Waybill.HasValue && !HomeFleet.TryAssignReleased(model, carPosition))
+                Loader.Log($"Home fleet: {model.DisplayName} released at {carPosition.Identifier}, no open order");
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// The game only orders loads that can be imported. On a home-fleet interchange a load comes from the
+    /// player's own cars, so any load can be ordered: a transfer dock that ships grain off the line orders
+    /// grain like any other customer.
+    /// </summary>
+    [HarmonyPatch(typeof(OpsController), nameof(OpsController.AddOrderForInboundCar))]
+    internal static class HomeFleetOrdersAnyLoad
+    {
+        static bool Prefix(OrderCriteria criteria, OrderQuantity quantity, OpsCarPosition position, string orderTag,
+            bool noPayment, ref bool __result)
+        {
+            if (!HomeFleet.Any || criteria.IsEmpty || criteria.Load == null || criteria.Load.importable) return true;
+            Interchange interchange = HomeFleet.InterchangeFor(position, null);
+            if (!HomeFleet.Is(interchange)) return true;
+            interchange.AddOrder(new Order(criteria, quantity, position, orderTag, noPayment));
+            __result = true;
+            return false;
+        }
+    }
+}

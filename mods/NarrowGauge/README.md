@@ -63,9 +63,39 @@ The game's track builders read `Gauge.Standard` directly. Harmony transpilers re
 
 The rail head and rail height stay standard, so cars ride at the same height.
 
+## Home fleet (prototype)
+
+A narrow-gauge line didn't swap cars with the outside world. Its cars couldn't leave its own rails, so it ran its own fleet, and loads crossed to standard-gauge cars at a transfer. The game's interchange model, where foreign cars spawn loaded and disappear when delivered, doesn't fit that. Its interchange yards are also far bigger than a transfer dock would be. Decision D20 in [`docs/open-questions.md`](../../docs/open-questions.md).
+
+**On an interchange set to Home Fleet, industry orders are filled by cars the player owns.** Nothing spawns there. A shipper or consignee orders a car as usual, through that interchange, and the order stays open until one of the player's cars fills it.
+
+In the map editor, an Interchange component's **Use** is **Freight**, **Home Fleet** or **Equipment Only**. In `Map.json`: `"narrowGauge": { "homeFleet": [ "industry.interchange" ] }`. Equipment you buy is still delivered there, and loads bought off-map (an engine-coal loader on the interchange) still work.
+
+| The industry asks for | Freight interchange | Home Fleet interchange |
+| --- | --- | --- |
+| A load (a store wants merchandise) | A loaded car spawns at the interchange | The nearest **free** car of yours holding that load is waybilled to the store. Loads come from a **transfer dock**: an ordinary loader that orders your empties, fills them, and releases them full. |
+| An empty (the dock, or an elevator, wants a car) | An empty spawns at the interchange | The nearest free empty of yours that fits is waybilled there |
+| Take away an empty (the store has unloaded) | Waybilled to the interchange, where it disappears | Takes the oldest open order it can fill, or stays free where it is |
+| Take away a load (grain loaded at the elevator) | Waybilled to the interchange | Takes the oldest open order for that load (a transfer dock unloader that ships grain off the line orders it), or stays free |
+
+- **A free car** is yours, has no waybill and no standing auto destination, and isn't off-map. Cars you have given standing destinations (the game's captive service) are left alone and follow them.
+- **When.** Orders are filled at the interchange's daily service, nearest car first. A car released between services takes an open order at once.
+- **Any load can be ordered.** The game only orders loads that can be imported; through a Home Fleet interchange any load can be, since it comes from your own cars.
+- **Pay.** A load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service freight payment), so its waybill pays nothing on arrival. An empty move pays like the game's own empties.
+- **A fixed fleet.** If orders pile up with no cars to fill them, the railroad needs more cars. Freight cars are bought in the equipment window like engines.
+- **A transfer dock is small.** It is an ordinary loader (loads in) and unloader (loads out), with a few spots and storage behind them. The dock gang moves loads to and from standard-gauge cars off-screen. Throughput is set by the dock's rates and storage, not by track length.
+
+How it works: industries still order through the interchange, so the game's own order accounting still sees the orders. At service, `Interchange.ServeInterchange` hands the interchange's orders to the home fleet instead of spawning, and puts the unfilled ones back. A car the player owns, released by `OpsController.WaybillCarToInterchange` (`OrderAwayEmpty`, `OrderAwayLoaded`), isn't waybilled to the interchange.
+
+Prototype; not yet tried in game. Still to do:
+- [ ] Test: one Home Fleet interchange, a loader and an unloader, a few owned cars.
+- [ ] A list of open orders by industry, so the player can see the backlog. For now, a message after each service gives the counts.
+- [ ] An empty storage track, so freed empties don't sit on industry spots.
+- [ ] Pick the nearest car by route, not straight-line distance.
+
 ## Not done yet
 
-- **Transloading.** An industry orders cars for the gauge of its own track, so a standard-gauge industry on a narrow-gauge map still gets standard cars, which spawn at the interchange and can't get there. Set the interchange and the industries it serves to one gauge.
+- **Transloading** without a home fleet. An industry orders cars for the gauge of its own track, so a standard-gauge industry on a narrow-gauge map still gets standard cars, which spawn at the interchange and can't get there. Set the interchange and the industries it serves to one gauge.
 - **Diamonds** between tracks of different gauges.
 - **Dual-gauge track.**
 - **Far-detail tie plates.** These are drawn by the tie shader at the standard rail spacing, so they sit a few centimetres off the rails. That is only visible at a distance where it doesn't matter.
