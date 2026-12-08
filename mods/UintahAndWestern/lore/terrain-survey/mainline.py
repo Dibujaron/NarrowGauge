@@ -98,7 +98,7 @@ def profile(ax, k0=None, k1=None):
     ax.add_collection(LineCollection(segs, colors=GC[band(grade[:-1])], linewidths=2.2))
     sel = slice(None) if k0 is None else (K >= k0) & (K <= k1)
     ax.set_xlim(K[sel].min(), K[sel].max()); ax.set_ylim(G[sel].min() - 30, max(G[sel].max(), E[sel].max()) + 30)
-    ax.set_xlabel('km from Wellington (Ewing\'s Forge)'); ax.set_ylabel('m'); ax.grid(alpha=.3)
+    ax.set_xlabel('km from Wellington'); ax.set_ylabel('m'); ax.grid(alpha=.3)
     for k, n, kk, *_ in rows:
         ax.axvline(kk, color='0.6', lw=0.5, ls='--'); ax.text(kk + 0.2, ax.get_ylim()[1] - 15, k, fontsize=8, va='top')
 
