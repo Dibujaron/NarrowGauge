@@ -2,7 +2,7 @@
 
 Status: first alignment study, 2026-12-06. Owner: the worldbuilding session. Decision D15 chose this corridor; see [`terrain-survey.md`](terrain-survey.md) for why.
 
-The railroad is the Uintah & Western ([`naming.md`](naming.md)). *Ewing's Forge*, *Corona*, *Dutch* and the other names from [the original concept](original-concept-mrs.md) are available as fictional names for real places. Below, real places carry their real names.
+The railroad is the Uintah & Western ([`naming.md`](naming.md)). *Dutch*, *Bull Creek* and some other names from [the original concept](original-concept-mrs.md) are used for railroad-made places. The towns keep their real names: **Wellington** and **Myton** (author, 2026-12-07; the concept's *Ewing's Forge* and *Corona* were dropped as confusing).
 
 ## Summary
 
@@ -111,7 +111,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 
 | km | Elev | Site (real name) | Proposed role | Original-concept name |
 |---|---|---|---|---|
-| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, **Ewing Locomotive Works** (converts standard-gauge engines and cars; in game, new stock arrives here), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | *Ewing's Forge* |
+| 0 | 1,650 m | **Wellington** | Interchange with the Rio Grande: **Mount Royal copper smelter** (narrow-gauge ore trains straight onto its trestle), **transload dock** for coal onto the narrow gauge, **Ewing Locomotive Works** (converts standard-gauge engines and cars; in game, new stock arrives here), freight platform, small yard, engine house. Price, where the Army road started **(real)**, is 9 km west on the Rio Grande | |
 | 4 | 1,680 m | Coal Creek flats | Passing siding (desert) | |
 | 8 | 1,710 m | **Foot of Soldier Creek** | Helper station: wye, water, helper tie-up. **Soldier Creek gravel pit** (ballast), see below | *Gorge Entrance* |
 | 10 | 1,730 m | Fish Creek | Siding, water | |
@@ -138,7 +138,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 103 | 1,715 m | | Passing siding | |
 | 109 | 1,610 m | South Myton Bench | Siding | |
 | 113 | 1,615 m | | Passing siding | |
-| 117 | 1,550 m | **Myton** | Hub: yard, shops, engine terminal, branch junction | *Corona* |
+| 117 | 1,550 m | **Myton** | Hub: yard, shops, engine terminal, branch junction | |
 
 ### Settlements and line-side industry
 
@@ -149,7 +149,7 @@ Draft, 2026-12-07. Myton has most of the action and the main line too little (au
 - **Gilsonite** (km 101). A station and section house at the head of the desert straight, named for the draw, not for any mine. A siding, a water tank and a couple of houses.
 - **Soldier Creek gravel pit** (km 8, at the helper station). The road's **ballast**: a pit in the gravel benches where Soldier Creek leaves the Book Cliffs, a short spur, and a loading tipple. Gravel-capped benches are common around Price and Wellington *(general geology; the exact site is still to pick)*. In game it loads `rr/ballast` (hoppers and gondolas, `HM,HT,GB,GS`). The model is the base map's Rock Products at Dillsboro (1.5 million lb/day at T5); half scale is about 750,000 lb/day, roughly seven hopper loads. Ballast rolls both ways from here, to every siding milestone on the line. A tie plant is less likely: ties come in over the transload dock at Wellington, or from the copper branch's forests.
 
-**Taking load off Myton:** the stockyard is the easiest industry to move out of Corona. Stock pens at Minnie Maud (and later on the branches, where the farms are) are more realistic than one big yard in town. Corona would keep the flour mill and elevator, the freight house, the team track and the lumber and coal dealer.
+**Taking load off Myton:** the stockyard is the easiest industry to move out of Myton. Stock pens at Minnie Maud (and later on the branches, where the farms are) are more realistic than one big yard in town. Myton would keep the flour mill and elevator, the freight house, the team track and the lumber and coal dealer.
 
 An earlier draft said the two climbs had 11–12 km with nowhere to pass. That came from scanning only for level ground and was wrong: both climbs have siding sites on the grade. How many to build is now a **design choice**:
 
@@ -178,12 +178,12 @@ So the fictional railroad is the one that was talked about for a century and nev
 
 | MR&S (original concept) | Nine Mile route |
 |---|---|
-| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington (*Ewing's Forge*): interchange with the D&RGW, the copper smelter, a transload dock between the two gauges (D5) |
+| Ewing's Forge: interchange with the Santa Fe, ore dock, dual platforms | Wellington: interchange with the D&RGW, the copper smelter, a transload dock between the two gauges (D5) |
 | The Painted Desert run | Desert benches out of Wellington, plus the Wells Draw / Pleasant Valley run into Myton |
 | Gorge entrance with a helper wye | Foot of Soldier Creek, and again at the foot of Gate Canyon |
 | Bull Creek Bridge, the turnback up a side canyon | The loop or horseshoe needed at the Gate Canyon mouth |
 | Dutch, the helper shop at the top of the falls | A helper base at the Gate Canyon / Nine Mile junction or at Soldier summit |
-| Corona: hub, main shops, mills, branches | Myton (*Corona*): hub, main shops, branches up the basin rivers |
+| Corona: hub, main shops, mills, branches | Myton: hub, main shops, branches up the basin rivers |
 | Mount Royal over the north end | The Uinta Mountains on the northern skyline |
 
 ## Method and limits

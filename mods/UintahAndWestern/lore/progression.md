@@ -33,10 +33,10 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **4,600,000** (exception, see below) | 30 ore hoppers | 26 |
 | | `rr/mining-supplies` in | Alarka Copper M1 + M2 | 140,000 | **91,000** (floor) | 1.1 | 1 |
 | **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **4,600,000** | 30 ore hoppers | 26 |
-| **Corona flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
+| **Myton flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
 | | `rr/farming-supplies` in | Tatham Grain & Seed | 100,000 | **91,000** (floor) | 1.1 | 1 |
-| **Stock pens** (Minnie Maud; Corona's stockyard may move there) | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
-| **Corona lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
+| **Stock pens** (Minnie Maud; Myton's stockyard may move there) | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
 | **Soldier Creek gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
@@ -90,5 +90,5 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.
 - [x] Ballast: the **Soldier Creek gravel pit** at the foot of Soldier Creek; no tie plant (author, 2026-12-07). See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
-- [ ] Move the stockyard from Corona to Minnie Maud?
+- [ ] Move the stockyard from Myton to Minnie Maud?
 - [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home sawmill and its log loaders, the plateau tie camp.

@@ -99,7 +99,7 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | ~1897–1900 | **Extension east** from Myton through Fort Duchesne to **Vernal** in Ashley Valley, the basin's largest settlement. |
 | 1901 | The D&RG takes control of the RGW **(real)**, and with it the road. |
 | ~1902–04 | **The mine branch** up the Uinta front to Dyer. Mount Royal Copper reopens and expands the district. (Real: the mines had closed around 1900.) |
-| ~1904 | Mount Royal blows in its **smelter at Wellington** (Ewing's Forge), on Sunnyside coke. |
+| ~1904 | Mount Royal blows in its **smelter at Wellington** (Wellington), on Sunnyside coke. |
 | **1905** | **The Uintah Reservation opens to homesteading** (proclamation of July 14, entry on August 28) **(real)**. Myton, Duchesne (first called Theodore) and Randlett townsites are created **(real)**. Boom. |
 | 1906–14 | Farm branches spread across the basin. Main shops and yard at Myton. |
 | 1908 | The RGW is merged into the D&RG **(real)**. The road keeps its own charter and name. |
@@ -123,7 +123,7 @@ This is the lore behind D11 and D14.
 - **Outside frames and Hartford-style cranks** are added.
 - Where the result was too long for the curves, the shops took out an axle.
 
-The first one was an experiment. Each one after it came out better, and the shops became known for it. The result looked unlike anything else on narrow gauge, and was cheaper and stronger than buying new. **Where: the Ewing Locomotive Works** at Ewing's Forge (Wellington). A standard-gauge engine can't easily reach Myton, so the conversions are done at the interchange, where engines arrive on their own wheels on the Rio Grande. Ewing's blacksmith forge grew into a small works that does the job under contract, and the road's engines and cars **arrive at Corona already converted**. Corona remains the road's main base: running repairs and heavy overhauls of the 3 ft fleet. **In game, new stock arrives at Ewing's Forge**, ready to run.
+The first one was an experiment. Each one after it came out better, and the shops became known for it. The result looked unlike anything else on narrow gauge, and was cheaper and stronger than buying new. **Where: the Ewing Locomotive Works** at Wellington. A standard-gauge engine can't easily reach Myton, so the conversions are done at the interchange, where engines arrive on their own wheels on the Rio Grande. Ewing's blacksmith forge grew into a small works that does the job under contract, and the road's engines and cars **arrive at Myton already converted**. Myton remains the road's main base: running repairs and heavy overhauls of the 3 ft fleet. **In game, new stock arrives at Wellington**, ready to run.
 
 A few years later the parent rebuilt standard-gauge C-41 Consolidations into its **K-37s** **(real precedent, 1928–30)**, perhaps with an eye on what its little Utah subsidiary had done.
 

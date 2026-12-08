@@ -9,7 +9,7 @@ Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/op
 | [`branches.md`](branches.md) | Basin lines from Myton: the Vernal line through Vernal to Dyer, Theodore (Duchesne), Roosevelt–Whiterocks, timber option |
 | [`progression.md`](progression.md) | Game progression: industry scale (contract tiers, rates vs the base game), milestones (sidings and branches to build), the starting state |
 | [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile. Drawn by `linediagram_system.py` from the station table in `nine-mile-route.md` (kept by hand) |
-| [`corona/`](corona/README.md) | Track plan for the hub (Myton, *Corona*) on the in-game terrain, terminal straight-line diagram, and the new survey (`terrain-survey/locate.py`) |
+| [`myton/`](myton/README.md) | Track plan for the hub (Myton) on the in-game terrain, terminal straight-line diagram, and the new survey (`terrain-survey/locate.py`) |
 | [`naming.md`](naming.md) | Name options for the railroad and its places |
 | [`terrain-survey.md`](terrain-survey.md) | How the location was chosen: nine candidates compared |
 | [`original-concept-mrs.md`](original-concept-mrs.md) | The author's original mock-Wikipedia concept (source material, not canon) |

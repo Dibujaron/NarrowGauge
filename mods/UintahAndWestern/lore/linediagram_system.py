@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- the system ------------------------------------------------------------------------------
 # (km, elev, name, kind) from nine-mile-route.md; kind: T terminal, S station, P passing siding,
 # s spur/short siding, X summit
-MAIN = [(0, 1650, "Ewing's Forge", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 1710, 'Foot of Soldier Cr.', 'S'),
+MAIN = [(0, 1650, "Wellington", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 1710, 'Foot of Soldier Cr.', 'S'),
         (10, 1730, 'Fish Creek', 'P'), (18, 1930, 'Bitter Creek bench', 'P'), (20.5, 1980, 'Pine Canyon', 's'),
         (24.5, 2145, 'upper Soldier Cr.', 'P'), (29.4, 2210, 'Soldier Cr. bench', 'P'), (32, 2275, 'Soldier Cr. summit', 'X'),
         (38, 2105, 'Minnie Maud', 'S'), (40, 2080, 'Big Sulphur Cyn', 'P'), (43.5, 2020, 'Cow Canyon', 's'),
@@ -15,11 +15,11 @@ MAIN = [(0, 1650, "Ewing's Forge", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8,
         (57.5, 1825, 'Trail Canyon', 's'), (60, 1805, 'Currant Canyon', 'P'), (64.3, 1765, 'Dutch', 'S'),
         (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Canyon summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
         (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite', 'S'), (103, 1715, '', 'P'),
-        (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Corona", 'T')]
-NOTES = {"Ewing's Forge": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of Soldier Cr.': 'helpers on, wye, water',
+        (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Myton", 'T')]
+NOTES = {"Wellington": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of Soldier Cr.': 'helpers on, wye, water',
          'Soldier Cr. summit': 'helpers off, wye', 'Dutch': 'helper base,\nengine house, wye',
-         'Gate Canyon summit': 'helpers off, wye', "Corona": 'yard, shops,\nengine terminal'}
-NOTE_DX = {"Corona": -3, 'Foot of Soldier Cr.': 4, "Ewing's Forge": -1}
+         'Gate Canyon summit': 'helpers off, wye', "Myton": 'yard, shops,\nengine terminal'}
+NOTE_DX = {"Myton": -3, 'Foot of Soldier Cr.': 4, "Wellington": -1}
 BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front', 'Mountain Home': 'third hub: sawmill,\nengine house, yard'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
     ('Vernal line: Myton - Vernal - Dyer', 123, [(21, 'Fort Duchesne', 'S'), (58, 'Vernal', 'T'),
@@ -52,7 +52,7 @@ RED, BLUE = '#b00000', '#0055aa'
 ax.plot([0, 117], [0, 0], color=RED, lw=3, solid_capstyle='butt')
 for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
-ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Corona, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
+ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Myton, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
         ha='center', fontsize=10, color=RED, fontweight='bold')
 # hub and branches: start at x = 117, fan to the right on separate rows
 X0 = 117; scale = 0.62
@@ -65,7 +65,7 @@ for name, L, stops, y, style in BRANCHES:
     ax.text(xs + L * scale + 1.2, y, f'{name}, {L} km', fontsize=9, color=col, va='center', fontweight='bold')
     for km, sn, kind in stops:
         stn(ax, xs + km * scale, y, sn, kind, col, above=(y >= 0), fs=7.5, note=BRANCH_NOTES.get(sn))
-ax.text(X0 + 8, 0.12, 'ore trains: Dyer - Vernal - Corona - Ewing\'s Forge (smelter)', fontsize=8, style='italic', color=RED)
+ax.text(X0 + 8, 0.12, 'ore trains: Dyer - Vernal - Myton - Ewing\'s Forge (smelter)', fontsize=8, style='italic', color=RED)
 ax.set_xlim(-4, X0 + 3 + 123 * scale + 38); ax.set_ylim(-4.2, 3.6); ax.axis('off')
 ax.set_title("Uintah & Western Railway: straight-line diagram (not to scale across lines; main line to scale by km)", fontsize=14, loc='left')
 leg = [('station', 'T'), ('passing siding', 'P'), ('spur / short siding', 's'), ('summit', 'X')]
@@ -77,10 +77,10 @@ pr.fill_between(kms, 1500, els, color='#e8d9b5'); pr.plot(kms, els, color=RED, l
 for km, el, name, kind in MAIN:
     if kind in ('T', 'X') or name in ('Dutch', 'Minnie Maud', 'Harper', 'Gilsonite'):
         pr.annotate(f'{name}\n{el} m', (km, el), xytext=(0, 8), textcoords='offset points', fontsize=7, ha='center')
-pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Ewing's Forge"); pr.set_ylabel('m'); pr.grid(alpha=.3)
+pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Wellington"); pr.set_ylabel('m'); pr.grid(alpha=.3)
 pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Dutch. Above Vernal the line climbs ~1,370 m to Dyer (~2,990 m);\n"
-         "ore runs downhill loaded, under retainers. Branches from Corona are farm lines,\n"
+         "ore runs downhill loaded, under retainers. Branches from Myton are farm lines,\n"
          "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch: sawmill at Mountain Home.", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))

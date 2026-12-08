@@ -2,7 +2,7 @@
 
 Status: second sketch, 2026-12-06 (copper premise). Owner: the worldbuilding session. Main line: [`nine-mile-route.md`](nine-mile-route.md). Story: [`premise.md`](premise.md).
 
-From the hub at Myton the lines fan out across the Uinta Basin, the way the original concept's branches fanned out from Corona. The Uinta Mountains stand along the northern skyline. The big change from the first sketch: the road's reason to be is now **copper from the Uintas north of Vernal**, not gilsonite in the eastern desert. The eastern extension to Ouray and Bonanza is dropped.
+From the hub at Myton the lines fan out across the Uinta Basin, the way the original concept's branches fanned out from its hub. The Uinta Mountains stand along the northern skyline. The big change from the first sketch: the road's reason to be is now **copper from the Uintas north of Vernal**, not gilsonite in the eastern desert. The eastern extension to Ouray and Bonanza is dropped.
 
 Map: [basin-branches.jpg](terrain-survey/basin-branches.jpg). Straight-line diagram: [line-diagram-system.png](line-diagram-system.png). Whole system for Google Earth or My Maps: [system.kml](terrain-survey/system.kml) (main line at 4% and 3%, plus all basin lines).
 
@@ -44,9 +44,9 @@ Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brak
 
 Draft, 2026-12-07.
 
-- **Junction.** The branch leaves the **Roosevelt–Whiterocks branch at Lake Fork Jct**, a few hundred metres past North Junction, rather than as a three-way split at North Junction itself (author: three-way splits are rare in practice). It then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Corona plan](corona/README.md).
+- **Junction.** The branch leaves the **Roosevelt–Whiterocks branch at Lake Fork Jct**, a few hundred metres past North Junction, rather than as a three-way split at North Junction itself (author: three-way splits are rare in practice). It then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Myton plan](myton/README.md).
 - **The line.** Up the Lake Fork farm country past Upalco and Altamont, to **Mountain Home** at the foot of the climb, then on up to Moon Lake. Real GNIS names along the way worth keeping: **Upalco**, **Bluebell**, **Altamont**, **Boneta**, **Talmage**, **Mountain Home**.
-- **Mountain Home is the branch's base, and the road's third hub** after Corona and Vernal: the **sawmill**, an engine house and a small yard. **Logs** come down to it from logging spurs in the forest above (steep, temporary, Shay country, which suits the base game's logging engines). **Lumber, ties and mine timbers** go out down the branch. Keeping the mill here takes traffic away from Myton rather than adding to it.
+- **Mountain Home is the branch's base, and the road's third hub** after Myton and Vernal: the **sawmill**, an engine house and a small yard. **Logs** come down to it from logging spurs in the forest above (steep, temporary, Shay country, which suits the base game's logging engines). **Lumber, ties and mine timbers** go out down the branch. Keeping the mill here takes traffic away from Myton rather than adding to it.
 - **Why ~1906–10.** The 1905 opening of the reservation **(real)** put thousands of homesteaders into a nearly treeless basin, and they all needed lumber. In the progression it is a post-1905 milestone, like the farm branches.
 
 ### Where the road's timber comes from
@@ -71,9 +71,9 @@ So the mill doesn't need every log on the system: Mountain Home saws its own dis
 
 ## Operating picture
 
-- **Myton** is the centre and main base: main yard, shops (repairs and overhauls of the 3 ft fleet), engine terminal, and the junction for every line. The original concept's *Corona*.
+- **Myton** is the centre and main base: main yard, shops (repairs and overhauls of the 3 ft fleet), engine terminal, and the junction for every line.
 - **Vernal** is the **second hub**, not an afterthought (author, 2026-12-07): the basin's largest town, the ore yard where trains off the mountain are made up for Myton, an engine terminal, the helper base for the Uinta front, and the town that generates the most general freight. The line runs through it, not around it; it is also the flatter way, up Ashley Valley farmland rather than across the benches (sketch routes; a direct cutoff from Fort Duchesne was considered and dropped).
-- **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. The **Ewing Locomotive Works** converts standard-gauge engines and cars to 3 ft (the rebuild program). **In game, new stock arrives here.** No car changes gauge. The original concept's *Ewing's Forge*.
+- **Wellington** is the interchange with the standard-gauge Rio Grande. Home of **Mount Royal's copper smelter**: ore trains run straight onto its trestle, and the copper leaves on the Rio Grande. A **transload dock** brings coal onto the narrow gauge, and boxcar freight is handled across a platform. The **Ewing Locomotive Works** converts standard-gauge engines and cars to 3 ft (the rebuild program). **In game, new stock arrives here.** No car changes gauge.
 - **Helper bases:** the foot of Soldier Creek and **Dutch** at the foot of Gate Canyon (main line), plus Vernal (for the Uinta front).
 - Trains:
   - **ore trains** from Dyer to Vernal, then Myton, then over both summits to the smelter at Wellington;

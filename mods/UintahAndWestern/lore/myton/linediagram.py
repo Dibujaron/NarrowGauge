@@ -1,10 +1,10 @@
-"""Straight-line diagram of the Corona terminal. The system diagram is ../linediagram_system.py.
-usage (from the mod folder): python lore/corona/linediagram.py"""
+"""Straight-line diagram of the Myton terminal. The system diagram is ../linediagram_system.py.
+usage (from the mod folder): python lore/myton/linediagram.py"""
 import os, math
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 RED, BLUE = '#b00000', '#0055aa'
-# ---- Corona terminal, schematic ----------------------------------------------------------
+# ---- Myton terminal, schematic ----------------------------------------------------------
 from matplotlib.patches import Ellipse
 W, Hh, XL, YL = 22, 12, (-1, 122), (-7.3, 4.8)
 fig, ax = plt.subplots(figsize=(W, Hh), dpi=100); fig.subplots_adjust(0.01, 0.01, 0.99, 0.99)
@@ -15,8 +15,8 @@ def lab(x, y, t, **k): ax.text(x, y, t, fontsize=k.pop('fs', 9), **k)
 def bldg(x, y, w, h, t, fc='#f2e2b0', ec='k', **k):
     ax.add_patch(plt.Rectangle((x, y), w, h, fc=fc, ec=ec, lw=k.pop('lw', 1))); lab(x + w / 2, y + h / 2, t, ha='center', va='center', **k)
 PUR, ORG = '#7a3db8', '#d07000'
-# main line: south (Ewing's Forge) at left, north (the Bridge) at right
-L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, "< Main line to Ewing's Forge (MP 0)", color=RED, fontweight='bold')
+# main line: south (Wellington) at left, north (the Bridge) at right
+L([(0, 0), (100, 0)], RED, 3.5); lab(0, 0.3, "< Main line to Wellington (MP 0)", color=RED, fontweight='bold')
 # Theodore branch: leaves the south throat on the west side and runs off the bottom of the sheet
 L([(14, 0), (17, -1.0), (17, -4.5)], BLUE, 2.5)
 lab(17.4, -4.3, 'Theodore branch v\nto Bridgeland, Theodore', color=BLUE, fontweight='bold', va='bottom')
@@ -61,7 +61,7 @@ bldg(81.5, 0.9, 4.5, 0.6, 'Lumber & coal', fs=7.5)   # house track is double-end
 L([(71, 0), (72.5, -0.5), (80.5, -0.5), (82, 0)], RED, 2); lab(76.5, -0.45, 'Station track', fs=7.5, color=RED, ha='center', va='bottom')
 bldg(74, -1.3, 5, 0.5, 'DEPOT', fc='#f6f0dc', ec=RED, lw=1.5, fs=8, fontweight='bold', color=RED)
 ax.add_patch(plt.Rectangle((70, -3.6), 18, 2.0, fc='none', ec='0.4', ls='--', hatch='..', lw=0.8))
-lab(79, -2.6, 'town of Corona', fs=10, style='italic', color='0.3', ha='center', va='center')
+lab(79, -2.6, 'town of Myton', fs=10, style='italic', color='0.3', ha='center', va='center')
 # the Bridge and North Junction
 ax.add_patch(plt.Rectangle((89, -0.45), 4, 0.9, fc='#9cc3ff', ec='none')); L([(89, 0), (93, 0)], RED, 6)
 lab(91, -0.6, 'THE BRIDGE\nDuchesne River', ha='center', va='top', fs=8, fontweight='bold', color='#2a6fdb')
@@ -69,8 +69,8 @@ L([(100, 0), (106, 1.6)], RED, 3.5); L([(100, 0), (106, -1.6)], BLUE, 2.5)
 lab(100, -0.45, 'North Jct', fs=9, fontweight='bold', ha='center', va='top')
 lab(106.3, 1.6, 'Vernal line >\nFort Duchesne, Vernal\n(copper branch to Dyer)', color=RED, fontweight='bold', va='center')
 lab(106.3, -1.6, 'Roosevelt - Whiterocks\nbranch >', color=BLUE, fontweight='bold', va='center')
-lab(1, 4.3, "CORONA (Myton), MP 117: terminal schematic", fs=15, fontweight='bold')
+lab(1, 4.3, "MYTON, MP 117: terminal schematic", fs=15, fontweight='bold')
 lab(1, 3.75, 'South (Ewing\'s Forge) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
              'Not to scale: see plan-yard.jpg for the surveyed layout. House track double-ended; the industry spur (flour mill, stockyard) is worked off the yard lead.', fs=9, color='0.3', va='top')
 ax.set_xlim(*XL); ax.set_ylim(*YL); ax.axis('off')
-fig.savefig(os.path.join(HERE, 'line-diagram-corona.png'))
+fig.savefig(os.path.join(HERE, 'line-diagram-myton.png'))

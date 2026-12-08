@@ -1,7 +1,7 @@
 {
  "tracks": [
   {
-   "name": "Main line (from Ewing's Forge)",
+   "name": "Main line (from Wellington)",
    "kind": "main",
    "points": [
     [
@@ -14599,7 +14599,7 @@
    "l": 30
   },
   {
-   "name": "Town of Corona",
+   "name": "Town of Myton",
    "x": -175.3,
    "z": 49.1,
    "bearing": 21.0,

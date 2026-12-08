@@ -1,6 +1,6 @@
-"""Corona (Myton) track plan on the in-game terrain.
-usage (from the mod folder): python lore/corona/plan.py
-Writes lore/corona/plan.json (track polylines) and plan-overview.jpg / plan-yard.jpg."""
+"""Myton track plan on the in-game terrain.
+usage (from the mod folder): python lore/myton/plan.py
+Writes lore/myton/plan.json (track polylines) and plan-overview.jpg / plan-yard.jpg."""
 import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
@@ -15,7 +15,7 @@ tracks, features = [], []
 def T(p): tracks.append(p); return p
 
 # ---- main line --------------------------------------------------------------------------------
-south = Path(float(AX[0]), float(AZ[0]), 0, "Main line (from Ewing's Forge)", 'main')
+south = Path(float(AX[0]), float(AZ[0]), 0, "Main line (from Wellington)", 'main')
 south.pts = [(float(x), float(z)) for x, z in zip(AX[AZ >= -2600][:], AZ[AZ >= -2600][:])][:]  # approach inside the map
 south.pts = [p for p in south.pts if p[1] <= AZ[i]]
 T(south)
@@ -59,7 +59,7 @@ features.append(('Stockyard', *beside(IS, IS.length() - 40, -24), 70, 30))
 u = (math.sin(math.radians(B_MAIN)), math.cos(math.radians(B_MAIN)))
 s_edge = M.pts[0][0] * 0 + max((p[0] - M.pts[0][0]) * u[0] + (p[1] - M.pts[0][1]) * u[1] for p in IS.pts[-60:]) + 25  # town starts north of the spur
 s_top = sO + 160
-features.append(('Town of Corona', *beside(M, (s_edge + s_top) / 2, -190), s_top - s_edge, 320))
+features.append(('Town of Myton', *beside(M, (s_edge + s_top) / 2, -190), s_top - s_edge, 320))
 T(ladder_track(M, sO - 200, sO - 20, -5, name='Station track (passenger train)', kind='pass'))
 x, z, b = beside(M, sO - 110, -14); features.append(('Depot', x, z, b, 30, 9))
 # east side, south to north: stock pens (edge of town, downwind), flour mill, house track, lumber and coal
