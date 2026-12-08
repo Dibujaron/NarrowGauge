@@ -20,7 +20,7 @@ NOTES = {"Wellington": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of
          'Soldier Cr. summit': 'helpers off, wye', 'Dutch': 'helper base,\nengine house, wye',
          'Gate Canyon summit': 'helpers off, wye', "Myton": 'yard, shops,\nengine terminal'}
 NOTE_DX = {"Myton": -3, 'Foot of Soldier Cr.': 4, "Wellington": -1}
-BRANCH_NOTES = {'Hanna': 'sawmill', 'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
+BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
     ('Vernal line: Myton - Roosevelt - Vernal - Dyer', 130, [(8, '', 'P'), (15, 'Roosevelt', 'S'), (19, 'Ballard', 's'),
                                                 (29, 'Fort Duchesne', 'S'), (32.5, 'Gusher', 's'), (46, 'Halfway Hollow', 'P'),
@@ -33,7 +33,7 @@ BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
                                                     (39.6, 'Mountain Home', 'S'), (45, 'Towanta Flat', 'P'), (52, 'Lake Fork flats', 'P'),
                                                     (57, 'Raspberry Draw', 's'), (62, 'Moon Lake', 'T')], -1.0, 'branch'),
     ('River Branch', 76, [(8, '', 'P'), (15.7, 'Bridgeland', 'S'), (23, '', 'P'), (31, 'Theodore', 'S'), (43, 'Utahn', 'S'),
-                          (49, 'Rock Creek', 'P'), (61, 'Wagstaff Hollow', 'P'), (69, 'Tabiona', 'S'), (76, 'Hanna', 'T')], -2.4, 'branch'),
+                          (49, 'Rock Creek', 'P'), (61, 'Wagstaff Hollow', 'P'), (69, 'Tabiona', 'S'), (76, 'Hanna (sawmill)', 'T')], -2.4, 'branch'),
 ]
 
 def stn(ax, x, y, name, kind, color, above=True, note=None, fs=7.5, dx=0):
@@ -61,19 +61,29 @@ for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
 ax.text(58, -0.85, 'MAIN LINE  Wellington - Myton, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
         ha='center', fontsize=10, color=RED, fontweight='bold')
-# hub and branches: start at x = 117, fan to the right on separate rows
+# lines beyond the main line. Topology (author, 2026-12-07): the Vernal line carries straight on from Myton; the
+# Mountain Home line leaves it at Lake Fork Jct (just past the bridge, drawn stretched); the River Branch leaves the
+# main line at the south end of Myton yard. Each entry: (start x, start y) of the junction, row y, row start x.
 X0 = 117; scale = 0.62
+GEOM = {'Vernal': ((X0, 0), 0.0, X0),
+        'Mountain Home': ((X0 + 2.5, 0), -1.5, X0 + 5),
+        'River': ((115.3, 0), -2.9, X0 + 1)}
 for name, L, stops, y, style in BRANCHES:
     col = RED if style == 'main' else BLUE
-    ls = '--' if style == 'option' else '-'
-    ax.plot([X0, X0 + 3], [0, y], color=col, lw=2.6 if style == 'main' else 2, ls=ls)
-    xs = X0 + 3
-    ax.plot([xs, xs + L * scale], [y, y], color=col, lw=2.6 if style == 'main' else 2, ls=ls)
+    lw = 2.6 if style == 'main' else 2
+    (jx, jy), y, xs = next(v for k, v in GEOM.items() if name.startswith(k))
+    if (jx, jy) != (xs, y):
+        ax.plot([jx, xs, xs + 0.01], [jy, y, y], color=col, lw=lw)
+    ax.plot([xs, xs + L * scale], [y, y], color=col, lw=lw)
     ax.text(xs + L * scale + 1.2, y, f'{name}, {L} km', fontsize=9, color=col, va='center', fontweight='bold')
     for km, sn, kind in stops:
         stn(ax, xs + km * scale, y, sn, kind, col, above=(y >= 0), fs=7.5, note=BRANCH_NOTES.get(sn))
-ax.text(X0 + 8, 0.12, 'ore trains: Dyer - Vernal - Myton - Wellington (smelter)', fontsize=8, style='italic', color=RED)
-ax.set_xlim(-4, X0 + 3 + 130 * scale + 44); ax.set_ylim(-4.2, 3.6); ax.axis('off')
+# Lake Fork Jct and its wye leg
+ax.plot([X0 + 4.2, X0 + 3.6], [0, -1.0], color=BLUE, lw=1.2, ls='--')
+ax.text(X0 + 4.4, -0.45, 'Lake Fork Jct\n(wye)', fontsize=7.5, color=BLUE, fontweight='bold', va='center')
+ax.text(113.8, -1.9, 'south end\nof yard', fontsize=6.5, color=BLUE, style='italic', ha='right')
+ax.text(X0 + 14, -0.95, 'ore trains: Dyer - Vernal - Myton - Wellington (smelter)', fontsize=8, style='italic', color=RED, va='top')
+ax.set_xlim(-4, X0 + 3 + 130 * scale + 44); ax.set_ylim(-4.6, 3.6); ax.axis('off')
 ax.set_title("Uintah & Western Railway: straight-line diagram (not to scale across lines; main line to scale by km)", fontsize=14, loc='left')
 leg = [('station', 'T'), ('passing siding', 'P'), ('spur / short siding', 's'), ('summit', 'X')]
 for i, (lbl, kind) in enumerate(leg):
