@@ -183,7 +183,7 @@ See [`branches.md`](branches.md). In short:
 
 - **Vernal line:** Myton – Fort Duchesne – Vernal. Effectively a second main line.
 - **Copper (mine) branch:** Vernal – the Uinta front – Dyer. The fourth mountain district.
-- **Theodore branch** (to the real Duchesne), **Roosevelt – Whiterocks branch**: farm branches.
+- **River Branch** up the Duchesne: Theodore (the real Duchesne), Tabiona and Hanna, with a sawmill at Hanna. Roosevelt is on the Vernal line; there is no Whiterocks branch.
 - **Mountain Home line** up the Lake Fork to Mountain Home (sawmill) and Moon Lake. See [`branches.md`](branches.md#the-mountain-home-line).
 
 ## The Utes and the road
@@ -213,7 +213,7 @@ In reality Congress allotted the Uintah reservation and opened the rest to homes
 The realistic and non-villainous approach is that **the railroad didn't cause the opening, but it did profit from it**. The pressure came from Congress, land-seekers and mineral interests. The road's boom years start in 1905, and the lore should say so plainly. Our road's part is in how it behaves:
 
 - It **keeps the agreement**: Ute jobs and the rental continue after the opening.
-- It stays a **visible presence at Fort Duchesne** and Whiterocks, where the agency is.
+- It stays a **visible presence at Fort Duchesne**, where the agency moves once the railroad arrives.
 
 I'd recommend **not changing the opening**. It is real, documented history of real people who are still there. A railroad game rewriting it into something nicer would feel worse than telling it straight and keeping the railroad on the decent side of it.
 

@@ -27,16 +27,17 @@ river = np.array([p['position'] for p in json.load(open(os.path.join(ROOT, 'Data
 probe = Path(*M.end, M.b).straight(800, step=2).array()
 dmin = np.min(np.hypot(probe[:, None, 0] - river[None, :, 0], probe[:, None, 1] - river[None, :, 2]), axis=1)
 d_cross = float(np.argmin(dmin) * 2)
-M.straight(d_cross - 55).mark('Bridge S').straight(110).mark('Bridge N').straight(200).mark('North Junction')
-V = T(Path(*M.end, M.b, 'Vernal line (to Fort Duchesne, Vernal)', 'main'))
-V.curve(260, 82).straight(2600)
-R_ = T(Path(*M.end, M.b, 'Roosevelt - Whiterocks branch', 'branch'))
-R_.curve(320, 47).straight(2200)
-# Mountain Home line: leaves the Roosevelt branch a few hundred metres past North Junction (not a three-way split at North
-# Junction), then swings west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home.
-TB = T(turnout_to_offset(R_, 320, -6, 0, name='Mountain Home line (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
+M.straight(d_cross - 55).mark('Bridge S').straight(110).mark('Bridge N').straight(200)
+# North of the Bridge there is one line: the Vernal line, north-northeast to Roosevelt, then east to Fort Duchesne
+# and Vernal (author, 2026-12-07; the Roosevelt-Whiterocks branch and the old North Junction are gone).
+V = T(Path(*M.end, M.b, 'Vernal line (to Roosevelt, Fort Duchesne, Vernal)', 'main'))
+V.curve(320, 47).straight(2200)
+# Mountain Home line: leaves the Vernal line a few hundred metres past the Bridge at Lake Fork Jct, then swings
+# west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home. A wye at the junction
+# (leg still to fit) lets Mountain Home - Vernal trains run through without reversing in Myton.
+TB = T(turnout_to_offset(V, 320, -6, 0, name='Mountain Home line (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
 TB.to_bearing(280, 350); TB.straight(2800)
-features.append(('Lake Fork Jct', *point_on(R_, 320), 0, 0))
+features.append(('Lake Fork Jct (wye to add)', *point_on(V, 320), 0, 0))
 
 # ---- yard (west of the main) -------------------------------------------------------------------
 s_south, s_north = sO - 1380, sO - 380
@@ -96,8 +97,8 @@ T(turnout_to_offset(shop, shop.length() - 8, 8, 60, R=60, frog=20, name='Car sho
 T(turnout_to_offset(shop, shop.length() - 8, 13, 60, R=60, frog=20, name='Car shop track 2', kind='engine', reverse=True))
 features.append(('Car shop: car repairs (2 tracks)', *beside(shop, 85, 11), 50, 14))
 
-# ---- Theodore branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
-D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='Theodore branch (to Bridgeland, Theodore)', kind='branch', reverse=True))
+# ---- River Branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
+D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
 D.to_bearing(302, 220)
 D.straight(2200)
 

@@ -61,7 +61,7 @@ The timeline already has most of this:
 - **The lean 1890s** ([premise](premise.md#the-rebuild-program)): army and agency freight and little else, a road that made do with nothing.
 - **1901: the D&RG takes control of the RGW (real), and with it the road.** The new owners look at their little Utah subsidiary and find it run down.
 - **~1902–04: copper.** Mount Royal reopens Dyer, and the branch goes in.
-- **1905: the reservation opens (real).** The farm branches (Theodore, Roosevelt–Whiterocks) *can't* exist before this: the land was reservation. They are natural later milestones with a real date behind them.
+- **1905: the reservation opens (real).** The farm lines (the River Branch, the Mountain Home line) *can't* exist before this: the land was reservation. They are natural later milestones with a real date behind them.
 
 So a natural start is **about 1903**. As in Railroader generally, there is no strong "you": **the protagonist is the company**. The story is the road's: neglected through the 1890s, it gets a **new president sent over from the D&RG** after the 1901 takeover, and copper gives it the money to rebuild. The road stays a fairly independent subsidiary with its own name, charter and habits (author, 2026-12-07); the parent supplies the president and the capital, not the day-to-day running.
 
@@ -74,7 +74,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
 | Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Dutch, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
 | Vernal line, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
-| Theodore, Roosevelt–Whiterocks branches | Not built | One milestone each, after "1905" |
+| River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |
 | Mountain Home line to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
 | 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
 
@@ -91,4 +91,4 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Ballast: the **Soldier Creek gravel pit** at the foot of Soldier Creek; no tie plant (author, 2026-12-07). See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [ ] Move the stockyard from Myton to Minnie Maud?
-- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home sawmill and its log loaders, the plateau tie camp.
+- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.

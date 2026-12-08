@@ -4,7 +4,7 @@ A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron
 
 | File | What it is |
 |---|---|
-| [`plan-overview.jpg`](plan-overview.jpg) | The whole test map: main line, yard, branches, the Bridge, North Junction, on hillshade with 1 m contours |
+| [`plan-overview.jpg`](plan-overview.jpg) | The whole test map: main line, yard, branches, the Bridge, Lake Fork Jct, on hillshade with 1 m contours |
 | [`plan-yard.jpg`](plan-yard.jpg) | Close-up of the yard, engine terminal, shops and town end |
 | [`line-diagram-myton.png`](line-diagram-myton.png) | Terminal schematic (straight-line track diagram) |
 | `plan.py` → `plan.json` | The layout as code (track polylines in map metres). `render.py` and `linediagram.py` draw the pictures. The whole-system diagram is one level up: [`../line-diagram-system.png`](../line-diagram-system.png). Geometry helpers: `tools/trackgeom.py` |
@@ -17,8 +17,8 @@ Regenerate from the mod folder: `python lore/myton/plan.py && python lore/myton/
 - **Yard, engine terminal and shops all west of the main.** Six classification tracks plus a passing / arrival-departure track, about 600 m clear, with ladders at both ends. It is switched from the town end (yard lead). The roundhouse, turntable, coal, water and sand, the **back shops (heavy repairs and overhauls)** and the **car shop (car repairs)** sit just west of the yard, alongside its north half. The engine lead leaves the outside yard track near the north ladder, so engines off arriving trains reach the turntable through the yard and never cross the main. The shops don't depend on the turntable: a **shop lead** from the south end of the yard joins the far end of the shop track. The back shops have **two tracks** through the building; the car shop has **two stub tracks** entered from the shop lead end, so cars come and go without touching the engine terminal. The roundhouse has **5 stalls** (author, 2026-12-06), like Bryson in the base game; the back shops do the heavy work.
 - **Town end.** The town lies **west of the main** around the depot, at the north end of the yard. The depot has its own **station track**, about 180 m, so a passenger train can stand clear of the main. The **yard lead** runs north from the yard's north ladder to the edge of town, so the switcher can pull cuts without fouling the main. Off it, an **industry spur curves west along the south edge of town** to the flour mill and elevator and, at the far end, the stockyard (edge of town, downwind). East of the main, facing the town, a **double-ended house track** serves the freight house, the team track and the lumber and coal dealer. The town itself (buildings, streets) still needs modelling; Nexus building packs are the likely source.
 - **The Bridge.** The main crosses the Duchesne about 650 m north of the depot, where the river runs straight. The line was "the Bridge" before it was Myton.
-- **North Junction**, just over the river: the **Vernal line** (the ore route, effectively a second main) swings east, and the **Roosevelt–Whiterocks branch** goes north-northeast.
-- **Theodore branch** (to the real Duchesne) leaves the south throat and runs west-northwest up the river plain. It clears the toe of the bench southwest of town. Engines turn on the turntable, so there is no wye in town.
+- **North of the Bridge** there is one line, the **Vernal line**, heading north-northeast to Roosevelt and then east to Fort Duchesne and Vernal (author, 2026-12-07). A few hundred metres out, at **Lake Fork Jct**, the **Mountain Home line** leaves to the west-northwest; a wye there (still to fit) lets Mountain Home – Vernal trains run through. The Roosevelt–Whiterocks branch and the old North Junction are gone.
+- **River Branch** (to Theodore, the real Duchesne, and on to Hanna) leaves the south throat and runs west-northwest up the river plain. It clears the toe of the bench southwest of town. Engines turn on the turntable, so there is no wye in town.
 
 ## The new survey: `terrain-survey/locate.py`
 
@@ -41,5 +41,5 @@ Across the basin the two lines are nearly the same: this part of the route only 
 
 - ~~3% or 4% approach~~: **the 3% line** (author, 2026-12-06). It costs barely more than the 4% one, so the builders would have taken it (see the grade policy in [`../nine-mile-route.md`](../nine-mile-route.md)).
 - Run `locate.py` over the whole main line and the branches. It is local (pattern search), so in the canyons it needs a sensible starting line, such as the historic road.
-- ~~Timber branch: left off this plan~~: the **Mountain Home line** leaves the Roosevelt–Whiterocks branch at **Lake Fork Jct**, a few hundred metres past North Junction, not as a three-way split (author, 2026-12-07). See [`../branches.md`](../branches.md#the-timber-branch).
+- ~~Timber branch: left off this plan~~: the **Mountain Home line** leaves the Vernal line at **Lake Fork Jct**, a few hundred metres past North Junction, not as a three-way split (author, 2026-12-07). See [`../branches.md`](../branches.md#the-timber-branch).
 - Track centres are 4.5 m (standard gauge, for now); tighten for 3 ft when the base mod exists.

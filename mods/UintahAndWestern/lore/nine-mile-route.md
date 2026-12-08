@@ -24,7 +24,7 @@ It is **two climbs, not one**:
 | Gate Canyon summit | 77 | 2,177 m | |
 | **Wells Draw descent** | 77–112 | 2,177 → 1,600 m | 35 km at 1.6% average, opening out onto the basin. |
 | Basin run to Myton | 100–117 | 1,745 → 1,550 m | **The long straight desert run**, down Wells Draw and across Pleasant Valley. |
-| Myton ("the Bridge") | 117 | 1,550 m | Hub on the Duchesne River. Branches fan out to Duchesne, Roosevelt, Fort Duchesne and up the rivers toward the Uintas. |
+| Myton ("the Bridge") | 117 | 1,550 m | Hub on the Duchesne River. Branches fan out up the Duchesne (Theodore, Hanna), the Lake Fork (Mountain Home) and east through Roosevelt and Fort Duchesne toward the Uintas. |
 
 Images: [overview map](terrain-survey/ninemile-overview.jpg), [elevation profiles](terrain-survey/ninemile-profiles.jpg). For Google Earth or Google My Maps: [`terrain-survey/ninemile-routes.kml`](terrain-survey/ninemile-routes.kml).
 

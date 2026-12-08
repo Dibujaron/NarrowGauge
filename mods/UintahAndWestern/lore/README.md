@@ -6,7 +6,7 @@ Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/op
 |---|---|
 | [`premise.md`](premise.md) | Why the road exists and why the Rio Grande keeps it, why it is 3 ft, the copper, the timeline, the locomotive rebuild program, traffic, alternative premises |
 | [`nine-mile-route.md`](nine-mile-route.md) | Main line Wellington – Myton: profile, the two summits, 3% vs 4%, stations and sidings (including sidings on the grade), history |
-| [`branches.md`](branches.md) | Basin lines from Myton: the Vernal line through Vernal to Dyer, Theodore (Duchesne), Roosevelt–Whiterocks, timber option |
+| [`branches.md`](branches.md) | Basin lines from Myton: the Vernal line through Roosevelt and Vernal to Dyer, the River Branch to Theodore and Hanna, the Mountain Home line |
 | [`progression.md`](progression.md) | Game progression: industry scale (contract tiers, rates vs the base game), milestones (sidings and branches to build), the starting state |
 | [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile. Drawn by `linediagram_system.py` from the station table in `nine-mile-route.md` (kept by hand) |
 | [`myton/`](myton/README.md) | Track plan for the hub (Myton) on the in-game terrain, terminal straight-line diagram, and the new survey (`terrain-survey/locate.py`) |
