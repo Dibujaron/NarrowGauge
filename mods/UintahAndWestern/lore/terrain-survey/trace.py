@@ -53,6 +53,8 @@ ap.add_argument('--follow-smooth', type=float, default=40, help='follow legs: th
 ap.add_argument('--knot', type=float, default=40, help='no coming back within this many metres of the line 300 m-3 km back (no loops)')
 ap.add_argument('--max-turn', type=float, default=200, help='most the heading may turn within one 300 m window (deg): horseshoes yes, loops no')
 ap.add_argument('--grade-run', type=float, default=300, help='follow legs: grade penalties apply to the grade averaged over this length (m)')
+ap.add_argument('--drain-box', default='-80000,-90000,30000,15000', help='drainage-area box x0,z0,x1,z1 (default: the main line; branches: the basin)')
+ap.add_argument('--drain-fill', action='store_true', help='fill DEM pits first (branches: the big rivers)')
 ap.add_argument('--max-factor', type=float, default=2.5, help='follow legs: give up after this times the straight distance')
 a = ap.parse_args()
 
@@ -66,7 +68,7 @@ pts = np.array([[x0, z0]] + [[l[0], l[1]] for l in legs])
 B = (pts[:, 0].min() - a.margin - 500, pts[:, 1].min() - a.margin - 500, pts[:, 0].max() + a.margin + 500, pts[:, 1].max() + a.margin + 500)
 ground = Ground(*B, res=a.gres, smooth=a.gsmooth)
 ground_f = Ground(*B, res=10, smooth=a.follow_smooth) if any(l[4] == 'f' for l in legs) else None   # follow legs: rail rides this
-drain = Drainage(-80000, -90000, 30000, 15000)          # the whole system; cached
+drain = Drainage(*(float(v) for v in a.drain_box.split(',')), fill=a.drain_fill, down=2 if a.drain_fill else 1)   # cached per box
 
 TH = [(float(t), float(p)) for t, p in (q.split(':') for q in a.gpen.split(',') if q)]
 def gpen(gr):

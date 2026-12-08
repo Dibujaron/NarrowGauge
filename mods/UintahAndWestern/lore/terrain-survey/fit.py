@@ -26,6 +26,7 @@ ap.add_argument('--wiggle-dev', type=float, default=40, help='... and a wiggle m
 ap.add_argument('--vdev', type=float, default=3, help='... and the ground under it stays within this of the trace rail, beyond the trace own cut or fill (m; 0 = off)')
 ap.add_argument('--compound-max', type=float, default=2.0, help='open radii at most this factor to compound two curves')
 ap.add_argument('--compound-vdev', type=float, default=6, help='--vdev for compounding and dropping wiggles (m)')
+ap.add_argument('--splice-trace', type=float, default=0, help='put the trace back where the curves leave it by more than this (m; 0 = off)')
 ap.add_argument('--dev', type=float, default=40, help='simplify only while the line stays within this of the trace (m)')
 a = ap.parse_args()
 t = json.load(open(a.trace)); Tr0 = np.c_[t['x'], t['z']]
@@ -196,6 +197,34 @@ line, ov = hand.build(P, R, 5.0)
 i0 = int(np.argmin(np.linalg.norm(line - Tr0[0], axis=1))); i1 = int(np.argmin(np.linalg.norm(line - Tr0[-1], axis=1)))
 line = np.vstack([Tr0[0], line[i0 + 1:i1], Tr0[-1]])        # trim back to the true ends
 Tr = Tr0
+spliced = 0
+if a.splice_trace > 0:
+    # Where the curves still can't follow the trace (tight development loops whose curves don't
+    # fit between their PIs, so PIs were dropped and the corner cut), put the trace itself back:
+    # its curves are already no tighter than --rmin. Joins where line and trace agree within 3 m.
+    from scipy.spatial import cKDTree
+    LT = cKDTree(line); dT = LT.query(Tr)[0]
+    bad = dT > a.splice_trace; runs = []; i = 0
+    while i < len(Tr):
+        if bad[i]:
+            j = i
+            while j + 1 < len(Tr) and (bad[j + 1] or (j + 15 < len(Tr) and bad[j + 1:j + 15].any())): j += 1
+            s0, e0 = i, j
+            while s0 > 0 and dT[s0] > 3: s0 -= 1
+            while e0 < len(Tr) - 1 and dT[e0] > 3: e0 += 1
+            if runs and s0 <= runs[-1][1]: runs[-1] = (runs[-1][0], e0)
+            else: runs.append((s0, e0))
+            i = e0 + 1
+        else: i += 1
+    # trace point -> line index, matched monotonically (walk both forward together)
+    Mi = np.zeros(len(Tr), int); idx = 0
+    for k in range(len(Tr)):
+        hi = min(len(line), idx + 120)                        # 600 m ahead at 5 m
+        idx = idx + int(np.argmin(np.linalg.norm(line[idx:hi] - Tr[k], axis=1))); Mi[k] = idx
+    for s0, e0 in reversed(runs):
+        ia, ib = Mi[s0], Mi[e0]
+        if ib <= ia: continue
+        line = np.vstack([line[:ia], Tr[s0:e0 + 1], line[ib + 1:]]); spliced += 1
 dev = np.array([seg_dist(p, line) for p in Tr[::2]])
 Rc = R[1:-1]
 json.dump({'x': line[:, 0].round(2).tolist(), 'z': line[:, 1].round(2).tolist(), 'pi': np.c_[P, R].round(1).tolist(),
@@ -203,4 +232,4 @@ json.dump({'x': line[:, 0].round(2).tolist(), 'z': line[:, 1].round(2).tolist(),
 L = np.sum(np.linalg.norm(np.diff(line, axis=0), axis=1))
 print(f'{a.out}: {L/1000:.2f} km, {len(P)} PIs ({merged} merged, {dropped} dropped), radius {Rc.min():.0f}-{Rc.max():.0f} m '
       f'(median {np.median(Rc):.0f}; {np.mean(Rc >= a.rmax - 1)*100:.0f}% at rmax), tangent {np.sum(np.linalg.norm(np.diff(P,axis=0),axis=1) - (R[:-1]*np.tan(np.abs(np.r_[0,[defl(P,i) for i in range(1,len(P)-1)],0])[:-1]/2) + R[1:]*np.tan(np.abs(np.r_[0,[defl(P,i) for i in range(1,len(P)-1)],0])[1:]/2)))/L*100:.0f}% of length, '
-      f'off the trace: median {np.median(dev):.1f} m, max {dev.max():.1f} m' + (f'  WARNING overlap {ov:.0f} m' if ov > 1 else ''))
+      f'off the trace: median {np.median(dev):.1f} m, max {dev.max():.1f} m' + (f', trace spliced back in {spliced} places' if spliced else '') + (f'  WARNING overlap {ov:.0f} m' if ov > 1 else ''))
