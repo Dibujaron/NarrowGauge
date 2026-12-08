@@ -33,6 +33,11 @@ The author picked **Uintah & Western** (U&W):
 
 Related real name: **Tavaputs**, the plateau the main line climbs over (the West Tavaputs), is also recorded as a name of the Uintah Utes **(real)**. It would make a good locomotive or train name.
 
+## Lines (author, 2026-12-07)
+
+- **Main line**, Wellington – Myton – Vernal – Dyer: the ore route, so the main line runs to the mine. Myton splits it into the **Nine Mile Subdivision** (Wellington – Myton, 117 km) and the **Vernal Subdivision** (Myton – Dyer, 130 km).
+- **Mountain Home Branch** (Lake Fork Jct – Mountain Home – Moon Lake) and **River Branch** (Myton – Theodore – Hanna).
+
 ## Places
 
 Fictional names for real places, if wanted. Real names are fine too. The terrain is real, so the map can carry either.
@@ -44,7 +49,7 @@ Fictional names for real places, if wanted. Real names are fine too. The terrain
 | Foot of Gate Canyon, where it meets Nine Mile | Canyon-bottom station, helper base | **Dutch** (in use from 2026-12-07; it is not a railroad junction, so "Gate Canyon Jct" was dropped) |
 | Gate Canyon hairpin or horseshoe | The main line's set-piece; a passing siding inside it | **Bull Creek** (Bridge / Horseshoe) |
 | The copper mountain above Dyer | The mine and the company | **Mount Royal** (Mount Royal Copper) |
-| Duchesne (town) | Terminus of the Theodore branch | **Theodore**, its real name from 1905 (author, 2026-12-06). Avoids two towns called Duchesne alongside **Fort Duchesne** on the Vernal line. In our world it never takes the river's name |
+| Duchesne (town) | On the River Branch | **Theodore**, its real name from 1905 (author, 2026-12-06). Avoids two towns called Duchesne alongside **Fort Duchesne** on the Vernal Subdivision. In our world it never takes the river's name |
 | Duchesne River | The river through the hub | *Falconer River*, if renaming rivers too |
 
 **Real names for the towns (author, 2026-12-07).** For a day the interchange was *Ewing's Forge* and the hub *Corona*, as in the original concept. Having two names for each place confused more than it added, so the towns are **Wellington** and **Myton**. The name **Ewing** survives in the **Ewing Locomotive Works** at Wellington (the rebuild program), which grew out of Ewing's blacksmith forge on the Army road.

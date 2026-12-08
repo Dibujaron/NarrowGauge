@@ -12,16 +12,16 @@ All are sketch routes at the same 4% / curvature limits as the main line.
 
 | Line | Route | Length | Profile | Era (fiction) | Traffic |
 |---|---|---|---|---|---|
-| **Main line** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
-| **Vernal line** | Myton – **Roosevelt** (15 km) – **Fort Duchesne** (29) – **Vernal** (66) – up the Uinta front – **Dyer** (130) | 130 km | To Vernal: rolling, at most about 1.6% to Fort Duchesne, then Asphalt Ridge at up to about 2.6%. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 87–103 | To Vernal ~1897–1900; on to Dyer ~1902–04 | The road's **second main line**, and every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
+| **Main line, Nine Mile Subdivision** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
+| **Main line, Vernal Subdivision** | Myton – **Roosevelt** (15 km) – **Fort Duchesne** (29) – **Vernal** (66) – up the Uinta front – **Dyer** (130) | 130 km | To Vernal: rolling, at most about 1.6% to Fort Duchesne, then Asphalt Ridge at up to about 2.6%. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 87–103 | To Vernal ~1897–1900; on to Dyer ~1902–04 | **Main line** (not a branch): every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
 | **River Branch** (author, 2026-12-07) | Myton – Bridgeland – **Theodore** (real Duchesne, km 31) – Utahn – **Tabiona** – **Hanna** (about 76) | about 76 km | River grade all the way up the Duchesne: about 0.4% to Theodore, then about 0.8% (at most about 1.3% over 1 km) to Hanna | To Theodore ~1906; on to Hanna ~1908–12 | Farm produce, stock, the county seat after 1914; **logs and lumber** from the **Hanna sawmill** at the top. |
-| **Mountain Home line** (in, author 2026-12-07) | Lake Fork Jct (just out of Myton) – up the Lake Fork – Upalco – Altamont – **Mountain Home** – **Moon Lake** | 62 km | Easy up the Lake Fork farmland to Altamont; climbs about 1,000 m in all to 2,475 m, max 3.7% | ~1906–10, after the reservation opens | **Logs** down to the Mountain Home mill; **lumber, ties and mine timbers** out; summer tourists to Moon Lake. |
+| **Mountain Home Branch** (in, author 2026-12-07) | Lake Fork Jct (just out of Myton) – up the Lake Fork – Upalco – Altamont – **Mountain Home** – **Moon Lake** | 62 km | Easy up the Lake Fork farmland to Altamont; climbs about 1,000 m in all to 2,475 m, max 3.7% | ~1906–10, after the reservation opens | **Logs** down to the Mountain Home mill; **lumber, ties and mine timbers** out; summer tourists to Moon Lake. |
 
 Total: about **415 km** (sketch lengths).
 
 ### Above Vernal: the climb to Dyer
 
-The Vernal line's mountain district (formerly "the copper branch"; built as an extension, ~1902–04, but run as one line with the rest). Kilometres below are from Vernal; add 58 for the line's own kilometres from Myton.
+The Vernal Subdivision's mountain district (formerly "the copper branch"; built as an extension, ~1902–04, but run as one line with the rest). Kilometres below are from Vernal; add about 66 for kilometres from Myton.
 
 The fourth mountain district, and maybe the best. From the [map](terrain-survey/basin-branches.jpg):
 
@@ -39,11 +39,11 @@ The railhead is about as high as Cumbres Pass, so the branch gets **real winter*
 
 Ore trains run downhill loaded, at 4% under brakes: retainers, slow speeds, brake tests at the top. Empties and coal go up with helpers.
 
-### The Mountain Home line
+### The Mountain Home Branch
 
-Draft, 2026-12-07. Called the **Mountain Home line**, not the timber branch: it is a real line serving the Lake Fork farm towns as well as the woods (author).
+Draft, 2026-12-07. Called the **Mountain Home Branch**, not the timber branch: it is a real line serving the Lake Fork farm towns as well as the woods (author).
 
-- **Junction.** The line leaves the **Vernal line at Lake Fork Jct**, a few hundred metres north of the Myton bridge (author: no three-way split at the bridge). A **wye** there lets Mountain Home – Vernal trains run through without reversing in Myton, and turns engines. It then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Myton plan](myton/README.md).
+- **Junction.** The line leaves the **Vernal Subdivision at Lake Fork Jct**, a few hundred metres north of the Myton bridge (author: no three-way split at the bridge). A **wye** there lets Mountain Home – Vernal trains run through without reversing in Myton, and turns engines. It then swings west-northwest along the river plain north of the Duchesne to the **Lake Fork River**, which joins the Duchesne about 4 km northwest of Myton (USGS gazetteer), and follows it up. Sketched in the [Myton plan](myton/README.md).
 - **The line.** Up the Lake Fork farm country past Upalco and Altamont, to **Mountain Home** at the foot of the climb, then on up to Moon Lake. Real GNIS names along the way worth keeping: **Upalco**, **Bluebell**, **Altamont**, **Boneta**, **Talmage**, **Mountain Home**.
 - **Mountain Home is the line's base, and the road's third hub** after Myton and Vernal: the **sawmill**, an engine house and a small yard. **Logs** come down to it from logging spurs in the forest above (steep, temporary, Shay country, which suits the base game's logging engines). **Lumber, ties and mine timbers** go out down the branch. Keeping the mill here takes traffic away from Myton rather than adding to it.
 - **Why ~1906–10.** The 1905 opening of the reservation **(real)** put thousands of homesteaders into a nearly treeless basin, and they all needed lumber. In the progression it is a post-1905 milestone, like the farm branches.
@@ -64,7 +64,7 @@ The Uinta forest runs along the whole south face of the range, not just above Mo
 | Where | What | In game |
 |---|---|---|
 | **Lake Fork and Yellowstone drainages**, above Mountain Home | The biggest stand within reach; the main logging district | Log loaders on spurs above Mountain Home, feeding the **Mountain Home sawmill** (logs → lumber) |
-| **The pine plateau on the Vernal line** above the Uinta front (Vernal-line km ~103–120, 2,550–2,790 m) | The mine's own timber: props and lagging for Dyer, ties for the road. Real mining districts cut their timber close by | A small **tie and timber camp**: loads `rr/ties` and lumber. Ties feed the road's own siding milestones |
+| **The pine plateau on the Vernal Subdivision** above the Uinta front (Vernal Subdivision km ~103–120, 2,550–2,790 m) | The mine's own timber: props and lagging for Dyer, ties for the road. Real mining districts cut their timber close by | A small **tie and timber camp**: loads `rr/ties` and lumber. Ties feed the road's own siding milestones |
 | **Upper Duchesne**, above Hanna | The hills at the head of the River Branch | Log spurs above Hanna, feeding the **Hanna sawmill** |
 | West Tavaputs near **Soldier Creek summit** | Mostly pinyon and juniper with some fir and aspen near the summit; poor sawtimber | Not used, or a small post-and-pole loading |
 
@@ -72,24 +72,24 @@ So no one mill needs every log on the system: Mountain Home and Hanna each saw t
 
 ### Notes per line
 
-- **Vernal line.** It crosses the Uinta River and the benches between the rivers, and past Fort Duchesne it runs up Ashley Valley. Vernal is the basin's biggest town, and in reality it never had a railroad. In 1916 the Bank of Vernal was famously built from bricks **sent by parcel post** from Salt Lake City, because mailing them was cheaper than wagon freight, and the Post Office changed its rules because of it **(real)**. In our world that never had to happen.
-- **Roosevelt** is on the Vernal line, not a branch (author, 2026-12-07). The line goes Myton – Roosevelt – Fort Duchesne – Vernal, the way US-40 does. That is about 7 km longer than the direct line by the river to Fort Duchesne (rough routing: about 29–31 km against 22–24, both at most about 1.6%), and puts the town that became the largest in that part of the basin on the main line. Real Roosevelt was founded in 1905 **(real)**; in our world it grows up beside the railroad.
+- **Vernal Subdivision.** It crosses the Uinta River and the benches between the rivers, and past Fort Duchesne it runs up Ashley Valley. Vernal is the basin's biggest town, and in reality it never had a railroad. In 1916 the Bank of Vernal was famously built from bricks **sent by parcel post** from Salt Lake City, because mailing them was cheaper than wagon freight, and the Post Office changed its rules because of it **(real)**. In our world that never had to happen.
+- **Roosevelt** is on the Vernal Subdivision, not a branch (author, 2026-12-07). The line goes Myton – Roosevelt – Fort Duchesne – Vernal, the way US-40 does. That is about 7 km longer than the direct line by the river to Fort Duchesne (rough routing: about 29–31 km against 22–24, both at most about 1.6%), and puts the town that became the largest in that part of the basin on the main line. Real Roosevelt was founded in 1905 **(real)**; in our world it grows up beside the railroad.
 - **Whiterocks: no branch.** Whiterocks was the Uintah Indian agency's headquarters from 1868 to 1912, when the agency moved to Fort Duchesne after the army left **(real)**. In our world the move comes sooner and for a reason: the railroad reaches Fort Duchesne about 1900, and the agency follows the rails there. Whiterocks stays a small Ute settlement off the line. A short agency or logging branch up from Fort Duchesne stays a possible later option.
-- **Moon Lake** is a natural glacial lake, dammed small before 1920 and enlarged in 1938 **(real)**. It's the "lake at the end of the line" on the Mountain Home line.
+- **Moon Lake** is a natural glacial lake, dammed small before 1920 and enlarged in 1938 **(real)**. It's the "lake at the end of the line" on the Mountain Home Branch.
 - **Ouray** is now off the line. That matters if the name "Ouray Valley" is wanted (see [`naming.md`](naming.md)).
 
 ## Stations and sidings (first cut)
 
 2026-12-07. From the sketch routes in [`terrain-survey/system.kml`](terrain-survey/system.kml), with elevations sampled from the 30 m model and names from the USGS gazetteer **(real names)**. Grades are over 2 km. Sidings sit about every 6–10 km, at towns where there are any, and on the breathers of the climbs. In the game each passing siding is a milestone ([`progression.md`](progression.md)). The kilometres will move when these lines are located properly, as the main line was.
 
-### Vernal line
+### Vernal Subdivision
 
 Kilometres from Myton, by Roosevelt (author, 2026-12-07). Past Fort Duchesne the kilometres are the old ones plus about 8; above Vernal, add about 65.7 to the old "copper branch" kilometres. All approximate until the line is located.
 
 | km | Elev | Site | Role |
 |---|---|---|---|
 | 0 | 1,549 m | **Myton** | Hub |
-| 0.3 | 1,549 m | **Lake Fork Jct** | Junction and wye: the Mountain Home line |
+| 0.3 | 1,549 m | **Lake Fork Jct** | Junction and wye: the Mountain Home Branch |
 | 8 | ~1,545 m | | Passing siding |
 | 15 | 1,555 m | **Roosevelt** | Station, passing siding, freight house; farm town |
 | 19 | ~1,530 m | Ballard | Siding |
@@ -110,13 +110,13 @@ Kilometres from Myton, by Roosevelt (author, 2026-12-07). Past Fort Duchesne the
 | 124 | 2,879 m | Mill Park | Siding |
 | 130 | 2,993 m | **Dyer** | Mine, concentrator, camp |
 
-### Mountain Home line
+### Mountain Home Branch
 
 Kilometres from Myton (Lake Fork Jct is at about km 0.3).
 
 | km | Elev | Site | Role |
 |---|---|---|---|
-| 0.3 | 1,549 m | **Lake Fork Jct** | Junction with the Vernal line; wye |
+| 0.3 | 1,549 m | **Lake Fork Jct** | Junction with the Vernal Subdivision; wye |
 | 2–6 | | Flattop Butte | Climb onto the bench, 2–3% |
 | 9 | 1,663 m | Ioka | Passing siding |
 | 17.6 | 1,754 m | **Upalco** | Station, passing siding |
@@ -164,19 +164,19 @@ Kilometres from Myton. Above Theodore the positions come from a rough least-cost
 ## Possible build order for the map
 
 1. **Main line Wellington – Myton**, with the Wellington smelter and transload dock, and Myton yard.
-2. **Vernal line** to Vernal, then on up the Uinta front to Dyer: the reason the road exists.
+2. **Vernal Subdivision** to Vernal, then on up the Uinta front to Dyer: the reason the road exists.
 3. **River Branch** to Theodore, later on to Tabiona and Hanna: easy, and it gives Myton something to switch.
-4. **Mountain Home line** to Mountain Home and Moon Lake.
+4. **Mountain Home Branch** to Mountain Home and Moon Lake.
 5. Option: the 3% main-line relocation.
 
 ## Open
 
-- [x] First-cut stations and sidings for the Vernal line and the Mountain Home line (above).
+- [x] First-cut stations and sidings for the Vernal Subdivision and the Mountain Home Branch (above).
 - [x] First-cut stations and sidings for the River Branch.
-- [x] Roosevelt on the Vernal line; no Whiterocks branch (author, 2026-12-07).
+- [x] Roosevelt on the Vernal Subdivision; no Whiterocks branch (author, 2026-12-07).
 - [ ] Fit the wye at Lake Fork Jct in the Myton plan.
 - [ ] A closer look at the Uinta front climb (Vernal-line km ~87–103): where the switchbacks or loops go, and whether the 30 m data shows a better line up Dry Fork or Brush Creek.
-- [x] The Mountain Home line is in, with its mill at Mountain Home (author, 2026-12-07).
+- [x] The Mountain Home Branch is in, with its mill at Mountain Home (author, 2026-12-07).
 - [ ] Industries: the mine and concentrator at Dyer, the Wellington smelter and transload dock, coal docks, stock pens, grain elevators.
 - [x] Verified the Moon Lake, Whiterocks agency, Vernal parcel-post and Dyer mine details.
 

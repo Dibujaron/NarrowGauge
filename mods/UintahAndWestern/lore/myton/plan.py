@@ -28,14 +28,14 @@ probe = Path(*M.end, M.b).straight(800, step=2).array()
 dmin = np.min(np.hypot(probe[:, None, 0] - river[None, :, 0], probe[:, None, 1] - river[None, :, 2]), axis=1)
 d_cross = float(np.argmin(dmin) * 2)
 M.straight(d_cross - 55).mark('Bridge S').straight(110).mark('Bridge N').straight(200)
-# North of the Bridge there is one line: the Vernal line, north-northeast to Roosevelt, then east to Fort Duchesne
+# North of the Bridge there is one line: the Vernal Subdivision, north-northeast to Roosevelt, then east to Fort Duchesne
 # and Vernal (author, 2026-12-07; the Roosevelt-Whiterocks branch and the old North Junction are gone).
-V = T(Path(*M.end, M.b, 'Vernal line (to Roosevelt, Fort Duchesne, Vernal)', 'main'))
+V = T(Path(*M.end, M.b, 'Vernal Subdivision (to Roosevelt, Fort Duchesne, Vernal)', 'main'))
 V.curve(320, 47).straight(2200)
-# Mountain Home line: leaves the Vernal line a few hundred metres past the Bridge at Lake Fork Jct, then swings
+# Mountain Home Branch: leaves the Vernal Subdivision a few hundred metres past the Bridge at Lake Fork Jct, then swings
 # west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home. A wye at the junction
 # (leg still to fit) lets Mountain Home - Vernal trains run through without reversing in Myton.
-TB = T(turnout_to_offset(V, 320, -6, 0, name='Mountain Home line (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
+TB = T(turnout_to_offset(V, 320, -6, 0, name='Mountain Home Branch (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
 TB.to_bearing(280, 350); TB.straight(2800)
 features.append(('Lake Fork Jct (wye to add)', *point_on(V, 320), 0, 0))
 

@@ -172,7 +172,7 @@ Mapped onto loads that **exist in the base game** (checked in `AssetPacksCore/lo
 
 If loads can be added cheaply, gilsonite can come back **as secondary traffic, not the road's identity**:
 
-- **Small version:** the real "pioneer vein" lay about 2 miles east of Fort Duchesne **(real)**, right beside the Vernal line. A short spur and a sacking house make one more industry on the line, with boxcars of sacked gilsonite going out with the ore.
+- **Small version:** the real "pioneer vein" lay about 2 miles east of Fort Duchesne **(real)**, right beside the Vernal Subdivision. A short spur and a sacking house make one more industry on the line, with boxcars of sacked gilsonite going out with the ore.
 - **Big version: an eastern expansion.** The extension to Ouray and Bonanza, already routed in the first sketch (94 km, gentle, with a Green River bridge), becomes a **later expansion direction** for the map. It might be built ~1910s, or left as "the line the road always meant to build". In our world the real **Uintah Railway** (1904–39, 3 ft, from Mack, Colorado to the eastern veins) is **never built**. It was a poor railroad, and with a competitor already in the basin it would not have been. That also removes any confusion with the road's own name.
 
 What gilsonite *is*, for players: a natural asphalt, a shiny black rock mined from vertical veins. It was used in paints, inks, varnishes and insulation **(real)**. In game it is just "Gilsonite (sacked)" in a boxcar.
@@ -181,10 +181,10 @@ What gilsonite *is*, for players: a natural asphalt, a shiny black rock mined fr
 
 See [`branches.md`](branches.md). In short:
 
-- **Vernal line:** Myton – Fort Duchesne – Vernal. Effectively a second main line.
+- **Main line, Vernal Subdivision:** Myton – Roosevelt – Fort Duchesne – Vernal – Dyer. The main line runs Wellington to Dyer; Myton divides it into the Nine Mile Subdivision (Wellington – Myton) and the Vernal Subdivision.
 - **Copper (mine) branch:** Vernal – the Uinta front – Dyer. The fourth mountain district.
-- **River Branch** up the Duchesne: Theodore (the real Duchesne), Tabiona and Hanna, with a sawmill at Hanna. Roosevelt is on the Vernal line; there is no Whiterocks branch.
-- **Mountain Home line** up the Lake Fork to Mountain Home (sawmill) and Moon Lake. See [`branches.md`](branches.md#the-mountain-home-line).
+- **River Branch** up the Duchesne: Theodore (the real Duchesne), Tabiona and Hanna, with a sawmill at Hanna. Roosevelt is on the Vernal Subdivision; there is no Whiterocks branch.
+- **Mountain Home Branch** up the Lake Fork to Mountain Home (sawmill) and Moon Lake. See [`branches.md`](branches.md#the-mountain-home-line).
 
 ## The Utes and the road
 

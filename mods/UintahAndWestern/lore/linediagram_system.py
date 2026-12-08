@@ -22,13 +22,13 @@ NOTES = {"Wellington": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of
 NOTE_DX = {"Myton": -3, 'Foot of Soldier Cr.': 4, "Wellington": -1}
 BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
-    ('Vernal line: Myton - Roosevelt - Vernal - Dyer', 130, [(8, '', 'P'), (15, 'Roosevelt', 'S'), (19, 'Ballard', 's'),
+    ('Main line, Vernal Subdivision', 130, [(8, '', 'P'), (15, 'Roosevelt', 'S'), (19, 'Ballard', 's'),
                                                 (29, 'Fort Duchesne', 'S'), (32.5, 'Gusher', 's'), (46, 'Halfway Hollow', 'P'),
                                                 (54, 'foot of Asphalt Ridge', 's'), (59, 'Asphalt Ridge', 'P'), (66, 'Vernal', 'T'),
                                                 (69, 'Maeser', 's'), (75, '', 'P'), (83, 'Brush Creek', 'P'), (92, 'Gompers Canyon', 'P'),
                                                 (106, 'Taylor Mtn plateau', 'P'), (113, 'Grasshopper Flat (tie camp)', 's'),
                                                 (118, 'Twin Parks', 'P'), (124, 'Mill Park', 's'), (130, 'Dyer', 'T')], 1.0, 'main'),
-    ('Mountain Home line (from Lake Fork Jct)', 62, [(4, 'Flattop Butte', 's'), (9, 'Ioka', 'P'), (17.6, 'Upalco', 'S'),
+    ('Mountain Home Branch (from Lake Fork Jct)', 62, [(4, 'Flattop Butte', 's'), (9, 'Ioka', 'P'), (17.6, 'Upalco', 'S'),
                                                     (22, 'Pigeon Water', 'P'), (28.4, 'Altamont', 'S'), (33, 'Altonah', 'P'),
                                                     (39.6, 'Mountain Home', 'S'), (45, 'Towanta Flat', 'P'), (52, 'Lake Fork flats', 'P'),
                                                     (57, 'Raspberry Draw', 's'), (62, 'Moon Lake', 'T')], -1.0, 'branch'),
@@ -59,13 +59,13 @@ RED, BLUE = '#b00000', '#0055aa'
 ax.plot([0, 117], [0, 0], color=RED, lw=3, solid_capstyle='butt')
 for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
-ax.text(58, -0.85, 'MAIN LINE  Wellington - Myton, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
+ax.text(58, -0.85, 'MAIN LINE, Nine Mile Subdivision: Wellington - Myton, 117 km, 3 ft gauge, ruling grade 4%',
         ha='center', fontsize=10, color=RED, fontweight='bold')
-# lines beyond the main line. Topology (author, 2026-12-07): the Vernal line carries straight on from Myton; the
-# Mountain Home line leaves it at Lake Fork Jct (just past the bridge, drawn stretched); the River Branch leaves the
+# lines beyond the main line. Topology (author, 2026-12-07): the Vernal Subdivision carries straight on from Myton; the
+# Mountain Home Branch leaves it at Lake Fork Jct (just past the bridge, drawn stretched); the River Branch leaves the
 # main line at the south end of Myton yard. Each entry: (start x, start y) of the junction, row y, row start x.
 X0 = 117; scale = 0.62
-GEOM = {'Vernal': ((X0, 0), 0.0, X0),
+GEOM = {'Main line': ((X0, 0), 0.0, X0),
         'Mountain Home': ((X0 + 2.5, 0), -1.5, X0 + 5),
         'River': ((115.3, 0), -2.9, X0 + 1)}
 for name, L, stops, y, style in BRANCHES:
@@ -98,6 +98,6 @@ pr.set_xlim(-4, 121); pr.set_ylim(1500, 2420); pr.set_xlabel("km from Wellington
 pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Dutch. Above Vernal the line climbs ~1,370 m to Dyer (~2,990 m);\n"
-         "ore runs downhill loaded, under retainers. The River Branch and Mountain Home line are farm and timber lines;\n"
-         "sawmills at Mountain Home and Hanna. The Mountain Home line leaves the Vernal line at Lake Fork Jct (wye).", fontsize=9, va='top')
+         "ore runs downhill loaded, under retainers. The River Branch and Mountain Home Branch are farm and timber lines;\n"
+         "sawmills at Mountain Home and Hanna. The Mountain Home Branch leaves the Vernal Subdivision at Lake Fork Jct (wye).", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))

@@ -57,7 +57,7 @@ def render(out, X0, X1, Z0, Z1, f, minor, major, label_tracks, size):
     ax.set_title("Myton: proposed track plan on the in-game terrain", fontsize=12)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], color=c, lw=w, label=k) for k, (c, w) in
-                       {'Main line, Vernal line': STYLE['main'], 'Passing / A-D track': STYLE['pass'], 'Yard': STYLE['yard'],
+                       {'Main line, Vernal Subdivision': STYLE['main'], 'Passing / A-D track': STYLE['pass'], 'Yard': STYLE['yard'],
                         'Branches': STYLE['branch'], 'Engine terminal': STYLE['engine'], 'Industry spurs': STYLE['spur']}.items()]
               + [Line2D([], [], color='#2a6fdb', lw=4, label='Duchesne River')], loc='lower right', fontsize=8)
     fig.tight_layout(); fig.savefig(out, pil_kwargs={'quality': 88})

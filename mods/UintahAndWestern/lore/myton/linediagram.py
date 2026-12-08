@@ -69,7 +69,7 @@ L([(93, 0), (112, 0)], RED, 3.5)
 L([(100, 0), (104, -1.6), (110, -1.6)], BLUE, 2.5); L([(106, 0), (104.5, -1.4)], BLUE, 1.6, '--')
 lab(100, -0.35, 'Lake Fork Jct', fs=9, fontweight='bold', ha='right', va='top')
 lab(105.5, -0.55, 'wye leg', fs=7.5, color=BLUE, ha='left')
-lab(108, 0.35, 'Vernal line >  Roosevelt, Fort Duchesne, Vernal, Dyer', color=RED, fontweight='bold', va='bottom', ha='center', fs=8.5)
+lab(108, 0.35, 'Vernal Subdivision >  Roosevelt, Fort Duchesne, Vernal, Dyer', color=RED, fontweight='bold', va='bottom', ha='center', fs=8.5)
 lab(110.3, -1.6, 'Mountain Home\nline >', color=BLUE, fontweight='bold', va='center')
 lab(1, 4.3, "MYTON, MP 117: terminal schematic", fs=15, fontweight='bold')
 lab(1, 3.75, 'South (Wellington) at left, north (the Bridge) at right. East side above the main line, west side below.\n'
