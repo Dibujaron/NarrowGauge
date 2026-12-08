@@ -6,6 +6,7 @@ using Core;
 using Game;
 using Game.State;
 using HarmonyLib;
+using KeyValue.Runtime;
 using Model;
 using Model.Ops;
 using Model.Ops.AutoDestinations;
@@ -61,6 +62,7 @@ namespace NarrowGauge
         internal static bool IsFree(Car car)
         {
             if (car == null || !car.IsOwnedByPlayer || car.IsInBardo) return false;
+            if (car.CarType.IsMaintenanceOfWay || IsHeld(car)) return false;
             if (car.Waybill.HasValue) return false;
             if (car.HasAutoDestination(AutoDestinationType.Empty) || car.HasAutoDestination(AutoDestinationType.Load)) return false;
             return car.Definition.LoadSlots.Count > 0;
@@ -131,9 +133,9 @@ namespace NarrowGauge
         /// Fills the interchange's orders from free cars, oldest order first, nearest car first. Orders that
         /// are left stay in the list.
         /// </summary>
-        internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled)
+        internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled, Car except = null)
         {
-            List<Car> free = TrainController.Shared.Cars.Where(IsFree).ToList();
+            List<Car> free = TrainController.Shared.Cars.Where(c => c != except && IsFree(c)).ToList();
             int assigned = 0;
             for (int i = 0; i < orders.Count; i++)
             {
@@ -211,9 +213,79 @@ namespace NarrowGauge
             int graceDays = Ops.CalculateGraceDays(origin, order.Destination);
             var waybill = new Waybill(TimeWeather.Now, origin, order.Destination, payment, completed: false, order.Tag, graceDays);
             car.SetWaybill(waybill);
+            car.KeyValueObject[KeyClaim] = order.Criteria.IsEmpty ? ClaimValue(order, interchange) : Value.Null();
             StateManager.Shared.OpsHistory.RecordWaybillCreated(car.id, waybill,
                 IndustryIdFor(waybill.Origin), IndustryIdFor(waybill.Destination));
             Loader.Log($"Home fleet: {car.DisplayName} -> {order.Destination.Identifier} ({order.Criteria})");
+        }
+
+        // ---- Hold and release ----
+
+        /// <summary>A held car is never given a home-fleet order: cars in work service, or set aside.</summary>
+        internal const string KeyHold = "ng.hold";
+
+        /// <summary>The empty order a car was given, so it can be put back if the car is released.</summary>
+        internal const string KeyClaim = "ng.claim";
+
+        internal static bool IsHeld(Car car) => car.KeyValueObject[KeyHold].BoolValue;
+
+        private static Value ClaimValue(Order order, Interchange interchange) =>
+            Value.Dictionary(new Dictionary<string, Value>
+            {
+                ["interchange"] = Value.String(interchange.Identifier),
+                ["destination"] = Value.String(order.Destination.Identifier),
+                ["filter"] = Value.String(order.Criteria.CarTypeFilter?.queryString ?? ""),
+                ["load"] = Value.String(order.Criteria.Load?.id ?? ""),
+                ["tag"] = Value.String(order.Tag ?? ""),
+                ["noPayment"] = Value.Bool(order.NoPayment),
+                ["byCount"] = Value.Bool(order.Quantity.QuantityType == OrderQuantityType.CarCount),
+            });
+
+        /// <summary>
+        /// A car on its way, empty, to an order the home fleet gave it. Releasing it puts the order back.
+        /// Once it has been loaded, or its waybill has changed, the claim no longer counts.
+        /// </summary>
+        internal static bool IsClaimedEmpty(Car car)
+        {
+            Value claim = car.KeyValueObject[KeyClaim];
+            if (claim.IsNull || !car.Waybill.HasValue || !IsEmpty(car)) return false;
+            return car.Waybill.Value.Destination.Identifier == claim["destination"].StringValue;
+        }
+
+        /// <summary>
+        /// Takes the car off its home-fleet order and gives the order to another free car if one fits, or puts
+        /// it back as an open order. The released car is not given the same order again at once.
+        /// </summary>
+        internal static void Release(Car car)
+        {
+            if (!IsClaimedEmpty(car)) return;
+            Value claim = car.KeyValueObject[KeyClaim];
+            OpsCarPosition destination = car.Waybill.Value.Destination;
+            car.KeyValueObject[KeyClaim] = Value.Null();
+            car.SetWaybill(null);
+            Loader.Log($"Home fleet: {car.DisplayName} released from {destination.Identifier}");
+
+            Interchange interchange = All.FirstOrDefault(i => i.Identifier == claim["interchange"].StringValue);
+            if (interchange == null || !StateManager.IsHost) return;
+            string filter = claim["filter"].StringValue;
+            string loadId = claim["load"].StringValue;
+            Load load = string.IsNullOrEmpty(loadId) ? null : CarLoadLibrary.GetLoad(loadId);
+            var criteria = new OrderCriteria(string.IsNullOrEmpty(filter) ? null : new CarTypeFilter(filter), load, empty: true);
+            string tag = claim["tag"].StringValue;
+            var order = new Order(criteria, OrderQuantity.CarCount(1), destination, string.IsNullOrEmpty(tag) ? null : tag,
+                claim["noPayment"].BoolValue);
+            if (!claim["byCount"].BoolValue && load != null)
+                order.Quantity = OrderQuantity.LoadAmount(new OpsCarAdapter(car, Ops).QuantityOfLoad(load).capacity);
+            var list = new List<Order> { order };
+            FillOrders(interchange, list, out _, except: car);
+            foreach (Order left in list) interchange.AddOrder(left);
+        }
+
+        /// <summary>Holds or unholds the car. Holding a car on its way empty to an order releases it.</summary>
+        internal static void SetHold(Car car, bool hold)
+        {
+            car.KeyValueObject[KeyHold] = hold ? Value.Bool(true) : Value.Null();
+            if (hold) Release(car);
         }
 
         internal static void Announce(Interchange interchange, int assigned, int unfilled)

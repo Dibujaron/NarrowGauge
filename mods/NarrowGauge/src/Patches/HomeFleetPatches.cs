@@ -45,6 +45,7 @@ namespace NarrowGauge.Patches
             if (!HomeFleet.Any || car == null || !car.IsOwnedByPlayer) return true;
             if (!HomeFleet.Is(HomeFleet.InterchangeFor(carPosition, car.Waybill?.Origin))) return true;
             if (!TrainController.Shared.TryGetCarForId(car.Id, out Car model)) return true;
+            model.KeyValueObject[HomeFleet.KeyClaim] = KeyValue.Runtime.Value.Null();
             model.SetWaybillAuto(null, __instance);
             if (!model.Waybill.HasValue && !HomeFleet.TryAssignReleased(model, carPosition))
                 Loader.Log($"Home fleet: {model.DisplayName} released at {carPosition.Identifier}, no open order");

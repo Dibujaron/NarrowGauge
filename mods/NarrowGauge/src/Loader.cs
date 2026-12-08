@@ -29,6 +29,7 @@ namespace NarrowGauge
                         modContext.Log.Error(ex, $"Failed to apply {type.Name}");
                     }
                 }
+                HomeFleetInspector.Register();
                 Log("Loaded");
             }
             catch (Exception ex)

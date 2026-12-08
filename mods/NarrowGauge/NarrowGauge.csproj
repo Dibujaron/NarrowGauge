@@ -23,6 +23,7 @@
     <Reference Include="0Harmony"><HintPath>$(RrManagedDir)\0Harmony.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="KeyValue.Runtime"><HintPath>$(RrManagedDir)\KeyValue.Runtime.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Core"><HintPath>$(RrManagedDir)\Core.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>$(RrManagedDir)\Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(RrManagedDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>

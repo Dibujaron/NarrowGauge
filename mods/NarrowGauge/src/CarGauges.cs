@@ -25,6 +25,8 @@ namespace NarrowGauge
                 else ByDefinition[definitionIdentifier] = gauge;
                 AnyRegistered = ByDefinition.Count > 0;
             }
+            // Prices of narrow-gauge freight cars depend on their gauge (Patches.NarrowFreightPrice).
+            EquipmentPricing.Invalidate();
         }
 
         internal static float Of(string definitionIdentifier)
