@@ -41,5 +41,5 @@ Across the basin the two lines are nearly the same: this part of the route only 
 
 - ~~3% or 4% approach~~: **the 3% line** (author, 2026-12-06). It costs barely more than the 4% one, so the builders would have taken it (see the grade policy in [`../nine-mile-route.md`](../nine-mile-route.md)).
 - Run `locate.py` over the whole main line and the branches. It is local (pattern search), so in the canyons it needs a sensible starting line, such as the historic road.
-- ~~Timber branch: left off this plan~~: it leaves the Roosevelt–Whiterocks branch at **Lake Fork Jct**, a few hundred metres past North Junction, not as a three-way split (author, 2026-12-07). See [`../branches.md`](../branches.md#the-timber-branch).
+- ~~Timber branch: left off this plan~~: the **Mountain Home line** leaves the Roosevelt–Whiterocks branch at **Lake Fork Jct**, a few hundred metres past North Junction, not as a three-way split (author, 2026-12-07). See [`../branches.md`](../branches.md#the-timber-branch).
 - Track centres are 4.5 m (standard gauge, for now); tighten for 3 ft when the base mod exists.

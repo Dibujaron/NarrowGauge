@@ -32,9 +32,9 @@ V = T(Path(*M.end, M.b, 'Vernal line (to Fort Duchesne, Vernal)', 'main'))
 V.curve(260, 82).straight(2600)
 R_ = T(Path(*M.end, M.b, 'Roosevelt - Whiterocks branch', 'branch'))
 R_.curve(320, 47).straight(2200)
-# Timber branch: leaves the Roosevelt branch a few hundred metres past North Junction (not a three-way split at North
+# Mountain Home line: leaves the Roosevelt branch a few hundred metres past North Junction (not a three-way split at North
 # Junction), then swings west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home.
-TB = T(turnout_to_offset(R_, 320, -6, 0, name='Timber branch (Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
+TB = T(turnout_to_offset(R_, 320, -6, 0, name='Mountain Home line (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
 TB.to_bearing(280, 350); TB.straight(2800)
 features.append(('Lake Fork Jct', *point_on(R_, 320), 0, 0))
 

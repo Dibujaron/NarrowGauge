@@ -20,14 +20,20 @@ NOTES = {"Wellington": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of
          'Soldier Cr. summit': 'helpers off, wye', 'Dutch': 'helper base,\nengine house, wye',
          'Gate Canyon summit': 'helpers off, wye', "Myton": 'yard, shops,\nengine terminal'}
 NOTE_DX = {"Myton": -3, 'Foot of Soldier Cr.': 4, "Wellington": -1}
-BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front', 'Mountain Home': 'third hub: sawmill,\nengine house, yard'}
+BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
-    ('Vernal line: Myton - Vernal - Dyer', 123, [(21, 'Fort Duchesne', 'S'), (58, 'Vernal', 'T'),
-                                                (79, 'foot of the Uinta front', 'P'), (95, 'top of the front', 'P'), (104, 'tie camp', 's'),
-                                                (118, 'Bullionville', 's'), (123, 'Dyer', 'T')], 1.0, 'main'),
+    ('Vernal line: Myton - Vernal - Dyer', 122, [(6, 'Dry Gulch', 'P'), (12.6, 'Independence', 'S'), (21, 'Fort Duchesne', 'S'),
+                                                (24.5, 'Gusher', 's'), (38, 'Halfway Hollow', 'P'), (46, 'foot of Asphalt Ridge', 's'),
+                                                (51, 'Asphalt Ridge', 'P'), (58, 'Vernal', 'T'), (61, 'Maeser', 's'), (67, '', 'P'),
+                                                (75, 'Brush Creek', 'P'), (84, 'Gompers Canyon', 'P'), (98, 'Taylor Mtn plateau', 'P'),
+                                                (105, 'Grasshopper Flat (tie camp)', 's'), (110, 'Twin Parks', 'P'), (116, 'Mill Park', 's'),
+                                                (122, 'Dyer', 'T')], 1.0, 'main'),
     ('Roosevelt - Whiterocks branch', 37, [(15, 'Roosevelt', 'S'), (37, 'Whiterocks', 'T')], -1.0, 'branch'),
     ('Theodore branch', 31, [(10, 'Bridgeland', 'S'), (31, 'Theodore', 'T')], -2.0, 'branch'),
-    ('Timber branch (from Lake Fork Jct)', 62, [(15, 'Upalco', 's'), (28, 'Altamont', 'S'), (45, 'Mountain Home', 'S'), (62, 'Moon Lake', 'T')], -3.0, 'branch')]
+    ('Mountain Home line (from Lake Fork Jct)', 62, [(4, 'Flattop Butte', 's'), (9, 'Ioka', 'P'), (17.6, 'Upalco', 'S'),
+                                                    (22, 'Pigeon Water', 'P'), (28.4, 'Altamont', 'S'), (33, 'Altonah', 'P'),
+                                                    (39.6, 'Mountain Home', 'S'), (45, 'Towanta Flat', 'P'), (52, 'Lake Fork flats', 'P'),
+                                                    (57, 'Raspberry Draw', 's'), (62, 'Moon Lake', 'T')], -3.0, 'branch')]
 
 def stn(ax, x, y, name, kind, color, above=True, note=None, fs=7.5, dx=0):
     if kind in ('T', 'S'):
@@ -52,7 +58,7 @@ RED, BLUE = '#b00000', '#0055aa'
 ax.plot([0, 117], [0, 0], color=RED, lw=3, solid_capstyle='butt')
 for km, el, name, kind in MAIN:
     stn(ax, km, 0, name, kind, RED, True, NOTES.get(name), dx=NOTE_DX.get(name, 0))
-ax.text(58, -0.85, 'MAIN LINE  Ewing\'s Forge - Myton, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
+ax.text(58, -0.85, 'MAIN LINE  Wellington - Myton, 117 km (73 mi), 3 ft gauge, ruling grade 4% (3% relocation optional)',
         ha='center', fontsize=10, color=RED, fontweight='bold')
 # hub and branches: start at x = 117, fan to the right on separate rows
 X0 = 117; scale = 0.62
@@ -65,7 +71,7 @@ for name, L, stops, y, style in BRANCHES:
     ax.text(xs + L * scale + 1.2, y, f'{name}, {L} km', fontsize=9, color=col, va='center', fontweight='bold')
     for km, sn, kind in stops:
         stn(ax, xs + km * scale, y, sn, kind, col, above=(y >= 0), fs=7.5, note=BRANCH_NOTES.get(sn))
-ax.text(X0 + 8, 0.12, 'ore trains: Dyer - Vernal - Myton - Ewing\'s Forge (smelter)', fontsize=8, style='italic', color=RED)
+ax.text(X0 + 8, 0.12, 'ore trains: Dyer - Vernal - Myton - Wellington (smelter)', fontsize=8, style='italic', color=RED)
 ax.set_xlim(-4, X0 + 3 + 123 * scale + 38); ax.set_ylim(-4.2, 3.6); ax.axis('off')
 ax.set_title("Uintah & Western Railway: straight-line diagram (not to scale across lines; main line to scale by km)", fontsize=14, loc='left')
 leg = [('station', 'T'), ('passing siding', 'P'), ('spur / short siding', 's'), ('summit', 'X')]
@@ -82,5 +88,5 @@ pr.set_title('Main line profile (station elevations)', fontsize=9, loc='left')
 fig.text(0.6, 0.25, "Grades: 4% up Soldier Creek and the Gate Canyon wall, with helpers from the foot of\n"
          "Soldier Creek and from Dutch. Above Vernal the line climbs ~1,370 m to Dyer (~2,990 m);\n"
          "ore runs downhill loaded, under retainers. Branches from Myton are farm lines,\n"
-         "easy grades except Roosevelt - Whiterocks (3.5%). Timber branch: sawmill at Mountain Home.", fontsize=9, va='top')
+         "easy grades except Roosevelt - Whiterocks (3.5%). Mountain Home line: sawmill at Mountain Home.", fontsize=9, va='top')
 fig.savefig(os.path.join(HERE, 'line-diagram-system.png'))

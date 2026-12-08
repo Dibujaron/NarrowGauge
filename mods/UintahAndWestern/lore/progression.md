@@ -75,7 +75,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Dutch, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
 | Vernal line, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | Theodore, Roosevelt–Whiterocks branches | Not built | One milestone each, after "1905" |
-| Timber branch to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
+| Mountain Home line to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
 | 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
 
 Without a few sidings at the helper bases, helpers have nowhere to cut off and trains have nowhere to run around, so a truly bare main line doesn't work. These few are the "maybe one".
