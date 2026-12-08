@@ -17,12 +17,13 @@ P = {  # GNIS
     "Ouray": (40.08914, -109.67737), "Bonanza": (40.02108, -109.17735), "Watson": (39.88192, -109.15846),
     "Vernal": (40.45552, -109.52876), "Dyer": (40.73556, -109.56750), "Altamont": (40.3594, -110.28628), "Mountain Home": (40.39912, -110.3885),
     "Moon Lake": (40.56134, -110.49239), "Upalco": (40.27802, -110.21822),
+    "Tabiona": (40.35444, -110.71009), "Hanna": (40.40412, -110.76517),   # GNIS populated places
 }
 # key, title, colour, waypoints (main line junction first)
 BR = [   # network as renamed 2026-12-07 (lore session); outputs (system.kml, basin-branches.jpg) not yet regenerated
-    ("river", "River Branch: Myton - Duchesne (Theodore), on to Tabiona and Hanna", "#ff60ff", ["Myton", "Duchesne"]),
-    ("vernal", "Vernal line: Myton - Roosevelt - Fort Duchesne - Vernal - Dyer", "#ff3030", ["Myton", "Roosevelt", "Fort Duchesne", "Vernal", "Dyer"]),
-    ("mtnhome", "Mountain Home line: Lake Fork Jct - Upalco - Altamont - Mountain Home - Moon Lake", "#60ff60", ["Myton", "Upalco", "Altamont", "Mountain Home", "Moon Lake"]),
+    ("river", "River Branch: Myton - Duchesne (Theodore) - Tabiona - Hanna", "#ff60ff", ["Myton", "Duchesne", "Tabiona", "Hanna"]),
+    ("vernal", "Main line, Vernal Subdivision: Myton - Roosevelt - Fort Duchesne - Vernal - Dyer", "#ff3030", ["Myton", "Roosevelt", "Fort Duchesne", "Vernal", "Dyer"]),
+    ("mtnhome", "Mountain Home Branch: Lake Fork Jct - Upalco - Altamont - Mountain Home - Moon Lake", "#60ff60", ["Myton", "Upalco", "Altamont", "Mountain Home", "Moon Lake"]),
 ]
 
 def to_rc(ll, geo):
