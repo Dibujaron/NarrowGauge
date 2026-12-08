@@ -9,7 +9,7 @@ from matplotlib.collections import LineCollection
 import dem
 
 NAMES = {'A': 'Wellington - foot of Soldier Creek', 'B': 'Lower Soldier Creek', 'C': 'Upper Soldier Creek to the summit',
-         'D': 'Upper Nine Mile Canyon', 'E': 'Nine Mile Canyon to the side canyon', 'F': 'Side-canyon horseshoe and Gate Canyon climb',
+         'D': 'Upper Nine Mile Canyon', 'E': 'Nine Mile Canyon to Dutch', 'F': 'Gate Canyon climb',
          'G': 'Over the summit to the basin', 'H': 'Approach to Myton'}
 secs = [(k, json.load(open(f'mainline/{k}.json'))) for k in string.ascii_uppercase if os.path.exists(f'mainline/{k}.json')]
 

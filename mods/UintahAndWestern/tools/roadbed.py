@@ -69,9 +69,10 @@ for (tx, ty) in sorted(tiles):
     near = np.isfinite(d)
     H = H0.ravel().copy()
     if near.any():
-        rail, br = R[idx[near], 2], R[idx[near], 3] > 0.5
+        rail, kind = R[idx[near], 2], R[idx[near], 3]
+        br, tn = (kind > 0.5) & (kind < 1.5), kind > 1.5          # 1 bridge (no fill), 2 tunnel (no cut)
         bed = rail - a.below; dd = d[near]; g = H[near]
-        cut = bed + np.maximum(0, dd - a.cut_half) * a.cut_slope
+        cut = np.where(tn, np.inf, bed + np.maximum(0, dd - a.cut_half) * a.cut_slope)
         fill = np.where(br, -np.inf, bed - np.maximum(0, dd - a.fill_half) * a.fill_slope)
         H[near] = np.maximum(np.minimum(g, cut), fill)
     H = H.reshape(n, n); delta = H - H0

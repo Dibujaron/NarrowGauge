@@ -14,7 +14,7 @@ node every --step metres with the alignment's heading and grade reproduces the c
   alignment: where two bridge segments meet, each trestle ends in a bent plus two close extra
   bents, so a node every 50 m bunched bents every 50 m (2026-12-06).
 - Saves the game's track curve every metre (lore/terrain-survey/mainline-rail.npy: x, z, rail,
-  bridge) for tools/roadbed.py.
+  1 bridge / 2 tunnel / 0) for tools/roadbed.py.
 - Fits the grade line to the game's own terrain where its tiles are fetched (the survey used
   30 m data), and lifts it --lift m onto a roadbed.
 - Sets "narrowGauge": {"default": "3ft"} (the NarrowGauge base mod).
@@ -43,6 +43,7 @@ ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this s
 ap.add_argument('--lift', type=float, default=0.6, help='roadbed: raise the rail this far above the surveyed grade line (m)')
 ap.add_argument('--bridge-tol', type=float, nargs=2, default=(1.0, 0.25), help='max horizontal, vertical miss (m) of a merged bridge segment')
 ap.add_argument('--wash', type=float, default=2.0, help='trestle over washes: a dip in the ground at least this far below the rail (0 = off)')
+ap.add_argument('--tunnel', type=float, default=18, help='tunnel (segment flag 8) where the ground is at least this far above the rail; portals where it is half that (0 = off)')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -108,12 +109,32 @@ if a.wash > 0:
         if qb - qa < 12: qa, qb = (qa + qb) / 2 - 6, (qa + qb) / 2 + 6
         if spans and qa <= spans[-1][1]: spans[-1][1] = max(spans[-1][1], qb)
         else: spans.append([qa, qb])
-# Re-space the nodes: every --step m, plus a node at each end of a wash trestle (none inside
-# it, none within 15 m of its ends).
-if spans:
-    edges = np.array([v for sp in spans for v in sp])
+# Tunnels (author: "Tunnel'd be hype"): where the line cuts through a sharp rock fin or spur,
+# at least --tunnel m of cover, bore it instead. The tunnel runs between the points where the
+# cover is --tunnel/2 (the portals; nodes go there), at least 20 m. The game builds the
+# portals; roadbed.py leaves the hill uncut over it (mainline-rail.npy flag 2).
+tspans = []
+if a.tunnel > 0:
+    q5 = np.arange(q[0], q[-1], 5.0)
+    X5, Z5 = np.interp(q5, L, x), np.interp(q5, L, z)
+    C5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else -1e9 for i in range(len(q5))]) - np.interp(q5, q, E)
+    i = 0
+    while i < len(q5):
+        if C5[i] <= a.tunnel / 2: i += 1; continue
+        j = i
+        while j < len(q5) and C5[j] > a.tunnel / 2: j += 1
+        if C5[i:j].max() >= a.tunnel:
+            qa, qb = q5[i] - 2.5, q5[j - 1] + 2.5
+            if qb - qa < 20: qa, qb = (qa + qb) / 2 - 10, (qa + qb) / 2 + 10
+            if any(qa < sb + 15 and qb > sa - 15 for sa, sb in spans): i = j; continue    # not over a wash
+            tspans.append([qa, qb])
+        i = j
+# Re-space the nodes: every --step m, plus a node at each end of a wash trestle or tunnel
+# (none inside it, none within 15 m of its ends).
+if spans or tspans:
+    edges = np.array([v for sp in spans + tspans for v in sp])
     inside = np.zeros(len(q), bool)
-    for qa, qb in spans: inside |= (q > qa - 15) & (q < qb + 15)
+    for qa, qb in spans + tspans: inside |= (q > qa - 15) & (q < qb + 15)
     inside[[0, -1]] = False
     q2 = np.sort(np.r_[q[~inside], edges])
     E = np.interp(q2, q, E); G = np.interp(q2, q, G); q = q2
@@ -132,6 +153,8 @@ for j in range(len(q) - 1):
     wash[j] = any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in spans)
 washes = np.flatnonzero(wash & ~bridge)
 bridge |= wash
+tunnel = np.array([any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in tspans) for j in range(len(q) - 1)], bool)
+tunnel &= ~bridge
 
 # The game's curve between two nodes (Track.TrackSegment.ComputeBezierHandles).
 def fwd(j):
@@ -172,11 +195,12 @@ for j in range(len(q)):
     if not (ok[j] and keep[j]): continue
     gr['nodes'][ids[j]] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
                            'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
-nb = nseg = 0; kept = np.flatnonzero(keep)
+nb = nt = nseg = 0; kept = np.flatnonzero(keep)
 for i, k in zip(kept[:-1], kept[1:]):
     if not (ok[i] and ok[k]): continue
     seg = {'a': ids[i], 'b': ids[k]}
     if bridge[i]: seg['flags'] = 2; nb += 1
+    elif tunnel[i]: seg['flags'] = 8; nt += 1
     gr['segments'][f"S-ml-{hashlib.md5(str(int(round(q[i]))).encode()).hexdigest()[:4]}-{int(round(q[i])):06d}"] = seg
     nseg += 1
 # The game's track curve every ~1 m, for roadbed.py: x, z, rail height, bridge flag.
@@ -184,7 +208,7 @@ rail = []
 for i, k in zip(kept[:-1], kept[1:]):
     if not (ok[i] and ok[k]): continue
     C = game_curve(i, k, n=max(4, int(q[k] - q[i]) + 1))
-    rail.append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, float(bridge[i]))])
+    rail.append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if bridge[i] else 2.0 if tunnel[i] else 0.0)])
 if rail:
     np.save(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline-rail.npy'), np.vstack(rail).astype(np.float32))
 M.setdefault('narrowGauge', {})['default'] = '3ft'
@@ -192,4 +216,4 @@ json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 if ok.any(): d = (E - G)[ok]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')
 wl = [q[j + 1] - q[j] for j in washes]
 if len(wl): print(f'{len(wl)} wash trestles, {np.median(wl):.0f} m median ({min(wl):.0f}-{max(wl):.0f} m), {sum(wl) / 1000:.1f} km in all')
-print(f'{mp}: {(ok & keep).sum()} nodes, {nseg} segments, {nb} bridge segments ')
+print(f'{mp}: {(ok & keep).sum()} nodes, {nseg} segments, {nb} bridge segments, {nt} tunnel segments' + ''.join(f'\n  tunnel at km {q[j]/1000:.2f}-{q[j+1]/1000:.2f}' for j in np.flatnonzero(tunnel)))
