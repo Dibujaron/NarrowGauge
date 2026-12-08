@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
 import rrterrain, dem
 
 PRISTINE = os.environ.get('UW_PRISTINE', 'C:/Users/dibuj/dev/uw-terrain-pristine')
+PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'   # smoothed, not carved; has the tiles the pristine fetch lacks
 META = os.path.join(HERE, '..', '..', 'Terrain', 'Terrain.json')
 
 class Ground:
@@ -28,7 +29,9 @@ class Ground:
         have = 0
         for tz in range(tz0, tz1 + 1):
             for tx in range(tx0, tx1 + 1):
-                p = os.path.join(PRISTINE, 'tile_%s_%s.riff' % (rrterrain.fmt(tx), rrterrain.fmt(tz)))
+                nm = 'tile_%s_%s.riff' % (rrterrain.fmt(tx), rrterrain.fmt(tz))
+                p = os.path.join(PRISTINE, nm)
+                if not os.path.exists(p): p = os.path.join(PRECARVE, nm)     # the Myton block predates the corridor fetch
                 if not os.path.exists(p): continue
                 h = rrterrain.read_tile(p)['height'][:n - 1, :n - 1]          # drop the shared edge row/col
                 m = (n - 1) // k
@@ -43,8 +46,14 @@ class Ground:
             la, lo = dem.latlon(self.x0 + xx * self.res, self.z0 + zz * self.res)
             H[zz, xx] = map_coordinates(Zd, [(top - la) / px, (lo - left) / px], order=1, mode='nearest')
         if smooth: H = gaussian_filter(H, smooth / self.res)
-        self.H = H; self.coverage = 1 - miss.mean()
+        self.H = H; self.coverage = 1 - miss.mean(); self.M = ~miss
         print(f'game ground: {have} tiles, {self.coverage*100:.0f}% of box from tiles, grid {H.shape[1]}x{H.shape[0]} at {self.res:.1f} m', flush=True)
+
+    def covered(self, X, Z):
+        """True where a game tile exists (the line must stay on them: no ground elsewhere)."""
+        r = np.round((np.asarray(Z) - self.z0) / self.res).astype(int); c = np.round((np.asarray(X) - self.x0) / self.res).astype(int)
+        ok = (r >= 0) & (r < self.M.shape[0]) & (c >= 0) & (c < self.M.shape[1])
+        out = np.zeros(np.shape(r), bool); out[ok] = self.M[r[ok], c[ok]]; return out
 
     def __call__(self, X, Z):
         return map_coordinates(self.H, [(np.asarray(Z) - self.z0) / self.res, (np.asarray(X) - self.x0) / self.res], order=1, mode='nearest')
