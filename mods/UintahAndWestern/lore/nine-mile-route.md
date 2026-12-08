@@ -156,6 +156,12 @@ An earlier draft said the two climbs had 11–12 km with nowhere to pass. That c
 - **Build them** for a line that runs a lot of trains, with meets on the mountain.
 - **Leave the climbs bare at first**, as the original concept's gorge was ("no siding until the far end"), so each summit is worked one train at a time. The mid-climb sidings then come later, as traffic grows, and the player can build them in game.
 
+## Why not the water-level route by Ouray?
+
+Looked at 2026-12-07. On the elevation model, the easy way from Vernal to Dutch looks like the water grade: down to **Ouray** (1,424 m), down the Green River to the **mouth of Nine Mile Canyon** at Sand Wash (1,410 m), then up lower Nine Mile to Dutch (1,767 m) at well under 1%. That is roughly 140–150 km against about 114 km by Myton and Gate Canyon, but it would spare loaded ore trains the 4% Gate Canyon climb and leave Soldier Creek as the only summit. (Rough figures: straight-line distances and valley-floor elevations, not a routed line.)
+
+**The story (author, 2026-12-07): the low route is flat but useless.** The Green below Ouray and the lower Nine Mile run in canyon country that a railroad can't get through at a sensible cost. The locating engineers looked, as the router did: earlier runs repeatedly rejected the more eastern lines that avoid Gate Canyon. So the road goes by Myton and over Gate Canyon, as the Army road did. This is the canon whether or not the real canyons are quite that bad.
+
 ## Real history the lore can lean on
 
 Verified 2026-12-06:
@@ -202,4 +208,5 @@ To rerun: `python gnis.py -111.0 39.4 -109.85 40.4 gnis.json`, then `python nine
 - [ ] Branches in the basin: which rivers, and what traffic each one carries.
 - [x] Interchange: a **transload dock at Wellington** (author, 2026-12-06). Copper ore drops from narrow-gauge into standard-gauge hoppers, and coal goes the other way. No gauge-swapping. Wellington rather than Price because it is where the line meets the Rio Grande. Reaching Price would mean 9 km of narrow gauge alongside the standard gauge, and more Rio Grande to build on the map.
 - [x] Premise and timeline: see [`premise.md`](premise.md).
+- [ ] **Open:** a water-level "low line" by Ouray and lower Nine Mile, as a late milestone that takes ore off Gate Canyon? Parked: for now the low route is impassable (see above), and Myton is the route.
 - [ ] How many sidings go on the climbs at first (see "Stations and sidings")?
