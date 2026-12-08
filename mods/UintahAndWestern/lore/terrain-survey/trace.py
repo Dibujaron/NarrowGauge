@@ -37,6 +37,9 @@ ap.add_argument('--cone', type=float, default=500); ap.add_argument('--end-tol',
 ap.add_argument('--hdg-pen', type=float, default=2000, help='cost per degree of heading miss at a leg end that gives a heading')
 ap.add_argument('--cap', type=float, default=15); ap.add_argument('--cut-deep', type=float, default=10); ap.add_argument('--cut-k', type=float, default=10)
 ap.add_argument('--fill-max', type=float, default=42)
+ap.add_argument('--ground', choices=('dem', 'game'), default='game', help='game: the pristine ~1 m game tiles (gameground.py); dem: 30 m Copernicus')
+ap.add_argument('--gres', type=float, default=5, help='--ground game: grid (m)')
+ap.add_argument('--gsmooth', type=float, default=10, help='--ground game: gaussian sigma (m) on the ground the trace steers by (the refit uses unsmoothed ground)')
 ap.add_argument('--margin', type=float, default=1500, help='look-ahead grid margin (m) round the leg')
 ap.add_argument('--ahead-w', type=float, default=1.0, help='weight of the look-ahead cost in ranking the beam')
 a = ap.parse_args()
@@ -56,6 +59,10 @@ Zd = gaussian_filter(Zd, 0.7)
 def ground(X, Z):
     la, lo = dem.latlon(X, Z)
     return map_coordinates(Zd, [(top - la) / px, (lo - left) / px], order=1, mode='nearest')
+if a.ground == 'game':
+    from gameground import Ground
+    ground = Ground(pts[:, 0].min() - a.margin - 500, pts[:, 1].min() - a.margin - 500,
+                    pts[:, 0].max() + a.margin + 500, pts[:, 1].max() + a.margin + 500, res=a.gres, smooth=a.gsmooth)
 
 def earth(h):
     ah = np.abs(h); c = np.minimum(ah, a.cap)                    # roadbed 5 m, 1.5:1 slopes

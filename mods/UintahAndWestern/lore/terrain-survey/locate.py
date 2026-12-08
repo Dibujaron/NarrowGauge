@@ -47,6 +47,7 @@ ap.add_argument('--cut-cap', type=float, help='as --cap but for cuts (default: -
 ap.add_argument('--cut-deep', type=float, help='cuts deeper than this (m) get --cut-k times the quadratic growth: a narrow-gauge locator curves round a spur rather than dig (2026-12-07: --cut-cap 1e9 alone made deep cuts cheaper, not dearer)')
 ap.add_argument('--cut-k', type=float, default=10, help='see --cut-deep')
 ap.add_argument('--fill-max', type=float, help='fills (trestles) taller than this (m) are heavily penalised (AutoTrestle finds ground only within 50 m)')
+ap.add_argument('--ground', choices=('dem', 'game'), default='dem', help='game: pristine ~1 m game tiles (gameground.py), 5 m grid')
 ap.add_argument('--rpen', type=float, default=1e5, help='penalty weight on radius under --rmin (1e8 = practically hard)')
 a = ap.parse_args()
 
@@ -87,6 +88,9 @@ Zd = gaussian_filter(Zd, 0.7)
 def ground(X, Z):
     la, lo = dem.latlon(X, Z)
     return map_coordinates(Zd, [(top - la) / px, (lo - left) / px], order=1, mode='nearest')
+if a.ground == 'game':
+    from gameground import Ground
+    ground = Ground(C[:, 0].min() - 2000, C[:, 1].min() - 2000, C[:, 0].max() + 2000, C[:, 1].max() + 2000, res=5)
 
 # ---- B-spline ---------------------------------------------------------------------------
 def bspline(C, n):
