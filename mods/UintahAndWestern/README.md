@@ -28,9 +28,38 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 | `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. |
 | `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored for now; they can be fetched again from Mapterhorn. |
 
-## Field notes: first ride over the full line (author, 2026-12-06)
+## Field notes: second ride (author, 2026-12-07, after the Gate Canyon trace)
 
-**Where we stopped (2026-12-07, evening):** Gate Canyon climb and summit approach (km ~61-77) relocated with `lore/terrain-survey/trace.py`, a grade-contour locator: beam search at a fixed 3% grade, curves no tighter than 60 m (Walker Upper's tightest is 58 m), with a look-ahead cost map, run on the game's own ~1 m terrain (`gameground.py`, the pristine tiles; the 30 m DEM differs from it by up to 30 m on the Gate Canyon sidehill, part of why earlier lines cut so deep). `locate.py`'s pattern search is retired for hill country (slow; kept the old cuts or snaked). Spliced in as sections F and G (G's first 7 km; the rest of G unchanged): whole line 115.4 km. Render: `lore/terrain-survey/gate-summit-game.png` (blue). `mainline_to_map.py` now makes short **tunnels** (segment flag 8) through rock fins with 18 m+ of cover, nodes at the portals; `roadbed.py` leaves the hill uncut over them. Six so far: km 18.72, 22.20, 63.84, 64.33, 65.20, 65.37. All node ids from km ~61 on are new. To check in game: the new line, the tunnels, the joins at km 61.2 and ~77.
+**Where we stopped (2026-12-07, evening):** Gate Canyon climb and summit approach (km ~61-77) relocated with `lore/terrain-survey/trace.py`, a grade-contour locator: beam search at a fixed 3% grade, curves no tighter than 60 m (Walker Upper's tightest is 58 m), with a look-ahead cost map, run on the game's own ~1 m terrain (`gameground.py`, the pristine tiles; the 30 m DEM differs from it by up to 30 m on the Gate Canyon sidehill, part of why earlier lines cut so deep). `locate.py`'s pattern search is retired for hill country (slow; kept the old cuts or snaked). Spliced in as sections F and G (G's first 7 km; the rest of G unchanged): whole line 115.4 km. Render: `lore/terrain-survey/gate-summit-game.png` (blue). `mainline_to_map.py` now makes short **tunnels** (segment flag 8) through rock fins with 18 m+ of cover, nodes at the portals; `roadbed.py` leaves the hill uncut over them. Six so far: km 18.72, 22.20, 63.84, 64.33, 65.20, 65.37. All node ids from km ~61 on are new. Five tunnels after the heading fix (km 22.20 dropped below the threshold). **Next (author's second ride, below): relocate the whole line with `trace.py` on game terrain, then fit tangents and simple circular curves (radius capped at a few hundred metres), keep canyon floors to one side with deliberate wash crossings (drainage area), and re-do the E/F junction so it doesn't cross the valley on a high trestle.**
+
+
+Node ids below are from build d141526 (they change when the line is rebuilt; the suffix is metres from Wellington, so `062050` = km 62.05). "Fixed" = in the build after d141526, not yet seen in game.
+
+Liked: ground colour ("looks great now"); the traced Gate Canyon climb and summit ("extremely real").
+
+**Alignment character (the big one; needs relocating the whole line with `trace.py` on game terrain):**
+- [ ] **Tangents and circular curves, not long barely-curving splines.** E.g. `N-ml-4cb6-059850`. "Surveying wasn't that perfect. It'd just be tangents and circles." "The largest curves would not be all that large. No point to it when you're optimized for sharp curves." Fit tangents + simple curves (cap the radius at a few hundred metres) to every section.
+- [ ] **No "air-lines."** Around `N-ml-69df-014527` (Soldier Creek): too straight for the era's surveying, and not what they'd choose; follow the ground.
+- [ ] **Canyon floors: stay on one side, on firm ground.** Around `N-ml-9ec8-055200` the line crosses the wash "willy-nilly, back and forth"; around `N-ml-a281-047750` it is "right in the floodplain". Keep to one side at the foot of the slope; cross the wash deliberately on a bridge. Use drainage area (`lore/terrain-survey/drainage.py`, D8 on the DEM) to price the channel and its crossings.
+- [ ] **Go around rather than build.** `N-ml-bb0d-034750`: two bridges and a big cut where "a couple curves" around would be much cheaper. `S-ml-9f36-020600`: giant trestles "for no clear reason; bit more curving would put it on the hillside".
+- [ ] **Long high trestle across the valley at the foot of the Gate Canyon climb** (km ~61-62, screenshot): "looks wild ... they'd probably make the route slightly longer to avoid having to do this." The trace started from E's end heading and crossed high; relocate the E/F junction so the line drops to the floor or swings round.
+
+**Earthworks (`roadbed.py`, `mainline_to_map.py`):**
+- [x] **Fills cut off in walls and floating plateaus on steep sidehill** (lower Gate Canyon, "fantastically butchered fills"): the fill toe never met ground steeper than the fill slope, so it ran out to the 70 m carve limit. Fixed: a segment whose fill toe would land more than 25 m out becomes trestle (30 segments); fills now 1.25:1 rock fill.
+- [x] **Fill walls beside short trestles** (no fill under the deck, so a vertical face at each end; slot gullies under short trestles). Fixed: trestles run on until the deck is within 4 m of the ground; fill under a trestle's ends slopes down from the last solid track.
+- [x] **Leftover carving from the old line** (up the valley from `N-ml-0812-062050`, the old horseshoe's embankment): `roadbed.py` only rewrote tiles near the new line. Fixed: every other tile is restored from the pre-carve copy (11 tiles).
+- [x] **Jagged (sawtooth) cut edges**: the 2:1 face aliased on the 1 m grid. Fixed: the carve is supersampled 3x3.
+- [x] **Cuts too wide for NG**: floor 8 m -> 6 m.
+- [ ] **Leftover slivers** of ground standing beside a cut ("smooth down the tiny leftover which sticks up"): trim thin fins next to cuts (needs neighbouring tiles to avoid seams).
+- [ ] **Fills still look sandy**, with light lines along both sides of a fill some metres out (screenshot 193552). Not the Dirt land cover (checked at km ~-1.5: Dirt matches the fill exactly); suspect the game's own roadbed paint. Look at `Track.RoadbedBuilder`.
+- [x] **Chicane in a big curve** at `N-ml-398e-112100` / `N-ml-945e-112050`: node headings came from 50 m survey chords once the splice moved nodes off the survey points (10-14 deg out). Fixed: the line is resampled along a cubic spline (all nodes within 1.4 deg).
+
+**Tunnels:**
+- [ ] **The game drops a big rock "mountain" over each tunnel**, which sits oddly on a narrow fin ("I guess it ships rocks along with it"; also `N-ml-8c08-022252`). Find out in the game code what sizes the cover; otherwise only tunnel where the hill is big enough to hide it.
+
+**Washes:** short trestle over a broad swale at `S-ml-24d7-105083` vs a real wash at `S-ml-488a-104683`: author "ok, don't worry about it too far". Drainage area separates them cleanly (0.02 vs 3.6 km2) if wanted later.
+
+## Field notes: first ride over the full line (author, 2026-12-06)
 
 Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 2026-12-06; before that the suffix was the 50 m index, so `01508` = km 75.4). Click a node in the editor to name a spot.
 

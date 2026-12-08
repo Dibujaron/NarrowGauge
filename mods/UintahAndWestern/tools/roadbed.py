@@ -9,7 +9,8 @@ carves the cuts and builds the fills into the tiles themselves:
   centre line (roadbed and ditches), then sloping up at --cut-slope (rise per metre; 2.0 is
   1/2:1, usual for sandstone and shale; 1:1 earth cuts read as sand, author 2026-12-06).
 - Fills: ground below the roadbed is filled, flat for --fill-half m, then sloping down at
-  --fill-slope (1/1.5: the usual 1.5:1 earth embankment). No fill under trestles.
+  --fill-slope (1/1.25: rock fill from the cuts). Under a trestle the fill only slopes down
+  from its ends.
 - Land cover on the cut and fill surfaces becomes Dirt (22, the compacted ground the game
   uses for roads and yards), so fills don't read as drifting sand.
 
@@ -35,11 +36,12 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
 ap.add_argument('--below', type=float, default=0.5)
-ap.add_argument('--cut-half', type=float, default=4.0)
+ap.add_argument('--cut-half', type=float, default=3.0, help='half the cut floor (m): 6 m for 3 ft track and ditches (was 4; author: too wide for NG)')
 ap.add_argument('--cut-slope', type=float, default=2.0)
 ap.add_argument('--fill-half', type=float, default=2.5)
-ap.add_argument('--fill-slope', type=float, default=1 / 1.5)
+ap.add_argument('--fill-slope', type=float, default=1 / 1.25, help='rise per metre: 1.25:1 rock fill from the cuts (was 1.5:1)')
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
+ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()
 
 terrain = os.path.join(ROOT, 'Terrain')
@@ -52,12 +54,14 @@ if not os.path.isdir(a.precarve):
 
 R = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')).astype(np.float64)
 tree = cKDTree(R[:, :2])
+R_fill = R[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]                 # track that stands on ground (not trestle)
+tree_fill = cKDTree(R_fill[:, :2])
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
 man_path = os.path.join(terrain, 'Terrain.json'); man = json.load(open(man_path))
 entry = {(t['x'], t['y']): t for t in man['tiles']}
 tiles = {(int(x // 500), int(z // 500)) for x, z in R[::20, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}
-cut_v = fill_v = 0.0; n_tiles = 0
+cut_v = fill_v = 0.0; n_tiles = 0; carved = set()
 for (tx, ty) in sorted(tiles):
     name = f'tile_{fmt(tx)}_{fmt(ty)}.riff'
     src = os.path.join(a.precarve, name)
@@ -65,16 +69,28 @@ for (tx, ty) in sorted(tiles):
     H0 = read_heights(src); n = H0.shape[0]; c = 500.0 / (n - 1)
     zz, xx = np.mgrid[0:n, 0:n]                 # row 0 = south edge, col 0 = west edge
     X = tx * 500 + xx * c; Z = ty * 500 + zz * c
-    d, idx = tree.query(np.c_[X.ravel(), Z.ravel()], distance_upper_bound=reach)
+    d, idx = tree.query(np.c_[X.ravel(), Z.ravel()], distance_upper_bound=reach + 2 * c)
     near = np.isfinite(d)
     H = H0.ravel().copy()
     if near.any():
-        rail, kind = R[idx[near], 2], R[idx[near], 3]
-        br, tn = (kind > 0.5) & (kind < 1.5), kind > 1.5          # 1 bridge (no fill), 2 tunnel (no cut)
-        bed = rail - a.below; dd = d[near]; g = H[near]
-        cut = np.where(tn, np.inf, bed + np.maximum(0, dd - a.cut_half) * a.cut_slope)
-        fill = np.where(br, -np.inf, bed - np.maximum(0, dd - a.fill_half) * a.fill_slope)
-        H[near] = np.maximum(np.minimum(g, cut), fill)
+        # Supersampled (3x3 over +-aa cells, box-averaged): a 2:1 cut face rises ~2 m per grid
+        # cell, and sampled once per vertex it rendered as a sawtooth wherever the line ran at a
+        # slant to the grid (author, 2026-12-07). The surface is a function of position only, so
+        # tiles still meet exactly at their shared edges.
+        g = H[near]; xs, zs = X.ravel()[near], Z.ravel()[near]; acc = np.zeros(near.sum())
+        offs = [(-a.aa * c, -a.aa * c), (0, -a.aa * c), (a.aa * c, -a.aa * c), (-a.aa * c, 0), (0, 0), (a.aa * c, 0),
+                (-a.aa * c, a.aa * c), (0, a.aa * c), (a.aa * c, a.aa * c)]
+        for ox, oz in offs:
+            dd, ii = tree.query(np.c_[xs + ox, zs + oz])
+            tn = R[ii, 3] > 1.5                                    # tunnel: no cut over it
+            cut = np.where(tn, np.inf, R[ii, 2] - a.below + np.maximum(0, dd - a.cut_half) * a.cut_slope)
+            # Fill from the nearest track that is not trestle: at a trestle's end the embankment
+            # slopes down under the first bents at the fill slope, as end-dumped fill does,
+            # instead of stopping in a vertical wall (author, 2026-12-07).
+            dn, jn = tree_fill.query(np.c_[xs + ox, zs + oz])
+            fill = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.fill_slope
+            acc += np.maximum(np.minimum(g, cut), fill)
+        H[near] = acc / len(offs)
     H = H.reshape(n, n); delta = H - H0
     # Copy land cover from the pre-carve tile, marking moved ground as Dirt.
     sb = open(src, 'rb').read(); i, _ = chunks(sb)[b'RBIO']; bw, bh = struct.unpack('<II', sb[i+12:i+20])
@@ -87,10 +103,23 @@ for (tx, ty) in sorted(tiles):
     if np.abs(delta).max() == 0 and not moved.any():
         shutil.copy2(src, dst)                 # restore untouched tiles (the line may have moved off them)
         continue
-    write_heights(dst, H)
+    write_heights(dst, H); carved.add((tx, ty))
     db = bytearray(open(dst, 'rb').read()); j, _ = chunks(db)[b'RBIO']
     db[j+20:j+20+bw*bh] = bio.tobytes(); open(dst + '.tmp', 'wb').write(db); os.replace(dst + '.tmp', dst)
     e = entry[(tx, ty)]; e['min'], e['max'] = int(np.floor(H.min())), int(np.ceil(H.max()))
     cut_v += -delta[delta < 0].sum() * c * c; fill_v += delta[delta > 0].sum() * c * c; n_tiles += 1
+# Restore every other tile from the pre-carve copy: a tile the old line crossed but the new one
+# doesn't kept its old cuts and fills (author, 2026-12-07: leftover embankment up the valley
+# at km 62, where the old horseshoe ran).
+pre_man = {(t['x'], t['y']): t for t in json.load(open(os.path.join(a.precarve, 'Terrain.json')))['tiles']}
+restored = 0
+for pth in glob.glob(os.path.join(a.precarve, 'tile_*.riff')):
+    name = os.path.basename(pth); tx, ty = (int(v) for v in name[5:-5].split('_'))
+    if (tx, ty) in carved: continue
+    dst = os.path.join(terrain, name)
+    if os.path.exists(dst) and open(dst, 'rb').read() == open(pth, 'rb').read(): continue
+    shutil.copy2(pth, dst); restored += 1
+    if (tx, ty) in entry and (tx, ty) in pre_man: entry[(tx, ty)]['min'], entry[(tx, ty)]['max'] = pre_man[(tx, ty)]['min'], pre_man[(tx, ty)]['max']
 json.dump(man, open(man_path, 'w'), separators=(',', ':'))
+print(f'{restored} tiles restored from the pre-carve copy')
 print(f'{n_tiles} tiles carved; cut {cut_v / 1e3:,.0f}k m3, fill {fill_v / 1e3:,.0f}k m3')

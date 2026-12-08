@@ -39,16 +39,30 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..'))
 ap.add_argument('--step', type=float, default=50, help='node spacing (m)')
 ap.add_argument('--trestle', type=float, default=10, help='fill height (m) above which a segment is a bridge')
+ap.add_argument('--toe-max', type=float, default=25, help='trestle where the fill toe would land more than this far from the centre line (steep sidehill)')
+ap.add_argument('--fill-slope', type=float, default=1 / 1.25, help='as roadbed.py: fill side slope (rise per metre)')
+ap.add_argument('--trestle-end', type=float, default=4, help='then extend each bridge until its end node is within this of the ground (m)')
 ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this stretch (km from Wellington)')
 ap.add_argument('--lift', type=float, default=0.6, help='roadbed: raise the rail this far above the surveyed grade line (m)')
 ap.add_argument('--bridge-tol', type=float, nargs=2, default=(1.0, 0.25), help='max horizontal, vertical miss (m) of a merged bridge segment')
 ap.add_argument('--wash', type=float, default=2.0, help='trestle over washes: a dip in the ground at least this far below the rail (0 = off)')
+ap.add_argument('--wash-bank', type=float, default=40, help='the ground must rise 1.5 m within this many metres on both sides')
 ap.add_argument('--tunnel', type=float, default=18, help='tunnel (segment flag 8) where the ground is at least this far above the rail; portals where it is half that (0 = off)')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
 m = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline.json')))
 x, z, e, g, K = (np.array(m[k], float) for k in ('x', 'z', 'rail', 'ground', 'km'))
+L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
+# Resample the survey line every 1 m along a cubic spline through its points. Interpolating
+# its 25-50 m chords linearly gave each node the heading of the chord it fell on, not the
+# curve's: 10-14 deg out on a 116 m curve at km 112, a visible chicane, once the splice moved
+# the nodes off the survey points (author, 2026-12-07).
+from scipy.interpolate import CubicSpline
+keep_ = np.r_[True, np.diff(L) > 1e-6]; x, z, e, g, K, L = x[keep_], z[keep_], e[keep_], g[keep_], K[keep_], L[keep_]
+Ld = np.r_[np.arange(0, L[-1], 1.0), L[-1]]
+xs_, zs_ = CubicSpline(L, x)(Ld), CubicSpline(L, z)(Ld)
+e, g, K = (np.interp(Ld, L, v) for v in (e, g, K)); x, z = xs_, zs_
 L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
 sel = (K >= a.km[0]) & (K <= a.km[1]); i0, i1 = np.argmax(sel), len(sel) - np.argmax(sel[::-1]) - 1
 q = np.r_[np.arange(L[i0], L[i1], a.step), L[i1]]
@@ -100,7 +114,8 @@ if a.wash > 0:
     for i in range(8, len(q5) - 8):
         w = G5[i - 5:i + 6]
         if np.isnan(w).any() or G5[i] > w.min() or F5[i] < a.wash: continue
-        if G5[i - 8:i].max() - G5[i] < 1.5 or G5[i + 1:i + 9].max() - G5[i] < 1.5: continue
+        kb = max(1, int(round(a.wash_bank / 5)))       # a channel, not a swale: banks rise within --wash-bank m
+        if G5[i - kb:i].max() - G5[i] < 1.5 or G5[i + 1:i + 1 + kb].max() - G5[i] < 1.5: continue
         lo = i
         while lo > 0 and i - lo < 5 and G5[lo - 1] <= G5[i] + 1.5: lo -= 1
         hi = i
@@ -153,6 +168,39 @@ for j in range(len(q) - 1):
     wash[j] = any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in spans)
 washes = np.flatnonzero(wash & ~bridge)
 bridge |= wash
+# Steep sidehill: where the ground falls away faster than the fill slope, the fill's toe never
+# meets it and roadbed.py built walls and floating plateaus 70 m out (author, 2026-12-07:
+# "fantastically butchered fills"). A railroad trestles there: any segment whose fill toe would
+# land more than --toe-max m out on either side becomes a bridge.
+def toe_ok(xm, zm, ym, hd):
+    nx_, nz_ = np.cos(hd), -np.sin(hd)                  # unit normal to the heading (yaw from +z)
+    for sgn in (-1, 1):
+        for sd in np.arange(2.5, a.toe_max + 0.1, 2.0):
+            f = ym - 0.5 - max(0, sd - 2.5) * a.fill_slope
+            px_, pz_ = xm + sgn * sd * nx_, zm + sgn * sd * nz_
+            if not on_terrain(px_, pz_, 0): return True
+            if f <= T.height(px_, pz_): break
+        else: return False
+    return True
+steep = 0
+for j in range(len(q) - 1):
+    if bridge[j]: continue
+    mid = (q[j] + q[j + 1]) / 2; xm, zm = np.interp(mid, L, x), np.interp(mid, L, z); ym = np.interp(mid, q, E)
+    if not on_terrain(xm, zm, 0) or ym - T.height(xm, zm) < 1.0: continue
+    hd = np.arctan2(np.interp(mid + 5, L, x) - np.interp(mid - 5, L, x), np.interp(mid + 5, L, z) - np.interp(mid - 5, L, z))
+    if not toe_ok(xm, zm, ym, hd): bridge[j] = True; steep += 1
+print(f'{steep} segments made trestle for steep sidehill fill')
+# Run each trestle on until the deck is within --trestle-end m of the ground: stopping where the
+# fill dropped under --trestle left a tall embankment butting onto a short trestle (author,
+# 2026-12-07: "awkward fills combined with trestles", "very short trestle").
+fillN = E - G
+while True:
+    grow = np.zeros_like(bridge)
+    grow[:-1] |= bridge[1:] & (fillN[:-1][:len(bridge) - 1] > a.trestle_end)     # extend back: far node j
+    grow[1:] |= bridge[:-1] & (fillN[2:] > a.trestle_end)                         # extend on: far node j+1
+    grow &= ~bridge
+    if not grow.any(): break
+    bridge |= grow
 tunnel = np.array([any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in tspans) for j in range(len(q) - 1)], bool)
 tunnel &= ~bridge
 
