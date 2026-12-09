@@ -41,7 +41,23 @@ features.append(('Lake Fork Jct', *point_on(V, 320), 0, 0))
 
 # ---- yard (west of the main) -------------------------------------------------------------------
 s_south, s_north = sO - 1380, sO - 380
-T(ladder_track(M, s_south, s_north, -4.5, name='Passing track / arrival-departure', kind='pass'))
+# The passing / arrival-departure track follows the main 4.5 m to the west, from the north end of the yard south past
+# both wye legs, so trains can turn on the wye without standing on the main (author, 2026-12-09). Its south end is
+# placed after the wye is solved, below; MM is the main as one path (south approach + M) for chainage.
+MM = Path(*south.pts[0], 0, 'main (one path)', 'main'); MM.pts = list(south.pts) + list(M.pts[1:]); sS = south.length()
+def parallel(path, s0, s1, off, taper=60, name='', kind='pass'):
+    """Track beside `path` from s0 to s1 at `off` m (positive = right), easing on and off over `taper` m."""
+    P = path.pts; c = [0.0]
+    for a, b in zip(P, P[1:]): c.append(c[-1] + math.dist(a, b))
+    out = []
+    for s in np.arange(s0, s1 + 0.1, 2.5):
+        x, z, b = point_on(path, s); r = math.radians(b)
+        t = min(1.0, (s - s0) / taper, (s1 - s) / taper); t = t * t * (3 - 2 * t)
+        out.append((x + off * t * math.cos(r), z - off * t * math.sin(r)))
+    q = Path(*out[0], 0, name, kind); q.pts = out; return q
+def chain_of(path, x, z):
+    P = np.array(path.pts); k = int(np.argmin(np.hypot(P[:, 0] - x, P[:, 1] - z)))
+    return sum(math.dist(a, b) for a, b in zip(path.pts[:k], path.pts[1:k + 1]))
 for k in range(6):
     off = -9.0 - 4.5 * k
     Y = T(ladder_track(M, s_south + 30 + 10 * k, s_north - 30 - 10 * k, off, R=120, frog=12, name=f'Yard {k+1}', kind='yard'))
@@ -69,40 +85,81 @@ features.append(('Lumber and coal', *beside(M, sO + 45, 26), 60, 20))
 x, z, b = beside(M, sO - 170, 20); features.append(('Freight house', x, z, b, 45, 12))
 x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6))
 
-# ---- engine terminal and shops: west of the yard, alongside its north half ------------------------
-# The engine lead leaves the outside yard track near the north ladder and runs back south, so engines
-# off arriving trains reach coal, water and the turntable through the yard, without crossing the main.
-lead = T(turnout_to_offset(Y, Y.length() - 190, -28, 0, R=100, frog=30, name='Engine lead', kind='engine', reverse=True))
-lead.straight(60).mark('Coal, water, sand')
-features.append(('Coal, water, sand', *beside(lead, lead.length() - 20, 8), 0, 0))
-tt_r = 10; bl = math.radians(lead.b)
-x2, z2 = lead.end[0] + tt_r * math.sin(bl), lead.end[1] + tt_r * math.cos(bl)
-features.append(('Turntable', x2, z2, 0, 2 * tt_r, 2 * tt_r))
-west = (B_MAIN - 90) % 360
-for k, ang in enumerate(np.linspace(-30, 30, 5)):
-    a = math.radians(west + ang)
-    T(Path(x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a), west + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
-features.append(('Roundhouse (5 stalls)', x2 + 40 * math.sin(math.radians(west)), z2 + 40 * math.cos(math.radians(west)), 0, 0, 0))
-a = math.radians(lead.b)
-# Shop lead: from the outside yard track's south end, so cars and dead engines reach the shops without the turntable.
-SL = T(turnout_to_offset(Y, 250, -28, 0, R=100, frog=30, name='Shop lead (from the south end of the yard)', kind='engine'))
-sx, sz = x2 + tt_r * math.sin(a), z2 + tt_r * math.cos(a); ex, ez = SL.end
-shop = T(Path(sx, sz, lead.b, 'Shop track (turntable to shop lead)', 'engine')).straight((ex - sx) * math.sin(a) + (ez - sz) * math.cos(a))
-shop.pts[-1] = SL.end
-# back shops: two tracks through the building (east side of the shop track)
-T(turnout_to_offset(shop, 15, -6, 100, name='Back shop track 2', kind='engine'))
-features.append(('Back shops: heavy repairs (2 tracks)', *beside(shop, 105, -4), 90, 12))
-# car shop: two stub tracks (west side), entered from the shop lead end
-T(turnout_to_offset(shop, shop.length() - 8, 8, 60, R=60, frog=20, name='Car shop track 1', kind='engine', reverse=True))
-T(turnout_to_offset(shop, shop.length() - 8, 13, 60, R=60, frog=20, name='Car shop track 2', kind='engine', reverse=True))
-features.append(('Car shop: car repairs (2 tracks)', *beside(shop, 85, 11), 50, 14))
-
-# ---- River Branch: leaves the south throat, west-northwest up the river plain (Theodore lies upriver) ----
-D = T(turnout_to_offset(M, sO - 1450, -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
-D.to_bearing(302, 220)
-# River Jct: the turnout faces Wellington; a wye leg into the yard (still to fit) lets branch trains run either way.
-features.append(('River Jct (wye to add)', *point_on(M, sO - 1450), 0, 0))
+# ---- A-D track, River Jct wye ------------------------------------------------------------------
+# The passing / arrival-departure track is double-ended, from just south of River Jct to the north end of the yard, 4.5 m
+# west of the main, with a pair of crossovers to the main in the middle (author, 2026-12-09). The River Branch leaves the
+# A-D track, so trains between the wye and the yard never use the main.
+J1 = sO - 1450
+AD = T(parallel(MM, sS + J1 - 110, sS + s_north, -4.5, name='Passing track / arrival-departure'))
+def ad_s(s_main): return chain_of(AD, *point_on(MM, sS + s_main)[:2])
+s_mid = (J1 + s_north) / 2
+T(turnout_to_offset(M, s_mid - 60, -4.5, 0, R=150, name='Crossover (main to A-D, mid-yard)', kind='pass'))
+T(turnout_to_offset(M, s_mid + 60, -4.5, 0, R=150, name='Crossover (main to A-D, mid-yard)', kind='pass', reverse=True))
+features.append(('Crossovers', *point_on(M, s_mid), 0, 0))
+D = T(turnout_to_offset(AD, ad_s(J1), -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
+D.to_bearing(302, 180)
+s_curve_end = D.length()
 D.straight(2200)
+# The Wellington leg, from the main south of River Jct onto the branch tangent, lets a train from the branch head for
+# Wellington; with the tail, the wye is Myton's turning facility (author, 2026-12-09). Solve for where the leg must leave
+# the main so it lands on the branch with an 8-degree turnout. It joins the main on the climb out of town (3%).
+dx, dz = point_on(D, s_curve_end)[:2]; ub = (math.sin(math.radians(302)), math.cos(math.radians(302)))
+def leg_from(s, R=150, frog=8):
+    x, z, b = point_on(MM, s); turn = (302 - b) % 360 - 360        # a left turn from the main's bearing to the branch's
+    return Path(x, z, b, 'River Jct wye, Wellington leg', 'branch').curve(R, turn + frog)
+best = None
+for s_ in np.arange(sS + J1 - 700, sS + J1 - 150, 1.0):
+    p_ = leg_from(s_); q = Path(*p_.end, p_.b).straight(400, step=0.5)
+    for x, z in q.pts:
+        if abs((x - dx) * ub[1] - (z - dz) * ub[0]) < 0.3:
+            al = (x - dx) * ub[0] + (z - dz) * ub[1]
+            if al > 30 and (best is None or al < best[1]): best = (s_, al, math.dist(p_.end, (x, z)))
+            break
+s_leg, al_J2, tang = best
+W = T(leg_from(s_leg)); W.straight(tang)
+s_J2 = s_curve_end + al_J2
+features.append(('River Jct', *point_on(AD, ad_s(J1)), 0, 0))
+features.append(('River Jct wye: Wellington leg', *point_on(MM, s_leg), 0, 0))
+# Tail track: a long stub beside the branch just past the wye, so a whole passenger train can be turned without
+# standing on the branch (author, 2026-12-09). Turning a train: off the A-D track onto the branch leg, into the tail,
+# back down the Wellington leg onto the main, then north on the main into the A-D track.
+TAIL = T(turnout_to_offset(D, s_J2 + 25, 5, 320, R=150, frog=8, name='River Jct wye tail (320 m: turns a whole train)', kind='spur'))
+features.append(('Wye tail', *TAIL.end, 0, 0, 0))
+
+# ---- engine terminal and shops: one compact group by the wye ----------------------------------------
+# Modelled on small narrow-gauge terminals like the EBT at Rockhill Furnace and the D&RGW at Chama: the engine facilities
+# and shops sit together off one lead at the yard throat, not strung along a long track. Here the throat is the south
+# end, next to the wye. The engine lead leaves the A-D track just north of River Jct and swings out west of the yard's
+# south ladder. Off it: the inbound service track (ash pit, coal, water, sand) and the ready track, both into a 24 m
+# turntable with a 3-stall roundhouse (author, 2026-12-09); west of them, a short ladder to the back shop and car shop.
+EL = T(turnout_to_offset(AD, ad_s(J1) + 40, -90, 0, R=100, frog=30, name='Engine lead (off the A-D track at River Jct)', kind='engine'))
+(x0e, z0e), be = EL.end, EL.b          # EL.b, not point_on: the last chord of a curve is off by half a step
+svc = T(Path(x0e, z0e, be, 'Engine service track (inbound: ash pit, coal, water, sand)', 'engine')); svc.straight(105)
+features.append(('Ash pit', *beside(svc, 25, 0)[:2], 0, 0, 0))
+features.append(('Coal, water, sand', *beside(svc, 55, 7)[:2], 0, 0, 0))
+rdy = T(turnout_to_offset(svc, 22, -6, 0, R=80, frog=15, name='Ready track (outbound)', kind='engine'))
+rdy.straight(105 - (rdy.end[0] - x0e) * math.sin(math.radians(be)) - (rdy.end[1] - z0e) * math.cos(math.radians(be)))
+# both tracks end at the turntable rim; its centre is between them, beyond their ends
+tt_r = 12
+xt, zt = beside(svc, 105 + math.sqrt(tt_r ** 2 - 3 ** 2), -3)[:2]
+features.append(('Turntable (24 m)', xt, zt, 0, 2 * tt_r, 2 * tt_r))
+for k, ang in enumerate((-30, -10, 10)):
+    a = math.radians(be + ang)
+    T(Path(xt + tt_r * math.sin(a), zt + tt_r * math.cos(a), be + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
+features.append(('Roundhouse (3 stalls)', xt + 30 * math.sin(math.radians(be - 10)), zt + 30 * math.cos(math.radians(be - 10)), be, 30, 14))
+# shop ladder: off the service track just past the engine lead, out to the west, then stubs into the buildings
+SL = T(turnout_to_offset(svc, 3, -40, 12, R=60, frog=25, name='Shop lead', kind='engine'))
+T(Path(*SL.end, SL.b, 'Back shop track', 'engine').straight(70))
+for k, off in enumerate((9, 14)):
+    T(turnout_to_offset(SL, SL.length() - 6, -off, 55, R=60, frog=20, name=f'Car shop track {k+1}', kind='engine'))
+features.append(('Back shop', *beside(Path(*SL.end, SL.b).straight(70), 45, 0)[:2], SL.b, 40, 12))
+cs = [t for t in tracks if t.name == 'Car shop track 2'][0]
+features.append(('Car shop (2 tracks)', *beside(cs, cs.length() - 28, 2.5)[:2], SL.b, 50, 14))
+# maintenance-of-way tracks: two stubs of about 5 cars each, at the west end of the shop ladder (author, 2026-12-09)
+for k, off in enumerate((20, 25)):
+    T(turnout_to_offset(SL, SL.length() - 6, -off, 70, R=60, frog=20, name=f'MoW track {k+1} (about 5 cars)', kind='spur'))
+mw = [t for t in tracks if t.name.startswith('MoW track 2')][0]
+features.append(('MoW tracks (2 x 5 cars)', *mw.end, 0, 0, 0))
 
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 

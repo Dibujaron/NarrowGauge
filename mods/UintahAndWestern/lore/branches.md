@@ -52,7 +52,7 @@ Draft, 2026-12-07. Called the **Mountain Home Branch**, not the timber branch: i
 
 Draft, 2026-12-07. The old Theodore branch, carried on up the Duchesne River to Tabiona and Hanna (author).
 
-- **Junction: River Jct, with a wye** (author, 2026-12-07), about 1.5 km south of Myton station at the south end of the yard. The branch turnout as sketched faces Wellington, so the wye's second leg is the one into the yard. Day to day, branch trains run into Myton yard and their cars go on in main-line trains; the wye also lets a Hanna lumber train or a through stock train head straight for Wellington, and turns branch engines without a trip to the turntable.
+- **Junction: River Jct, with a wye** (author, 2026-12-07), about 1.5 km south of Myton station at the south end of the yard. The branch leaves the yard's **A-D track** heading south, so trains between the branch and the yard never use the main (author, 2026-12-09); the wye's second leg joins the main toward Wellington. Day to day, branch trains run into Myton yard and their cars go on in main-line trains; the wye also lets a Hanna lumber train or a through stock train head straight for Wellington. It is **Myton's main turning facility**, with a **long tail track** (320 m in the plan) so whole passenger trains can be turned, not just engines. Myton's engine terminal (turntable, 3-stall roundhouse) and shops sit right by it. See [`myton/README.md`](myton/README.md).
 - **The line.** It leaves the south end of Myton and follows the Duchesne River upstream the whole way: Bridgeland, **Theodore** (the real Duchesne; county seat from 1914, **real**), then up the river past Utahn and the mouth of Rock Creek to **Tabiona** and **Hanna**. It never leaves the river, so it never needs more than about 1.3% (rough least-cost path on the 30 m model, 2026-12-07: Duchesne 1,682 m to Hanna 2,062 m in about 45 km).
 - **Its character:** the easy line. Flat, short-radius river curves, mixed trains. It makes a good **first branch** for a player: farm traffic and the county seat at Theodore, then timber at the top.
 - **Hanna sawmill.** Hanna is the railhead nearest the timber in the hills around the upper Duchesne, so its sawmill takes logs from spurs above the town and ships lumber down the river. It is the road's second mill, smaller than Mountain Home's. Tabiona is the bigger farm town just below it.
@@ -176,7 +176,7 @@ Kilometres from Myton. Above Theodore the positions come from a rough least-cost
 - [x] First-cut stations and sidings for the Vernal Subdivision and the Mountain Home Branch (above).
 - [x] First-cut stations and sidings for the River Branch.
 - [x] Roosevelt on the Vernal Subdivision; no Whiterocks branch (author, 2026-12-07).
-- [ ] Fit the wye at River Jct (south end of Myton yard) in the Myton plan.
+- [x] Fit the wye at River Jct (south end of Myton yard) in the Myton plan, with a long tail (2026-12-09).
 - [ ] A closer look at the Uinta front climb (Vernal-line km ~87–103): where the switchbacks or loops go, and whether the 30 m data shows a better line up Dry Fork or Brush Creek.
 - [x] The Mountain Home Branch is in, with its mill at Mountain Home (author, 2026-12-07).
 - [ ] Industries: the mine and concentrator at Dyer, the Wellington smelter and transload dock, coal docks, stock pens, grain elevators.

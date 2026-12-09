@@ -7,7 +7,7 @@ from matplotlib.patches import Polygon, Circle
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import basemap
 plan = json.load(open(os.path.join(HERE, 'plan.json')))
-H, B, x0, z0, ch, cb = basemap.mosaic(ROOT)
+H, B, x0, z0, ch, cb = basemap.mosaic(ROOT, (-2500, 3000, -2500, 3000))
 river = np.array([p['position'] for p in json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))['objects']['duchesne-river']['params']['points'].values()])
 STYLE = {'main': ('#c00000', 3.0), 'pass': ('#c00000', 1.6), 'yard': ('#202020', 1.2), 'spur': ('#7a3db8', 1.4),
          'engine': ('#d07000', 1.4), 'branch': ('#0060c0', 2.4)}
@@ -42,7 +42,7 @@ def render(out, X0, X1, Z0, Z1, f, minor, major, label_tracks, size):
             u = np.array([math.sin(b), math.cos(b)]); v = np.array([math.cos(b), -math.sin(b)])
             c = np.array([x, z]); P = [c + u*w/2 + v*l/2, c - u*w/2 + v*l/2, c - u*w/2 - v*l/2, c + u*w/2 - v*l/2]
             ax.add_patch(Polygon(P, fc=(1, 1, 1, 0.25), ec='0.3', lw=0.8, ls='--', hatch='..', zorder=2))
-        elif f_['name'] == 'Turntable':
+        elif f_['name'].startswith('Turntable'):
             ax.add_patch(Circle((x, z), w / 2, fc='#d07000', ec='k', lw=0.6, zorder=4))
         elif w > 0:
             u = np.array([math.sin(b), math.cos(b)]); v = np.array([math.cos(b), -math.sin(b)])
@@ -63,4 +63,4 @@ def render(out, X0, X1, Z0, Z1, f, minor, major, label_tracks, size):
     fig.tight_layout(); fig.savefig(out, pil_kwargs={'quality': 88})
 
 render(os.path.join(HERE, 'plan-overview.jpg'), -2500, 3000, -2500, 3000, 4, 1, 5, True, (15, 15))
-render(os.path.join(HERE, 'plan-yard.jpg'), -950, 450, -1650, 250, 1, 0.5, 2, False, (12, 16))
+render(os.path.join(HERE, 'plan-yard.jpg'), -1000, 450, -1900, 250, 1, 0.5, 2, False, (11, 16.5))
