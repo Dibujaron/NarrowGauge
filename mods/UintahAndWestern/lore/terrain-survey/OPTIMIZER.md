@@ -121,7 +121,109 @@ Pipeline: `optimize.py --init reloc/all-f21.json --out reloc/opt1` -> `tosection
 reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from `state`) ->
 `tools/roadbed.py`. `optreport.py LINE.json KM0 KM1` lists curves and works over a stretch.
 
-## Where we stopped (2026-12-09, late) -- start here
+## Sidehill and cliff work (2026-12-09, evening)
+
+The author: "our algorithm possibly prioritizes low-lying track too much; fills way up on hillsides
+require a lot of dirt ... the way we're calculating cut-and-fill makes sense for lowlands but breaks
+down when it's more 'blast track out of a rock cliff' than 'dig dirt cut'." And: a dramatic set
+piece at Gate Canyon, ideally one the "realistic" route "just happens" to have.
+
+The section was the lowlands' everywhere: rock faces at 1:1 and every fill sloped 1.5:1 to its toe.
+On a uniform slope the cheapest bench cost (per m, units of 1 m3 of earth dug) 4 at 25 deg, 30 at 35,
+56 at 40, and **could not be built at 45 deg or steeper**: the 1:1 face never met the ground and the
+fill's toe never landed. So the line kept off every cliff, and only a trestle or a tunnel could get
+onto one. Around Gate Canyon 35% of the ground is over 35 deg and 8% over 45.
+
+Period practice, as prices (`cost.TEMPLATE`, `PRICE`):
+- **Rock faces 1/4:1** (Vose, *Handbook of Railroad Construction*, 1857, para. 105-106: rock sections
+  with "slopes one quarter to one"; para. 125: "sometimes cut quite perpendicularly"; earth over the
+  rock at its own slope). The earth at 1.5:1 above is kept.
+- **Soil thins on steep ground:** 2 m of earth up to 20 deg across the line, 0.3 m by 45 deg, rock below.
+  Steep cuts are mostly rock (dearer per m3, far less of it).
+- **Dry rubble walls** hold the low side where a fill's toe would run far down the slope or never land
+  (the half-bench of mountain sidehill work, stone from the cut): a wall at the formation's edge up
+  to 8 m, hw x (0.6 + 0.2 hw) m2 per m, at 6 per m3 (~$1.50-2.50 a yard against ~$0.25 for earth). Each
+  side takes whichever is cheaper. `wside` per station (bit 0 the side along +n = (-hd_z, hd_x)) goes
+  to `tools/roadbed.py`, which carves the wall face at 5:1 and paints it rock; it reads the walls from the
+  line `mainline/A.json` was split from (`--line` to override).
+- **Deep excavation:** each m3 more than 12 m below the original ground costs one more rock price
+  (spoil lifted out, benches in the faces, drainage). Without it the steep faces made a 50 m slot
+  through a fin as cheap per m3 as a 10 m cut, where the engineer tunnels.
+
+Uniform slope now: 2.5 at 25 deg, 7.6 at 35, 19 at 45, 26 at 50, 51 at 60, 120 at 70 (impossible past ~75:
+a trestle or tunnel). Easy ground (under 20 deg) is within +-0.4 of before. Against a floodplain
+(80-280 per m) a bench on a 50 deg wall is now cheap: the canyon wall should pay where the floor
+doesn't. `opt2r` re-scored with no moves: 22.8 M -> 20.2 M, tunnels 5 -> 2, fill 1.85 -> 1.33 M m3.
+Not yet changed in roadbed.py: its earth depth is still 2 m everywhere (looks only).
+
+## New lines from fresh routes; speed; creeks (2026-12-09, evening)
+
+The author: opt2r and the like were "several generations old"; plot new lines with the newer tech.
+Lines wanted: **3% (no helpers), 3% + helper districts to 3.5%, 3% + helper districts to 4%**,
+rendered from above before flying. One helper district is attractive; two is "a lot to handle".
+
+- **Terrain:** the 2.5 km corridor fetched and built (`tools/build_terrain.py`, 5,243 tiles). Old
+  ground cache kept as `uw-ground-2m5-old-2026-12-09`. Four tiles have no land cover (fetch again):
+  `tile_-023_-079`, `tile_-111_-143`, `tile_000_-008`, `tile_085_056`. **The side canyon west of
+  Gate Canyon (x -16.5..-15.5 km, z -40..-37.5 km) was not on yesterday's tiles**: yesterday's
+  lines couldn't use it (offmap price); all of today's lines climb it.
+- **route.py:** `--ruling` (hard grade limit, curve-compensated per turning step; was 4% always),
+  rail lattice `--hs` (0.5 m default; at 1 m a 100 m step could only climb 0-3 m, so 3.5% was 3%),
+  `ZIGZAG` 0.9 (the 8-direction path runs ~10% longer than the line fitted to it), NaN cells
+  impassable (inf x 0 in the wash blend made NaN steps and a 160,000 km "route"), creeks priced as the
+  optimizer does (trestle h^2, x3 in the channel, opening short of clearance). Ends at the start of
+  the fixed Myton tangent (`--end=-786,-2115,1571.3`), not at Myton. `--cell 50 --hs 0.25` needs ~20 GB
+  (fine beside two optimizer runs on this 96 GB machine).
+- **seedsplice.py:** a fitted route between the termini of a reference line (opth5's first two and
+  last two PIs: Wellington yard tangent; Myton's final tangent, 2.56 km, of which the terminal plan
+  uses ~2.18 km).
+- **optimize.py:** `--gmax` (steepest grade in a helper district), `--helper-play` (player workload
+  per helper district, on top of its money; 1 M used), `--keep ''` (the km 85-86 S-curve is no longer
+  kept: "nice but we can do better"). **Speed** (~3x a round, more moves taken a round): DP within
+  +-8 m of the current grade line first (full range if the answer touches the band; identical results
+  on every window tested), one helper mode where there can be none, before-move window priced once
+  per PI, don't-look bits (skip PIs that found nothing and whose neighbours haven't moved; full sweep
+  every 4th round), moves taken together when their own stretches are 200 m apart (not their 400 m
+  margins). Grade past the book limit is soft in the DP (+1%, 200,000 per m) so a seed a little over
+  doesn't die at round 0. **Orphaned workers:** killing a run's parent leaves its 7-11 workers
+  running; kill by parent pid.
+- **cost.py:** `bed_reach`: no formation below a creek's bed within 25 m of its channel (the 3% line
+  ran 3 km in a trench 4-22 m below a 12 km2 creek's bed); `UW_GMAX`, `UW_HELPER_PLAY`.
+- **Runs:** `reloc/run-n.sh`, `run-n-fast.sh` (n3, n35h, n4h: before the creek fixes; author: none
+  realistic in the side canyon, n3.5 the best; n3 wobbles across the canyon with loops; opt2w "the
+  most realistic railroad from on high"), `run-n2.sh` / `run-n2-resume.sh` (n3b, n35hb: after them; resumed from round-9 checkpoints after the
+  terminal closed and took every run with it).
+  n4h merged both climbs into one 64 km helper district (km 24-88, down through Nine Mile): too long;
+  **to do:** a helper district ends at its summit. On hold until the 3% / 3.5% lines settle.
+- **Drama:** none of the lines climbs high on Gate Canyon's walls; the side canyon's floor is the
+  cheap way up. Proposed: price the drama (rerun with the side canyon closed) before any scenery price.
+- **Still coarse:** the 100 m route grid can't follow one wall of a ~150 m canyon; it gains length
+  with small loops, and the optimizer inherits them. Next: the 50 m route.
+
+## n3c in the map (2026-12-09, night) -- start here
+
+**Results** (one price list, all lines finished):
+
+| Line | From | Money | Length | Notes |
+|---|---|---|---|---|
+| **`reloc/n3c`** (in the map) | 50 m route `r3c` (`--cell 50 --hs 0.25`) | **10.81 M** | 136.0 km | hard 3%, no helpers; 37 trestles, tunnel km 77.99-78.11 |
+| `reloc/n35hb` | 100 m route `r35b` | 10.87 M + 1 M workload | 134.8 km | one helper district, Gate Canyon km 71.7-86.0 (summit rule) |
+| `reloc/n3b` | 100 m route `r3b` | 12.81 M | 141.3 km | hard 3%; loops in the side canyon |
+
+The side-canyon loops were the 100 m route grid, not the terrain: from the 50 m route the 3% line
+climbs the canyon in one run. Helper districts now end at their summit (`cost._dp`: no descent in
+helper mode); `n35hb-merged` / `n35hb-2d` are the earlier versions.
+
+**First flight notes on n3c (author):** "the route looks great"; n3c "could be fairly scenic". To do:
+- Curves on the long straight sections still feel a bit abrupt (wants longer, gentler curves or
+  spirals where trains run fast).
+- Cuts very deep and sharp in places; probably a couple more tunnels (tunnel vs deep cut price).
+- Trestle at `S-ml-4828-074289` (km 74.3) oddly long and straight.
+- n3b and n35hb loop at the top of the canyon.
+
+Not re-optimized on the 67 tiles fetched this evening (the line ran along the old edge at km 78-81).
+
+## Where we stopped (2026-12-09, late)
 
 **Plan for the next session (author: "let's do the water first before we do track next time"):**
 1. **Fetch.** `corridor.json` now lists every tile within 2.5 km of the line (2,613; 1,415 new,

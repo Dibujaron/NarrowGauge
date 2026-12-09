@@ -34,7 +34,7 @@ from smooth import read_heights, write_heights, chunks
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 # One cross-section for pricing and carving: lore/terrain-survey/cost.py TEMPLATE (2026-12-08: cut floor 3.5 m,
-# fill top 4 m; rock faces 1:1, earth 1.5:1, fill 1.5:1 in the soft Mancos shale and sandstone).
+# fill top 4 m; earth 1.5:1, fill 1.5:1 in the soft Mancos shale and sandstone; 2026-12-09: rock faces 1/4:1, dry walls).
 sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey')); from cost import TEMPLATE as T_
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
@@ -45,6 +45,8 @@ ap.add_argument('--earth', type=float, default=T_['earth'], help='the top this m
 ap.add_argument('--earth-slope', type=float, default=T_['earth_slope'], help='earth cut face (rise per metre)')
 ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
+ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
+ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()
@@ -61,6 +63,20 @@ R = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')).a
 tree = cKDTree(R[:, :2])
 R_fill = R[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]                 # track that stands on ground (not trestle)
 tree_fill = cKDTree(R_fill[:, :2])
+# Dry rubble walls (cost.py TEMPLATE, 2026-12-09): on sidehill too steep for a fill's toe to land, the
+# optimizer holds the low side with a wall at the formation's edge. wside per station: bit 0 the
+# side along +n = (-hd_z, hd_x), bit 1 the other.
+line = a.line
+if not line:
+    try: line = os.path.join(ROOT, 'lore', 'terrain-survey', json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline', 'A.json')))['params']['from'])
+    except Exception: line = None
+W_tree = None
+if line and os.path.exists(line):
+    Lj = json.load(open(line))
+    if 'wside' in Lj:
+        Wx = np.c_[Lj['x'], Lj['z']]; Whd = np.gradient(Wx, axis=0); Whd /= np.linalg.norm(Whd, axis=1)[:, None]
+        Wn = np.c_[-Whd[:, 1], Whd[:, 0]]; Ws = np.array(Lj['wside'], int); W_tree = cKDTree(Wx)
+        print(f'walls from {line}: {np.sum(Ws > 0)} stations')
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
 man_path = os.path.join(terrain, 'Terrain.json'); man = json.load(open(man_path))
@@ -99,6 +115,13 @@ for (tx, ty) in sorted(tiles):
             # instead of stopping in a vertical wall (author, 2026-12-07).
             dn, jn = tree_fill.query(np.c_[xs + ox, zs + oz])
             fill = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.fill_slope
+            if W_tree is not None:
+                _, iw = W_tree.query(np.c_[xs + ox, zs + oz])
+                side = np.where(((xs + ox - Wx[iw, 0]) * Wn[iw, 0] + (zs + oz - Wx[iw, 1]) * Wn[iw, 1]) >= 0, 1, 2)
+                walled = (Ws[iw] & side) > 0
+                wall = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
+                rock_acc += walled & (dn > a.fill_half) & (wall > g + 0.3)
+                fill = np.where(walled, wall, fill)
             acc += np.maximum(np.minimum(g, cut), fill)
         H[near] = acc / len(offs)
     rock = np.zeros(n * n, bool)

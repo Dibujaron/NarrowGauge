@@ -8,7 +8,7 @@ the detour pays. A shortest path over every way through the country can.
 
 State: a 100 m cell of the fetched tiles x 8 headings x rail height (1 m, from 40 m below the
 ground to 45 m above it): ~64 M states. Steps go to the next cell straight on, or turned 45 or 90
-deg (radius ~130 or ~65 m), the rail rising or falling up to 4%. Each step pays, per m, the
+deg (radius ~130 or ~65 m), the rail rising or falling up to the ruling grade (--ruling; curve-compensated). Each step pays, per m, the
 cheapest works for its rail height there: earthwork on the cell's average cross-section (across
 the heading), trestle, or tunnel; plus track, floodplain, wash openings, rise and fall, steep
 grade, and turning. Mass haul: material at the middle of its shadow-price range. Fixed costs that
@@ -29,6 +29,11 @@ from cost import PRICE, LIMIT
 
 DIRS = np.array([(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)])   # (dc, dr): east, NE, north, ...
 HMIN, HMAX = -40, 45
+# rail height lattice (m). At 1 m a 100 m step could only climb 0, 1, 2 or 3 m: 3.5% was 3%.
+HS = float(os.environ.get('UW_ROUTE_HS', '0.5'))     # --hs
+# The path zigzags through 100 m cells in 8 directions and runs ~10% longer than the line fitted to it
+# (r3, 2026-12-09: 150.5 km of path, 136 km fitted), so it climbs at this share of the grade asked for.
+ZIGZAG = 0.9
 
 def cell_tables(G, WF, cell):
     """Cells over the fetched tiles: centres, ground, and cost per m for each axis and rail height."""
@@ -52,7 +57,8 @@ def cell_tables(G, WF, cell):
     idx[rr, cc] = np.arange(len(X))
     n = len(X); print(f'{n} cells of {cell:.0f} m', flush=True)
     HL = np.arange(HMIN, HMAX + 1, 1.0); p = PRICE; lam = (p['borrow'] - p['waste']) / 2
-    C = np.empty((n, 4, len(HL)), np.float32)
+    HLh = np.arange(HMIN, HMAX + 1e-9, HS); kk = int(round(1 / HS)); assert abs(kk * HS - 1) < 1e-9
+    C = np.empty((n, 4, len(HLh)), np.float32)
     # floodplain and washes per cell
     hand, A, dch = WF.flood(X, Z)
     flood = np.where((hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400),
@@ -64,22 +70,43 @@ def cell_tables(G, WF, cell):
         for dz in qq: Awash = np.maximum(Awash, WF(X + dx, Z + dz))
     width = np.where(Awash >= p['wash_area'], 25.0 + 6.0 * np.sqrt(Awash), 0.0)
     fopen = np.minimum(width / cell, 1.0)
+    # creeks (2026-12-09, as optimize.py prices them): a cell with a creek through it is crossed or
+    # followed above the creek's bed by its clearance, on a trestle whose bents in the channel cost
+    # channel_trestle times; short of that (on the ground, in a cut below the bed) creek_short per m.
+    # Without this the seed crossed a side canyon's creek six times on 20-45 m trestles and ran in a
+    # trench below its bed, and the optimizer could not unwind it.
+    gmin = np.full(n, np.inf); gmean = np.zeros(n)
+    for dx in qq:
+        for dz in qq: v = G(X + dx, Z + dz); gmin = np.fmin(gmin, v); gmean += np.nan_to_num(v)
+    gmean /= len(qq) ** 2
+    creek = Awash >= p['stream_area']
+    cclr = np.where(creek, p['creek_clear'][0] + p['creek_clear'][1] * np.log10(np.maximum(Awash, p['wash_area']) / p['wash_area']), 0.0)
     for ax in range(4):
         d = DIRS[ax] / np.linalg.norm(DIRS[ax]); hd = np.tile(d, (n, 1)).astype(float)
         for s in range(0, n, 20000):
             sl = slice(s, s + 20000)
-            g0, ce, cr, fl = cost.sections(G, X[sl], Z[sl], hd[sl], along=cell / 2)
+            g0, ce, cr, fl, wl, dq, _ = cost.sections(G, X[sl], Z[sl], hd[sl], along=cell / 2)
             # cost.HL is -50..45 step 1; take HMIN..HMAX
-            j0 = int(HMIN - cost.HL[0]); ce, cr, fl = ce[:, j0:j0 + len(HL)], cr[:, j0:j0 + len(HL)], fl[:, j0:j0 + len(HL)]
-            earth = ce * (p['earth'] - lam) + cr * (p['rock'] - lam) + fl * (p['place'] + lam)
+            j0 = int(HMIN - cost.HL[0]); ce, cr, fl, wl, dq = (v[:, j0:j0 + len(HL)] for v in (ce, cr, fl, wl, dq))
+            earth = ce * (p['earth'] - lam) + cr * (p['rock'] - lam) + fl * (p['place'] + lam) + wl * p['wall'] + dq * p['rock'] * p['deep_x']
             earth = np.where(np.isnan(earth), np.inf, earth)
             h = HL[None, :]
-            tres = np.where((h >= 1) & (h <= p['trestle_max']), p['trestle'] + p['trestle_h'] * h + p['bridge'] / 150.0, np.inf)
+            tres = np.where((h >= 1) & (h <= p['trestle_max']), p['trestle'] + p['trestle_h'] * h + p['trestle_h2'] * h * h + p['bridge'] / 150.0, np.inf)
+            ck = creek[sl, None]; above = h - (gmin[sl] - g0)[:, None]          # rail over the creek's bed
+            short = np.where(ck & (above < cclr[sl, None]), p['creek_short'], 0.0)
+            tres = np.where(ck, tres * (1 + (p['channel_trestle'] - 1) * fopen[sl, None]), tres) + short
+            earth = earth + short
             tun = np.where(-h >= p['cover'], p['tunnel'] + p['portals'] / 400.0, np.inf)
             fo = fopen[sl, None]
-            earth_w = np.where((fo > 0) & (h > 1), earth * (1 - fo) + np.minimum(tres, 1e9) * fo, earth)   # wash: open the channel
+            earth_w = np.where((fo > 0) & (h > 1), np.minimum(earth, 1e9) * (1 - fo) + np.minimum(tres, 1e9) * fo, earth)   # (min: inf x 0 is NaN, and NaN steps broke the search)   # wash: open the channel
             c = np.minimum(np.minimum(earth_w, tres), tun) + flood[sl, None] + p['track']
-            C[sl, ax] = np.minimum(c, 1e9)
+            c = np.where(np.isfinite(c), np.minimum(c, 1e9), 1e9)   # NaN (no ground, no drainage): impassable
+            # onto the HS lattice: between the 1 m sections, the dearer neighbour where either is impassable
+            ch = np.empty((c.shape[0], len(HLh)), np.float32); ch[:, 0::kk] = c
+            for q in range(1, kk):
+                f = q / kk
+                ch[:, q::kk] = np.where((c[:, :-1] >= 1e8) | (c[:, 1:] >= 1e8), 1e9, (1 - f) * c[:, :-1] + f * c[:, 1:])
+            C[sl, ax] = ch
         print(f'  axis {ax}: sections done', flush=True)
     g = G(X, Z)
     for dx in (-cell / 4, cell / 4):
@@ -121,7 +148,7 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
                 if m == i: break
                 hv[m], hv[i] = hv[i], hv[m]; hi[m], hi[i] = hi[i], hi[m]; pos[hi[m]] = m; pos[hi[i]] = i; i = m
         c_ = u // (ND * NH); d = (u // NH) % ND; hj = u % NH
-        e = round(g[c_]) + hj + hmin
+        e = round(g[c_]) + hj + hmin            # all heights in units of HS
         if c_ == goal and abs(e - goal_e) <= 1.0: best_goal = u; break
         for t in range(-2, 3):
             d2 = (d + t) % ND
@@ -133,15 +160,18 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
             turn = abs(t) * 45.0
             tc = cdeg * turn + (cfix * 0.5 if t != 0 else 0.0)
             ax1 = d % 4; ax2 = d2 % 4
-            dmax = int(gmax * L + 1e-6)
+            # curve-compensated: a 45 deg turn in a cell is a curve of R ~ L / (pi/4), which counts as
+            # LIMIT['comp'] % of grade per degree of curve (so a turning step climbs less)
+            comp = pr[4] * 1746.4 * (abs(t) * 0.7853982 / L) if t != 0 else 0.0
+            dmax = int((gmax - comp) * L / pr[5] + 1e-6)
             gv = round(g[v])
             for de in range(-dmax, dmax + 1):
                 e2 = e + de; h2 = e2 - gv - hmin
                 if h2 < 0 or h2 >= NH: continue
                 c1 = C[c_, ax1, hj]; c2_ = C[v, ax2, int(h2)]
                 if c2_ >= 1e8 or c1 >= 1e8: continue
-                gr = abs(de) / L
-                pen = rise * abs(de)
+                gr = abs(de) * pr[5] / L
+                pen = rise * abs(de) * pr[5]
                 for q in range(len(steep_t)):
                     if gr > steep_t[q] + 1e-9: pen += steep_c[q] * L
                 w = du + L * 0.5 * (c1 + c2_) + pen + tc
@@ -162,9 +192,12 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True)
     ap.add_argument('--cell', type=float, default=100.0)
+    ap.add_argument('--hs', type=float, help='rail height lattice (m; default 0.5, use 0.25 with --cell 50); sets UW_ROUTE_HS')
+    ap.add_argument('--ruling', type=float, help='hard grade limit for the search (default cost.py ruling grade, UW_RULING or 3%%; the line has no helper districts)')
     ap.add_argument('--start', default='-57184,-72464,1650', help='x,z,rail of the start (Wellington)')
     ap.add_argument('--end', default='11.0,4.4,1550.3', help='x,z,rail of the end (Myton)')
     a = ap.parse_args()
+    if a.hs: global HS; HS = a.hs
     t0 = time.time()
     G = cost.Ground(); WF = cost.Washes(G)
     T = cell_tables(G, WF, a.cell); print(f'tables: {time.time() - t0:.0f} s', flush=True)
@@ -172,11 +205,13 @@ def main():
     near = lambda x, z: int(np.argmin((T['X'] - x) ** 2 + (T['Z'] - z) ** 2))
     s, gl = near(sx, sz), near(ex, ez)
     p = PRICE
-    pr = np.array([LIMIT['gmax'], p['rise'], p['curve_deg'], p['curve']])
+    gm = a.ruling if a.ruling is not None else PRICE['ruling']
+    pr = np.array([gm * ZIGZAG, p['rise'], p['curve_deg'], p['curve'], LIMIT['comp'] / 100, HS])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     # start and end rails relative to the cells' (mean) ground
-    se_ = float(round(T['g'][s]) + np.clip(round(se - T['g'][s]), HMIN, HMAX)); ee_ = float(round(ee))
-    par, goal, dist = _dijkstra(T['idx'], T['rr'], T['cc'], T['g'], T['C'], a.cell, s, se_, gl, ee_, pr, stt, stc, HMIN)
+    gU = T['g'] / HS; hU = int(round(HMIN / HS))               # heights in units of HS
+    se_ = float(round(gU[s]) + np.clip(round(se / HS - gU[s]), hU, int(HMAX / HS))); ee_ = float(round(ee / HS))
+    par, goal, dist = _dijkstra(T['idx'], T['rr'], T['cc'], gU, T['C'], a.cell, s, se_, gl, ee_, pr, stt, stc, hU)
     print(f'search: {time.time() - t0:.0f} s', flush=True)
     if goal < 0: sys.exit('no route found (heap full or goal unreachable)')
     ND, NH = 8, T['C'].shape[2]
@@ -184,7 +219,7 @@ def main():
     while u >= 0: path.append(u); u = par[u]
     path = np.array(path[::-1])
     c_ = path // (ND * NH); hj = path % NH
-    rail = np.round(T['g'][c_]) + hj + HMIN
+    rail = (np.round(gU[c_]) + hj + hU) * HS
     X, Z = T['X'][c_], T['Z'][c_]
     X[0], Z[0] = sx, sz; X[-1], Z[-1] = ex, ez
     L = np.r_[0, np.cumsum(np.hypot(np.diff(X), np.diff(Z)))]

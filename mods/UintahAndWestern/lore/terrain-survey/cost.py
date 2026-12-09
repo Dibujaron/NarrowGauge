@@ -79,13 +79,22 @@ PRICE = dict(
     # crossed at grade (author, 2026-12-09: Nine Mile Creek crossed in a cut, "a perennial
     # watercourse, there will be water here").
     creek_clear=(1.5, 0.75),
-    channel_depth=1.0,              # m: a watercourse needs an opening only where its bed is this far below the ground either side
+    channel_depth=1.0,
+    bed_reach=25.0,                 # m: a creek this close beside the line: no formation below its bed              # m: a watercourse needs an opening only where its bed is this far below the ground either side
     # trestle standing in a creek's channel, per m: x3, the renewal after floods. A square crossing
     # has only the channel's width of it; a skewed one, or a run along the channel, pays for every
     # extra metre (2026-12-09: a 150 m trestle along the Gate Canyon creek, "looks like it'd get
     # knocked down")
     channel_trestle=3.0,
     creek_short=2000.0,             # per m of a creek's opening on the ground, on a deck short of clearance, or tunnelled under it
+    # dry rubble retaining wall, per m3 of wall: hand-laid stone from the cut (~$1.50-2.50 a yard in
+    # 1900 against ~$0.25 for earth dug)
+    wall=6.0,
+    # deep excavation: each m3 more than deep_h below the original ground costs deep_x more, as rock
+    # (spoil lifted out of the cut, benches in the faces, drainage). With rock faces at 1/4:1 a
+    # through cut in a fin was otherwise as cheap 50 m deep as 10 (2026-12-09), where the engineer
+    # tunnels; Wellington puts the cut/tunnel break in rock at ~15-20 m of centre depth.
+    deep_h=12.0, deep_x=1.0,
 )
 # Working the traffic (Wellington): what each train and helper costs, and the line's traffic, for
 # the helper-district prices and for wellington.py. Units as PRICE (1 m3 of earth dug, ~$0.30 in
@@ -101,6 +110,7 @@ WORK = dict(tons_up=600.0, tons_down=1300.0, te=35000.0, eng=130.0, train_km=1.3
             # should be (~R 280 for full speed); one each way a day (assumed, 2026-12-09), their
             # time dearer (passengers, mail)
             pass_per_day=1.0, pass_v_line=55.0, pass_v_rated=20.0, pass_len=60.0, pass_accel=0.15, pass_hour=30.0)
+WORK['helper_play'] = float(os.environ.get('UW_HELPER_PLAY', '0'))
 if os.environ.get('UW_TONS'):
     WORK['tons_up'], WORK['tons_down'] = (float(v) for v in os.environ['UW_TONS'].split(','))
 
@@ -121,15 +131,28 @@ def helper_prices(w=WORK, ruling=None):
     grade."""
     g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
     n_up, n_dn = w['tons_up'] / rating(g, w), w['tons_down'] / rating(g, w)
-    fixed = w['helper_day'] * cap + w['helper_station']
+    # helper_play: the player runs every helper move by hand, so each district is a workload on top of
+    # its money (author, 2026-12-09: "two helper operations is a lot to handle"; one is attractive)
+    fixed = w['helper_day'] * cap + w['helper_station'] + w['helper_play']
     enter = lambda n: fixed + n * w['cut_in_km'] * w['train_km'] * cap
     per_m = lambda n: n * 2 * w['helper_km'] / 1000.0 * cap
     ok = os.environ.get('UW_HELPERS', 'both')   # directions that may have helper districts: up, down, both, none
     up, dn = ok in ('up', 'both'), ok in ('down', 'both')
     return (enter(n_up) if up else 1e12, enter(n_dn) if dn else 1e12, per_m(n_up), per_m(n_dn))
 
-LIMIT = dict(gmax=0.04, comp=0.035, rmin=60.0, rmax=300.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
-TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=1.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
+# gmax: the steepest grade anywhere (in a helper district); UW_GMAX (env, so the workers see it) for a line whose
+# helper districts stop short of 4% (2026-12-09: lines at 3%, 3% + 3.5% helpers, 3% + 4% helpers)
+LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over_c=2e5, comp=0.035, rmin=60.0, rmax=300.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
+# Rock faces at 1/4:1 (Vose, Handbook of Railroad Construction, 1857, para. 105-106: "slopes one quarter to
+# one"; para. 125: rock is "sometimes cut quite perpendicularly"). They were 1:1 here until 2026-12-09, which
+# made a bench on ground over 45 deg impossible (the face never met the ground) and one on 35-40 deg
+# dear, so the line kept off every cliff: the cut-and-fill of the lowlands priced on a canyon wall.
+# Soil thins on steep ground: earth m on ground up to earth_flat deg across the line, earth_min by
+# earth_steep, rock below. On ground too steep for a fill's toe to land, the low side is held by a dry
+# rubble wall (stone from the cut) at the edge of the formation, up to wall_max m: the half-bench of
+# mountain sidehill work. Its cross-section hw x (wall_top + wall_batter x hw) per m.
+TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
+                earth_min=0.3, earth_flat=20.0, earth_steep=45.0, wall_max=8.0, wall_top=0.6, wall_batter=0.2,
                 reach=80.0, du=2.5)
 
 # ---- ground: the game's own tiles (pre-carve copy), 2.5 m, kept as one stack on disk -----------
@@ -383,42 +406,61 @@ def sections(G, x, z, hd, along=12.5):
     elif np.isnan(g0).any():                                 # off the tiles: carry the ground across (plan cost keeps the line off)
         ok = ~np.isnan(g0); g0 = np.interp(np.arange(len(g0)), np.flatnonzero(ok), g0[ok])
     Gs = np.where(np.isnan(Gs), g0[:, None, None], Gs)       # unknown ground beside the line: level with the centre
-    tp = np.array([t['cut_half'], t['fill_half'], t['rock_slope'], t['earth_slope'], t['fill_slope'], t['earth'], du])
-    ce, cr, fl = _sections(np.ascontiguousarray(Gs), g0, HL, tp)
-    return g0, ce, cr, fl
+    # soil depth from the ground's slope across the line, 20 m either side
+    j20 = min(J - 1, int(round(20.0 / du)))
+    xs = np.degrees(np.arctan(np.abs(Gs[:, 0, j20] - Gs[:, 1, j20]) / (2 * j20 * du)))
+    ea = t['earth'] + (t['earth_min'] - t['earth']) * np.clip((xs - t['earth_flat']) / (t['earth_steep'] - t['earth_flat']), 0, 1)
+    p = PRICE
+    tp = np.array([t['cut_half'], t['fill_half'], t['rock_slope'], t['earth_slope'], t['fill_slope'], 0.0, du,
+                   t['wall_max'], t['wall_top'], t['wall_batter'], p['place'] + p['borrow'], p['wall']])
+    tp = np.r_[tp, p['deep_h']]
+    ce, cr, fl, wl, dq, ws = _sections(np.ascontiguousarray(Gs), g0, HL, tp, ea)
+    return g0, ce, cr, fl, wl, dq, ws
 
 import numba as nb
 @nb.njit(cache=True)
-def _sections(Gs, g0, HL, tp):
-    ch, fh, rs, es, fs, ea, du = tp[0], tp[1], tp[2], tp[3], tp[4], tp[5], tp[6]
+def _sections(Gs, g0, HL, tp, eas):
+    """cut earth, cut rock, fill, wall (m2) over HL, and which sides are walled (bit 0 left, bit 1 right)."""
+    ch, fh, rs, es, fs, du = tp[0], tp[1], tp[2], tp[3], tp[4], tp[6]
+    wmax, wtop, wbat, pfill, pwall, dh = tp[7], tp[8], tp[9], tp[10], tp[11], tp[12]
     S, _, J = Gs.shape; H = len(HL)
-    ce = np.zeros((S, H)); cr = np.zeros((S, H)); fl = np.zeros((S, H))
+    ce = np.zeros((S, H)); cr = np.zeros((S, H)); fl = np.zeros((S, H)); wl = np.zeros((S, H)); dq = np.zeros((S, H)); ws = np.zeros((S, H), np.int8)
+    je = int(np.ceil(fh / du))                                # first sample at or past the fill's edge: the wall's foot
     for i in range(S):
+        ea = eas[i]
         for k in range(H):
             f = g0[i] + HL[k]; c0 = max(g0[i] - f, 0.0); f0 = max(f - g0[i], 0.0); e0 = min(c0, ea)
-            a_e = 0.0; a_r = 0.0; a_f = 0.0; bad = False
+            a_e = 0.0; a_r = 0.0; a_f = 0.0; a_w = 0.0; a_d = 0.0; bits = 0; bad = False
             for sd in range(2):
-                a_e += du * 0.5 * e0; a_r += du * 0.5 * (c0 - e0); a_f += du * 0.5 * f0
+                a_e += du * 0.5 * e0; a_r += du * 0.5 * (c0 - e0); a_f += du * 0.5 * f0; a_d += du * 0.5 * max(c0 - dh, 0.0)
                 if Gs[i, sd, 1] > f:                          # cut side
                     done = False; first = -1.0
                     for j in range(1, J):
                         u = j * du; D = Gs[i, sd, j] - (f + max(u - ch, 0.0) * rs)
                         if D <= 0: done = True; break
                         if first < 0: first = D
-                        de = min(D, ea); a_e += du * de; a_r += du * (D - de)
+                        de = min(D, ea); a_e += du * de; a_r += du * (D - de); a_d += du * max(D - dh, 0.0)
                     if not done: bad = True
                     if first > 0:                             # earth top of the face at 1.5:1, not 1:1: a thin wedge
                         de = min(first, ea); a_e += 0.5 * de * de * (1.0 / es - 1.0 / rs)
-                else:                                         # fill side
-                    done = False
+                else:                                         # fill side: sloped bank to its toe, or a wall at the edge
+                    done = False; a_p = 0.0; a_in = 0.0
                     for j in range(1, J):
                         u = j * du; D = (f - max(u - fh, 0.0) * fs) - Gs[i, sd, j]
                         if D <= 0: done = True; break
-                        a_f += du * D
-                    if not done: bad = True
-            if bad: ce[i, k] = np.nan; cr[i, k] = np.nan; fl[i, k] = np.nan
-            else: ce[i, k] = a_e; cr[i, k] = a_r; fl[i, k] = a_f
-    return ce, cr, fl
+                        a_p += du * D
+                    for j in range(1, je + 1):
+                        u = min(j * du, fh); D = f - Gs[i, sd, j]
+                        if D > 0: a_in += (du if j * du <= fh else fh - (j - 1) * du) * D
+                    hw = f - Gs[i, sd, je] if je < J else 0.0
+                    wa = hw * (wtop + wbat * hw) if hw > 0 else 0.0
+                    walled = hw > 0.5 and hw <= wmax and (not done or pfill * a_in + pwall * wa < pfill * a_p)
+                    if walled: a_f += a_in; a_w += wa; bits |= 1 << sd
+                    elif done: a_f += a_p
+                    else: bad = True
+            if bad: ce[i, k] = np.nan; cr[i, k] = np.nan; fl[i, k] = np.nan; wl[i, k] = np.nan; dq[i, k] = np.nan
+            else: ce[i, k] = a_e; cr[i, k] = a_r; fl[i, k] = a_f; wl[i, k] = a_w; dq[i, k] = a_d; ws[i, k] = bits
+    return ce, cr, fl, wl, dq, ws
 
 # ---- grade line by dynamic programming ------------------------------------------------------
 BIN = 0.1
@@ -427,7 +469,7 @@ NB = int(round((HL[-1] - HL[0]) / BIN))     # bins per station: its band of HL a
 import numba as nb
 
 @nb.njit(cache=True)
-def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp, m_a, m_b, clr):
+def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp, m_a, m_b, clr, bed, cen, band, nm):
     """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
     g0[i] + HL[0] snapped to the global lattice. State s = 3 * structure + helper mode: structure
     0 ground, 1 trestle, 2 tunnel; mode 0 none, 1 helper district climbing up-chainage, 2 climbing
@@ -459,17 +501,24 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
                     else: pre[sp * 3 + 1, jp] = v0 + hp[0]; pmp[sp * 3 + 1, jp] = 0
                     if v2 <= v0 + hp[1]: pre[sp * 3 + 2, jp] = v2; pmp[sp * 3 + 2, jp] = 2
                     else: pre[sp * 3 + 2, jp] = v0 + hp[1]; pmp[sp * 3 + 2, jp] = 0
-        for jl in range(nb_):
+        # only rail heights within band of cen (the current grade line); band <= 0: all of them
+        jlo = 0; jhi = nb_ - 1
+        if band > 0:
+            jlo = max(0, int(np.ceil((cen[i] - band) / 0.1)) - lo[i]); jhi = min(nb_ - 1, int(np.floor((cen[i] + band) / 0.1)) - lo[i])
+        for s_ in range(9):
+            for jl in range(nb_): nxt[s_, jl] = INF
+        for jl in range(jlo, jhi + 1):
             e = (lo[i] + jl) * 0.1; h = e - g0[i]
             x = h - H0; k = int(np.floor(x))
             if k < 0: k = 0
             if k > ce.shape[1] - 2: k = ce.shape[1] - 2
             f = x - k
             a = ce[i, k] * (1 - f) + ce[i, k + 1] * f; b = cr[i, k] * (1 - f) + cr[i, k + 1] * f; c = fl[i, k] * (1 - f) + fl[i, k + 1] * f
-            cg = a * (pr[0] - lam[i]) + b * (pr[1] - lam[i]) + c * (pr[2] + lam[i])
+            cg = a * (pr[0] - lam[i]) + b * (pr[1] - lam[i]) + c * (pr[2] + lam[i]) + (wl[i, k] * (1 - f) + wl[i, k + 1] * f) * pr[16] + (dq[i, k] * (1 - f) + dq[i, k + 1] * f) * pr[17]
             if not (cg == cg): cg = INF            # NaN: no section there
             if op[i] and h > 1.0: cg = INF          # a wash: no bank across it
             if clr[i] > 0: cg += pr[12]             # a creek: bridged with clearance; short of it (on the ground, or a low deck) all but forbidden
+            if bed[i] == bed[i] and e < bed[i] + 0.5: cg += pr[12]   # on the ground below a creek's bed beside the line: the cut takes the creek
             cb = pr[3] + pr[4] * h + pr[11] * h * h if (h >= 1.0 and h <= pr[6]) else INF
             if clr[i] > 0 and h < clr[i]: cb += pr[12]
             if clr[i] > 0: cb *= pr[13]            # bents in a creek's channel: floods and drift knock them down
@@ -498,7 +547,11 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
                 for q in range(len(steep_t)):
                     if gr > steep_t[q]: pen += steep_c[q] * d
                 over = gr > rul_t
-                for mt in range(3):
+                if gr > pr[19] + 1e-6: pen += pr[18] * d          # past the book limit (soft, see stations())
+                for mt in range(nm):
+                    # a helper district is one climb, foot to summit: no descending inside it (2026-12-09:
+                    # districts ran on over a summit and down the far side to take in the next climb, km 24-88)
+                    if (mt == 1 and dd < 0) or (mt == 2 and dd > 0): continue
                     pm = pen + hm[mt] * d
                     if over and not ((mt == 1 and dd > 0) or (mt == 2 and dd < 0)): pm += rul_c * d
                     for sp in range(3):
@@ -507,7 +560,7 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
             # structure: entering a trestle or tunnel pays; leaving is free. Either end of a trestle
             # meets the bank at its height there: an abutment, dear past a few metres
             ab = pr[14] * max(0.0, h - pr[15]) ** 2
-            for mt in range(3):
+            for mt in range(nm):
                 b0 = best[mt]; b1 = best[3 + mt]; b2 = best[6 + mt]
                 m0 = b0; f0 = 0
                 if b1 + ab < m0: m0 = b1 + ab; f0 = 1
@@ -541,26 +594,41 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
         jl = lo[i] + jl - dd - lo[i - 1]; s_ = sp
     return tot, prof, state
 
-def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1)):
+BAND = 8.0       # m: the DP first searches rail heights this close to the current grade line (cen)
+
+def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
     """Best grade line for stations st (from stations()), rail pinned near e_a and e_b at the
     ends, mass-haul shadow price lam per station. Returns the cost, and if want the profile:
     rail, state (0 ground, 1 trestle, 2 tunnel), helper (0 none, 1 district climbing
     up-chainage, 2 down) and volumes per station."""
     p = PRICE
     pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
-                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h']])
+                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h'], p['wall'], p['rock'] * p['deep_x'], LIMIT['over_c'], LIMIT['gmax']])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     hp = np.array(helper_prices())
-    tot, prof, s9 = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
-                        st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
-                        float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'])
+    # no helper districts possible here: one mode, not three (a third of the work)
+    nm = 1 if (hp[0] >= 1e11 and hp[1] >= 1e11 and modes[0] <= 0 and modes[1] <= 0) else 3
+    args = (st['g0'], st['cut_e'], st['cut_r'], st['fill'], st['wall'], st['deep'], np.asarray(lam, float), st['wt'],
+            st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
+            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'])
+    tot = math.inf
+    if cen is not None:
+        # first within BAND of the current grade line (~6x less work); if that finds nothing or the
+        # answer runs along the band's edge, the full range of heights
+        cen = np.asarray(cen, float)
+        tot, prof, s9 = _dp(*args, cen, BAND, nm)
+        if tot >= 1e17 or np.max(np.abs(prof - cen)) > BAND - 0.3: tot = math.inf
+    if not tot < 1e17:
+        tot, prof, s9 = _dp(*args, np.zeros(len(st['g0'])), 0.0, nm)
     if tot >= 1e17: return (math.inf, None) if want else math.inf
     if not want: return tot
     state, helper = s9 // 3, s9 % 3
     n = len(prof); hh = prof - st['g0']
-    vol = {k: np.array([np.interp(hh[i], HL, st[k][i]) for i in range(n)]) for k in ('cut_e', 'cut_r', 'fill')}
+    vol = {k: np.array([np.interp(hh[i], HL, st[k][i]) for i in range(n)]) for k in ('cut_e', 'cut_r', 'fill', 'wall', 'deep')}
     for k in vol: vol[k] = np.where(state == 0, np.nan_to_num(vol[k]), 0.0) * st['wt']
-    return tot, dict(rail=prof, state=state, helper=helper, **vol)
+    kk = np.clip(np.rint(hh - HL[0]).astype(int), 0, len(HL) - 1)
+    wside = np.where(state == 0, st['wside'][np.arange(n), kk], 0)      # walled sides: bit 0 left, bit 1 right of the line
+    return tot, dict(rail=prof, state=state, helper=helper, wside=wside, **vol)
 
 def anchored(s0, s1, a, b, step):
     """Chainages from s0 to s1, exactly step m apart except where pieces join: going back from a,
@@ -584,10 +652,13 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     their sections, grade limits and the horizontal (plan) cost of the stretch."""
     s = anchored(s0, s1, anchors[0], anchors[1], ds); n = len(s); d = np.diff(s)
     x, z, hd, kap = lay.at(s)
-    g0, ce, cr, fl = sections(G, x, z, hd)
+    g0, ce, cr, fl, wl, dq, wsd = sections(G, x, z, hd)
     Dc = 1746.4 * kap                                                # degree of curve (100 ft chord) ~ 1746.4 / R
     comp = LIMIT['comp'] / 100 * np.maximum(Dc[:-1], Dc[1:])       # curve compensation: a curve counts as this much grade
-    gm = LIMIT['gmax'] - comp
+    # the DP may go to gmax + over_soft, at over_c per m past gmax: a seed or a trial a little over the
+    # book limit is priced out instead of having no grade line at all (2026-12-09: fitted route seeds
+    # 1-5% short of their route's length died at round 0)
+    gm = LIMIT['gmax'] + LIMIT['over_soft'] - comp
     w = np.floor(gm * d / BIN + 0.05).astype(int)            # (+0.05 bin: 0.04 * 25 / 0.1 is 9.999... in floating point, which made the ruling grade 3.6%)
     wt = np.r_[d / 2, 0] + np.r_[0, d / 2]
     p = PRICE
@@ -597,11 +668,16 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
         # keep up); the bench above is free. "One avoids crossing rivers if the side you're on is
         # perfectly good" (author, 2026-12-08).
         hand, A, dch = WF.flood(x, z)
+        # a creek beside the line (2026-12-09): the formation may not be below its bed within
+        # bed_reach m of its channel, or the cut becomes the creek (the 3% line ran 3 km in a trench
+        # 4-22 m below a 12 km2 creek's bed in the side canyon west of Gate Canyon)
+        bedc = np.where((A >= p['stream_area']) & (dch <= p['bed_reach']), g0 - hand, np.nan)
         inpl = (hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400)
         stream = np.where(inpl, p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])) * (1 - np.clip(hand, 0, None) / (p['flood_h'] + 1)), 0.0)
     else:
         A = W(x, z)
         stream = np.where(A > p['stream_area'], p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
+    if WF is None: bedc = np.full(len(g0), np.nan)
     off = np.isnan(g0)
     plan = float(np.sum(wt * (p['track'] + stream + off * p['offmap'])))
     # wash crossings: peaks of drainage area along the line (every 5 m) that fall away on both sides
@@ -636,7 +712,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             if a_ >= p['stream_area']:                        # a creek: bridged with clearance across its channel
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])
                 clear = np.where(wide, np.maximum(clear, cl), clear)
-    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear)
+    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc)
 
 def run_speed(g, w=WORK, ruling=None, v_line=None, v_rated=None):
     """Speed (km/h) a train holds on grade g (fraction; > 0 climbing, < 0 descending) away from
