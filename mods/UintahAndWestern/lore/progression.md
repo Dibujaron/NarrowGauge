@@ -38,7 +38,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | **Stock pens** (Minnie Maud; Myton's stockyard may move there) | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
 | **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
-| **Soldier Creek gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
+| **Nine Mile gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
 
@@ -73,6 +73,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 |---|---|---|
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
 | Sidings | **None on the main line** (author, 2026-12-08). Only the terminal tracks at Wellington, Myton, Vernal and Dyer | Every siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time, **in the order the player chooses** |
+| Water stops | **Working** (author, 2026-12-08): it is a working railroad, if barely. The old tanks are worn but hold water | Not a milestone; more tanks only if a new siding or helper station needs one |
 | Helpers | **None.** Every train is what one engine can lift | Helper stations (foot of Soldier Creek, Dutch, the summits) are milestones like the sidings |
 | Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |
@@ -110,7 +111,7 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Who the player is: nobody in particular; the company is the protagonist. A new president from the D&RG marks the turn (author, 2026-12-07).
 - [ ] Does the parent ever sell? The premise says "never sells"; that came from Claude's reading of "a subsidiary from the start" and isn't firmly the author's. Open.
 - [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.
-- [x] Ballast: the **Soldier Creek gravel pit** at the foot of Soldier Creek; no tie plant (author, 2026-12-07). See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
+- [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [ ] Move the stockyard from Myton to Minnie Maud?
 - [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.

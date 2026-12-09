@@ -69,7 +69,7 @@ The Uinta forest runs along the whole south face of the range, not just above Mo
 | **Upper Duchesne**, above Hanna | The hills at the head of the River Branch | Log spurs above Hanna, feeding the **Hanna sawmill** |
 | West Tavaputs near **Soldier Creek summit** | Mostly pinyon and juniper with some fir and aspen near the summit; poor sawtimber | Not used, or a small post-and-pole loading |
 
-So no one mill needs every log on the system: Mountain Home and Hanna each saw their own district's timber, and the plateau camp supplies the mine and the track gangs. Together with the Soldier Creek gravel pit (ballast), the road makes most of its own track materials; only rail comes in over the Wellington dock.
+So no one mill needs every log on the system: Mountain Home and Hanna each saw their own district's timber, and the plateau camp supplies the mine and the track gangs. Together with the Nine Mile gravel pit (ballast), the road makes most of its own track materials; only rail comes in over the Wellington dock.
 
 ### Notes per line
 
