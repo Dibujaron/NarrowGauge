@@ -155,6 +155,7 @@ def regrade(L, rail_s, rail, lam_s, lam):
     if prof is None: raise RuntimeError('no grade line for the whole line within the limits')
     vol = {k: prof[k] / st['wt'] * DS for k in ('cut_e', 'cut_r', 'fill')}
     regrade.obj = c + cost.curve_cost(L.lay)          # the whole line's cost as the moves are priced
+    regrade.helper = prof['helper']; regrade.comp = st['comp']      # helper districts the DP placed (0 none, 1 up, 2 down)
     return st['s'], prof['rail'], vol, prof['state'], st['g0']
 
 def update_lam(g, vol, lam_s, lam, eta=0.3):
@@ -179,10 +180,37 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     br = np.where(state == 1, (p['trestle'] + p['trestle_h'] * h) * DS, 0); tu = np.where(state == 2, p['tunnel'] * DS, 0)
     nb = np.sum(np.diff(np.r_[0, state == 1].astype(int)) == 1); nt = np.sum(np.diff(np.r_[0, state == 2].astype(int)) == 1)
     de = np.abs(np.diff(e)); gr = de / np.diff(g)
-    run = p['rise'] * de.sum() + sum(c * np.sum(np.diff(g) * (gr > t + 1e-4)) for t, c in p['steep'])
+    # helper districts and the ruling grade, priced as the DP does (compensated grade)
+    hm = regrade.helper[1:]; hp = cost.helper_prices(); gc = gr + regrade.comp; dd = np.diff(e)
+    exempt = ((hm == 1) & (dd > 0)) | ((hm == 2) & (dd < 0))
+    starts = np.flatnonzero(np.diff(np.r_[0, regrade.helper > 0].astype(int)) == 1); n_help = len(starts)
+    helper = float(sum(hp[regrade.helper[k] - 1] for k in starts)) + float(np.sum(np.diff(g) * np.where(hm == 1, hp[2], np.where(hm == 2, hp[3], 0))))
+    run = (p['rise'] * de.sum() + sum(c * np.sum(np.diff(g) * (gc > t)) for t, c in p['steep'])
+           + p['ruling_c'] * np.sum(np.diff(g) * ((gc > p['ruling']) & ~exempt)))
     curves = cost.curve_cost(L.lay)
     return dict(earth=float(ew.sum()), trestle=float(br.sum() + nb * p['bridge']), tunnel=float(tu.sum() + nt * p['portals']),
-                run=float(run), curves=curves, track=float(p['track'] * (g[-1] - g[0])), n_bridges=int(nb), n_tunnels=int(nt))
+                run=float(run), helpers=helper, curves=curves, track=float(p['track'] * (g[-1] - g[0])), n_bridges=int(nb), n_tunnels=int(nt), n_helper_districts=n_help)
+
+def apply_one(L, rail_s, rail, lam_s, lam, r):
+    """Apply one priced move r to the line; rail and mass-haul prices carried along."""
+    d, mv, R2, wa, wb_o, wb_n = r
+    i0, i1, newP, newR = mv
+    m = len(newR)
+    P2, R2c = apply_move(L.P, L.R, mv)
+    R2c[i0 - 1:i0 + m + 1] = R2[i0 - 1:i0 + m + 1]; R2 = R2c       # this move's radii only (R2 was priced on the round's line)
+    fr2 = np.r_[L.frozen[:i0], np.zeros(m, bool), L.frozen[i1 + 1:]]
+    shift = wb_n - wb_o
+    # rail: keep before wa; after the stretch, shift chainage; in between, interpolate (next regrade solves it)
+    sel_a = rail_s <= wa; sel_b = rail_s >= wb_o
+    mid_s = np.linspace(wa, wb_n, max(3, int((wb_n - wa) / DS)))
+    mid_e = np.interp(mid_s, [wa, wb_n], [np.interp(wa, rail_s, rail), np.interp(wb_o, rail_s, rail)])
+    rail_s, rail = np.r_[rail_s[sel_a], mid_s[1:-1], rail_s[sel_b] + shift], np.r_[rail[sel_a], mid_e[1:-1], rail[sel_b]]
+    lam_s = np.where(lam_s > wb_o, lam_s + shift, lam_s)
+    return Line(P2, R2, fr2, L.s0, L.end_pt, L.e0, L.e1), rail_s, rail, lam_s, lam, d
+
+def feasible(L, rail_s, rail, lam_s, lam):
+    try: regrade(L, rail_s, rail, lam_s, lam); return True
+    except RuntimeError: return False
 
 # ---- main ------------------------------------------------------------------------------------
 def main():
@@ -191,11 +219,20 @@ def main():
     ap.add_argument('--rail', default='reloc/all-g21.json', help='starting grade line (only to start the DP windows near it)')
     ap.add_argument('--km', type=float, nargs=2, help='only move PIs whose curves lie in this stretch (km from Wellington)')
     ap.add_argument('--steps', default='100,50,25,12')
-    ap.add_argument('--rounds', type=int, default=60)
+    ap.add_argument('--rounds', type=int, default=200)
     ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument('--start-z', type=float, default=1650.0); ap.add_argument('--end-z', type=float, default=1550.3)
     ap.add_argument('--keep', default='85.3-86.3', help='km ranges whose PIs stay put (the S-curve set piece), comma separated')
+    ap.add_argument('--ruling', type=float, help='ruling grade (0.03 or 0.04); default cost.py (UW_RULING or 3%%). Steeper only in helper districts')
+    ap.add_argument('--helpers', choices=('up', 'down', 'both', 'none'), help='directions that may have helper districts (default both)')
+    ap.add_argument('--tons', help='traffic, tons a day "up,down" the chainage (default cost.WORK: the main line); prices the helper districts')
     a = ap.parse_args()
+    if a.ruling is not None:                                  # env, so the spawned workers' cost.py sees it too
+        os.environ['UW_RULING'] = str(a.ruling); PRICE['ruling'] = a.ruling
+    if a.helpers: os.environ['UW_HELPERS'] = a.helpers
+    if a.tons:
+        os.environ['UW_TONS'] = a.tons; cost.WORK['tons_up'], cost.WORK['tons_down'] = (float(v) for v in a.tons.split(','))
+    print('helper district: enter %.0f climbing up, %.0f down; per m %.1f up, %.1f down; ruling grade %.1f%%' % (*cost.helper_prices(), PRICE['ruling'] * 100), flush=True)
 
     f = json.load(open(a.init)); PI = np.array(f['pi'])
     E0 = np.array([f['x'][0], f['z'][0]]); E1 = np.array([f['x'][-1], f['z'][-1]])
@@ -223,6 +260,7 @@ def main():
     t0 = time.time()
     steps = [float(v) for v in a.steps.split(',')]; si = 0
     ex = ProcessPoolExecutor(a.workers, initializer=_init)
+    best_tot = math.inf; best_rnd = 0; best_line = None
     for rnd in range(a.rounds):
         if rnd == 0:
             for _ in range(3):
@@ -235,6 +273,20 @@ def main():
             lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, 0.4 / (1 + rnd / 4))   # step shrinks: the prices settle instead of see-sawing
         g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e; obj0 = regrade.obj
         tc = total_cost(L, g, e, vol, state, g0, lam_s, lam)
+        tot_now = sum(v for k, v in tc.items() if not k.startswith("n_"))
+        # The whole line's real cost (no shadow prices in it) is the score. Rounds claim gains the
+        # whole line doesn't always realize (moves interact), so it wanders; keep the best line,
+        # and go to the next step once 8 rounds haven't beaten it by 0.1% (2026-12-09: 150 rounds
+        # at 100 m wandering +-3% under a claimed-gain test).
+        if tot_now < best_tot * (1 - 1e-3): best_rnd = rnd
+        if tot_now < best_tot: best_tot = tot_now; best_line = (L, rail_s, rail, lam_s, lam)
+        if rnd - best_rnd >= 8:
+            si += 1; best_rnd = rnd
+            if si >= len(steps): break
+            L, rail_s, rail, lam_s, lam = best_line
+            print(f'   no gain in 8 rounds: back to the best line ({best_tot:,.0f}), step {steps[si]:.0f} m', flush=True)
+            g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e; obj0 = regrade.obj
+            tc = total_cost(L, g, e, vol, state, g0, lam_s, lam)
         print(f'round {rnd}: step {steps[si]:.0f} m, {len(L.P)} PIs, {(L.s1 - L.s0) / 1e3:.2f} km, cost {sum(v for k, v in tc.items() if not k.startswith("n_")):,.0f} '
               + ' '.join(f'{k} {v:,.0f}' for k, v in tc.items()) + f'; cut {sum(cut_b) / 1e3:,.0f}k fill {sum(fil_b) / 1e3:,.0f}k m3 ({time.time() - t0:.0f} s)', flush=True)
         pts_s = np.arange(L.s0, L.s1, 10.0); px, pz, _, _ = L.lay.at(pts_s); pts = np.c_[px, pz]
@@ -252,33 +304,34 @@ def main():
             d, mv, R2, wa, wb_o, wb_n = r
             if any(wa < tb + 50 and wb_o > ta - 50 for ta, tb, _ in taken): continue
             taken.append((wa, wb_o, r))
-        # apply from the far end back, so earlier indices and chainages stay valid
-        gain = 0.0
-        for wa, wb_o, r in sorted(taken, key=lambda q: -q[0]):
-            d, mv, R2, wa, wb_o, wb_n = r
-            i0, i1, newP, newR = mv
-            m = len(newR)
-            P2, R2c = apply_move(L.P, L.R, mv)
-            R2c[i0 - 1:i0 + m + 1] = R2[i0 - 1:i0 + m + 1]; R2 = R2c       # this move's radii only (R2 was priced on the round's line)
-            fr2 = np.r_[L.frozen[:i0], np.zeros(m, bool), L.frozen[i1 + 1:]]
-            shift = wb_n - wb_o
-            # rail: keep before wa; after the stretch, shift chainage; in between, interpolate (next regrade solves it)
-            sel_a = rail_s <= wa; sel_b = rail_s >= wb_o
-            mid_s = np.linspace(wa, wb_n, max(3, int((wb_n - wa) / DS)))
-            mid_e = np.interp(mid_s, [wa, wb_n], [np.interp(wa, rail_s, rail), np.interp(wb_o, rail_s, rail)])
-            rail_s, rail = np.r_[rail_s[sel_a], mid_s[1:-1], rail_s[sel_b] + shift], np.r_[rail[sel_a], mid_e[1:-1], rail[sel_b]]
-            lam_s = np.where(lam_s > wb_o, lam_s + shift, lam_s)
-            L = Line(P2, R2, fr2, L.s0, L.end_pt, L.e0, L.e1); gain += d
+        # apply from the far end back, so earlier indices and chainages stay valid. Each move was
+        # priced feasible on its own stretch; together they can still leave no grade line for the
+        # whole line (round 30 of the global-route run, 2026-12-09). Then apply them one at a time
+        # and keep only those that leave it feasible.
+        order_far = sorted(taken, key=lambda q: -q[0]); st0 = (L, rail_s, rail, lam_s, lam)
+        gain = 0.0; stt = st0
+        for _, _, r in order_far:
+            *stt, d = apply_one(*stt, r); gain += d
+        if not feasible(*stt):
+            stt = st0; gain = 0.0; kept = []
+            for q in order_far:
+                *trial, d = apply_one(*stt, q[2])
+                if feasible(*trial): stt = trial; gain += d; kept.append(q)
+            print(f'   whole line infeasible with all {len(taken)} moves; kept {len(kept)} one by one', flush=True)
+            taken = kept
+        L, rail_s, rail, lam_s, lam = stt
         kinds = {}
         for _, _, r in taken:
             i0, i1, newP, newR = r[1]; kk = {0: 'drop', 2: 'split'}.get(len(newR), 'merge' if i1 > i0 else 'bend' if i1 < i0 else 'slide/radius')
             kinds[kk] = kinds.get(kk, 0) + 1
         print(f'   {len(cands)} trial moves, {len(best)} PIs could improve, {len(taken)} moves taken {kinds}, gain {-gain:,.0f}', flush=True)
-        if rnd % 10 == 9:                             # checkpoint: a stopped run keeps its line
-            write(a, L, *regrade(L, rail_s, rail, lam_s, lam), lam_s, lam, tc, quiet=True)
-        if not taken or -gain < 1000:
-            si += 1
+        if rnd % 10 == 9:                             # checkpoint: a stopped run keeps its best line
+            bL, brs, br, bls, bl = best_line
+            write(a, bL, *regrade(bL, brs, br, bls, bl), bls, bl, total_cost(bL, *regrade(bL, brs, br, bls, bl), bls, bl), quiet=True)
+        if not taken:
+            si += 1; best_rnd = rnd
             if si >= len(steps): break
+    L, rail_s, rail, lam_s, lam = best_line
     g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam)
     tc = total_cost(L, g, e, vol, state, g0, lam_s, lam)
     write(a, L, g, e, vol, state, g0, lam_s, lam, tc)
@@ -289,7 +342,7 @@ def write(a, L, g, e, vol, state, g0, lam_s, lam, tc, quiet=False):
     from dem import latlon
     la, lo = latlon(x, z)
     out = dict(x=x.round(2).tolist(), z=z.round(2).tolist(), ground=g0.round(2).tolist(), rail=e.round(2).tolist(),
-               radius=np.where(kap > 0, 1 / np.maximum(kap, 1e-9), 1e5).round(0).tolist(), state=state.tolist(),
+               radius=np.where(kap > 0, 1 / np.maximum(kap, 1e-9), 1e5).round(0).tolist(), state=state.tolist(), helper=regrade.helper.tolist(),
                lat=la.tolist(), lon=lo.tolist(), ds=float(np.mean(np.diff(g))), km=((g - L.s0) / 1e3).round(4).tolist(),
                cut_e=vol['cut_e'].round(1).tolist(), cut_r=vol['cut_r'].round(1).tolist(), fill=vol['fill'].round(1).tolist(),
                lam=np.interp(g, lam_s, lam).round(3).tolist(),
@@ -306,6 +359,10 @@ def write(a, L, g, e, vol, state, g0, lam_s, lam, tc, quiet=False):
           f'max cut {-h[state == 0].min():.1f} m, max fill {h[state == 0].max():.1f} m; {tc["n_bridges"]} trestles / {np.sum(state == 1) * DS / 1e3:.1f} km, '
           f'{tc["n_tunnels"]} tunnels / {np.sum(state == 2) * DS / 1e3:.2f} km; on floodplain {floodplain_km(x, z):.1f} km; '
           f'over 3%: {np.sum(gr > 0.0301) * DS / 1e3:.1f} km')
+    hm = regrade.helper; km = (g - L.s0) / 1e3; edge = np.flatnonzero(np.diff(np.r_[0, hm, 0]) != 0)
+    for i0, i1 in zip(edge[::2], edge[1::2]):
+        print(f'   helper district km {km[i0]:.1f}-{km[i1 - 1]:.1f}, climbing {"up" if hm[i0] == 1 else "down"}-chainage, '
+              f'rise {abs(e[i1 - 1] - e[i0]):.0f} m, steepest {gr[i0:i1 - 1].max() * 100 if i1 - 1 > i0 else 0:.2f}%')
 
 def floodplain_km(x, z):
     hand, A, dch = _WF.flood(x, z); p = PRICE

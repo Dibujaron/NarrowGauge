@@ -43,14 +43,29 @@ What the engineer pays for (`cost.py`, `PRICE`):
   wiggles, kinks and S-bends don't pay. A long curve round a hill that saves earthwork does.
 - **Rise and fall**, per m of rail climbed either way (150). Dropping into a hollow and climbing out
   costs twice, so adverse grade is priced, not forbidden.
-- **Ruling grade 3%.** The steepest pitch of a climb sets the tonnage of every train over the
-  whole of it, so one 4% pitch costs as much as ten km of 4%. Per-metre pricing can't see that.
-  Grade over 3% (compensated for curvature) is paid at 2,000 per m, about 80 m of extra line, so
-  the line develops round the hillside instead. 4% stays only where the ground allows nothing
-  else. Grade over 2% pays a little (40 per m). The author, 2026-12-08: "I thought we had a 3%
-  grade solution; 4% would be unfortunate if it's avoidable." The flown line (g21) had 9.5 km over
-  3%, nearly all at 4%: km 15-35 (Soldier Creek) and km 60-80 (Gate Canyon). Fitting tangents to
-  the 3% trace had cost it the development length.
+- **Ruling grade 3%, with helper districts the DP places itself** (2026-12-09, replacing a flat
+  2,000 per m above 3%). The steepest pitch sets the tonnage of every train, so outside a helper
+  district grade over the ruling grade is all but forbidden (`ruling_c`, 20,000 per m,
+  compensated for curvature). A helper district is one contiguous climb in one direction, where
+  the grade may go to the 4% limit. The DP carries a helper mode per station (none, climbing
+  up-chainage, climbing down) and prices it by Wellington from the line's traffic
+  (`cost.WORK`, `cost.helper_prices()`): to enter a district, a helper station and an engine
+  standing by plus every climbing train stopping twice to cut the helper in and out (~17 km of
+  train time each); per m, only the helper's engine-km. On the main line that is ~410,000 to
+  enter a district climbing eastbound (coal, merchandise, empties, ~600 t a day) and ~640,000
+  westbound (loaded ore, ~1,300 t a day). About as costly to work as the line again for a ~15 km
+  district: author, 2026-12-09, "a helper district is like, twice as costly as the same line
+  without", and the overhead is per district, not per m, so it doesn't change a district's
+  length once one pays. Nothing names a place: a branch gives its own traffic (`--tons up,down`).
+  Grade over 2% pays a little everywhere (40 per m).
+  **The 10% rule** (author, 2026-12-09): take helper districts only if they save more than 10% of
+  the line's cost; otherwise the line holds 3% throughout, with no helpers.
+  **Result (main line, 2026-12-09):** plain 3% 14.9 M (global-route seed; F-r4 seed 15.6 M); 3% with
+  helper districts 11.6-12.0 M: 19-21% less, so helpers. The DP put two, both eastbound: Soldier
+  Creek and Gate Canyon, foot to summit; none on the ore's side. 4% everywhere was 8.8 M to build
+  but needs ~2.1 trains a day more (~2.1 M capitalised): ~10.9 M, close to the helper line but
+  4% on every climb both ways, ore included. History: the D&RG's mountain lines (Cumbres, Marshall,
+  La Veta) were 4% worked with helpers.
 - **Washes.** The game has no culverts, so a bank can't cross a watercourse. Wherever the line
   crosses drainage over 0.05 km2, the stations over the channel (12.5 m + 3 m x sqrt(km2) either
   side) may not be on fill over 1 m. The DP puts a pile trestle there, crosses at grade, or the
@@ -105,6 +120,22 @@ S-curve set piece at km 85.3-86.3 (`--keep`).
 Pipeline: `optimize.py --init reloc/all-f21.json --out reloc/opt1` -> `tosections.py
 reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from `state`) ->
 `tools/roadbed.py`. `optreport.py LINE.json KM0 KM1` lists curves and works over a stretch.
+
+## Where we stopped (2026-12-09)
+
+- Runs from the 2026-12-08 seeds: the global route (`route.py`, `reloc/route1-seed.json`) beat the
+  F-r4 seed at both 3% (14.9 vs 15.6 M) and 4% (8.8 vs 9.7 M). Lines: `reloc/opt2r`, `opt2w` (3%),
+  `opt4r`, `opt4w` (4%). The helper-district runs started from `opt2r` and `opt4r`:
+  `reloc/opth-from3`, `reloc/opth-from4`.
+- `optimize.py`: `--ruling`, `--tons`, `--helpers up|down|both|none` (directions allowed helper
+  districts; default both, priced). Moves that are fine one by one but leave no grade line for the
+  whole line together are applied one at a time, keeping those that stay feasible. Scored on the
+  whole line's real cost: keeps the best line and goes to the next step after 8 rounds without a
+  0.1% gain (claimed gains don't always come true and the cost wandered +-3% for 100+ rounds at
+  100 m). Output carries `helper` per station.
+- `wellington.py`: compares lines summit by summit with the working cost of each ruling grade
+  (more trains vs helpers). Written before helper districts were in the DP. Still useful for
+  4%-everywhere against the helper line.
 
 ## Where we stopped (2026-12-08, late)
 

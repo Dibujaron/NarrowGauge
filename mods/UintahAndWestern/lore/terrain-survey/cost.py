@@ -56,15 +56,51 @@ PRICE = dict(
     track=25.0,                     # per m of line, build and run
     curve_deg=4.0, curve=1200.0,    # per degree turned; per curve
     rise=150.0,                     # per m of rise or fall
-    # Ruling grade 3%: it sets the tonnage of every train over a whole climb, so one 4% pitch costs
-    # as much as ten km of it. Above 3% is paid as if it were ~80 m of extra line per m: the line
-    # develops round the hillside instead, and 4% (the hard limit) is left for ground that allows
-    # nothing else (author 2026-12-08: "4% would be unfortunate if it's avoidable").
-    steep=((0.02, 40.0), (0.03, 2000.0)),  # extra per m of line above each grade (compensated for curvature below)
+    # Ruling grade (UW_RULING, env so the workers see it; 3% or 4%): it sets the tonnage of every
+    # train, so outside a helper district a pitch over it is all but forbidden (ruling_c per m).
+    # Inside one (the DP places them, priced by helper_prices()) it may go to the 4% limit.
+    steep=((0.02, 40.0),),          # extra per m of line above each grade (compensated for curvature below)
+    ruling=float(os.environ.get('UW_RULING', '0.03')), ruling_c=20000.0,
     stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
     offmap=1e5,                     # per m off the game's terrain tiles
     wash_area=0.05,                 # km2: drainage this big crossing the line needs an opening (no culverts in the game)
 )
+# Working the traffic (Wellington): what each train and helper costs, and the line's traffic, for
+# the helper-district prices and for wellington.py. Units as PRICE (1 m3 of earth dug, ~$0.30 in
+# 1900): a 3 ft train-km ~$0.40 -> 1.3; a helper engine-km ~0.8; a helper engine and crew standing
+# by ~30 a day; a helper station (siding, water, wye) ~30,000. Capitalised at 6% (borrowed money).
+# Traffic in tons a day each way along the chainage; main line T5 design traffic
+# (lore/progression.md): up-chainage = eastbound from Wellington (coal, merchandise, empties ~600),
+# down = westbound loaded ore (~40 cars at ~33 t). UW_TONS="up,down" for another line (a branch).
+WORK = dict(tons_up=600.0, tons_down=1300.0, te=35000.0, eng=130.0, train_km=1.3, helper_km=0.8,
+            helper_day=30.0, helper_station=30000.0, cut_in_km=17.0, rate=0.06)
+if os.environ.get('UW_TONS'):
+    WORK['tons_up'], WORK['tons_down'] = (float(v) for v in os.environ['UW_TONS'].split(','))
+
+def rating(g, w=WORK):
+    """Trailing tons one engine takes up grade g: TE / (20 lb/ton per % + 5 rolling) - engine."""
+    return w['te'] / (20.0 * g * 100 + 5.0) - w['eng']
+
+def helper_prices(w=WORK, ruling=None):
+    """(enter a district climbing up-chainage, enter one climbing down, per m climbing up, per m
+    climbing down). Most of a helper's cost comes once per train per district, whatever its
+    length: every train climbing stops twice to cut the helper in and out (~20 min each: ~17 km of
+    train time at 25 km/h), and there is another engine and crew to dispatch; in the game the
+    player runs every one of those moves. With the helper station and an engine standing by, that
+    makes a district of ~15 km cost about as much to work as the line again (author, 2026-12-09:
+    "a helper district is like, twice as costly as the same line without"). Per m only the
+    helper's own engine-km, up and back light. All capitalised; the climbing trains are those of
+    the ruling grade's tonnage. If helpers only just pay, they don't: the line holds the ruling
+    grade."""
+    g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
+    n_up, n_dn = w['tons_up'] / rating(g, w), w['tons_down'] / rating(g, w)
+    fixed = w['helper_day'] * cap + w['helper_station']
+    enter = lambda n: fixed + n * w['cut_in_km'] * w['train_km'] * cap
+    per_m = lambda n: n * 2 * w['helper_km'] / 1000.0 * cap
+    ok = os.environ.get('UW_HELPERS', 'both')   # directions that may have helper districts: up, down, both, none
+    up, dn = ok in ('up', 'both'), ok in ('down', 'both')
+    return (enter(n_up) if up else 1e12, enter(n_dn) if dn else 1e12, per_m(n_up), per_m(n_dn))
+
 LIMIT = dict(gmax=0.04, comp=0.035, rmin=60.0, rmax=300.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
 TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=1.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
                 reach=80.0, du=2.5)
@@ -364,18 +400,36 @@ NB = int(round((HL[-1] - HL[0]) / BIN))     # bins per station: its band of HL a
 import numba as nb
 
 @nb.njit(cache=True)
-def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, op, cp):
+def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp):
     """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
-    g0[i] + HL[0] snapped to the global lattice. States: 0 ground, 1 trestle, 2 tunnel.
+    g0[i] + HL[0] snapped to the global lattice. State s = 3 * structure + helper mode: structure
+    0 ground, 1 trestle, 2 tunnel; mode 0 none, 1 helper district climbing up-chainage, 2 climbing
+    down-chainage. Grade over the ruling grade rul_t pays rul_c per m, except climbing in the
+    direction of the district it lies in. hp: entering a district climbing up, climbing down;
+    per m in a district climbing up, climbing down.
     pr: earth, rock, place, trestle, trestle_h, bridge, trestle_max, tunnel, portals, cover, rise."""
     n = len(g0); INF = 1e18; H0 = -50.0; nb_ = int(round(95.0 / 0.1)) + 1
     lo = np.empty(n, np.int64)
     for i in range(n): lo[i] = int(np.floor((g0[i] + H0) / 0.1))
-    cur = np.full((3, nb_), INF); nxt = np.full((3, nb_), INF)
-    bd = np.zeros((n, 3, nb_), np.int8); bs = np.zeros((n, 3, nb_), np.int8)
-    def_cost = np.empty(3)
+    cur = np.full((9, nb_), INF); nxt = np.full((9, nb_), INF)
+    pre = np.full((9, nb_), INF); pmp = np.zeros((9, nb_), np.int8)
+    bd = np.zeros((n, 9, nb_), np.int8); bs = np.zeros((n, 9, nb_), np.int8)
+    def_cost = np.empty(3); best = np.empty(9); bdd = np.zeros(9, np.int64); bmp = np.zeros(9, np.int64)
+    hm = np.array([0.0, hp[2], hp[3]])
     for i in range(n):
-        # station cost per state and bin
+        if i > 0:
+            # mode changes between stations: leave a district free, enter one at hp[0]
+            for sp in range(3):
+                for jp in range(nb_):
+                    v0 = cur[sp * 3, jp]; v1 = cur[sp * 3 + 1, jp]; v2 = cur[sp * 3 + 2, jp]
+                    m = v0; k = 0
+                    if v1 < m: m = v1; k = 1
+                    if v2 < m: m = v2; k = 2
+                    pre[sp * 3, jp] = m; pmp[sp * 3, jp] = k
+                    if v1 <= v0 + hp[0]: pre[sp * 3 + 1, jp] = v1; pmp[sp * 3 + 1, jp] = 1
+                    else: pre[sp * 3 + 1, jp] = v0 + hp[0]; pmp[sp * 3 + 1, jp] = 0
+                    if v2 <= v0 + hp[1]: pre[sp * 3 + 2, jp] = v2; pmp[sp * 3 + 2, jp] = 2
+                    else: pre[sp * 3 + 2, jp] = v0 + hp[1]; pmp[sp * 3 + 2, jp] = 0
         for jl in range(nb_):
             e = (lo[i] + jl) * 0.1; h = e - g0[i]
             x = h - H0; k = int(np.floor(x))
@@ -391,14 +445,15 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, op, cp):
             def_cost[0] = cg * wt[i]; def_cost[1] = cb * wt[i]; def_cost[2] = ct * wt[i]
             if i == 0:
                 off = abs(e - e_a)
+                for s_ in range(9): nxt[s_, jl] = INF
                 if off <= PIN * 0.1 + 1e-9:
                     pin = PIN_PRICE * off
-                    nxt[0, jl] = def_cost[0] + pin; nxt[1, jl] = def_cost[1] + pr[5] + pin; nxt[2, jl] = def_cost[2] + pr[8] + pin
-                else:
-                    nxt[0, jl] = INF; nxt[1, jl] = INF; nxt[2, jl] = INF
+                    nxt[0, jl] = def_cost[0] + pin; nxt[3, jl] = def_cost[1] + pr[5] + pin; nxt[6, jl] = def_cost[2] + pr[8] + pin
+                    for m_ in range(1, 3):
+                        nxt[m_, jl] = nxt[0, jl] + hp[m_ - 1]; nxt[3 + m_, jl] = nxt[3, jl] + hp[m_ - 1]; nxt[6 + m_, jl] = nxt[6, jl] + hp[m_ - 1]
                 continue
             ww = w[i - 1]; d = ds[i - 1]
-            best = np.full(3, INF); bdd = np.zeros(3, np.int64)
+            for s_ in range(9): best[s_] = INF
             for dd in range(-ww, ww + 1):
                 jp = lo[i] + jl - dd - lo[i - 1]
                 if jp < 0 or jp >= nb_: continue
@@ -406,28 +461,35 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, op, cp):
                 pen = pr[10] * ad * 0.1
                 for q in range(len(steep_t)):
                     if gr > steep_t[q]: pen += steep_c[q] * d
-                for s_ in range(3):
-                    v = cur[s_, jp] + pen
-                    if v < best[s_]: best[s_] = v; bdd[s_] = dd
-            # transitions: entering a trestle or tunnel pays; leaving is free
-            m0 = best[0]; f0 = 0
-            if best[1] < m0: m0 = best[1]; f0 = 1
-            if best[2] < m0: m0 = best[2]; f0 = 2
-            m1 = best[1]; f1 = 1
-            if best[0] + pr[5] < m1: m1 = best[0] + pr[5]; f1 = 0
-            m2 = best[2]; f2 = 2
-            if best[0] + pr[8] < m2: m2 = best[0] + pr[8]; f2 = 0
-            nxt[0, jl] = m0 + def_cost[0]; nxt[1, jl] = m1 + def_cost[1]; nxt[2, jl] = m2 + def_cost[2]
-            bs[i, 0, jl] = f0; bs[i, 1, jl] = f1; bs[i, 2, jl] = f2
-            bd[i, 0, jl] = bdd[f0]; bd[i, 1, jl] = bdd[f1]; bd[i, 2, jl] = bdd[f2]
-        for s_ in range(3):
+                over = gr > rul_t
+                for mt in range(3):
+                    pm = pen + hm[mt] * d
+                    if over and not ((mt == 1 and dd > 0) or (mt == 2 and dd < 0)): pm += rul_c * d
+                    for sp in range(3):
+                        v = pre[sp * 3 + mt, jp] + pm
+                        if v < best[sp * 3 + mt]: best[sp * 3 + mt] = v; bdd[sp * 3 + mt] = dd; bmp[sp * 3 + mt] = pmp[sp * 3 + mt, jp]
+            # structure: entering a trestle or tunnel pays; leaving is free
+            for mt in range(3):
+                b0 = best[mt]; b1 = best[3 + mt]; b2 = best[6 + mt]
+                m0 = b0; f0 = 0
+                if b1 < m0: m0 = b1; f0 = 1
+                if b2 < m0: m0 = b2; f0 = 2
+                m1 = b1; f1 = 1
+                if b0 + pr[5] < m1: m1 = b0 + pr[5]; f1 = 0
+                m2 = b2; f2 = 2
+                if b0 + pr[8] < m2: m2 = b0 + pr[8]; f2 = 0
+                nxt[mt, jl] = m0 + def_cost[0]; nxt[3 + mt, jl] = m1 + def_cost[1]; nxt[6 + mt, jl] = m2 + def_cost[2]
+                for st_, fp in ((0, f0), (1, f1), (2, f2)):
+                    q = fp * 3 + mt
+                    bs[i, st_ * 3 + mt, jl] = fp * 3 + bmp[q]; bd[i, st_ * 3 + mt, jl] = bdd[q]
+        for s_ in range(9):
             for jl in range(nb_): cur[s_, jl] = nxt[s_, jl]
     # end pin
     tot = INF; sb = 0; jb = 0
     for jl in range(nb_):
         e = (lo[n - 1] + jl) * 0.1; off = abs(e - e_b)
         if off > PIN * 0.1 + 1e-9: continue
-        for s_ in range(3):
+        for s_ in range(9):
             v = cur[s_, jl] + PIN_PRICE * off
             if v < tot: tot = v; sb = s_; jb = jl
     prof = np.empty(n); state = np.empty(n, np.int64)
@@ -443,19 +505,23 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, op, cp):
 def grade_line(st, e_a, e_b, lam, want=False):
     """Best grade line for stations st (from stations()), rail pinned near e_a and e_b at the
     ends, mass-haul shadow price lam per station. Returns the cost, and if want the profile:
-    rail, state (0 ground, 1 trestle, 2 tunnel) and volumes per station."""
+    rail, state (0 ground, 1 trestle, 2 tunnel), helper (0 none, 1 district climbing
+    up-chainage, 2 down) and volumes per station."""
     p = PRICE
     pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
                    p['tunnel'], p['portals'], p['cover'], p['rise']])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
-    tot, prof, state = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
-                           st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc, st['open'].astype(np.uint8), st['comp'])
+    hp = np.array(helper_prices())
+    tot, prof, s9 = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
+                        st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
+                        float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'])
     if tot >= 1e17: return (math.inf, None) if want else math.inf
     if not want: return tot
+    state, helper = s9 // 3, s9 % 3
     n = len(prof); hh = prof - st['g0']
     vol = {k: np.array([np.interp(hh[i], HL, st[k][i]) for i in range(n)]) for k in ('cut_e', 'cut_r', 'fill')}
     for k in vol: vol[k] = np.where(state == 0, np.nan_to_num(vol[k]), 0.0) * st['wt']
-    return tot, dict(rail=prof, state=state, **vol)
+    return tot, dict(rail=prof, state=state, helper=helper, **vol)
 
 def anchored(s0, s1, a, b, step):
     """Chainages from s0 to s1, exactly step m apart except where pieces join: going back from a,
