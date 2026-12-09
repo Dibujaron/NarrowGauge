@@ -76,7 +76,8 @@ if __name__ == '__main__':
     total = np.zeros(256, int)
     for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
         src = open(p, 'rb').read()
-        off, w, h = find_rbio(src)
+        try: off, w, h = find_rbio(src)
+        except ValueError: print('no land cover (RBIO) in', os.path.basename(p), '- skipped (fetch it again)'); continue
         bio = np.frombuffer(src[off:off+w*h], 'u1').reshape(h, w)
         dst_path = os.path.join(a.terrain_dir, os.path.basename(p))
         dst = bytearray(open(dst_path, 'rb').read())
