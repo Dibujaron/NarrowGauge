@@ -1,0 +1,208 @@
+"""Wellington track plan on the in-game terrain.
+usage (from the mod folder): python lore/wellington/plan.py
+Writes lore/wellington/plan.json (track polylines and features); render.py draws it.
+
+Frame: the Rio Grande runs straight through town at bearing ~109 deg (OSM, osm-site.json). Most of the terminal is laid
+out from that tangent: s = metres along it from its west end, off = metres to its right (negative = north, the town side).
+"""
+import sys, os, json, math
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from trackgeom import Path, point_on, turnout_to_offset, ladder_track
+
+tracks, features = [], []
+def T(p): tracks.append(p); return p
+def F(name, x, z, b=0.0, w=0, l=0): features.append((name, x, z, b, w, l))
+
+# ---- the Rio Grande ------------------------------------------------------------------------------------------------
+osm = json.load(open(os.path.join(HERE, 'osm-site.json')))
+# Its tangent through town: a least-squares line through the OSM main's nodes between the curve west of town (it ends
+# about x -57750) and the curve east of it (x -55169). A is on that line, level with the start of the west curve.
+_w = next(np.array(w['points']) for w in osm['ways'] if w['osm_way'] == 195767397)
+_t = _w[(_w[:, 0] > -57760) & (_w[:, 0] <= -55169)]
+_c = _t.mean(axis=0); _v = np.linalg.svd(_t - _c)[2][0]; _v = _v if _v[0] > 0 else -_v
+BRG = math.degrees(math.atan2(*_v))                                         # ~109
+U = np.array([math.sin(math.radians(BRG)), math.cos(math.radians(BRG))]); RT = np.array([U[1], -U[0]])
+A = _c + U * ((np.array([-58081.0, -72157.0]) - _c) @ U)                    # s = 0 near the old frame's origin
+def P(s, off=0.0): return tuple(A + s * U + off * RT)
+def so(x, z): d = np.array([x, z]) - A; return float(d @ U), float(d @ RT)
+def along(s0, s1, off, name, kind):
+    """Straight track parallel to the Rio Grande tangent, from s0 to s1 at offset off."""
+    return Path(*P(s0, off), BRG, name, kind).straight(s1 - s0)
+
+# Its main line, as it is today (OSM ways of the UP Green River Subdivision, joined end to end), runs clear through the
+# scene with room to extend off it at both ends: someday the Rio Grande may run trains of its own (author, 2026-12-09).
+segs = [np.array(w['points']) for w in osm['ways'] if w['kind'] == 'rail' and 'Green River' in w['name']]
+rg = segs.pop(0)
+while segs:
+    for k, q in enumerate(segs):
+        if np.hypot(*(q[0] - rg[-1])) < 1: rg = np.vstack([rg, q[1:]]); segs.pop(k); break
+        if np.hypot(*(q[-1] - rg[0])) < 1: rg = np.vstack([q[:-1], rg]); segs.pop(k); break
+        if np.hypot(*(q[-1] - rg[-1])) < 1: rg = np.vstack([rg, q[::-1][1:]]); segs.pop(k); break
+        if np.hypot(*(q[0] - rg[0])) < 1: rg = np.vstack([q[::-1][:-1], rg]); segs.pop(k); break
+    else: break
+if rg[0, 0] > rg[-1, 0]: rg = rg[::-1]
+rg = rg[(rg[:, 0] > -59500) & (rg[:, 0] < -53800)]
+RGM = Path(*rg[0], 0, 'Rio Grande main line (to Price and Salt Lake; to Green River and Grand Junction)', 'sg'); RGM.pts = [tuple(p) for p in rg]
+T(RGM)
+# The passing siding on the north side, where the real one is (OSM: x -57674 to -55746).
+T(ladder_track(along(0, 3100, 0, '', 'sg'), 440, 2490, -5, R=190, frog=8, name='Rio Grande passing siding', kind='sg'))
+SID = along(0, 3100, -5, '', 'sg')                                         # the siding, as a path for turnouts
+
+def tangent(R, defl): return R * math.tan(math.radians(abs(defl)) / 2)
+def chain(path, x, z):
+    p = path.array(); k = int(np.argmin(np.hypot(p[:, 0] - x, p[:, 1] - z)))
+    return float(np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))][k])
+
+# ---- the 3 ft main line: as located (terrain-survey/reloc/opth5.json), down the west valley into town ------------------
+# Unchanged down to its last tangent (PI 2 to PI 1, due south down the valley). Only its end is new: instead of stopping
+# in the middle of town, it curves east onto the strip along the Rio Grande, 46.5 m north of it.
+old = json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'reloc', 'opth5.json')))
+PI2, PI1 = np.array(old['pi'][2][:2]), np.array(old['pi'][1][:2])
+tv = (PI1 - PI2) / np.hypot(*(PI1 - PI2)); B_V = math.degrees(math.atan2(*tv))   # ~180: the valley tangent, going down
+Z_KEEP = -71400.0                                                          # the located line is kept north of here
+ox, oz, ok_ = np.array(old['x']), np.array(old['z']), np.array(old['km'])
+keep = (oz >= Z_KEEP) & (ok_ < 6.5)
+NORTH = Path(float(ox[keep][0]), float(oz[keep][0]), 0, 'Main line, as located (opth5; to Soldier Creek and Myton)', 'main')
+NORTH.pts = [(float(a), float(b)) for a, b in zip(ox[keep], oz[keep])]
+T(NORTH)
+OFF_MAIN, R_THROAT = -46.5, 150.0
+t_pi = (OFF_MAIN - so(*PI2)[1]) / (tv @ RT); q = PI2 + t_pi * tv             # PI: the valley tangent meets the strip
+s_q = so(*q)[0]; d_th = -((B_V - BRG) % 360)                               # the throat turns left, onto the strip eastward
+t_th = tangent(R_THROAT, d_th); s_pt = s_q + t_th
+x0 = np.array([ox[keep][0], oz[keep][0]]); x0 = PI2 + tv * ((x0 - PI2) @ tv)   # where the kept line meets the tangent
+M = Path(*x0, B_V, 'Main line (new end: onto the strip)', 'main')
+M.straight(np.hypot(*(q - x0)) - t_th).mark('Throat PC').curve(R_THROAT, d_th)
+# East along the strip past the yard and the docks to its end in Ewing's shop.
+S_YE, S_EWE = 1650.0, 1930.0                                               # east yard throat; the main's end, in Ewing's shop
+M.straight(S_EWE - s_pt).mark('Ewing works (bumper)')
+T(M)
+MR = along(0, 3100, OFF_MAIN, '', 'main')                                  # the main on the strip, as a frame (eastward)
+s_thpc = chain(M, *dict((l, p) for l, p, b in M.marks)['Throat PC'])
+
+# ---- the wye: the west leg off the valley tangent, the base and the tail west along the strip ---------------------------
+# Mirror of River Jct: the throat curves left (east) onto the strip, the west leg right (west) onto the same line, and
+# the tail runs on west along the Rio Grande, 320 m past the west leg, to turn whole passenger trains (author).
+R_LEG = 150.0; d_leg = (BRG + 180 - B_V) % 360                             # a right turn of ~109 deg
+def leg_from(d):
+    x, z, b = point_on(M, s_thpc - d); return Path(x, z, b, f'Wye west leg (R {R_LEG:.0f} m)', 'branch').curve(R_LEG, d_leg)
+lo, hi = 0.0, 600.0
+for _ in range(60):                                                        # how far above the throat PC the leg leaves
+    d = (lo + hi) / 2
+    if so(*leg_from(d).end)[1] < OFF_MAIN: hi = d
+    else: lo = d
+LEG = T(leg_from(d)); s_wl = so(*LEG.end)[0]
+F('Wellington Jct (wye: west leg)', *point_on(M, s_thpc - d)[:2])
+L_TAIL = 320.0
+BASE = T(along(s_wl - L_TAIL - 20, s_pt, OFF_MAIN, 'Wye base and tail (320 m past the west leg)', 'spur'))
+F('Tail end', *P(s_wl - L_TAIL - 20, OFF_MAIN))
+
+# ---- the station, the yard and the transfer row (offsets north of the Rio Grande) ---------------------------------------
+#   0 Rio Grande main | -5 RG siding | -10 RG dock tracks | (docks) | -24 3 ft dock tracks | -28.5 dock lead
+#   -33, -37.5, -42 yard | -46.5 main | -51 A-D track | -60, -64.5 engine tracks
+# The ground falls ~0.9% west to east (1,651 m at s 700, 1,643 m at s 1700): grade the yard flatter, as at Myton.
+S_W, S_E = s_pt + 20, S_YE - 10                                            # yard throats
+T(ladder_track(MR, s_pt + 15, S_E, -4.5, R=150, frog=8, name='A-D track (double-ended; the run-around)', kind='pass'))
+for k, off in enumerate((18.0, 13.5, 9.0, 4.5)):                           # the far track first
+    name = 'Dock lead (double-ended)' if k == 0 else f'Yard {4-k}'
+    T(ladder_track(MR, S_W + 12 * k, S_E - 12 * k, off, R=120, frog=12, name=name, kind='yard'))
+DL = along(0, 3100, -28.5, '', 'yard')
+# The docks, west to east: general merchandise, liquids, coal, and livestock at the east end (downwind of town). Each is
+# a 3 ft stub off the dock lead and a standard-gauge stub off the Rio Grande siding, with the dock between them.
+s0d = S_W + 30
+DOCKS = [('General transfer dock (platform between the gauges)', 90, 9), ('Liquid transfer (pump house; tank cars only)', 50, 6),
+         ('Coal transload (standard-gauge hopper pit, conveyor, bin over the 3 ft track)', 110, 7),
+         ('Livestock transfer (pens and chutes, both gauges)', 90, 22)]
+for name, L, w in DOCKS:
+    s0, s1 = s0d, s0d + L; s0d = s1 + 30
+    short = name.split(' (')[0]
+    T(turnout_to_offset(DL, s1 + 25, 4.5, 0, R=100, frog=12, name=f'{short}: 3 ft track', kind='spur', reverse=True).straight(s1 - s0 + 10))
+    T(turnout_to_offset(SID, s0 - 25, -5.0, 0, R=150, frog=10, name=f'{short}: standard-gauge track', kind='sg').straight(s1 - s0 + 10))
+    F(name, *P((s0 + s1) / 2 + 5, -17), BRG, L, w)
+
+# ---- engine servicing: north of the A-D track, at the west end by the wye --------------------------------------------
+# Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
+# 2026-12-09). A service track (ash pit, coal, water, sand) and a 2-stall enginehouse, with room for two more stalls.
+AD = along(0, 3100, -51, '', 'pass')
+ES = T(turnout_to_offset(AD, s_pt + 60, -9.0, 160, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
+T(turnout_to_offset(ES, 60, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))
+F('Ash pit', *P(s_pt + 150, -60)); F('Coal, water, sand', *P(s_pt + 190, -67))
+F('Enginehouse (2 stalls; room for 2 more)', *P(s_pt + 245, -63), BRG, 40, 12)
+
+# ---- the smelter: in the draw between the bench fingers ----------------------------------------------------------------
+# Ore arrives at the top of the plant, from above. A plain spur leaves the main up on the fan (Smelter Jct, ~1,680 m,
+# where the located line's tangent toward Soldier Creek passes the head of the draw), and drops down the draw (~1.4%)
+# onto the ore trestle, which ends at a bumper. A loaded train runs down onto the trestle engine first; the engine runs
+# around on the run-around track above it, and pulls the empties back up the spur onto the main and away north. Ore
+# trains never come into Wellington itself. The plant steps down the draw below the bins (roasters, furnaces,
+# converters) to the Rio Grande's spur at its foot: coke in, matte and blister copper out.
+T0, T1 = np.array(old['pi'][4][:2]), np.array(old['pi'][5][:2])            # the located line's tangent (bearing ~30)
+tu = (T1 - T0) / np.hypot(*(T1 - T0)); B_UP = math.degrees(math.atan2(*tu))
+X_ORE, Z_TN, L_TR, R_SP = -56200.0, -71450.0, 300.0, 200.0                 # ore track line; trestle north end; length
+def spur(u):
+    J = T0 + tu * u
+    p = Path(*J, B_UP + 180, 'Smelter spur (from the main down the draw to the ore trestle)', 'ore')
+    return p.straight(30).curve(R_SP, 180 - (B_UP + 180))
+lo, hi = 300.0, 1500.0
+for _ in range(60):                                                        # where Smelter Jct must be on the tangent
+    u = (lo + hi) / 2
+    if spur(u).end[0] < X_ORE: lo = u
+    else: hi = u
+SP = spur(u); J_SM = T0 + tu * u
+x, z = SP.end; SP.straight(z - Z_TN).mark('Trestle north end').straight(L_TR).mark('Trestle end (bumper)')
+T(SP)
+F('Smelter Jct', *J_SM)
+# run-around above the trestle, on the fan where the draw is still wide (west side)
+s_ra1 = chain(SP, X_ORE, Z_TN - 0) - 80; s_ra0 = s_ra1 - 320
+T(ladder_track(SP, s_ra0, s_ra1, 4.5, R=150, frog=10, name='Smelter run-around', kind='ore'))
+F('Ore trestle and bins (300 m)', X_ORE + 9, Z_TN - L_TR / 2, 0, L_TR, 10)
+X_SG, Z_FOOT = -56030.0, -72000.0                                         # the Rio Grande spur's line; the plant's foot
+F('Mount Royal smelter: roasters, furnaces, converters (stepping down the draw)', (X_ORE + X_SG) / 2 + 12, (Z_TN + Z_FOOT) / 2 - 20, 0, 470, 120)
+F('Slag dump (below the plant, east side)', X_SG + 45, Z_FOOT - 120)
+# The Rio Grande's smelter spur: off the siding east of the 3 ft terminal, west and then north to the plant's foot.
+R_SG = 150.0; d_sg = (0 - (BRG + 180)) % 360                               # a right turn from westward onto north
+lo, hi = 1800.0, 3000.0
+for _ in range(60):
+    s_sg = (lo + hi) / 2
+    if Path(*P(s_sg, -5), BRG + 180).curve(R_SG, d_sg).end[0] > X_SG: hi = s_sg
+    else: lo = s_sg
+SG = Path(*P(s_sg, -5), BRG + 180, 'Rio Grande smelter spur (coke in, copper out)', 'sg').curve(R_SG, d_sg)
+x, z = SG.end; SG.straight(Z_FOOT - z)
+T(SG)
+F('Coke bins; copper loading', X_SG + 6, Z_FOOT + 20)
+
+# ---- the joint depot: by the wye, at the west edge of town -----------------------------------------------------------
+# Near where the real Wellington depot stood (OSM, x ~ -57690), not out past the yard (author, 2026-12-09). A union depot
+# between the gauges: the Rio Grande siding on its south side, the 3 ft station track on its north, a platform each side.
+# The station track is double-ended beside the tail, so it is also the passenger run-around. A train from the north
+# takes the west leg and runs straight in; to leave, the engine runs around and the train goes back up the west leg.
+# (Or it turns on the wye: east along the base, back up the throat curve, down the west leg.)
+OFF_STA, S_STA0, S_STA1 = -37.0, s_wl - L_TAIL + 20, s_wl - 25
+T(ladder_track(BASE, chain(BASE, *P(S_STA0, OFF_MAIN)), chain(BASE, *P(S_STA1, OFF_MAIN)), OFF_STA - OFF_MAIN, R=120, frog=10,
+               name='Station track (double-ended, beside the tail)', kind='pass'))
+F('Joint depot (Rio Grande and U&W)', *P((S_STA0 + S_STA1) / 2, -21), BRG, 45, 10)
+F('Platforms (Rio Grande south, U&W north)', *P((S_STA0 + S_STA1) / 2, -29), BRG, S_STA1 - S_STA0 - 80, 3)
+
+# ---- Ewing Locomotive Works: at the east end of the strip, past the docks ---------------------------------------------
+# In line with the docks (author, 2026-12-09). Standard-gauge engines and cars come in off the Rio Grande siding on their
+# own wheels and leave on 3 ft trucks out along the main: two separate tracks into the erecting shop, a crane between
+# them (no dual-gauge track, author 2026-12-09). The main's east end is Ewing's 3 ft track: the equipment delivery point.
+S_EW0, S_EW1 = S_EWE - 110, S_EWE
+T(turnout_to_offset(SID, S_EW0 - 45, -25.0, S_EW1 - S_EW0 + 25, R=100, frog=14,
+                    name='Ewing works: standard-gauge track in', kind='sg'))
+F('Ewing Locomotive Works: erecting shop, car shop', *P((S_EW0 + S_EW1) / 2 + 5, -38), BRG, S_EW1 - S_EW0, 26)
+
+for path in (M, SP):
+    for label, (x, z), b in path.marks:
+        if label in ('Throat PC', 'Ewing works (bumper)'): continue
+        F(label, x, z, b)
+F('Town of Wellington', -56900, -72150, 0, 500, 1000)
+
+json.dump({'frame': {'A': A.tolist(), 'bearing': BRG},
+           'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts]} for p in tracks if p.name],
+           'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(float(f[3]), 1), 'w': f[4], 'l': f[5]} for f in features]},
+          open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
+print(f'{len(tracks)} tracks; strip bearing {BRG:.1f}; throat PI s {s_q:.0f} (PT {s_pt:.0f}); west leg leaves {d:.0f} m above the '
+      f'throat PC, lands s {s_wl:.0f}; tail to s {s_wl - L_TAIL - 20:.0f}; station s {S_STA0:.0f}-{S_STA1:.0f}; docks to s {s0d - 30:.0f}; '
+      f'Smelter Jct {u:.0f} m up the tangent at {J_SM.round(0)}; Ewing s {S_EW0:.0f}-{S_EW1:.0f}; RG smelter spur from s {s_sg:.0f}')
