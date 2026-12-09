@@ -30,7 +30,7 @@ The fourth mountain district, and maybe the best. From the [map](terrain-survey/
 | 0 | 1,625 m | **Vernal**: yard, ore-train marshalling, junction |
 | 0–15 | 1,625–1,810 m | North up Ashley Valley past Maeser, gently rising farmland |
 | 15–21 | 1,810–1,870 m | Into the foothills toward Dry Fork |
-| **21–37** | 1,870–2,550 m | **The Uinta front: the main climb.** About 680 m in 16 km, averaging over 4% as drawn. Heavy work (about 150 m over the limit), so in practice horseshoes, side-canyon development and long ledges on the face of the range. **No switchbacks:** this is main line (author, 2026-12-09; switchbacks only on logging and industry spurs). The doubling-back is visible on the map. |
+| **21–37** | 1,870–2,550 m | **The Uinta front: the main climb.** About 680 m in 16 km, averaging over 4% as drawn. Heavy work (about 150 m over the limit), so in practice switchbacks, a loop or two, and long ledges on the face of the range. **Switchbacks are allowed here** (author, 2026-12-09): the copper end of the Vernal Subdivision is the end of the line, not the middle of a trunk. The doubling-back is visible on the map. |
 | 37–54 | 2,550–2,790 m | On top: a high, rolling plateau in the pines, gentle grades. Siding and water stop country |
 | 54–65 | 2,790–2,990 m | The last pitch to the mine. Near the top, the map shows a real place called **Bullionville** **(real GNIS name)**, right beside the line. |
 | 65 | ~2,990 m | **Dyer**: the mine, the concentrator and the camp ("Camp Misery", **real nickname**). The railhead may sit a bit lower, with an aerial tram or incline to the workings. |
@@ -104,7 +104,7 @@ Kilometres from Myton, by Roosevelt (author, 2026-12-07). Past Fort Duchesne the
 | 75 | 1,685 m | | Passing siding |
 | 83 | 1,818 m | Brush Creek (Big Brush Gorge, Camp Canyon) | Passing siding and water at the **foot of the Uinta front**: a short dip in the grade |
 | 92 | 2,032 m | Gompers Canyon | Passing siding *on grade* (about 2.4%) |
-| 94–100 | | Red Mountain | **Too steep as sketched** (4.4–5.1% over 2 km). Needs locating: development, not switchbacks (main line, author 2026-12-09) |
+| 94–100 | | Red Mountain | **Too steep as sketched** (4.4–5.1% over 2 km). Needs locating: switchbacks or a loop (allowed on the copper end, author 2026-12-09) |
 | 106 | 2,570 m | **Top of the front** (Taylor Mountain Plateau) | Passing siding, water, wye: helpers cut off |
 | 113 | 2,714 m | Grasshopper Flat | **Tie and timber camp**, spur |
 | 118 | 2,766 m | Twin Parks | Passing siding |
