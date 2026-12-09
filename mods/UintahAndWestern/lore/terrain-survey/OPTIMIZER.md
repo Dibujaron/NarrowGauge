@@ -53,6 +53,8 @@ ground forces it), minimum curve length ~80 m of arc, minimum tangent between re
 
 **Cut faces and depth:** after the rebuild the first cut (km 1.6-1.7, 8.7 m deep, 100 m long, through a knob on open ground) is "still wide and still as steep, though it's at least rockier" (author, 2026-12-08). The new template barely changes a cut that deep: top width ~15.7 m vs ~14.7 m before, faces still 2:1 rock. Narrow *and* gentle can't both come from the template; they come from shallower cuts. So: (1) flatter faces to suit the ground (the basin is soft Mancos shale and sandstone: about 1:1 in rock, 1.5:1 (run:rise) in earth, steep only in hard ledges) and (2) price cut volume with those wider prisms, so the optimizer goes round a knob or lifts the grade line instead of a deep short cut. Use the same template in `roadbed.py` and in the cost model.
 
+**Cut floor width:** the author meant the flat floor beside the track, not the top opening (2026-12-08: "as far as width, I'm talking about horizontally, across the track. like, they wouldn't dig that much space on either side of track"). Now 5 m (`roadbed.py --cut-half 2.5`), i.e. ~1.5 m of flat either side of the ~2.1 m ties. Next version: ~3.5 m floor (`--cut-half 1.75`, ~0.7 m beyond the tie ends) and a ~4 m fill top (`--fill-half 2.0`); same template in the cost model.
+
 **3. Grade line by DP:** for a window of stations, rail heights on a 0.5 m lattice, grade and
 grade-change limits, cost = the per-station table above (precomputed per station over the
 lattice, vectorised over offsets x heights). Ends pinned to the neighbouring rail and grade. Fast
