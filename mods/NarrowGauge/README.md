@@ -94,6 +94,7 @@ Prototype; not yet tried in game. Still to do:
 - [ ] A list of open orders by industry, so the player can see the backlog. For now, a message after each service gives the counts.
 - [ ] An empty storage track, so freed empties don't sit on industry spots.
 - [ ] Pick the nearest car by route, not straight-line distance.
+- [ ] **Source priority**, perhaps set by the player: when a load comes from more than one source (U&W basin coal from its own mine and from the Wellington transfer dock), which source's cars fill orders first.
 
 ## Not done yet
 
