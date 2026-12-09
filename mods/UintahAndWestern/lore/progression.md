@@ -77,7 +77,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |
 | Mountain Home Branch to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
-| Grade relocations | Not built | Late milestones, if the final line has any (the lore's 1920s bypasses assumed a 4% line; the main line is now being located at a **3% ruling grade**, 2026-12-08) |
+| Grade relocations | Not built | Late milestones, if the final line has any (the lore's 1920s bypasses; ruling grade 3% or 4% not yet settled, 2026-12-08) |
 
 ### No helpers at the start (author, 2026-12-08)
 
@@ -98,9 +98,9 @@ Any later grade relocation pays off in the same terms: fewer helpers, or none.
 | ~18,000 lb TE (a 1903 Mogul or small Consolidation) | ~75 t | ~135 t | ~200 t | ~4 | ~6 |
 | ~35,000 lb TE (the late-1920s Kn-35) | ~130 t | ~280 t | ~410 t | ~8 | ~12 |
 
-The main line is being located at a **3% ruling grade** (2026-12-08), so the 3% columns are the ones that matter; 4% is kept for comparison. On 3% a big Mikado takes a 12-car train alone, which is the case for skipping helpers. A 1903 engine takes about 6. These are real-car figures; the game's ore hopper carries about three times a real 3 ft car, so check in game with a test train before settling ratings.
+The ruling grade is not settled: the route optimizer is trying 3%, and it may end at 4% (author, 2026-12-08). On 3% a big Mikado takes a 12-car train alone, which is the case for skipping helpers; on 4% it is about 8. A 1903 engine takes about 6 on 3%, about 4 on 4%. These are real-car figures; the game's ore hopper carries about three times a real 3 ft car, so check in game with a test train before settling ratings.
 
-**Which way the heavy trains climb:** not settled. The older route notes ([route](nine-mile-route.md)) put both steep sides toward the interchange, so loaded ore would mostly run downhill and inbound coal would set the rating, but they predate the 3% line and may be out of date. Recheck once the new main line is located.
+**Which way the heavy trains climb:** both steep sides face the interchange ([route](nine-mile-route.md); confirmed by the author 2026-12-08), so outbound ore mostly runs downhill and goes down the steep sides under brakes. The trains that need doubling or helpers are the **inbound** ones: Carbon County coal, merchandise, and the strings of empty ore cars. The empties are light (~8 t a car), so coal is what sets the rating. On the Vernal Subdivision the loads come down the Uinta front and the empties climb it.
 
 Station kilometres past km 61 are provisional: the mainline session is still choosing the Gate Canyon line (2026-12-07).
 
