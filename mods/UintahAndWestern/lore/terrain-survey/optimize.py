@@ -186,6 +186,9 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     h = e - g0
     br = np.where(state == 1, (p['trestle'] + p['trestle_h'] * h + p['trestle_h2'] * h * h) * DS, 0); tu = np.where(state == 2, p['tunnel'] * DS, 0)
     nb = np.sum(np.diff(np.r_[0, state == 1].astype(int)) == 1); nt = np.sum(np.diff(np.r_[0, state == 2].astype(int)) == 1)
+    ends = np.flatnonzero(np.diff(np.r_[0, state == 1, 0].astype(int)) != 0)   # trestle ends: abutments by bank height
+    ends = np.clip(np.r_[ends[0::2] - 1, ends[1::2]], 0, len(h) - 1)
+    ab = float(np.sum(p['abut'] * np.maximum(0, h[ends] - p['abut_h']) ** 2))
     de = np.abs(np.diff(e)); gr = de / np.diff(g)
     # helper districts and the ruling grade, priced as the DP does (compensated grade)
     hm = regrade.helper[1:]; hp = cost.helper_prices(); gc = gr + regrade.comp; dd = np.diff(e)
@@ -195,7 +198,7 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     run = (p['rise'] * de.sum() + sum(c * np.sum(np.diff(g) * (gc > t)) for t, c in p['steep'])
            + p['ruling_c'] * np.sum(np.diff(g) * ((gc > p['ruling']) & ~exempt)))
     curves = cost.curve_cost(L.lay, grade_fn=cost.grade_of(g, e))
-    return dict(earth=float(ew.sum()), trestle=float(br.sum() + nb * p['bridge']), tunnel=float(tu.sum() + nt * p['portals']),
+    return dict(earth=float(ew.sum()), trestle=float(br.sum() + nb * p['bridge'] + ab), tunnel=float(tu.sum() + nt * p['portals']),
                 run=float(run), helpers=helper, curves=curves, track=float(p['track'] * (g[-1] - g[0])), n_bridges=int(nb), n_tunnels=int(nt), n_helper_districts=n_help)
 
 def apply_one(L, rail_s, rail, lam_s, lam, r):

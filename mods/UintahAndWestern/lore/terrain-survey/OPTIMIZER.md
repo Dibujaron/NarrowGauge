@@ -121,6 +121,70 @@ Pipeline: `optimize.py --init reloc/all-f21.json --out reloc/opt1` -> `tosection
 reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from `state`) ->
 `tools/roadbed.py`. `optreport.py LINE.json KM0 KM1` lists curves and works over a stretch.
 
+## Where we stopped (2026-12-09, late) -- start here
+
+**Plan for the next session (author: "let's do the water first before we do track next time"):**
+1. **Fetch.** `corridor.json` now lists every tile within 2.5 km of the line (2,613; 1,415 new,
+   ~850 MB): the author fetches with the editor's "Fetch main-line corridor" button. The flown line
+   runs within ~1 km of unfetched land for nearly all of its length, and a hard-3% line needs
+   room to develop. Then `tools/build_terrain.py` (new live tiles go to pristine; rebuild).
+2. **Water.** Trace the perennial creeks on the natural ground (the pre-carve tiles) with
+   `tools/creek.py` (new): Nine Mile Creek, Minnie Maud Creek, Soldier Creek; Gate Canyon's
+   if it carries water. Valley-bottom ends found on the natural ground, lowest within 400 m of
+   the flown line and over 2 km2 (extend them if the new line strays):
+   - Nine Mile: `--from=-36640,-46696 --to=-15880,-42780` (traced: 24.6 km, 2080 -> 1751 m)
+   - Minnie Maud: from about `-41409,-49532` (3 km2) down to the Nine Mile junction near `-36231,-46545`
+   - Soldier Creek: `-48289,-57740` (60 km2) to `-44880,-50736` (13 km2). Check its direction (`--from` is upstream).
+   Each trace is written as a river object to `Data/Map.json` and as `creeks/<id>.npy` (x, water
+   y, z, width).
+3. **Crossings from the traces (to build in cost.stations).** The line crosses a creek where
+   it crosses the trace, at the angle it crosses it. The opening along the line is the channel's
+   width plus its 6 m banks, over sin(angle), so a skewed crossing is longer and dearer. The
+   coarse 60 m drainage is still used for small washes, but a creek detection within ~500 m of
+   a trace gives way to the trace. Why: the optimizer's creek crossings were 300 m or more
+   from the real channel. On the flown line opth5 the traced Nine Mile Creek crosses the track
+   14 times, 10 of them on fill, and the trestles (km 47.4, 52.5, ...) stand on dry ground
+   beside it. Adding the water as it is would cut the roadbed in those 10 places, so it was
+   taken out of the map again.
+4. **Track.** Then run the optimizer at **hard 3% and at 3.5%, no helpers** (`--helpers none`,
+   `--ruling 0.03` / `0.035`; two runs side by side, ~11 workers each). The author: "I want the
+   drama". The helper lines lost the Gate Canyon cliffs. Seed from `reloc/opt2r` / `opt2w`
+   (the 3% lines). Rebuild the map, add the creek water, fly.
+
+**Flight notes on `reloc/opth5` (author, 2026-12-09), as general rules:**
+- Fixed and confirmed: no side-flick at curve ends; open-country curves good; the curves at
+  km 78.5 are "more realistic somehow"; the valley floor is "a lot better"; the km 35.5 hairpin
+  is better than before.
+- km 128.5, a trestle on the open floor by Myton: drainage routed across a flat. Rule
+  `channel_depth`: an opening only where the bed is at least 1 m below the ground on both sides.
+- km 118.93, R 106 on open ground: on a gentle climb freight runs slower than the curve forces,
+  so it was free. Rule: passenger and mixed trains (55 km/h, one each way a day, assumed) in
+  `curve_slowing`. They set the radius in open country (about R 280 for full speed).
+- km 71.2, a 150 m trestle along the creek ("looks like it'd get knocked down"): rule
+  `channel_trestle` x3 per m for a trestle in a creek's channel. With the traces (step 3) the
+  skew will be priced directly.
+- km 67.8 and km 69.4 (a horseshoe, "nobody would build this"): 28-35 m fills either side of a
+  25-50 m trestle, one of them at the 45 m limit. Rule `abut`: 200 x (bank height - 6 m)^2 per
+  trestle end. A gulch is then filled or trestled across, not filled high with a short
+  trestle in the bank.
+- km 61.6, long valley trestles (175 m at 6 m): skewed and along-channel openings, from merging
+  repeated crossings. Should go with `channel_trestle` and the traces. Check.
+- km 56.26, a curveback, "I assume to get out of the streambed ... maybe justifiable". The
+  creek there was misplaced (step 3); check again after the traces.
+- km 22.4, a reverse curve on an open face: "railroads did more of their climbing in side
+  valleys rather than just reversing on an open face". Not yet a rule. Idea: development
+  should follow the ground's folds, and the search (local PI moves) can't find a side valley.
+  Global search seed (`route.py` at 50 m, same prices).
+- km 18.5, a loop (the line crossing over itself): "not against them but they were typically a
+  last resort. This one looks maybe not tall enough. or barely". Rule needed: where a line
+  passes over itself, the clearance between the two tracks (~5 m for 3 ft gauge, plus
+  structure) is a hard limit, and a loop takes a bridge over the lower track.
+- Tabled: drama over realism at Gate Canyon (below).
+
+**Code since commit 9b241bf (unflown):** `channel_depth`, passenger trains in curve slowing,
+`channel_trestle`, `abut` (DP and `total_cost`). Runs `opth6`-`opth8` were stopped part-way and
+are superseded. Use the plan above.
+
 ## Where we stopped (2026-12-09)
 
 **Flight notes on `reloc/opth3` (author, 2026-12-09), each turned into a general rule** (author:
@@ -156,6 +220,13 @@ reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from
   with 60 m between, where the ground forces it. Kept: the new curve price leaves forced curves
   alone (widening them costs earthwork; on a 2% descent their slowing is small).
 - `optimize.py` also fixed: pinning the helper mode at move windows' ends (claims came true).
+- *Tabled (author, 2026-12-09):* the Gate Canyon climb at 4% with helpers "lost most of its
+  jaw-dropping drama" against the 3% lines (`reloc/opt2r`, `opt2w`) that ran high on the canyon
+  walls; the curves at km 78.5 now "look better, more realistic somehow". "We may need to bend
+  realism for the sake of excitement, and try the 3% versions again." Options when it comes back:
+  a price on scenery (running high on a canyon wall worth so much per m, traded against cost), or
+  a game-design choice of ruling grade per climb (4% with helpers at Soldier Creek, 3% through Gate
+  Canyon), taken for the whole line rather than as a rule for a spot.
 
 - Runs from the 2026-12-08 seeds: the global route (`route.py`, `reloc/route1-seed.json`) beat the
   F-r4 seed at both 3% (14.9 vs 15.6 M) and 4% (8.8 vs 9.7 M). Lines: `reloc/opt2r`, `opt2w` (3%),

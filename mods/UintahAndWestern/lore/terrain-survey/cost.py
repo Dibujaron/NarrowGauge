@@ -54,6 +54,12 @@ PRICE = dict(
     # cuts, where the engineer would have turned up the side canyon and crossed it shallow)
     trestle=300.0, trestle_h=30.0, trestle_h2=0.8,  # per m of bridge: 300 + 30 h + 0.8 h^2
     bridge=5000.0,                  # abutments and end bents, per bridge
+    # where a trestle ends on a bank, per end: abut x (height over abut_h)^2. A low bank meets an
+    # end bent; a high one needs a wall, or the trestle runs on until the bank is low. So a gulch
+    # is filled, or trestled across, not a high fill with a short trestle in it (2026-12-09:
+    # 28-35 m fills either side of a 25-50 m trestle in Gate Canyon; in the game an opening
+    # stands in for a culvert, and a short trestle in a 35 m bank looked silly)
+    abut=200.0, abut_h=6.0,
     trestle_max=45.0,
     tunnel=1500.0, portals=40000.0, cover=12.0,  # per m; per bore (both portals); least cover over the rail (m)
     track=25.0,                     # per m of line, build and run
@@ -73,6 +79,12 @@ PRICE = dict(
     # crossed at grade (author, 2026-12-09: Nine Mile Creek crossed in a cut, "a perennial
     # watercourse, there will be water here").
     creek_clear=(1.5, 0.75),
+    channel_depth=1.0,              # m: a watercourse needs an opening only where its bed is this far below the ground either side
+    # trestle standing in a creek's channel, per m: x3, the renewal after floods. A square crossing
+    # has only the channel's width of it; a skewed one, or a run along the channel, pays for every
+    # extra metre (2026-12-09: a 150 m trestle along the Gate Canyon creek, "looks like it'd get
+    # knocked down")
+    channel_trestle=3.0,
     creek_short=2000.0,             # per m of a creek's opening on the ground, on a deck short of clearance, or tunnelled under it
 )
 # Working the traffic (Wellington): what each train and helper costs, and the line's traffic, for
@@ -84,7 +96,11 @@ PRICE = dict(
 # down = westbound loaded ore (~40 cars at ~33 t). UW_TONS="up,down" for another line (a branch).
 WORK = dict(tons_up=600.0, tons_down=1300.0, te=35000.0, eng=130.0, train_km=1.3, helper_km=0.8,
             helper_day=30.0, helper_station=30000.0, cut_in_km=17.0, rate=0.06,
-            v_line=40.0, v_rated=12.0, v_down=25.0, curve_eu=0.085, accel=0.1, train_len=150.0, train_hour=16.0)
+            v_line=40.0, v_rated=12.0, v_down=25.0, curve_eu=0.085, accel=0.1, train_len=150.0, train_hour=16.0,
+            # passenger and mixed trains: the fast ones, so they set how wide a curve in open country
+            # should be (~R 280 for full speed); one each way a day (assumed, 2026-12-09), their
+            # time dearer (passengers, mail)
+            pass_per_day=1.0, pass_v_line=55.0, pass_v_rated=20.0, pass_len=60.0, pass_accel=0.15, pass_hour=30.0)
 if os.environ.get('UW_TONS'):
     WORK['tons_up'], WORK['tons_down'] = (float(v) for v in os.environ['UW_TONS'].split(','))
 
@@ -456,6 +472,7 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
             if clr[i] > 0: cg += pr[12]             # a creek: bridged with clearance; short of it (on the ground, or a low deck) all but forbidden
             cb = pr[3] + pr[4] * h + pr[11] * h * h if (h >= 1.0 and h <= pr[6]) else INF
             if clr[i] > 0 and h < clr[i]: cb += pr[12]
+            if clr[i] > 0: cb *= pr[13]            # bents in a creek's channel: floods and drift knock them down
             ct = pr[7] + (pr[12] if clr[i] > 0 else 0.0) if -h >= pr[9] else INF   # under a creek bed: as short of clearance
             def_cost[0] = cg * wt[i]; def_cost[1] = cb * wt[i]; def_cost[2] = ct * wt[i]
             if i == 0:
@@ -487,14 +504,16 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
                     for sp in range(3):
                         v = pre[sp * 3 + mt, jp] + pm
                         if v < best[sp * 3 + mt]: best[sp * 3 + mt] = v; bdd[sp * 3 + mt] = dd; bmp[sp * 3 + mt] = pmp[sp * 3 + mt, jp]
-            # structure: entering a trestle or tunnel pays; leaving is free
+            # structure: entering a trestle or tunnel pays; leaving is free. Either end of a trestle
+            # meets the bank at its height there: an abutment, dear past a few metres
+            ab = pr[14] * max(0.0, h - pr[15]) ** 2
             for mt in range(3):
                 b0 = best[mt]; b1 = best[3 + mt]; b2 = best[6 + mt]
                 m0 = b0; f0 = 0
-                if b1 < m0: m0 = b1; f0 = 1
+                if b1 + ab < m0: m0 = b1 + ab; f0 = 1
                 if b2 < m0: m0 = b2; f0 = 2
                 m1 = b1; f1 = 1
-                if b0 + pr[5] < m1: m1 = b0 + pr[5]; f1 = 0
+                if b0 + pr[5] + ab < m1: m1 = b0 + pr[5] + ab; f1 = 0
                 m2 = b2; f2 = 2
                 if b0 + pr[8] < m2: m2 = b0 + pr[8]; f2 = 0
                 nxt[mt, jl] = m0 + def_cost[0]; nxt[3 + mt, jl] = m1 + def_cost[1]; nxt[6 + mt, jl] = m2 + def_cost[2]
@@ -529,7 +548,7 @@ def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1)):
     up-chainage, 2 down) and volumes per station."""
     p = PRICE
     pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
-                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short']])
+                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h']])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     hp = np.array(helper_prices())
     tot, prof, s9 = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
@@ -590,11 +609,19 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     op = np.zeros(n, bool); washes = []; clear = np.zeros(n)
     if WF is not None:
         s5 = anchored(s0, s1, anchors[0], anchors[1], 5.0); x5, z5, _, _ = lay.at(s5); A5 = WF(x5, z5)
-        _, Ach5, _ = WF.flood(x5, z5)
+        _, Ach5, _ = WF.flood(x5, z5); g5 = G(x5, z5)
         for i in range(len(s5)):
             a_ = A5[i]
             if a_ < p['wash_area'] or a_ < A5[max(0, i - 5):i + 6].max(): continue
             if A5[max(0, i - 8):i + 9].min() > 0.5 * a_: continue
+            # only where the ground shows a channel: the bed at least channel_depth below the ground
+            # on both sides within 80 m along the line. On a flat, drainage routed across it finds
+            # channels that aren't there (2026-12-09: a "5 km2 creek" bridged on the open floor
+            # by Myton, 0.6 m of dip over 75 m, approached on 3 m fills)
+            bed = np.nanmin(g5[max(0, i - 3):i + 4])
+            lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+            rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+            if not (min(lb, rb) - bed >= p['channel_depth']): continue
             if washes and s5[i] - washes[-1][0] < 30: continue
             a_ = max(a_, Ach5[i]) if a_ >= 1.0 else a_        # a creek: its whole basin
             half = 12.5 + 3.0 * math.sqrt(a_)
@@ -611,17 +638,18 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 clear = np.where(wide, np.maximum(clear, cl), clear)
     return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear)
 
-def run_speed(g, w=WORK, ruling=None):
+def run_speed(g, w=WORK, ruling=None, v_line=None, v_rated=None):
     """Speed (km/h) a train holds on grade g (fraction; > 0 climbing, < 0 descending) away from
     curves. Climbing it is power-bound: a train of the ruling grade's tonnage makes ~v_rated on
     the ruling grade, faster as resistance (20 lb/ton per % + 5) falls, up to the line speed; in a
     helper district the helper keeps it near v_rated. Descending over ~1.5% it is held on the
     brakes, down to v_down from ~3%."""
     g = np.asarray(g, float); rg = PRICE['ruling'] if ruling is None else ruling
-    up = w['v_rated'] * (20 * rg * 100 + 5) / (20 * np.clip(g, 0, None) * 100 + 5)
-    up = np.where(g > rg, w['v_rated'], up)                        # steeper than ruling: a helper district
-    dn = w['v_line'] - (w['v_line'] - w['v_down']) * np.clip((-g - 0.015) / 0.015, 0, 1)
-    return np.minimum(np.where(g >= 0, up, dn), w['v_line'])
+    vl = w['v_line'] if v_line is None else v_line; vr = w['v_rated'] if v_rated is None else v_rated
+    up = vr * (20 * rg * 100 + 5) / (20 * np.clip(g, 0, None) * 100 + 5)
+    up = np.where(g > rg, vr, up)                                  # steeper than ruling: a helper district
+    dn = vl - (vl - w['v_down']) * np.clip((-g - 0.015) / 0.015, 0, 1)
+    return np.minimum(np.where(g >= 0, up, dn), vl)
 
 def curve_slowing(D, R, grade=None, w=WORK, ruling=None):
     """Capitalised cost of the trains slowing for curves of deflection D (rad) and radius R (m),
@@ -638,10 +666,14 @@ def curve_slowing(D, R, grade=None, w=WORK, ruling=None):
     g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
     vc = np.sqrt(127.0 * np.maximum(R, 1.0) * w['curve_eu']) / 3.6
     tot = np.zeros(len(D))
-    for tons, sg in ((w['tons_up'], 1.0), (w['tons_down'], -1.0)):
-        V = run_speed(sg * grade, w, ruling) / 3.6; v = np.minimum(vc, V)
-        t = (D * R + w['train_len']) * (1 / v - 1 / V) + (V - v) ** 2 / (w['accel'] * V)
-        tot += t / 3600.0 * w['train_hour'] * tons / rating(g, w) * cap
+    kinds = [(w['tons_up'] / rating(g, w), 1.0, None, None, w['train_len'], w['accel'], w['train_hour']),
+             (w['tons_down'] / rating(g, w), -1.0, None, None, w['train_len'], w['accel'], w['train_hour'])]
+    for sg in (1.0, -1.0):                                         # passenger and mixed, each way
+        kinds.append((w['pass_per_day'], sg, w['pass_v_line'], w['pass_v_rated'], w['pass_len'], w['pass_accel'], w['pass_hour']))
+    for n_day, sg, vl, vr, ln, acc, hr in kinds:
+        V = run_speed(sg * grade, w, ruling, vl, vr) / 3.6; v = np.minimum(vc, V)
+        t = (D * R + ln) * (1 / v - 1 / V) + (V - v) ** 2 / (acc * V)
+        tot += t / 3600.0 * hr * n_day * cap
     return np.where(D > math.radians(0.5), tot, 0.0)
 
 def curve_cost(lay, i0=1, i1=None, grade_fn=None):
