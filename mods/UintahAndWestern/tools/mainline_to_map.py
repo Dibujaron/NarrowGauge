@@ -32,7 +32,7 @@ node every --step metres with the alignment's heading and grade reproduces the c
 
 usage: python tools/mainline_to_map.py [--step 50] [--trestle 10] [--km 0 117] [--root .]
 """
-import argparse, hashlib, json, math, os
+import argparse, hashlib, json, math, os, sys
 import numpy as np
 
 ap = argparse.ArgumentParser()
@@ -80,19 +80,47 @@ if ST is not None: ST = ST[keep_]; L_survey = L.copy()
 Ld = np.r_[np.arange(0, L[-1], 1.0), L[-1]]
 xs_, zs_ = CubicSpline(L, x)(Ld), CubicSpline(L, z)(Ld)
 e, g, K = (np.interp(Ld, L, v) for v in (e, g, K)); x, z = xs_, zs_
+# Better: the line's own geometry. When the sections came from optimize.py, its PIs give the
+# tangents and circular arcs exactly; then nodes go at every curve's ends with the exact heading,
+# so each segment is all tangent or all one arc. A spline through the 25 m points rings where a
+# tangent meets a curve, and a +-10 m heading is off at the ends of a short sharp curve: the game
+# drew a flick the other way at each end (author, 2026-12-09, km 120.5: "reverse-curve disease").
+geo = None
+_sec = os.path.join(a.root, 'lore', 'terrain-survey', 'mainline', 'A.json')
+_src = json.load(open(_sec)).get('params', {}).get('from') if os.path.exists(_sec) else None
+if _src and os.path.exists(os.path.join(a.root, 'lore', 'terrain-survey', _src)):
+    _f = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', _src)))
+    if 'pi' in _f:
+        sys.path.insert(0, os.path.join(a.root, 'lore', 'terrain-survey')); from cost import Layout
+        _PI = np.array(_f['pi']); _lay = Layout(_PI[:, :2], _PI[:, 2])
+        _s0 = float(np.hypot(_f['x'][0] - _PI[0, 0], _f['z'][0] - _PI[0, 1]))
+        _sl = _s0 + K * 1000.0                                     # the optimizer's chainage of each 1 m point
+        x, z, _, _ = _lay.at(_sl)
+        geo = dict(lay=_lay, s0=_s0, sl=_sl)
+        print(f'geometry from {_src}: {_lay.n - 2} PIs, nodes at every curve end')
 L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
+def node_yaw(q_, L_=None):
+    if geo is None: return None
+    hd = geo['lay'].at(np.interp(q_, L, geo['sl']))[2]
+    return np.degrees(np.arctan2(hd[:, 0], hd[:, 1])) % 360
 if ST is not None:   # states onto the 1 m line (nearest survey point), spans in its own chainage
     STd = ST[np.clip(np.searchsorted(L_survey, Ld - np.median(np.diff(L_survey)) / 2), 0, len(ST) - 1)]
     opt_b = runs_of(STd == 1, L, 0.5); opt_t = runs_of(STd == 2, L, 0.5)
 sel = (K >= a.km[0]) & (K <= a.km[1]); i0, i1 = np.argmax(sel), len(sel) - np.argmax(sel[::-1]) - 1
 q = np.r_[np.arange(L[i0], L[i1], a.step), L[i1]]
 if len(q) > 2 and q[-1] - q[-2] < a.step / 2: q = np.delete(q, -2)
+if geo is not None:                       # a node at each end of every curve; none within 12 m of one
+    ends = np.interp(np.r_[geo['lay'].BC[1:-1], geo['lay'].EC[1:-1]], geo['sl'], L)
+    ends = ends[(ends > q[0] + 12) & (ends < q[-1] - 12) & (np.abs(np.r_[geo['lay'].D[1:-1], geo['lay'].D[1:-1]]) > 1e-6)]
+    near = np.array([np.abs(ends - v).min() < 12 if len(ends) else False for v in q]); near[[0, -1]] = False
+    q = np.unique(np.r_[q[~near], ends])
 X, Z, E, G = (np.interp(q, L, v) for v in (x, z, e, g))
 # heading and grade from the dense line around each node (central difference over +-10 m)
 d = 10.0
 xa, za, ea = (np.interp(np.clip(q - d, L[0], L[-1]), L, v) for v in (x, z, e))
 xb, zb, eb = (np.interp(np.clip(q + d, L[0], L[-1]), L, v) for v in (x, z, e))
 yaw = np.degrees(np.arctan2(xb - xa, zb - za)) % 360
+if geo is not None: yaw = node_yaw(q)
 pitch = -np.degrees(np.arctan2(eb - ea, np.hypot(xb - xa, zb - za)))
 
 mp = os.path.join(a.root, 'Data', 'Map.json')
@@ -180,6 +208,7 @@ if spans or tspans or bspans:
     xa, za = (np.interp(np.clip(q - d, L[0], L[-1]), L, v) for v in (x, z))
     xb, zb = (np.interp(np.clip(q + d, L[0], L[-1]), L, v) for v in (x, z))
     yaw = np.degrees(np.arctan2(xb - xa, zb - za)) % 360
+    if geo is not None: yaw = node_yaw(q)
     pitch = -np.degrees(np.arctan(np.gradient(E, q)))
     ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
 # Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95).

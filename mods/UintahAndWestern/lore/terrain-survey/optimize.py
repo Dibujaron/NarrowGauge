@@ -62,12 +62,12 @@ def _init():
     global _G, _W, _WF
     _G = cost.Ground(); _W = cost.Water(); _WF = cost.Washes(_G)
 
-def window_cost(lay, a, b, e_a, e_b, lam_fn, i0, i1, want=False, anchors=(None, None), modes=(-1, -1)):
+def window_cost(lay, a, b, e_a, e_b, lam_fn, i0, i1, want=False, anchors=(None, None), modes=(-1, -1), grade_fn=None):
     st = cost.stations(_G, _W, lay, a, b, DS, _WF, anchors)
     lam = lam_fn(st['s'])
     r = cost.grade_line(st, e_a, e_b, lam, want, modes)
     tot, prof = (r if want else (r, None))
-    c = tot + st['plan'] + cost.curve_cost(lay, max(i0, 1), min(i1, lay.n - 2))
+    c = tot + st['plan'] + cost.curve_cost(lay, max(i0, 1), min(i1, lay.n - 2), grade_fn)
     return (c, st, prof) if want else c
 
 def clear_ok(lay, a, b, pts, pts_s, shift, b_old):
@@ -114,8 +114,10 @@ def price_move(args):
     # a gain the whole line never saw)
     md = lambda s: int(h_m[min(len(h_m) - 1, int(np.searchsorted(h_s, s)))])
     modes = (md(wa), md(wb_o))
-    c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(a, b_old), modes=modes)
-    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(a, b_new), modes=modes)
+    gr_o = cost.grade_of(rail_s, rail)                                 # curves priced at the grade the line has there
+    gr_n = lambda s: gr_o(np.where(s > b_new, s - (b_new - b_old), s))
+    c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(a, b_old), modes=modes, grade_fn=gr_o)
+    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(a, b_new), modes=modes, grade_fn=gr_n)
     if not math.isfinite(c_new) or not math.isfinite(c_old): return (math.inf, mv, R2)
     return (c_new - c_old, mv, R2, wa, wb_o, wb_n)
 
@@ -159,7 +161,7 @@ def regrade(L, rail_s, rail, lam_s, lam):
     c, st, prof = window_cost(L.lay, L.s0, L.s1, L.e0, L.e1, lam_fn, 1, 0, want=True)
     if prof is None: raise RuntimeError('no grade line for the whole line within the limits')
     vol = {k: prof[k] / st['wt'] * DS for k in ('cut_e', 'cut_r', 'fill')}
-    regrade.obj = c + cost.curve_cost(L.lay)          # the whole line's cost as the moves are priced
+    regrade.obj = c + cost.curve_cost(L.lay, grade_fn=cost.grade_of(st['s'], prof['rail']))   # the whole line's cost as the moves are priced
     regrade.helper = prof['helper']; regrade.comp = st['comp']      # helper districts the DP placed (0 none, 1 up, 2 down)
     return st['s'], prof['rail'], vol, prof['state'], st['g0']
 
@@ -182,7 +184,7 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     ew = np.r_[vol['cut_e'] * p['earth'] + vol['cut_r'] * p['rock'] + vol['fill'] * p['place'],
                p['borrow'] * np.maximum(fb - cb, 0), p['waste'] * np.maximum(cb - fb, 0)]
     h = e - g0
-    br = np.where(state == 1, (p['trestle'] + p['trestle_h'] * h) * DS, 0); tu = np.where(state == 2, p['tunnel'] * DS, 0)
+    br = np.where(state == 1, (p['trestle'] + p['trestle_h'] * h + p['trestle_h2'] * h * h) * DS, 0); tu = np.where(state == 2, p['tunnel'] * DS, 0)
     nb = np.sum(np.diff(np.r_[0, state == 1].astype(int)) == 1); nt = np.sum(np.diff(np.r_[0, state == 2].astype(int)) == 1)
     de = np.abs(np.diff(e)); gr = de / np.diff(g)
     # helper districts and the ruling grade, priced as the DP does (compensated grade)
@@ -192,7 +194,7 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     helper = float(sum(hp[regrade.helper[k] - 1] for k in starts)) + float(np.sum(np.diff(g) * np.where(hm == 1, hp[2], np.where(hm == 2, hp[3], 0))))
     run = (p['rise'] * de.sum() + sum(c * np.sum(np.diff(g) * (gc > t)) for t, c in p['steep'])
            + p['ruling_c'] * np.sum(np.diff(g) * ((gc > p['ruling']) & ~exempt)))
-    curves = cost.curve_cost(L.lay)
+    curves = cost.curve_cost(L.lay, grade_fn=cost.grade_of(g, e))
     return dict(earth=float(ew.sum()), trestle=float(br.sum() + nb * p['bridge']), tunnel=float(tu.sum() + nt * p['portals']),
                 run=float(run), helpers=helper, curves=curves, track=float(p['track'] * (g[-1] - g[0])), n_bridges=int(nb), n_tunnels=int(nt), n_helper_districts=n_help)
 

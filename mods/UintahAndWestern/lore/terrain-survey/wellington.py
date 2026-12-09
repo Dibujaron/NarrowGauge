@@ -47,7 +47,7 @@ def breakdown(f):
     cb, fb = np.bincount(blk, ce + cr), np.bincount(blk, fl); nper = np.bincount(blk)
     c += (p['borrow'] * np.maximum(fb - cb, 0) + p['waste'] * np.maximum(cb - fb, 0))[blk] / nper[blk]
     h = e - g0
-    c += np.where(st == 1, (p['trestle'] + p['trestle_h'] * h) * wt, 0) + np.where(st == 2, p['tunnel'] * wt, 0)
+    c += np.where(st == 1, (p['trestle'] + p['trestle_h'] * h + p.get('trestle_h2', 0) * h * h) * wt, 0) + np.where(st == 2, p['tunnel'] * wt, 0)
     c += np.diff(np.r_[0, st == 1].astype(int)).clip(0) * p['bridge'] + np.diff(np.r_[0, st == 2].astype(int)).clip(0) * p['portals']
     de = np.r_[np.diff(e), 0]; gr = np.abs(de) / np.maximum(ds, 1e-9)
     c += p['rise'] * np.abs(de) + p['steep'][0][1] * ds * (gr > p['steep'][0][0] + 1e-4)

@@ -123,6 +123,40 @@ reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from
 
 ## Where we stopped (2026-12-09)
 
+**Flight notes on `reloc/opth3` (author, 2026-12-09), each turned into a general rule** (author:
+"General rules only please; we're building software that knows how to build railroads"):
+- *Reverse-curve flicks at the ends of short sharp curves* (km 120.5): the map, not the line. A
+  spline through the 25 m points rang where tangent met curve, and nodes took a +-10 m heading.
+  `mainline_to_map.py` now builds from the optimizer's PIs: exact tangents and arcs, a node at each
+  end of every curve with its exact heading, so each segment is all tangent or all one arc.
+- *Tight curves on open ground between long straights* (km 118.35, 108.9: "no reason for trains to
+  slow here"): radius had no price, so curves kept whatever radius the search left them. Now
+  `cost.curve_slowing`: a curve whose safe speed (~3.3 sqrt(R) km/h) is below what trains would
+  run there costs every train its braking, crawl and acceleration, capitalised.
+- *A wide sweep on the Gate Canyon climb, "optimizing for speed that nobody will be actually
+  using here on the steep"*: the speed trains would run is grade- and direction-aware
+  (`cost.run_speed`): ~12 km/h climbing the ruling grade (helpers keep that on 4%), faster on
+  easier grades to the 40 km/h line speed; ~25 km/h on the brakes descending over ~3%. On a climb
+  even R 60 is faster than the trains, so radius there is earthwork's call.
+- *Nine Mile Creek crossed in a cut* (km 59: "a perennial watercourse, there will be water
+  here"): a creek (drainage over 2 km2) is bridged, deck 1.5 m + 0.75 m per tenfold of drainage
+  above the channel's width (4.5 m at Nine Mile); short of that, or tunnelled under it, 2,000 per m.
+  Crossings of the same creek within 150 m are one opening (the line running along the channel).
+  The flown line crossed its creeks ~90 times, ~25 each in Soldier Creek, Gate Canyon and Nine Mile.
+- *A 30 m trestle leaping a side canyon between deep cuts* (km 67.3): trestle price now
+  300 + 30 h + 0.8 h^2 per m (a bent's timber grows with height squared as its foot spreads), so a
+  deep crossing pays for turning up the side canyon to a shallow one.
+- *A double hairpin crossing the valley* (km 35.25, developing length for the ore's 3% climb):
+  the trestle and creek prices make each valley crossing dear. If it persists it is the search
+  (local PI moves can't find "develop up the side draw"): next, `route.py` at 50 m with the same
+  prices as a seed.
+- *Not as high on the cliffs as the F-r4 line*: helper districts let the climb take 4%, so it
+  needs less length. Not priced; noted.
+- *The S-curve at km 100.9* ("really really good. Really realistic"): 127 and 146 deg at R ~80
+  with 60 m between, where the ground forces it. Kept: the new curve price leaves forced curves
+  alone (widening them costs earthwork; on a 2% descent their slowing is small).
+- `optimize.py` also fixed: pinning the helper mode at move windows' ends (claims came true).
+
 - Runs from the 2026-12-08 seeds: the global route (`route.py`, `reloc/route1-seed.json`) beat the
   F-r4 seed at both 3% (14.9 vs 15.6 M) and 4% (8.8 vs 9.7 M). Lines: `reloc/opt2r`, `opt2w` (3%),
   `opt4r`, `opt4w` (4%). The helper-district runs started from `opt2r` and `opt4r`:
