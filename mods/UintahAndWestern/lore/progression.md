@@ -72,7 +72,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | | At the start (~1903) | Milestones |
 |---|---|---|
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
-| Sidings | **None on the main line** (author, 2026-12-08). Only the terminal tracks at Wellington, Myton, Vernal and Dyer | Every siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time, **in the order the player chooses** |
+| Sidings | **The minimum to work the line** (author, 2026-12-09): a **short** siding at the foot and the top of each climb, for doubling (foot of Soldier Creek, Soldier Creek summit, Dutch, Gate Canyon summit), plus the terminal tracks at Wellington, Myton, Vernal and Dyer. Sized for the start's short trains, not the final ones | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time, **in the order the player chooses**; then **extensions** of the short ones (see below) |
 | Water stops | **Working** (author, 2026-12-08): it is a working railroad, if barely. The old tanks are worn but hold water | Not a milestone; more tanks only if a new siding or helper station needs one |
 | Helpers | **None.** Every train is what one engine can lift | Helper stations (foot of Soldier Creek, Dutch, the summits) are milestones like the sidings |
 | Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
@@ -82,15 +82,26 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 
 ### No helpers at the start (author, 2026-12-08)
 
-The road doesn't start with helpers. A thin, run-down road might not keep any, and the old management certainly didn't. The main line starts **with no sidings at all, and the player decides which to build.** This replaces the earlier proposal, which opened with sidings at the helper bases because helpers need somewhere to cut off.
+The road doesn't start with helpers. A thin, run-down road might not keep any, and the old management certainly didn't. The main line starts with **only the sidings it needs to run at all**: short ones at the foot and top of each climb, so a train can double the hill (author, 2026-12-09). The player decides which of the rest to build. (A 2026-12-08 draft had no sidings at all; an earlier one opened with full helper bases.)
 
 This works because the start is light: Dyer at T1 is about 4 cars a day (above), and the rest of the traffic is at its first tier too. One engine with a short train, and one train at a time on each district, needs no meets and no helper. Each siding milestone then fixes a real problem, and the order is up to the player:
 
 - a **meet siding** lets two trains run on a district at once;
-- a **summit siding** lets a train **double the hill**: take half up, set it out, go back for the rest. Without one, the first half has nowhere to wait clear of the main, and the engine can't get round it;
+- **doubling** works from the start, on the short sidings at the foot and the top: take half up, set it out, go back for the rest. Without a siding at the top the first half would have nowhere to wait clear of the main, and the engine couldn't get round it;
+- a **siding extension** lets longer trains double, or meet;
 - a **helper station** (siding, water, wye or tail track at the foot and the top) lets trains run at full length. This is the late, expensive one.
 
 Any later grade relocation pays off in the same terms: fewer helpers, or none.
+
+### Short sidings first, extended later (author, 2026-12-09)
+
+Starting sidings should be sized for the start's trains: a long siding with a tiny train on it looks wrong. A starting train is an engine and 4–6 cars, so about 80–100 m; a siding of about 120–150 m holds it, or half a doubled train. The late trains (12–15 cars, perhaps with a helper) want 250–350 m.
+
+Extending a siding normally means moving its far switch, which means **removing track**. Milestones so far only *add* track (they enable track groups); whether a `MapFeature` can also disable a group is untested. Ways round it:
+
+- **Mid-length crossover (preferred).** Build the short siding with its final layout in mind. Its far end joins the main through a crossover, with a short stub past it on the siding side. The extension continues from that stub to a new switch farther on. Nothing is taken out: the old connection stays as a crossover in the middle of the long siding, which real roads also built, and which lets two short trains, or a train and a cut of cars, use one siding.
+- **Tandem sidings.** Add a second short siding end to end with the first instead of extending it.
+- **Disable the old switch**, if the game allows it. Test this along with the other milestone tests.
 
 **How much can one engine lift?** Rough figures, real-world rules of thumb (grade 20 lb/ton per 1%, about 5 lb/ton rolling for narrow gauge, curves compensated), at near-rated tractive effort at walking speed. In practice ratings were set a little lower so a train could restart on the grade.
 
@@ -110,7 +121,7 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] The line to Dyer: open at the start (author, 2026-12-07).
 - [x] Who the player is: nobody in particular; the company is the protagonist. A new president from the D&RG marks the turn (author, 2026-12-07).
 - [ ] Does the parent ever sell? The premise says "never sells"; that came from Claude's reading of "a subsidiary from the start" and isn't firmly the author's. Open.
-- [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map.
+- [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map. Also test whether a `MapFeature` can *disable* a track group (for siding extensions).
 - [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [ ] Move the stockyard from Myton to Minnie Maud?
