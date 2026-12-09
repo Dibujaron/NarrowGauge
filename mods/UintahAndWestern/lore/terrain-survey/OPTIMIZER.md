@@ -51,6 +51,8 @@ ground forces it), minimum curve length ~80 m of arc, minimum tangent between re
 
 **Reverse curves:** still the most common complaint after this evening's refit (author, 2026-12-08, `N-ml-cc01-016750`: "reverse curves are still there ... bends backwards"). There, km 16.7-17.0: left 21 deg at R 219, 140 m of tangent, right 30 deg at R 152. Small-deflection S-bends with a short tangent between read as a wiggle. Price a reverse pair by its tangent and deflections (or require a long tangent between reverse curves, ~200 m+, unless both deflections are large), so the optimizer straightens through them or shifts them into one bend.
 
+**Cut faces and depth:** after the rebuild the first cut (km 1.6-1.7, 8.7 m deep, 100 m long, through a knob on open ground) is "still wide and still as steep, though it's at least rockier" (author, 2026-12-08). The new template barely changes a cut that deep: top width ~15.7 m vs ~14.7 m before, faces still 2:1 rock. Narrow *and* gentle can't both come from the template; they come from shallower cuts. So: (1) flatter faces to suit the ground (the basin is soft Mancos shale and sandstone: about 1:1 in rock, 1.5:1 (run:rise) in earth, steep only in hard ledges) and (2) price cut volume with those wider prisms, so the optimizer goes round a knob or lifts the grade line instead of a deep short cut. Use the same template in `roadbed.py` and in the cost model.
+
 **3. Grade line by DP:** for a window of stations, rail heights on a 0.5 m lattice, grade and
 grade-change limits, cost = the per-station table above (precomputed per station over the
 lattice, vectorised over offsets x heights). Ends pinned to the neighbouring rail and grade. Fast
