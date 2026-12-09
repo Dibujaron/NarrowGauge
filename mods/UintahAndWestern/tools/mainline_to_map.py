@@ -56,6 +56,10 @@ a = ap.parse_args()
 
 m = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline.json')))
 x, z, e, g, K = (np.array(m[k], float) for k in ('x', 'z', 'rail', 'ground', 'km'))
+# optimize.py chose the structures inside its cost (0 ground, 1 trestle, 2 tunnel per survey point);
+# then they are built where it put them, and the threshold rules below (--trestle, --toe-max,
+# --trestle-end, --tunnel) stand down.
+ST = np.array(m['state'], int) if 'state' in m else None
 L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
 # Resample the survey line every 1 m along a cubic spline through its points. Interpolating
 # its 25-50 m chords linearly gave each node the heading of the chord it fell on, not the
@@ -63,10 +67,23 @@ L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
 # the nodes off the survey points (author, 2026-12-07).
 from scipy.interpolate import CubicSpline
 keep_ = np.r_[True, np.diff(L) > 1e-6]; x, z, e, g, K, L = x[keep_], z[keep_], e[keep_], g[keep_], K[keep_], L[keep_]
+def runs_of(v, L_, half):
+    out = []; i = 0
+    while i < len(v):
+        if v[i]:
+            j = i
+            while j + 1 < len(v) and v[j + 1]: j += 1
+            out.append([L_[i] - half, L_[j] + half]); i = j + 1
+        else: i += 1
+    return out
+if ST is not None: ST = ST[keep_]; L_survey = L.copy()
 Ld = np.r_[np.arange(0, L[-1], 1.0), L[-1]]
 xs_, zs_ = CubicSpline(L, x)(Ld), CubicSpline(L, z)(Ld)
 e, g, K = (np.interp(Ld, L, v) for v in (e, g, K)); x, z = xs_, zs_
 L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
+if ST is not None:   # states onto the 1 m line (nearest survey point), spans in its own chainage
+    STd = ST[np.clip(np.searchsorted(L_survey, Ld - np.median(np.diff(L_survey)) / 2), 0, len(ST) - 1)]
+    opt_b = runs_of(STd == 1, L, 0.5); opt_t = runs_of(STd == 2, L, 0.5)
 sel = (K >= a.km[0]) & (K <= a.km[1]); i0, i1 = np.argmax(sel), len(sel) - np.argmax(sel[::-1]) - 1
 q = np.r_[np.arange(L[i0], L[i1], a.step), L[i1]]
 if len(q) > 2 and q[-1] - q[-2] < a.step / 2: q = np.delete(q, -2)
@@ -109,7 +126,7 @@ pitch = -np.degrees(np.arctan(np.gradient(E, q)))
 # 1.5 m within 40 m on both sides. Its trestle spans the channel: ground within 1.5 m of the
 # bottom, at most 25 m either side, plus 2 m; at least 12 m. Nodes are placed at its ends.
 spans = []
-if a.wash > 0:
+if a.wash > 0 and ST is None:   # optimize.py opened the washes itself (trestles in its state)
     q5 = np.arange(q[0], q[-1], 5.0)
     X5, Z5 = np.interp(q5, L, x), np.interp(q5, L, z)
     G5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else np.nan for i in range(len(q5))])
@@ -131,8 +148,8 @@ if a.wash > 0:
 # at least --tunnel m of cover, bore it instead. The tunnel runs between the points where the
 # cover is --tunnel/2 (the portals; nodes go there), at least 20 m. The game builds the
 # portals; roadbed.py leaves the hill uncut over it (mainline-rail.npy flag 2).
-tspans = []
-if a.tunnel > 0:
+tspans = [] if ST is None else [list(t) for t in opt_t]
+if a.tunnel > 0 and ST is None:
     q5 = np.arange(q[0], q[-1], 5.0)
     X5, Z5 = np.interp(q5, L, x), np.interp(q5, L, z)
     C5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else -1e9 for i in range(len(q5))]) - np.interp(q5, q, E)
@@ -150,10 +167,12 @@ if a.tunnel > 0:
         i = j
 # Re-space the nodes: every --step m, plus a node at each end of a wash trestle or tunnel
 # (none inside it, none within 15 m of its ends).
-if spans or tspans:
-    edges = np.array([v for sp in spans + tspans for v in sp])
+bspans = [] if ST is None else [list(b) for b in opt_b]
+spans = [sp for sp in spans if not any(sp[0] < b1 and sp[1] > b0 for b0, b1 in bspans + tspans)]   # washes under a trestle or over a tunnel: no extra span
+if spans or tspans or bspans:
+    edges = np.array([v for sp in spans + tspans + bspans for v in sp])
     inside = np.zeros(len(q), bool)
-    for qa, qb in spans + tspans: inside |= (q > qa - 15) & (q < qb + 15)
+    for qa, qb in spans + tspans + bspans: inside |= (q > qa - 15) & (q < qb + 15)
     inside[[0, -1]] = False
     q2 = np.sort(np.r_[q[~inside], edges])
     E = np.interp(q2, q, E); G = np.interp(q2, q, G); q = q2
@@ -168,7 +187,8 @@ ids = [f"N-ml-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}
 bridge = np.zeros(len(q) - 1, bool); wash = np.zeros(len(q) - 1, bool)
 for j in range(len(q) - 1):
     mid = (q[j] + q[j + 1]) / 2
-    bridge[j] = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1]) > a.trestle
+    if ST is not None: bridge[j] = any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in bspans)
+    else: bridge[j] = max(np.interp(mid, L, e) - np.interp(mid, L, g), E[j] - G[j], E[j + 1] - G[j + 1]) > a.trestle
     wash[j] = any(qa - 0.5 <= q[j] and q[j + 1] <= qb + 0.5 for qa, qb in spans)
 washes = np.flatnonzero(wash & ~bridge)
 bridge |= wash
@@ -188,7 +208,7 @@ def toe_ok(xm, zm, ym, hd):
     return True
 steep = 0
 for j in range(len(q) - 1):
-    if bridge[j]: continue
+    if bridge[j] or ST is not None: continue
     mid = (q[j] + q[j + 1]) / 2; xm, zm = np.interp(mid, L, x), np.interp(mid, L, z); ym = np.interp(mid, q, E)
     if not on_terrain(xm, zm, 0) or ym - T.height(xm, zm) < 1.0: continue
     hd = np.arctan2(np.interp(mid + 5, L, x) - np.interp(mid - 5, L, x), np.interp(mid + 5, L, z) - np.interp(mid - 5, L, z))
@@ -198,7 +218,7 @@ print(f'{steep} segments made trestle for steep sidehill fill')
 # fill dropped under --trestle left a tall embankment butting onto a short trestle (author,
 # 2026-12-07: "awkward fills combined with trestles", "very short trestle").
 fillN = E - G
-while True:
+while ST is None:
     grow = np.zeros_like(bridge)
     grow[:-1] |= bridge[1:] & (fillN[:-1][:len(bridge) - 1] > a.trestle_end)     # extend back: far node j
     grow[1:] |= bridge[:-1] & (fillN[2:] > a.trestle_end)                         # extend on: far node j+1

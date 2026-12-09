@@ -17,11 +17,12 @@ def earth(h, cap=15):
     ah = np.abs(h); c = np.minimum(ah, cap)
     return 5 * c + 1.5 * c * c + (5 + 3 * cap) * 3 * np.maximum(ah - cap, 0)
 
-X, Z, G, E, S, K = [], [], [], [], [], []; km0 = 0.0; rows = []
+X, Z, G, E, S, K, ST = [], [], [], [], [], [], []; km0 = 0.0; rows = []
 for k, r in secs:
     x, z, g, e = (np.array(r[q]) for q in ('x', 'z', 'ground', 'rail')); ds = r['ds']
     first = 0 if not X else 1
     X += list(x[first:]); Z += list(z[first:]); G += list(g[first:]); E += list(e[first:]); S += [k] * (len(x) - first)
+    ST += list(r.get('state', [0] * len(x))[first:])     # optimize.py: 0 ground, 1 trestle, 2 tunnel
     K += list(km0 + np.arange(first, len(x)) * ds / 1000)
     gr = np.abs(np.diff(e)) / ds * 100; h = e - g
     th = np.unwrap(np.arctan2(np.diff(z), np.diff(x))); R = np.array(r['radius'])
@@ -41,7 +42,7 @@ print(f'| | **Whole line** | | **{K[-1]:.1f} km** | {G[0]:.0f} → {G[-1]:.0f} m
 
 la, lo = dem.latlon(X, Z)
 json.dump({'x': X.round(1).tolist(), 'z': Z.round(1).tolist(), 'ground': G.round(2).tolist(), 'rail': E.round(2).tolist(),
-           'km': K.round(3).tolist(), 'section': S, 'lat': la.tolist(), 'lon': lo.tolist()}, open('mainline.json', 'w'))
+           'km': K.round(3).tolist(), 'section': S, **({'state': ST} if any(ST) else {}), 'lat': la.tolist(), 'lon': lo.tolist()}, open('mainline.json', 'w'))
 with open('mainline.kml', 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>U&amp;W main line, located</name>\n')
     for col, lo_, hi_, nm in (('ff00b000', -1, 2, 'up to 2%'), ('ff0090ff', 2, 3, '2-3%'), ('ff0000e0', 3, 9, '3-4%')):

@@ -1,11 +1,154 @@
-# One cost model for the whole line (plan, 2026-12-08)
+# One cost model for the whole line (built 2026-12-08: `cost.py`, `optimize.py`)
 
 The author, after two flights of field notes: "given all the feedback so far, a larger more
 holistic approach might be useful. I'm a bit surprised we don't have one algorithm to rule them
 all which plots the whole route." Agreed; this is the plan for the next session. Flying the line
 is costly for the author (no teleport yet), so the goal is to get far more right per flight.
 
-## Why the patching keeps going
+## The engineer's view
+
+The author (2026-12-08): "the current notes and prior version had a lot of overcorrection and
+special cases, I think, because of notes i left. You want to get in the headspace of a surveying
+engineer and develop a cohesive vision of what *you* think a good route is." And: "generally
+surveyors tried to balance cuts and fills, to minimize dirt movement. bridges are expensive,
+tunnels very expensive."
+
+So one brief, the one Wellington's *Economic Theory of the Location of Railways* (1877) gave
+locating engineers of the period: **the best line is the one whose cost to build, plus the
+capitalised cost of running trains over it, is least, within what the engines allow.** For the
+U&W that means a cheap 3 ft road on borrowed money, in dry soft country (Mancos shale, sandstone),
+worked by small engines over two summits. The notes are the mentor's corrections of a young
+engineer's prices, not rules for particular spots. Each note sets a price or a limit, and every
+spot on the line is judged by the same prices.
+
+What the engineer pays for (`cost.py`, `PRICE`):
+- **Earthwork on true cross-sections** of the game's ground (2.5 m), out to where the face
+  daylights or the toe lands: earth dug at 1 per m3, rock (below the top 2 m) at 2.5, fill placed
+  at 0.4. **Mass haul:** material moves only short distances, so each 1 km block carries a shadow
+  price for material. A block short of fill makes its fill dearer and its cuts cheaper, up to the
+  price of a borrow pit, and a block with spoil makes cuts dearer, down to the cost of wasting it.
+  The price moves each round until cut and fill balance as far as balancing pays: "balance cuts
+  and fills". The optimizer does this through the price, with no rule for it.
+- **Timber trestles** at 300 + 30 h per m plus 5,000 per bridge. They were cheap to put up and dear
+  to keep: renewed every 10-15 years, and a fire risk, so the price carries the renewals. On open
+  ground a fill pays up to ~20 m. On steep sidehill the fill's toe runs far down the slope and
+  the trestle wins much sooner. "Bridges are expensive" and "fill down the canyon wall, then a
+  short bridge" both come out of this.
+- **Tunnels** at 1,500 per m plus 40,000 for the portals, only under 12 m of cover: "very
+  expensive", so only where the alternative is a very deep cut over a long distance. A short bore
+  through a thin fin never pays its portals.
+- **Track and running**, per m (25).
+- **Curvature**, per degree turned (4: resistance and wear), and **per curve** (1,200: every curve
+  is staked, superelevated, maintained and slows trains). A curve has to earn its keep, so small
+  wiggles, kinks and S-bends don't pay. A long curve round a hill that saves earthwork does.
+- **Rise and fall**, per m of rail climbed either way (150). Dropping into a hollow and climbing out
+  costs twice, so adverse grade is priced, not forbidden.
+- **Ruling grade 3%.** The steepest pitch of a climb sets the tonnage of every train over the
+  whole of it, so one 4% pitch costs as much as ten km of 4%. Per-metre pricing can't see that.
+  Grade over 3% (compensated for curvature) is paid at 2,000 per m, about 80 m of extra line, so
+  the line develops round the hillside instead. 4% stays only where the ground allows nothing
+  else. Grade over 2% pays a little (40 per m). The author, 2026-12-08: "I thought we had a 3%
+  grade solution; 4% would be unfortunate if it's avoidable." The flown line (g21) had 9.5 km over
+  3%, nearly all at 4%: km 15-35 (Soldier Creek) and km 60-80 (Gate Canyon). Fitting tangents to
+  the 3% trace had cost it the development length.
+- **Washes.** The game has no culverts, so a bank can't cross a watercourse. Wherever the line
+  crosses drainage over 0.05 km2, the stations over the channel (12.5 m + 3 m x sqrt(km2) either
+  side) may not be on fill over 1 m. The DP puts a pile trestle there, crosses at grade, or the
+  search moves the line to a better crossing. Drainage is worked out on the game's own ground at
+  10 m (priority-flood, D8: `cost.Washes`), since the 30 m DEM can't tell a wash from the river
+  beside it. The author, 2026-12-08: "there should be trestles elsewhere besides Gate Canyon, at
+  least because of wash crossings."
+- **Floodplains**, per m of line on ground within 3 m of the level of the nearest creek draining
+  over 2 km2 (height above nearest drainage, HAND, on the same 10 m grid). 80 per m beside a 2 km2
+  creek, rising with log area to ~280 per m beside Nine Mile Creek (600 km2), easing off with height
+  above the creek. Washouts, scour, a long bank to keep up. The bench above is free, so the line
+  keeps to firm ground at the foot of the slope, and crosses a valley only where the other side
+  pays for the floodplain and the bridge. Author, 2026-12-08: "crossing floodplains is bad ...
+  Generally one avoids crossing rivers if the side you're on is perfectly good." The current line
+  (f21/g21) has 19.5 km on floodplain, most of it in Nine Mile Canyon and around km 100-110.
+
+The book (`LIMIT`, hard): no grade over 4%, compensated 0.035% per degree of curve; radius 60-300
+m; 30 m of tangent between reverse curves (superelevation runoff); no loops (nothing within 40 m
+of the line more than 800 m away along it); trestles at most 45 m (AutoTrestle). Stay on the
+game's tiles.
+
+Cross-section (`TEMPLATE`, also `tools/roadbed.py`'s carve): cut floor 3.5 m, faces 1:1 in rock
+and 1.5:1 in the 2 m of earth above; fill top 4 m, sides 1.5:1.
+
+**Dropped:** the district standard radius, the merge-under-250 m and wiggle/drop rules of
+`fit.py`, the trestle/sidehill/trestle-end/tunnel thresholds of `mainline_to_map.py` (it now
+builds the structures the optimizer chose), and the deep-cut multipliers. Each of these was a
+note turned into a rule. The ones that were right come back out of the prices.
+
+## How it searches (`optimize.py`)
+
+Same shape as the alignment literature (Jong & Schonfeld's 3D alignment GA; Kim, Jha & Schonfeld
+on bridges and tunnels; Goh & Chew, Easa on DP/LP vertical alignment with mass haul): the
+horizontal line is a list of PIs with radii, searched heuristically. For each trial the vertical
+is solved exactly, by DP over rail heights (0.1 m) and structure state (ground / trestle / tunnel)
+at stations every 25 m.
+
+- Moves per PI: slide 8 ways (100, 50, 25, 12 m), open or close the curve, drop it, split it into
+  two (so a big curve can become several that contour round a hill), bend a tangent with a new
+  PI, merge two same-hand curves.
+- Each move is priced on the stretch it changes plus 400 m either side, rail pinned at both ends.
+  All moves of a round are priced in parallel. The best per PI is taken, best first, if its
+  stretch doesn't overlap one already taken.
+- Every round re-solves the grade line for the whole line in one DP and moves the mass-haul prices.
+- The DP and the cross-sections are compiled with numba. A round of ~3,000 trial moves over 118 km
+  takes ~8 s on 22 cores. Ground: the pre-carve tiles stacked at 2.5 m in
+  `C:/Users/dibuj/dev/uw-ground-2m5` (built on first use from `uw-terrain-precarve`).
+
+Fixed: the termini and their tangents (Wellington yard; the Myton yard plan's tangent) and the
+S-curve set piece at km 85.3-86.3 (`--keep`).
+
+Pipeline: `optimize.py --init reloc/all-f21.json --out reloc/opt1` -> `tosections.py
+reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from `state`) ->
+`tools/roadbed.py`. `optreport.py LINE.json KM0 KM1` lists curves and works over a stretch.
+
+## Where we stopped (2026-12-08, late)
+
+Built and tested; not yet run to convergence, so there is no new line and the map is not rebuilt.
+
+- `cost.py` (prices, template, compiled cross-sections and grade-line DP, 10 m drainage/HAND),
+  `optimize.py` (PI refinement, parallel, checkpoints `OUT.json` every 10 rounds), `route.py`
+  (global corridor search from the termini, ~35 s for the whole line), `optplot.py`,
+  `routeplot.py`, `optreport.py`, `tosections.py`. Downstream: `mainline.py` carries `state`;
+  `tools/mainline_to_map.py` builds the optimizer's trestles and tunnels (its own threshold rules
+  only without `state`); `tools/roadbed.py` takes its template from `cost.TEMPLATE`.
+- Caches outside the repo: `C:/Users/dibuj/dev/uw-ground-2m5` (ground stack, `drain10/`).
+- Bugs found and fixed on the way (each made the search chase noise): free cut at the top of
+  the mass-haul price; stations a few mm short of 25 m making the ruling grade 3.6%; trial and
+  base lines sampled at different ground points. Check that "realized on the whole line"
+  tracks "claimed" in the log.
+- Two runs were going when stopped (both at the 100 m step, still improving):
+  1. **F-r4 seeded** (`reloc/all-f21w.json`: the flown line with the Gate Canyon climb from
+     `mainline/F-r4`, up the side canyon west of Gate Canyon): round 30, 126.7 km, 17.7 M, 74
+     trestles, 5 tunnels.
+  2. **Global route** (`reloc/route1.json` from `route.py`, fitted `reloc/route1-fit.json`, termini
+     from f21 spliced: `reloc/route1-seed.json`): round 0 at 33.8 M. Fitting curves to the 100 m
+     path cost it development length, so it starts over 3%. `route.py` didn't choose the west
+     side canyon: it climbs Gate Canyon itself, on the west side above the floor.
+- Next: rerun both (`python optimize.py --init reloc/all-f21w.json --out reloc/opt1w` and
+  `--init reloc/route1-seed.json --out reloc/opt1r`; ~8 s a round alone, about an hour each to
+  converge), compare totals under the one price list, plot the climbs (`optplot.py`), then
+  `tosections.py` -> `mainline.py` -> `mainline_to_map.py` -> `roadbed.py` for the next flight.
+- **Ruling grade by Wellington's method, not fixed** (author, 2026-12-08: "the choice between 3 and 4% is still up in
+  the air, depending on cost. We'll want to decide that like ... Wellington would"). The 2,000 per m above 3% in
+  `PRICE['steep']` is a placeholder that decides in advance; replace it. Per climb (Soldier Creek, Gate Canyon):
+  ruling grade sets tonnage per engine (resistance ~20 lb/ton per % + ~6 rolling: 66 lb/ton at 3%, 86 at 4%, so
+  ~30% more trains or helpers at 4%); capitalise that from the lore's traffic (`lore/progression.md`, Dyer ore
+  trains etc.) as a fixed cost per climb; run the optimizer with each climb at 3% and at 4% as its hard limit,
+  and take the cheaper total per climb.
+- Open: `route.py` at 100 m is coarse in narrow canyons (try `--cell 50`: ~4x the states, RAM is
+  fine), and its grid staircase is a poor seed for fitting. Better: carry heading-change cost
+  (curves) properly, and seed `optimize.py` with the route's own development rather than a
+  corner-cutting fit. The wash openings still use the old km 104.7 "swale vs wash" test as their
+  only check.
+
+## Before: the plan (2026-12-08)
+
+### Why the patching keeps going
 
 Five stages each judge the line by a different measure, and none sees the whole cost:
 

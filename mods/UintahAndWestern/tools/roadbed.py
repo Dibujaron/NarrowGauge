@@ -33,15 +33,18 @@ sys.path.insert(0, os.path.dirname(__file__))
 from smooth import read_heights, write_heights, chunks
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
+# One cross-section for pricing and carving: lore/terrain-survey/cost.py TEMPLATE (2026-12-08: cut floor 3.5 m,
+# fill top 4 m; rock faces 1:1, earth 1.5:1, fill 1.5:1 in the soft Mancos shale and sandstone).
+sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey')); from cost import TEMPLATE as T_
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
 ap.add_argument('--below', type=float, default=0.5)
-ap.add_argument('--cut-half', type=float, default=2.5, help='half the cut floor (m): 5 m for 3 ft track and ditches (was 4, then 3; author: too wide for NG)')
-ap.add_argument('--cut-slope', type=float, default=2.0, help='rock cut face (rise per metre)')
-ap.add_argument('--earth', type=float, default=2.0, help='the top this many metres of a cut is earth, at --earth-slope; rock below (author 2026-12-08: steep sides "should be rocky, not sandy, but they probably should not be that steep")')
-ap.add_argument('--earth-slope', type=float, default=1.0, help='earth cut face (rise per metre)')
-ap.add_argument('--fill-half', type=float, default=2.5)
-ap.add_argument('--fill-slope', type=float, default=1 / 1.25, help='rise per metre: 1.25:1 rock fill from the cuts (was 1.5:1)')
+ap.add_argument('--cut-half', type=float, default=T_['cut_half'], help='half the cut floor (m): 3.5 m for 3 ft track (was 8, 6, 5; author: "they would not dig that much space on either side of track")')
+ap.add_argument('--cut-slope', type=float, default=T_['rock_slope'], help='rock cut face (rise per metre)')
+ap.add_argument('--earth', type=float, default=T_['earth'], help='the top this many metres of a cut is earth, at --earth-slope; rock below (author 2026-12-08: steep sides "should be rocky, not sandy, but they probably should not be that steep")')
+ap.add_argument('--earth-slope', type=float, default=T_['earth_slope'], help='earth cut face (rise per metre)')
+ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
+ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()

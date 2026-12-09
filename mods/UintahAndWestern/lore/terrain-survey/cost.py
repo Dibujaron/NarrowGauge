@@ -1,0 +1,523 @@
+"""One price list for locating the U&W, the way its locating engineer would have priced a line.
+
+The engineer's brief (see OPTIMIZER.md, "The engineer's view"): a cheap 3 ft road on borrowed
+money, worked by small engines. Locate the line that costs least to build *plus* the capitalised
+cost of running trains over it forever, within what the engines and the book allow. Everything
+the author has said about the line is meant to come out of this one sum, not out of rules
+written for each spot.
+
+Build:
+  cut         dig earth (top --earth m of the ground) or rock, out to where the face daylights
+  fill        place and compact, plus the material: from a cut nearby, else a borrow pit
+  mass haul   cut that goes into fill nearby saves a borrow pit; cut with nowhere to go is
+              wasted; fill with no cut nearby is borrowed. A shadow price lam per ~1 km block (between
+              -waste and +borrow) carries that: cut costs dig - lam, fill costs place + lam;
+              optimize.py moves lam until each block's cut and fill balance as far as it pays.
+  trestle     timber, per m by height, plus abutments per bridge; at most 45 m tall (AutoTrestle
+              only finds the ground within 50 m)
+  tunnel      per m, plus a pair of portals per bore; only under real cover
+  track       rails, ties, ballast and grading per m of line
+Run:
+  length      per m (running time, maintenance)
+  curvature   per degree turned (curve resistance, wear), and a fixed cost per curve (every
+              curve is staked, superelevated, maintained and slows trains: a curve has to earn
+              its keep, so wiggles and small S-bends don't pay)
+  rise & fall per m of rail climbed in either direction (fuel and time; climbing back after
+              a drop is paid twice, so adverse grade is priced, not forbidden)
+  steep grade per m on (curve-compensated) grade above 2%, and heavily above the 3% ruling grade
+  water       per m along a real stream's bottom (washouts)
+Book limits (hard): no grade over 4%, compensated 0.035% per degree of curve; radius 60-300 m;
+30 m of tangent between reverse curves; no loops; trestles <= 45 m.
+
+Cross-section (also tools/roadbed.py's carve): cut floor 3.5 m, faces 1:1 in rock and 1.5:1 in
+the earth above; fill top 4 m, sides 1.5:1. Unit: the price of digging 1 m3 of earth.
+"""
+import json, math, os, sys
+import numpy as np
+from scipy.ndimage import map_coordinates
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
+
+PRICE = dict(
+    earth=1.0, rock=2.5,            # dig, per m3
+    # fill placing; borrow-pit material (loose desert soil dug beside the bank); wasting surplus cut
+    # (per m3). Cut moved into fill still has to be loaded and hauled, so it is worth less than the
+    # borrow price: cut earth nets 0.4-1.3, fill 0.2-1.1, never free (a free cut let the grade line
+    # dive into deep cuts whenever a block ran short of fill, 2026-12-08).
+    place=0.5, borrow=0.6, waste=0.3,
+    # Timber trestles were cheap to put up and dear to keep: renewed every 10-15 years, and a
+    # fire risk. Price includes that renewal, capitalised (~3x first cost), so a fill pays up to
+    # ~20 m on open ground, where its toe lands; on steep sidehill the fill's toe runs far down
+    # the slope and the trestle wins sooner.
+    trestle=300.0, trestle_h=30.0,  # per m of bridge: 300 + 30 h
+    bridge=5000.0,                  # abutments and end bents, per bridge
+    trestle_max=45.0,
+    tunnel=1500.0, portals=40000.0, cover=12.0,  # per m; per bore (both portals); least cover over the rail (m)
+    track=25.0,                     # per m of line, build and run
+    curve_deg=4.0, curve=1200.0,    # per degree turned; per curve
+    rise=150.0,                     # per m of rise or fall
+    # Ruling grade 3%: it sets the tonnage of every train over a whole climb, so one 4% pitch costs
+    # as much as ten km of it. Above 3% is paid as if it were ~80 m of extra line per m: the line
+    # develops round the hillside instead, and 4% (the hard limit) is left for ground that allows
+    # nothing else (author 2026-12-08: "4% would be unfortunate if it's avoidable").
+    steep=((0.02, 40.0), (0.03, 2000.0)),  # extra per m of line above each grade (compensated for curvature below)
+    stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
+    offmap=1e5,                     # per m off the game's terrain tiles
+    wash_area=0.05,                 # km2: drainage this big crossing the line needs an opening (no culverts in the game)
+)
+LIMIT = dict(gmax=0.04, comp=0.035, rmin=60.0, rmax=300.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
+TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=1.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
+                reach=80.0, du=2.5)
+
+# ---- ground: the game's own tiles (pre-carve copy), 2.5 m, kept as one stack on disk -----------
+PRECARVE = os.environ.get('UW_PRECARVE', 'C:/Users/dibuj/dev/uw-terrain-precarve')
+CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5')
+TILE = 500.0; K = 200; RES = TILE / K
+
+def build_cache():
+    import rrterrain
+    meta = json.load(open(os.path.join(PRECARVE, 'Terrain.json'))); n = meta['heightmapResolution']
+    import glob, re
+    tiles = sorted({tuple(int(v) for v in re.match(r'tile_(-?\d+)_(-?\d+)\.riff', os.path.basename(p)).groups())
+                    for p in glob.glob(os.path.join(PRECARVE, 'tile_*.riff'))})   # Terrain.json there lists only the first fetch
+    os.makedirs(CACHE, exist_ok=True)
+    S = np.lib.format.open_memmap(os.path.join(CACHE, 'stack.npy'), 'w+', np.float32, (len(tiles), K + 1, K + 1))
+    q = np.arange(K + 1) * (n - 1) / K
+    rr, cc = np.meshgrid(q, q, indexing='ij')
+    keep = []
+    for i, (tx, ty) in enumerate(tiles):
+        p = os.path.join(PRECARVE, 'tile_%s_%s.riff' % (rrterrain.fmt(tx), rrterrain.fmt(ty)))
+        if not os.path.exists(p): S[i] = np.nan; continue
+        h = rrterrain.read_tile(p)['height']
+        S[i] = map_coordinates(h, [rr, cc], order=1); keep.append(i)
+        if i % 500 == 0: print(f'  ground cache {i}/{len(tiles)}', flush=True)
+    S.flush(); np.save(os.path.join(CACHE, 'tiles.npy'), np.array(tiles, np.int32))
+    print(f'ground cache: {len(keep)} tiles at {RES} m -> {CACHE}')
+
+class Ground:
+    """Bilinear height of the game's ground (pre-carve) at world x, z; NaN off the tiles."""
+    def __init__(self):
+        if not os.path.exists(os.path.join(CACHE, 'tiles.npy')): build_cache()
+        self.S = np.load(os.path.join(CACHE, 'stack.npy'), mmap_mode='r')
+        t = np.load(os.path.join(CACHE, 'tiles.npy'))
+        self.tx0, self.ty0 = t[:, 0].min(), t[:, 1].min()
+        self.lut = np.full((t[:, 1].max() - self.ty0 + 1, t[:, 0].max() - self.tx0 + 1), -1, np.int32)
+        self.lut[t[:, 1] - self.ty0, t[:, 0] - self.tx0] = np.arange(len(t))
+        self.flat = np.asarray(self.S).reshape(len(t), -1)
+
+    def __call__(self, X, Z):
+        X = np.asarray(X, float); Z = np.asarray(Z, float)
+        tx = np.floor(X / TILE).astype(int); ty = np.floor(Z / TILE).astype(int)
+        r_, c_ = ty - self.ty0, tx - self.tx0
+        ok = (r_ >= 0) & (r_ < self.lut.shape[0]) & (c_ >= 0) & (c_ < self.lut.shape[1])
+        idx = np.full(X.shape, -1); idx[ok] = self.lut[r_[ok], c_[ok]]
+        fx = (X - tx * TILE) / RES; fz = (Z - ty * TILE) / RES
+        c0 = np.clip(fx.astype(int), 0, K - 1); r0 = np.clip(fz.astype(int), 0, K - 1)
+        ax = fx - c0; az = fz - r0
+        ii = np.maximum(idx, 0); W = K + 1
+        f = self.flat
+        h = (f[ii, r0 * W + c0] * (1 - ax) * (1 - az) + f[ii, r0 * W + c0 + 1] * ax * (1 - az)
+             + f[ii, (r0 + 1) * W + c0] * (1 - ax) * az + f[ii, (r0 + 1) * W + c0 + 1] * ax * az)
+        return np.where(idx >= 0, h, np.nan)
+
+# ---- water: drainage area from the pit-filled DEM (drainage.py) ----------------------------
+class Water:
+    def __init__(self):
+        from drainage import Drainage
+        self.D = Drainage(-80000, -90000, 30000, 15000, fill=True, down=2)
+    def __call__(self, X, Z): return self.D.area(X, Z)
+
+# ---- washes: drainage on the game's own ground, 10 m -----------------------------------------
+# The game has no culverts, so wherever the line crosses real drainage on a fill, the bank needs an
+# opening: a short pile trestle, sized to the channel (author 2026-12-06: "washes get short pile
+# trestles"; 2026-12-08: "there should be trestles elsewhere besides Gate Canyon, at least because of
+# wash crossings"). The 30 m DEM can't tell a wash from a swale beside a river, so drainage is worked
+# out on the game ground itself: priority-flood (pits filled), D8, accumulated area.
+import numba as nb
+
+@nb.njit(cache=True)
+def _flood_d8(Z, cell):
+    h, w = Z.shape; n = h * w
+    F = Z.copy(); closed = np.zeros(n, np.uint8)
+    heapv = np.empty(n, np.float64); heapi = np.empty(n, np.int64); hn = 0
+    di = np.array([-1, -1, -1, 0, 0, 1, 1, 1]); dj = np.array([-1, 0, 1, -1, 1, -1, 0, 1])
+    for r in range(h):
+        for c in range(w):
+            if not (F[r, c] == F[r, c]): closed[r * w + c] = 1; continue
+            edge = r == 0 or c == 0 or r == h - 1 or c == w - 1
+            if not edge:
+                for k in range(8):
+                    v = F[r + di[k], c + dj[k]]
+                    if not (v == v): edge = True; break
+            if edge:
+                closed[r * w + c] = 1
+                # push
+                i = hn; hn += 1; heapv[i] = F[r, c]; heapi[i] = r * w + c
+                while i > 0:
+                    p = (i - 1) // 2
+                    if heapv[p] <= heapv[i]: break
+                    heapv[p], heapv[i] = heapv[i], heapv[p]; heapi[p], heapi[i] = heapi[i], heapi[p]; i = p
+    order = np.empty(n, np.int64); no = 0
+    while hn > 0:
+        zc = heapv[0]; ic = heapi[0]
+        hn -= 1; heapv[0] = heapv[hn]; heapi[0] = heapi[hn]; i = 0
+        while True:
+            l = 2 * i + 1; rr = l + 1; m = i
+            if l < hn and heapv[l] < heapv[m]: m = l
+            if rr < hn and heapv[rr] < heapv[m]: m = rr
+            if m == i: break
+            heapv[m], heapv[i] = heapv[i], heapv[m]; heapi[m], heapi[i] = heapi[i], heapi[m]; i = m
+        order[no] = ic; no += 1
+        r = ic // w; c = ic % w
+        for k in range(8):
+            r2 = r + di[k]; c2 = c + dj[k]
+            if r2 < 0 or c2 < 0 or r2 >= h or c2 >= w: continue
+            j = r2 * w + c2
+            if closed[j]: continue
+            closed[j] = 1
+            if F[r2, c2] <= zc + 1e-3: F[r2, c2] = zc + 1e-3
+            i = hn; hn += 1; heapv[i] = F[r2, c2]; heapi[i] = j
+            while i > 0:
+                p = (i - 1) // 2
+                if heapv[p] <= heapv[i]: break
+                heapv[p], heapv[i] = heapv[i], heapv[p]; heapi[p], heapi[i] = heapi[i], heapi[p]; i = p
+    # D8 on the filled surface, accumulated from the highest cell down (reverse flood order)
+    A = np.zeros(n, np.float32)
+    for q in range(no):
+        ic = order[q]; A[ic] = 1.0
+    for q in range(no - 1, -1, -1):
+        ic = order[q]; r = ic // w; c = ic % w; best = 0.0; bj = -1
+        for k in range(8):
+            r2 = r + di[k]; c2 = c + dj[k]
+            if r2 < 0 or c2 < 0 or r2 >= h or c2 >= w: continue
+            v = F[r2, c2]
+            if not (v == v): continue
+            s = (F[r, c] - v) / (1.4142 if (di[k] != 0 and dj[k] != 0) else 1.0)
+            if s > best: best = s; bj = r2 * w + c2
+        if bj >= 0: A[bj] += A[ic]
+    return A.reshape(h, w) * (cell * cell / 1e6)
+
+def Drainage_coarse():
+    from drainage import Drainage
+    return Drainage(-80000, -90000, 30000, 15000, fill=True, down=2)
+
+class Washes:
+    """Drainage area (km2) on the game ground at 10 m, over the fetched tiles."""
+    CELL = 10.0
+    CHANNEL = 0.5          # km2: a channel for HAND (a creek or a big wash)
+    def __init__(self, G=None):
+        p = os.path.join(CACHE, 'drain10')
+        if os.path.exists(os.path.join(p, 'dch.npy')):          # memory-mapped: the workers share one copy
+            ld = lambda k: np.load(os.path.join(p, k + '.npy'), mmap_mode='r')
+            self.A, self.hand, self.ach, self.dch = ld('A'), ld('hand'), ld('ach'), ld('dch')
+            self.x0, self.z0 = (float(v) for v in np.load(os.path.join(p, 'origin.npy'))); return
+        G = G or Ground(); t = np.load(os.path.join(CACHE, 'tiles.npy')); k = int(TILE / self.CELL)
+        tx0, ty0 = t[:, 0].min(), t[:, 1].min(); W_ = (t[:, 0].max() - tx0 + 1) * k; H_ = (t[:, 1].max() - ty0 + 1) * k
+        Z = np.full((H_, W_), np.nan, np.float64); step = int(self.CELL / RES)
+        for i, (tx, ty) in enumerate(t):
+            blk = np.asarray(G.S[i])[:K:step, :K:step]
+            Z[(ty - ty0) * k:(ty - ty0 + 1) * k, (tx - tx0) * k:(tx - tx0 + 1) * k] = blk
+        print(f'washes: drainage on {np.isfinite(Z).sum() / 1e6:.1f} M cells at {self.CELL:.0f} m ...', flush=True)
+        self.A = _flood_d8(Z, self.CELL).astype(np.float32); self.x0, self.z0 = tx0 * TILE, ty0 * TILE
+        # Floodplain: height above the nearest real channel (HAND) and that channel's size. The
+        # corridor's tiles don't hold the big creeks' whole basins, so a channel's area is the
+        # larger of this and the 30 m DEM's (pit-filled, whole basin) where it is a creek already.
+        from scipy.ndimage import distance_transform_edt
+        ch = self.A >= self.CHANNEL
+        D = Drainage_coarse()
+        rr, cc = np.nonzero(ch); xc = self.x0 + (cc + 0.5) * self.CELL; zc = self.z0 + (rr + 0.5) * self.CELL
+        Ach = self.A[ch].copy(); big = Ach >= 1.0
+        Ach[big] = np.maximum(Ach[big], D.area(xc[big], zc[big]))
+        Afull = np.zeros(self.A.shape, np.float32); Afull[ch] = Ach
+        dist, (ir, ic) = distance_transform_edt(~ch, return_indices=True)
+        self.hand = np.where(np.isfinite(Z), Z - Z[ir, ic], np.nan).astype(np.float16)
+        self.ach = Afull[ir, ic].astype(np.float32); self.dch = np.minimum(dist * self.CELL, 6e4).astype(np.float16)
+        del dist, ir, ic
+        os.makedirs(p, exist_ok=True)
+        for k_, v in (('A', self.A), ('hand', self.hand), ('ach', self.ach), ('origin', np.array([self.x0, self.z0])), ('dch', self.dch)):
+            np.save(os.path.join(p, k_ + '.npy'), v)
+    def flood(self, X, Z):
+        """Height above the nearest channel (m), that channel's drainage (km2), distance to it (m)."""
+        c = np.clip(np.floor((np.asarray(X) - self.x0) / self.CELL).astype(int), 0, self.A.shape[1] - 1)
+        r = np.clip(np.floor((np.asarray(Z) - self.z0) / self.CELL).astype(int), 0, self.A.shape[0] - 1)
+        return self.hand[r, c].astype(float), self.ach[r, c].astype(float), self.dch[r, c].astype(float)
+    def __call__(self, X, Z):
+        c = np.floor((np.asarray(X) - self.x0) / self.CELL).astype(int); r = np.floor((np.asarray(Z) - self.z0) / self.CELL).astype(int)
+        ok = (r >= 0) & (c >= 0) & (r < self.A.shape[0]) & (c < self.A.shape[1])
+        out = np.zeros(np.shape(c), np.float32)
+        # a channel is one cell wide: take the most within a cell either way
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                rr = np.clip(r + dr, 0, self.A.shape[0] - 1); cc = np.clip(c + dc, 0, self.A.shape[1] - 1)
+                out = np.maximum(out, np.where(ok, self.A[rr, cc], 0))
+        return out
+
+# ---- geometry: tangents and circular curves from PIs ---------------------------------------
+class Layout:
+    """PIs P (n, 2) and radii R (n,) -> tangents and arcs. ok is False if a curve doesn't fit or
+    a reverse pair has under LIMIT['reverse_tangent'] of tangent between."""
+    def __init__(self, P, R):
+        P = np.asarray(P, float); R = np.asarray(R, float); n = len(P); self.P, self.R, self.n = P, R, n
+        d = np.diff(P, axis=0); Ls = np.hypot(d[:, 0], d[:, 1]); self.ok = bool((Ls > 1e-6).all())
+        u = d / np.maximum(Ls, 1e-9)[:, None]
+        D = np.zeros(n)
+        D[1:-1] = np.arctan2(u[:-1, 0] * u[1:, 1] - u[:-1, 1] * u[1:, 0], np.einsum('ij,ij->i', u[:-1], u[1:]))
+        T = R * np.tan(np.abs(D) / 2); T[0] = T[-1] = 0
+        tl = Ls - T[:-1] - T[1:]
+        rev = np.zeros(n - 1, bool); rev[1:-1] = np.sign(D[1:-2]) * np.sign(D[2:-1]) < 0
+        need = np.where(rev, LIMIT['reverse_tangent'], 0.0)
+        self.slack = tl - need; self.ok &= bool((self.slack >= -1e-6).all())
+        self.D, self.T, self.u, self.tl = D, T, u, tl
+        # elements: line i (after PI i), then arc at PI i+1
+        s = 0.0; el = []; self.BC = np.zeros(n); self.EC = np.zeros(n)
+        for i in range(n - 1):
+            p0 = P[i] + u[i] * T[i]
+            el.append((0, s, max(tl[i], 0.0), p0[0], p0[1], u[i, 0], u[i, 1], 0, 0)); s += max(tl[i], 0.0)
+            j = i + 1
+            self.BC[j] = s
+            if j < n - 1 and abs(D[j]) > 1e-9:
+                pc = P[j] - u[i] * T[j]; sg = np.sign(D[j])
+                O = pc + np.array([-u[i, 1], u[i, 0]]) * sg * R[j]
+                a0 = math.atan2(pc[1] - O[1], pc[0] - O[0]); L = abs(D[j]) * R[j]
+                el.append((1, s, L, O[0], O[1], a0, sg, R[j], 0)); s += L
+            self.EC[j] = s
+        self.BC[0] = self.EC[0] = 0.0; self.length = s
+        self.el = np.array(el)
+
+    def at(self, s):
+        """x, z, heading (unit vector), curvature (1/m, unsigned) at chainages s."""
+        s = np.asarray(s, float); E = self.el
+        k = np.clip(np.searchsorted(E[:, 1], s, side='right') - 1, 0, len(E) - 1)
+        e = E[k]; ds = s - e[:, 1]
+        line = e[:, 0] == 0
+        x = np.where(line, e[:, 3] + e[:, 5] * ds, 0.0); z = np.where(line, e[:, 4] + e[:, 6] * ds, 0.0)
+        hx = np.where(line, e[:, 5], 0.0); hz = np.where(line, e[:, 6], 0.0); kap = np.zeros(len(s))
+        a = ~line
+        if a.any():
+            R = e[a, 7]; sg = e[a, 6]; ang = e[a, 5] + sg * ds[a] / R
+            x[a] = e[a, 3] + R * np.cos(ang); z[a] = e[a, 4] + R * np.sin(ang)
+            hx[a] = -sg * np.sin(ang); hz[a] = sg * np.cos(ang); kap[a] = 1 / R
+        return x, z, np.c_[hx, hz], kap
+
+# ---- cross-sections -------------------------------------------------------------------------
+HL = np.arange(-50.0, 46.0, 1.0)     # formation minus centre-line ground (m)
+
+def sections(G, x, z, hd, along=12.5):
+    """Per station: centre ground g0 (S,), and over HL: cut earth, cut rock, fill (m2), each
+    (S, H), with NaN where the face or toe doesn't reach the ground within TEMPLATE['reach'].
+    Each side is walked outward from the centre: a side whose ground at the formation edge is
+    above the formation is in cut (counted until the face daylights), else in fill (until the toe)."""
+    t = TEMPLATE; du = t['du']; J = int(t['reach'] / du) + 1; uo = np.arange(J) * du
+    nx, nz = -hd[:, 1], hd[:, 0]
+    # Each station stands for the line +-along m either way: average the ground over five slices of
+    # it, so a thin fin or gully counts by how much of the station it fills (25 m single sections
+    # made the whole line's cost swing 3% with where the stations fell, all of it in rough country).
+    ts = np.linspace(-along, along, 5) * 0.8 if along > 0 else np.zeros(1)
+    Gs = np.mean([np.stack([G(x[:, None] + t * hd[:, 0:1] + sg * nx[:, None] * uo, z[:, None] + t * hd[:, 1:2] + sg * nz[:, None] * uo)
+                            for sg in (1, -1)], 1) for t in ts], axis=0)
+    g0 = Gs[:, 0, 0].copy()
+    if np.isnan(g0).all(): g0[:] = 1600.0
+    elif np.isnan(g0).any():                                 # off the tiles: carry the ground across (plan cost keeps the line off)
+        ok = ~np.isnan(g0); g0 = np.interp(np.arange(len(g0)), np.flatnonzero(ok), g0[ok])
+    Gs = np.where(np.isnan(Gs), g0[:, None, None], Gs)       # unknown ground beside the line: level with the centre
+    tp = np.array([t['cut_half'], t['fill_half'], t['rock_slope'], t['earth_slope'], t['fill_slope'], t['earth'], du])
+    ce, cr, fl = _sections(np.ascontiguousarray(Gs), g0, HL, tp)
+    return g0, ce, cr, fl
+
+import numba as nb
+@nb.njit(cache=True)
+def _sections(Gs, g0, HL, tp):
+    ch, fh, rs, es, fs, ea, du = tp[0], tp[1], tp[2], tp[3], tp[4], tp[5], tp[6]
+    S, _, J = Gs.shape; H = len(HL)
+    ce = np.zeros((S, H)); cr = np.zeros((S, H)); fl = np.zeros((S, H))
+    for i in range(S):
+        for k in range(H):
+            f = g0[i] + HL[k]; c0 = max(g0[i] - f, 0.0); f0 = max(f - g0[i], 0.0); e0 = min(c0, ea)
+            a_e = 0.0; a_r = 0.0; a_f = 0.0; bad = False
+            for sd in range(2):
+                a_e += du * 0.5 * e0; a_r += du * 0.5 * (c0 - e0); a_f += du * 0.5 * f0
+                if Gs[i, sd, 1] > f:                          # cut side
+                    done = False; first = -1.0
+                    for j in range(1, J):
+                        u = j * du; D = Gs[i, sd, j] - (f + max(u - ch, 0.0) * rs)
+                        if D <= 0: done = True; break
+                        if first < 0: first = D
+                        de = min(D, ea); a_e += du * de; a_r += du * (D - de)
+                    if not done: bad = True
+                    if first > 0:                             # earth top of the face at 1.5:1, not 1:1: a thin wedge
+                        de = min(first, ea); a_e += 0.5 * de * de * (1.0 / es - 1.0 / rs)
+                else:                                         # fill side
+                    done = False
+                    for j in range(1, J):
+                        u = j * du; D = (f - max(u - fh, 0.0) * fs) - Gs[i, sd, j]
+                        if D <= 0: done = True; break
+                        a_f += du * D
+                    if not done: bad = True
+            if bad: ce[i, k] = np.nan; cr[i, k] = np.nan; fl[i, k] = np.nan
+            else: ce[i, k] = a_e; cr[i, k] = a_r; fl[i, k] = a_f
+    return ce, cr, fl
+
+# ---- grade line by dynamic programming ------------------------------------------------------
+BIN = 0.1
+PIN, PIN_PRICE = 5, 2e4          # ends pinned within PIN bins, at PIN_PRICE per m off the pin
+NB = int(round((HL[-1] - HL[0]) / BIN))     # bins per station: its band of HL around its own ground
+import numba as nb
+
+@nb.njit(cache=True)
+def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, op, cp):
+    """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
+    g0[i] + HL[0] snapped to the global lattice. States: 0 ground, 1 trestle, 2 tunnel.
+    pr: earth, rock, place, trestle, trestle_h, bridge, trestle_max, tunnel, portals, cover, rise."""
+    n = len(g0); INF = 1e18; H0 = -50.0; nb_ = int(round(95.0 / 0.1)) + 1
+    lo = np.empty(n, np.int64)
+    for i in range(n): lo[i] = int(np.floor((g0[i] + H0) / 0.1))
+    cur = np.full((3, nb_), INF); nxt = np.full((3, nb_), INF)
+    bd = np.zeros((n, 3, nb_), np.int8); bs = np.zeros((n, 3, nb_), np.int8)
+    def_cost = np.empty(3)
+    for i in range(n):
+        # station cost per state and bin
+        for jl in range(nb_):
+            e = (lo[i] + jl) * 0.1; h = e - g0[i]
+            x = h - H0; k = int(np.floor(x))
+            if k < 0: k = 0
+            if k > ce.shape[1] - 2: k = ce.shape[1] - 2
+            f = x - k
+            a = ce[i, k] * (1 - f) + ce[i, k + 1] * f; b = cr[i, k] * (1 - f) + cr[i, k + 1] * f; c = fl[i, k] * (1 - f) + fl[i, k + 1] * f
+            cg = a * (pr[0] - lam[i]) + b * (pr[1] - lam[i]) + c * (pr[2] + lam[i])
+            if not (cg == cg): cg = INF            # NaN: no section there
+            if op[i] and h > 1.0: cg = INF          # a wash: no bank across it
+            cb = pr[3] + pr[4] * h if (h >= 1.0 and h <= pr[6]) else INF
+            ct = pr[7] if -h >= pr[9] else INF
+            def_cost[0] = cg * wt[i]; def_cost[1] = cb * wt[i]; def_cost[2] = ct * wt[i]
+            if i == 0:
+                off = abs(e - e_a)
+                if off <= PIN * 0.1 + 1e-9:
+                    pin = PIN_PRICE * off
+                    nxt[0, jl] = def_cost[0] + pin; nxt[1, jl] = def_cost[1] + pr[5] + pin; nxt[2, jl] = def_cost[2] + pr[8] + pin
+                else:
+                    nxt[0, jl] = INF; nxt[1, jl] = INF; nxt[2, jl] = INF
+                continue
+            ww = w[i - 1]; d = ds[i - 1]
+            best = np.full(3, INF); bdd = np.zeros(3, np.int64)
+            for dd in range(-ww, ww + 1):
+                jp = lo[i] + jl - dd - lo[i - 1]
+                if jp < 0 or jp >= nb_: continue
+                ad = abs(dd); gr = ad * 0.1 / d + cp[i - 1]       # compensated grade
+                pen = pr[10] * ad * 0.1
+                for q in range(len(steep_t)):
+                    if gr > steep_t[q]: pen += steep_c[q] * d
+                for s_ in range(3):
+                    v = cur[s_, jp] + pen
+                    if v < best[s_]: best[s_] = v; bdd[s_] = dd
+            # transitions: entering a trestle or tunnel pays; leaving is free
+            m0 = best[0]; f0 = 0
+            if best[1] < m0: m0 = best[1]; f0 = 1
+            if best[2] < m0: m0 = best[2]; f0 = 2
+            m1 = best[1]; f1 = 1
+            if best[0] + pr[5] < m1: m1 = best[0] + pr[5]; f1 = 0
+            m2 = best[2]; f2 = 2
+            if best[0] + pr[8] < m2: m2 = best[0] + pr[8]; f2 = 0
+            nxt[0, jl] = m0 + def_cost[0]; nxt[1, jl] = m1 + def_cost[1]; nxt[2, jl] = m2 + def_cost[2]
+            bs[i, 0, jl] = f0; bs[i, 1, jl] = f1; bs[i, 2, jl] = f2
+            bd[i, 0, jl] = bdd[f0]; bd[i, 1, jl] = bdd[f1]; bd[i, 2, jl] = bdd[f2]
+        for s_ in range(3):
+            for jl in range(nb_): cur[s_, jl] = nxt[s_, jl]
+    # end pin
+    tot = INF; sb = 0; jb = 0
+    for jl in range(nb_):
+        e = (lo[n - 1] + jl) * 0.1; off = abs(e - e_b)
+        if off > PIN * 0.1 + 1e-9: continue
+        for s_ in range(3):
+            v = cur[s_, jl] + PIN_PRICE * off
+            if v < tot: tot = v; sb = s_; jb = jl
+    prof = np.empty(n); state = np.empty(n, np.int64)
+    if tot >= INF / 10: return INF, prof, state
+    s_ = sb; jl = jb
+    for i in range(n - 1, -1, -1):
+        prof[i] = (lo[i] + jl) * 0.1; state[i] = s_
+        if i == 0: break
+        sp = bs[i, s_, jl]; dd = bd[i, s_, jl]
+        jl = lo[i] + jl - dd - lo[i - 1]; s_ = sp
+    return tot, prof, state
+
+def grade_line(st, e_a, e_b, lam, want=False):
+    """Best grade line for stations st (from stations()), rail pinned near e_a and e_b at the
+    ends, mass-haul shadow price lam per station. Returns the cost, and if want the profile:
+    rail, state (0 ground, 1 trestle, 2 tunnel) and volumes per station."""
+    p = PRICE
+    pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
+                   p['tunnel'], p['portals'], p['cover'], p['rise']])
+    stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
+    tot, prof, state = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
+                           st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc, st['open'].astype(np.uint8), st['comp'])
+    if tot >= 1e17: return (math.inf, None) if want else math.inf
+    if not want: return tot
+    n = len(prof); hh = prof - st['g0']
+    vol = {k: np.array([np.interp(hh[i], HL, st[k][i]) for i in range(n)]) for k in ('cut_e', 'cut_r', 'fill')}
+    for k in vol: vol[k] = np.where(state == 0, np.nan_to_num(vol[k]), 0.0) * st['wt']
+    return tot, dict(rail=prof, state=state, **vol)
+
+def anchored(s0, s1, a, b, step):
+    """Chainages from s0 to s1, exactly step m apart except where pieces join: going back from a,
+    on from a to b, and on from b (a = b = None: from s0). Two trial lines that differ only between
+    a and b are then sampled at the very same ground points outside it, and every grade step but a
+    join or two is the full station: otherwise sampling noise, picked out by the search, passed
+    for gains, and stations a few mm short of 25 m made the ruling grade 3.6% (2026-12-08)."""
+    def run(x0, x1):                                   # x0, x0 + step, ..., x1 (last piece merged if short)
+        if x1 - x0 < 1e-9: return np.array([x0])
+        v = x0 + np.arange(0, x1 - x0 + 1e-9, step)
+        if x1 - v[-1] > 1e-9:
+            if x1 - v[-1] < step / 2 and len(v) > 1: v[-1] = x1
+            else: v = np.r_[v, x1]
+        return v
+    if a is None: return run(s0, s1)
+    pre = a - run(0.0, a - s0)[::-1]
+    return np.r_[pre[:-1], run(a, b)[:-1], run(b, s1)]
+
+def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
+    """Stations about every ds m from s0 to s1 along a Layout (anchored, see anchored()), with
+    their sections, grade limits and the horizontal (plan) cost of the stretch."""
+    s = anchored(s0, s1, anchors[0], anchors[1], ds); n = len(s); d = np.diff(s)
+    x, z, hd, kap = lay.at(s)
+    g0, ce, cr, fl = sections(G, x, z, hd)
+    Dc = 1746.4 * kap                                                # degree of curve (100 ft chord) ~ 1746.4 / R
+    comp = LIMIT['comp'] / 100 * np.maximum(Dc[:-1], Dc[1:])       # curve compensation: a curve counts as this much grade
+    gm = LIMIT['gmax'] - comp
+    w = np.floor(gm * d / BIN + 0.05).astype(int)            # (+0.05 bin: 0.04 * 25 / 0.1 is 9.999... in floating point, which made the ruling grade 3.6%)
+    wt = np.r_[d / 2, 0] + np.r_[0, d / 2]
+    p = PRICE
+    if WF is not None:
+        # floodplain: ground within p['flood_h'] m of a creek's level, beside it. Running on it, or
+        # across it on a bank, is paid per m by the creek's size (washouts, scour, a long bank to
+        # keep up); the bench above is free. "One avoids crossing rivers if the side you're on is
+        # perfectly good" (author, 2026-12-08).
+        hand, A, dch = WF.flood(x, z)
+        inpl = (hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400)
+        stream = np.where(inpl, p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])) * (1 - np.clip(hand, 0, None) / (p['flood_h'] + 1)), 0.0)
+    else:
+        A = W(x, z)
+        stream = np.where(A > p['stream_area'], p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
+    off = np.isnan(g0)
+    plan = float(np.sum(wt * (p['track'] + stream + off * p['offmap'])))
+    # wash crossings: peaks of drainage area along the line (every 5 m) that fall away on both sides
+    # (a crossing, not a run along the channel); stations within the channel's width stay open
+    op = np.zeros(n, bool); washes = []
+    if WF is not None:
+        s5 = anchored(s0, s1, anchors[0], anchors[1], 5.0); x5, z5, _, _ = lay.at(s5); A5 = WF(x5, z5)
+        _, Ach5, _ = WF.flood(x5, z5)
+        for i in range(len(s5)):
+            a_ = A5[i]
+            if a_ < p['wash_area'] or a_ < A5[max(0, i - 5):i + 6].max(): continue
+            if A5[max(0, i - 8):i + 9].min() > 0.5 * a_: continue
+            if washes and s5[i] - washes[-1][0] < 30: continue
+            a_ = max(a_, Ach5[i]) if a_ >= 1.0 else a_        # a creek: its whole basin
+            half = 12.5 + 3.0 * math.sqrt(a_); washes.append((s5[i], float(a_)))
+            op |= np.abs(s - s5[i]) <= half
+            op[int(np.argmin(np.abs(s - s5[i])))] = True
+    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp)
+
+def curve_cost(lay, i0=1, i1=None):
+    """Curvature and per-curve cost of PIs i0..i1 (inclusive)."""
+    i1 = lay.n - 2 if i1 is None else i1
+    D = np.abs(lay.D[i0:i1 + 1]); p = PRICE
+    return float(p['curve_deg'] * np.degrees(D).sum() + p['curve'] * np.sum(D > math.radians(0.5)))
