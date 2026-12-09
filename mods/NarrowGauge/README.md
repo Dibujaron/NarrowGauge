@@ -102,6 +102,7 @@ Prototype; not yet tried in game. Still to do:
 - **Dual-gauge track.**
 - **Far-detail tie plates.** These are drawn by the tie shader at the standard rail spacing, so they sit a few centimetres off the rails. That is only visible at a distance where it doesn't matter.
 - **Ballast and roadbed** keep the game's terrain carving. This is already narrower than standard ties.
+- **Too much ballast for the era.** Author, 2026-12-08, flying the U&W: "I'm not sure narrow gauge had this much ballast. This is a cheaply laid line on very dry ground ... The ballast right now looks like a class-1 in 2026." A cheap 1900 narrow gauge was often laid on the graded earth itself, or on a thin layer of cinders or gravel, with the ties half buried. Wanted: a per-gauge (or per-map) ballast option. It could be thinner and narrower, earth-coloured, or none, with the ties sitting in dirt. Find out first where the game draws ballast (a tie/ballast mesh or shader, `Track.RoadbedBuilder`) and whether it scales with the gauge's tie width.
 
 ## Building
 
