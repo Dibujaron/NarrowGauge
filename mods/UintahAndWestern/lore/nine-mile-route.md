@@ -149,6 +149,31 @@ Draft, 2026-12-07. Myton has most of the action and the main line too little (au
 - **Gilsonite** (km 101). A station and section house at the head of the desert straight, named for the draw, not for any mine. A siding, a water tank and a couple of houses.
 - **Nine Mile gravel pit** (in Nine Mile Canyon between the summits; site still to pick). Moved from the foot of Soldier Creek (author, 2026-12-08): the canyon is a long, pretty, empty stretch that needs something on it, and a pit there sits between the two climbs, so ballast trains to either one are short. The road's **ballast**: a pit in the creek's gravel terraces, a short spur, a loading tipple, maybe a section house and a camp for the pit crew. The canyon-floor gravel is plausible but not checked. Possible sites: the stretch from Cow Canyon to Sheep Canyon (km 43.5–48), between Minnie Maud and Harper. In game it loads `rr/ballast` (hoppers and gondolas, `HM,HT,GB,GS`). The model is the base map's Rock Products at Dillsboro (1.5 million lb/day at T5); half scale is about 750,000 lb/day, roughly seven hopper loads. Ballast rolls both ways from here, to every siding milestone on the line. A tie plant is less likely: ties come in over the transload dock at Wellington, or from the copper branch's forests.
 
+#### More along the line (options)
+
+Recorded 2026-12-08, all as options, none chosen yet. The author's view: the main line has long, scenic but stale stretches with nothing on them, and needs more interest along the way, whether scenery, towns or industries. **(Real)** marks documented history; the rest is plausible but not checked. Kilometres are the sketch's.
+
+*Desert approach and Soldier Creek climb (km 0–32)*
+- **Soldier Creek coal mine**, at the mouth of Soldier Creek. Book Cliffs coal seams outcrop all along there **(real)**, and there was a later Soldier Canyon mine nearby (dates not checked). The road would load some coal itself rather than only take it over the Wellington dock. A good early industry, close to the interchange.
+- **A section house on the climb**, with a Ute section crew ([premise](premise.md)), to put people in the canyon.
+- **A tie camp near the summit**, on a short spur up a side draw into the fir and aspen of the Tavaputs top.
+
+*Nine Mile Canyon (km 32–65)*
+- **Fremont rock art and granaries** placed where they can be seen from the train **(real: the canyon is famous for them)**.
+- **The 1886 Army telegraph line and the Nine Mile wagon road** beside the track **(real)**: poles along the line, the road crossing and recrossing it, freighters' camps.
+- **A big cattle outfit's ranch headquarters**, with its own stock pen and chute. Preston Nutter ran cattle in this country **(real; where his headquarters was is not checked)**.
+- **The Nine Mile gravel pit** and its camp (above).
+
+*Gate Canyon summit and Wells Draw (km 76–112), the emptiest stretch*
+- **Sheep shearing pens and a wool siding** on the plateau. Sheep were big in the basin's economy, and wool is already one of the road's loads ([premise](premise.md)).
+- **A section house and water stop near km 90**, with a windmill and pumphouse in the open country.
+- **Gilsonite as a real small mine** rather than only a name: the premise's gilsonite stretch goal, brought onto the main line.
+
+*Everywhere*
+- **Section houses every 12–15 km.** Real roads had them, they are cheap, and each is a named place for the game's teleport list.
+
+Claude's pick if only three: the Soldier Creek coal mine, the shearing pens and the section houses, one for each empty stretch, with no new town.
+
 **Taking load off Myton:** the stockyard is the easiest industry to move out of Myton. Stock pens at Minnie Maud (and later on the branches, where the farms are) are more realistic than one big yard in town. Myton would keep the flour mill and elevator, the freight house, the team track and the lumber and coal dealer.
 
 An earlier draft said the two climbs had 11–12 km with nowhere to pass. That came from scanning only for level ground and was wrong: both climbs have siding sites on the grade. How many to build is now a **design choice**:
