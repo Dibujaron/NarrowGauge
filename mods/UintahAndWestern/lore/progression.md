@@ -44,7 +44,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 
 **Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore hoppers a day is two 15-car trains; 45 would be three. That is about 2.5× the base game's Alarka Copper M1 + M2 in pounds, but the game's ore hopper carries about three times what a real 3 ft car did. A real 3 ft road would move the same 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
 
-Each ore train runs about 240 km, Dyer to Wellington, with helpers on the Uinta front and on both main-line summits, and the empties come back the same way. Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
+Each ore train runs about 240 km, Dyer to Wellington, and the empties come back the same way, with helpers once the player has built them (see [no helpers at the start](#no-helpers-at-the-start-author-2026-12-08)). Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
 
 Open: stock traffic is seasonal in reality (fall shipping); the game has no seasons, so for now it is flat.
 
@@ -72,13 +72,35 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | | At the start (~1903) | Milestones |
 |---|---|---|
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
-| Sidings | Only at the helper bases and terminals: foot of Soldier Creek, Dutch, Vernal (wye, water, run-around) | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time |
+| Sidings | **None on the main line** (author, 2026-12-08). Only the terminal tracks at Wellington, Myton, Vernal and Dyer | Every siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time, **in the order the player chooses** |
+| Helpers | **None.** Every train is what one engine can lift | Helper stations (foot of Soldier Creek, Dutch, the summits) are milestones like the sidings |
 | Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |
 | Mountain Home Branch to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
-| 3% relocation | Not built | Late milestones (the lore's 1920s bypasses) |
+| Grade relocations | Not built | Late milestones, if the final line has any (the lore's 1920s bypasses assumed a 4% line; the main line is now being located at a **3% ruling grade**, 2026-12-08) |
 
-Without a few sidings at the helper bases, helpers have nowhere to cut off and trains have nowhere to run around, so a truly bare main line doesn't work. These few are the "maybe one".
+### No helpers at the start (author, 2026-12-08)
+
+The road doesn't start with helpers. A thin, run-down road might not keep any, and the old management certainly didn't. The main line starts **with no sidings at all, and the player decides which to build.** This replaces the earlier proposal, which opened with sidings at the helper bases because helpers need somewhere to cut off.
+
+This works because the start is light: Dyer at T1 is about 4 cars a day (above), and the rest of the traffic is at its first tier too. One engine with a short train, and one train at a time on each district, needs no meets and no helper. Each siding milestone then fixes a real problem, and the order is up to the player:
+
+- a **meet siding** lets two trains run on a district at once;
+- a **summit siding** lets a train **double the hill**: take half up, set it out, go back for the rest. Without one, the first half has nowhere to wait clear of the main, and the engine can't get round it;
+- a **helper station** (siding, water, wye or tail track at the foot and the top) lets trains run at full length. This is the late, expensive one.
+
+Any later grade relocation pays off in the same terms: fewer helpers, or none.
+
+**How much can one engine lift?** Rough figures, real-world rules of thumb (grade 20 lb/ton per 1%, about 5 lb/ton rolling for narrow gauge, curves compensated), at near-rated tractive effort at walking speed. In practice ratings were set a little lower so a train could restart on the grade.
+
+| Engine | Engine + tender | Trailing tons, 4% | 3% | Loaded 3 ft cars (~33 t), 4% | 3% |
+|---|---|---|---|---|---|
+| ~18,000 lb TE (a 1903 Mogul or small Consolidation) | ~75 t | ~135 t | ~200 t | ~4 | ~6 |
+| ~35,000 lb TE (the late-1920s Kn-35) | ~130 t | ~280 t | ~410 t | ~8 | ~12 |
+
+The main line is being located at a **3% ruling grade** (2026-12-08), so the 3% columns are the ones that matter; 4% is kept for comparison. On 3% a big Mikado takes a 12-car train alone, which is the case for skipping helpers. A 1903 engine takes about 6. These are real-car figures; the game's ore hopper carries about three times a real 3 ft car, so check in game with a test train before settling ratings.
+
+**Which way the heavy trains climb:** not settled. The older route notes ([route](nine-mile-route.md)) put both steep sides toward the interchange, so loaded ore would mostly run downhill and inbound coal would set the rating, but they predate the 3% line and may be out of date. Recheck once the new main line is located.
 
 Station kilometres past km 61 are provisional: the mainline session is still choosing the Gate Canyon line (2026-12-07).
 
