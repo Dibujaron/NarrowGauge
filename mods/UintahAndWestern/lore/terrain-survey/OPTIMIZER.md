@@ -128,9 +128,12 @@ reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from
    ~850 MB): the author fetches with the editor's "Fetch main-line corridor" button. The flown line
    runs within ~1 km of unfetched land for nearly all of its length, and a hard-3% line needs
    room to develop. Then `tools/build_terrain.py` (new live tiles go to pristine; rebuild).
-2. **Water.** Trace the perennial creeks on the natural ground (the pre-carve tiles) with
-   `tools/creek.py` (new): Nine Mile Creek, Minnie Maud Creek, Soldier Creek; Gate Canyon's
-   if it carries water. Valley-bottom ends found on the natural ground, lowest within 400 m of
+2. **Water.** For Nine Mile Creek "and any other reasonable watercourses" (author). Make
+   it general rather than a hand list: every channel in the corridor over a drainage threshold
+   (pick it so Nine Mile, Minnie Maud and Soldier Creek qualify and dry side washes don't; try
+   ~20 km2, and check with the author) gets traced on the natural ground (the pre-carve tiles)
+   by `tools/creek.py`. Ends come from the drainage grid automatically, the width from the
+   drainage area. The hand-found ends below are a check. Valley-bottom ends found on the natural ground, lowest within 400 m of
    the flown line and over 2 km2 (extend them if the new line strays):
    - Nine Mile: `--from=-36640,-46696 --to=-15880,-42780` (traced: 24.6 km, 2080 -> 1751 m)
    - Minnie Maud: from about `-41409,-49532` (3 km2) down to the Nine Mile junction near `-36231,-46545`
