@@ -104,3 +104,5 @@ termini.
 The author has no way to jump to a spot ("Flying the route is costly; I don't know how to
 teleport"). A small addition to the U&W code mod: a box where a node id (or km) is pasted and the
 camera jumps there. Check first whether the game already has a camera-jump or console command.
+
+Found (author, 2026-12-08): the game can teleport to **named places**. So the cheapest fix is to add named places along the line soon: stations and sidings first (the lore session owns station definitions: coordinate with it), plus survey markers every few km (or at each field-note spot) so a flight can start anywhere. Find out what defines a teleport target in the map data (Map.json areas/spans or similar) before building a custom jump box.
