@@ -27,6 +27,15 @@ ap.add_argument('--vdev', type=float, default=3, help='... and the ground under 
 ap.add_argument('--compound-max', type=float, default=2.0, help='open radii at most this factor to compound two curves')
 ap.add_argument('--compound-vdev', type=float, default=6, help='--vdev for compounding and dropping wiggles (m)')
 ap.add_argument('--splice-trace', type=float, default=0, help='put the trace back where the curves leave it by more than this (m; 0 = off)')
+ap.add_argument('--widen', type=float, default=0, help='district standard radius: never above this (m; 0 = off)')
+ap.add_argument('--std-min', type=float, default=90, help='district standard radius: never below this (m)')
+ap.add_argument('--district', type=float, default=2500, help='district standard: median radius of the curves within this (m)')
+ap.add_argument('--uniform', type=float, default=1.4, help='curves are moved to within this factor of the district standard, where the ground allows')
+ap.add_argument('--drop', type=float, default=0, help='also try dropping any PI deflecting less than this (deg), long tangents or not: the line straightens through small zigzags (0 = off)')
+ap.add_argument('--drop-dev', type=float, default=100, help='... and the line may move this far from the trace (m)')
+ap.add_argument('--drop-vdev', type=float, default=4, help='--vdev for --drop (m)')
+ap.add_argument('--min-arc', type=float, default=80, help='widening aims for at least this arc length (m), so small deflections are not sharp kinks')
+ap.add_argument('--widen-vdev', type=float, default=3, help='--vdev for widening (m)')
 ap.add_argument('--dev', type=float, default=40, help='simplify only while the line stays within this of the trace (m)')
 a = ap.parse_args()
 t = json.load(open(a.trace)); Tr0 = np.c_[t['x'], t['z']]
@@ -168,6 +177,13 @@ for rnd in range(50):
             Pn = np.delete(P, k, axis=0)
             if local_dev(Pn, max(k - 1, 0), min(k, len(Pn) - 1), None, a.compound_vdev) <= a.wiggle_dev:
                 P = Pn; simp_w += 1; done = changed = True
+        if not done and 2 <= k <= n - 3 and abs(math.degrees(D[k])) < a.drop:     # (not the end PIs: they hold the end headings)
+            # author 2026-12-08 (N-ml-be41-109950, N-ml-ac26-107000): "little reverse-curve kinks",
+            # "the curve-kink problem is widespread": small bends between long tangents, where the
+            # trace followed every swell of open ground. Straighten through them where the ground allows.
+            Pn = np.delete(P, k, axis=0)
+            if local_dev(Pn, max(k - 1, 0), min(k, len(Pn) - 1), None, a.drop_vdev) <= a.drop_dev:
+                P = Pn; simp_w += 1; done = changed = True
         if not done: k += 1
     if not changed: break
 P, R, D, Tn, Lt, m2, d2 = buildable(P); merged += m2; dropped += d2
@@ -182,16 +198,45 @@ for k in range(1, len(P) - 2):
     room_l = Lt[k - 1] - Tn[k - 1] - Tn[k]; room_r = Lt[k + 1] - Tn[k + 1] - Tn[k + 2]
     f = Lt[k] / (Tn[k] + Tn[k + 1])
     ok_ = lambda R2: local_dev(P, max(k - 1, 1), min(k + 2, len(P) - 2), R2, a.compound_vdev) <= a.dev
-    if f <= a.compound_max and max(R[k], R[k + 1]) * f <= 1.5 * a.rmax and Tn[k] * (f - 1) <= room_l and Tn[k + 1] * (f - 1) <= room_r:
+    if f <= a.compound_max and max(R[k], R[k + 1]) * f <= a.rmax and Tn[k] * (f - 1) <= room_l and Tn[k + 1] * (f - 1) <= room_r:
         R2 = R.copy(); R2[k] *= f; R2[k + 1] *= f
         if ok_(R2): R = R2; comp += 1; continue
     # else open just one of them (the one with room, the smaller radius first)
     for i, room in sorted([(k, room_l), (k + 1, room_r)], key=lambda q: R[q[0]]):
         Rn = (Tn[i] + gap) / math.tan(abs(D[i]) / 2)
-        if gap <= room and Rn <= min(1.5 * a.rmax, a.compound_max * 1.5 * R[i]):
+        if gap <= room and Rn <= min(a.rmax, a.compound_max * 1.5 * R[i]):
             R2 = R.copy(); R2[i] = Rn
             if ok_(R2): R = R2; comp += 1; break
-print(f'simplified: {simp_m} same-hand curves merged, {simp_w} wiggles dropped, {comp} compounded')
+# One standard radius per stretch of line (author, 2026-12-08: "the curves really alternate between
+# very grand and generous, and comically short. Two algos fighting?"; N-ml-be41-109950: "maybe twice
+# as wide ... small for no reason"; "there's basically a max radius beyond which it's silly"). A
+# locating engineer works to a standard curve for the district, set by the ground, and goes
+# tighter only where the ground forces it. The standard is the median radius of the curves within
+# --district m (after merging), clipped to [--std-min, --widen]; each curve is moved toward the
+# band [standard / --uniform, standard * --uniform] (and to at least --min-arc of arc, within the
+# band), as far as the tangents leave room and the ground under the line stays within
+# --widen-vdev of the trace's rail.
+widened = shrunk = 0
+if a.widen > 0:
+    for rnd in range(3):
+        ch = np.r_[0, np.cumsum(Lt)]
+        for k in range(1, len(P) - 1):
+            near_ = (np.abs(ch - ch[k]) <= a.district) & (np.arange(len(P)) > 0) & (np.arange(len(P)) < len(P) - 1)
+            Rs = float(np.clip(np.median(R[near_]), a.std_min, a.widen))
+            lo, hi = Rs / a.uniform, min(a.widen, Rs * a.uniform)
+            Rt = float(np.clip(max(R[k], min(hi, a.min_arc / max(abs(D[k]), 1e-3))), lo, hi))
+            if abs(Rt - R[k]) < 0.1 * R[k]: continue
+            Tn = R * np.tan(np.abs(D) / 2)
+            room = min(Lt[k - 1] - Tn[k - 1], Lt[k] - Tn[k + 1])       # tangent length this curve may use
+            for f in (1.0, 0.8, 0.6, 0.4):
+                Rn = R[k] + (Rt - R[k]) * f
+                if abs(Rn - R[k]) < 0.1 * R[k] or Rn * math.tan(abs(D[k]) / 2) > room: continue
+                R2 = R.copy(); R2[k] = Rn
+                if local_dev(P, max(k - 1, 1), min(k + 1, len(P) - 2), R2, a.widen_vdev) <= a.dev:
+                    if Rn > R[k]: widened += 1
+                    else: shrunk += 1
+                    R = R2; break
+print(f'simplified: {simp_m} same-hand curves merged, {simp_w} wiggles dropped, {comp} compounded, {widened} widened, {shrunk} tightened to the district standard')
 
 line, ov = hand.build(P, R, 5.0)
 i0 = int(np.argmin(np.linalg.norm(line - Tr0[0], axis=1))); i1 = int(np.argmin(np.linalg.norm(line - Tr0[-1], axis=1)))

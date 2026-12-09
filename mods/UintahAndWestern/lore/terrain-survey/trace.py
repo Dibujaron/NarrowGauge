@@ -50,6 +50,8 @@ ap.add_argument('--chan-buffer', type=float, default=45); ap.add_argument('--off
 ap.add_argument('--gres', type=float, default=5); ap.add_argument('--gsmooth', type=float, default=10)
 ap.add_argument('--margin', type=float, default=1500, help='look-ahead grid margin (m) round the leg')
 ap.add_argument('--follow-smooth', type=float, default=40, help='follow legs: the rail rides the ground smoothed by this sigma (m): over bumps, not into them')
+ap.add_argument('--max-turn2', type=float, default=270, help='... nor more than this (deg) over the last 600-900 m (a loop at a wider radius)')
+ap.add_argument('--adverse', type=float, default=0, help='follow legs: cost per metre of rise against the overall fall of the leg (author 2026-12-08, km 80: dropping into a hollow on a long trestle and climbing out; "would have curved uphill a bit instead then back down")')
 ap.add_argument('--knot', type=float, default=40, help='no coming back within this many metres of the line 300 m-3 km back (no loops)')
 ap.add_argument('--max-turn', type=float, default=200, help='most the heading may turn within one 300 m window (deg): horseshoes yes, loops no')
 ap.add_argument('--grade-run', type=float, default=300, help='follow legs: grade penalties apply to the grade averaged over this length (m)')
@@ -106,8 +108,11 @@ def sampler(xa, za, nx_, nz_):
 
 X, Z, H, K = np.array([x0]), np.array([z0]), np.array([math.radians(h0)]), np.array([0.0])
 C = np.array([0.0]); Ev = np.array([e0])
-NCP, CPE = 10, 15                                         # checkpoints: every 15 steps, last 10
+NCP, CPE, CPD = 30, 15, 5                                 # checkpoints: the point 15 steps back, pushed every 5 steps, last 30
+# (every 100 m, 300 m to 3.3 km back: a loop that crosses its own line passes within 50 m of one; at
+# 300 m spacing, the km 31 loop of 2026-12-07 slipped between them)
 CP = np.full((1, NCP, 2), 1e9); HB = np.array([math.radians(h0)])    # HB: heading 300 m back
+HL = np.full((1, 3), math.radians(h0))                    # headings at the last 3 HB resets (600-900 m back)
 GR = np.array([0.0])                                      # follow legs: running average grade
 path = [(X.copy(), Z.copy(), Ev.copy(), np.array([-1]))]        # per step: state + parent
 t0 = time.time()
@@ -131,6 +136,7 @@ for li, (xt, zt, et, ht, mode) in enumerate(legs):
         nmax = n
     else:
         print(f'leg {li+1}: follow {e:.1f} -> {et:.1f} m, straight {d0:.0f} m', flush=True)
+        ldir = 1.0 if et >= e else -1.0
         # Dijkstra cost-to-go to the target cell over an 8-neighbour grid (undirected)
         from scipy.ndimage import gaussian_filter
         GGs = gaussian_filter(GG, a.follow_smooth / gs)     # grade over the long run, not every bump
@@ -164,6 +170,7 @@ for li, (xt, zt, et, ht, mode) in enumerate(legs):
             nE = np.clip(gf, ep - a.gmax * s, ep + a.gmax * s)          # rail: on the smoothed ground where the grade allows
             al = min(1.0, s / a.grade_run); nGR = GR[par] + al * ((nE - ep) / s - GR[par])   # grade averaged over ~--grade-run m
             vert = gpen(np.abs(nGR)) * s + earth(nE - gf) * s
+            if a.adverse: vert = vert + a.adverse * np.maximum(0, -ldir * (nE - ep))   # climbing against the leg's fall (or falling on a climb)
         else:
             nGR = np.zeros(len(nX)); nE = np.full(len(nX), e + g * s * (i + 1)); vert = 0
         dk = np.abs(nK - K[par])
@@ -171,7 +178,7 @@ for li, (xt, zt, et, ht, mode) in enumerate(legs):
               + a.curv * np.degrees(np.abs(nK)) + a.jerk * np.degrees(dk))
         cp = CP[par]                                            # (cand, NCP, 2)
         dmin = np.sqrt(np.min((cp[:, :, 0] - nX[:, None]) ** 2 + (cp[:, :, 1] - nZ[:, None]) ** 2, axis=1))
-        nC = nC + 1e5 * (dmin < a.knot) + 1e5 * (np.abs(nH - HB[par]) > np.radians(a.max_turn))
+        nC = nC + 1e5 * (dmin < a.knot) + 1e5 * (np.abs(nH - HB[par]) > np.radians(a.max_turn)) + 1e5 * (np.abs(nH - HL[par, 0]) > np.radians(a.max_turn2))
         dist = np.hypot(xt - nX, zt - nZ)
         if not follow:
             rem = (n - i - 1) * s
@@ -190,15 +197,16 @@ for li, (xt, zt, et, ht, mode) in enumerate(legs):
         rank = nC[o] + ahead(i + 1, nX[o], nZ[o])
         o = o[np.argsort(rank)][:a.beam]
         X, Z, H, K, C, Ev = nX[o], nZ[o], nH[o], nK[o], nC[o], nE[o]
-        CP = cp[o]; HB = HB[par[o]]; GR = nGR[o]
+        CP = cp[o]; HB = HB[par[o]]; HL = HL[par[o]]; GR = nGR[o]
         step_no = len(path)
-        if step_no % CPE == 0:                                  # push the point 300 m back (15 steps)
-            back = path[-CPE + 1] if len(path) >= CPE else None
+        if step_no % CPD == 0 and len(path) >= CPE:             # push the point 300 m back (15 steps)
             # position of each new state's ancestor 15 steps back: walk parents
             j_ = par[o].copy(); k_ = len(path) - 1
             for _ in range(CPE - 1): j_ = path[k_][3][j_]; k_ -= 1
             anc = np.c_[path[k_][0][j_], path[k_][1][j_]]
             CP = np.concatenate([CP[:, 1:], anc[:, None, :]], axis=1)
+        if step_no % CPE == 0:
+            HL = np.concatenate([HL[:, 1:], HB[:, None]], axis=1)
             HB = H.copy()                                     # next window measures turning from here
         path.append((X.copy(), Z.copy(), Ev.copy(), par[o].copy()))
         tb = term[o]; j = int(np.argmin(tb))
@@ -214,7 +222,7 @@ for li, (xt, zt, et, ht, mode) in enumerate(legs):
     hd = math.atan2(Zp[j] - path[ps - 1][1][Pp[j]], Xp[j] - path[ps - 1][0][Pp[j]])
     path[ps] = (Xp[[j]], Zp[[j]], Ep[[j]], Pp[[j]])
     X, Z, H, K, C = Xp[[j]], Zp[[j]], np.array([hd]), np.array([0.0]), np.array([0.0])
-    CP = np.full((1, NCP, 2), 1e9); HB = np.array([hd]); GR = np.array([0.0])          # (loops across leg joins are not checked)
+    CP = np.full((1, NCP, 2), 1e9); HB = np.array([hd]); HL = np.full((1, 3), hd); GR = np.array([0.0])          # (loops across leg joins are not checked)
     Ev = np.array([et if not follow else Ep[j]])
 
 # backtrack

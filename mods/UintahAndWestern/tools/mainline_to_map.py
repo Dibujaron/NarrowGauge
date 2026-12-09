@@ -38,16 +38,19 @@ import numpy as np
 ap = argparse.ArgumentParser()
 ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..'))
 ap.add_argument('--step', type=float, default=50, help='node spacing (m)')
-ap.add_argument('--trestle', type=float, default=10, help='fill height (m) above which a segment is a bridge')
-ap.add_argument('--toe-max', type=float, default=25, help='trestle where the fill toe would land more than this far from the centre line (steep sidehill)')
+ap.add_argument('--trestle', type=float, default=16, help='fill height (m) above which a segment is a bridge')
+ap.add_argument('--toe-max', type=float, default=40, help='trestle where the fill toe would land more than this far from the centre line (steep sidehill)')
 ap.add_argument('--fill-slope', type=float, default=1 / 1.25, help='as roadbed.py: fill side slope (rise per metre)')
-ap.add_argument('--trestle-end', type=float, default=4, help='then extend each bridge until its end node is within this of the ground (m)')
+ap.add_argument('--trestle-end', type=float, default=8, help='then extend each bridge until its end node is within this of the ground (m)')
 ap.add_argument('--km', type=float, nargs=2, default=(0, 1e9), help='only this stretch (km from Wellington)')
 ap.add_argument('--lift', type=float, default=0.6, help='roadbed: raise the rail this far above the surveyed grade line (m)')
 ap.add_argument('--bridge-tol', type=float, nargs=2, default=(1.0, 0.25), help='max horizontal, vertical miss (m) of a merged bridge segment')
-ap.add_argument('--wash', type=float, default=2.0, help='trestle over washes: a dip in the ground at least this far below the rail (0 = off)')
+ap.add_argument('--wash', type=float, default=8.0, help='trestle over washes: a dip in the ground at least this far below the rail (0 = off)')
 ap.add_argument('--wash-bank', type=float, default=40, help='the ground must rise 1.5 m within this many metres on both sides')
-ap.add_argument('--tunnel', type=float, default=18, help='tunnel (segment flag 8) where the ground is at least this far above the rail; portals where it is half that (0 = off)')
+ap.add_argument('--tunnel', type=float, default=18, help='tunnel (segment flag 8) where the ground is at least this far above the rail; portals where it is --portal of that (0 = off)')
+ap.add_argument('--portal', type=float, default=1 / 3, help='portals where the cover is this fraction of --tunnel (was 1/2: bores too short, author 2026-12-08)')
+ap.add_argument('--tunnel-min', type=float, default=45, help='shorter bores become cuts (m)')
+ap.add_argument('--tunnel-gap', type=float, default=60, help='tunnels closer than this (m) become one')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -135,14 +138,15 @@ if a.tunnel > 0:
     C5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else -1e9 for i in range(len(q5))]) - np.interp(q5, q, E)
     i = 0
     while i < len(q5):
-        if C5[i] <= a.tunnel / 2: i += 1; continue
+        if C5[i] <= a.tunnel * a.portal: i += 1; continue
         j = i
-        while j < len(q5) and C5[j] > a.tunnel / 2: j += 1
+        while j < len(q5) and C5[j] > a.tunnel * a.portal: j += 1
         if C5[i:j].max() >= a.tunnel:
             qa, qb = q5[i] - 2.5, q5[j - 1] + 2.5
-            if qb - qa < 20: qa, qb = (qa + qb) / 2 - 10, (qa + qb) / 2 + 10
+            if qb - qa < a.tunnel_min: i = j; continue      # a thin fin: notch it with a cut (a 20 m bore read as broken, author 2026-12-08)
             if any(qa < sb + 15 and qb > sa - 15 for sa, sb in spans): i = j; continue    # not over a wash
-            tspans.append([qa, qb])
+            if tspans and qa - tspans[-1][1] < a.tunnel_gap: tspans[-1][1] = qb   # one bore, not two with a slot between
+            else: tspans.append([qa, qb])
         i = j
 # Re-space the nodes: every --step m, plus a node at each end of a wash trestle or tunnel
 # (none inside it, none within 15 m of its ends).

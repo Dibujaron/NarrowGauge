@@ -36,8 +36,10 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
 ap.add_argument('--below', type=float, default=0.5)
-ap.add_argument('--cut-half', type=float, default=3.0, help='half the cut floor (m): 6 m for 3 ft track and ditches (was 4; author: too wide for NG)')
-ap.add_argument('--cut-slope', type=float, default=2.0)
+ap.add_argument('--cut-half', type=float, default=2.5, help='half the cut floor (m): 5 m for 3 ft track and ditches (was 4, then 3; author: too wide for NG)')
+ap.add_argument('--cut-slope', type=float, default=2.0, help='rock cut face (rise per metre)')
+ap.add_argument('--earth', type=float, default=2.0, help='the top this many metres of a cut is earth, at --earth-slope; rock below (author 2026-12-08: steep sides "should be rocky, not sandy, but they probably should not be that steep")')
+ap.add_argument('--earth-slope', type=float, default=1.0, help='earth cut face (rise per metre)')
 ap.add_argument('--fill-half', type=float, default=2.5)
 ap.add_argument('--fill-slope', type=float, default=1 / 1.25, help='rise per metre: 1.25:1 rock fill from the cuts (was 1.5:1)')
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
@@ -77,13 +79,18 @@ for (tx, ty) in sorted(tiles):
         # cell, and sampled once per vertex it rendered as a sawtooth wherever the line ran at a
         # slant to the grid (author, 2026-12-07). The surface is a function of position only, so
         # tiles still meet exactly at their shared edges.
-        g = H[near]; xs, zs = X.ravel()[near], Z.ravel()[near]; acc = np.zeros(near.sum())
+        g = H[near]; xs, zs = X.ravel()[near], Z.ravel()[near]; acc = np.zeros(near.sum()); rock_acc = np.zeros(near.sum())
         offs = [(-a.aa * c, -a.aa * c), (0, -a.aa * c), (a.aa * c, -a.aa * c), (-a.aa * c, 0), (0, 0), (a.aa * c, 0),
                 (-a.aa * c, a.aa * c), (0, a.aa * c), (a.aa * c, a.aa * c)]
         for ox, oz in offs:
             dd, ii = tree.query(np.c_[xs + ox, zs + oz])
             tn = R[ii, 3] > 1.5                                    # tunnel: no cut over it
-            cut = np.where(tn, np.inf, R[ii, 2] - a.below + np.maximum(0, dd - a.cut_half) * a.cut_slope)
+            base = R[ii, 2] - a.below; w = np.maximum(0, dd - a.cut_half); top = g - a.earth   # rock surface below the earth
+            w0 = np.maximum(0, top - base) / a.cut_slope                                          # where the rock face meets it
+            cut = np.where(top <= base, base + w * a.earth_slope,
+                           np.where(w <= w0, base + w * a.cut_slope, top + (w - w0) * a.earth_slope))
+            rock_acc += (w <= w0) & (top > base) & (base + w * a.cut_slope < g - 0.3)
+            cut = np.where(tn, np.inf, cut)
             # Fill from the nearest track that is not trestle: at a trestle's end the embankment
             # slopes down under the first bents at the fill slope, as end-dumped fill does,
             # instead of stopping in a vertical wall (author, 2026-12-07).
@@ -91,14 +98,16 @@ for (tx, ty) in sorted(tiles):
             fill = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.fill_slope
             acc += np.maximum(np.minimum(g, cut), fill)
         H[near] = acc / len(offs)
-    H = H.reshape(n, n); delta = H - H0
+    rock = np.zeros(n * n, bool)
+    if near.any(): rock[near] = rock_acc / len(offs) > 0.5
+    H = H.reshape(n, n); delta = H - H0; rock = rock.reshape(n, n)
     # Copy land cover from the pre-carve tile, marking moved ground as Dirt.
     sb = open(src, 'rb').read(); i, _ = chunks(sb)[b'RBIO']; bw, bh = struct.unpack('<II', sb[i+12:i+20])
     bio = np.frombuffer(sb[i+20:i+20+bw*bh], 'u1').reshape(bh, bw).copy()
     rows = np.minimum(((np.arange(bh) + .5) * (n - 1) / bh).round().astype(int), n - 1)
     cols = np.minimum(((np.arange(bw) + .5) * (n - 1) / bw).round().astype(int), n - 1)
     moved = np.abs(delta[np.ix_(rows, cols)]) > a.dirt_over
-    bio[moved & (bio != 10)] = 22
+    bio[moved & (bio != 10) & ~rock[np.ix_(rows, cols)]] = 22       # rock cut faces keep their own cover (not Dirt)
     dst = os.path.join(terrain, name)
     if np.abs(delta).max() == 0 and not moved.any():
         shutil.copy2(src, dst)                 # restore untouched tiles (the line may have moved off them)
