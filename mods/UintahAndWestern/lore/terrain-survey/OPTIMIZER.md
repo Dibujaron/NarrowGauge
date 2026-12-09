@@ -49,6 +49,8 @@ standard radius (curves within x1.4 of the median of their neighbours within 2.5
 ground forces it), minimum curve length ~80 m of arc, minimum tangent between reverse curves
 (~30-50 m), no loops (no self-approach within 50 m beyond 600 m back), no switchbacks.
 
+**Reverse curves:** still the most common complaint after this evening's refit (author, 2026-12-08, `N-ml-cc01-016750`: "reverse curves are still there ... bends backwards"). There, km 16.7-17.0: left 21 deg at R 219, 140 m of tangent, right 30 deg at R 152. Small-deflection S-bends with a short tangent between read as a wiggle. Price a reverse pair by its tangent and deflections (or require a long tangent between reverse curves, ~200 m+, unless both deflections are large), so the optimizer straightens through them or shifts them into one bend.
+
 **3. Grade line by DP:** for a window of stations, rail heights on a 0.5 m lattice, grade and
 grade-change limits, cost = the per-station table above (precomputed per station over the
 lattice, vectorised over offsets x heights). Ends pinned to the neighbouring rail and grade. Fast
