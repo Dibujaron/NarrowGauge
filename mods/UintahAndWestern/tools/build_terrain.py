@@ -1,0 +1,92 @@
+"""Build the pre-carve terrain set from its sources, the whole map at once.
+
+Every pass reads its own source, so the build is reproducible: run it after any fetch instead of
+patching new tiles in (author, 2026-12-09: "converting to map format doesn't take long").
+
+Sources:
+  PRISTINE (C:/Users/dibuj/dev/uw-terrain-pristine): every fetched corridor tile, exactly as
+    fetched. New fetches go here first (this script copies in any live tile it hasn't got,
+    except the Myton block).
+  The original 11 x 11 Myton block (x, y in -5..5): smoothed and greened by hand early on
+    (smooth.py, green.py, 2026-12-06), so its tiles as they stand in the current pre-carve set
+    are its source. Never greened again here.
+
+Passes, into a fresh OUT directory:
+  1. copy the pristine tiles and the Myton block, and Terrain.json (the live manifest);
+  2. seam.py: blend corridor tiles that touch the block into it;
+  3. desertify.py --riparian 4: land cover toward high-desert scrub (seeded by tile name);
+  4. green.py: shrubs into the draws and onto north slopes, for the fetched tiles only;
+  5. Terrain.json min/max from the tiles' heights.
+Then the old pre-carve set is kept as PRECARVE-old-<date> and OUT becomes PRECARVE. Afterwards run
+tools/mainline_to_map.py and tools/roadbed.py (it carves the live tiles from PRECARVE and
+restores every other tile from it), and delete the optimizer's ground cache
+(C:/Users/dibuj/dev/uw-ground-2m5) so it is rebuilt from the new set.
+
+usage: python tools/build_terrain.py [--pristine DIR] [--precarve DIR] [--dry]
+"""
+import argparse, datetime, glob, json, os, shutil, struct, subprocess, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from smooth import read_heights, chunks
+
+ROOT = os.path.join(HERE, '..'); LIVE = os.path.join(ROOT, 'Terrain')
+ap = argparse.ArgumentParser()
+ap.add_argument('--pristine', default='C:/Users/dibuj/dev/uw-terrain-pristine')
+ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+ap.add_argument('--block', type=int, default=5)
+ap.add_argument('--dry', action='store_true', help='build OUT but do not swap it in')
+a = ap.parse_args()
+
+def xy(f):
+    _, sx, sy = os.path.basename(f)[:-5].split('_'); return int(sx), int(sy)
+in_block = lambda t: abs(t[0]) <= a.block and abs(t[1]) <= a.block
+
+# 0. new fetches into the pristine set (the live copy is as fetched until a build has run on it)
+pr = {os.path.basename(f) for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff'))}
+new = [f for f in glob.glob(os.path.join(LIVE, 'tile_*.riff')) if os.path.basename(f) not in pr and not in_block(xy(f))]
+for f in new:
+    if os.path.exists(os.path.join(a.precarve, os.path.basename(f))):
+        sys.exit(f'{os.path.basename(f)} is in the pre-carve set but not the pristine one: its fetched copy is lost; fetch it again')
+    shutil.copy2(f, a.pristine)
+print(f'{len(new)} new tiles copied into {a.pristine}')
+
+# 1. fresh OUT
+out = a.precarve.rstrip('/\\') + '-build'
+if os.path.isdir(out): shutil.rmtree(out)
+os.makedirs(out)
+for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')): shutil.copy2(f, out)
+block = [f for f in glob.glob(os.path.join(a.precarve, 'tile_*.riff')) if in_block(xy(f))]
+for f in block: shutil.copy2(f, out)
+shutil.copy2(os.path.join(LIVE, 'Terrain.json'), out)
+print(f'{len(glob.glob(os.path.join(out, "tile_*.riff")))} tiles in {out} ({len(block)} from the Myton block)')
+
+run = lambda *cmd: subprocess.run([sys.executable, *cmd], check=True)
+# 2-3. seam, desertify (both read the pristine set)
+run(os.path.join(HERE, 'seam.py'), a.pristine, out)
+run(os.path.join(HERE, 'desertify.py'), a.pristine, out, '--riparian', '4')
+# 4. green the fetched tiles: snapshot their land cover as desertify left it, then green.py
+base = out + '-landcover'
+if os.path.isdir(base): shutil.rmtree(base)
+os.makedirs(base)
+for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
+    b = open(os.path.join(out, os.path.basename(f)), 'rb').read()
+    if b'RBIO' not in chunks(b): continue
+    i, n = chunks(b)[b'RBIO']
+    open(os.path.join(base, os.path.basename(f)[:-5] + '.rbio'), 'wb').write(b[i:i + 8 + n])
+run(os.path.join(HERE, 'green.py'), '--tiles', out, '--base', base)
+shutil.rmtree(base)
+# 5. manifest min/max from the heights
+mp = os.path.join(out, 'Terrain.json'); man = json.load(open(mp)); ent = {(t['x'], t['y']): t for t in man['tiles']}
+for f in glob.glob(os.path.join(out, 'tile_*.riff')):
+    t = xy(f)
+    if t in ent:
+        H = read_heights(f); ent[t]['min'], ent[t]['max'] = int(np.floor(H.min())), int(np.ceil(H.max()))
+json.dump(man, open(mp, 'w'), separators=(',', ':'))
+open(os.path.join(out, 'README.txt'), 'w').write(
+    'U&W terrain tiles before tools/roadbed.py carved the main line: built by tools/build_terrain.py '
+    'from the pristine set (seam, desertify --riparian 4, green) and the Myton block. roadbed.py reads from here.\n')
+if a.dry: print('built', out, '(not swapped in: --dry)'); sys.exit()
+old = a.precarve.rstrip('/\\') + '-old-' + datetime.date.today().isoformat()
+if os.path.isdir(old): shutil.rmtree(old)
+os.rename(a.precarve, old); os.rename(out, a.precarve)
+print(f'pre-carve set rebuilt: {a.precarve} (previous kept as {old})')

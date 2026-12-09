@@ -23,7 +23,7 @@ usage: python tools/desertify.py PRISTINE_DIR Terrain [--riparian 4 --riparian-w
 Only the tiles in PRISTINE_DIR are rewritten. Pristine copy of the corridor tiles:
 C:/Users/dibuj/dev/uw-terrain-pristine (outside the repo).
 """
-import argparse, glob, os, struct
+import argparse, glob, os, struct, zlib
 import numpy as np
 
 WATER, BARE, DIRT, GRASS, SHRUB, TREES, WETLAND = 10, 20, 22, 30, 40, 50, 60
@@ -91,7 +91,9 @@ if __name__ == '__main__':
             rel = H - ndimage.minimum_filter(H, size=max(3, int(a.riparian_window / 500 * n)), mode='nearest')
             rows = (np.arange(h) + .5) / h * (n - 1); cols = (np.arange(w) + .5) / w * (n - 1)
             valley = rel[np.ix_(rows.round().astype(int), cols.round().astype(int))] <= a.riparian
-        new = remap(bio, np.random.default_rng(k), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees, valley)
+        # seeded by the tile's name, not its place in the list: a tile comes out the same however
+        # many others were fetched (2026-12-09: the index seed reshuffled every tile on a new fetch)
+        new = remap(bio, np.random.default_rng(zlib.crc32(os.path.basename(p).encode())), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees, valley)
         dst[doff:doff+w*h] = new.tobytes()
         tmp = dst_path + '.tmp'
         open(tmp, 'wb').write(dst)

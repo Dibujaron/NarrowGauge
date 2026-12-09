@@ -80,7 +80,9 @@ for f in files:
     moist = np.clip(hol[s, s] / a.hollow, 0, 1) + a.north * np.clip(north[s, s], 0, 1)
     moist = np.clip(moist, 0, 1)
     treezone = (big[s, s] > a.trees) & (hol[s, s] > 0.5 * a.hollow)
-    rb = open(os.path.join(a.base, stem + '.rbio'), 'rb').read(); w, hh = struct.unpack('<II', rb[12:20])
+    bp = os.path.join(a.base, stem + '.rbio')
+    if not os.path.exists(bp): continue          # no snapshot: not greened here (the Myton block, already greened; build_terrain.py)
+    rb = open(bp, 'rb').read(); w, hh = struct.unpack('<II', rb[12:20])
     bio = np.frombuffer(rb[20:20 + w * hh], 'u1').reshape(hh, w).copy()
     if (w, hh) != (n, n):
         moist = ndimage.zoom(moist, (hh / n, w / n), order=1); treezone = ndimage.zoom(treezone.astype(float), (hh / n, w / n), order=0) > 0.5

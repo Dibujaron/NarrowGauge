@@ -61,7 +61,7 @@ What the engineer pays for (`cost.py`, `PRICE`):
   **The 10% rule** (author, 2026-12-09): take helper districts only if they save more than 10% of
   the line's cost; otherwise the line holds 3% throughout, with no helpers.
   **Result (main line, 2026-12-09):** plain 3% 14.9 M (global-route seed; F-r4 seed 15.6 M); 3% with
-  helper districts 11.6-12.0 M: 19-21% less, so helpers. The DP put two, both eastbound: Soldier
+  helper districts 10.1 M (`reloc/opth3`, after the window-mode fix below): ~30% less, so helpers. The DP put two, both eastbound: Soldier
   Creek and Gate Canyon, foot to summit; none on the ore's side. 4% everywhere was 8.8 M to build
   but needs ~2.1 trains a day more (~2.1 M capitalised): ~10.9 M, close to the helper line but
   4% on every climb both ways, ore included. History: the D&RG's mountain lines (Cumbres, Marshall,
@@ -133,6 +133,15 @@ reloc/opt1.json` -> `mainline.py` -> `tools/mainline_to_map.py` (structures from
   whole line's real cost: keeps the best line and goes to the next step after 8 rounds without a
   0.1% gain (claimed gains don't always come true and the cost wandered +-3% for 100+ rounds at
   100 m). Output carries `helper` per station.
+- **Window-mode bug (fixed):** each move's window solved its grade line starting outside any
+  helper district, so a window starting partway up a district paid its entry again, and a trial
+  that dodged the district inside the window claimed up to 410,000 the whole line never saw (a
+  run stuck at its starting line, claimed 745,000 vs realized -225,000). The helper mode is now
+  pinned at both window ends to the whole line's (`grade_line(..., modes=)`). Claims then mostly
+  come true; 10.94 -> 10.11 M.
+- The first helper line hugged the edge of the fetched ground (11 km within 250 m of unfetched
+  tiles: the offmap price was a wall). After fetching 115 tiles round it, `reloc/opth3` is nowhere
+  within 250 m of the edge. Check this after every run that moves the corridor.
 - `wellington.py`: compares lines summit by summit with the working cost of each ruling grade
   (more trains vs helpers). Written before helper districts were in the DP. Still useful for
   4%-everywhere against the helper line.

@@ -62,10 +62,10 @@ def _init():
     global _G, _W, _WF
     _G = cost.Ground(); _W = cost.Water(); _WF = cost.Washes(_G)
 
-def window_cost(lay, a, b, e_a, e_b, lam_fn, i0, i1, want=False, anchors=(None, None)):
+def window_cost(lay, a, b, e_a, e_b, lam_fn, i0, i1, want=False, anchors=(None, None), modes=(-1, -1)):
     st = cost.stations(_G, _W, lay, a, b, DS, _WF, anchors)
     lam = lam_fn(st['s'])
-    r = cost.grade_line(st, e_a, e_b, lam, want)
+    r = cost.grade_line(st, e_a, e_b, lam, want, modes)
     tot, prof = (r if want else (r, None))
     c = tot + st['plan'] + cost.curve_cost(lay, max(i0, 1), min(i1, lay.n - 2))
     return (c, st, prof) if want else c
@@ -88,7 +88,7 @@ def apply_move(P, R, mv):
 
 def price_move(args):
     """Cost change of one move: (delta, a, b_old, b_new) or (inf, ...)."""
-    (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s), mv = args
+    (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s, h_s, h_m), mv = args
     i0, i1, newP, newR = mv; m = len(newR)
     P2, R2 = apply_move(P, R, mv)
     fr2 = np.r_[fr[:i0], np.zeros(m, bool), fr[i1 + 1:]]
@@ -109,8 +109,13 @@ def price_move(args):
     e_a = np.interp(wa, rail_s, rail); e_b = np.interp(wb_o, rail_s, rail)
     lam_o = lambda s: np.interp(s, lam_s, lam)
     lam_n = lambda s: np.interp(np.where(s > b_new, s - (b_new - b_old), s), lam_s, lam)
-    c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(a, b_old))
-    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(a, b_new))
+    # helper mode at the window's ends pinned to the whole line's there (2026-12-09: a window starting
+    # inside a district paid its entry again, and a trial that dodged it inside the window claimed
+    # a gain the whole line never saw)
+    md = lambda s: int(h_m[min(len(h_m) - 1, int(np.searchsorted(h_s, s)))])
+    modes = (md(wa), md(wb_o))
+    c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(a, b_old), modes=modes)
+    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(a, b_new), modes=modes)
     if not math.isfinite(c_new) or not math.isfinite(c_old): return (math.inf, mv, R2)
     return (c_new - c_old, mv, R2, wa, wb_o, wb_n)
 
@@ -290,7 +295,7 @@ def main():
         print(f'round {rnd}: step {steps[si]:.0f} m, {len(L.P)} PIs, {(L.s1 - L.s0) / 1e3:.2f} km, cost {sum(v for k, v in tc.items() if not k.startswith("n_")):,.0f} '
               + ' '.join(f'{k} {v:,.0f}' for k, v in tc.items()) + f'; cut {sum(cut_b) / 1e3:,.0f}k fill {sum(fil_b) / 1e3:,.0f}k m3 ({time.time() - t0:.0f} s)', flush=True)
         pts_s = np.arange(L.s0, L.s1, 10.0); px, pz, _, _ = L.lay.at(pts_s); pts = np.c_[px, pz]
-        ctx = (L.P, L.R, L.frozen, L.s0, L.s1, L.end_pt, rail_s, rail, lam_s, lam, pts, pts_s)
+        ctx = (L.P, L.R, L.frozen, L.s0, L.s1, L.end_pt, rail_s, rail, lam_s, lam, pts, pts_s, g, regrade.helper)
         cands = candidates(L, steps[si])
         jobs = [(ctx, mv) for _, mv in cands]
         csz = max(1, len(jobs) // (a.workers * 6))

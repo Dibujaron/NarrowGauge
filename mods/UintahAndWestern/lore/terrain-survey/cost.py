@@ -400,13 +400,15 @@ NB = int(round((HL[-1] - HL[0]) / BIN))     # bins per station: its band of HL a
 import numba as nb
 
 @nb.njit(cache=True)
-def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp):
+def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp, m_a, m_b):
     """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
     g0[i] + HL[0] snapped to the global lattice. State s = 3 * structure + helper mode: structure
     0 ground, 1 trestle, 2 tunnel; mode 0 none, 1 helper district climbing up-chainage, 2 climbing
     down-chainage. Grade over the ruling grade rul_t pays rul_c per m, except climbing in the
     direction of the district it lies in. hp: entering a district climbing up, climbing down;
-    per m in a district climbing up, climbing down.
+    per m in a district climbing up, climbing down. m_a, m_b: helper mode pinned at the first and
+    last station (a window inside the line: the whole line's mode there, entered free), or -1 (free;
+    entering pays).
     pr: earth, rock, place, trestle, trestle_h, bridge, trestle_max, tunnel, portals, cover, rise."""
     n = len(g0); INF = 1e18; H0 = -50.0; nb_ = int(round(95.0 / 0.1)) + 1
     lo = np.empty(n, np.int64)
@@ -449,8 +451,12 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
                 if off <= PIN * 0.1 + 1e-9:
                     pin = PIN_PRICE * off
                     nxt[0, jl] = def_cost[0] + pin; nxt[3, jl] = def_cost[1] + pr[5] + pin; nxt[6, jl] = def_cost[2] + pr[8] + pin
-                    for m_ in range(1, 3):
-                        nxt[m_, jl] = nxt[0, jl] + hp[m_ - 1]; nxt[3 + m_, jl] = nxt[3, jl] + hp[m_ - 1]; nxt[6 + m_, jl] = nxt[6, jl] + hp[m_ - 1]
+                    if m_a > 0:                       # a window starting inside a district: already in it, no entry
+                        for st_ in range(3):
+                            nxt[st_ * 3 + m_a, jl] = nxt[st_ * 3, jl]; nxt[st_ * 3, jl] = INF
+                    elif m_a < 0:
+                        for m_ in range(1, 3):
+                            nxt[m_, jl] = nxt[0, jl] + hp[m_ - 1]; nxt[3 + m_, jl] = nxt[3, jl] + hp[m_ - 1]; nxt[6 + m_, jl] = nxt[6, jl] + hp[m_ - 1]
                 continue
             ww = w[i - 1]; d = ds[i - 1]
             for s_ in range(9): best[s_] = INF
@@ -490,6 +496,7 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
         e = (lo[n - 1] + jl) * 0.1; off = abs(e - e_b)
         if off > PIN * 0.1 + 1e-9: continue
         for s_ in range(9):
+            if m_b >= 0 and s_ % 3 != m_b: continue
             v = cur[s_, jl] + PIN_PRICE * off
             if v < tot: tot = v; sb = s_; jb = jl
     prof = np.empty(n); state = np.empty(n, np.int64)
@@ -502,7 +509,7 @@ def _dp(g0, ce, cr, fl, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, r
         jl = lo[i] + jl - dd - lo[i - 1]; s_ = sp
     return tot, prof, state
 
-def grade_line(st, e_a, e_b, lam, want=False):
+def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1)):
     """Best grade line for stations st (from stations()), rail pinned near e_a and e_b at the
     ends, mass-haul shadow price lam per station. Returns the cost, and if want the profile:
     rail, state (0 ground, 1 trestle, 2 tunnel), helper (0 none, 1 district climbing
@@ -514,7 +521,7 @@ def grade_line(st, e_a, e_b, lam, want=False):
     hp = np.array(helper_prices())
     tot, prof, s9 = _dp(st['g0'], st['cut_e'], st['cut_r'], st['fill'], np.asarray(lam, float), st['wt'],
                         st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
-                        float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'])
+                        float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]))
     if tot >= 1e17: return (math.inf, None) if want else math.inf
     if not want: return tot
     state, helper = s9 // 3, s9 % 3
