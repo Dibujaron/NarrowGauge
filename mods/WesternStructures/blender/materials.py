@@ -30,6 +30,10 @@ MATERIALS = {
     "wainscot": dict(src="distressed_painted_planks", tint=(0.40, 0.25, 0.15), chroma=0.0, tile=1.6, metal=0.0, wear=0.15, size=512),
     # wood shingles (slate texture, greyed brown)
     "shingle": dict(src="roof_slates_03c", tint=(0.34, 0.29, 0.25), chroma=0.15, tile=2.6, metal=0.0, wear=0.15),
+    # --- platforms ---
+    # grey, foot-worn planks, and darker heavy timbers for the edges
+    "deck": dict(src="weathered_planks", tint=(0.55, 0.52, 0.47), chroma=0.2, tile=3.2, metal=0.0, wear=0.25),
+    "timber": dict(src="weathered_planks", tint=(0.36, 0.31, 0.26), chroma=0.2, tile=2.4, metal=0.0, wear=0.3, size=512),
     "brick": dict(src="red_brick", tint=None, tile=1.5, metal=0.0, wear=0.3, size=512),
     "iron": dict(colour=(0.018, 0.017, 0.016), rough=0.55, metal=0.7, wear=0.0),
 }

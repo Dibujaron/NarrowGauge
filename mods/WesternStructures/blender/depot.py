@@ -383,7 +383,7 @@ def build(o):
 
     # -- roofs
     rw = gable_roof(b, hw, Ew, P, yW - 0.4, yC0 + 0.1, oh_side=0.0, fascia=False)
-    gable_end(b, yW, -1, hw, Ew, rw, window=(-0.5, 0.5, Ew + 0.6, Ew + 1.6))
+    gable_end(b, yW, -1, hw, Ew, rw)
     bargeboards(b, yW - 0.42, hw, Ew, rw, oh=0.0)
     gable_roof(b, hw, Ew, P, yC1 - 0.1, yE + 0.4, oh_side=0.0, fascia=False)
     gable_end(b, yE, 1, hw, Ew, rw)
@@ -395,7 +395,7 @@ def build(o):
     gable_roof(b, hw, Ec, P, yx0, yx1, oh_side=-0.17, fascia=False)
     gable_roof(b, hw, Ec, P, yx1, yC1 + 0.4, oh_side=0.4)
     for y, s in ((yC0, -1), (yC1, 1)):
-        gable_end(b, y, s, hw, Ec, rc, window=(-0.4, 0.4, Ec + 0.5, Ec + 1.5))
+        gable_end(b, y, s, hw, Ec, rc)
         bargeboards(b, y + s * 0.42, hw, Ec, rc)
     # ridge cresting on the centre block
     n = int((o.centre + 0.4) / 0.35)
@@ -523,4 +523,5 @@ def main():
         kit.preview(o.render, **view)
 
 
-main()
+if __name__ == "__main__":
+    main()

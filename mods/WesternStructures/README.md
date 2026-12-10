@@ -8,6 +8,7 @@
 | `blender/materials.py` | Materials: source texture, tint, tile, metallic, wear, texture size |
 | `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others |
 | `blender/depot.py` | Victorian union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each side, waiting wing, clock tower and porch on the street end. `--view platform\|street\|air` or `--cam=tx,ty,tz,dist,az,el` for previews |
+| `blender/station_platform.py` | Timber platform segment: plank deck, heavy nosing and fascia on both track edges. `--width`, `--length` (not `platform.py`: that name shadows Python's own module) |
 | `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
 | `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
 | `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |
@@ -36,5 +37,5 @@ tools/build.sh
 
 - [ ] Enginehouse interior: rafters and trusses (author, 2026-12-09: "if we're gonna productionize this", not urgent)
 - [ ] LODs and colliders (none yet)
-- [ ] Depot: platforms (separate prop), a station name board, see it in game
+- [ ] Depot: a station name board; see it and the platforms in game
 - [ ] Ewing works, smelter stacks / ore trestle / slag, false-front towns: see `lore/buildings.md`

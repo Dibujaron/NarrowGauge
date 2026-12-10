@@ -83,6 +83,88 @@
           }
         }
       }
+    },
+    {
+      "identifier": "dibujaron/ws-platform-island-20",
+      "metadata": {
+        "name": "Timber Island Platform, 20 m",
+        "description": "Plank station platform between two tracks, 15.8 x 20 m, deck 0.3 m up (the union depot's floor). For tracks 19 m apart, as at the union depot (each track 9.5 m from its axis). Segments butt end to end; origin at ground level in the middle.",
+        "tags": [
+          "western",
+          "railway",
+          "platform",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./platform-island-20",
+        "cullingRadius": 30,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              15.8,
+              20.0
+            ],
+            "order": 1,
+            "falloff": 1.0,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-platform-5-20",
+      "metadata": {
+        "name": "Timber Platform, 5 x 20 m",
+        "description": "Plank station platform, 5 x 20 m, deck 0.3 m up, timber edges on both long sides. Segments butt end to end; origin at ground level in the middle.",
+        "tags": [
+          "western",
+          "railway",
+          "platform",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./platform-5-20",
+        "cullingRadius": 30,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              5.0,
+              20.0
+            ],
+            "order": 1,
+            "falloff": 1.0,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                0
+              ]
+            }
+          }
+        }
+      }
     }
   ]
 }

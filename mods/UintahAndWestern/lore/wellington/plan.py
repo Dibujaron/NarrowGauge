@@ -189,10 +189,14 @@ T(ladder_track(BASE, chain(BASE, *P(S_STA0, OFF_MAIN)), chain(BASE, *P(S_STA1, O
 # The station track is straight at full offset only from about s 544 to 681 (its ladders take the rest), so the
 # platforms, the depot and the crossing all go on that straight.
 S_DEP = S_STA1 - 101                                      # middle of the depot body; tower and porch to S_DEP + 23.4
-# Platforms from the depot walls (offset -21 +- 4) to the car sides: Rio Grande siding at -5, station track at -37.
-F('Rio Grande platform', *P(S_DEP - 40, -11.9), BRG, 128, 10.3)
-F('U&W platform', *P(S_DEP - 40, -30.2), BRG, 128, 10.4)
-F('Joint depot (tower and porch on the street end)', *P(S_DEP + 3.6, -21), BRG, 38.5, 8.0)
+# Both trains stand close under the awnings (author, 2026-12-09): each track 9.5 m from the depot's axis, about 3 m
+# outside the awning edges. The 3 ft station track stays at -37, so the depot's axis is at -27.5, and the Rio Grande gets
+# its own depot track off the siding at -18 (the siding itself stays where the real one is). The island between the two
+# tracks is one platform, with the depot standing on it.
+OFF_DEP, OFF_RGD = -27.5, -18.0
+T(ladder_track(SID, 460, 797, OFF_RGD - (-5), R=190, frog=10, name='Rio Grande depot track', kind='sg'))
+F('Island platform (between the Rio Grande depot track and the 3 ft station track)', *P(624, (OFF_RGD + OFF_STA) / 2), BRG, 114, 15.8)
+F('Joint depot (tower and porch on the street end)', *P(S_DEP + 3.6, OFF_DEP), BRG, 38.5, 8.0)
 F('Street crossing (tail and station track)', *P(S_DEP + 33, -40), BRG, 8, 22)
 F('Depot square: west end of Main Street', *P(S_DEP + 40, -66), BRG, 50, 30)
 
