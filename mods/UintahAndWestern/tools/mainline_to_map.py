@@ -94,7 +94,13 @@ if _src and os.path.exists(os.path.join(a.root, 'lore', 'terrain-survey', _src))
         sys.path.insert(0, os.path.join(a.root, 'lore', 'terrain-survey')); from cost import Layout
         _PI = np.array(_f['pi']); _lay = Layout(_PI[:, :2], _PI[:, 2])
         _s0 = float(np.hypot(_f['x'][0] - _PI[0, 0], _f['z'][0] - _PI[0, 1]))
-        _sl = _s0 + K * 1000.0                                     # the optimizer's chainage of each 1 m point
+        # the optimizer's chainage of each 1 m point. Not mainline.json's km: mainline.py re-measures it
+        # and it drifts from the optimizer's (~1 m per 12.5 km, 10 m by km 116), which slid the track
+        # along under its structures: trestles 10 m off their creeks (author, 2026-12-10, km 116.87).
+        from scipy.spatial import cKDTree
+        _Km = np.array(m['km'], float)
+        _Ko = np.array(_f['km'], float)[cKDTree(np.c_[_f['x'], _f['z']]).query(np.c_[m['x'], m['z']])[1]]
+        _sl = _s0 + np.interp(K, _Km, _Ko) * 1000.0
         x, z, _, _ = _lay.at(_sl)
         geo = dict(lay=_lay, s0=_s0, sl=_sl)
         print(f'geometry from {_src}: {_lay.n - 2} PIs, nodes at every curve end')

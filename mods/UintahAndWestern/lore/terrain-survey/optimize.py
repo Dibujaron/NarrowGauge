@@ -275,7 +275,8 @@ def main():
     if a.gmax is not None: os.environ['UW_GMAX'] = str(a.gmax); LIMIT['gmax'] = a.gmax
     if a.tons:
         os.environ['UW_TONS'] = a.tons; cost.WORK['tons_up'], cost.WORK['tons_down'] = (float(v) for v in a.tons.split(','))
-    print('helper district: enter %.0f climbing up, %.0f down; per m %.1f up, %.1f down; ruling grade %.1f%%' % (*cost.helper_prices(), PRICE['ruling'] * 100), flush=True)
+    if min(cost.helper_prices()[:2]) >= 1e11: print('helper districts: none (--helpers none); ruling grade %.1f%%' % (PRICE['ruling'] * 100), flush=True)
+    else: print('helper district prices: enter %.0f climbing up, %.0f down; per m %.1f up, %.1f down; ruling grade %.1f%%' % (*cost.helper_prices(), PRICE['ruling'] * 100), flush=True)
 
     f = json.load(open(a.init)); PI = np.array(f['pi'])
     E0 = np.array([f['x'][0], f['z'][0]]); E1 = np.array([f['x'][-1], f['z'][-1]])
@@ -304,6 +305,11 @@ def main():
     steps = [float(v) for v in a.steps.split(',')]; si = 0
     ex = ProcessPoolExecutor(a.workers, initializer=_init)
     best_tot = math.inf; best_rnd = 0; best_line = None; quiet = set()
+    if a.rounds == 0:                                 # regrade only (after broaden.py): no moves
+        for _ in range(3):
+            g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e
+            lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, 0.4)
+        best_line = (L, rail_s, rail, lam_s, lam)
     for rnd in range(a.rounds):
         if rnd == 0:
             for _ in range(3):

@@ -103,6 +103,11 @@ PRICE = dict(
     # face, e the depth past deep_h): long cuts 15-19 m deep (km 39.15, 52.05) were cheaper than a bridge,
     # a tunnel or a move to the side
     deep_h=8.0, deep_x=1.0, deep_q=8.0,
+    # a high fill: per m of line, fill_deep x (e + e^2 / 8), e the height past fill_deep_h (2026-12-10,
+    # author at km 78.95: "HUGE fill ... defo should be a trestle"; a 22 m fill across a 4.6 km2 wash).
+    # By volume alone a 20 m fill (~680 per m) undercut a 20 m trestle (~1,220); with this it is
+    # ~1,280, while a 10 m fill pays only +12%.
+    fill_deep_h=8.0, fill_deep=20.0,
 )
 # Working the traffic (Wellington): what each train and helper costs, and the line's traffic, for
 # the helper-district prices and for wellington.py. Units as PRICE (1 m3 of earth dug, ~$0.30 in
@@ -539,6 +544,7 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
             cg = a * (pr[0] - lam[i]) + b * (pr[1] - lam[i]) + c * (pr[2] + lam[i]) + (wl[i, k] * (1 - f) + wl[i, k + 1] * f) * pr[16] + (dq[i, k] * (1 - f) + dq[i, k + 1] * f) * pr[17]
             if not (cg == cg): cg = INF            # NaN: no section there
             if op[i] and h > 1.0: cg = INF          # a wash: no bank across it
+            if h > pr[20]: cg += pr[21] * ((h - pr[20]) + (h - pr[20]) ** 2 / 8.0)   # a high fill (see PRICE['fill_deep'])
             if clr[i] > 0: cg += pr[12]             # a creek: bridged with clearance; short of it (on the ground, or a low deck) all but forbidden
             if bed[i] == bed[i] and e < bed[i] + 0.5: cg += pr[12]   # on the ground below a creek's bed beside the line: the cut takes the creek
             cb = pr[3] + pr[4] * h + pr[11] * h * h if (h >= 1.0 and h <= pr[6]) else INF
@@ -625,7 +631,7 @@ def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
     up-chainage, 2 down) and volumes per station."""
     p = PRICE
     pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
-                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h'], p['wall'], p['rock'] * p['deep_x'], LIMIT['over_c'], LIMIT['gmax']])
+                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h'], p['wall'], p['rock'] * p['deep_x'], LIMIT['over_c'], LIMIT['gmax'], p['fill_deep_h'], p['fill_deep']])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     hp = np.array(helper_prices())
     # no helper districts possible here: one mode, not three (a third of the work)
@@ -731,6 +737,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 clear = np.where(wide, np.maximum(clear, cl), clear)
             from scipy.spatial import cKDTree
             near_tr = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=100.0)
+        dw = []                                       # the draws (D8 detections), in order
         for i in range(len(s5)):
             a_ = A5[i]
             if a_ < p['wash_area'] or a_ < A5[max(0, i - 5):i + 6].max(): continue
@@ -744,16 +751,26 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
             rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
             if not (min(lb, rb) - bed >= p['channel_depth']): continue
-            if washes and s5[i] - washes[-1][0] < 30: continue
+            # against the draws found so far and every traced crossing, by distance. (Was washes[-1], with
+            # the creek crossings added first: in a long stretch every draw before its last creek
+            # crossing was dropped, so the whole-line regrade that writes the line filled them all;
+            # 2026-12-10, author at km 99.7 and 85.05: an 8 m fill across a 0.43 km2 draw.)
+            if (dw and s5[i] - dw[-1][0] < 30) or any(abs(s5[i] - c_[0]) < 30 for c_ in xc): continue
+            # the draw's whole width at this drainage (D8 cells hold it over a run of samples) and its bed
+            j0 = i
+            while j0 > 0 and A5[j0 - 1] >= 0.9 * a_: j0 -= 1
+            j1 = i
+            while j1 + 1 < len(A5) and A5[j1 + 1] >= 0.9 * a_: j1 += 1
+            jb = max(0, j0 - 2) + int(np.nanargmin(g5[max(0, j0 - 2):j1 + 3]))
             a_ = max(a_, Ach5[i]) if a_ >= 1.0 else a_        # a creek: its whole basin
             half = 8.0 + 3.0 * math.sqrt(a_)            # 2026-12-10: was 12.5 + (long openings, long low trestles)
             # the same creek again within 150 m: the line runs along its channel, so one opening
             # (one bridge) from the first crossing to this one, not several
-            a0 = s5[i]
-            if washes and a_ >= p['stream_area'] and s5[i] - washes[-1][0] < 150 and abs(washes[-1][1] - a_) < 0.25 * a_:
-                a0 = washes[-1][0]
-            washes.append((s5[i], float(a_)))
-            wide = (s >= a0 - half) & (s <= s5[i] + half); wide[int(np.argmin(np.abs(s - s5[i])))] = True
+            a0 = min(s5[j0], s5[jb])
+            if dw and a_ >= p['stream_area'] and s5[i] - dw[-1][0] < 150 and abs(dw[-1][1] - a_) < 0.25 * a_:
+                a0 = dw[-1][0]
+            dw.append((s5[jb], float(a_))); washes.append((s5[jb], float(a_)))
+            wide = (s >= a0 - half) & (s <= max(s5[j1], s5[jb]) + half); wide[int(np.argmin(np.abs(s - s5[jb])))] = True
             op |= wide
             if a_ >= p['stream_area']:                        # a creek: bridged with clearance across its channel
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])

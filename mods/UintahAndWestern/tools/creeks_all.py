@@ -181,15 +181,45 @@ for p in traces:
     for rr in np.arange(30.0, a.valley_reach + 1, 30.0):
         dep = np.fmax(dep, np.fmin(G(x + rr * nx_, z + rr * nz_), G(x - rr * nx_, z - rr * nz_)) - gb)
     inval = ndimage.median_filter((np.nan_to_num(dep, nan=-1.0) >= a.valley_depth).astype(np.uint8), 7, mode='nearest') > 0
-    lab, nl = ndimage.label(inval)
+    # ...but the water doesn't stop where its banks get low: gaps under 400 m between valley runs are
+    # bridged, and the last run carries on to the trace's end (its confluence) if that is under 500 m
+    # away (2026-12-10, author: creek-099 "randomly the end of a creek", 200 m short of a 142 km2 one
+    # across a flat)
+    Lr = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
+    lab, nl = ndimage.label(inval); rr_ = []
     for k_ in range(1, nl + 1):
         idx_ = np.flatnonzero(lab == k_)
         if len(idx_) < 2: continue
-        j0_, j1_ = idx_[0], idx_[-1] + 1
+        if rr_ and Lr[idx_[0]] - Lr[rr_[-1][1] - 1] < 400: rr_[-1][1] = idx_[-1] + 1
+        else: rr_.append([idx_[0], idx_[-1] + 1])
+    if rr_ and Lr[-1] - Lr[rr_[-1][1] - 1] < 500: rr_[-1][1] = len(x)
+    for j0_, j1_ in rr_:
         if np.hypot(np.diff(x[j0_:j1_]), np.diff(z[j0_:j1_])).sum() < a.min_len: continue
         out.append(np.c_[x, y, z, wd, ar][j0_:j1_])
 
 out.sort(key=lambda q: -q[:, 4].max())
+# Confluences: a tributary's trace stops at the cell where it meets the main one, but smoothing and the
+# drop to low ground leave its end beside the main creek's bank, and the game draws a river's end
+# square: a notch where they met (author, 2026-12-10, creek-046 into creek-039). Carry the end onto
+# the main creek's centreline and half its width past, its water a little below the main's, so the
+# square end lies under the main water.
+from scipy.spatial import cKDTree as _KD
+def _dense(q, step=4.0):
+    L_ = np.r_[0, np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])))]; s_ = np.r_[np.arange(0, L_[-1], step), L_[-1]]
+    return np.c_[[np.interp(s_, L_, q[:, k]) for k in range(4)]].T
+_D = [_dense(q) for q in out]; _own = np.concatenate([np.full(len(v), i) for i, v in enumerate(_D)]); _all = np.concatenate(_D)
+_tree = _KD(_all[:, [0, 2]]); n_join = 0
+for i, q in enumerate(out):
+    e = q[-1]; cand = [j for j in _tree.query_ball_point([e[0], e[2]], 40.0) if _own[j] != i]
+    if not cand: continue
+    j = min(cand, key=lambda j: np.hypot(_all[j, 0] - e[0], _all[j, 2] - e[2])); mx, my, mz, mw = _all[j]
+    if np.hypot(mx - e[0], mz - e[2]) > mw / 2 + 25: continue
+    d_ = np.array([mx - q[-2, 0], mz - q[-2, 2]]); d_ /= max(np.linalg.norm(d_), 1e-6)
+    yw = min(e[1], my - 0.15)
+    tail = np.array([[mx, yw, mz, e[3], e[4]], [mx + d_[0] * mw / 2, yw, mz + d_[1] * mw / 2, e[3], e[4]]])
+    q = np.r_[q[:-1] if np.hypot(mx - e[0], mz - e[2]) < 10 else q, tail]
+    q[:, 1] = np.minimum.accumulate(q[:, 1]); out[i] = q; n_join += 1
+print(f'{n_join} tributaries carried into the creek they join')
 tot = sum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])).sum() for q in out)
 print(f'{len(out)} watercourses over {a.area:g} km2, {tot / 1e3:.1f} km of water')
 for i, q in enumerate(out[:40]):

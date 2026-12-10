@@ -255,6 +255,29 @@ unseen. Rebuilt and polished as **`reloc/n3g`**: 135.94 km, 2.80%, max cut 16.9 
 7 tunnels; 126 creeks / 357 km of water, 19 crossings all on trestles; track continuous end to end.
 After any re-route, re-run `corridor.py` and check "not fetched" is 0 before building the map.
 
+**Flight of n3g (2026-12-10) and the fixes after it** (n3h, n3i, n3j):
+- Structures slid along the track in the map (a trestle beside its creek at km 116.87): the export
+  placed nodes by mainline.json's km, which drifts from the optimizer's chainage (~1 m per 12.5 km).
+  `mainline_to_map.py` now maps through the optimizer's own km.
+- Dry draws on 8-22 m fills (km 99.7, 85.05, 80.45, 78.95, 78.0, 77.0): `stations()` dropped every
+  draw within 30 m *before* `washes[-1]`, which held the stretch's last creek crossing, i.e. all
+  draws before it; the whole-line regrade that writes the line lost most of them. Fixed (draws
+  checked against draws and crossings by distance), and openings centred on the draw's bed.
+- High fills: `PRICE['fill_deep']` past 8 m (a 20 m fill had undercut a 20 m trestle).
+- Ghost fills (km 71.9-72.7): roadbed.py's fill plane passed under a rib beside a cut and came out
+  over a cliff, ending in a vertical face at its 70 m reach. Fills and cuts now must connect to
+  the track; 155k m3 of unconnected fill gone.
+- Single walled stations drawn as fill (`roadbed.py --wall-min 2`).
+- Creeks: tributaries carried into the creek they join; no creek stops within 500 m of its
+  confluence or for gaps under 400 m (creek-099 ended 200 m short across a flat); cottonwood
+  groves (`tools/creek_trees.py`); greener land cover after rain (`build_terrain.py` settings).
+- Tight curves (84 of 277 at 80 m or less, 40 in cuts): **`broaden.py` post-pass**, the author's
+  call ("it shouldn't increase the grade hardly at all ... just do it where curves are tight"):
+  widen each curve under 100 m toward 150 m within its tangent room and 6 m of inward shift, then
+  `optimize.py --rounds 0` regrades. On n3h: median radius 119 -> 139 m, p10 60 -> 69, curves
+  <= 80 m 88 -> 45, cost +0.3%, max grade unchanged. Pricing sharpness in the optimizer instead
+  (rmin 73 m, a per-degree price rising below 150 m) was tried and backed out.
+
 **Experiment, dropped (author, 2026-12-10): growing the line from real track pieces** (`lattice.py`,
 `lattice_plot.py`; the author's "tendrils"). A* over (node, 16 headings, rail height, hand of the
 last curve), pieces tangent + arc meeting the book by construction, priced from cost.py, scored as

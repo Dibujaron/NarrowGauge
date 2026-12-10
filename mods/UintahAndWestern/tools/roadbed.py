@@ -48,6 +48,7 @@ ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
 ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
 ap.add_argument('--earth-fixed', action='store_true', help='--earth and --cut-slope everywhere (the old way), not from the ground slope')
+ap.add_argument('--wall-min', type=int, default=2, help='walled runs shorter than this many stations are drawn as fill')
 ap.add_argument('--wall-gap', type=int, default=4, help='stations (25 m) of fill between two walls on one side that are walled too')
 ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
@@ -95,6 +96,13 @@ if line and os.path.exists(line):
                 wi = np.flatnonzero(Ws & bit)
                 for p_, q_ in zip(wi[:-1], wi[1:]):
                     if 1 < q_ - p_ <= a.wall_gap + 1 and onfill[p_ + 1:q_].all(): Ws[p_ + 1:q_] |= bit
+            # and a wall shorter than --wall-min stations on its own is fill: one walled station between
+            # two fills reads as a glitch (2026-12-10, author at km 84.1: "short wall section between two
+            # fills for no clear reason")
+            for bit in (1, 2):
+                on = np.r_[0, (Ws & bit) > 0, 0].astype(int); st_, en_ = np.flatnonzero(np.diff(on) == 1), np.flatnonzero(np.diff(on) == -1)
+                for p_, q_ in zip(st_, en_):
+                    if q_ - p_ < a.wall_min: Ws[p_:q_] &= ~bit
         print(f'walls from {line}: {np.sum(Ws > 0)} stations')
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
@@ -120,6 +128,26 @@ for (tx, ty) in sorted(tiles):
         g = H[near]; xs, zs = X.ravel()[near], Z.ravel()[near]; acc = np.zeros(near.sum()); rock_acc = np.zeros(near.sum())
         offs = [(-a.aa * c, -a.aa * c), (0, -a.aa * c), (a.aa * c, -a.aa * c), (-a.aa * c, 0), (0, 0), (a.aa * c, 0),
                 (-a.aa * c, a.aa * c), (0, a.aa * c), (a.aa * c, a.aa * c)]
+        # Only ground reached from the track: walking out from the nearest track point, a fill goes on
+        # while the ground stays below its slope, a cut while the ground stays above its face. Without
+        # this a fill's slope plane passed under a rib beside a cut and came out again beyond it, over
+        # a cliff, raising ground 15 m that no embankment touched and ending in a vertical face at
+        # `reach` (2026-12-10, author at km 71.9: "awkward vertical cliffs", "weird fills").
+        dn0, jn0 = tree_fill.query(np.c_[xs, zs]); d0, i0 = tree.query(np.c_[xs, zs])
+        f_ok = np.ones(len(xs), bool); c_ok = np.ones(len(xs), bool)
+        for fr in np.arange(0.1, 0.96, 0.1):
+            m_ = dn0 * fr > a.fill_half + 1.0
+            if m_.any():
+                px_, pz_ = R_fill[jn0[m_], 0], R_fill[jn0[m_], 1]
+                gg = _G(px_ + (xs[m_] - px_) * fr, pz_ + (zs[m_] - pz_) * fr)
+                surf = R_fill[jn0[m_], 2] - a.below - (dn0[m_] * fr - a.fill_half) * a.fill_slope
+                f_ok[m_] &= ~(gg > surf + 0.5)
+            m_ = d0 * fr > a.cut_half + 1.0
+            if m_.any():
+                px_, pz_ = R[i0[m_], 0], R[i0[m_], 1]
+                gg = _G(px_ + (xs[m_] - px_) * fr, pz_ + (zs[m_] - pz_) * fr)
+                surf = R[i0[m_], 2] - a.below + (d0[m_] * fr - a.cut_half) * a.earth_slope
+                c_ok[m_] &= ~(gg < surf - 0.5)
         for ox, oz in offs:
             dd, ii = tree.query(np.c_[xs + ox, zs + oz])
             tn = R[ii, 3] > 1.5                                    # tunnel: no cut over it
@@ -141,6 +169,7 @@ for (tx, ty) in sorted(tiles):
                 wall = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
                 rock_acc += walled & (dn > a.fill_half) & (wall > g + 0.3)
                 fill = np.where(walled, wall, fill)
+            cut = np.where(c_ok, cut, np.inf); fill = np.where(f_ok, fill, -np.inf)
             acc += np.maximum(np.minimum(g, cut), fill)
         H[near] = acc / len(offs)
     rock = np.zeros(n * n, bool)

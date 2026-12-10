@@ -16,6 +16,7 @@ Passes, into a fresh OUT directory:
   2. seam.py: blend corridor tiles that touch the block into it;
   3. desertify.py --riparian 4: land cover toward high-desert scrub (seeded by tile name);
   4. green.py: shrubs into the draws and onto north slopes, for the fetched tiles only;
+     creek_trees.py: cottonwood groves along the creeks (lore/terrain-survey/creeks);
   5. Terrain.json min/max from the tiles' heights.
 Then the old pre-carve set is kept as PRECARVE-old-<date> and OUT becomes PRECARVE. Afterwards run
 tools/mainline_to_map.py and tools/roadbed.py (it carves the live tiles from PRECARVE and
@@ -63,17 +64,22 @@ print(f'{len(glob.glob(os.path.join(out, "tile_*.riff")))} tiles in {out} ({len(
 run = lambda *cmd: subprocess.run([sys.executable, *cmd], check=True)
 # 2-3. seam, desertify (both read the pristine set)
 run(os.path.join(HERE, 'seam.py'), a.pristine, out)
-run(os.path.join(HERE, 'desertify.py'), a.pristine, out, '--riparian', '4')
+# greener than bare high desert: the creeks run bank-full after a strong rain, and the land blushes
+# green with them (author, 2026-12-10: "all that water looks strange next to dry terrain"; was
+# keep-grass 0.15, keep-shrub 0.35, dirt 0.45; green grass 0.25, hollow 1.5)
+run(os.path.join(HERE, 'desertify.py'), a.pristine, out, '--riparian', '4', '--keep-grass', '0.35', '--keep-shrub', '0.5', '--dirt', '0.3')
 # 4. green the fetched tiles: snapshot their land cover as desertify left it, then green.py
 base = out + '-landcover'
 if os.path.isdir(base): shutil.rmtree(base)
+# 4b. cottonwood groves along the creek traces (from the last creeks_all.py run)
+run(os.path.join(HERE, 'creek_trees.py'), '--tiles', out)
 os.makedirs(base)
 for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
     b = open(os.path.join(out, os.path.basename(f)), 'rb').read()
     if b'RBIO' not in chunks(b): continue
     i, n = chunks(b)[b'RBIO']
     open(os.path.join(base, os.path.basename(f)[:-5] + '.rbio'), 'wb').write(b[i:i + 8 + n])
-run(os.path.join(HERE, 'green.py'), '--tiles', out, '--base', base)
+run(os.path.join(HERE, 'green.py'), '--tiles', out, '--base', base, '--grass', '0.5', '--hollow', '1.0')
 shutil.rmtree(base)
 # 5. manifest min/max from the heights
 mp = os.path.join(out, 'Terrain.json'); man = json.load(open(mp)); ent = {(t['x'], t['y']): t for t in man['tiles']}
