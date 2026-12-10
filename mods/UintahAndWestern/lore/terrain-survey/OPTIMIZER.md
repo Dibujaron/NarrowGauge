@@ -246,6 +246,15 @@ trestles, 7 tunnels (1.07 km, all km 71-85 in Gate Canyon country), max cut 18.8
   the length. A whole-stretch search (`lattice.py`, experiment) is the test of that.
 - Export: `mainline.py` needs `PYTHONIOENCODING=utf-8` on Windows (it prints a "<=").
 
+**Experiment, dropped (author, 2026-12-10): growing the line from real track pieces** (`lattice.py`,
+`lattice_plot.py`; the author's "tendrils"). A* over (node, 16 headings, rail height, hand of the
+last curve), pieces tangent + arc meeting the book by construction, priced from cost.py, scored as
+optimize.py scores a move. At 12.5 m / 0.5 m (313 M states) the heuristic (33k) was far below the
+true cost (600k+) and the search never finished. At 25 m / 1 m, weight 1.5: 3.5 min for km 23.4-27.0,
+**772k against n3c's 607k** (5.66 km, 30 curves, twice the fill; `reloc/lat-a25w.png`). It too
+climbs the face with two turnbacks, not one hairpin: the 3% needs the length there. Not worth
+pursuing against route -> fit -> optimize.
+
 ## n3c in the map (2026-12-09, night)
 
 **Results** (one price list, all lines finished):
