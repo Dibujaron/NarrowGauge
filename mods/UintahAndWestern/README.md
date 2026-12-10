@@ -116,6 +116,7 @@ Ids: track nodes and segments are `N-ml-<hash>-<metres from Wellington>` (since 
 - [x] **Buried track** where the line cut through rises: the game's roadbed cuts at most 1 m. Fixed by `roadbed.py`.
 - [x] **Cottonwoods too tall and piney** (the poplars are columnar). Beeches now stand in; check.
 - [x] **Map-load crash** with the full line: the game's AABB tree of track masks overflowed the stack when segments loaded in order. Fixed with hashed ids.
+- [x] **Map-load crash with the creeks** (2026-12-10): the same tree, for terrain modifiers. Every river segment adds two, and creeks loaded in order along their paths built it ~2,040 deep. `tools/creeks_all.py` now writes 12-point pieces with hashed ids (1,107 objects): 87 deep in simulation, 175 with the Duchesne, which loads on its own.
 
 ## Before release
 
