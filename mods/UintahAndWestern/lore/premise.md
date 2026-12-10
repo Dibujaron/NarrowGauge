@@ -110,6 +110,18 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | 1930s | Depression: copper prices collapse and the mine works part-time. Trucks on improved highways. The road survives on coal, farm traffic and the mine's slow years. |
 | later | Open. Copper recovers in the 1940s; then oil, decline, abandonment, preservation, as in the MR&S's 1971 end and 1981 revival. Depends on the era the map represents. |
 
+## Headquarters
+
+The offices are split, as was usual for a subsidiary (author, 2026-12-09):
+
+- **Myton: the general offices.** The road is run from Myton. The superintendent, chief dispatcher, master mechanic, car accountant and the paymaster all work there, next to the shops and yard. Myton is the middle of the system: the two summits and Wellington lie to the west, Vernal and the mine branch to the east. A dispatcher there sits between both mountain districts. It also fits the shop culture of the rebuild program below: management works across the yard from the shops. For comparison, the real Uintah Railway kept its general offices at its shop town, Mack, not at a big city **(real)**.
+- **Salt Lake City, then Denver: the corporate seat.** The charter comes from the Utah company, whose general offices were in Salt Lake City **(real)**. After the D&RG takes control (1901, merged 1908) the board meets in Denver. The president and treasurer are Rio Grande officers holding the U&W titles as well. The annual meeting stays in Utah, as the charter requires.
+- **New York: the money.** From 1901 the Rio Grande is a Gould road, financed from New York **(real)**. Mount Royal Copper's backers are eastern money too. Nobody in Myton ever meets them.
+- **Wellington: an outpost.** A traffic agent for the interchange and the transload dock, and the smelter's car clerk. Wellington is the Rio Grande's town, and the U&W is a guest there.
+- **Not Chicago.** The road has no Chicago connection. Its traffic and its money both go through Denver.
+
+**For the Myton depot:** this makes it the **headquarters depot**, bigger than a town station but **smaller in footprint than Wellington's** union depot. Wellington serves two railroads and is about 4× a base-game depot such as Bryson or Whittier; Myton might be about 2×. It gets its weight from height instead: two storeys, with waiting rooms, ticket office, baggage and express on the ground floor, the **general offices upstairs**, and the **dispatcher's office** in a bay facing the main. Wellington is the showpiece junction station. Myton is the company's own building: more like an office block than a showpiece. See [buildings.md](buildings.md).
+
 ## The rebuild program
 
 This is the lore behind D11 and D14.
