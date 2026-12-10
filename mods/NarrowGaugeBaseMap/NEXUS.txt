@@ -1,0 +1,39 @@
+Nexus Mods listing: Narrow Gauge Base Map
+==========================================
+
+Name: Narrow Gauge Base Map
+Version: 0.1.0
+Category: (maps)
+Requirements: Narrow Gauge; Railroader 0.6.3 or later. Recommended: Narrow Gauge - Kitbashed Equipment
+
+Summary (Nexus "brief overview", 350 characters max):
+The base game map as its own map, with every track 3 ft gauge. A testbed for narrow-gauge equipment and a small worked example of a narrow-gauge map. Layers over the stock map and ships none of its data; the stock map is unchanged. Requires Narrow Gauge.
+
+Description (BBCode, paste into the Nexus editor):
+---------------------------------------------------------------------
+
+[size=5][b]Narrow Gauge Base Map[/b][/size]
+
+The base game map as a separate map with every track 3 ft gauge. Pick it from the map list when you start a new game. The stock map is unchanged, and your other saves are unaffected.
+
+Part of the [b]Narrow Gauge[/b] family, and it needs the [b]Narrow Gauge[/b] mod, which draws the track at 3 ft and keeps cars on their own gauge. On this map only 3 ft equipment can run, so you will want [b]Narrow Gauge - Kitbashed Equipment[/b] too: seven steam locos, freight cars, cabooses and coaches rebuilt for 3 ft. The family is being built for the upcoming [b]Uintah & Western[/b], a 3 ft railroad on real Utah terrain.
+
+[size=4][b]What it's for[/b][/size]
+[list]
+[*][b]A testbed.[/b] Familiar track, industries and grades, for trying narrow-gauge locos and cars, your own or someone else's.
+[*][b]A reference for map makers.[/b] It shows how little a narrow-gauge map needs. The whole map is a layer over the stock one plus a Map.json holding just this:
+[code]"narrowGauge": { "default": "3ft" }[/code]
+Open it in the map editor to see the gauge controls, and give a few segments back to standard gauge to try out gauge breaks.
+[/list]
+
+[size=4][b]How it works[/b][/size]
+The map is a definition layered over the stock map (rr/bushnell-whittier) on the stock terrain. It ships no copy of the stock map's data, so it is rebuilt from the current base map every time it loads and keeps up with game updates.
+
+[size=4][b]Things to know[/b][/size]
+[list]
+[*]Every track is 3 ft, interchanges included, so bought equipment must be 3 ft, and industries order 3 ft cars (beta features of Narrow Gauge). Standard-gauge locos and cars derail here.
+[*]To ship a load you need a 3 ft car that carries it. Kitbashed Equipment has a 3 ft version of every base-game car type, so with it installed every industry can be served.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+Install [b]Narrow Gauge[/b] first. Unzip into [i]Documents\Railroader\Mods[/i], so you have [i]Mods\NarrowGaugeBaseMap\Info.json[/i].

@@ -19,6 +19,7 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 - **Track panel** (nothing selected): **Map Gauge** sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
 - **Segment inspector**: **Gauge** sets the selected segments. It reads "Gauge (map)" while they follow the map default. Choosing the map default clears the override.
 - **Node inspector**: shows a warning when the node is a gauge break.
+- **Ballast**: the Track panel's **Narrow Gauge Ballast** sets the map's level for narrow-gauge track, and the segment inspector's **Ballast** sets selected segments ("Ballast (map)" while they follow the map). Choosing what a segment would get anyway clears its override. New track keeps the ballast of the track it joins, and subdivided or dissolved track keeps its own. Undoable.
 - **New track takes the gauge of the track it joins.** That covers Create Segment and Extrude. Subdivide keeps the segment's gauge on both halves. Dissolve gives the merged segment the gauge of the first segment, the same way it takes that segment's other settings.
 
 Every gauge edit can be undone and is saved with the map.
@@ -39,8 +40,10 @@ A top-level `narrowGauge` section:
 
 - **Gauge names**: `standard` (1.435 m), `3ft`, `2ft`, `3ft6in`, `metre`, `2ft6in`, `2ft3in`. A number in metres, such as `0.914`, also works.
 - **deliveryOnly**: the interchanges that are delivery points, by identifier (`industry.component`). Renaming the industry or component in the editor updates the list.
+- **ballast**: how much ballast narrow-gauge track shows, unless a segment says otherwise. `"full"` is the game's ballast (the default), `"light"` a narrower band, about half the game's (strength 1.0, width 0.5), `"minimal"` a thin, patchy band (0.9, 0.7), suited to logging and industry branches, and `"none"` ties in the dirt, as the game draws track that still needs ballasting. For finer control, `{ "strength": 0.9, "width": 0.7 }`: strength 0–1, width relative to the game's band. Standard-gauge track without an override keeps the game's ballast. *Tried in game 2026-12-10: 0.6 / 0.5 left only specks between the ties; 0.9 / 0.7 became "minimal"; 1.0 / 0.85 looked like full; 1.0 / 0.5 became "light". Strength works almost like a switch (the terrain shader seems to threshold the mask), so width is the knob. **Close parallel tracks:** below full, the fading band edges overlap between tracks a few metres apart and the gap shows dirt blotches through gravel. Give yards Full per segment. The Base Map, laid out at standard-gauge track spacing, stays on full.*
+- **ballastSegments**: per-segment ballast, by segment id, any gauge: `{ "S1a2b3c": "minimal" }`.
 - **No section** means all standard gauge. The editor doesn't write a section for an all-standard map, so maps that never use this mod are left unchanged.
-- **Layered maps**: the section works in a map's own `Map.json` on top of `mapLayers`. [Narrow Gauge Base Map (test)](../NarrowGaugeBaseMap) is the vanilla base map with `"default": "3ft"`, rebuilt from the current base map on every load.
+- **Layered maps**: the section works in a map's own `Map.json` on top of `mapLayers`. [Narrow Gauge Base Map](../NarrowGaugeBaseMap) is the vanilla base map with `"default": "3ft"`, rebuilt from the current base map on every load.
 
 ## For other mods
 
@@ -103,7 +106,7 @@ Prototype; not yet tried in game. Still to do:
 - **Dual-gauge track.**
 - **Far-detail tie plates.** These are drawn by the tie shader at the standard rail spacing, so they sit a few centimetres off the rails. That is only visible at a distance where it doesn't matter.
 - **Ballast and roadbed** keep the game's terrain carving. This is already narrower than standard ties.
-- **Too much ballast for the era.** Author, 2026-12-08, flying the U&W: "I'm not sure narrow gauge had this much ballast. This is a cheaply laid line on very dry ground ... The ballast right now looks like a class-1 in 2026." A cheap 1900 narrow gauge was often laid on the graded earth itself, or on a thin layer of cinders or gravel, with the ties half buried. Wanted: a per-gauge (or per-map) ballast option. It could be thinner and narrower, earth-coloured, or none, with the ties sitting in dirt. Find out first where the game draws ballast (a tie/ballast mesh or shader, `Track.RoadbedBuilder`) and whether it scales with the gauge's tie width.
+- **Too much ballast for the era.** Author, 2026-12-08, flying the U&W: "I'm not sure narrow gauge had this much ballast. This is a cheaply laid line on very dry ground ... The ballast right now looks like a class-1 in 2026." A cheap 1900 narrow gauge was often laid on the graded earth itself, or on a thin layer of cinders or gravel, with the ties half buried. **First cut (2026-12-10): the `ballast` setting above.** How the game draws it: ballast is not a mesh but a terrain texture, chosen by the map profile's density graph from a "Track" mask that `RoadbedBuilder.BuildStructureMasks` paints along every segment, switch, bumper and diamond (`MaskModifier(MaskName.Track, 1f, CurveMaskDescriptor(curve, 0.25f, 6f, 0f, 0f))`; skipped while the segment's construction state has `NeedsBallast`). `BallastPatches` scopes the four mask builders to their gauge and scales those three numbers, or sets `NeedsBallast` for "none". Still to do: try it in game and tune "light"; an earth-coloured ballast would need a different terrain layer, which lives in the map profile (a Unity asset, not data), so it is harder. Note for MoW: with "none", ballasting a track that needs it changes nothing visible.
 
 ## Building
 

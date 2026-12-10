@@ -24,6 +24,9 @@ namespace NarrowGauge.Patches
             int replaced = 0;
             for (int i = 1; i < list.Count; i++)
             {
+                // The profile ends where the extrude call's arguments begin (ProfileScale.Static(1f), then
+                // CapMode and 1f, which look like a profile width).
+                if (list[i].operand is MethodInfo m && m.DeclaringType?.Name == "ProfileScale") break;
                 if (list[i].opcode != OpCodes.Ldc_R4 || !IsLdcI4(list[i - 1].opcode)) continue;
                 list.Insert(i + 1, new CodeInstruction(OpCodes.Call, scale));
                 replaced++;

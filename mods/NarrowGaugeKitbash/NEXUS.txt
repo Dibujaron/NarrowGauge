@@ -1,0 +1,54 @@
+Nexus Mods listing: Narrow Gauge - Kitbashed Equipment
+=======================================================
+
+Name: Narrow Gauge - Kitbashed Equipment
+Version: 0.1.0
+Category: (locomotives / rolling stock)
+Requirements: Narrow Gauge (dibujaron/narrow-gauge 0.4.0 or later); Railroader 0.6.3 or later
+Images: pics/all-equipment.png (main), then the per-loco shots in pics/
+
+Summary (Nexus "brief overview", 350 characters max):
+Seven base-game steam locos rebuilt for 3 ft gauge, outside-frame style, plus narrow-gauge freight cars, cabooses and shortened Pullman coaches. New equipment alongside the stock; nothing replaced, no game assets redistributed. Requires Narrow Gauge.
+
+Description (BBCode, paste into the Nexus editor):
+---------------------------------------------------------------------
+
+[size=5][b]Narrow Gauge - Kitbashed Equipment[/b][/size]
+
+Narrow-gauge roads were short of money, and plenty of them got their power second-hand. This mod rebuilds the base game's steam locos for 3 ft gauge the way a narrow-gauge shop might have: wheels moved in, an outside frame, Hartford-style cranks and counterweights outboard.
+
+Part of the [b]Narrow Gauge[/b] family, and it needs the [b]Narrow Gauge[/b] mod, which provides 3 ft track and keeps cars on their own gauge. To try the equipment out, [b]Narrow Gauge Base Map[/b] is the stock map with every track 3 ft. All of it is being built for the upcoming [b]Uintah & Western[/b], a 3 ft railroad on real Utah terrain.
+
+[size=4][b]Locomotives[/b][/size]
+[list]
+[*][b]Gn-16[/b] 2-6-2 Prairie (from the G-16)
+[*][b]Gn-24[/b] 2-6-0 Mogul (from the G-24)
+[*][b]An-17[/b] 4-4-0 American (the T-17 with its front driver removed)
+[*][b]Cn-25[/b] 2-8-0 Consolidation (from the C-25)
+[*][b]Kn-35[/b] 2-8-2 Mikado (from the K-35)
+[*][b]Pn-18[/b] 4-6-2 Pacific (from the P-18)
+[*][b]Ln-27[/b] 2-4-4-2 Mallet (from the L-27; both engines narrowed, each with its own frame)
+[/list]
+Each has its own narrowed tender. Paint schemes and the stock Configurations options (stack, headlight, pilot) carry over.
+
+[size=4][b]Cars[/b][/size]
+[list]
+[*][b]Freight cars and cabooses[/b] under 40 ft, plus the skeleton log car, on narrowed trucks: hoppers, tank cars, a flatcar, gondolas, boxcars and two cabooses.
+[*][b]Pullman 1900 open-platform coach[/b], shortened as well as narrowed: 16 windows (53 ft) and 12 windows (42 ft). The stock work-car conversion comes in the same two lengths.
+[/list]
+Together they cover every base-game car type, so there's a 3 ft car for whatever cargo you're shipping, and every industry on 3 ft track can be served. Bodies keep their stock width, as the locos do.
+
+[size=4][b]How it works[/b][/size]
+Every loco and car is a [i]new[/i] piece of equipment next to the stock one; the stock equipment is untouched. When a model loads, the mod copies its meshes and moves the wheels, brake gear and trucks in to 3 ft, then builds the outside frame and cranks. Nothing from the game is redistributed. The equipment is registered with Narrow Gauge as 3 ft, so it derails on standard-gauge track, and industries on 3 ft track order these cars.
+
+The equipment can also be placed in the map editor.
+
+[size=4][b]Known issues[/b][/size]
+[list]
+[*]Gn-24: a sand pipe hangs over the old rail position in front of the second driver.
+[*]Kn-35: brake hangers stay in the stock position, so they don't quite meet the moved brake shoes.
+[*]Stock paint and lettering UI doesn't carry over to the narrow-gauge freight cars.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+Install [b]Narrow Gauge[/b] first. Unzip into [i]Documents\Railroader\Mods[/i], so you have [i]Mods\NarrowGaugeKitbash\Info.json[/i].
