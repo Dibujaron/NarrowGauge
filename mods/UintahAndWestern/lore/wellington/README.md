@@ -7,6 +7,10 @@ Status: **proposal** (2026-12-09), not yet laid in `Data/Map.json`. Wellington i
 | [`plan-overview.jpg`](plan-overview.jpg) | The whole terminal: main line, wye, strip, smelter in the draw, on hillshade with 1 m contours |
 | [`plan-strip.jpg`](plan-strip.jpg) | Close-up of the strip along the Rio Grande: depot and wye, yard, docks, Ewing works |
 | [`plan-depot.jpg`](plan-depot.jpg) | The union depot, its two platforms, the street crossing and the depot square at the west end of Main Street |
+| [`depot-on-platform.jpg`](depot-on-platform.jpg) | The union depot (Western Structures `ws-depot-union`) on its island platform: Rio Grande standard gauge in front, the 3 ft station track behind |
+| [`depot-street-end.jpg`](depot-street-end.jpg) | The street end: clock tower and entrance porch, facing the depot square at the west end of Main Street |
+| [`depot-freight-end.jpg`](depot-freight-end.jpg) | The freight end and the stick-work gables |
+| [`depot-cross-gable.jpg`](depot-cross-gable.jpg) | Close-up: the cross gable over an operator's bay, brick chimneys, ridge cresting |
 | [`site.jpg`](site.jpg) | The site before the plan: terrain, the real Rio Grande, Price River and US-6 |
 | `plan.py` → `plan.json` | The layout as code (track polylines in map metres); `render.py` draws it, `site.py` the site. Geometry helpers: `tools/trackgeom.py` |
 | [`osm-site.json`](osm-site.json) | The Rio Grande, Price River and US-6 from OpenStreetMap, in map metres ((c) OpenStreetMap contributors, ODbL) |
