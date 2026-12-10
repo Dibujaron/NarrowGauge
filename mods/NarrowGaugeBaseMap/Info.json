@@ -1,7 +1,7 @@
 {
     "identifier": "dibujaron/narrow-gauge-base-map",
     "version": "0.1.0",
-    "name": "Narrow Gauge Base Map",
+    "name": "Narrow Gauge - 3ft Base Map",
     "author": "dibujaron",
     "description": "The base game map as a separate map with all track 3 ft gauge: a testbed for narrow-gauge equipment and an example of how a narrow-gauge map is set up. It layers over the base map (rr/bushnell-whittier) and ships no copy of its data; the stock map is unchanged. Requires Narrow Gauge; use Narrow Gauge - Kitbashed Equipment for 3 ft locos and cars.",
     "dependencies": {
