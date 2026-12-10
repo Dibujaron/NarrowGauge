@@ -75,6 +75,7 @@ PRICE = dict(
     ruling=float(os.environ.get('UW_RULING', '0.03')), ruling_c=20000.0,
     stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
     offmap=1e5,                     # per m off the game's terrain tiles
+    edge=5000.0, edge_reach=150.0,  # per m within edge_reach m of unfetched ground (see stations())
     wash_area=0.05,                 # km2: drainage this big crossing the line needs an opening (no culverts in the game)
     # A creek (drainage over stream_area) carries water: it is bridged, the deck this far above
     # the ground across the channel's width, 1.5 m + 0.75 m per tenfold of drainage over 0.05 km2
@@ -700,7 +701,12 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
         stream = np.where(A > p['stream_area'], p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
     if WF is None: bedc = np.full(len(g0), np.nan)
     off = np.isnan(g0)
-    plan = float(np.sum(wt * (p['track'] + stream + off * p['offmap'])))
+    # near the edge of the fetched ground: the map export leaves out track within ~100 m of an unfetched
+    # tile, and the line drifted there unseen (2026-12-10: 1.25 km missing at km 122.8-124.05). A
+    # station with no ground somewhere within edge_reach m pays edge per m.
+    ang = np.arange(8) * np.pi / 4
+    near = np.isnan(G(x[:, None] + p['edge_reach'] * np.cos(ang), z[:, None] + p['edge_reach'] * np.sin(ang))).any(axis=1)
+    plan = float(np.sum(wt * (p['track'] + stream + off * p['offmap'] + (near & ~off) * p['edge'])))
     # wash crossings: peaks of drainage area along the line (every 5 m) that fall away on both sides
     # (a crossing, not a run along the channel); stations within the channel's width stay open
     op = np.zeros(n, bool); washes = []; clear = np.zeros(n)

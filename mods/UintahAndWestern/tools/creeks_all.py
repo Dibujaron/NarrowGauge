@@ -29,6 +29,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--area', type=float, default=5.0, help='km2: channels draining more than this get water (author, 2026-12-10: "more water than less ... assume it just rained a lot")')
 ap.add_argument('--min-len', type=float, default=400.0, help='m: shorter traces (stubs at the tiles edge) dropped')
 ap.add_argument('--step', type=float, default=40.0)
+ap.add_argument('--valley-depth', type=float, default=1.0, help='m: the ground this far above the bed on both sides ...')
+ap.add_argument('--valley-reach', type=float, default=240.0, help='... somewhere within this many m, or the reach is dropped (no channel: a flat)')
 ap.add_argument('--max-points', type=int, default=12, help='points per river object in the map (longer creeks are split)')
 ap.add_argument('--width-at', type=float, default=14.0, help='river width (m) at 10 km2; +3 m per tenfold of area. The game carves a bed width-10 m wide plus 6 m falloff')
 ap.add_argument('--dry', action='store_true', help="don't write the map")
@@ -169,7 +171,23 @@ for p in traces:
     y = np.minimum.accumulate(y)                # water runs downhill
     x = ndimage.gaussian_filter1d(x, 1, mode='nearest'); z = ndimage.gaussian_filter1d(z, 1, mode='nearest')
     wd = a.width_at + 3.0 * np.log10(np.maximum(ar, 1e-3) / 10.0)
-    out.append(np.c_[x, y, z, wd, ar])
+    # only where the water lies in a valley: the ground at least --valley-depth m above the bed on both
+    # sides somewhere within --valley-reach m (smoothed along the creek). Drainage routed across a
+    # flat finds channels that aren't there (2026-12-10: a 6.5 km "creek" across the bench at Myton,
+    # the ground level with its bed for 240 m either side; real creeks, Nine Mile's wide floor
+    # included, pass on 94-100% of their length)
+    t = np.gradient(np.c_[x, z], axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]; nx_, nz_ = -t[:, 1], t[:, 0]
+    gb = G(x, z); dep = np.full(len(x), -np.inf)
+    for rr in np.arange(30.0, a.valley_reach + 1, 30.0):
+        dep = np.fmax(dep, np.fmin(G(x + rr * nx_, z + rr * nz_), G(x - rr * nx_, z - rr * nz_)) - gb)
+    inval = ndimage.median_filter((np.nan_to_num(dep, nan=-1.0) >= a.valley_depth).astype(np.uint8), 7, mode='nearest') > 0
+    lab, nl = ndimage.label(inval)
+    for k_ in range(1, nl + 1):
+        idx_ = np.flatnonzero(lab == k_)
+        if len(idx_) < 2: continue
+        j0_, j1_ = idx_[0], idx_[-1] + 1
+        if np.hypot(np.diff(x[j0_:j1_]), np.diff(z[j0_:j1_])).sum() < a.min_len: continue
+        out.append(np.c_[x, y, z, wd, ar][j0_:j1_])
 
 out.sort(key=lambda q: -q[:, 4].max())
 tot = sum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])).sum() for q in out)
