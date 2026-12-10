@@ -181,8 +181,20 @@ F('Coke bins; copper loading', X_SG + 6, Z_FOOT + 20)
 OFF_STA, S_STA0, S_STA1 = -37.0, s_wl - L_TAIL + 20, s_wl - 25
 T(ladder_track(BASE, chain(BASE, *P(S_STA0, OFF_MAIN)), chain(BASE, *P(S_STA1, OFF_MAIN)), OFF_STA - OFF_MAIN, R=120, frog=10,
                name='Station track (double-ended, beside the tail)', kind='pass'))
-F('Joint depot (Rio Grande and U&W)', *P((S_STA0 + S_STA1) / 2, -21), BRG, 45, 10)
-F('Platforms (Rio Grande south, U&W north)', *P((S_STA0 + S_STA1) / 2, -29), BRG, S_STA1 - S_STA0 - 80, 3)
+# The depot is Western Structures' ws-depot-union (2026-12-09): body 31 m with a clock tower and porch on the east end,
+# 38.5 m in all, 8 m wide, awnings to 6.6 m either side of its axis. It stands toward the east end of the platform with
+# the tower facing town. The street reaches it from the west end of Main Street: a depot square north of the tail, a
+# plank crossing over the tail and the station track just east of the porch, clear of a train standing at the platform
+# (the engine is at the west end), and a drive along the island to the porch.
+# The station track is straight at full offset only from about s 544 to 681 (its ladders take the rest), so the
+# platforms, the depot and the crossing all go on that straight.
+S_DEP = S_STA1 - 101                                      # middle of the depot body; tower and porch to S_DEP + 23.4
+# Platforms from the depot walls (offset -21 +- 4) to the car sides: Rio Grande siding at -5, station track at -37.
+F('Rio Grande platform', *P(S_DEP - 40, -11.9), BRG, 128, 10.3)
+F('U&W platform', *P(S_DEP - 40, -30.2), BRG, 128, 10.4)
+F('Joint depot (tower and porch on the street end)', *P(S_DEP + 3.6, -21), BRG, 38.5, 8.0)
+F('Street crossing (tail and station track)', *P(S_DEP + 33, -40), BRG, 8, 22)
+F('Depot square: west end of Main Street', *P(S_DEP + 40, -66), BRG, 50, 30)
 
 # ---- Ewing Locomotive Works: at the east end of the strip, past the docks ---------------------------------------------
 # In line with the docks (author, 2026-12-09). Standard-gauge engines and cars come in off the Rio Grande siding on their

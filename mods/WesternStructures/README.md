@@ -7,6 +7,7 @@
 | `blender/kit.py` | Geometry helpers, world-metre box UVs, preview render, FBX export |
 | `blender/materials.py` | Materials: source texture, tint, tile, metallic, wear, texture size |
 | `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others |
+| `blender/depot.py` | Victorian union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each side, waiting wing, clock tower and porch on the street end. `--view platform\|street\|air` or `--cam=tx,ty,tz,dist,az,el` for previews |
 | `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
 | `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
 | `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |
@@ -18,6 +19,7 @@ Needs Blender 4.2 (`C:\Users\dibuj\tools\blender-4.2`), Unity 6000.3.28f1 with a
 
 ```
 blender -b --factory-startup --python blender/enginehouse.py -- --stalls 2 --fbx pack/Models/enginehouse-2.fbx [--render preview.png]
+blender -b --factory-startup --python blender/depot.py -- --fbx pack/Models/depot-union.fbx [--render preview.png --view street]
 python tools/pack_textures.py
 tools/build.sh
 ```
@@ -34,4 +36,5 @@ tools/build.sh
 
 - [ ] Enginehouse interior: rafters and trusses (author, 2026-12-09: "if we're gonna productionize this", not urgent)
 - [ ] LODs and colliders (none yet)
+- [ ] Depot: platforms (separate prop), a station name board, see it in game
 - [ ] Ewing works, smelter stacks / ore trestle / slag, false-front towns: see `lore/buildings.md`

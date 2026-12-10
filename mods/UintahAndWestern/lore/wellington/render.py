@@ -62,3 +62,5 @@ render(os.path.join(HERE, 'plan-overview.jpg'), -57900, -55500, -73100, -69900, 
        'Wellington: proposed track plan on the in-game terrain (OSM river and roads (c) OpenStreetMap contributors)')
 render(os.path.join(HERE, 'plan-strip.jpg'), -57800, -55900, -72950, -72250, 1.0, 0.5, 2, 'some', (19, 7.8),
        'Wellington: the strip along the Rio Grande (wye, Ewing works, depot, yard, transfer docks)')
+render(os.path.join(HERE, 'plan-depot.jpg'), -57600, -57150, -72560, -72250, 0.5, 0.5, 1, 'all', (14, 10),
+       'Wellington: the union depot, its platforms and the street from Main Street')

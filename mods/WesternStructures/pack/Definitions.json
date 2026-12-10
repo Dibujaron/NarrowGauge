@@ -5,7 +5,12 @@
       "metadata": {
         "name": "Frame Enginehouse, 2 Stalls",
         "description": "Board-and-batten enginehouse, 10 x 26 m, corrugated roof. Origin at rail head on the centreline at the door face; tracks at X = -2.25 and +2.25, running into the building along -Z (doors at Z = 0).",
-        "tags": ["western", "railway", "enginehouse", "wood"],
+        "tags": [
+          "western",
+          "railway",
+          "enginehouse",
+          "wood"
+        ],
         "credits": "dibujaron; textures Poly Haven (CC0)"
       },
       "definition": {
@@ -16,13 +21,65 @@
           "foundation": {
             "kind": "RectangleMapMask",
             "name": "Foundation",
-            "size": [11.0, 27.0],
+            "size": [
+              11.0,
+              27.0
+            ],
             "order": 1,
             "falloff": 1.5,
             "enableObjectMask": true,
             "enableSetHeight": true,
             "enableCutTrees": true,
-            "transform": { "position": [0, -0.05, -13.0] }
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                -13.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-depot-union",
+      "metadata": {
+        "name": "Victorian Union Depot with Clock Tower",
+        "description": "Frame union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each platform, waiting-room wing, clock tower and porch on the street end. Body 8 x 31 m; 38 m long with tower and porch. Origin at ground level on the long axis at the middle of the body; floor 0.3 m up; the tower end is toward -Z. Awnings reach 6.6 m either side of the axis: keep track centrelines at least 8.5 m from it.",
+        "tags": [
+          "western",
+          "railway",
+          "depot",
+          "station",
+          "victorian",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./depot-union",
+        "cullingRadius": 60,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              9.0,
+              40.0
+            ],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                -3.5
+              ]
+            }
           }
         }
       }

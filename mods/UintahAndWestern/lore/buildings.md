@@ -20,7 +20,21 @@ Not usable: Strange Customs and UMM/FUSE packs (ALW Scenery Assets and others) a
 3. **Mount Royal smelter**: the landmark. See [wellington/README.md](wellington/README.md#the-smelter-in-the-draw) (Argo look, Garfield as a second reference). **Candidate found** (author, 2026-12-09): RTM's **Copper Concentrate Mill** (`rtm.mow.nick-building-pack/copper-concentrate-mill`) "looks near perfect" and is built for a hillside. So the plant itself may not need modelling. What may still be ours: the ore trestle and bins at the top, tall brick stacks (a concentrator has none, a smelter must), the slag dump, and coke and copper docks on the standard-gauge side.
 4. **False-front towns** (Myton, Vernal, Roosevelt), since RTM's false fronts are only parts.
 5. **Set-piece bridges**: the Duchesne at Myton ("the Bridge"), the 46 m Gate Canyon head trestle. Check RTM's truss and girder bridges first.
+6. **Landmark depots** (author, 2026-12-09). **Wellington: first version done** (`ws-depot-union`: frame Victorian, clock tower and porch on the street end; see [wellington/README.md](wellington/README.md#west-end-the-wye-by-town)). The brief: a showpiece at one or both ends, with a junction-station feel, perhaps a little **Victorian tower**. Wellington's is already a **union depot between the gauges** (Rio Grande platform on one side, 3 ft on the other, [plan](wellington/README.md)), the natural junction station. Myton, the hub with River Jct, is the second candidate. RTM's WP&Y stations are too plain for this, so it is ours: frame, board-and-batten or stone, a corner or centre tower with a hipped or pyramid roof.
 
 ## Placing them
 
 Map editor: the outline's Map Objects section → **Create Object** / **Add Prop** → pick from the catalog. Packs must be enabled under Mods → Manage Mods. Once the map places another pack's props, add that pack to `Info.json` as a required dependency.
+
+## Scenery to-do
+
+Recorded 2026-12-09. Order not chosen.
+
+- [x] **Landmark depot at Wellington** (union depot, tower): first version built, 2026-12-09. Still to do: see it in game, platforms, a station name board, the street crossing.
+- [ ] A landmark depot at **Myton** too? Perhaps the same kit in another arrangement.
+- [ ] **Station plans for the line towns**: track, depot, tank, section house and a few buildings for **Minnie Maud** (stock pen), **Harper** (stage barn as freight house, the inn), **Dutch** (helper base: engine house, wye, water), **Gilsonite**, and the two summits (wye, water, snow shed or tool house). Same method as [`myton/`](myton/README.md) and [`wellington/`](wellington/README.md): plan on the live terrain, then place. Mostly RTM lineside buildings plus base-game filler. Station list: [nine-mile-route.md](nine-mile-route.md#stations-and-sidings-first-cut).
+- [ ] **Soldier Creek coal mine**: find where the seams cross the line (km 12–20?), pick the side draw, lay the 1–3 km spur (switchback if the ground wants one), tipple and camp. A milestone, so the spur and site are planned but not built at the start ([route](nine-mile-route.md#more-along-the-line-options)).
+- [ ] **The towns themselves**: streets and buildings for Myton, then Vernal and Roosevelt. Needs the false-front kit (bespoke item 4) for the main streets; base-game storefronts and farmhouses as filler.
+- [ ] Line-side interest from the [options list](nine-mile-route.md#more-along-the-line-options): section houses every 12–15 km, the Nine Mile gravel pit, telegraph line and wagon road, rock art, shearing pens.
+- [ ] Industry scenery: Mount Royal smelter extras (stacks, ore trestle, slag dump), Dyer mine and concentrator, Ewing works.
+- [ ] Set-piece bridges (bespoke item 5).

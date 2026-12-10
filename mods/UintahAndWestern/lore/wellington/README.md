@@ -6,6 +6,7 @@ Status: **proposal** (2026-12-09), not yet laid in `Data/Map.json`. Wellington i
 |---|---|
 | [`plan-overview.jpg`](plan-overview.jpg) | The whole terminal: main line, wye, strip, smelter in the draw, on hillshade with 1 m contours |
 | [`plan-strip.jpg`](plan-strip.jpg) | Close-up of the strip along the Rio Grande: depot and wye, yard, docks, Ewing works |
+| [`plan-depot.jpg`](plan-depot.jpg) | The union depot, its two platforms, the street crossing and the depot square at the west end of Main Street |
 | [`site.jpg`](site.jpg) | The site before the plan: terrain, the real Rio Grande, Price River and US-6 |
 | `plan.py` → `plan.json` | The layout as code (track polylines in map metres); `render.py` draws it, `site.py` the site. Geometry helpers: `tools/trackgeom.py` |
 | [`osm-site.json`](osm-site.json) | The Rio Grande, Price River and US-6 from OpenStreetMap, in map metres ((c) OpenStreetMap contributors, ODbL) |
@@ -46,6 +47,8 @@ All of it sits on the interface between the two gauges:
 - **Wellington Jct.** The throat curve (R 150) leaves the valley tangent eastward onto the strip. The **west leg** (R 150) leaves 105 m higher up and curves the other way, onto the same line westward. As at River Jct, the throat, the leg and the strip between them form the wye.
 - **The tail** runs on west along the Rio Grande, **320 m past the west leg**, to turn whole passenger trains (author).
 - **The joint depot is here, by the wye**, at the west edge of town and near where the real Wellington depot stood (author, 2026-12-09: not out past the yard). It is a union depot between the gauges: the Rio Grande siding on its south side and the 3 ft **station track** on its north, with a platform each side. The station track runs beside the tail, about 275 m, and is double-ended, so it is also the passenger run-around.
+- **The depot building** (2026-12-09) is Western Structures' `ws-depot-union`: a frame Victorian depot, 8 × 31 m, with a freight wing, a two-storey centre block with an operator's bay on each platform, a waiting-room wing, and a **clock tower and porch on the east end, facing town**; 38.5 m long in all. Its awnings reach 6.6 m either side of its axis, so each track needs to be at least 8.5 m from the axis; the plan's 16 m is generous and could be tightened. The station track is straight at full offset only from about s 544 to 681 (its ladders take the rest), so the platforms, the depot and the crossing all sit on that straight, with the depot at its east end.
+- **The street:** the depot square is at the west end of Main Street, north of the tail. A plank crossing over the tail and the station track, just east of the porch, leads onto the island and to the tower door. A passenger train standing at the platform has its engine at the west end, so it stays clear of the crossing. Main Street reaches the square from the east, inside the wye, and crosses the west leg on the way.
 - **Passenger trains:** a train from the north takes the west leg and runs straight into the station. To leave, the engine runs around and the train goes back up the west leg. To turn the whole train instead, it goes east along the base, backs up the throat curve, and comes down the west leg.
 
 ### The strip along the Rio Grande

@@ -8438,20 +8438,44 @@
    "l": 0
   },
   {
-   "name": "Joint depot (Rio Grande and U&W)",
-   "x": -57526.0,
-   "z": -72422.8,
+   "name": "Rio Grande platform",
+   "x": -57532.3,
+   "z": -72430.2,
    "bearing": 109.1,
-   "w": 45,
-   "l": 10
+   "w": 128,
+   "l": 10.3
   },
   {
-   "name": "Platforms (Rio Grande south, U&W north)",
-   "x": -57523.4,
-   "z": -72415.2,
+   "name": "U&W platform",
+   "x": -57526.3,
+   "z": -72412.9,
    "bearing": 109.1,
-   "w": 195.0,
-   "l": 3
+   "w": 128,
+   "l": 10.4
+  },
+  {
+   "name": "Joint depot (tower and porch on the street end)",
+   "x": -57488.1,
+   "z": -72435.9,
+   "bearing": 109.1,
+   "w": 38.5,
+   "l": 8.0
+  },
+  {
+   "name": "Street crossing (tail and station track)",
+   "x": -57454.1,
+   "z": -72427.5,
+   "bearing": 109.1,
+   "w": 8,
+   "l": 22
+  },
+  {
+   "name": "Depot square: west end of Main Street",
+   "x": -57439.0,
+   "z": -72405.3,
+   "bearing": 109.1,
+   "w": 50,
+   "l": 30
   },
   {
    "name": "Ewing Locomotive Works: erecting shop, car shop",

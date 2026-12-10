@@ -23,6 +23,14 @@ MATERIALS = {
     "roof": dict(src="worn_corrugated_iron", tint=None, tile=1.8, metal=0.6, wear=0.15),
     "glass": dict(shared="Window/Railroader Window Glass (Shared)", colour=(0.03, 0.035, 0.04), rough=0.05, metal=0.0),
     "stone": dict(colour=(0.42, 0.37, 0.31), rough=0.9, metal=0.0, wear=0.3),
+    # --- depot (painted Victorian frame) ---
+    # buff lap siding above the belt course
+    "clapboard": dict(src="weathered_plank_siding", tint=(0.80, 0.69, 0.48), chroma=0.0, tile=1.6, metal=0.0, wear=0.1),
+    # brown vertical-board wainscot below it, and the gable shingle bands
+    "wainscot": dict(src="distressed_painted_planks", tint=(0.40, 0.25, 0.15), chroma=0.0, tile=1.6, metal=0.0, wear=0.15, size=512),
+    # wood shingles (slate texture, greyed brown)
+    "shingle": dict(src="roof_slates_03c", tint=(0.34, 0.29, 0.25), chroma=0.15, tile=2.6, metal=0.0, wear=0.15),
+    "brick": dict(src="red_brick", tint=None, tile=1.5, metal=0.0, wear=0.3, size=512),
     "iron": dict(colour=(0.018, 0.017, 0.016), rough=0.55, metal=0.7, wear=0.0),
 }
 

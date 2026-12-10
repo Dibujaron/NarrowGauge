@@ -11,6 +11,7 @@ Worldbuilding for the proof-of-concept narrow-gauge route (D10, D15 in [`docs/op
 | [`line-diagram-system.png`](line-diagram-system.png) | Straight-line diagram of the whole system, with the main-line profile. Drawn by `linediagram_system.py` from the station table in `nine-mile-route.md` (kept by hand) |
 | [`myton/`](myton/README.md) | Track plan for the hub (Myton) on the in-game terrain, terminal straight-line diagram, and the new survey (`terrain-survey/locate.py`) |
 | [`wellington/`](wellington/README.md) | Wellington, the interchange terminal: what has to fit between the two gauges, and the track plan (proposal: depot by the wye, strip along the Rio Grande, smelter in the draw) |
+| [`buildings.md`](buildings.md) | Where the buildings come from (RTM, our Western Structures, base game), the bespoke list, and the **scenery to-do** |
 | [`naming.md`](naming.md) | Name options for the railroad and its places |
 | [`terrain-survey.md`](terrain-survey.md) | How the location was chosen: nine candidates compared |
 | [`original-concept-mrs.md`](original-concept-mrs.md) | The author's original mock-Wikipedia concept (source material, not canon) |
