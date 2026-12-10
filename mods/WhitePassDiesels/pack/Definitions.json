@@ -442,8 +442,8 @@
             "transform": {
               "position": [
                 0.0,
-                3.8482499999999993,
-                5.45
+                3.8382499999999995,
+                5.6
               ],
               "rotation": [
                 0,
@@ -495,32 +495,6 @@
                 0.0,
                 3.8982499999999995,
                 3.9
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "scale": [
-                1,
-                1,
-                1
-              ]
-            },
-            "parent": null,
-            "enabled": true
-          },
-          "bell": {
-            "kind": "Bell",
-            "animation": null,
-            "defaultBellIdentifier": "rr/bell-alco-brass",
-            "name": "Bell",
-            "transform": {
-              "position": [
-                0.0,
-                1.0,
-                5.9
               ],
               "rotation": [
                 0,
