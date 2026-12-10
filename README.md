@@ -1,16 +1,29 @@
 # NarrowGauge
 
-A Railroader mod (MoW experimental branch). Many of the most scenic and most operationally interesting railroads were narrow gauge; this mod brings them to Railroader.
-
-Early design stage. See [docs/open-questions.md](docs/open-questions.md).
+Narrow-gauge railroading for Railroader (0.6.3 and later, the Maintenance of Way update). Many of the most scenic and most operationally interesting railroads were narrow gauge; these mods bring them to Railroader.
 
 ## Mods
 
-The project ships four mods, each its own folder under `mods/`:
+Released on Nexus Mods:
 
-- **[Narrow Gauge](mods/NarrowGauge/README.md)** (`dibujaron/narrow-gauge`, base): track of any gauge, set per map and per segment, editable in the map editor. Comes with a test map, **[Narrow Gauge Base Map](mods/NarrowGaugeBaseMap)**: the vanilla base map at 3 ft.
-- **[Narrow Gauge - Kitbashed Equipment](mods/NarrowGaugeKitbash/README.md)** (`dibujaron/narrow-gauge-kitbash`): narrowed base-game locos.
-- **[Uintah & Western](mods/UintahAndWestern/README.md)** (`dibujaron/uintah-and-western`): the proof-of-concept 3 ft railroad on real Utah terrain (map and lore).
+- **[Narrow Gauge](mods/NarrowGauge/README.md)** (`dibujaron/narrow-gauge`, [Nexus](https://www.nexusmods.com/railroader/mods/2607)): the base mod. Track of any gauge, set per map and per segment, editable in the map editor; cars kept to their own gauge; Home Fleet interchanges for a captive fleet; ballast levels per segment.
+- **[Narrow Gauge - Kitbashed Equipment](mods/NarrowGaugeKitbash/README.md)** (`dibujaron/narrow-gauge-kitbash`, [Nexus](https://www.nexusmods.com/railroader/mods/2609)): base-game steam locos, freight cars and coaches rebuilt for 3 ft.
+- **[Narrow Gauge - 3ft Base Map](mods/NarrowGaugeBaseMap)** (`dibujaron/narrow-gauge-base-map`): the base game map with every track 3 ft, a testbed and an example map setup.
+
+In progress:
+
+- **[Uintah & Western](mods/UintahAndWestern/README.md)** (`dibujaron/uintah-and-western`): a 3 ft railroad on real Utah terrain (map and lore).
 - **[Western Structures](mods/WesternStructures/README.md)** (`dibujaron/western-structures`): parametric western railroad buildings (Blender scripts, built with the Railroader ADK), starting with a frame enginehouse.
+- **[White Pass Diesels](mods/WhitePassDiesels/README.md)**: original models of the White Pass & Yukon GE shovelnose diesels.
 
-`docs/` and `tools/` at the root are shared and for development only.
+`docs/` and `tools/` at the root are shared and for development only. Design decisions are in [docs/open-questions.md](docs/open-questions.md).
+
+## Building
+
+Each C# mod builds with `dotnet build -c Release` from its folder, after copying its `Paths.user.example` to `Paths.user` and pointing it at your Railroader install and ModDev folder. See each mod's README.
+
+## License
+
+[MIT](LICENSE). Contributions, bug reports and ideas are welcome: open an issue or a pull request.
+
+No game assets are included: the mods build their equipment and maps from the player's own install at load time.
