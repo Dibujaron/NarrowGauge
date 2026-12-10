@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "identifier": "dibujaron/ws-enginehouse-2",
+      "metadata": {
+        "name": "Frame Enginehouse, 2 Stalls",
+        "description": "Board-and-batten enginehouse, 10 x 26 m, corrugated roof. Origin at rail head on the centreline at the door face; tracks at X = -2.25 and +2.25, running into the building along -Z (doors at Z = 0).",
+        "tags": ["western", "railway", "enginehouse", "wood"],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./enginehouse-2",
+        "cullingRadius": 40,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [11.0, 27.0],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": { "position": [0, -0.05, -13.0] }
+          }
+        }
+      }
+    }
+  ]
+}

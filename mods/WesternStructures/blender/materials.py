@@ -1,0 +1,35 @@
+"""Material table shared by the Blender scripts, the texture packer and the Unity build.
+
+name -> dict:
+  src:    Poly Haven texture set in textures/ (diff, nor, rough, ao)
+  tint:   sRGB target colour; the diffuse is recoloured to it (keeps grain
+          and value variation, swaps the hue). None = keep the source colour
+  chroma: how much of the source's own colour survives the tint (0..1)
+  tile:   metres covered by one texture repeat (UVs are world metres / tile)
+  metal:  metallic value
+  wear:   the game shader's Wear (0..1): brown grime in occluded areas
+  rough / colour: for flat materials (no src), linear RGB
+  size:   texture size in the pack (default --size)
+  shared: use a material from the game's shared pack instead (by name)
+"""
+MATERIALS = {
+    # unpainted board-and-batten, sun-bleached
+    "siding": dict(src="weathered_planks", tint=(0.66, 0.60, 0.52), chroma=0.25, tile=3.2, metal=0.0, wear=0.2),
+    # oxide-red paint: corner boards, fascia, barge boards, doors
+    "trim": dict(src="distressed_painted_planks", tint=(0.44, 0.16, 0.11), chroma=0.0, tile=1.6, metal=0.0, wear=0.15, size=512),
+    "door": dict(src="distressed_painted_planks", tint=(0.44, 0.16, 0.11), chroma=0.0, tile=2.4, metal=0.0, wear=0.25, size=512),
+    # cream paint: window casings, sash, muntins
+    "sash": dict(src="distressed_painted_planks", tint=(0.86, 0.81, 0.69), chroma=0.0, tile=1.6, metal=0.0, wear=0.1, size=512),
+    "roof": dict(src="worn_corrugated_iron", tint=None, tile=1.8, metal=0.6, wear=0.15),
+    "glass": dict(shared="Window/Railroader Window Glass (Shared)", colour=(0.03, 0.035, 0.04), rough=0.05, metal=0.0),
+    "stone": dict(colour=(0.42, 0.37, 0.31), rough=0.9, metal=0.0, wear=0.3),
+    "iron": dict(colour=(0.018, 0.017, 0.016), rough=0.55, metal=0.7, wear=0.0),
+}
+
+
+def diff_name(spec):
+    """Name of the (possibly recoloured) diffuse texture in textures/."""
+    if spec.get("tint") is None:
+        return spec["src"]
+    r, g, b = (int(round(c * 100)) for c in spec["tint"])
+    return f'{spec["src"]}_t{r}-{g}-{b}c{int(spec.get("chroma", 0) * 100)}'

@@ -1,0 +1,37 @@
+# Western Structures
+
+`dibujaron/western-structures` (name provisional). Parametric western railroad buildings for Railroader MoW, made as Blender scripts and built into an asset pack with the Railroader ADK. Used by the Uintah & Western map; see [`../UintahAndWestern/lore/buildings.md`](../UintahAndWestern/lore/buildings.md) for what goes where.
+
+| Path | What |
+|---|---|
+| `blender/kit.py` | Geometry helpers, world-metre box UVs, preview render, FBX export |
+| `blender/materials.py` | Materials: source texture, tint, tile, metallic, wear, texture size |
+| `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others |
+| `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
+| `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
+| `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |
+| `textures/` | Poly Haven CC0 sources (not committed; see `textures/SOURCES.md`) |
+
+## Build
+
+Needs Blender 4.2 (`C:\Users\dibuj\tools\blender-4.2`), Unity 6000.3.28f1 with a signed-in Hub, and the ADK clone at `C:\Users\dibuj\dev\railroader-adk`.
+
+```
+blender -b --factory-startup --python blender/enginehouse.py -- --stalls 2 --fbx pack/Models/enginehouse-2.fbx [--render preview.png]
+python tools/pack_textures.py
+tools/build.sh
+```
+
+`build.sh` installs to `Documents/Railroader/ModDev/WesternStructures`. An ADK build **mirrors** into ModDev, deleting files the pack lacks, so it must never point at a junctioned folder (such as `ModDev/UintahAndWestern`). Restart the game or reload the map to see changes. Keep each prop's textures under the ADK's 10 MB budget; the build log reports it.
+
+## Conventions
+
+- 1 Blender unit = 1 m. Origin at rail head on the building's centreline at the door face. In Unity the building runs along **-Z** from the doors.
+- Avoid coplanar faces (trim flush with the roof and the like): they z-fight in game. Offset by 5–35 mm.
+- Wear (the shader's brown grime) is set per material; the shader default of 1.0 is far too dirty.
+
+## To do
+
+- [ ] Enginehouse interior: rafters and trusses (author, 2026-12-09: "if we're gonna productionize this", not urgent)
+- [ ] LODs and colliders (none yet)
+- [ ] Ewing works, smelter stacks / ore trestle / slag, false-front towns: see `lore/buildings.md`
