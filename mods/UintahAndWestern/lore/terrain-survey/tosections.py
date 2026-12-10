@@ -12,7 +12,7 @@ for k in keys[1:]:
     i = int(np.argmin(np.linalg.norm(X - p, axis=1))); starts.append(i)
 assert starts == sorted(starts), starts
 ends = starts[1:] + [len(X) - 1]
-cols = ('x', 'z', 'ground', 'rail', 'radius', 'state', 'lat', 'lon', 'cut_e', 'cut_r', 'fill')
+cols = ('x', 'z', 'ground', 'rail', 'radius', 'state', 'lat', 'lon', 'cut_e', 'cut_r', 'fill', 'km')   # km: the optimizer's own (stations are not all 25 m apart at joins)
 for k, a, b in zip(keys, starts, ends):
     out = {c: d[c][a:b + 1] for c in cols if c in d}
     out.update(ds=d['ds'], params={'from': sys.argv[1], 'section': k})

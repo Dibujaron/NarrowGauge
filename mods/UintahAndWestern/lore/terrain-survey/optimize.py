@@ -31,8 +31,9 @@ BLOCK = 1000.0       # mass-haul block (m)
 
 # ---- the line ------------------------------------------------------------------------------
 class Line:
-    def __init__(self, P, R, frozen, s0, end_pt, e0, e1):
+    def __init__(self, P, R, frozen, s0, end_pt, e0, e1, joins=()):
         self.P = np.array(P, float); self.R = np.array(R, float); self.frozen = np.array(frozen, bool)
+        self.joins = np.asarray(joins, float)         # where moves changed the line: stations keep their phase (cost.anchored)
         self.s0 = s0; self.end_pt = np.asarray(end_pt, float); self.e0, self.e1 = e0, e1
         self.lay = Layout(self.P, self.R)
     @property
@@ -89,7 +90,7 @@ def apply_move(P, R, mv):
 
 def price_move(args):
     """Cost change of one move: (delta, a, b_old, b_new) or (inf, ...)."""
-    (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s, h_s, h_m), mv = args
+    (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s, h_s, h_m, joins), mv = args
     i0, i1, newP, newR = mv; m = len(newR)
     P2, R2 = apply_move(P, R, mv)
     fr2 = np.r_[fr[:i0], np.zeros(m, bool), fr[i1 + 1:]]
@@ -104,7 +105,18 @@ def price_move(args):
     a = lay.EC[ka]; b_old = lay.BC[kb]; b_new = lay2.BC[kb2]
     if abs(a - lay2.EC[ka]) > 0.01: return (math.inf, mv, R2)
     s1n = lay2.length - np.linalg.norm(end_pt - P2[-1])
-    wa = max(s0, a - MARGIN); wb_o = min(s1, b_old + MARGIN); wb_n = min(s1n, b_new + MARGIN)
+    # the window on the whole line's own stations (2026-12-10): from a station of the line as it is,
+    # to one; inside, the joins the move leaves (Line.joins, apply_one). Sampled at another phase,
+    # the window priced a different line from the one the whole line has, and claims were noise.
+    og = cost.anchored(s0, s1, joins if len(joins) else None, None, DS)
+    wa = float(og[max(0, np.searchsorted(og, a - MARGIN, 'right') - 1)])
+    wb_o = float(og[min(len(og) - 1, np.searchsorted(og, b_old + MARGIN))])
+    if og[-1] <= b_old: return (math.inf, mv, R2)
+    jb = float(og[np.searchsorted(og, b_old)]); shift_ = b_new - b_old
+    wb_n = wb_o + shift_
+    if wb_n > s1n + 1e-6: return (math.inf, mv, R2)
+    j_old = joins[(joins > wa) & (joins < wb_o)]
+    j_new = np.r_[joins[(joins > wa) & (joins < a - 1.0)], a, jb + shift_, joins[(joins > jb + 1.0) & (joins < wb_o)] + shift_]
     if wb_o <= wa + 50 or wb_n <= wa + 50: return (math.inf, mv, R2)
     if not clear_ok(lay2, a, b_new, pts, pts_s, b_new - b_old, b_old): return (math.inf, mv, R2)
     e_a = np.interp(wa, rail_s, rail); e_b = np.interp(wb_o, rail_s, rail)
@@ -123,10 +135,10 @@ def price_move(args):
     key = (len(P), float(P.sum()), float(R.sum()), float(rail.sum()), float(np.sum(lam)), ka, kb, wa, wb_o, modes)   # this round's line, this stretch
     c_old = _OLD.get(key)
     if c_old is None:
-        c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(a, b_old), modes=modes, grade_fn=gr_o, cen_fn=cen_o)
+        c_old = window_cost(lay, wa, wb_o, e_a, e_b, lam_o, ka + 1, kb - 1, anchors=(j_old, None), modes=modes, grade_fn=gr_o, cen_fn=cen_o)
         if len(_OLD) > 5000: _OLD.clear()
         _OLD[key] = c_old
-    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(a, b_new), modes=modes, grade_fn=gr_n, cen_fn=cen_n)
+    c_new = window_cost(lay2, wa, wb_n, e_a, e_b, lam_n, ka + 1, kb2 - 1, anchors=(j_new, None), modes=modes, grade_fn=gr_n, cen_fn=cen_n)
     if not math.isfinite(c_new) or not math.isfinite(c_old): return (math.inf, mv, R2)
     return (c_new - c_old, mv, R2, wa, wb_o, wb_n, a, b_old)
 
@@ -185,7 +197,11 @@ def regrade(L, rail_s, rail, lam_s, lam):
     """Grade line for the whole line in one DP, termini pinned; returns the grid, rail, per-station
     volumes, states and ground."""
     lam_fn = lambda s: np.interp(s, lam_s, lam)
-    c, st, prof = window_cost(L.lay, L.s0, L.s1, L.e0, L.e1, lam_fn, 1, 0, want=True, cen_fn=lambda s: np.interp(s, rail_s, rail))
+    # the full range of heights (~1 s): banded around the current grade line, which runs straight
+    # across a moved stretch, the whole line missed the moved stretch's best grade line without
+    # touching the band's edge, and a move that saved 40k cost 0.87 M (2026-12-10)
+    c, st, prof = window_cost(L.lay, L.s0, L.s1, L.e0, L.e1, lam_fn, 1, 0, want=True,
+                              anchors=(L.joins, None) if len(L.joins) else (None, None))
     if prof is None: raise RuntimeError('no grade line for the whole line within the limits')
     vol = {k: prof[k] / st['wt'] * DS for k in ('cut_e', 'cut_r', 'fill', 'wall', 'deep')}
     vol['wside'] = prof['wside']
@@ -245,7 +261,12 @@ def apply_one(L, rail_s, rail, lam_s, lam, r):
     mid_e = np.interp(mid_s, [wa, wb_n], [np.interp(wa, rail_s, rail), np.interp(wb_o, rail_s, rail)])
     rail_s, rail = np.r_[rail_s[sel_a], mid_s[1:-1], rail_s[sel_b] + shift], np.r_[rail[sel_a], mid_e[1:-1], rail[sel_b]]
     lam_s = np.where(lam_s > wb_o, lam_s + shift, lam_s)
-    return Line(P2, R2, fr2, L.s0, L.end_pt, L.e0, L.e1), rail_s, rail, lam_s, lam, d
+    a = r[6]                                                         # stations before a stay, after the stretch they shift with it
+    b_old = r[7]
+    og = cost.anchored(L.s0, L.s1, L.joins if len(L.joins) else None, None, DS)   # the stations the whole line has now
+    jb = float(og[np.searchsorted(og, b_old)]) if og[-1] > b_old else b_old      # the first one past the stretch: on from it, the same ground
+    j = np.r_[L.joins[L.joins < a - 1.0], a, jb + shift, L.joins[L.joins > jb + 1.0] + shift]
+    return Line(P2, R2, fr2, L.s0, L.end_pt, L.e0, L.e1, np.unique(j.round(3))), rail_s, rail, lam_s, lam, d
 
 def feasible(L, rail_s, rail, lam_s, lam):
     try: regrade(L, rail_s, rail, lam_s, lam); return True
@@ -296,9 +317,15 @@ def main():
     if a.km:
         k0, k1 = (v * 1000 + s0 for v in a.km)
         fr |= ~((lay.EC >= k0) & (lay.BC <= k1))
-    L = Line(P, R, fr, s0, E1, a.start_z, a.end_z)
+    # an optimizer line (or broaden.py's copy of one) carries its station joins and its settled
+    # mass-haul prices: start from them. From zero (three nudges) the regrade of n3n, same line, came
+    # out 1.06 M dearer, more fill and 14 more trestles (2026-12-10).
+    L = Line(P, R, fr, s0, E1, a.start_z, a.end_z, f.get('joins', ()))
     gq = json.load(open(a.rail)); rail_s = s0 + np.arange(len(gq['rail'])) * gq['ds']; rail = np.array(gq['rail'])
-    lam_s = np.array([s0, L.s1]); lam = np.zeros(2)
+    lam_s = np.array([s0, L.s1]); lam = np.zeros(2); eta0 = 0.4
+    if 'lam' in f and 'km' in f and len(f['lam']) == len(f['km']):
+        lam_s = s0 + np.array(f['km']) * 1000.0; lam = np.array(f['lam']); eta0 = 0.05
+        print(f'mass-haul prices and {len(L.joins)} station joins from {a.init}', flush=True)
     print(f'{len(P)} PIs, {fr.sum()} frozen, {(L.s1 - s0) / 1e3:.2f} km; {a.workers} workers', flush=True)
     global _G, _W, _WF; _init()
     t0 = time.time()
@@ -308,18 +335,18 @@ def main():
     if a.rounds == 0:                                 # regrade only (after broaden.py): no moves
         for _ in range(3):
             g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e
-            lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, 0.4)
+            lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, eta0)
         best_line = (L, rail_s, rail, lam_s, lam)
     for rnd in range(a.rounds):
         if rnd == 0:
             for _ in range(3):
                 g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e
-                lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, 0.4)
+                lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, eta0)
         else:
             # same prices as the moves were priced with: did the claimed gain come true on the whole line?
             g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e
             print(f'   realized on the whole line: {obj0 - regrade.obj:,.0f} (claimed {-gain:,.0f})', flush=True)
-            lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, 0.4 / (1 + rnd / 4))   # step shrinks: the prices settle instead of see-sawing
+            lam_s, lam, cut_b, fil_b = update_lam(g, vol, lam_s, lam, eta0 / (1 + rnd / 4))   # step shrinks: the prices settle instead of see-sawing
         g, e, vol, state, g0 = regrade(L, rail_s, rail, lam_s, lam); rail_s, rail = g, e; obj0 = regrade.obj
         tc = total_cost(L, g, e, vol, state, g0, lam_s, lam)
         tot_now = sum(v for k, v in tc.items() if not k.startswith("n_"))
@@ -340,7 +367,7 @@ def main():
         print(f'round {rnd}: step {steps[si]:.0f} m, {len(L.P)} PIs, {(L.s1 - L.s0) / 1e3:.2f} km, cost {sum(v for k, v in tc.items() if not k.startswith("n_")):,.0f} '
               + ' '.join(f'{k} {v:,.0f}' for k, v in tc.items()) + f'; cut {sum(cut_b) / 1e3:,.0f}k fill {sum(fil_b) / 1e3:,.0f}k m3 ({time.time() - t0:.0f} s)', flush=True)
         pts_s = np.arange(L.s0, L.s1, 10.0); px, pz, _, _ = L.lay.at(pts_s); pts = np.c_[px, pz]
-        ctx = (L.P, L.R, L.frozen, L.s0, L.s1, L.end_pt, rail_s, rail, lam_s, lam, pts, pts_s, g, regrade.helper)
+        ctx = (L.P, L.R, L.frozen, L.s0, L.s1, L.end_pt, rail_s, rail, lam_s, lam, pts, pts_s, g, regrade.helper, L.joins)
         cands = candidates(L, steps[si])
         # don't-look bits: a PI that found nothing last round, with itself and its neighbours where
         # they were, is skipped (most PIs, after the first rounds); a full sweep every 4th round,
@@ -407,7 +434,7 @@ def write(a, L, g, e, vol, state, g0, lam_s, lam, tc, quiet=False):
                lat=la.tolist(), lon=lo.tolist(), ds=float(np.mean(np.diff(g))), km=((g - L.s0) / 1e3).round(4).tolist(),
                cut_e=vol['cut_e'].round(1).tolist(), cut_r=vol['cut_r'].round(1).tolist(), fill=vol['fill'].round(1).tolist(),
                wall=vol['wall'].round(1).tolist(), wside=np.asarray(vol['wside']).astype(int).tolist(),
-               lam=np.interp(g, lam_s, lam).round(3).tolist(),
+               lam=np.interp(g, lam_s, lam).round(3).tolist(), joins=L.joins.round(3).tolist(),
                pi=np.c_[L.P, L.R].round(2).tolist(), frozen=L.frozen.tolist(), cost=tc, price=PRICE, limit=LIMIT, template=cost.TEMPLATE,
                params=vars(a))
     json.dump(out, open(a.out + '.json', 'w'))

@@ -34,6 +34,8 @@ ap.add_argument('--valley-reach', type=float, default=240.0, help='... somewhere
 ap.add_argument('--max-points', type=int, default=12, help='points per river object in the map (longer creeks are split)')
 ap.add_argument('--width-at', type=float, default=14.0, help='river width (m) at 10 km2; +3 m per tenfold of area. The game carves a bed width-10 m wide plus 6 m falloff')
 ap.add_argument('--dry', action='store_true', help="don't write the map")
+ap.add_argument('--prefix', default='creek', help='object ids PREFIX-..., traces in cost.CREEKS (UW_CREEKS); only PREFIX- objects are replaced (branches: bcreek)')
+ap.add_argument('--avoid', nargs='*', default=[], help='trace folders whose creeks are already in the map: channels within 150 m of them are left out')
 a = ap.parse_args()
 
 @nb.njit(cache=True)
@@ -130,6 +132,11 @@ if riv:
     rx = ((np.interp(ss, Lr, Pr[:, 0]) - WF.x0) / CELL).astype(int); rz = ((np.interp(ss, Lr, Pr[:, 2]) - WF.z0) / CELL).astype(int)
     ok_ = (rx >= 0) & (rz >= 0) & (rx < W) & (rz < H); near_river[rz[ok_], rx[ok_]] = True
     near_river = ndimage.binary_dilation(near_river, iterations=15)
+for dd in a.avoid:                                   # creeks another run already put in the map (the main line's, at Myton)
+    for f in glob.glob(os.path.join(dd, '*.npy')):
+        q = np.load(f); rx = ((q[:, 0] - WF.x0) / CELL).astype(int); rz = ((q[:, 2] - WF.z0) / CELL).astype(int)
+        ok_ = (rx >= 0) & (rz >= 0) & (rx < W) & (rz < H); m_ = np.zeros((H, W), bool); m_[rz[ok_], rx[ok_]] = True
+        if ok_.any(): near_river |= ndimage.binary_dilation(m_, iterations=15)
 ch = (eff >= a.area) & np.isfinite(Z) & ~near_river
 idx = np.flatnonzero(ch.ravel())
 # heads: channel cells no channel cell drains into
@@ -254,13 +261,13 @@ for i, q in enumerate(out[:40]):
 if a.dry:
     import pickle; pickle.dump(out, open(os.environ.get("CREEKS_DUMP", os.devnull), "wb")); sys.exit()
 
-cd = os.path.join(ROOT, 'lore', 'terrain-survey', 'creeks'); os.makedirs(cd, exist_ok=True)
-for f in glob.glob(os.path.join(cd, 'creek-*.npy')): os.remove(f)
+cd = cost.CREEKS; os.makedirs(cd, exist_ok=True); P_ = a.prefix + '-'
+for f in glob.glob(os.path.join(cd, P_ + '*.npy')): os.remove(f)
 mp = os.path.join(ROOT, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8')); objs = d.setdefault('objects', {})
-for kk in [kk for kk in objs if kk.startswith('creek-')]: del objs[kk]
+for kk in [kk for kk in objs if kk.startswith(P_)]: del objs[kk]
 n_obj = 0; pieces = []
 for i, q in enumerate(out):
-    cid = 'creek-%03d' % i
+    cid = P_ + '%03d' % i
     np.save(os.path.join(cd, cid + '.npy'), q)
     # in the map, short pieces (--max-points, overlapping by a point) with hashed ids, written in id
     # order. The game puts every river segment's two terrain modifiers into an AABB tree
@@ -274,7 +281,7 @@ for i, q in enumerate(out):
             nx = q[min(j0 + j + 1, len(q) - 1)]; pv = q[max(j0 + j - 1, 0)]
             yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
             points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
-        key = 'creek-' + hashlib.sha1(('%s-%d' % (cid, pc)).encode()).hexdigest()[:10]
+        key = P_ + hashlib.sha1(('%s-%d' % (cid, pc)).encode()).hexdigest()[:10]
         pieces.append((key, {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
                              'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}))
         n_obj += 1

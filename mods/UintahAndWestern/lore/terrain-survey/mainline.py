@@ -23,13 +23,16 @@ for k, r in secs:
     first = 0 if not X else 1
     X += list(x[first:]); Z += list(z[first:]); G += list(g[first:]); E += list(e[first:]); S += [k] * (len(x) - first)
     ST += list(r.get('state', [0] * len(x))[first:])     # optimize.py: 0 ground, 1 trestle, 2 tunnel
-    K += list(km0 + np.arange(first, len(x)) * ds / 1000)
-    gr = np.abs(np.diff(e)) / ds * 100; h = e - g
+    # the optimizer's own km where the section has it: its stations are not all ds apart (station joins,
+    # 2026-12-10), and counting ds per station made a 2.94% pitch over 34 m read 4% over "25 m"
+    kk = np.array(r['km']) if 'km' in r else km0 + np.arange(len(x)) * ds / 1000
+    K += list(kk[first:]); dd = np.diff(kk) * 1000
+    gr = np.abs(np.diff(e)) / np.maximum(dd, 1e-6) * 100; h = e - g
     th = np.unwrap(np.arctan2(np.diff(z), np.diff(x))); R = np.array(r['radius'])
-    rows.append((k, NAMES.get(k, k), km0, (len(x) - 1) * ds / 1000, g[0], g[-1], gr.max(),
-                 *(np.sum((gr > lo) & (gr <= hi + 1e-6)) * ds / 1000 for lo, hi in ((-1, 2), (2, 3), (3, 5))),
+    rows.append((k, NAMES.get(k, k), kk[0], kk[-1] - kk[0], g[0], g[-1], gr.max(),
+                 *(np.sum(dd * ((gr > lo) & (gr <= hi + 1e-6))) / 1000 for lo, hi in ((-1, 2), (2, 3), (3, 5))),
                  R.min(), np.degrees(np.abs(np.diff(th))).sum(), -h.min(), h.max(), np.sum(earth(h)) * ds / 1000))
-    km0 += (len(x) - 1) * ds / 1000
+    km0 = kk[-1]
 X, Z, G, E, K = map(np.array, (X, Z, G, E, K))
 grade = np.r_[np.abs(np.diff(E)) / np.maximum(np.hypot(np.diff(X), np.diff(Z)), 1e-6) * 100, 0]
 

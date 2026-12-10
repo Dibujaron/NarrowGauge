@@ -25,9 +25,10 @@ ap.add_argument('--reach', type=float, default=14.0, help='widest grove, metres 
 ap.add_argument('--grove', type=float, default=250.0, help='typical grove length, m')
 a = ap.parse_args()
 CD = os.path.join(HERE, '..', 'lore', 'terrain-survey', 'creeks')
+CDB = os.path.join(HERE, '..', 'lore', 'terrain-survey', 'creeks-branches')     # the branches' creeks (bcreek-*)
 
 pts = []                                   # dense bank points: x, z, half-width, grove reach (0 = none)
-for f in sorted(glob.glob(os.path.join(CD, 'creek-*.npy'))):
+for f in sorted(glob.glob(os.path.join(CD, 'creek-*.npy')) + glob.glob(os.path.join(CDB, 'bcreek-*.npy'))):
     q = np.load(f); L = np.r_[0, np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])))]
     s = np.r_[np.arange(0, L[-1], 3.0), L[-1]]
     rng = np.random.default_rng(zlib.crc32(os.path.basename(f).encode()))

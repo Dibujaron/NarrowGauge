@@ -76,6 +76,7 @@ PRICE = dict(
     stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
     offmap=1e5,                     # per m off the game's terrain tiles
     edge=5000.0, edge_reach=150.0,  # per m within edge_reach m of unfetched ground (see stations())
+    trace_area=5.0, trace_reach=300.0,   # km2, m: D8 draws this big within this far of a traced creek are that creek (tools/creeks_all.py --area)
     wash_area=0.05,                 # km2: drainage this big crossing the line needs an opening (no culverts in the game)
     # A creek (drainage over stream_area) carries water: it is bridged, the deck this far above
     # the ground across the channel's width, 1.5 m + 0.75 m per tenfold of drainage over 0.05 km2
@@ -177,6 +178,9 @@ TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, rock_soft=1.0, ear
 PRECARVE = os.environ.get('UW_PRECARVE', 'C:/Users/dibuj/dev/uw-terrain-precarve')
 CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5-v4')   # v4: all 5,553 tiles (2026-12-10, n3e corridor)
 TILE = 500.0; K = 200; RES = TILE / K
+# 30 m whole-basin drainage box (x0, z0, x1, z1); the branches have their own (UW_DRAIN_BOX)
+DRAIN_BOX = tuple(float(v) for v in os.environ.get('UW_DRAIN_BOX', '-80000,-90000,30000,15000').split(','))
+CREEKS = os.environ.get('UW_CREEKS', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'creeks'))
 
 def build_cache():
     import rrterrain
@@ -184,6 +188,8 @@ def build_cache():
     import glob, re
     tiles = sorted({tuple(int(v) for v in re.match(r'tile_(-?\d+)_(-?\d+)\.riff', os.path.basename(p)).groups())
                     for p in glob.glob(os.path.join(PRECARVE, 'tile_*.riff'))})   # Terrain.json there lists only the first fetch
+    if os.environ.get('UW_TILES'):                    # a cache of its own for part of the map (the branches: UW_TILES = json list)
+        want = {tuple(v) for v in json.load(open(os.environ['UW_TILES']))['tiles']}; tiles = [t for t in tiles if t in want]
     os.makedirs(CACHE, exist_ok=True)
     S = np.lib.format.open_memmap(os.path.join(CACHE, 'stack.npy'), 'w+', np.float32, (len(tiles), K + 1, K + 1))
     q = np.arange(K + 1) * (n - 1) / K
@@ -228,7 +234,7 @@ class Ground:
 class Water:
     def __init__(self):
         from drainage import Drainage
-        self.D = Drainage(-80000, -90000, 30000, 15000, fill=True, down=2)
+        self.D = Drainage(*DRAIN_BOX, fill=True, down=2)
     def __call__(self, X, Z): return self.D.area(X, Z)
 
 # ---- washes: drainage on the game's own ground, 10 m -----------------------------------------
@@ -303,7 +309,7 @@ def _flood_d8(Z, cell):
 
 def Drainage_coarse():
     from drainage import Drainage
-    return Drainage(-80000, -90000, 30000, 15000, fill=True, down=2)
+    return Drainage(*DRAIN_BOX, fill=True, down=2)
 
 class Washes:
     """Drainage area (km2) on the game ground at 10 m, over the fetched tiles."""
@@ -672,8 +678,30 @@ def anchored(s0, s1, a, b, step):
             else: v = np.r_[v, x1]
         return v
     if a is None: return run(s0, s1)
+    if np.ndim(a):
+        # joins (optimize.Line.joins): runs forward from s0 and from each join. The whole line keeps
+        # its stations through a move that changes its length: before the move's stretch they stay put,
+        # after it they shift with the line (2026-12-10: re-sampled at a new phase, the whole line's
+        # price moved +-0.25 M with the line unchanged, and the optimizer's rounds were noise)
+        cuts = [float(j) for j in np.sort(np.asarray(a, float)) if s0 + 1.0 < j < s1 - 1.0]
+        ends = [s0] + cuts + [s1]
+        return np.r_[np.concatenate([run(ends[k], ends[k + 1])[:-1] for k in range(len(ends) - 1)]), s1]
     pre = a - run(0.0, a - s0)[::-1]
     return np.r_[pre[:-1], run(a, b)[:-1], run(b, s1)]
+
+def span(s, lo, hi):
+    """Stations of an opening lo..hi: round(length / spacing) of them, at least one, centred on it.
+    By position alone (s within lo..hi) a 25 m opening took one station or two as the stations fell,
+    its trestle 25 m or 50 m, and the search picked the phases that dropped one (2026-12-10: the same
+    line priced 12.06-12.92 M by station phase alone, most of it trestles)."""
+    m = np.zeros(len(s), bool)
+    if hi < s[0] - 25.0 or lo > s[-1] + 25.0: return m
+    dsm = float(np.median(np.diff(s))) if len(s) > 1 else 25.0
+    n = max(1, int(round((hi - lo) / dsm)))
+    c = 0.5 * (lo + hi); i0 = int(np.argmin(np.abs(s - c)))
+    a_ = i0 - (n - 1) // 2 if s[i0] >= c else i0 - n // 2
+    m[max(0, a_):max(0, a_ + n)] = True
+    return m
 
 def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     """Stations about every ds m from s0 to s1 along a Layout (anchored, see anchored()), with
@@ -717,7 +745,16 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     # (a crossing, not a run along the channel); stations within the channel's width stay open
     op = np.zeros(n, bool); washes = []; clear = np.zeros(n)
     if WF is not None:
-        s5 = anchored(s0, s1, anchors[0], anchors[1], 5.0); x5, z5, _, _ = lay.at(s5); A5 = WF(x5, z5)
+        s5 = anchored(s0, s1, anchors[0], anchors[1], 5.0)
+        # look 200 m past both ends: a window that stopped at its ends saw a draw at its edge with one
+        # bank only (no far bank to check) and opened it, where the whole line had none; every move's
+        # before-price was off by up to ~1 M (2026-12-10). Only stations s0..s1 are opened.
+        pad = 5.0 * np.arange(40, 0, -1)
+        s5 = np.r_[s5[0] - pad, s5, s5[-1] + pad[::-1]]; s5 = s5[(s5 >= 0) & (s5 <= lay.length)]
+        x5, z5, _, _ = lay.at(s5)
+        # the largest drainage within 7 m of each sample (2026-12-10): read at the point, a 10 m D8 channel
+        # was caught or missed by where the 5 m samples fell, and the optimizer learned to miss them
+        A5 = np.max([WF(x5 + ox, z5 + oz) for ox in (-7.0, 0.0, 7.0) for oz in (-7.0, 0.0, 7.0)], axis=0)
         _, Ach5, _ = WF.flood(x5, z5); g5 = G(x5, z5)
         # the traced creeks (tools/creeks_all.py: the water in the map): where the line crosses one, at
         # the angle it crosses it. The opening is the water's width plus its banks over sin(angle), so
@@ -731,12 +768,13 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 a0 = sc
                 if xc and xc[-1][2] == cid and sc - xc[-1][0] < 150: a0 = xc[-1][0]   # along the channel: one opening
                 xc.append((sc, a_, cid)); washes.append((sc, float(a_)))
-                wide = (s >= a0 - half) & (s <= sc + half); wide[int(np.argmin(np.abs(s - sc)))] = True
+                wide = span(s, a0 - half, sc + half)
                 op |= wide
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(max(a_, p['wash_area']) / p['wash_area'])
                 clear = np.where(wide, np.maximum(clear, cl), clear)
             from scipy.spatial import cKDTree
             near_tr = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=100.0)
+            near_far = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=p['trace_reach'])[0]
             # alongside the water without crossing it: a station within creek_edge m of a creek's water
             # edge is held like a crossing (on trestle with clearance, or the line keeps off), or its
             # bank buries the water and dams the creek (2026-12-10, author at km 52.6)
@@ -751,6 +789,12 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             # opened above. (Was: any trace within 100 m with 30% of the *combined* channel's area, so a
             # 2.67 km2 draw 73 m above its 14 km2 creek was taken for it and filled 20 m deep, km 41.5)
             if CK is not None and near_tr[0][i] <= 40.0 and a_ / 3.0 <= CK['area'][near_tr[1][i]] <= 3.0 * a_: continue
+            # creek-sized drainage near a trace: the traces are the water (tools/creeks_all.py traces every
+            # channel over trace_area), so their crossings stand for it. Beside a big creek the 10 m D8
+            # channel turns up at some sample phases and not others, 40-100 m off the trace; taken as a
+            # crossing, it opened 100 m of phantom trestle in one trial and not the next (2026-12-10: a
+            # 237 km2 "draw" beside Minnie Maud Creek, km 52.3, made one move's price 1.8 M wrong)
+            if CK is not None and a_ >= p['trace_area'] and np.isfinite(near_far[i]): continue
             if A5[max(0, i - 8):i + 9].min() > 0.5 * a_: continue
             # only where the ground shows a channel: the bed at least channel_depth below the ground
             # on both sides within 80 m along the line. On a flat, drainage routed across it finds
@@ -779,11 +823,12 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             if dw and a_ >= p['stream_area'] and s5[i] - dw[-1][0] < 150 and abs(dw[-1][1] - a_) < 0.25 * a_:
                 a0 = dw[-1][0]
             dw.append((s5[jb], float(a_))); washes.append((s5[jb], float(a_)))
-            wide = (s >= a0 - half) & (s <= max(s5[j1], s5[jb]) + half); wide[int(np.argmin(np.abs(s - s5[jb])))] = True
+            wide = span(s, a0 - half, max(s5[j1], s5[jb]) + half)
             op |= wide
             if a_ >= p['stream_area']:                        # a creek: bridged with clearance across its channel
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])
                 clear = np.where(wide, np.maximum(clear, cl), clear)
+    washes = [w_ for w_ in washes if s0 <= w_[0] <= s1]
     return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc)
 
 _CK = False
@@ -794,7 +839,7 @@ def creeks():
     if _CK is False:
         import glob
         from scipy.spatial import cKDTree
-        fs = sorted(glob.glob(os.path.join(HERE, 'creeks', 'creek-*.npy')))
+        fs = sorted(glob.glob(os.path.join(CREEKS, '*.npy')))
         if not fs: _CK = None; return None
         seg = []; pts = []; area = []
         for k, f in enumerate(fs):

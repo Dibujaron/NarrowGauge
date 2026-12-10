@@ -200,7 +200,56 @@ rendered from above before flying. One helper district is attractive; two is "a 
 - **Still coarse:** the 100 m route grid can't follow one wall of a ~150 m canyon; it gains length
   with small loops, and the optimizer inherits them. Next: the 50 m route.
 
-## Round after n3c's flight (2026-12-10) -- start here
+## The optimizer was pricing noise (2026-12-10, day) -- start here
+
+n3m (from n3l, the planned pass) wandered 12.5-14.1 M for 24 rounds; every round claimed ~4 M of gains
+and the whole line realized -0.7 to +1 M. Checking single moves (claimed against realized on the
+whole line) found the window price and the whole-line price disagreeing by up to 2 M on one move.
+Four causes, all fixed; afterwards 25 of 25 top moves realized within a few % of their claim:
+1. **Station phase.** The whole-line regrade sampled stations every 25 m from the start, so a move
+   that changed the line's length re-sampled everything downstream. Same line, phase shifted: price
+   +-0.25 M. Now `Line.joins`: stations run forward from the start and from each join (`cost.anchored`
+   with an array), a move adds joins at its start and at the first old station past it, so the line
+   outside a move keeps its exact stations. Move windows start and end on the line's own stations
+   with the joins the move will leave. Joins are written to the output (`joins`) and read on `--init`.
+2. **Window edges.** Draw detection on 5 m samples stopped at the window's ends: a draw at the edge had
+   no far bank, `min(lb, nan)` returned the near bank, and the window opened a phantom crossing. Now
+   detection looks 200 m past both ends and only opens stations inside.
+3. **Creek-sized draws.** Beside a big creek the 10 m D8 channel showed up at some sample phases, 40-100
+   m off the trace, as a "237 km2 draw" with a 54 m opening each side. D8 draws over `trace_area` (5 km2,
+   creeks_all's threshold) within `trace_reach` (300 m) of a trace now defer to the traces.
+4. **The banded whole-line DP.** Banded around the current grade line, which a move leaves running
+   straight across its stretch, it missed the stretch's best grade line without touching the band's
+   edge (0.87 M on a 40k move). The whole-line regrade now uses the full height range (~1 s).
+Then the line had been fitted to its own sampling: n3n (11.36 M) re-priced at other phases came out
+12.06-12.92 M, mostly trestles. Two more fixes for that: drainage read as the largest within 7 m of each
+5 m sample (a 10 m channel is caught whatever the phase), and openings get round(length / spacing)
+stations centred on them (`cost.span`), not whatever stations fell inside. Openings now steady across
+phases (406-419); the trestle-height price in deep ravines (h^2 at 25 m stations) still moves +-3% with
+phase. Not exploitable the same way; leave it unless it shows.
+Also: a regrade-only run (`--rounds 0`) started the mass-haul prices from zero and came out 1 M dearer
+on the same line; `--init` now reads `lam` (and `joins`) and steps the prices gently (eta 0.05).
+`mainline.py` numbered stations as 25 m apart: with joins a 2.94% pitch over 34 m read 4%; it now uses
+the optimizer's km (tosections passes it through), which also ends the export km drift.
+
+**Lines.** n3n (from n3m's best, consistent pricing): 12.46 -> 11.36 M in 33 rounds, steady descent.
+n3p (from n3n under the phase-robust openings, which price ~1 M of draws the old sampling missed): 13.38
+-> 11.79 M. `--rounds 0` on n3p reproduces it (11.84 M).
+**Broadening, priced.** Blind broadening was no longer cheap: n3p hugs Gate Canyon's walls, and pushing
+curves 6 m inward put them out over the re-entrants (+1.29 M, +11%, 57 more trestle stations, km 71-75;
+3 m: +4%). The author: "for any curve, can we make this bigger easily? cool do it." `broaden.py` now
+prices each widening as an optimizer move (price_move): a few radii toward the goal, PI kept / moved
+out along the bisector / halfway, and a curve takes the largest radius costing at most --budget (3k).
+On n3p: 127 curves tight or short of arc, 18 widened (median 111 -> 150 m), +0.3% (11.84 -> 11.87 M);
+curves <= 100 m 101 -> 93. The rest cost more than 3k each: the optimizer already tries radius x1.33
+and keeps it when it pays, so on a converged line what's left to widen costs earthwork. **n3r** (n3p,
+priced broaden) is the line in the map: 135.40 km, max 2.94%, 26 creek crossings all on trestle.
+
+**Terrain without the editor:** `tools/fetch_tiles.py` (see its docstring; decompiled Map.Runtime.dll).
+Heights identical to an editor fetch. Branch corridors fetched with it (branches/RUN.md).
+`tools/trim_tiles.py` drops tiles beyond --width of the final lines (trim.json; build_terrain skips them).
+
+## Round after n3c's flight (2026-12-10)
 
 The fixes for the n3c flight notes below, all as prices or drawing, none for a spot. Run `reloc/n3d`
 from n3c (`--ruling 0.03 --helpers none --keep ''`).

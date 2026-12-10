@@ -55,7 +55,10 @@ print(f'{len(new)} new tiles copied into {a.pristine}')
 out = a.precarve.rstrip('/\\') + '-build'
 if os.path.isdir(out): shutil.rmtree(out)
 os.makedirs(out)
-for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')): shutil.copy2(f, out)
+# tiles trimmed off the map (tools/trim_tiles.py, trim.json) stay out; their pristine copies stay
+tp = os.path.join(ROOT, 'trim.json'); trimmed = {tuple(t) for t in json.load(open(tp))['tiles']} if os.path.exists(tp) else set()
+for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
+    if xy(f) not in trimmed: shutil.copy2(f, out)
 block = [f for f in glob.glob(os.path.join(a.precarve, 'tile_*.riff')) if in_block(xy(f))]
 for f in block: shutil.copy2(f, out)
 shutil.copy2(os.path.join(LIVE, 'Terrain.json'), out)
@@ -75,6 +78,7 @@ if os.path.isdir(base): shutil.rmtree(base)
 run(os.path.join(HERE, 'creek_trees.py'), '--tiles', out)
 os.makedirs(base)
 for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
+    if xy(f) in trimmed: continue
     b = open(os.path.join(out, os.path.basename(f)), 'rb').read()
     if b'RBIO' not in chunks(b): continue
     i, n = chunks(b)[b'RBIO']
