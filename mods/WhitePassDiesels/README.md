@@ -6,7 +6,7 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 
 | Path | What |
 |---|---|
-| `blender/shovelnose.py` | Parametric GE 90 body: lofted carbody with raked, rolled nose; radiator housing, windows, grilles, underframe; plow and plain pilot as separate models. `--render` preview (`--cam`, `--pilot`), `--side` ortho side view, `--export pack/` writes the FBXs and paint maps |
+| `blender/shovelnose.py` | Parametric GE 90 body: one closed hull (rings to the cab, then the nose as a height field: raked profile, crowned face, 0.85 m plan corners, roll-over into the roof), given a 5 cm shell and with the windows cut through it (dark interior, glass in the openings, cab bulkhead); radiator housing, grilles, underframe; plow and plain pilot as separate models following the nose outline. `--render` preview (`--cam`, `--pilot`), `--side` ortho side view, `--export pack/` writes the FBXs, paint maps and the baked body albedo (AO + grime) |
 | `blender/paintmap.py` | Paint schemes as rules on 3D position, rasterized into the body's UV space as control maps (R/G/B = Primary/Secondary/Tertiary, black = Extra/roof) |
 | `tools/definitions.py` | Writes `pack/Definitions.json`: the loco and one CarStyle per scheme |
 | `tools/build.sh`, `tools/LocoHeadlessBuild.cs` | Blender export, definitions, headless ADK build into `ModDev/WhitePassDiesels` (a plain folder) |
@@ -39,7 +39,7 @@ The side view is checked against the diagram by overlay (`--side`, then composit
 1. [x] Massing from the diagram, checked by overlay.
 2. [x] Nose from photos: three windshield panes wrapping the corners, roof-edge headlight box, full-width plow in body colour (optional, with a plain pilot as the alternative).
 3. [x] Export and pack: body, plow and pilot models; paint-map body (`Exterior Colorable`) plus colourable underframe, pilot, grilles and stack; box colliders on layer 8; a `MaterialMap` on each prefab. Standard gauge on the SD7's `rr/truck.emd.flexcoil`.
-4. [ ] In game: spawn, scale and orientation, trucks, couplers, paint schemes, plow/pilot switch, decal placement, cab seats. Then the sound/smoke DLL.
+4. [ ] In game (first test 2026-12-09): spawns and runs. Feedback fixed: nose was a flat slab (now rebuilt from photos 95-389, 98-184, 90-812); the paint showed behind the window glass (windows now cut through the shell); body looked like a default material (flat white albedo, 0.55 smoothness: now a baked AO/grime albedo, 0.35, smooth normals). The Bell component threw an NRE (`BellComponentBuilder` needs an Animator on the model) and is left out until the model has one. Still to check: spawn, scale and orientation, trucks, couplers, paint schemes, plow/pilot switch, decal placement, cab seats. Then the sound/smoke DLL.
 5. [x] Paint schemes, F7-style: Two-Tone (default), Two-Tone with Nose Wings, Belt Stripe, Solid. All four zones can be edited in Customize.
 6. [ ] Own C-C truck model (GE, 34" wheels) at both gauges; 3 ft variant registered with the base mod's `TrackGauge` when present (optional dependency).
 7. [ ] Details: handrails, steps, horns, headlights (`Headlight` components), number boards, snow plow option.

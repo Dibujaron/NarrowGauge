@@ -51,22 +51,63 @@ TRUCK_F = AXLES_F[1]
 TRUCK_R = AXLES_R[1]
 
 # --- carbody shape (judged from photos and the diagram's side elevation) --
-Y_FRONT = HALF - 0.47       # nose face at sill height
+#
+# The body is one closed hull: transverse rings from the flat rear end sheet
+# to the cab, then the nose as a height field seen from the front, y(x, z).
+# The nose has a raked, slightly bulging centreline profile, a crowned face,
+# big plan corners (the outer windshields sit on them) and a roll-over into
+# the roof. Openings (windows) are cut later, through a 5 cm thick shell.
+Y_FRONT = HALF - 0.47       # nose at sill height (centreline)
 Y_REAR = -HALF + 0.42       # flat rear end sheet
-RAKE = 0.64                 # nose leans back this far from sill to roof
 R_ROOF = 0.55               # roof-to-side radius
-R_NOSE_TOP = 0.50           # nose roll-over into the roof (unsheared)
-R_NOSE_PLAN = 0.40          # nose corners in plan
+R_PLAN = 0.85               # nose corners in plan (photos of 95, 98)
+R_TOP = 0.60                # nose roll-over into the roof
+CROWN = 0.10                # how far the face's centre stands ahead of its corners
+PNORM = 4.0                 # blend of plan and roof roll-off at the upper corners
 R_REAR_TOP = 0.22
 R_REAR_PLAN = 0.12
 Z_BAND = 2.32               # yellow over green
+SHELL = 0.05                # carbody sheet thickness as modelled (window reveals)
+# centreline profile of the nose, (z, y): nearly plumb and a little full
+# below the band, then the windshield raked back about 20 degrees
+PROFILE = [(Z_SILL_BOT, Y_FRONT), (1.55, Y_FRONT + 0.015), (2.00, Y_FRONT - 0.035),
+           (2.35, Y_FRONT - 0.12), (2.70, Y_FRONT - 0.24), (3.30, Y_FRONT - 0.46),
+           (3.90, Y_FRONT - 0.67)]
+
+# hull sampling: columns across (dense at the sides), rows up the side at
+# fixed heights to Z_FIX, then up to the roof line (dense at the roof)
+NX = 44
+XN = [math.sin(math.pi / 2 * (-1 + 2 * i / NX)) for i in range(NX + 1)]
+Z_FIX = 2.90
+LOW_Z = sorted(set([Z_SILL_BOT + (Z_FIX - Z_SILL_BOT) * k / 14 for k in range(15)] + [Z_BAND]))
+UP_T = [math.sin(math.pi / 2 * k / 12) for k in range(1, 13)]
+NROW = len(LOW_Z) + len(UP_T)
 
 
-def nose_shear(y, z):
-    """Lean the nose back: points ahead of the cab slide aft with height."""
-    t = min(max((y - 4.4) / 1.1, 0.0), 1.0)
-    t = t * t * (3 - 2 * t)
-    return y - t * RAKE * (z - Z_SILL_BOT) / (H_ROOF - Z_SILL_BOT)
+def profile_y(z):
+    """Centreline y of the nose at height z (cubic Hermite through PROFILE)."""
+    p = PROFILE
+    if z <= p[0][0]:
+        return p[0][1]
+    if z >= p[-1][0]:
+        return p[-1][1]
+    k = max(i for i in range(len(p) - 1) if p[i][0] <= z)
+    (z0, y0), (z1, y1) = p[k], p[k + 1]
+
+    def slope(i):
+        a, b = p[max(i - 1, 0)], p[min(i + 1, len(p) - 1)]
+        return (b[1] - a[1]) / (b[0] - a[0])
+    h = z1 - z0
+    t = (z - z0) / h
+    m0, m1 = slope(k) * h, slope(k + 1) * h
+    return ((2 * t ** 3 - 3 * t ** 2 + 1) * y0 + (t ** 3 - 2 * t ** 2 + t) * m0
+            + (-2 * t ** 3 + 3 * t ** 2) * y1 + (t ** 3 - t ** 2) * m1)
+
+
+def roll(d, r):
+    """How far a quarter-round of radius r pulls back at distance d from its edge."""
+    d = min(max(d, 0.0), r)
+    return r - math.sqrt(max(r * r - (r - d) ** 2, 0.0))
 
 
 def round_off(y, y_end, r, sign):
@@ -78,29 +119,48 @@ def round_off(y, y_end, r, sign):
     return r - math.sqrt(max(r * r - d * d, 0.0))
 
 
+def top_at(x, hw, top, r):
+    """Roof line of a section: flat top, quarter-round corners."""
+    ax = abs(x)
+    if ax <= hw - r:
+        return top
+    d = min(ax - (hw - r), r)
+    return top - r + math.sqrt(max(r * r - d * d, 0.0))
+
+
 def station(y):
-    """Half-width, top height and roof radius of the body at unsheared y."""
-    hw, top = HW, H_ROOF
-    hw -= round_off(y, Y_FRONT, R_NOSE_PLAN, +1) + round_off(y, Y_REAR, R_REAR_PLAN, -1)
-    top -= round_off(y, Y_FRONT, R_NOSE_TOP, +1) + round_off(y, Y_REAR, R_REAR_TOP, -1)
-    r = min(R_ROOF, hw - 0.05, top - Z_SILL_BOT - 0.05)
-    return hw, top, r
+    """Half-width, top and roof radius of the body at station y (rear end rounding)."""
+    hw = HW - round_off(y, Y_REAR, R_REAR_PLAN, -1)
+    top = H_ROOF - round_off(y, Y_REAR, R_REAR_TOP, -1)
+    return hw, top, min(R_ROOF, hw - 0.05, top - Z_SILL_BOT - 0.05)
 
 
-def section(hw, top, r, n=6):
-    """Closed cross-section (x, z), counter-clockwise seen from the front:
-    bottom corners square, roof corners round, a vertex on each side at the
-    paint band. Always 4 + 2 (n + 1) points; index 2 and -1 are the band."""
-    zb = min(Z_BAND, top - r - 0.01)
-    pts = [(-hw, Z_SILL_BOT), (hw, Z_SILL_BOT), (hw, zb)]
-    for i in range(n + 1):                  # right roof corner, side to top
-        a = math.pi / 2 * i / n
-        pts.append((hw - r + r * math.cos(a), top - r + r * math.sin(a)))
-    for i in range(n + 1):                  # left roof corner, top to side
-        a = math.pi / 2 + math.pi / 2 * i / n
-        pts.append((-hw + r + r * math.cos(a), top - r + r * math.sin(a)))
-    pts.append((-hw, zb))
-    return pts
+def grid_xz(i, j, hw=HW, top=H_ROOF, r=R_ROOF):
+    """Section point at column i, row j."""
+    x = hw * XN[i]
+    if j < len(LOW_Z):
+        return x, LOW_Z[j]
+    t = UP_T[j - len(LOW_Z)]
+    return x, Z_FIX + t * (top_at(x, hw, top, r) - Z_FIX)
+
+
+def perimeter(hw=HW, top=H_ROOF, r=R_ROOF):
+    """Section outline (x, z): up the left side, over the roof, down the right."""
+    J = NROW - 1
+    return ([grid_xz(0, j, hw, top, r) for j in range(NROW)]
+            + [grid_xz(i, J, hw, top, r) for i in range(1, NX)]
+            + [grid_xz(NX, j, hw, top, r) for j in range(J, -1, -1)])
+
+
+def nose_y(x, z):
+    """y of the nose surface at (x, z), for any point of the full section."""
+    ds = HW - abs(x)
+    dt = top_at(x, HW, H_ROOF, R_ROOF) - z
+    a = (roll(ds, R_PLAN) ** PNORM + roll(dt, R_TOP) ** PNORM) ** (1 / PNORM)
+    return profile_y(z) - a - CROWN * (x / HW) ** 2
+
+
+Y_CAB = min(nose_y(x, z) for x, z in perimeter()) - 0.02   # last plain ring
 
 
 class Mesh:
@@ -138,51 +198,52 @@ class Mesh:
             j = (i + 1) % seg
             bm.faces.new([rings[0][i], rings[0][j], rings[1][j], rings[1][i]])
 
-    def loft(self, mat_fn, sections, cap_front=True, cap_rear=True, split=False):
-        """sections: list of point lists (3D), all the same length, rear to front."""
-        bms = {}
-        rings = []
-        for sec in sections:
-            rings.append(sec)
-        n = len(rings[0])
-
-        def face(pts):
-            c = sum((Vector(p) for p in pts), Vector()) / len(pts)
-            bm = self.bm(mat_fn(c))
-            key = id(bm)
-            cache = bms.setdefault(key, {})
+    def faces(self, mat, polys):
+        """Faces from point lists; points shared by value become one vertex."""
+        bm = self.bm(mat)
+        cache = {}
+        for pts in polys:
             vs = []
             for p in pts:
                 k = (round(p[0], 5), round(p[1], 5), round(p[2], 5))
                 if k not in cache:
                     cache[k] = bm.verts.new(p)
-                vs.append(cache[k])
+                if not vs or vs[-1] is not cache[k]:
+                    vs.append(cache[k])
+            if len(vs) > 1 and vs[0] is vs[-1]:
+                vs.pop()
             if len(set(vs)) >= 3:
                 try:
                     bm.faces.new(vs)
                 except ValueError:
                     pass
 
-        for a, b in zip(rings, rings[1:]):
-            for i in range(n):
-                j = (i + 1) % n
-                face([a[i], a[j], b[j], b[i]])
+    def loft(self, mat, rings, closed=True):
+        """Quads between consecutive rings of equal length."""
+        n = len(rings[0])
+        last = n if closed else n - 1
+        self.faces(mat, [[a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]]
+                         for a, b in zip(rings, rings[1:]) for i in range(last)])
 
-        def cap(ring, rev):
-            # split body caps at the paint band (indices 2 and n-1)
-            parts = [ring] if not split else [ring[:3] + [ring[-1]], ring[2:]]
-            for pts in parts:
-                face(list(reversed(pts)) if rev else pts)
-        if cap_rear:
-            cap(rings[0], True)
-        if cap_front:
-            cap(rings[-1], False)
+    def grid(self, mat, g):
+        """Quads over a 2D array of points g[i][j]."""
+        self.faces(mat, [[g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+                         for i in range(len(g) - 1) for j in range(len(g[0]) - 1)])
 
-    def finish(self, name, mats):
+    def prism(self, mat, outline, c, u, v, d, back, front):
+        """Closed prism: a 2D outline in the (u, v) plane at c, extruded along d."""
+        c, u, v, d = Vector(c), Vector(u), Vector(v), Vector(d)
+        ra = [c + a * u + b * v - back * d for a, b in outline]
+        rb = [c + a * u + b * v + front * d for a, b in outline]
+        self.loft(mat, [ra, rb])
+        self.faces(mat, [list(reversed(ra)), rb])
+
+    def finish(self, name, mats, recalc=True):
         objs = []
         for mat, bm in self.parts.items():
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            if recalc and mat != "glass":
+                bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
             me = bpy.data.meshes.new(f"{name}_{mat}")
             bm.to_mesh(me)
             bm.free()
@@ -194,6 +255,14 @@ class Mesh:
         return objs
 
 
+def smooth(objs, deg=35):
+    """Smooth shading with sharp edges above deg (the nose and roof are curved)."""
+    for ob in objs:
+        me = ob.data
+        me.shade_smooth()
+        me.set_sharp_from_angle(angle=math.radians(deg))
+
+
 def make_materials():
     def mat(name, rgb, rough=0.5, metal=0.0):
         m = bpy.data.materials.new(name)
@@ -203,52 +272,208 @@ def make_materials():
         b.inputs["Roughness"].default_value = rough
         b.inputs["Metallic"].default_value = metal
         return m
-    return {
-        "body_top": mat("body_top", (0.80, 0.55, 0.06), 0.45),
+    mats = {
+        "body": mat("body", (0.80, 0.55, 0.06), 0.45),
         "body_bottom": mat("body_bottom", (0.03, 0.22, 0.08), 0.45),
-        "glass": mat("glass", (0.02, 0.025, 0.03), 0.05, 0.0),
+        "interior": mat("interior", (0.03, 0.03, 0.028), 0.8),
+        "glass": mat("glass", (0.6, 0.65, 0.7), 0.02, 0.0),
         "grille": mat("grille", (0.05, 0.05, 0.05), 0.7, 0.3),
         "under": mat("under", (0.02, 0.02, 0.02), 0.6, 0.3),
         "steel": mat("steel", (0.25, 0.25, 0.25), 0.4, 0.8),
         "lamp": mat("lamp", (0.9, 0.88, 0.75), 0.1),
         "exhaust": mat("exhaust", (0.03, 0.03, 0.03), 0.7, 0.2),
     }
+    g = mats["glass"].node_tree.nodes["Principled BSDF"]
+    g.inputs["Transmission Weight"].default_value = 0.92
+    g.inputs["Alpha"].default_value = 0.35
+    # preview body: the two-tone scheme by height (the game uses the paint maps)
+    nt = mats["body"].node_tree
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Position"], sep.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "CONSTANT"
+    green, yellow = (0.03, 0.22, 0.08, 1), (0.80, 0.55, 0.06, 1)
+    span = 5.0
+    cr.elements[0].position, cr.elements[0].color = 0.0, green
+    cr.elements[1].position, cr.elements[1].color = (Z_BAND - 0.035) / span, (0.01, 0.01, 0.01, 1)
+    e = cr.elements.new((Z_BAND + 0.035) / span)
+    e.color = yellow
+    e = cr.elements.new((H_ROOF - 0.28) / span)
+    e.color = green
+    div = nt.nodes.new("ShaderNodeMath")
+    div.operation = "DIVIDE"
+    div.inputs[1].default_value = span
+    nt.links.new(sep.outputs["Z"], div.inputs[0])
+    nt.links.new(div.outputs[0], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    return mats
 
 
-# --- surface helpers: place flat details on the (sheared) carbody ----------
+# --- carbody --------------------------------------------------------------
 
-def side_panel(m, mat, side, y0, y1, z0, z1, proud=0.012):
-    """A flat rectangle on the straight side sheet (windows, grilles)."""
-    x = side * (HW + proud)
-    m.box(mat, min(x, x - side * 0.03), max(x, x - side * 0.03), y0, y1, z0, z1)
-
-
-def build_body(m):
-    ys = []
-    # dense near the ends, sparse along the straight middle
-    for i in range(0, 25):
-        ys.append(Y_REAR + (R_REAR_TOP + 0.02) * i / 24)
-    for i in range(1, 12):
-        ys.append(Y_REAR + R_REAR_TOP + 0.02 + (4.3 - (Y_REAR + R_REAR_TOP + 0.02)) * i / 12)
-    for i in range(0, 41):
-        ys.append(4.3 + (Y_FRONT - 4.3) * i / 40)
-    ys = sorted(set(round(y, 5) for y in ys))
-    secs = []
+def build_hull(m):
+    """The closed carbody: rear end sheet, rings to the cab, the nose."""
+    ys = [Y_REAR + (R_REAR_TOP + 0.02) * i / 12 for i in range(13)]
+    y = ys[-1]
+    while y < Y_CAB - 0.5:
+        y += 1.0
+        ys.append(min(y, Y_CAB))
+    if ys[-1] < Y_CAB:
+        ys.append(Y_CAB)
+    rings = []
     for y in ys:
         hw, top, r = station(y)
-        sec = section(hw, top, r)
-        secs.append(sec)
-    # resample every section to the same vertex count (they already match)
-    n = len(secs[0])
-    assert all(len(s) == n for s in secs), "section vertex counts differ"
-    rings = []
-    for y, sec in zip(ys, secs):
-        rings.append([(x, nose_shear(y, z), z) for x, z in sec])
+        rings.append([(x, y, z) for x, z in perimeter(hw, top, r)])
+    # the nose joins the body where it turns parallel to the sides and roof
+    rings.append([(x, nose_y(x, z), z) for x, z in perimeter()])
+    m.loft("body", rings)
+    m.faces("body", [list(reversed(rings[0]))])                 # rear end sheet
+    g = [[(lambda x, z: (x, nose_y(x, z), z))(*grid_xz(i, j)) for j in range(NROW)]
+         for i in range(NX + 1)]
+    m.grid("body", g)
+    m.faces("body", [[g[i][0] for i in range(NX + 1)]])        # underside of the nose
 
-    def colour(c):
-        return "body_top" if c.z > Z_BAND else "body_bottom"
 
-    m.loft(colour, rings, split=True)
+def nose_point(c, d, a, b, u, v):
+    """Where the line through c + a u + b v along d meets the nose surface."""
+    p0 = Vector(c) + a * Vector(u) + b * Vector(v)
+    d = Vector(d)
+    lo, hi = -1.5, 1.5
+
+    def g(t):
+        p = p0 + t * d
+        return p.y - nose_y(p.x, p.z)
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if g(mid) > 0:
+            hi = mid
+        else:
+            lo = mid
+    return p0 + lo * d
+
+
+def rounded_rect(w, h, r, n=4):
+    """Outline of a w x h rectangle with corner radius r, counter-clockwise."""
+    pts = []
+    for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90),
+                       (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for k in range(n + 1):
+            a = math.radians(a0 + 90 * k / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+# Openings: (centre, u, v, d, width, height). Side ones are cut along x;
+# the windshields along their own facing direction.
+def openings():
+    out = []
+    X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    for s in (-1, 1):
+        n = Vector((s, 0, 0))
+        side = []
+        for k in range(4):                       # engine room, four then two (diagram)
+            a = 2.50 - k * 0.53
+            side.append((a - 0.23, 2.855, 0.46, 0.61))
+        for k in range(2):
+            a = -1.22 - k * 0.43
+            side.append((a - 0.19, 2.855, 0.38, 0.61))
+        side.append((4.895, 2.81, 0.43, 0.60))   # cab side window
+        side.append((4.255, 2.81, 0.35, 0.60))   # door window
+        for yc, zc, w, h in side:
+            out.append(((s * HW, yc, zc), Y, Z, n, w, h, "side"))
+    # windshields: a flat centre pane and two on the plan corners (photos of 95, 98)
+    zc = 2.95
+    out.append(((0.0, nose_y(0.0, zc), zc), X, Z, Y, 0.78, 0.66, "front"))
+    for s in (-1, 1):
+        th = math.radians(38)
+        d = Vector((s * math.sin(th), math.cos(th), 0))
+        u = Vector((math.cos(th), -s * math.sin(th), 0)) * s
+        xc = s * 1.02
+        out.append(((xc, nose_y(xc, zc), zc), u, Z, d, 0.66, 0.64, "front"))
+    return out
+
+
+def cutters(m):
+    for c, u, v, d, w, h, kind in openings():
+        m.prism("interior", rounded_rect(w, h, 0.06), c, u, v, d, 0.30, 0.30)
+
+
+def glazing(m):
+    """Glass set into each opening, half way through the shell."""
+    polys = []
+    for c, u, v, d, w, h, kind in openings():
+        nu, nv = (1, 1) if kind == "side" else (6, 3)
+        g = []
+        for i in range(nu + 1):
+            col = []
+            for j in range(nv + 1):
+                a, b = -w / 2 + w * i / nu, -h / 2 + h * j / nv
+                if kind == "side":
+                    p = Vector(c) + a * u + b * v
+                else:
+                    p = nose_point(c, d, a, b, u, v)
+                col.append(p - d * (SHELL / 2))
+            g.append(col)
+        for i in range(nu):
+            for j in range(nv):
+                q = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+                nrm = (q[1] - q[0]).cross(q[3] - q[0])
+                polys.append(q if nrm.dot(d) > 0 else q[::-1])
+    m.faces("glass", polys)
+
+
+def cut_openings(hull, cutter, interior):
+    """Give the hull a sheet thickness, then cut the windows through it."""
+    hull.data.materials.append(interior)
+    cutter.data.materials.clear()
+    cutter.data.materials.append(interior)
+    bpy.context.view_layer.objects.active = hull
+    sol = hull.modifiers.new("shell", "SOLIDIFY")
+    sol.thickness = SHELL
+    sol.offset = -1.0
+    sol.use_even_offset = True
+    sol.material_offset = 1
+    sol.material_offset_rim = 1
+    bpy.ops.object.modifier_apply(modifier=sol.name)
+    cut = hull.modifiers.new("cut", "BOOLEAN")
+    cut.operation = "DIFFERENCE"
+    cut.solver = "EXACT"
+    cut.object = cutter
+    cut.use_hole_tolerant = True
+    cut.material_mode = "TRANSFER"
+    bpy.ops.object.modifier_apply(modifier=cut.name)
+    bpy.data.objects.remove(cutter)
+    # one object per material
+    bpy.ops.object.select_all(action="DESELECT")
+    hull.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.separate(type="MATERIAL")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    parts = list(bpy.context.selected_objects)
+    for ob in parts:
+        bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.material_slot_remove_unused()
+    return parts
+
+
+def build_body(m, mats):
+    """Hull with windows cut, glass, and the cab's back wall."""
+    build_hull(m)
+    hull = m.finish("hull", mats)[0]
+    cutters(m)
+    cutter = m.finish("cutter", mats)[0]
+    parts = cut_openings(hull, cutter, mats["interior"])
+    # bulkhead behind the cab, so the windows don't look down the whole body
+    yb = 3.86
+    hw, top, r = HW - SHELL - 0.01, H_ROOF - SHELL - 0.01, R_ROOF - SHELL
+    pts = [(x, yb, z) for x, z in perimeter(hw, top, r)]
+    pts = [(x, y, max(z, Z_SILL_BOT + SHELL)) for x, y, z in pts]
+    m.faces("interior", [pts])                                  # faces the cab
+    glazing(m)
+    return parts + m.finish("cab", mats, recalc=False)
 
 
 def roof_radiator(m):
@@ -257,11 +482,6 @@ def roof_radiator(m):
     hw = 1.10
     z0, z1 = H_ROOF - 0.15, H_OVERALL
     r = 0.35
-    secs = []
-    for i in range(13):
-        y = y0 + (y1 - y0) * i / 12 if i < 12 else y1
-        secs.append(y)
-    # rounded front in side view: top pulls down near y1
     rings = []
     ys = [y0 + (y1 - r - y0) * i / 6 for i in range(7)] + [y1 - r + r * math.sin(math.pi / 2 * i / 8) for i in range(1, 9)]
     for y in ys:
@@ -269,7 +489,8 @@ def roof_radiator(m):
         top = z1 - (r - math.sqrt(max(r * r - d * d, 0.0)))
         sec = [(-hw, z0), (hw, z0), (hw, top - 0.08), (hw - 0.08, top), (-hw + 0.08, top), (-hw, top - 0.08)]
         rings.append([(x, y, z) for x, z in sec])
-    m.loft(lambda c: "body_top", rings)
+    m.loft("body", rings)
+    m.faces("body", [list(reversed(rings[0])), rings[-1]])
     # top grille and side shutters
     m.box("grille", -hw + 0.12, hw - 0.12, y0 + 0.15, y1 - r - 0.05, z1, z1 + 0.012)
     for s in (-1, 1):
@@ -277,119 +498,109 @@ def roof_radiator(m):
         m.box("grille", min(x, x - s * 0.02), max(x, x - s * 0.02), y0 + 0.25, y1 - 0.55, z0 + 0.2, z1 - 0.12)
 
 
-def nose_surface_y(x, z):
-    """Unsheared y of the carbody surface at (x, z), seen from the front."""
-    y = Y_FRONT
-    while y > Y_FRONT - 2.0:
-        hw, top, r = station(y)
-        ax = abs(x)
-        inside = ax <= hw and z <= top
-        if inside and ax > hw - r and z > top - r:
-            inside = (ax - (hw - r)) ** 2 + (z - (top - r)) ** 2 <= r * r
-        if inside:
-            return y
-        y -= 0.003
-    return y
-
-
-def nose_panel(m, mat, x0, x1, z0, z1, nu=8, nv=3, proud=0.015):
-    """A panel draped over the nose: a grid projected onto the surface."""
-    bm = m.bm(mat)
-    grid = []
-    for j in range(nv + 1):
-        z = z0 + (z1 - z0) * j / nv
-        row = []
-        for i in range(nu + 1):
-            x = x0 + (x1 - x0) * i / nu
-            y = nose_shear(nose_surface_y(x, z), z)
-            # push out along the plan normal: forward, plus sideways on the corners
-            hw = HW - R_NOSE_PLAN
-            nx = 0.0 if abs(x) <= hw else math.copysign(min((abs(x) - hw) / R_NOSE_PLAN, 1.0), x)
-            row.append(bm.verts.new((x + nx * proud, y + proud, z)))
-        grid.append(row)
-    for j in range(nv):
-        for i in range(nu):
-            bm.faces.new([grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]])
+def side_panel(m, mat, side, y0, y1, z0, z1, proud=0.012):
+    """A flat rectangle on the straight side sheet (grilles)."""
+    x = side * (HW + proud)
+    m.box(mat, min(x, x - side * 0.03), max(x, x - side * 0.03), y0, y1, z0, z1)
 
 
 def details(m):
-    # engine-room windows: four, then two (diagram)
-    zw0, zw1 = 2.55, 3.16
     for s in (-1, 1):
-        for k in range(4):
-            a = 2.50 - k * 0.53
-            side_panel(m, "glass", s, a - 0.46, a, zw0, zw1)
-        for k in range(2):
-            a = -1.22 - k * 0.43
-            side_panel(m, "glass", s, a - 0.38, a, zw0, zw1)
         # rear side radiator grille, and the small mesh window behind it
         side_panel(m, "grille", s, -5.12, -3.46, 2.08, 3.18)
         side_panel(m, "grille", s, -6.12, -5.46, 2.31, 3.05)
-        # cab: side window, door (with window), the angled window by the nose
-        side_panel(m, "glass", s, 4.68, 5.11, 2.51, 3.11)
-        side_panel(m, "body_top", s, 3.99, 4.52, 1.30, 3.20, proud=0.02)   # door skin
-        side_panel(m, "glass", s, 4.08, 4.43, 2.51, 3.11, proud=0.03)
-    # windshields: three panes across the raked face, the outer two wrapping
-    # into the rounded corners (photos of 95, 98)
-    for x0, x1 in ((-1.20, -0.43), (-0.33, 0.33), (0.43, 1.20)):
-        nose_panel(m, "glass", x0, x1, 2.62, 3.20)
-    # headlight in a box on the roof edge above the windshields
-    yh = nose_shear(Y_FRONT - R_NOSE_TOP, H_ROOF)
-    m.box("body_top", -0.22, 0.22, yh - 0.30, yh + 0.08, H_ROOF - 0.10, H_ROOF + 0.24)
-    m.box("lamp", -0.15, 0.15, yh + 0.08, yh + 0.10, H_ROOF - 0.02, H_ROOF + 0.17)
+        # cab door: a raised frame round the opening
+        x0, x1 = s * (HW - 0.01), s * (HW + 0.012)
+        xa, xb = min(x0, x1), max(x0, x1)
+        for y0, y1, z0, z1 in ((3.97, 4.01, 1.28, 3.22), (4.50, 4.54, 1.28, 3.22),
+                               (3.97, 4.54, 3.18, 3.22), (3.97, 4.54, 1.28, 1.32)):
+            m.box("body", xa, xb, y0, y1, z0, z1)
+    # headlight box on the roof roll-over above the windshields
+    yh = nose_y(0.0, H_ROOF)
+    m.box("body", -0.22, 0.22, yh - 0.20, yh + 0.30, H_ROOF - 0.14, H_ROOF + 0.20)
+    m.box("lamp", -0.15, 0.15, yh + 0.30, yh + 0.32, H_ROOF - 0.04, H_ROOF + 0.15)
     # stack just ahead of the radiator housing
     m.box("exhaust", -0.16, 0.16, -2.65, -2.25, H_ROOF - 0.1, H_ROOF + 0.42)
     # long low roof hatch over the engine
-    m.box("body_top", -0.85, 0.85, -2.0, 3.25, H_ROOF - 0.1, H_ROOF + 0.06)
+    m.box("body", -0.85, 0.85, -2.0, 3.25, H_ROOF - 0.1, H_ROOF + 0.06)
     # horns on the cab roof
-    for y in (3.9,):
-        m.box("steel", -0.3, 0.3, y - 0.05, y + 0.05, H_ROOF - 0.05, H_ROOF + 0.12)
+    m.box("steel", -0.3, 0.3, 3.85, 3.95, H_ROOF - 0.05, H_ROOF + 0.12)
 
 
 def underframe(m):
-    # main sill / deck edge
-    m.box("under", -HW + 0.02, HW - 0.02, Y_REAR - 0.05, Y_FRONT, Z_SILL_BOT - 0.10, Z_SILL_BOT + 0.01)
+    yj = nose_y(HW, Z_SILL_BOT)
+    # main sill / deck edge, back from where the nose rounds in
+    m.box("under", -HW + 0.02, HW - 0.02, Y_REAR - 0.05, yj, Z_SILL_BOT - 0.10, Z_SILL_BOT + 0.01)
     # fuel tank between the trucks, air reservoirs beside it
     m.box("under", -1.05, 1.05, -0.80, 0.79, 0.26, Z_SILL_BOT - 0.1)
     for s in (-1, 1):
         m.cyl("under", (s * 1.18, 1.25, 0.80), "y", 0.17, 1.1)
         m.cyl("under", (s * 1.18, -1.30, 0.80), "y", 0.17, 1.1)
-    # front: pilot with the snow plow ("shovel"), coupler
-    yf = Y_FRONT
-    m.box("steel", -0.12, 0.12, yf, HALF, 0.72, 0.96)
+    # front coupler, out through the plow or pilot
+    m.box("steel", -0.12, 0.12, Y_FRONT - 0.3, HALF, 0.72, 0.96)
     # rear: end sill, steps, coupler
     m.box("under", -HW + 0.05, HW - 0.05, -HALF + 0.30, Y_REAR, 0.55, Z_SILL_BOT)
     m.box("steel", -0.12, 0.12, -HALF, Y_REAR, 0.72, 0.96)
 
 
+def skirt(m, mat, z_bot, flare, wings, thick=0.04):
+    """A sheet hanging under the nose, following its plan outline: the plow
+    (deep, flared forward at the foot, swept-back wings) or the plain pilot."""
+    zt = Z_SILL_BOT + 0.03
+    yj = nose_y(HW, zt)
+    out = [(-HW, yj - w, wings and (1 - w / wings)) for w in ([wings * k / 4 for k in range(4, 0, -1)] if wings else [])]
+    out += [(HW * XN[i], nose_y(HW * XN[i], zt), 1.0) for i in range(NX + 1)]
+    out += [(HW, yj - w, 1 - w / wings) for w in ([wings * k / 4 for k in range(1, 5)] if wings else [])]
+    # outward plan normals
+    pts = []
+    for k, (x, y, e) in enumerate(out):
+        a = out[max(k - 1, 0)]
+        b = out[min(k + 1, len(out) - 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(tx, ty) or 1.0
+        nx, ny = ty / ln, -tx / ln
+        if nx * x + ny * (y - 4.0) < 0:
+            nx, ny = -nx, -ny
+        pts.append((x, y, e, nx, ny))
+    K = 8
+    outer, inner = [], []
+    for x, y, e, nx, ny in pts:
+        zb = z_bot + (zt - 0.25 - z_bot) * (1 - e) ** 1.5      # wings rise toward their ends
+        co, ci = [], []
+        for k in range(K + 1):
+            s = k / K
+            z = zt - (zt - zb) * s
+            f = flare * s * s * e * max(ny, 0.0)     # the foot scoops forward, not outward
+            co.append((x, y + f, z))
+            ci.append((x - nx * thick, y + f - ny * thick, z))
+        outer.append(co)
+        inner.append(ci)
+    m.grid(mat, outer)
+    m.grid(mat, inner)
+    n = len(pts)
+    m.faces(mat, [[outer[i][K], outer[i + 1][K], inner[i + 1][K], inner[i][K]] for i in range(n - 1)])
+    m.faces(mat, [[outer[i][0], outer[i + 1][0], inner[i + 1][0], inner[i][0]] for i in range(n - 1)])
+    for i in (0, n - 1):
+        m.faces(mat, [[outer[i][k], outer[i][k + 1], inner[i][k + 1], inner[i][k]] for k in range(K)])
+
+
 def plow(m):
-    """Snow plow ("shovel"): a full-width blade in body colour, raked forward
-    at the bottom, its ends swept back. Optional part (customize menu)."""
-    yf = Y_FRONT
-    xs = [-1.42 + 2.84 * i / 16 for i in range(17)]
-    rings = []
-    for x in xs:
-        e = max(0.0, (abs(x) - 1.0) / 0.42)
-        sweep = 0.45 * e * e
-        outer, inner = [], []
-        for k in range(9):
-            s = k / 8
-            z = 1.14 - 1.07 * s
-            y = yf + 0.02 + 0.50 * s * s - sweep * s
-            outer.append((x, y, z))
-            inner.append((x, y - 0.05, z))
-        rings.append(outer + inner[::-1])
-    m.loft(lambda c: "body_bottom", rings)
-    # coupler pocket through the blade
-    m.box("under", -0.22, 0.22, yf + 0.05, yf + 0.40, 0.66, 1.02)
+    """Snow plow ("shovel"): the nose carried down nearly to the rail in body
+    colour, flared forward at the foot. Optional part (customize menu)."""
+    skirt(m, "body_bottom", 0.12, 0.30, 0.9)
+    # coupler pocket
+    yp = nose_y(0.0, 0.84)
+    m.box("under", -0.24, 0.24, yp - 0.05, yp + 0.06, 0.64, 1.04)
 
 
 def pilot(m):
-    """Plain pilot for engines without the plow: end sill plate and footboards."""
-    yf = Y_FRONT
-    m.box("under", -1.30, 1.30, yf - 0.05, yf + 0.12, 0.45, Z_SILL_BOT)
+    """Plain pilot for engines without the plow: an apron under the nose and
+    footboards."""
+    skirt(m, "under", 0.45, 0.0, 0.0)
+    yf = nose_y(0.8, 0.46)
     for s in (-1, 1):
-        m.box("under", s * 0.35 if s > 0 else -1.25, 1.25 if s > 0 else -0.35, yf + 0.12, yf + 0.42, 0.42, 0.47)
+        x0, x1 = sorted((s * 0.35, s * 1.15))
+        m.box("under", x0, x1, yf - 0.10, yf + 0.25, 0.42, 0.47)
 
 
 def trucks(m):
@@ -460,7 +671,7 @@ def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0)):
 # --- export -----------------------------------------------------------------
 
 # internal material -> exported (game) material name, per model
-EXPORT_BODY = {"body_top": "Exterior Colorable", "body_bottom": "Exterior Colorable",
+EXPORT_BODY = {"body": "Exterior Colorable", "interior": "Interior",
                "under": "Underframe", "glass": "Glass", "grille": "Grille", "steel": "Steel",
                "lamp": "Lamp", "exhaust": "Exhausts"}
 EXPORT_PLOW = {"body_bottom": "Pilot", "under": "Underframe"}
@@ -549,28 +760,96 @@ def export_fbx(path, objs):
     bpy.ops.export_scene.fbx(
         filepath=path, use_selection=True, axis_forward="Y", axis_up="Z",
         apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=False,
-        mesh_smooth_type="FACE", use_triangles=True, use_tspace=False,
+        mesh_smooth_type="OFF", use_triangles=True, use_tspace=False,
         add_leaf_bones=False, path_mode="STRIP")
     print("fbx", path)
 
 
-def export_all(models_dir, tex_dir):
+def bake_albedo(ob, path, hide=(), size=PAINT_SIZE):
+    """Body albedo in the paint-map UVs: ambient occlusion, a little grime
+    toward the sill and low-frequency unevenness. The game multiplies it
+    under the paint colours, so the body doesn't read as flat plastic."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 24
+    for o in hide:
+        o.hide_render = True
+    mat = ob.data.materials[0]
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    N, L = nt.nodes.new, nt.links.new
+
+    def remap(src, a, b, c, d):
+        mr = N("ShaderNodeMapRange")
+        mr.clamp = True
+        for k, v in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, c, d)):
+            mr.inputs[k].default_value = v
+        L(src, mr.inputs["Value"])
+        return mr.outputs["Result"]
+
+    def mul(a, b):
+        n = N("ShaderNodeMath")
+        n.operation = "MULTIPLY"
+        L(a, n.inputs[0])
+        L(b, n.inputs[1])
+        return n.outputs[0]
+    ao = N("ShaderNodeAmbientOcclusion")
+    ao.samples = 16
+    ao.inputs["Distance"].default_value = 0.8
+    geo = N("ShaderNodeNewGeometry")
+    sep = N("ShaderNodeSeparateXYZ")
+    L(geo.outputs["Position"], sep.inputs[0])
+    tc = N("ShaderNodeTexCoord")
+    noise = N("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 0.7
+    noise.inputs["Detail"].default_value = 6.0
+    L(tc.outputs["Object"], noise.inputs["Vector"])
+    v = mul(remap(ao.outputs["AO"], 0.0, 1.0, 0.45, 1.0), remap(sep.outputs["Z"], 0.95, 1.9, 0.80, 1.0))
+    v = mul(v, remap(noise.outputs["Fac"], 0.35, 0.65, 0.93, 1.03))
+    em = N("ShaderNodeEmission")
+    L(v, em.inputs["Color"])
+    out = N("ShaderNodeOutputMaterial")
+    L(em.outputs[0], out.inputs["Surface"])
+    img = bpy.data.images.new("albedo", size, size)
+    tex = N("ShaderNodeTexImage")
+    tex.image = img
+    nt.nodes.active = tex
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.bake(type="EMIT", margin=8, use_clear=True)
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    mat.use_nodes = False
+    for o in hide:
+        o.hide_render = False
+    print("albedo", path)
+
+
+def export_all(models_dir, tex_dir, paint_dir):
     """Build the three models with game material names and export them."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    mats = export_materials(EXPORT_BODY)
     m = Mesh()
-    build_body(m)
+    parts = build_body(m, mats)
     roof_radiator(m)
     details(m)
     underframe(m)
-    body = join_by_material(m.finish("body", export_materials(EXPORT_BODY)))
+    body = join_by_material(parts + m.finish("body", mats))
+    smooth(body)
     plow(m)
     plow_objs = join_by_material(m.finish("plow", export_materials(EXPORT_PLOW)))
     pilot(m)
     pilot_objs = join_by_material(m.finish("pilot", export_materials(EXPORT_PILOT)))
+    smooth(plow_objs + pilot_objs)
     for ob in body + plow_objs + pilot_objs:
         if ob.name == "Exterior Colorable":
             unwrap(ob)
-            write_paintmaps(ob, tex_dir)
+            write_paintmaps(ob, paint_dir)
+            bake_albedo(ob, os.path.join(tex_dir, "wpy-shovelnose-albedo.png"), hide=plow_objs + pilot_objs)
         else:
             box_uv(ob)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose.fbx"), body)
@@ -583,26 +862,27 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--render")
     p.add_argument("--side")
-    p.add_argument("--export", help="pack dir: writes Models/*.fbx and PaintMaps/*.png")
+    p.add_argument("--export", help="pack dir: writes Models/*.fbx, PaintMaps/*.png, Textures/*albedo.png")
     p.add_argument("--pilot", action="store_true", help="preview with the plain pilot instead of the plow")
     p.add_argument("--cam", default="-125,12,21,1.0,2.0", help="azimuth,elevation,dist,target y,target z")
     o = p.parse_args(argv)
     if o.export:
         d = os.path.abspath(o.export)
-        export_all(os.path.join(d, "Models"), os.path.join(d, "PaintMaps"))
+        export_all(os.path.join(d, "Models"), os.path.join(d, "Textures"), os.path.join(d, "PaintMaps"))
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
     m = Mesh()
-    build_body(m)
+    body = build_body(m, mats)
     roof_radiator(m)
     details(m)
     underframe(m)
-    body = m.finish("body", mats)
+    body += m.finish("body", mats)
     plow(m)
     plow_objs = m.finish("plow", mats)
     pilot(m)
     pilot_objs = m.finish("pilot", mats)
+    smooth(body + plow_objs + pilot_objs)
     for ob in (pilot_objs if not o.pilot else plow_objs):
         ob.hide_render = True
     trucks(m)
@@ -618,7 +898,8 @@ def main():
                 ob.hide_render = True
         preview(o.side, side=True, size=(2400, 1000))
     print(f"axles F {[round(a, 3) for a in AXLES_F]} R {[round(a, 3) for a in AXLES_R]}; "
-          f"truck centres {TRUCK_F:.3f} {TRUCK_R:.3f} (sep {TRUCK_F - TRUCK_R:.3f})")
+          f"truck centres {TRUCK_F:.3f} {TRUCK_R:.3f} (sep {TRUCK_F - TRUCK_R:.3f}); "
+          f"nose: cab ring {Y_CAB:.3f}, sill junction {nose_y(HW, Z_SILL_BOT):.3f}, roof junction {nose_y(0, H_ROOF):.3f}")
 
 
 main()

@@ -1,5 +1,6 @@
-# name | base colour (hex) | metallic texture | smoothness   (or SHARED:<path>)
-Exterior Colorable|FFFFFF|mgs_dielectric|0.55
+# name | base colour (hex) | metallic texture | smoothness [| albedo texture]   (or SHARED:<path>)
+Exterior Colorable|FFFFFF|mgs_dielectric|0.35|wpy-shovelnose-albedo
+Interior|2E2B27|mgs_dielectric|0.15
 Underframe|1C1C1C|mgs_dielectric|0.3
 Pilot|1E5A34|mgs_dielectric|0.45
 Grille|2A2A2A|mgs_dielectric|0.3

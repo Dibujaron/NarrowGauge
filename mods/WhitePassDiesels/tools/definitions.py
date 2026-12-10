@@ -17,7 +17,7 @@ L_KNUCKLES = 45 * FT + 7.75 * IN
 H_ROOF = 12 * FT + 4.75 * IN
 HW = 9.5 * FT / 2
 TRUCK_SEP = 6.477                      # 21'-2 1/2" between centre plates (axle-derived)
-HEADLIGHT = (0.0, H_ROOF + 0.07, 5.45)
+HEADLIGHT = (0.0, H_ROOF + 0.06, 5.60)       # lamp face of the roof headlight box
 STACK = (0.0, H_ROOF + 0.42, -2.45)
 
 LEFT = [0.0, 0.7071068, 0.0, 0.7071068]      # decal on the left (-X) side, as the F7
@@ -84,7 +84,7 @@ def locomotive(ident, name, description, truck):
         "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.62), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
         "horn": comp("Horn", "Horn", tf((0.0, H_ROOF + 0.12, 3.9)), defaultHornIdentifier="rr/horn-nathan-m3"),
-        "bell": comp("Bell", "Bell", tf((0.0, 1.0, 5.9)), animation=None, defaultBellIdentifier="rr/bell-alco-brass"),
+        # no Bell: its builder needs an Animator on the model (NRE without one)
         "compressor": comp("Compressor", "Compressor", tf((0.0, 2.0, 1.0)), style=1, animation=None, animationSpeed=1.0),
         "engineer-seat": comp("Seat", "Engineer Seat", tf((0.72, 2.85, 4.85)), priority=0),
         "conductor-seat": comp("Seat", "Conductor Seat", tf((-0.72, 2.85, 4.85)), priority=1),

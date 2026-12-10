@@ -118,7 +118,7 @@ namespace AssetPack.Editor
                 mat.shader = shader;
                 ColorUtility.TryParseHtmlString("#" + p[1], out var colour);
                 mat.SetColor("_BaseColor", colour);
-                mat.SetTexture("_MainTex", Tex("white"));
+                mat.SetTexture("_MainTex", Tex(p.Length > 4 && p[4].Length > 0 ? p[4] : "white"));
                 mat.SetTexture("_BumpMap", Tex("flat_normal"));
                 mat.SetTexture("_MetallicGlossMap", Tex(p[2]));
                 mat.SetFloat("_Smoothness", float.Parse(p[3], CultureInfo.InvariantCulture));
