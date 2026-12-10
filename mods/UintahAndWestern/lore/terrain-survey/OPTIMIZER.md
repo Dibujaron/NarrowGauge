@@ -246,6 +246,15 @@ trestles, 7 tunnels (1.07 km, all km 71-85 in Gate Canyon country), max cut 18.8
   the length. A whole-stretch search (`lattice.py`, experiment) is the test of that.
 - Export: `mainline.py` needs `PYTHONIOENCODING=utf-8` on Windows (it prints a "<=").
 
+**The world "ending" at km 124 (2026-12-10):** not a game limit. n3e ran within 100 m of 4 unfetched
+tiles at km 122.8-124.05, and `mainline_to_map.py` leaves track out there, so the line stopped and the
+unfetched column looked like the edge of the world. Fixes: `corridor.json` rebuilt around the new line
+(`tools/corridor.py --width 2500`, 243 tiles fetched; 5,553 in all), ground cache v4, and
+`PRICE['edge']` (5,000 per m within 150 m of unfetched ground) so the optimizer can't drift there
+unseen. Rebuilt and polished as **`reloc/n3g`**: 135.94 km, 2.80%, max cut 16.9 m, 22 trestles,
+7 tunnels; 126 creeks / 357 km of water, 19 crossings all on trestles; track continuous end to end.
+After any re-route, re-run `corridor.py` and check "not fetched" is 0 before building the map.
+
 **Experiment, dropped (author, 2026-12-10): growing the line from real track pieces** (`lattice.py`,
 `lattice_plot.py`; the author's "tendrils"). A* over (node, 16 headings, rail height, hand of the
 last curve), pieces tangent + arc meeting the book by construction, priced from cost.py, scored as

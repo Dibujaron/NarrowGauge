@@ -170,7 +170,7 @@ TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, rock_soft=1.0, ear
 
 # ---- ground: the game's own tiles (pre-carve copy), 2.5 m, kept as one stack on disk -----------
 PRECARVE = os.environ.get('UW_PRECARVE', 'C:/Users/dibuj/dev/uw-terrain-precarve')
-CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5-v3')   # v3: all 5,310 tiles (2026-12-10)
+CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5-v4')   # v4: all 5,553 tiles (2026-12-10, n3e corridor)
 TILE = 500.0; K = 200; RES = TILE / K
 
 def build_cache():
