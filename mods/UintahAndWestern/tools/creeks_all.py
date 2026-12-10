@@ -28,7 +28,8 @@ import numba as nb
 ap = argparse.ArgumentParser()
 ap.add_argument('--area', type=float, default=5.0, help='km2: channels draining more than this get water (author, 2026-12-10: "more water than less ... assume it just rained a lot")')
 ap.add_argument('--min-len', type=float, default=400.0, help='m: shorter traces (stubs at the tiles edge) dropped')
-ap.add_argument('--step', type=float, default=30.0)
+ap.add_argument('--step', type=float, default=40.0)
+ap.add_argument('--max-points', type=int, default=150, help='points per river object in the map (longer creeks are split)')
 ap.add_argument('--width-at', type=float, default=14.0, help='river width (m) at 10 km2; +3 m per tenfold of area. The game carves a bed width-10 m wide plus 6 m falloff')
 ap.add_argument('--dry', action='store_true', help="don't write the map")
 a = ap.parse_args()
@@ -183,14 +184,21 @@ cd = os.path.join(ROOT, 'lore', 'terrain-survey', 'creeks'); os.makedirs(cd, exi
 for f in glob.glob(os.path.join(cd, 'creek-*.npy')): os.remove(f)
 mp = os.path.join(ROOT, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8')); objs = d.setdefault('objects', {})
 for kk in [kk for kk in objs if kk.startswith('creek-')]: del objs[kk]
+n_obj = 0
 for i, q in enumerate(out):
-    cid = 'creek-%03d' % i; points = {}
-    for j, (x, y, z, w, _) in enumerate(q):
-        nx = q[min(j + 1, len(q) - 1)]; pv = q[max(j - 1, 0)]
-        yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
-        points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
-    objs[cid] = {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
-                 'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}
+    cid = 'creek-%03d' % i
     np.save(os.path.join(cd, cid + '.npy'), q)
+    # in the map, pieces of at most --max-points, overlapping by a point: the game crashed loading 109
+    # creeks of up to 2,717 points (2026-12-10, editor load: access violation right after spawning
+    # them); the Duchesne's 175 points load fine
+    for pc, j0 in enumerate(range(0, len(q) - 1, a.max_points - 1)):
+        qq = q[j0:j0 + a.max_points]; points = {}
+        for j, (x, y, z, w, _) in enumerate(qq):
+            nx = q[min(j0 + j + 1, len(q) - 1)]; pv = q[max(j0 + j - 1, 0)]
+            yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
+            points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
+        objs['%s-%02d' % (cid, pc)] = {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
+                     'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}
+        n_obj += 1
 json.dump(d, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2)
-print(f'wrote {len(out)} creeks to {mp} and {cd}')
+print(f'wrote {len(out)} creeks as {n_obj} river objects to {mp} and {cd}')
