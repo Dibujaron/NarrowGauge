@@ -211,6 +211,27 @@ if spans or tspans or bspans:
     if geo is not None: yaw = node_yaw(q)
     pitch = -np.degrees(np.arctan(np.gradient(E, q)))
     ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
+# No two nodes within 3 m: a curve end beside a trestle or wash end made pairs 1-2 m apart, and the
+# grade between them (cm of height noise over a metre) tipped the nodes 5-11 deg (flown 2026-12-09,
+# "rollercoaster" at N-ml-79d9-070551). Keep span ends; else keep the first.
+_edges = set() if not (spans or tspans or bspans) else {float(v) for v in edges}
+_keep = np.ones(len(q), bool); _last = 0
+for j in range(1, len(q)):
+    if q[j] - q[_last] < 3.0 and j != len(q) - 1:
+        if q[j] in _edges and q[_last] not in _edges and _last != 0: _keep[_last] = False; _last = j
+        else: _keep[j] = False
+    elif q[j] - q[_last] < 3.0:
+        _keep[_last] = _last == 0; _last = j
+    else: _last = j
+q, E, G = q[_keep], E[_keep], G[_keep]
+X, Z = np.interp(q, L, x), np.interp(q, L, z)
+yaw = np.degrees(np.arctan2(np.interp(np.clip(q + d, L[0], L[-1]), L, x) - np.interp(np.clip(q - d, L[0], L[-1]), L, x),
+                            np.interp(np.clip(q + d, L[0], L[-1]), L, z) - np.interp(np.clip(q - d, L[0], L[-1]), L, z))) % 360
+if geo is not None: yaw = node_yaw(q)
+ok = ok[_keep] if len(ok) == len(_keep) else np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
+# pitch: the grade over +-10 m of the grade line, not between neighbouring nodes
+_qa, _qb = np.clip(q - d, q[0], q[-1]), np.clip(q + d, q[0], q[-1])
+pitch = -np.degrees(np.arctan((np.interp(_qb, q, E) - np.interp(_qa, q, E)) / np.maximum(_qb - _qa, 1e-6)))
 # Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95).
 ids = [f"N-ml-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}-{int(round(v)):06d}" for v in q]
 bridge = np.zeros(len(q) - 1, bool); wash = np.zeros(len(q) - 1, bool)

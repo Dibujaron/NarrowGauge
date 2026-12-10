@@ -36,6 +36,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 # One cross-section for pricing and carving: lore/terrain-survey/cost.py TEMPLATE (2026-12-08: cut floor 3.5 m,
 # fill top 4 m; earth 1.5:1, fill 1.5:1 in the soft Mancos shale and sandstone; 2026-12-09: rock faces 1/4:1, dry walls).
 sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey')); from cost import TEMPLATE as T_
+import cost as _cost
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
 ap.add_argument('--below', type=float, default=0.5)
@@ -46,6 +47,8 @@ ap.add_argument('--earth-slope', type=float, default=T_['earth_slope'], help='ea
 ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
 ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
+ap.add_argument('--earth-fixed', action='store_true', help='--earth and --cut-slope everywhere (the old way), not from the ground slope')
+ap.add_argument('--wall-gap', type=int, default=4, help='stations (25 m) of fill between two walls on one side that are walled too')
 ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
@@ -61,6 +64,13 @@ if not os.path.isdir(a.precarve):
 
 R = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')).astype(np.float64)
 tree = cKDTree(R[:, :2])
+# soil depth and rock face per rail point, as the optimizer priced them (cost.soil: from the ground's slope
+# across the line 20 m either side): earth slopes where there's soil, 1/4:1 rock only on steep ground
+_G = _cost.Ground(); _q = np.arange(len(R)); _hd = R[np.minimum(_q + 10, len(R) - 1), :2] - R[np.maximum(_q - 10, 0), :2]; _hd /= np.maximum(np.linalg.norm(_hd, axis=1), 1e-9)[:, None]
+_n = np.c_[-_hd[:, 1], _hd[:, 0]]
+_gl, _gr = _G(R[:, 0] + 20 * _n[:, 0], R[:, 1] + 20 * _n[:, 1]), _G(R[:, 0] - 20 * _n[:, 0], R[:, 1] - 20 * _n[:, 1])
+EA, RS = _cost.soil(np.nan_to_num(np.degrees(np.arctan(np.abs(_gl - _gr) / 40.0))))
+if a.earth_fixed: EA = np.full(len(R), a.earth); RS = np.full(len(R), a.cut_slope)
 R_fill = R[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]                 # track that stands on ground (not trestle)
 tree_fill = cKDTree(R_fill[:, :2])
 # Dry rubble walls (cost.py TEMPLATE, 2026-12-09): on sidehill too steep for a fill's toe to land, the
@@ -76,6 +86,15 @@ if line and os.path.exists(line):
     if 'wside' in Lj:
         Wx = np.c_[Lj['x'], Lj['z']]; Whd = np.gradient(Wx, axis=0); Whd /= np.linalg.norm(Whd, axis=1)[:, None]
         Wn = np.c_[-Whd[:, 1], Whd[:, 0]]; Ws = np.array(Lj['wside'], int); W_tree = cKDTree(Wx)
+        # walls in runs (2026-12-10: fill flipping to wall and back station by station, "45 deg sandy fill
+        # between two wall-cut sections"): a gap of up to --wall-gap stations on fill between two walled
+        # stations on the same side is walled too
+        if 'state' in Lj:
+            onfill = (np.array(Lj['state']) == 0) & (np.array(Lj['rail']) - np.array(Lj['ground']) > 0.5)
+            for bit in (1, 2):
+                wi = np.flatnonzero(Ws & bit)
+                for p_, q_ in zip(wi[:-1], wi[1:]):
+                    if 1 < q_ - p_ <= a.wall_gap + 1 and onfill[p_ + 1:q_].all(): Ws[p_ + 1:q_] |= bit
         print(f'walls from {line}: {np.sum(Ws > 0)} stations')
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
@@ -104,11 +123,11 @@ for (tx, ty) in sorted(tiles):
         for ox, oz in offs:
             dd, ii = tree.query(np.c_[xs + ox, zs + oz])
             tn = R[ii, 3] > 1.5                                    # tunnel: no cut over it
-            base = R[ii, 2] - a.below; w = np.maximum(0, dd - a.cut_half); top = g - a.earth   # rock surface below the earth
-            w0 = np.maximum(0, top - base) / a.cut_slope                                          # where the rock face meets it
+            base = R[ii, 2] - a.below; w = np.maximum(0, dd - a.cut_half); top = g - EA[ii]   # rock surface below the earth
+            w0 = np.maximum(0, top - base) / RS[ii]                                          # where the rock face meets it
             cut = np.where(top <= base, base + w * a.earth_slope,
-                           np.where(w <= w0, base + w * a.cut_slope, top + (w - w0) * a.earth_slope))
-            rock_acc += (w <= w0) & (top > base) & (base + w * a.cut_slope < g - 0.3)
+                           np.where(w <= w0, base + w * RS[ii], top + (w - w0) * a.earth_slope))
+            rock_acc += (w <= w0) & (top > base) & (base + w * RS[ii] < g - 0.3) & (RS[ii] > 2.0)   # soft-shale faces keep their cover
             cut = np.where(tn, np.inf, cut)
             # Fill from the nearest track that is not trestle: at a trestle's end the embankment
             # slopes down under the first bents at the fill slope, as end-dumped fill does,

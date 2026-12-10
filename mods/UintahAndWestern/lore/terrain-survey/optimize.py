@@ -161,6 +161,19 @@ def candidates(L, step):
                     X = P[k] + lay.u[k - 1] * t_
                     if 0 < t_ < 3 * np.linalg.norm(P[k + 1] - P[k]) + 200:
                         out.append((k, (k, k + 1, X, [max(R[k], R[k + 1])])))        # merge
+        # fold a run of 2-3 curves into one (or none): two turnbacks become one hairpin, a zigzag a
+        # straight leg (2026-12-10, author at km 24.25: "the middle zig would just be out straight,
+        # making one big hairpin rather than two turnbacks"). One-PI moves can't get there: each
+        # step on the way is worse.
+        for j in (1, 2):
+            if k + j + 2 > n - 1 or fr[k - 1:k + j + 2].any(): continue
+            out.append((k, (k, k + j, np.zeros((0, 2)), [])))                          # drop them all
+            M = np.array([lay.u[k - 1], -lay.u[k + j]]).T
+            if j == 2 and abs(np.linalg.det(M)) > 1e-6:                                 # (j == 1 same hand: merge above)
+                t_, t2 = np.linalg.solve(M, P[k + j] - P[k])
+                span = np.linalg.norm(P[k + j] - P[k])
+                if 0 < t_ < 3 * span + 300 and -3 * span - 300 < t2 < 0:
+                    out.append((k, (k, k + j, P[k] + lay.u[k - 1] * t_, [float(R[k:k + j + 1].max())])))
         if k + 1 < n - 2 and lay.tl[k] > 120:
             mid = (P[k] + P[k + 1]) / 2; nrm = np.array([-lay.u[k, 1], lay.u[k, 0]])
             for sg in (1, -1):

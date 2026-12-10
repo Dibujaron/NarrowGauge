@@ -200,7 +200,53 @@ rendered from above before flying. One helper district is attractive; two is "a 
 - **Still coarse:** the 100 m route grid can't follow one wall of a ~150 m canyon; it gains length
   with small loops, and the optimizer inherits them. Next: the 50 m route.
 
-## n3c in the map (2026-12-09, night) -- start here
+## Round after n3c's flight (2026-12-10) -- start here
+
+The fixes for the n3c flight notes below, all as prices or drawing, none for a spot. Run `reloc/n3d`
+from n3c (`--ruling 0.03 --helpers none --keep ''`).
+
+- **Ground:** cache rebuilt with all 5,310 tiles (`uw-ground-2m5-v3`; the 67 fetched on 12-09 evening were
+  missing). The old caches stay until nothing reads them.
+- **Water** (`tools/creeks_all.py`): every channel draining over 5 km2 on the 10 m drainage of the natural
+  ground (author: "more water than less ... assume it just rained a lot"): 109 creeks, 447 km, as
+  `creek-NNN` river objects in the map and `creeks/creek-NNN.npy` (x, water y, z, width, area). Area
+  is carried downstream as a running maximum (the 30 m whole-basin areas jump cell to cell); width
+  12 m at 10 km2 + 3 m per tenfold (the game's bed is width - 10). Channels within 150 m of the
+  `duchesne-river` object are left to it. n3c crossed the traces 34 times, 28 of them on fill.
+- **Crossings from the traces** (`cost.creek_crossings`): opening = (water / 2 + 10 m) / sin(angle)
+  either side, clearance by area, bents in the channel x3 as before. A wash detection on the
+  10 m drainage within 100 m of a trace gives way to it. Small washes' openings 8 + 3 sqrt(A) m
+  either side (was 12.5 +): long openings made long low trestles (km 70.99, 74.3).
+- **Speed:** top speed passenger 72 km/h (45 mph), freight 56 (35); radius limit 600 m (was 300).
+  A curve now costs by the speed the train can have reached since the curve before it, in its own
+  direction of travel (`curve_slowing`, `gap`): a chain of curves on a climb or in a canyon is cheap,
+  a sharp curve after a long fast straight dear. Before, every curve was priced at full speed for
+  its grade.
+- **Moves:** drop a run of 2-3 PIs; fold 3 PIs into one at the crossing of the tangents either side,
+  either hand (two turnbacks -> one hairpin, km 24.25).
+- **Deep cuts and tunnels:** deep-cut premium from 8 m (was 12) and quadratic (e + e^2 / 8 per m2 of
+  face past it); tunnel 700 per m + 30,000 portals (was 1,500 + 40,000: ~$65/ft for a small bore,
+  cut/tunnel break near Wellington's 15-20 m).
+- **Cut faces:** rock face from the ground's slope across the line, 1:1 (soft shale) on gentle ground
+  to 1/4:1 over 45 deg, with the soil depth (`cost.soil`), in the price and in `roadbed.py` (its
+  carve and rock paint per rail point; `--earth-fixed` for the old way).
+- **Fills and walls:** a fill whose toe lands at the lip of a drop (over 50 deg for the next 10 m) is
+  walled or has no section. `roadbed.py` walls a gap of up to 4 stations of fill between two walls
+  on one side (`--wall-gap`).
+- `creekcheck.py LINE.json`: every creek crossing and what the line stands on there.
+
+**Results.** n3c re-priced under all this: 12.69 M. `reloc/n3d` (full run): ~11.2 M, but 3 of its 21
+creek crossings on the ground (creek_short 2,000 per m paid rather than lift the grade). So
+`creek_short` 20,000 per m, creeks widened 2 m (`--width-at 14`, author: water "after a strong rain,
+not a 100 yr flood"), and `reloc/n3e` polished from n3d (steps 25, 12): **11.31 M, 136.4 km, 22
+trestles, 7 tunnels (1.07 km, all km 71-85 in Gate Canyon country), max cut 18.8 m (n3c 22.7), all
+21 creek crossings on trestles.** In the map; plots `reloc/n3e-km*.png` against n3c.
+- km 71.4-72.0: the line tunnels the spur instead of looping round it.
+- **km 23-26: the double turnback is still there.** The fold moves didn't take it: the 3% climb needs
+  the length. A whole-stretch search (`lattice.py`, experiment) is the test of that.
+- Export: `mainline.py` needs `PYTHONIOENCODING=utf-8` on Windows (it prints a "<=").
+
+## n3c in the map (2026-12-09, night)
 
 **Results** (one price list, all lines finished):
 
@@ -220,6 +266,51 @@ helper mode); `n35hb-merged` / `n35hb-2d` are the earlier versions.
 - Cuts very deep and sharp in places; probably a couple more tunnels (tunnel vs deep cut price).
 - Trestle at `S-ml-4828-074289` (km 74.3) oddly long and straight.
 - n3b and n35hb loop at the top of the canyon.
+
+**Flight notes on n3c, km 74 back toward Wellington (author, 2026-12-09, night), with diagnosis:**
+- Cuts "quite steep and rocky even for the ones that probably should be cuts", "still quite wide",
+  "would look better if not so sharply vertical". *`roadbed.py` paints every cut below 2 m as a
+  1/4:1 rock face; the cost model uses rock faces only where its soil depth (from the slope) is
+  thin. Fix: roadbed uses the optimizer's per-station soil depth and earth slopes; narrower floor.*
+- km 73.2 (`N-ml-79f2-073200`), 73.3, 71.4: 45 deg sandy fill between walled sections, the fill
+  ending on a sheer rock wall below. *Wall vs fill is chosen per station and flips; no check that a
+  fill toe lands. Fix: walls in runs (min length), no fill whose toe falls off a cliff.*
+- km 72.29 (`N-ml-351b-072289`): high fill on a floodplain-ish flat with a creek outlet: a trestle.
+- km 72.1 (`N-ml-3a44-072100`), 39.15 (`N-ml-3fd9-039150`, "really bad": up to 19 m, ~1 km over
+  8 m), 52.05 (`N-ml-9155-052050`, "long, long deep cut"; crossing the river should be cheaper),
+  58.3 (`N-ml-4682-058300`, would chicane left instead): cuts. *Deep-cut premium too weak against
+  bridges and alignment moves.*
+- km 70.99 (`S-ml-4848-070989`) trestle: upper half could be fill.
+- **km 70.55 (`N-ml-79d9-070551`) rollercoaster. FIXED:** 11 places had two nodes 1-2 m apart (a
+  curve end beside a trestle or wash end); the pitch from their height difference was 5-11 deg.
+  `mainline_to_map.py` now merges nodes within 3 m and takes pitch over +-10 m.
+- km 69.85 (`S-ml-62e8-069850`): a cut with open land a couple of metres to the left.
+- km 68.96 (`N-ml-4a73-068961`): zigzags (R60 curves at km 68.35-68.95) where it should follow the
+  valley wall. km 68.0 (`N-ml-bc1b-068000`): a horseshoe (R68, 126 deg) that doesn't climb
+  (rail 1807 -> 1807). km 65.11 (`S-ml-3a32-065113`): R80 (~30 km/h) after 600 m of tangent.
+  "Some curves are massive and some are teensy. Seems like... built to different scale."
+  *Curves are priced only by train slowing against a 40 km/h line speed: a sharp curve costs less
+  than a few thousand m3. No consistency rule. Fix: a design speed per district and curves under
+  it priced as a standing speed restriction; no sharp curve after a long tangent.*
+- km 41.0 (`N-ml-03bf-041000`): should be a trestle over the creek; "I thought we put in the creek
+  here? We definitely need to do that, make sure bridges look good". *The creek traces were taken
+  out of the map (fills cut them); the optimizer prices creeks from 60 m D8 drainage, up to 300 m
+  off the real channel. Fix: price crossings from the traced creeks, then add the water.*
+
+- km 32.4 (`N-ml-8614-032400`): fill "really long too; but not so bad"; needs a culvert (the game
+  has none: a wash opening or short trestle where drainage crosses under a long fill).
+- km 29.05 (`N-ml-c16d-029050`): the climb is "great ... otherwise fantastic"; only the wall-to-fill
+  transitions are wrong (same fix as km 73.2). Keep this character.
+
+- km 24.25 (`N-ml-298a-024250`): "the zigzags are wild ... maaaaybe" realistic. Two 143 deg
+  turnbacks at R60 (km 23.77-23.93, 24.55-24.70), then a 191 deg horseshoe (km 25.2-25.4). More
+  likely the middle leg runs straight out to one big hairpin. *PI moves are local and can't merge
+  two turnbacks into one; needs a move that drops a pair of PIs (or a route re-search there).*
+
+**Decision (author, 2026-12-09): design speed 45 mph (72 km/h) top, on straight level track**
+("surely the D&RG T-12s ... hit that"). Curves are priced against the speed a train would hold
+there by grade and direction, capped at 72 km/h (was 40). A 72 km/h curve wants R ~475 m by the
+model's 3.3 sqrt(R).
 
 Not re-optimized on the 67 tiles fetched this evening (the line ran along the old edge at km 78-81).
 

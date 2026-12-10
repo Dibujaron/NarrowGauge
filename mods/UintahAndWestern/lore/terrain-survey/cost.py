@@ -61,7 +61,10 @@ PRICE = dict(
     # stands in for a culvert, and a short trestle in a 35 m bank looked silly)
     abut=200.0, abut_h=6.0,
     trestle_max=45.0,
-    tunnel=1500.0, portals=40000.0, cover=12.0,  # per m; per bore (both portals); least cover over the rail (m)
+    # tunnel (2026-12-10): ~$65 per foot of small single-track bore in rock, ~$9,000 for both portals'
+    # approach cuts and timbering; was 1500 / 40000, which put the cut/tunnel break near 30 m of
+    # centre depth against Wellington's 15-20 m (author: "there'd probably be a couple more tunnels")
+    tunnel=700.0, portals=30000.0, cover=12.0,  # per m; per bore (both portals); least cover over the rail (m)
     track=25.0,                     # per m of line, build and run
     curve_deg=4.0, curve=1200.0,    # per degree turned; per curve
     rise=150.0,                     # per m of rise or fall
@@ -86,7 +89,8 @@ PRICE = dict(
     # extra metre (2026-12-09: a 150 m trestle along the Gate Canyon creek, "looks like it'd get
     # knocked down")
     channel_trestle=3.0,
-    creek_short=2000.0,             # per m of a creek's opening on the ground, on a deck short of clearance, or tunnelled under it
+    creek_bank=10.0,                # m beyond a traced creek's water, either side, in its opening (the game's 6 m bank falloff + 4)
+    creek_short=20000.0,            # (2026-12-10: was 2,000; the water in the map now cuts a roadbed laid across it) per m of a creek's opening on the ground, on a deck short of clearance, or tunnelled under it
     # dry rubble retaining wall, per m3 of wall: hand-laid stone from the cut (~$1.50-2.50 a yard in
     # 1900 against ~$0.25 for earth dug)
     wall=6.0,
@@ -94,7 +98,10 @@ PRICE = dict(
     # (spoil lifted out of the cut, benches in the faces, drainage). With rock faces at 1/4:1 a
     # through cut in a fin was otherwise as cheap 50 m deep as 10 (2026-12-09), where the engineer
     # tunnels; Wellington puts the cut/tunnel break in rock at ~15-20 m of centre depth.
-    deep_h=12.0, deep_x=1.0,
+    # 2026-12-10: from 8 m, and rising with the square of the depth past it (e + e^2 / deep_q per m2 of
+    # face, e the depth past deep_h): long cuts 15-19 m deep (km 39.15, 52.05) were cheaper than a bridge,
+    # a tunnel or a move to the side
+    deep_h=8.0, deep_x=1.0, deep_q=8.0,
 )
 # Working the traffic (Wellington): what each train and helper costs, and the line's traffic, for
 # the helper-district prices and for wellington.py. Units as PRICE (1 m3 of earth dug, ~$0.30 in
@@ -105,11 +112,13 @@ PRICE = dict(
 # down = westbound loaded ore (~40 cars at ~33 t). UW_TONS="up,down" for another line (a branch).
 WORK = dict(tons_up=600.0, tons_down=1300.0, te=35000.0, eng=130.0, train_km=1.3, helper_km=0.8,
             helper_day=30.0, helper_station=30000.0, cut_in_km=17.0, rate=0.06,
-            v_line=40.0, v_rated=12.0, v_down=25.0, curve_eu=0.085, accel=0.1, train_len=150.0, train_hour=16.0,
+            v_line=56.0, v_rated=12.0, v_down=25.0, curve_eu=0.085, accel=0.1, train_len=150.0, train_hour=16.0,
+            # top speeds (2026-12-10, author: 45 mph on straight level track, "surely the D&RG T-12s hit that"):
+            # passenger 72 km/h (45 mph), freight 56 (35 mph: slack-action, 3 ft cars, hand brakes)
             # passenger and mixed trains: the fast ones, so they set how wide a curve in open country
             # should be (~R 280 for full speed); one each way a day (assumed, 2026-12-09), their
             # time dearer (passengers, mail)
-            pass_per_day=1.0, pass_v_line=55.0, pass_v_rated=20.0, pass_len=60.0, pass_accel=0.15, pass_hour=30.0)
+            pass_per_day=1.0, pass_v_line=72.0, pass_v_rated=20.0, pass_len=60.0, pass_accel=0.15, pass_hour=30.0)
 WORK['helper_play'] = float(os.environ.get('UW_HELPER_PLAY', '0'))
 if os.environ.get('UW_TONS'):
     WORK['tons_up'], WORK['tons_down'] = (float(v) for v in os.environ['UW_TONS'].split(','))
@@ -142,7 +151,7 @@ def helper_prices(w=WORK, ruling=None):
 
 # gmax: the steepest grade anywhere (in a helper district); UW_GMAX (env, so the workers see it) for a line whose
 # helper districts stop short of 4% (2026-12-09: lines at 3%, 3% + 3.5% helpers, 3% + 4% helpers)
-LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over_c=2e5, comp=0.035, rmin=60.0, rmax=300.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
+LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over_c=2e5, comp=0.035, rmin=60.0, rmax=600.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
 # Rock faces at 1/4:1 (Vose, Handbook of Railroad Construction, 1857, para. 105-106: "slopes one quarter to
 # one"; para. 125: rock is "sometimes cut quite perpendicularly"). They were 1:1 here until 2026-12-09, which
 # made a bench on ground over 45 deg impossible (the face never met the ground) and one on 35-40 deg
@@ -151,13 +160,16 @@ LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over
 # earth_steep, rock below. On ground too steep for a fill's toe to land, the low side is held by a dry
 # rubble wall (stone from the cut) at the edge of the formation, up to wall_max m: the half-bench of
 # mountain sidehill work. Its cross-section hw x (wall_top + wall_batter x hw) per m.
-TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
+# Rock faces by the ground (2026-12-10, author: cuts "quite steep and rocky even for the ones that probably
+# should be cuts"): the ground is steep where the rock is hard, so 1/4:1 only where the ground across the line
+# is over earth_steep deg; on gentle ground the rock is soft shale, cut at rock_soft (1:1), between the two in between.
+TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, rock_soft=1.0, earth_slope=1 / 1.5, fill_slope=1 / 1.5, earth=2.0,
                 earth_min=0.3, earth_flat=20.0, earth_steep=45.0, wall_max=8.0, wall_top=0.6, wall_batter=0.2,
                 reach=80.0, du=2.5)
 
 # ---- ground: the game's own tiles (pre-carve copy), 2.5 m, kept as one stack on disk -----------
 PRECARVE = os.environ.get('UW_PRECARVE', 'C:/Users/dibuj/dev/uw-terrain-precarve')
-CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5')
+CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5-v3')   # v3: all 5,310 tiles (2026-12-10)
 TILE = 500.0; K = 200; RES = TILE / K
 
 def build_cache():
@@ -388,6 +400,11 @@ class Layout:
 # ---- cross-sections -------------------------------------------------------------------------
 HL = np.arange(-50.0, 46.0, 1.0)     # formation minus centre-line ground (m)
 
+def soil(xs, t=TEMPLATE):
+    """Earth depth (m) and rock face (rise per m) on ground sloping xs deg across the line."""
+    f = np.clip((np.asarray(xs, float) - t['earth_flat']) / (t['earth_steep'] - t['earth_flat']), 0, 1)
+    return t['earth'] + (t['earth_min'] - t['earth']) * f, t['rock_soft'] + (t['rock_slope'] - t['rock_soft']) * f
+
 def sections(G, x, z, hd, along=12.5):
     """Per station: centre ground g0 (S,), and over HL: cut earth, cut rock, fill (m2), each
     (S, H), with NaN where the face or toe doesn't reach the ground within TEMPLATE['reach'].
@@ -409,46 +426,50 @@ def sections(G, x, z, hd, along=12.5):
     # soil depth from the ground's slope across the line, 20 m either side
     j20 = min(J - 1, int(round(20.0 / du)))
     xs = np.degrees(np.arctan(np.abs(Gs[:, 0, j20] - Gs[:, 1, j20]) / (2 * j20 * du)))
-    ea = t['earth'] + (t['earth_min'] - t['earth']) * np.clip((xs - t['earth_flat']) / (t['earth_steep'] - t['earth_flat']), 0, 1)
+    ea, rsa = soil(xs)
     p = PRICE
     tp = np.array([t['cut_half'], t['fill_half'], t['rock_slope'], t['earth_slope'], t['fill_slope'], 0.0, du,
                    t['wall_max'], t['wall_top'], t['wall_batter'], p['place'] + p['borrow'], p['wall']])
-    tp = np.r_[tp, p['deep_h']]
-    ce, cr, fl, wl, dq, ws = _sections(np.ascontiguousarray(Gs), g0, HL, tp, ea)
+    tp = np.r_[tp, p['deep_h'], p['deep_q']]
+    ce, cr, fl, wl, dq, ws = _sections(np.ascontiguousarray(Gs), g0, HL, tp, ea, rsa)
     return g0, ce, cr, fl, wl, dq, ws
 
 import numba as nb
 @nb.njit(cache=True)
-def _sections(Gs, g0, HL, tp, eas):
+def _sections(Gs, g0, HL, tp, eas, rss):
     """cut earth, cut rock, fill, wall (m2) over HL, and which sides are walled (bit 0 left, bit 1 right)."""
     ch, fh, rs, es, fs, du = tp[0], tp[1], tp[2], tp[3], tp[4], tp[6]
-    wmax, wtop, wbat, pfill, pwall, dh = tp[7], tp[8], tp[9], tp[10], tp[11], tp[12]
+    wmax, wtop, wbat, pfill, pwall, dh, dq_ = tp[7], tp[8], tp[9], tp[10], tp[11], tp[12], tp[13]
     S, _, J = Gs.shape; H = len(HL)
     ce = np.zeros((S, H)); cr = np.zeros((S, H)); fl = np.zeros((S, H)); wl = np.zeros((S, H)); dq = np.zeros((S, H)); ws = np.zeros((S, H), np.int8)
     je = int(np.ceil(fh / du))                                # first sample at or past the fill's edge: the wall's foot
     for i in range(S):
-        ea = eas[i]
+        ea = eas[i]; rs = rss[i]
         for k in range(H):
             f = g0[i] + HL[k]; c0 = max(g0[i] - f, 0.0); f0 = max(f - g0[i], 0.0); e0 = min(c0, ea)
             a_e = 0.0; a_r = 0.0; a_f = 0.0; a_w = 0.0; a_d = 0.0; bits = 0; bad = False
             for sd in range(2):
-                a_e += du * 0.5 * e0; a_r += du * 0.5 * (c0 - e0); a_f += du * 0.5 * f0; a_d += du * 0.5 * max(c0 - dh, 0.0)
+                a_e += du * 0.5 * e0; a_r += du * 0.5 * (c0 - e0); a_f += du * 0.5 * f0; ex = max(c0 - dh, 0.0); a_d += du * 0.5 * (ex + ex * ex / dq_)
                 if Gs[i, sd, 1] > f:                          # cut side
                     done = False; first = -1.0
                     for j in range(1, J):
                         u = j * du; D = Gs[i, sd, j] - (f + max(u - ch, 0.0) * rs)
                         if D <= 0: done = True; break
                         if first < 0: first = D
-                        de = min(D, ea); a_e += du * de; a_r += du * (D - de); a_d += du * max(D - dh, 0.0)
+                        de = min(D, ea); a_e += du * de; a_r += du * (D - de); ex = max(D - dh, 0.0); a_d += du * (ex + ex * ex / dq_)
                     if not done: bad = True
                     if first > 0:                             # earth top of the face at 1.5:1, not 1:1: a thin wedge
                         de = min(first, ea); a_e += 0.5 * de * de * (1.0 / es - 1.0 / rs)
                 else:                                         # fill side: sloped bank to its toe, or a wall at the edge
-                    done = False; a_p = 0.0; a_in = 0.0
+                    done = False; a_p = 0.0; a_in = 0.0; jt = 0
                     for j in range(1, J):
                         u = j * du; D = (f - max(u - fh, 0.0) * fs) - Gs[i, sd, j]
-                        if D <= 0: done = True; break
+                        if D <= 0: done = True; jt = j; break
                         a_p += du * D
+                    # a toe landing at the lip of a drop (over 50 deg for the next 10 m) doesn't hold:
+                    # the bank would run on down the cliff (2026-12-10: 45 deg sandy fills ending on a
+                    # sheer rock wall, km 71.4, 73.2, 73.3). A wall, or no section.
+                    if done and jt + 4 < J and Gs[i, sd, jt] - Gs[i, sd, jt + 4] > 4 * du * 1.19: done = False
                     for j in range(1, je + 1):
                         u = min(j * du, fh); D = f - Gs[i, sd, j]
                         if D > 0: a_in += (du if j * du <= fh else fh - (j - 1) * du) * D
@@ -686,9 +707,28 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     if WF is not None:
         s5 = anchored(s0, s1, anchors[0], anchors[1], 5.0); x5, z5, _, _ = lay.at(s5); A5 = WF(x5, z5)
         _, Ach5, _ = WF.flood(x5, z5); g5 = G(x5, z5)
+        # the traced creeks (tools/creeks_all.py: the water in the map): where the line crosses one, at
+        # the angle it crosses it. The opening is the water's width plus its banks over sin(angle), so
+        # a skewed crossing is longer, and dearer. Wash detections on a traced creek give way to it
+        # (2026-12-09: the line's creek crossings were up to 300 m off the real channel, and 10 of 14
+        # crossings of the traced Nine Mile Creek were on fill)
+        CK = creeks(); xc = []
+        if CK is not None:
+            for sc, a_, w_, sn, cid in creek_crossings(CK, s5, x5, z5):
+                half = (w_ / 2 + p['creek_bank']) / max(sn, 0.25)
+                a0 = sc
+                if xc and xc[-1][2] == cid and sc - xc[-1][0] < 150: a0 = xc[-1][0]   # along the channel: one opening
+                xc.append((sc, a_, cid)); washes.append((sc, float(a_)))
+                wide = (s >= a0 - half) & (s <= sc + half); wide[int(np.argmin(np.abs(s - sc)))] = True
+                op |= wide
+                c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(max(a_, p['wash_area']) / p['wash_area'])
+                clear = np.where(wide, np.maximum(clear, cl), clear)
+            from scipy.spatial import cKDTree
+            near_tr = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=100.0)
         for i in range(len(s5)):
             a_ = A5[i]
             if a_ < p['wash_area'] or a_ < A5[max(0, i - 5):i + 6].max(): continue
+            if CK is not None and np.isfinite(near_tr[0][i]) and CK['area'][near_tr[1][i]] >= 0.3 * max(a_, Ach5[i] if a_ >= 1.0 else a_): continue
             if A5[max(0, i - 8):i + 9].min() > 0.5 * a_: continue
             # only where the ground shows a channel: the bed at least channel_depth below the ground
             # on both sides within 80 m along the line. On a flat, drainage routed across it finds
@@ -700,7 +740,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             if not (min(lb, rb) - bed >= p['channel_depth']): continue
             if washes and s5[i] - washes[-1][0] < 30: continue
             a_ = max(a_, Ach5[i]) if a_ >= 1.0 else a_        # a creek: its whole basin
-            half = 12.5 + 3.0 * math.sqrt(a_)
+            half = 8.0 + 3.0 * math.sqrt(a_)            # 2026-12-10: was 12.5 + (long openings, long low trestles)
             # the same creek again within 150 m: the line runs along its channel, so one opening
             # (one bridge) from the first crossing to this one, not several
             a0 = s5[i]
@@ -713,6 +753,50 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])
                 clear = np.where(wide, np.maximum(clear, cl), clear)
     return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc)
+
+_CK = False
+def creeks():
+    """The traced creeks (creeks/creek-*.npy: x, water y, z, width, area km2 per point) as segments,
+    and a tree of their points; None if there are none."""
+    global _CK
+    if _CK is False:
+        import glob
+        from scipy.spatial import cKDTree
+        fs = sorted(glob.glob(os.path.join(HERE, 'creeks', 'creek-*.npy')))
+        if not fs: _CK = None; return None
+        seg = []; pts = []; area = []
+        for k, f in enumerate(fs):
+            q = np.load(f)
+            if q.shape[1] < 5: continue
+            seg.append(np.c_[q[:-1, 0], q[:-1, 2], q[1:, 0], q[1:, 2], (q[:-1, 3] + q[1:, 3]) / 2, np.maximum(q[:-1, 4], q[1:, 4]), np.full(len(q) - 1, k)])
+            pts.append(q[:, [0, 2]]); area.append(q[:, 4])
+        seg = np.vstack(seg); mid = (seg[:, :2] + seg[:, 2:4]) / 2
+        _CK = dict(seg=seg, mtree=cKDTree(mid), half=float(np.max(np.hypot(seg[:, 2] - seg[:, 0], seg[:, 3] - seg[:, 1]))) / 2,
+                   tree=cKDTree(np.vstack(pts)), area=np.concatenate(area))
+    return _CK
+
+def creek_crossings(CK, s, x, z):
+    """Where the polyline (s, x, z) crosses a traced creek: (chainage, area, width, sin of the
+    crossing angle, creek id), in chainage order."""
+    P = np.c_[x, z]; out = []
+    cr = lambda u, v: u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]
+    for q0 in range(0, len(P) - 1, 400):                       # in blocks: the whole line against every creek is too big at once
+        Pb = P[q0:q0 + 401]
+        near = CK['mtree'].query_ball_point(Pb, CK['half'] + 10.0)
+        cand = sorted({j for l in near for j in l})
+        if not cand or len(Pb) < 2: continue
+        S = CK['seg'][cand]
+        a0, a1 = Pb[:-1], Pb[1:]; da = a1 - a0
+        b0, b1 = S[:, 0:2], S[:, 2:4]; db = b1 - b0
+        den = cr(da[:, None, :], db[None, :, :])
+        w0 = b0[None, :, :] - a0[:, None, :]
+        with np.errstate(divide='ignore', invalid='ignore'):
+            t = cr(w0, db[None, :, :]) / den; u = cr(w0, da[:, None, :]) / den
+        hit = (np.abs(den) > 1e-9) & (t >= 0) & (t < 1) & (u >= 0) & (u < 1)
+        for i, j in zip(*np.nonzero(hit)):
+            ua = da[i] / max(np.linalg.norm(da[i]), 1e-9); ub = db[j] / max(np.linalg.norm(db[j]), 1e-9); k = q0 + i
+            out.append((float(s[k] + t[i, j] * (s[k + 1] - s[k])), float(S[j, 5]), float(S[j, 4]), abs(float(cr(ua, ub))), int(S[j, 6])))
+    return sorted(out)
 
 def run_speed(g, w=WORK, ruling=None, v_line=None, v_rated=None):
     """Speed (km/h) a train holds on grade g (fraction; > 0 climbing, < 0 descending) away from
@@ -727,39 +811,60 @@ def run_speed(g, w=WORK, ruling=None, v_line=None, v_rated=None):
     dn = vl - (vl - w['v_down']) * np.clip((-g - 0.015) / 0.015, 0, 1)
     return np.minimum(np.where(g >= 0, up, dn), vl)
 
-def curve_slowing(D, R, grade=None, w=WORK, ruling=None):
+def curve_slowing(D, R, grade=None, w=WORK, ruling=None, gap=None):
     """Capitalised cost of the trains slowing for curves of deflection D (rad) and radius R (m),
-    grade the line's grade at each curve (fraction, + rising along the chainage). A curve costs
-    time only where its safe speed is below what trains would run there anyway (author,
-    2026-12-09: on open ground "no reason for trains to slow here just for a tighter curve"; and
-    on the Gate Canyon climb a wide sweep is "optimizing for speed that nobody will be actually
-    using here on the steep"). Safe speed sqrt(127 R (e + u)) km/h, e + u ~ 0.085 (~3.3 sqrt(R):
-    25 km/h at R 60, 40 km/h from R ~150). Each train brakes, runs its length plus the curve at
-    that speed and accelerates again (~0.1 m/s2); each direction's trains at their own speed
-    (run_speed), at the ruling grade's tonnage; a train-hour of delay ~16."""
-    D = np.abs(np.asarray(D, float)); R = np.asarray(R, float)
-    grade = np.zeros(len(D)) if grade is None else np.asarray(grade, float)
+    in chainage order, grade the line's grade at each curve (fraction, + rising along the chainage),
+    gap the distance from each curve's end to the next one's start (m). A curve costs time only
+    where its safe speed is below what trains would run there anyway (author, 2026-12-09: on open
+    ground "no reason for trains to slow here just for a tighter curve"; and on the Gate Canyon
+    climb a wide sweep is "optimizing for speed that nobody will be actually using here on the
+    steep"). Safe speed sqrt(127 R (e + u)) km/h, e + u ~ 0.085 (~3.3 sqrt(R): 25 km/h at R 60,
+    40 km/h at R 150, 72 km/h at R 480). What a train would run there: its speed on that grade
+    (run_speed, up to the line speed), but no faster than it can have gained since the curve
+    before (2026-12-10, author: 45 mph "only where the train would be going that fast anyway ...
+    when the big straight flat areas would let it get up to speed"; so a run of curves on a climb
+    or in a canyon costs little, a sharp curve after a long fast straight a lot). Each train brakes,
+    runs its length plus the curve at the curve's speed and accelerates again; each direction's
+    trains in their own order along the line, at the ruling grade's tonnage."""
+    D = np.abs(np.asarray(D, float)); R = np.asarray(R, float); n = len(D)
+    grade = np.zeros(n) if grade is None else np.asarray(grade, float)
+    gap = np.full(max(n - 1, 0), 1e9) if gap is None else np.asarray(gap, float)
     g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
     vc = np.sqrt(127.0 * np.maximum(R, 1.0) * w['curve_eu']) / 3.6
-    tot = np.zeros(len(D))
+    real = D > math.radians(0.5)
+    tot = np.zeros(n)
     kinds = [(w['tons_up'] / rating(g, w), 1.0, None, None, w['train_len'], w['accel'], w['train_hour']),
              (w['tons_down'] / rating(g, w), -1.0, None, None, w['train_len'], w['accel'], w['train_hour'])]
     for sg in (1.0, -1.0):                                         # passenger and mixed, each way
         kinds.append((w['pass_per_day'], sg, w['pass_v_line'], w['pass_v_rated'], w['pass_len'], w['pass_accel'], w['pass_hour']))
     for n_day, sg, vl, vr, ln, acc, hr in kinds:
-        V = run_speed(sg * grade, w, ruling, vl, vr) / 3.6; v = np.minimum(vc, V)
+        V0 = run_speed(sg * grade, w, ruling, vl, vr) / 3.6
+        V = V0.copy(); order = range(n) if sg > 0 else range(n - 1, -1, -1)
+        vprev = None; dist = 0.0
+        for j in order:
+            if vprev is not None: V[j] = min(V0[j], math.sqrt(vprev * vprev + 2 * acc * dist))
+            if real[j]: vprev = min(vc[j], V[j]); dist = 0.0
+            if vprev is not None:                                  # on to the next curve
+                k = j + 1 if sg > 0 else j - 1
+                if 0 <= k < n: dist += gap[min(j, k)] + (0.0 if real[k] else D[k] * R[k])
+        v = np.minimum(vc, V)
         t = (D * R + ln) * (1 / v - 1 / V) + (V - v) ** 2 / (acc * V)
         tot += t / 3600.0 * hr * n_day * cap
-    return np.where(D > math.radians(0.5), tot, 0.0)
+    return np.where(real, tot, 0.0)
 
-def curve_cost(lay, i0=1, i1=None, grade_fn=None):
+def curve_cost(lay, i0=1, i1=None, grade_fn=None, lead=6):
     """Curvature, per-curve and slowing cost of PIs i0..i1 (inclusive); grade_fn(s): the line's
-    grade at chainage s (none: level)."""
+    grade at chainage s (none: level). The lead curves either side set the speeds trains bring
+    in (curve_slowing) but aren't counted."""
     i1 = lay.n - 2 if i1 is None else i1
     D = np.abs(lay.D[i0:i1 + 1]); p = PRICE
-    gr = None if grade_fn is None or i1 < i0 else grade_fn((lay.BC[i0:i1 + 1] + lay.EC[i0:i1 + 1]) / 2)
-    return float(p['curve_deg'] * np.degrees(D).sum() + p['curve'] * np.sum(D > math.radians(0.5))
-                 + curve_slowing(D, lay.R[i0:i1 + 1], gr).sum())
+    if i1 < i0: return 0.0
+    j0, j1 = max(1, i0 - lead), min(lay.n - 2, i1 + lead)
+    Dx = np.abs(lay.D[j0:j1 + 1]); mid = (lay.BC[j0:j1 + 1] + lay.EC[j0:j1 + 1]) / 2
+    gr = None if grade_fn is None else grade_fn(mid)
+    gap = np.maximum(lay.BC[j0 + 1:j1 + 1] - lay.EC[j0:j1], 0.0)
+    sl = curve_slowing(Dx, lay.R[j0:j1 + 1], gr, gap=gap)[i0 - j0:i1 - j0 + 1]
+    return float(p['curve_deg'] * np.degrees(D).sum() + p['curve'] * np.sum(D > math.radians(0.5)) + sl.sum())
 
 def grade_of(s, e, half=100.0):
     """grade_fn for curve_cost from a rail profile e at chainages s: the grade over +-half m."""

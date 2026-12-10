@@ -1,0 +1,196 @@
+"""Trace every watercourse in the fetched corridor that drains more than --area km2, on the game's
+natural ground (the pre-carve tiles), and put its water in the game.
+
+Not a hand list (author, 2026-12-09: Nine Mile Creek "and any other reasonable watercourses"). The
+channels come from the same 10 m drainage the optimizer prices (cost.Washes: priority-flood, D8 on
+the pre-carve ground), so the water in the map and the creeks the line is priced against are the
+same channels. A channel's area is the larger of the corridor's own and the 30 m DEM's whole basin
+(the corridor's tiles don't hold the big creeks' basins).
+
+Each channel is followed downstream from its head until it meets one already traced (a confluence)
+or leaves the tiles. Points every --step m drop to the lowest ground within 8 m, heights never rise
+downstream, width grows with drainage area (--width-at: width at 10 km2, +3 m per tenfold).
+
+Writes:
+  Data/Map.json            one 'river' builtin per trace, ids creek-NNN (old creek-* replaced)
+  lore/terrain-survey/creeks/creek-NNN.npy   x, water y, z, width, area km2 per point (cost.py
+                           prices the line's crossings from these)
+usage: python tools/creeks_all.py [--area 5] [--dry]
+"""
+import argparse, glob, json, math, os, sys
+import numpy as np
+from scipy import ndimage
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey'))
+import cost
+import numba as nb
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--area', type=float, default=5.0, help='km2: channels draining more than this get water (author, 2026-12-10: "more water than less ... assume it just rained a lot")')
+ap.add_argument('--min-len', type=float, default=400.0, help='m: shorter traces (stubs at the tiles edge) dropped')
+ap.add_argument('--step', type=float, default=30.0)
+ap.add_argument('--width-at', type=float, default=14.0, help='river width (m) at 10 km2; +3 m per tenfold of area. The game carves a bed width-10 m wide plus 6 m falloff')
+ap.add_argument('--dry', action='store_true', help="don't write the map")
+a = ap.parse_args()
+
+@nb.njit(cache=True)
+def flood(Z):
+    """Priority-flood pit filling (as cost._flood_d8), returning the filled surface."""
+    h, w = Z.shape; n = h * w
+    F = Z.copy(); closed = np.zeros(n, np.uint8)
+    hv = np.empty(n, np.float64); hi = np.empty(n, np.int64); hn = 0
+    di = np.array([-1, -1, -1, 0, 0, 1, 1, 1]); dj = np.array([-1, 0, 1, -1, 1, -1, 0, 1])
+    for r in range(h):
+        for c in range(w):
+            if not (F[r, c] == F[r, c]): closed[r * w + c] = 1; continue
+            edge = r == 0 or c == 0 or r == h - 1 or c == w - 1
+            if not edge:
+                for k in range(8):
+                    v = F[r + di[k], c + dj[k]]
+                    if not (v == v): edge = True; break
+            if edge:
+                closed[r * w + c] = 1
+                i = hn; hn += 1; hv[i] = F[r, c]; hi[i] = r * w + c
+                while i > 0:
+                    p = (i - 1) // 2
+                    if hv[p] <= hv[i]: break
+                    hv[p], hv[i] = hv[i], hv[p]; hi[p], hi[i] = hi[i], hi[p]; i = p
+    while hn > 0:
+        zc = hv[0]; ic = hi[0]
+        hn -= 1; hv[0] = hv[hn]; hi[0] = hi[hn]; i = 0
+        while True:
+            l = 2 * i + 1; rr = l + 1; m = i
+            if l < hn and hv[l] < hv[m]: m = l
+            if rr < hn and hv[rr] < hv[m]: m = rr
+            if m == i: break
+            hv[m], hv[i] = hv[i], hv[m]; hi[m], hi[i] = hi[i], hi[m]; i = m
+        r = ic // w; c = ic % w
+        for k in range(8):
+            r2 = r + di[k]; c2 = c + dj[k]
+            if r2 < 0 or c2 < 0 or r2 >= h or c2 >= w: continue
+            j = r2 * w + c2
+            if closed[j]: continue
+            closed[j] = 1
+            if F[r2, c2] <= zc + 1e-3: F[r2, c2] = zc + 1e-3
+            i = hn; hn += 1; hv[i] = F[r2, c2]; hi[i] = j
+            while i > 0:
+                p = (i - 1) // 2
+                if hv[p] <= hv[i]: break
+                hv[p], hv[i] = hv[i], hv[p]; hi[p], hi[i] = hi[i], hi[p]; i = p
+    return F
+
+@nb.njit(cache=True)
+def receivers(F):
+    h, w = F.shape; rec = np.full(h * w, -1, np.int64)
+    di = np.array([-1, -1, -1, 0, 0, 1, 1, 1]); dj = np.array([-1, 0, 1, -1, 1, -1, 0, 1])
+    for r in range(h):
+        for c in range(w):
+            if not (F[r, c] == F[r, c]): continue
+            best = 0.0; bj = -1
+            for k in range(8):
+                r2 = r + di[k]; c2 = c + dj[k]
+                if r2 < 0 or c2 < 0 or r2 >= h or c2 >= w: continue
+                v = F[r2, c2]
+                if not (v == v): continue
+                s = (F[r, c] - v) / (1.4142 if (di[k] != 0 and dj[k] != 0) else 1.0)
+                if s > best: best = s; bj = r2 * w + c2
+            rec[r * w + c] = bj
+    return rec
+
+@nb.njit(cache=True)
+def carry(order, rec, M):
+    for i in order:
+        r = rec[i]
+        if r >= 0 and M[i] > M[r]: M[r] = M[i]
+
+G = cost.Ground(); WF = cost.Washes(G); CELL = WF.CELL
+t = np.load(os.path.join(cost.CACHE, 'tiles.npy')); k = int(cost.TILE / CELL); tx0, ty0 = t[:, 0].min(), t[:, 1].min()
+Z = np.full(WF.A.shape, np.nan); step = int(CELL / cost.RES)
+for i, (tx, ty) in enumerate(t):
+    Z[(ty - ty0) * k:(ty - ty0 + 1) * k, (tx - tx0) * k:(tx - tx0 + 1) * k] = np.asarray(G.S[i])[:cost.K:step, :cost.K:step]
+print('filling and routing ...', flush=True)
+F = flood(Z); rec = receivers(F); H, W = Z.shape
+A = np.asarray(WF.A, np.float32)
+# area: the corridor's own, or the whole basin's (30 m DEM) on a creek's channel
+eff = np.where((A >= 1.0) & (np.asarray(WF.dch) == 0), np.maximum(A, np.asarray(WF.ach)), A).ravel()
+# carried downstream as a running maximum: area never falls along the flow (the 30 m basin areas, sampled
+# cell by cell, jump about; Soldier Creek "shrank" from 87 to 44 km2 downstream)
+fin = np.flatnonzero(np.isfinite(F.ravel())); order = fin[np.argsort(-F.ravel()[fin], kind='stable')]; del fin
+carry(order, rec, eff); del order
+eff = eff.reshape(H, W)
+# the Duchesne already has its water (tools/river.py): channels within 150 m of it are its own
+mp0 = os.path.join(ROOT, 'Data', 'Map.json'); riv = json.load(open(mp0, encoding='utf-8'))['objects'].get('duchesne-river')
+near_river = np.zeros((H, W), bool)
+if riv:
+    Pr = np.array([v['position'] for v in riv['params']['points'].values()])
+    Lr = np.r_[0, np.cumsum(np.hypot(np.diff(Pr[:, 0]), np.diff(Pr[:, 2])))]; ss = np.arange(0, Lr[-1], 10.0)
+    rx = ((np.interp(ss, Lr, Pr[:, 0]) - WF.x0) / CELL).astype(int); rz = ((np.interp(ss, Lr, Pr[:, 2]) - WF.z0) / CELL).astype(int)
+    ok_ = (rx >= 0) & (rz >= 0) & (rx < W) & (rz < H); near_river[rz[ok_], rx[ok_]] = True
+    near_river = ndimage.binary_dilation(near_river, iterations=15)
+ch = (eff >= a.area) & np.isfinite(Z) & ~near_river
+idx = np.flatnonzero(ch.ravel())
+# heads: channel cells no channel cell drains into
+fed = np.zeros(H * W, bool); r_ = rec[idx]; fed[r_[r_ >= 0]] = True
+heads = idx[~fed[idx]]
+# biggest (longest-reaching) first is cosmetic only; take heads by height, highest first
+heads = heads[np.argsort(-Z.ravel()[heads])]
+seen = np.zeros(H * W, bool); traces = []
+chf = ch.ravel()
+for h0 in heads:
+    path = [h0]; c = h0; seen[c] = True
+    while True:
+        n = rec[c]
+        if n < 0: break
+        path.append(n)
+        if seen[n] or not chf[n]: break          # a confluence (joins the trace there), or the channel ends
+        seen[n] = True; c = n
+    if near_river.ravel()[path[-1]]: path = path[:-1]       # stop short of the Duchesne
+    traces.append(np.array(path))
+
+out = []
+for p in traces:
+    r, c = np.divmod(p, W); X = WF.x0 + (c + 0.5) * CELL; Zc = WF.z0 + (r + 0.5) * CELL
+    L = np.r_[0, np.cumsum(np.hypot(np.diff(X), np.diff(Zc)))]
+    if L[-1] < a.min_len: continue
+    for _ in range(6):                          # take the D8 staircase off
+        X[1:-1] = (X[:-2] + X[1:-1] + X[2:]) / 3; Zc[1:-1] = (Zc[:-2] + Zc[1:-1] + Zc[2:]) / 3
+    L = np.r_[0, np.cumsum(np.hypot(np.diff(X), np.diff(Zc)))]
+    s = np.r_[np.arange(0, L[-1], a.step), L[-1]]
+    x = np.interp(s, L, X); z = np.interp(s, L, Zc); ar = np.maximum.accumulate(np.interp(s, L, eff.ravel()[p]))
+    # drop to the lowest ground within 8 m
+    o = np.arange(-8, 8.1, 2.5); ox, oz = np.meshgrid(o, o); ox, oz = ox.ravel(), oz.ravel(); keep = ox ** 2 + oz ** 2 <= 64
+    ox, oz = ox[keep], oz[keep]
+    g = G(x[:, None] + ox, z[:, None] + oz); g = np.where(np.isnan(g), np.inf, g); j = np.argmin(g, 1)
+    x, z, y = x + ox[j], z + oz[j], g[np.arange(len(x)), j]
+    ok = np.isfinite(y)
+    if ok.sum() < 3: continue
+    x, z, y, ar = x[ok], z[ok], y[ok], ar[ok]
+    y = np.minimum.accumulate(y)                # water runs downhill
+    x = ndimage.gaussian_filter1d(x, 1, mode='nearest'); z = ndimage.gaussian_filter1d(z, 1, mode='nearest')
+    wd = a.width_at + 3.0 * np.log10(np.maximum(ar, 1e-3) / 10.0)
+    out.append(np.c_[x, y, z, wd, ar])
+
+out.sort(key=lambda q: -q[:, 4].max())
+tot = sum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])).sum() for q in out)
+print(f'{len(out)} watercourses over {a.area:g} km2, {tot / 1e3:.1f} km of water')
+for i, q in enumerate(out[:40]):
+    print(f'  creek-{i:03d}: {np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])).sum() / 1e3:5.1f} km, {q[0, 4]:6.1f} -> {q[-1, 4]:6.1f} km2, '
+          f'y {q[0, 1]:.0f} -> {q[-1, 1]:.0f}, from ({q[0, 0]:.0f}, {q[0, 2]:.0f}) to ({q[-1, 0]:.0f}, {q[-1, 2]:.0f})')
+if a.dry:
+    import pickle; pickle.dump(out, open(os.environ.get("CREEKS_DUMP", os.devnull), "wb")); sys.exit()
+
+cd = os.path.join(ROOT, 'lore', 'terrain-survey', 'creeks'); os.makedirs(cd, exist_ok=True)
+for f in glob.glob(os.path.join(cd, 'creek-*.npy')): os.remove(f)
+mp = os.path.join(ROOT, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8')); objs = d.setdefault('objects', {})
+for kk in [kk for kk in objs if kk.startswith('creek-')]: del objs[kk]
+for i, q in enumerate(out):
+    cid = 'creek-%03d' % i; points = {}
+    for j, (x, y, z, w, _) in enumerate(q):
+        nx = q[min(j + 1, len(q) - 1)]; pv = q[max(j - 1, 0)]
+        yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
+        points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
+    objs[cid] = {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
+                 'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}
+    np.save(os.path.join(cd, cid + '.npy'), q)
+json.dump(d, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2)
+print(f'wrote {len(out)} creeks to {mp} and {cd}')

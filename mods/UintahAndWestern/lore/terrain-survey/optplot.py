@@ -21,6 +21,10 @@ fig = plt.figure(figsize=(14, 14)); ax = fig.add_axes([0.05, 0.3, 0.9, 0.66])
 rgb = LightSource(315, 40).shade(np.nan_to_num(H, nan=np.nanmin(H)), cmap=plt.cm.gist_earth, vert_exag=2, blend_mode='soft', dx=2.5, dy=2.5)
 ax.imshow(rgb, extent=[x0, x1, z0, z1], origin='lower')
 ax.contour(xs, zs, H, levels=np.arange(np.floor(np.nanmin(H) / 5) * 5, np.nanmax(H), 5), colors='k', linewidths=0.2, alpha=0.5)
+import glob
+for f in glob.glob('creeks/creek-*.npy'):            # the traced creeks: the water in the map
+    q = np.load(f); m = (q[:, 0] > x0) & (q[:, 0] < x1) & (q[:, 2] > z0) & (q[:, 2] < z1)
+    if m.any(): ax.plot(np.where(m, q[:, 0], np.nan), np.where(m, q[:, 2], np.nan), color='#1f6fff', lw=2.5, alpha=0.8)
 osel = (OX > x0) & (OX < x1) & (OZ > z0) & (OZ < z1)
 ax.plot(np.where(osel, OX, np.nan), np.where(osel, OZ, np.nan), color='w', lw=1.5, ls='--', label='before (f21)')
 h = E - G0
