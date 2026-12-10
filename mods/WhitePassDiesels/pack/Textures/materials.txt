@@ -1,0 +1,9 @@
+# name | base colour (hex) | metallic texture | smoothness   (or SHARED:<path>)
+Exterior Colorable|FFFFFF|mgs_dielectric|0.55
+Underframe|1C1C1C|mgs_dielectric|0.3
+Pilot|1E5A34|mgs_dielectric|0.45
+Grille|2A2A2A|mgs_dielectric|0.3
+Steel|5A5A5A|mgs_metal|0.5
+Lamp|F2EEDC|mgs_dielectric|0.9
+Exhausts|1C1C1C|mgs_dielectric|0.2
+Glass|SHARED:Window/Railroader Window Glass (Shared)||

@@ -1,0 +1,14 @@
+{
+  "identifier": "dibujaron/white-pass-diesels",
+  "name": "White Pass Diesels",
+  "author": "dibujaron",
+  "version": "0.0.1",
+  "description": "Original models of White Pass & Yukon-type narrow-gauge diesels: the GE 90-class 'shovelnose' C-C. Standard-gauge version for now; 3 ft to follow.",
+  "license": "Models, textures, configuration and scripts CC0",
+  "dependencies": {
+    "required": [
+      "rr/game >=0.6.3",
+      "rr/shared >=0.1.1"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+reference/
+build/
+pack/Models/
+pack/PaintMaps/
+pack/Textures/*.png

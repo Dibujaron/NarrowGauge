@@ -1,0 +1,204 @@
+// Headless build for the White Pass Diesels pack. Copied by tools/build.sh into the ADK at
+// Assets/Scripts/AssetPack/Editor/ so it compiles into AssetPack.Editor.
+//
+// Unity.exe -batchmode -quit -projectPath <adk> -executeMethod AssetPack.Editor.LocoHeadlessBuild.Run
+//           -packDir WhitePassDiesels -modDev <Documents/Railroader/ModDev>
+//
+// Steps: texture import settings -> car materials (shared car shader; the game swaps in its
+// paint-map capable shader at load) -> FBX material remap -> one prefab per model with a
+// MaterialMap (RendererGroup components look materials up by name) and colliders -> BuildBundles.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using AssetPack.Common.Components;
+using UnityEditor;
+using UnityEngine;
+
+namespace AssetPack.Editor
+{
+    public static class LocoHeadlessBuild
+    {
+        const string CarShader = "Assets/SharedPacks/shared/Shader/Standard Car Shader Metallic (Shared).shadergraph";
+        const int CarLayer = 8;   // layer of the base-game locos' colliders
+
+        static string Arg(string key)
+        {
+            var a = Environment.GetCommandLineArgs();
+            var i = Array.IndexOf(a, key);
+            return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
+        }
+
+        public static void Run()
+        {
+            try
+            {
+                var dir = Arg("-packDir") ?? throw new Exception("-packDir missing");
+                var modDev = Arg("-modDev") ?? throw new Exception("-modDev missing");
+                var root = $"{AssetPackEditorStore.LocalBasePath}/{dir}".Replace('\\', '/');
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+                ImportTextures(root + "/Textures");
+                ImportTextures(root + "/PaintMaps");
+                var mats = MakeMaterials(root);
+                MakePrefabs(root, mats);
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+                Build(dir, modDev);
+                Debug.Log("HEADLESS BUILD OK");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("HEADLESS BUILD FAILED: " + e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        static void ImportTextures(string folder)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+                var file = Path.GetFileName(path);
+                var normal = file.Contains("normal");
+                var linear = normal || file.StartsWith("mgs") || file.Contains("paintmap");
+                ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                ti.sRGBTexture = !linear;
+                ti.alphaSource = TextureImporterAlphaSource.FromInput;
+                ti.alphaIsTransparency = false;
+                ti.mipmapEnabled = true;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                if (file.Contains("paintmap"))
+                {
+                    // zone edges must stay crisp: no block compression smearing
+                    ti.textureCompression = TextureImporterCompression.Uncompressed;
+                    ti.filterMode = FilterMode.Bilinear;
+                    ti.maxTextureSize = 2048;
+                }
+                ti.SaveAndReimport();
+            }
+        }
+
+        static Dictionary<string, Material> MakeMaterials(string root)
+        {
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(CarShader)
+                         ?? throw new Exception("shared car shader not found at " + CarShader);
+            var matDir = root + "/Materials";
+            if (!AssetDatabase.IsValidFolder(matDir))
+                AssetDatabase.CreateFolder(root, "Materials");
+            Texture2D Tex(string n) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{root}/Textures/{n}.png")
+                                       ?? throw new Exception($"texture {n}.png missing");
+            var result = new Dictionary<string, Material>();
+            foreach (var raw in File.ReadAllLines(root + "/Textures/materials.txt"))
+            {
+                var line = raw.Trim();
+                if (line.Length == 0 || line.StartsWith("#")) continue;
+                var p = line.Split('|');
+                var name = p[0];
+                if (p[1].StartsWith("SHARED:"))
+                {
+                    var sharedPath = $"{AssetPackEditorStore.SharedPacksBasePath}/shared/{p[1].Substring(7)}.mat".Replace('\\', '/');
+                    result[name] = AssetDatabase.LoadAssetAtPath<Material>(sharedPath)
+                                   ?? throw new Exception($"{name}: shared material {sharedPath} not found");
+                    Debug.Log($"material {name} -> shared {sharedPath}");
+                    continue;
+                }
+                var matPath = $"{matDir}/{name}.mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                if (mat == null)
+                {
+                    mat = new Material(shader);
+                    AssetDatabase.CreateAsset(mat, matPath);
+                }
+                mat.shader = shader;
+                ColorUtility.TryParseHtmlString("#" + p[1], out var colour);
+                mat.SetColor("_BaseColor", colour);
+                mat.SetTexture("_MainTex", Tex("white"));
+                mat.SetTexture("_BumpMap", Tex("flat_normal"));
+                mat.SetTexture("_MetallicGlossMap", Tex(p[2]));
+                mat.SetFloat("_Smoothness", float.Parse(p[3], CultureInfo.InvariantCulture));
+                EditorUtility.SetDirty(mat);
+                result[name] = mat;
+                Debug.Log($"material {name}");
+            }
+            return result;
+        }
+
+        static void MakePrefabs(string root, Dictionary<string, Material> mats)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { root + "/Models" }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var mi = (ModelImporter)AssetImporter.GetAtPath(path);
+                mi.animationType = ModelImporterAnimationType.None;
+                mi.importAnimation = false;
+                mi.bakeAxisConversion = false;
+                mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+                foreach (var kv in mats)
+                    mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), kv.Key), kv.Value);
+                mi.SaveAndReimport();
+
+                var name = Path.GetFileNameWithoutExtension(path);
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(model);
+                PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                go.name = name;
+
+                var bounds = new Bounds();
+                var first = true;
+                foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
+                {
+                    foreach (var m in r.sharedMaterials)
+                        if (m == null || !mats.ContainsValue(m))
+                            Debug.LogWarning($"{name}/{r.name}: material not remapped ({(m ? m.name : "null")})");
+                    if (first) { bounds = r.bounds; first = false; } else bounds.Encapsulate(r.bounds);
+                }
+                Debug.Log($"prefab {name}: bounds min {bounds.min} max {bounds.max}");
+
+                // RendererGroup / DetailModel components resolve materials by name through this
+                var map = go.AddComponent<MaterialMap>();
+                foreach (var kv in mats)
+                    map.entries.Add(new MaterialMap.MapEntry { name = kv.Key, material = kv.Value });
+
+                if (name == "wpy-shovelnose")
+                {
+                    var col = new GameObject("Exterior Collider");
+                    col.transform.SetParent(go.transform, false);
+                    col.layer = CarLayer;
+                    // carbody (rail-head origin, nose toward +Z)
+                    var body = col.AddComponent<BoxCollider>();
+                    body.center = new Vector3(0f, 2.44f, -0.03f);
+                    body.size = new Vector3(2.9f, 2.68f, 13.05f);
+                    var housing = col.AddComponent<BoxCollider>();
+                    housing.center = new Vector3(0f, 4.05f, -4.18f);
+                    housing.size = new Vector3(2.2f, 0.6f, 2.5f);
+                    var frame = col.AddComponent<BoxCollider>();
+                    frame.center = new Vector3(0f, 0.75f, 0f);
+                    frame.size = new Vector3(2.2f, 0.7f, 13.2f);
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        static void Build(string dir, string modDev)
+        {
+            AssetPackEditorPrefs.BuildPath = modDev;
+            var window = typeof(AssetPackWorkspaceWindow);
+            const BindingFlags f = BindingFlags.NonPublic | BindingFlags.Static;
+            var sortedWith = window.GetMethod("SortedWithDependencies", f) ?? throw new Exception("SortedWithDependencies not found");
+            var loadAdk = window.GetMethod("LoadAdkStores", f) ?? throw new Exception("LoadAdkStores not found");
+            var sorted = (List<AssetPackEditorStore>)sortedWith.Invoke(null, new object[] { dir });
+            if (!sorted.Any(s => s.DirectoryName == dir))
+                throw new Exception($"{dir}: not found in the ADK or has dependency errors");
+            var adk = (List<AssetPackEditorStore>)loadAdk.Invoke(null, null);
+            AssetPackEditorStore.BuildBundles(modDev, sorted, adk, AssetPackEditorStore.ViolationSeverity.Warning);
+        }
+    }
+}

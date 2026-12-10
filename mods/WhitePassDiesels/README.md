@@ -1,0 +1,46 @@
+# White Pass Diesels
+
+`dibujaron/white-pass-diesels` (name provisional). Original models of the White Pass & Yukon's narrow-gauge diesels for Railroader MoW: first the GE 90-class "shovelnose" (1954–66, C-C, Alco 251), later the MLW/Alco DL-535E (101 class). Each ships in a 3 ft version and a standard-gauge version. The standard-gauge one is plausible: GE built shovelnose-family units for export, some to standard gauge. This mod does not require the narrow-gauge mods.
+
+Shipped liveries carry no White Pass herald or lettering. The default is green over yellow; players paint and letter it themselves.
+
+| Path | What |
+|---|---|
+| `blender/shovelnose.py` | Parametric GE 90 body: lofted carbody with raked, rolled nose; radiator housing, windows, grilles, underframe; plow and plain pilot as separate models. `--render` preview (`--cam`, `--pilot`), `--side` ortho side view, `--export pack/` writes the FBXs and paint maps |
+| `blender/paintmap.py` | Paint schemes as rules on 3D position, rasterized into the body's UV space as control maps (R/G/B = Primary/Secondary/Tertiary, black = Extra/roof) |
+| `tools/definitions.py` | Writes `pack/Definitions.json`: the loco and one CarStyle per scheme |
+| `tools/build.sh`, `tools/LocoHeadlessBuild.cs` | Blender export, definitions, headless ADK build into `ModDev/WhitePassDiesels` (a plain folder) |
+| `pack/` | Asset pack: `Info.json`, `Build.json` (bundles `PaintMaps/` by name), `Scripts/Main.rl` (Customize panel: paint zones, plow/pilot). `Models/`, `PaintMaps/`, utility textures and `Definitions.json` are generated |
+| `reference/` | GE diagram sheet and photos (not committed; sources below) |
+
+## Build
+
+`tools/build.sh` needs Blender 4.2, Unity 6000.3.28f1 and the ADK clone. Conventions: Blender +Y is the nose, turned to Unity +Z at export; origin midway between the knuckles at rail head; `length` is 45'-7¾" over knuckles, since the game's `length` is the coupled pitch (couplers sit 0.276 m inside each end).
+
+## Sources
+
+- **GE diagram sheet** for WP&Y 90 (side elevation plus spec table): [wpyphotos.com/diesel/90class-specs-plans](https://wpyphotos.com/diesel/90class-specs-plans/index.php), image `gallery/90-diagram.jpg`. Key figures: 45'-7¾" inside knuckles, 21'-2½" between centre plates, 30'-9" total wheelbase, axles 57" + 60⅜", 34" wheels, 12'-4¾" to top of cab, 14'-1½" overall, 9'-6" over cab sheets, 10'-7¾" over bay windows, 167,400 lb loaded, 50,220 lb TE at 30%, 40 mph, Alco 251 at 800 hp, GE GT-584 generator, six GE-842 motors, 540 gal fuel (400 gal fill), 26° minimum curve.
+- Photos: [wpyphotos.com](https://wpyphotos.com/diesel/diesel.html), per-unit pages (`/diesel/90/`, `/95/`, `/98/` and others).
+- Roster: [The Diesel Shop](https://thedieselshop.us/GE_Shovelnose.HTML). 92+ had the 900 hp 6-251B. Most units were repowered with Cummins engines from 2008 (CERES 140), so modern recordings are the wrong sound.
+- Plans by mail (ordered, not yet received): White Pass fan list sheets LD-1a,b.
+
+The side view is checked against the diagram by overlay (`--side`, then compositing at 131.7 px/m with the front knuckle at x = 178, rail at y = 686 in the 2184-px-wide view). Length, heights, trucks, windows, grilles and radiator housing line up.
+
+## How a mod diesel works in game (decompile, 2026-12-09)
+
+- **Definition:** `kind: DieselLocomotive` (`Model.Definition.Data.DieselLocomotiveDefinition`): `numMotors` must be 4 or 6, plus `notchRpm[9]`, `maxHorsepower`, `startingTractiveEffort`, `gearRatio`, `wheelDiameterIn`, `maxSpeedMph`, `maxVoltage`, `motorContinuousAmps`, and exactly one `rr/diesel-fuel` load slot. The truck comes from `truckIdentifier` as a separate model. The base-game SD7 uses `rr/truck.emd.flexcoil` (C-C).
+- **Smoke:** a `DieselExhaust` component at each stack instantiates the game's `diesel-exhaust` prefab (`DieselExhaustParticleController`). Rate, size, velocity, lifetime and colour come from its `SmokeEffectProfile` curves, driven by `NormalizedExhaustOutput`. A throttle step darkens the smoke through `accelInfluence`. The shovelnose has one stack, so it gets one `DieselExhaust`.
+- **Sound, and the catch:** prime mover audio is a `PrimeMoverAudioPlayer` MonoBehaviour *inside the base models' prefabs*. Its `PrimeMoverAudioProfile` (ScriptableObject) holds 9 notch loops, 8 transitions up and 8 down. No definition component adds it, and the ADK can't attach game scripts to our prefab. That player also drives the smoke (`NormalizedExhaustOutputEvent`), so **without it the loco is silent and its exhaust never varies**. Plan: a small DLL patches `DieselLocomotive.DidLoadModels` (prefix) for our identifiers. It adds a `PrimeMoverAudioPlayer` to the body, with a profile borrowed from a loaded EMD model (via `ModelAssetManager` and `AssetLocator("rr/emd-sd7")`). Later it can use our own Alco clips, which means 25 clips in the same layout. The same DLL can clone the `SmokeEffectProfile` with heavier, darker curves for the Alco smoke.
+- **Paint:** data-driven. `RendererGroup` components with a `styleClass`, `styles` entries with `customize-color` (the SD7 exposes Primary, Underframe, Trucks, Handrails…), and `Decal` components for name and number. The ADK shared pack has `Standard Car Shader Metallic (Shared)` and the `rr/PaintMap*` Relay scripts that mod cars use for paint maps.
+- **No cab interior needed.** Cab controls (`RadialControl` and others) and gauges are optional components. Without them the player drives from the HUD. `Seat` components still give the cab camera.
+
+## Plan
+
+1. [x] Massing from the diagram, checked by overlay.
+2. [x] Nose from photos: three windshield panes wrapping the corners, roof-edge headlight box, full-width plow in body colour (optional, with a plain pilot as the alternative).
+3. [x] Export and pack: body, plow and pilot models; paint-map body (`Exterior Colorable`) plus colourable underframe, pilot, grilles and stack; box colliders on layer 8; a `MaterialMap` on each prefab. Standard gauge on the SD7's `rr/truck.emd.flexcoil`.
+4. [ ] In game: spawn, scale and orientation, trucks, couplers, paint schemes, plow/pilot switch, decal placement, cab seats. Then the sound/smoke DLL.
+5. [x] Paint schemes, F7-style: Two-Tone (default), Two-Tone with Nose Wings, Belt Stripe, Solid. All four zones can be edited in Customize.
+6. [ ] Own C-C truck model (GE, 34" wheels) at both gauges; 3 ft variant registered with the base mod's `TrackGauge` when present (optional dependency).
+7. [ ] Details: handrails, steps, horns, headlights (`Headlight` components), number boards, snow plow option.
+8. [ ] DL-535E.
