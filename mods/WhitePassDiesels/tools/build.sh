@@ -13,7 +13,7 @@ DEST="$ADK/Assets/AssetPacks/$DIR"
 
 if [ "${1:-}" != "--no-blender" ]; then
   "$BLENDER" -b --factory-startup --python "$HERE/blender/shovelnose.py" -- --export "$HERE/pack" 2>&1 \
-    | grep -E "^(paintmap|fbx|albedo)|Error|Traceback" || true
+    | grep -E "^(paintmap|fbx|baked)|Error|Traceback" || true
 fi
 python "$HERE/tools/make_textures.py" >/dev/null
 python "$HERE/tools/definitions.py"

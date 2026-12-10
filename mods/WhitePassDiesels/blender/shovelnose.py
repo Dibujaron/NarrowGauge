@@ -54,25 +54,24 @@ TRUCK_R = AXLES_R[1]
 #
 # The body is one closed hull: transverse rings from the flat rear end sheet
 # to the cab, then the nose as a height field seen from the front, y(x, z).
-# The nose has a raked, slightly bulging centreline profile, a crowned face,
-# big plan corners (the outer windshields sit on them) and a roll-over into
-# the roof. Openings (windows) are cut later, through a 5 cm thick shell.
-Y_FRONT = HALF - 0.47       # nose at sill height (centreline)
+# In side view the nose is one straight raked line from the roof corner to
+# the plow's toe (the "shovel"; GE diagram, measured at 185 px/m: 0.242 m
+# back per metre up, toe 0.15 m above rail). In plan its face is nearly
+# flat with big rounded corners, on which the outer windshields sit.
+# Openings (windows) are cut later, through a 5 cm thick shell.
+Y_FRONT = HALF - 0.47       # nose face at the underside of the sill (diagram)
 Y_REAR = -HALF + 0.42       # flat rear end sheet
+RAKE_K = 0.242              # nose face: metres back per metre up
 R_ROOF = 0.55               # roof-to-side radius
-R_PLAN = 0.85               # nose corners in plan (photos of 95, 98)
-R_TOP = 0.60                # nose roll-over into the roof
-CROWN = 0.10                # how far the face's centre stands ahead of its corners
+R_PLAN = 0.70               # nose corners in plan (diagram, photos of 95, 98)
+R_TOP = 0.20                # nose into the roof
+CROWN = 0.03                # how far the face's centre stands ahead of its corners
 PNORM = 4.0                 # blend of plan and roof roll-off at the upper corners
 R_REAR_TOP = 0.22
 R_REAR_PLAN = 0.12
 Z_BAND = 2.32               # yellow over green
 SHELL = 0.05                # carbody sheet thickness as modelled (window reveals)
-# centreline profile of the nose, (z, y): nearly plumb and a little full
-# below the band, then the windshield raked back about 20 degrees
-PROFILE = [(Z_SILL_BOT, Y_FRONT), (1.55, Y_FRONT + 0.015), (2.00, Y_FRONT - 0.035),
-           (2.35, Y_FRONT - 0.12), (2.70, Y_FRONT - 0.24), (3.30, Y_FRONT - 0.46),
-           (3.90, Y_FRONT - 0.67)]
+TOE_Z, TOE_SCOOP = 0.15, 0.15   # plow foot: height, and how far it scoops ahead of the line
 
 # hull sampling: columns across (dense at the sides), rows up the side at
 # fixed heights to Z_FIX, then up to the roof line (dense at the roof)
@@ -85,23 +84,8 @@ NROW = len(LOW_Z) + len(UP_T)
 
 
 def profile_y(z):
-    """Centreline y of the nose at height z (cubic Hermite through PROFILE)."""
-    p = PROFILE
-    if z <= p[0][0]:
-        return p[0][1]
-    if z >= p[-1][0]:
-        return p[-1][1]
-    k = max(i for i in range(len(p) - 1) if p[i][0] <= z)
-    (z0, y0), (z1, y1) = p[k], p[k + 1]
-
-    def slope(i):
-        a, b = p[max(i - 1, 0)], p[min(i + 1, len(p) - 1)]
-        return (b[1] - a[1]) / (b[0] - a[0])
-    h = z1 - z0
-    t = (z - z0) / h
-    m0, m1 = slope(k) * h, slope(k + 1) * h
-    return ((2 * t ** 3 - 3 * t ** 2 + 1) * y0 + (t ** 3 - 2 * t ** 2 + t) * m0
-            + (-2 * t ** 3 + 3 * t ** 2) * y1 + (t ** 3 - t ** 2) * m1)
+    """Centreline y of the nose face at height z: a straight raked line."""
+    return Y_FRONT - RAKE_K * (z - Z_SILL_BOT)
 
 
 def roll(d, r):
@@ -390,8 +374,8 @@ def openings():
         th = math.radians(38)
         d = Vector((s * math.sin(th), math.cos(th), 0))
         u = Vector((math.cos(th), -s * math.sin(th), 0)) * s
-        xc = s * 1.02
-        out.append(((xc, nose_y(xc, zc), zc), u, Z, d, 0.66, 0.64, "front"))
+        xc = s * 1.12
+        out.append(((xc, nose_y(xc, zc), zc), u, Z, d, 0.60, 0.64, "front"))
     return out
 
 
@@ -543,51 +527,76 @@ def underframe(m):
     m.box("steel", -0.12, 0.12, -HALF, Y_REAR, 0.72, 0.96)
 
 
-def skirt(m, mat, z_bot, flare, wings, thick=0.04):
-    """A sheet hanging under the nose, following its plan outline: the plow
-    (deep, flared forward at the foot, swept-back wings) or the plain pilot."""
+def skirt(m, mat, z_bot, scoop, wings, thick=0.04):
+    """A sheet hanging under the nose: the nose line carried on down (the
+    plow, its foot scooped ahead and swept-back side wings rising toward
+    their ends), or a shallow apron for the plain pilot."""
     zt = Z_SILL_BOT + 0.03
-    yj = nose_y(HW, zt)
-    out = [(-HW, yj - w, wings and (1 - w / wings)) for w in ([wings * k / 4 for k in range(4, 0, -1)] if wings else [])]
-    out += [(HW * XN[i], nose_y(HW * XN[i], zt), 1.0) for i in range(NX + 1)]
-    out += [(HW, yj - w, 1 - w / wings) for w in ([wings * k / 4 for k in range(1, 5)] if wings else [])]
-    # outward plan normals
-    pts = []
-    for k, (x, y, e) in enumerate(out):
-        a = out[max(k - 1, 0)]
-        b = out[min(k + 1, len(out) - 1)]
-        tx, ty = b[0] - a[0], b[1] - a[1]
-        ln = math.hypot(tx, ty) or 1.0
-        nx, ny = ty / ln, -tx / ln
-        if nx * x + ny * (y - 4.0) < 0:
-            nx, ny = -nx, -ny
-        pts.append((x, y, e, nx, ny))
+    cols = []                                 # (x, side offset back from the corner, e)
+    if wings:
+        cols += [(-HW, wings * k / 4, 1 - k / 4) for k in range(4, 0, -1)]
+    cols += [(HW * XN[i], 0.0, 1.0) for i in range(NX + 1)]
+    if wings:
+        cols += [(HW, wings * k / 4, 1 - k / 4) for k in range(1, 5)]
     K = 8
     outer, inner = [], []
-    for x, y, e, nx, ny in pts:
+    for c, (x, back, e) in enumerate(cols):
         zb = z_bot + (zt - 0.25 - z_bot) * (1 - e) ** 1.5      # wings rise toward their ends
         co, ci = [], []
         for k in range(K + 1):
             s = k / K
             z = zt - (zt - zb) * s
-            f = flare * s * s * e * max(ny, 0.0)     # the foot scoops forward, not outward
-            co.append((x, y + f, z))
-            ci.append((x - nx * thick, y + f - ny * thick, z))
+            y = nose_y(x, z) - back
+            # plan normal from the outline at this height
+            xa, xb = cols[max(c - 1, 0)], cols[min(c + 1, len(cols) - 1)]
+            ya, yb = nose_y(xa[0], z) - xa[1], nose_y(xb[0], z) - xb[1]
+            tx, ty = xb[0] - xa[0], yb - ya
+            ln = math.hypot(tx, ty) or 1.0
+            nx, ny = ty / ln, -tx / ln
+            if nx * x + ny * (y - 4.0) < 0:
+                nx, ny = -nx, -ny
+            y += scoop * s * s * e * max(ny, 0.0)
+            co.append((x, y, z))
+            ci.append((x - nx * thick, y - ny * thick, z))
         outer.append(co)
         inner.append(ci)
     m.grid(mat, outer)
     m.grid(mat, inner)
-    n = len(pts)
+    n = len(cols)
     m.faces(mat, [[outer[i][K], outer[i + 1][K], inner[i + 1][K], inner[i][K]] for i in range(n - 1)])
     m.faces(mat, [[outer[i][0], outer[i + 1][0], inner[i + 1][0], inner[i][0]] for i in range(n - 1)])
     for i in (0, n - 1):
         m.faces(mat, [[outer[i][k], outer[i][k + 1], inner[i][k + 1], inner[i][k]] for k in range(K)])
 
 
+def sill_ledge(m):
+    """The riveted ledge at the top of the main sill, round the nose and
+    along both sides."""
+    z0, z1, out = Z_SILL_TOP - 0.06, Z_SILL_TOP, 0.035
+    yr = Y_REAR + 0.15
+    path = [(-HW, yr), (-HW, Y_CAB - 0.3)]
+    path += [(HW * XN[i], nose_y(HW * XN[i], z1)) for i in range(NX + 1)]
+    path += [(HW, Y_CAB - 0.3), (HW, yr)]
+    # outward offset of the path
+    pts = []
+    for k, (x, y) in enumerate(path):
+        a, b = path[max(k - 1, 0)], path[min(k + 1, len(path) - 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(tx, ty) or 1.0
+        nx, ny = ty / ln, -tx / ln
+        if nx * x + ny * (y - 4.0) < 0:
+            nx, ny = -nx, -ny
+        pts.append((x, y, nx, ny))
+    sec = [(-0.01, z0), (out, z0 + 0.01), (out, z1), (-0.01, z1)]
+    rings = [[(x + nx * d, y + ny * d, z) for d, z in sec] for x, y, nx, ny in pts]
+    m.loft("body", rings)
+    m.faces("body", [rings[0][::-1], rings[-1]])
+
+
 def plow(m):
     """Snow plow ("shovel"): the nose carried down nearly to the rail in body
     colour, flared forward at the foot. Optional part (customize menu)."""
-    skirt(m, "body_bottom", 0.12, 0.30, 0.9)
+    skirt(m, "body_bottom", TOE_Z, TOE_SCOOP, 0.6)
     # coupler pocket
     yp = nose_y(0.0, 0.84)
     m.box("under", -0.24, 0.24, yp - 0.05, yp + 0.06, 0.64, 1.04)
@@ -765,10 +774,12 @@ def export_fbx(path, objs):
     print("fbx", path)
 
 
-def bake_albedo(ob, path, hide=(), size=PAINT_SIZE):
-    """Body albedo in the paint-map UVs: ambient occlusion, a little grime
-    toward the sill and low-frequency unevenness. The game multiplies it
-    under the paint colours, so the body doesn't read as flat plastic."""
+def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
+    """Two textures in the paint-map UVs. The mask map (the car shader's
+    _MetallicGlossMap: R metallic, G ambient occlusion, A smoothness) carries
+    baked AO; the albedo carries a little grime toward the sill and
+    low-frequency unevenness, under the paint colours."""
+    import numpy as np
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -778,55 +789,74 @@ def bake_albedo(ob, path, hide=(), size=PAINT_SIZE):
     mat = ob.data.materials[0]
     mat.use_nodes = True
     nt = mat.node_tree
-    nt.nodes.clear()
-    N, L = nt.nodes.new, nt.links.new
-
-    def remap(src, a, b, c, d):
-        mr = N("ShaderNodeMapRange")
-        mr.clamp = True
-        for k, v in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, c, d)):
-            mr.inputs[k].default_value = v
-        L(src, mr.inputs["Value"])
-        return mr.outputs["Result"]
-
-    def mul(a, b):
-        n = N("ShaderNodeMath")
-        n.operation = "MULTIPLY"
-        L(a, n.inputs[0])
-        L(b, n.inputs[1])
-        return n.outputs[0]
-    ao = N("ShaderNodeAmbientOcclusion")
-    ao.samples = 16
-    ao.inputs["Distance"].default_value = 0.8
-    geo = N("ShaderNodeNewGeometry")
-    sep = N("ShaderNodeSeparateXYZ")
-    L(geo.outputs["Position"], sep.inputs[0])
-    tc = N("ShaderNodeTexCoord")
-    noise = N("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 0.7
-    noise.inputs["Detail"].default_value = 6.0
-    L(tc.outputs["Object"], noise.inputs["Vector"])
-    v = mul(remap(ao.outputs["AO"], 0.0, 1.0, 0.45, 1.0), remap(sep.outputs["Z"], 0.95, 1.9, 0.80, 1.0))
-    v = mul(v, remap(noise.outputs["Fac"], 0.35, 0.65, 0.93, 1.03))
-    em = N("ShaderNodeEmission")
-    L(v, em.inputs["Color"])
-    out = N("ShaderNodeOutputMaterial")
-    L(em.outputs[0], out.inputs["Surface"])
-    img = bpy.data.images.new("albedo", size, size)
-    tex = N("ShaderNodeTexImage")
-    tex.image = img
-    nt.nodes.active = tex
     bpy.ops.object.select_all(action="DESELECT")
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
-    bpy.ops.object.bake(type="EMIT", margin=8, use_clear=True)
-    img.filepath_raw = path
-    img.file_format = "PNG"
-    img.save()
+
+    def bake(build, colorspace):
+        nt.nodes.clear()
+        N, L = nt.nodes.new, nt.links.new
+
+        def remap(src, a, b, c, d):
+            mr = N("ShaderNodeMapRange")
+            mr.clamp = True
+            for k, v in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, c, d)):
+                mr.inputs[k].default_value = v
+            L(src, mr.inputs["Value"])
+            return mr.outputs["Result"]
+
+        def mul(a, b):
+            n = N("ShaderNodeMath")
+            n.operation = "MULTIPLY"
+            L(a, n.inputs[0])
+            L(b, n.inputs[1])
+            return n.outputs[0]
+        em = N("ShaderNodeEmission")
+        L(build(N, L, remap, mul), em.inputs["Color"])
+        out = N("ShaderNodeOutputMaterial")
+        L(em.outputs[0], out.inputs["Surface"])
+        img = bpy.data.images.new("bake", size, size)
+        img.colorspace_settings.name = colorspace
+        tex = N("ShaderNodeTexImage")
+        tex.image = img
+        nt.nodes.active = tex
+        bpy.ops.object.bake(type="EMIT", margin=8, use_clear=True)
+        return img
+
+    def ao(N, L, remap, mul):
+        n = N("ShaderNodeAmbientOcclusion")
+        n.samples = 16
+        n.inputs["Distance"].default_value = 0.8
+        return remap(n.outputs["AO"], 0.0, 1.0, 0.25, 1.0)
+
+    def grime(N, L, remap, mul):
+        geo = N("ShaderNodeNewGeometry")
+        sep = N("ShaderNodeSeparateXYZ")
+        L(geo.outputs["Position"], sep.inputs[0])
+        tc = N("ShaderNodeTexCoord")
+        noise = N("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 0.7
+        noise.inputs["Detail"].default_value = 6.0
+        L(tc.outputs["Object"], noise.inputs["Vector"])
+        return mul(remap(sep.outputs["Z"], 0.95, 1.9, 0.84, 1.0),
+                   remap(noise.outputs["Fac"], 0.35, 0.65, 0.94, 1.02))
+
+    img = bake(ao, "Non-Color")
+    px = np.array(img.pixels[:], np.float32).reshape(size, size, 4)
+    mask = np.zeros_like(px)
+    mask[..., 1] = px[..., 0]
+    mask[..., 3] = 1.0
+    out = bpy.data.images.new("mask", size, size, alpha=True)
+    out.colorspace_settings.name = "Non-Color"
+    out.pixels.foreach_set(mask.ravel())
+    for im, name in ((out, "mgs_wpy-shovelnose.png"), (bake(grime, "sRGB"), "wpy-shovelnose-albedo.png")):
+        im.filepath_raw = os.path.join(tex_dir, name)
+        im.file_format = "PNG"
+        im.save()
+        print("baked", im.filepath_raw)
     mat.use_nodes = False
     for o in hide:
         o.hide_render = False
-    print("albedo", path)
 
 
 def export_all(models_dir, tex_dir, paint_dir):
@@ -838,6 +868,7 @@ def export_all(models_dir, tex_dir, paint_dir):
     roof_radiator(m)
     details(m)
     underframe(m)
+    sill_ledge(m)
     body = join_by_material(parts + m.finish("body", mats))
     smooth(body)
     plow(m)
@@ -849,7 +880,7 @@ def export_all(models_dir, tex_dir, paint_dir):
         if ob.name == "Exterior Colorable":
             unwrap(ob)
             write_paintmaps(ob, paint_dir)
-            bake_albedo(ob, os.path.join(tex_dir, "wpy-shovelnose-albedo.png"), hide=plow_objs + pilot_objs)
+            bake_body(ob, tex_dir, hide=plow_objs + pilot_objs)
         else:
             box_uv(ob)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose.fbx"), body)
@@ -877,6 +908,7 @@ def main():
     roof_radiator(m)
     details(m)
     underframe(m)
+    sill_ledge(m)
     body += m.finish("body", mats)
     plow(m)
     plow_objs = m.finish("plow", mats)

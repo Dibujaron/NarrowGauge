@@ -17,7 +17,7 @@ L_KNUCKLES = 45 * FT + 7.75 * IN
 H_ROOF = 12 * FT + 4.75 * IN
 HW = 9.5 * FT / 2
 TRUCK_SEP = 6.477                      # 21'-2 1/2" between centre plates (axle-derived)
-HEADLIGHT = (0.0, H_ROOF + 0.06, 5.60)       # lamp face of the roof headlight box
+HEADLIGHT = (0.0, H_ROOF + 0.06, 5.96)       # lamp face of the roof headlight box
 STACK = (0.0, H_ROOF + 0.42, -2.45)
 
 LEFT = [0.0, 0.7071068, 0.0, 0.7071068]      # decal on the left (-X) side, as the F7
