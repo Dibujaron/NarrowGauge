@@ -26,7 +26,7 @@ desertify.py), copy them all to Terrain/ first, then run this.
 
 usage: python tools/roadbed.py [--precarve C:/Users/dibuj/dev/uw-terrain-precarve]
 """
-import argparse, glob, json, os, shutil, struct, sys
+import zlib, argparse, glob, json, os, shutil, struct, sys
 import numpy as np
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(__file__))
@@ -44,6 +44,8 @@ ap.add_argument('--cut-half', type=float, default=T_['cut_half'], help='half the
 ap.add_argument('--cut-slope', type=float, default=T_['rock_slope'], help='rock cut face (rise per metre)')
 ap.add_argument('--earth', type=float, default=T_['earth'], help='the top this many metres of a cut is earth, at --earth-slope; rock below (author 2026-12-08: steep sides "should be rocky, not sandy, but they probably should not be that steep")')
 ap.add_argument('--earth-slope', type=float, default=T_['earth_slope'], help='earth cut face (rise per metre)')
+ap.add_argument('--bench-dirt', type=float, default=1.5, help='Dirt this far beyond the formation edge; slopes past it are grown over')
+ap.add_argument('--slope-green', type=float, default=0.6, help='share of bare cut/fill slope that takes grass or shrub')
 ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
 ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
@@ -201,7 +203,21 @@ for (tx, ty) in sorted(tiles):
     rows = np.minimum(((np.arange(bh) + .5) * (n - 1) / bh).round().astype(int), n - 1)
     cols = np.minimum(((np.arange(bw) + .5) * (n - 1) / bw).round().astype(int), n - 1)
     moved = np.abs(delta[np.ix_(rows, cols)]) > a.dirt_over
-    bio[moved & (bio != 10) & ~rock[np.ix_(rows, cols)]] = 22       # rock cut faces keep their own cover (not Dirt)
+    # Dirt only on the formation (the bench under the track and its shoulders); cut and fill slopes are
+    # grown over, as a line ~30 years old would be: they keep the ground's own cover, and bare ground on
+    # them takes grass or shrub in patches (2026-12-10, author: "they all look like they were built
+    # yesterday ... less stark"). Rock cut faces keep their own cover.
+    bx = tx * 500 + (cols + 0.5 * 0) * c; bz = ty * 500 + (rows + 0.5 * 0) * c
+    BX, BZ = np.meshgrid(bx, bz); dform, _ = tree.query(np.c_[BX.ravel(), BZ.ravel()]); dform = dform.reshape(bh, bw)
+    bench = dform <= max(a.cut_half, a.fill_half) + a.bench_dirt
+    rk = rock[np.ix_(rows, cols)]
+    bio[moved & bench & (bio != 10) & ~rk] = 22
+    slope = moved & ~bench & (bio != 10) & ~rk
+    if slope.any():
+        rng = np.random.default_rng(zlib.crc32(name.encode())); pz_ = rng.random((bh, bw))
+        bare = slope & np.isin(bio, (20, 22))
+        bio[bare & (pz_ < a.slope_green * 0.6)] = 30
+        bio[bare & (pz_ >= a.slope_green * 0.6) & (pz_ < a.slope_green)] = 40
     dst = os.path.join(terrain, name)
     if np.abs(delta).max() == 0 and not moved.any():
         shutil.copy2(src, dst)                 # restore untouched tiles (the line may have moved off them)

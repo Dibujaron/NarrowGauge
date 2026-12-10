@@ -299,6 +299,10 @@ Next, in order:
   across a bowl, hillside at rail level 20-30 m to the side). The optimizer's moves can't add the
   bend toward the hill; a large-step local rerun didn't find it. Idea: a move that splits a long
   tangent on high fill and pushes the new PI toward the nearest ground at rail level.
+- Grown-over earthworks (author, 2026-12-10: cut and fill sides "all look like they were built
+  yesterday ... less stark"): roadbed.py now paints Dirt only on the formation (+`--bench-dirt` 1.5 m);
+  slopes keep the ground's cover and bare slope takes grass/shrub (`--slope-green` 0.6). Written that
+  night, **not yet run**: check it in the next roadbed build, and look at it in game.
 - The full terrain rebuild (`build_terrain.py`) resets the groves: creek_trees.py only adds, so
   groves from older creek versions (old joins and heads) stay until then.
 - Map km labels (node ids) are mainline.json's km, which drift from the optimizer's ~1 m per
