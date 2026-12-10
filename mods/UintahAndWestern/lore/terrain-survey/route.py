@@ -115,7 +115,7 @@ def cell_tables(G, WF, cell):
     return dict(idx=idx, X=X, Z=Z, g=g, C=C, x0=x0, z0=z0, rr=rr, cc=cc)
 
 @nb.njit(cache=True)
-def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_t, steep_c, hmin):
+def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_t, steep_c, hmin, start_ok, goal_ok, tmax):
     """States (cell, dir, h) flattened; h index over HMIN..HMAX. Returns parent array and goal state."""
     n = len(g); ND = 8; NH = C.shape[2]
     S = n * ND * NH
@@ -127,6 +127,7 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
     H_, W_ = idx.shape
     # push starts
     for d in range(ND):
+        if not start_ok[d]: continue
         e = starts_e
         h = int(round(e - g[start]))
         if h < hmin or h >= hmin + NH: continue
@@ -149,8 +150,8 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
                 hv[m], hv[i] = hv[i], hv[m]; hi[m], hi[i] = hi[i], hi[m]; pos[hi[m]] = m; pos[hi[i]] = i; i = m
         c_ = u // (ND * NH); d = (u // NH) % ND; hj = u % NH
         e = round(g[c_]) + hj + hmin            # all heights in units of HS
-        if c_ == goal and abs(e - goal_e) <= 1.0: best_goal = u; break
-        for t in range(-2, 3):
+        if c_ == goal and abs(e - goal_e) <= 1.0 and goal_ok[d]: best_goal = u; break
+        for t in range(-tmax, tmax + 1):
             d2 = (d + t) % ND
             r2 = rr[c_] + drs[d2]; c2 = cc[c_] + dcs[d2]
             if r2 < 0 or c2 < 0 or r2 >= H_ or c2 >= W_: continue
@@ -196,6 +197,17 @@ def main():
     ap.add_argument('--ruling', type=float, help='hard grade limit for the search (default cost.py ruling grade, UW_RULING or 3%%; the line has no helper districts)')
     ap.add_argument('--start', default='-57184,-72464,1650', help='x,z,rail of the start (Wellington)')
     ap.add_argument('--end', default='11.0,4.4,1550.3', help='x,z,rail of the end (Myton)')
+    # (2026-12-10) legs through towns: a leg arriving at a town any way it liked and the next leaving
+    # any way it liked made spurs into the towns and hooks (Altamont, Upalco, Roosevelt). Headings in
+    # degrees, atan2(dz, dx); the search moves in 8 directions of 45 deg.
+    ap.add_argument('--start-heading', type=float, help='leave the start on this heading (nearest of the 8)')
+    ap.add_argument('--end-heading', type=float, help='arrive at the end on this heading, within --end-tol')
+    ap.add_argument('--end-tol', type=float, default=45.0)
+    # A heading alone was one step: the search came in past the town and hooked round in its last two
+    # cells. A town tangent A->B (the station straight) closes the ground within --tangent-r of it but
+    # for a 45 deg cone behind A (the way in) and one ahead of B (the way on).
+    ap.add_argument('--tangent', action='append', default=[], help='ax,az,bx,bz: a town tangent to keep clear (repeatable)')
+    ap.add_argument('--tangent-r', type=float, default=250.0)
     a = ap.parse_args()
     if a.hs: global HS; HS = a.hs
     t0 = time.time()
@@ -211,7 +223,23 @@ def main():
     # start and end rails relative to the cells' (mean) ground
     gU = T['g'] / HS; hU = int(round(HMIN / HS))               # heights in units of HS
     se_ = float(round(gU[s]) + np.clip(round(se / HS - gU[s]), hU, int(HMAX / HS))); ee_ = float(round(ee / HS))
-    par, goal, dist = _dijkstra(T['idx'], T['rr'], T['cc'], gU, T['C'], a.cell, s, se_, gl, ee_, pr, stt, stc, hU)
+    ang = np.arange(8) * 45.0
+    dang = lambda h: np.abs((ang - h + 180) % 360 - 180)
+    start_ok = np.ones(8, np.bool_) if a.start_heading is None else dang(a.start_heading) == dang(a.start_heading).min()
+    goal_ok = np.ones(8, np.bool_) if a.end_heading is None else dang(a.end_heading) <= a.end_tol + 1e-6
+    for tg in a.tangent:
+        ax_, az_, bx_, bz_ = (float(v) for v in tg.split(','))
+        u = np.array([bx_ - ax_, bz_ - az_]); Lt = np.linalg.norm(u); u = u / Lt
+        t_ = (T['X'] - ax_) * u[0] + (T['Z'] - az_) * u[1]; lat = np.abs(-(T['X'] - ax_) * u[1] + (T['Z'] - az_) * u[0])
+        near = np.hypot(np.clip(t_, 0, Lt) - t_, lat) <= a.tangent_r
+        cone = ((t_ <= 0) & (lat <= -t_ + a.cell)) | ((t_ >= Lt) & (lat <= t_ - Lt + a.cell))
+        shut = near & ~cone; shut[[s, gl]] = False
+        T['C'][shut] = 1e9
+        print(f'town tangent {tg}: {int(shut.sum())} cells closed', flush=True)
+    # a step turns 45 or 90 deg; 90 deg in one cell is a radius of cell / (pi / 2): under rmin on 50 m
+    # cells (32 m), and the hooks were made of such turns
+    tmax = 2 if a.cell / (math.pi / 2) >= LIMIT['rmin'] - 1e-6 else 1
+    par, goal, dist = _dijkstra(T['idx'], T['rr'], T['cc'], gU, T['C'], a.cell, s, se_, gl, ee_, pr, stt, stc, hU, start_ok, goal_ok, tmax)
     print(f'search: {time.time() - t0:.0f} s', flush=True)
     if goal < 0: sys.exit('no route found (heap full or goal unreachable)')
     ND, NH = 8, T['C'].shape[2]
@@ -226,6 +254,7 @@ def main():
     q = np.arange(0, L[-1], 25.0)
     out = dict(x=np.interp(q, L, X).round(1).tolist(), z=np.interp(q, L, Z).round(1).tolist(), rail=np.interp(q, L, rail).round(2).tolist(),
                ground=G(np.interp(q, L, X), np.interp(q, L, Z)).round(2).tolist(), ds=25.0, cost=float(dist[goal]),
+               heading_end=float((goal // NH) % ND * 45.0),
                params={**vars(a), 'price': PRICE, 'limit': LIMIT})
     json.dump(out, open(a.out + '.json', 'w'))
     gr = np.abs(np.diff(rail)) / np.diff(L)

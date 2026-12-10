@@ -34,9 +34,56 @@ ap.add_argument('--valley-reach', type=float, default=240.0, help='... somewhere
 ap.add_argument('--max-points', type=int, default=12, help='points per river object in the map (longer creeks are split)')
 ap.add_argument('--width-at', type=float, default=14.0, help='river width (m) at 10 km2; +3 m per tenfold of area. The game carves a bed width-10 m wide plus 6 m falloff')
 ap.add_argument('--dry', action='store_true', help="don't write the map")
+ap.add_argument('--map-only', action='store_true', help='rewrite the map from the saved traces (PREFIX-*.npy), clipped to Terrain.json; no tracing')
 ap.add_argument('--prefix', default='creek', help='object ids PREFIX-..., traces in cost.CREEKS (UW_CREEKS); only PREFIX- objects are replaced (branches: bcreek)')
 ap.add_argument('--avoid', nargs='*', default=[], help='trace folders whose creeks are already in the map: channels within 150 m of them are left out')
 a = ap.parse_args()
+TILES = {(t['x'], t['y']) for t in json.load(open(os.path.join(ROOT, 'Terrain', 'Terrain.json')))['tiles']}
+def on_ground(q):
+    """Runs of a creek on tiles the map has (Terrain.json): after tools/trim_tiles.py, water past the
+    kept ground hung over the void (2026-12-10: 83 creeks partly, 19 wholly off it). The traces
+    (.npy, which the optimizer prices) stay whole; only the map's river objects stop at the edge.
+    Yields (run, first piece number) so piece ids stay distinct."""
+    global n_off
+    ok = np.array([(int(x // cost.TILE), int(z // cost.TILE)) in TILES for x, z in zip(q[:, 0], q[:, 2])])
+    n_off += int((~ok).sum())
+    k = 0
+    for r0, r1 in zip(*[np.flatnonzero(np.diff(np.r_[0, ok.astype(int), 0]) == v) for v in (1, -1)]):
+        if r1 - r0 >= 2: yield q[r0:r1], k; k += 1000
+
+def write_map(out, save=True):
+    global n_off
+    n_off = 0
+    mp = os.path.join(ROOT, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8')); objs = d.setdefault('objects', {})
+    for kk in [kk for kk in objs if kk.startswith(P_)]: del objs[kk]
+    n_obj = 0; pieces = []
+    for i, q in enumerate(out):
+        cid = P_ + '%03d' % i
+        if save: np.save(os.path.join(cd, cid + '.npy'), q)
+        # in the map, short pieces (--max-points, overlapping by a point) with hashed ids, written in id
+        # order. The game puts every river segment's two terrain modifiers into an AABB tree
+        # (Core.AABBTree) that never rebalances and inserts recursively; pieces loaded in order along a
+        # creek built it ~2,040 deep and the game died of a native stack overflow on load (2026-12-10,
+        # twice: 109 whole creeks, then 151 pieces of 150 points), as the track did before 6001d8c.
+        # 12-point pieces in hashed order: ~83 deep in simulation (the Duchesne alone is ~175 and loads).
+        for q, pc0 in on_ground(q):
+         for pc, j0 in enumerate(range(0, len(q) - 1, a.max_points - 1), pc0):
+            qq = q[j0:j0 + a.max_points]; points = {}
+            for j, (x, y, z, w, _) in enumerate(qq):
+                nx = q[min(j0 + j + 1, len(q) - 1)]; pv = q[max(j0 + j - 1, 0)]
+                yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
+                points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
+            key = P_ + hashlib.sha1(('%s-%d' % (cid, pc)).encode()).hexdigest()[:10]
+            pieces.append((key, {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
+                                 'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}))
+            n_obj += 1
+    for k_, v_ in sorted(pieces): objs[k_] = v_
+    json.dump(d, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2)
+    print(f'wrote {len(out)} creeks (clipped to the terrain in Terrain.json: {n_off} points off it) as {n_obj} river objects to {mp} and {cd}')
+
+if a.map_only:                                        # the map's river objects from the saved traces (after a trim)
+    cd = cost.CREEKS; P_ = a.prefix + '-'
+    write_map([np.load(f) for f in sorted(glob.glob(os.path.join(cd, P_ + '*.npy')))], save=False); sys.exit()
 
 @nb.njit(cache=True)
 def flood(Z):
@@ -263,28 +310,4 @@ if a.dry:
 
 cd = cost.CREEKS; os.makedirs(cd, exist_ok=True); P_ = a.prefix + '-'
 for f in glob.glob(os.path.join(cd, P_ + '*.npy')): os.remove(f)
-mp = os.path.join(ROOT, 'Data', 'Map.json'); d = json.load(open(mp, encoding='utf-8')); objs = d.setdefault('objects', {})
-for kk in [kk for kk in objs if kk.startswith(P_)]: del objs[kk]
-n_obj = 0; pieces = []
-for i, q in enumerate(out):
-    cid = P_ + '%03d' % i
-    np.save(os.path.join(cd, cid + '.npy'), q)
-    # in the map, short pieces (--max-points, overlapping by a point) with hashed ids, written in id
-    # order. The game puts every river segment's two terrain modifiers into an AABB tree
-    # (Core.AABBTree) that never rebalances and inserts recursively; pieces loaded in order along a
-    # creek built it ~2,040 deep and the game died of a native stack overflow on load (2026-12-10,
-    # twice: 109 whole creeks, then 151 pieces of 150 points), as the track did before 6001d8c.
-    # 12-point pieces in hashed order: ~83 deep in simulation (the Duchesne alone is ~175 and loads).
-    for pc, j0 in enumerate(range(0, len(q) - 1, a.max_points - 1)):
-        qq = q[j0:j0 + a.max_points]; points = {}
-        for j, (x, y, z, w, _) in enumerate(qq):
-            nx = q[min(j0 + j + 1, len(q) - 1)]; pv = q[max(j0 + j - 1, 0)]
-            yaw = math.degrees(math.atan2(nx[0] - pv[0], nx[2] - pv[2])) % 360
-            points['p%03d' % j] = {'position': [round(x, 2), round(y, 2), round(z, 2)], 'rotation': [0.0, round(yaw, 3), 0.0], 'width': round(float(w), 2)}
-        key = P_ + hashlib.sha1(('%s-%d' % (cid, pc)).encode()).hexdigest()[:10]
-        pieces.append((key, {'kind': 'Builtin', 'builtinId': 'river', 'position': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0],
-                             'params': {'points': points, 'yOffset': -0.5, 'extendStart': False, 'extendEnd': False}}))
-        n_obj += 1
-for k_, v_ in sorted(pieces): objs[k_] = v_
-json.dump(d, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2)
-print(f'wrote {len(out)} creeks as {n_obj} river objects to {mp} and {cd}')
+write_map(out)
