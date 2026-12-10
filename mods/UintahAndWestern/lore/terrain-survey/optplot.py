@@ -32,7 +32,7 @@ col = np.where(S == 1, 3, np.where(S == 2, 4, np.where(h > 1, 1, np.where(h < -1
 C = np.array(['#ffd000', '#ff4040', '#4080ff', '#a000ff', '#000000'])
 names = ['on grade', 'fill', 'cut', 'trestle', 'tunnel']
 for c in range(5):
-    m = sel & (col == c)
+    m = sel & (col == c); m = m | np.r_[False, m[:-1]] & sel     # each station's piece runs on to the next: one-station runs show
     ax.plot(np.where(m, X, np.nan), np.where(m, Z, np.nan), color=C[c], lw=3.5, solid_capstyle='butt', label=names[c])
 for k in np.arange(np.ceil(a.k0 * 10) / 10, a.k1, 0.1):
     i = int(np.argmin(np.abs(km - k))); ax.annotate(f'{k:.1f}', (X[i], Z[i]), fontsize=7, color='w', xytext=(3, 3), textcoords='offset points')
@@ -41,7 +41,7 @@ ax.set_title(f'{a.new}: km {a.k0}-{a.k1}')
 bx = fig.add_axes([0.05, 0.04, 0.9, 0.22])
 bx.fill_between(km[sel], G0[sel].min() - 20, G0[sel], color='#d8c8a0'); bx.plot(km[sel], G0[sel], color='0.4', lw=0.8)
 for c in range(5):
-    m = sel & (col == c); bx.plot(np.where(m, km, np.nan), np.where(m, E, np.nan), color=C[c], lw=2.5)
+    m = sel & (col == c); m = m | np.r_[False, m[:-1]] & sel; bx.plot(np.where(m, km, np.nan), np.where(m, E, np.nan), color=C[c], lw=2.5)
 if a.old_rail:
     g = json.load(open(a.old_rail)); ok = np.arange(len(g['rail'])) * g['ds'] / 1e3; os_ = (ok >= a.k0) & (ok <= a.k1)
     bx.plot(ok[os_], np.array(g['rail'])[os_], 'k--', lw=0.8, label='before (g21) rail')
