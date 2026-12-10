@@ -90,7 +90,7 @@ PRICE = dict(
     # extra metre (2026-12-09: a 150 m trestle along the Gate Canyon creek, "looks like it'd get
     # knocked down")
     channel_trestle=3.0,
-    creek_bank=10.0,                # m beyond a traced creek's water, either side, in its opening (the game's 6 m bank falloff + 4)
+    creek_bank=10.0, creek_edge=4.0,              # m beyond a traced creek's water, either side, in its opening (the game's 6 m bank falloff + 4)
     creek_short=20000.0,            # (2026-12-10: was 2,000; the water in the map now cuts a roadbed laid across it) per m of a creek's opening on the ground, on a deck short of clearance, or tunnelled under it
     # dry rubble retaining wall, per m3 of wall: hand-laid stone from the cut (~$1.50-2.50 a yard in
     # 1900 against ~$0.25 for earth dug)
@@ -737,11 +737,20 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 clear = np.where(wide, np.maximum(clear, cl), clear)
             from scipy.spatial import cKDTree
             near_tr = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=100.0)
+            # alongside the water without crossing it: a station within creek_edge m of a creek's water
+            # edge is held like a crossing (on trestle with clearance, or the line keeps off), or its
+            # bank buries the water and dams the creek (2026-12-10, author at km 52.6)
+            de, ie = CK['dtree'].query(np.c_[x, z], distance_upper_bound=60.0)
+            alng = np.isfinite(de) & (de - CK['dhalf'][np.minimum(ie, len(CK['dhalf']) - 1)] < p['creek_edge'])
+            op |= alng; clear = np.where(alng, np.maximum(clear, p['creek_clear'][0]), clear)
         dw = []                                       # the draws (D8 detections), in order
         for i in range(len(s5)):
             a_ = A5[i]
             if a_ < p['wash_area'] or a_ < A5[max(0, i - 5):i + 6].max(): continue
-            if CK is not None and np.isfinite(near_tr[0][i]) and CK['area'][near_tr[1][i]] >= 0.3 * max(a_, Ach5[i] if a_ >= 1.0 else a_): continue
+            # the traced creek itself (its trace within 40 m, its area within 3x of this draw's own): it was
+            # opened above. (Was: any trace within 100 m with 30% of the *combined* channel's area, so a
+            # 2.67 km2 draw 73 m above its 14 km2 creek was taken for it and filled 20 m deep, km 41.5)
+            if CK is not None and near_tr[0][i] <= 40.0 and a_ / 3.0 <= CK['area'][near_tr[1][i]] <= 3.0 * a_: continue
             if A5[max(0, i - 8):i + 9].min() > 0.5 * a_: continue
             # only where the ground shows a channel: the bed at least channel_depth below the ground
             # on both sides within 80 m along the line. On a flat, drainage routed across it finds
@@ -794,8 +803,14 @@ def creeks():
             seg.append(np.c_[q[:-1, 0], q[:-1, 2], q[1:, 0], q[1:, 2], (q[:-1, 3] + q[1:, 3]) / 2, np.maximum(q[:-1, 4], q[1:, 4]), np.full(len(q) - 1, k)])
             pts.append(q[:, [0, 2]]); area.append(q[:, 4])
         seg = np.vstack(seg); mid = (seg[:, :2] + seg[:, 2:4]) / 2
+        # every 3 m along each creek, with its water's half-width: how close the line comes to the water
+        dl = []
+        for sg in seg:
+            n_ = max(int(np.hypot(sg[2] - sg[0], sg[3] - sg[1]) / 3.0), 1); t_ = (np.arange(n_) + 0.5) / n_
+            dl.append(np.c_[sg[0] + (sg[2] - sg[0]) * t_, sg[1] + (sg[3] - sg[1]) * t_, np.full(n_, sg[4] / 2)])
+        dl = np.vstack(dl)
         _CK = dict(seg=seg, mtree=cKDTree(mid), half=float(np.max(np.hypot(seg[:, 2] - seg[:, 0], seg[:, 3] - seg[:, 1]))) / 2,
-                   tree=cKDTree(np.vstack(pts)), area=np.concatenate(area))
+                   tree=cKDTree(np.vstack(pts)), area=np.concatenate(area), dtree=cKDTree(dl[:, :2]), dhalf=dl[:, 2])
     return _CK
 
 def creek_crossings(CK, s, x, z):

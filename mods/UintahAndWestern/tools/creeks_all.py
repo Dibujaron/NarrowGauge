@@ -190,14 +190,35 @@ for p in traces:
     for k_ in range(1, nl + 1):
         idx_ = np.flatnonzero(lab == k_)
         if len(idx_) < 2: continue
-        if rr_ and Lr[idx_[0]] - Lr[rr_[-1][1] - 1] < 400: rr_[-1][1] = idx_[-1] + 1
-        else: rr_.append([idx_[0], idx_[-1] + 1])
-    if rr_ and Lr[-1] - Lr[rr_[-1][1] - 1] < 500: rr_[-1][1] = len(x)
-    for j0_, j1_ in rr_:
-        if np.hypot(np.diff(x[j0_:j1_]), np.diff(z[j0_:j1_])).sum() < a.min_len: continue
-        out.append(np.c_[x, y, z, wd, ar][j0_:j1_])
+        if rr_: rr_[-1][1] = idx_[-1] + 1             # water in a valley above and below: it flows between
+        else: rr_.append([idx_[0], idx_[-1] + 1])     # (any gap; 2026-12-10, creek-111 ended 727 m above creek-093, one creek)
+    if not rr_: continue
+    j0_, j1_ = rr_[0]
+    if Lr[-1] - Lr[j1_ - 1] < 500: j1_ = len(x)
+    if np.hypot(np.diff(x[j0_:j1_]), np.diff(z[j0_:j1_])).sum() < a.min_len: continue
+    q_ = np.c_[x, y, z, wd, ar]
+    # where it truly ends on open ground, it sinks into its fan: the water goes on up to 300 m down the
+    # drainage, narrowing to 1.5 m, instead of stopping at full width; and where it starts below a flat
+    # it widens in over 200 m (desert creeks lose themselves in their alluvium)
+    k1 = j1_
+    if j1_ < len(x):
+        k1 = min(len(x), int(np.searchsorted(Lr, Lr[j1_ - 1] + 300.0)) + 1)
+        tl = np.clip((Lr[j1_ - 1:k1] - Lr[j1_ - 1]) / max(Lr[k1 - 1] - Lr[j1_ - 1], 1e-6), 0, 1)
+        q_[j1_ - 1:k1, 3] = q_[j1_ - 1, 3] * (1 - tl) + 1.5 * tl
+    k0 = j0_
+    if j0_ > 0:
+        k0 = max(0, int(np.searchsorted(Lr, Lr[j0_] - 200.0)) - 1)
+        tl = np.clip((Lr[k0:j0_ + 1] - Lr[k0]) / max(Lr[j0_] - Lr[k0], 1e-6), 0, 1)
+        q_[k0:j0_ + 1, 3] = 1.5 * (1 - tl) + q_[j0_, 3] * tl
+    out.append(q_[k0:k1])
 
 out.sort(key=lambda q: -q[:, 4].max())
+# heads start as a trickle: every creek begins where its drainage reaches --area, and the width rule
+# gives ~13 m there, so each one appeared at nearly full flow (2026-12-10, author: creek-68ce5a33a6
+# "starts quite abruptly at full flow"); its width ramps up from 15% over the first 400 m
+for q in out:
+    Lh = np.r_[0, np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])))]
+    q[:, 3] = np.minimum(q[:, 3], q[:, 3] * np.clip(0.15 + 0.85 * Lh / 400.0, 0, 1))
 # Confluences: a tributary's trace stops at the cell where it meets the main one, but smoothing and the
 # drop to low ground leave its end beside the main creek's bank, and the game draws a river's end
 # square: a notch where they met (author, 2026-12-10, creek-046 into creek-039). Carry the end onto
@@ -214,10 +235,15 @@ for i, q in enumerate(out):
     if not cand: continue
     j = min(cand, key=lambda j: np.hypot(_all[j, 0] - e[0], _all[j, 2] - e[2])); mx, my, mz, mw = _all[j]
     if np.hypot(mx - e[0], mz - e[2]) > mw / 2 + 25: continue
-    d_ = np.array([mx - q[-2, 0], mz - q[-2, 2]]); d_ /= max(np.linalg.norm(d_), 1e-6)
+    # end exactly on the main creek's centreline (carried half its width past, a slanted join poked
+    # through the far bank: 2026-12-10, creek-a6c72e16ee), with the last stretch no wider than 70% of
+    # the main creek, so the square end's corners stay inside its water at any angle; trace points
+    # already inside the main water are dropped (no zigzag)
     yw = min(e[1], my - 0.15)
-    tail = np.array([[mx, yw, mz, e[3], e[4]], [mx + d_[0] * mw / 2, yw, mz + d_[1] * mw / 2, e[3], e[4]]])
-    q = np.r_[q[:-1] if np.hypot(mx - e[0], mz - e[2]) < 10 else q, tail]
+    inside = np.array([np.min(np.hypot(_all[_own != i, 0] - qq[0], _all[_own != i, 2] - qq[2])) < mw / 2 for qq in q[-4:]])
+    keep = len(q) - 4 + (int(np.argmax(inside)) if inside.any() else 4)
+    q = np.r_[q[:max(keep, 2)], [[mx, yw, mz, e[3], e[4]]]]
+    nn = min(3, len(q)); q[-nn:, 3] = np.minimum(q[-nn:, 3], 0.7 * mw); q[-1, 1] = yw
     q[:, 1] = np.minimum.accumulate(q[:, 1]); out[i] = q; n_join += 1
 print(f'{n_join} tributaries carried into the creek they join')
 tot = sum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 2])).sum() for q in out)

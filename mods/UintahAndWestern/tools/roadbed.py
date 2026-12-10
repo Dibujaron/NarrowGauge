@@ -148,6 +148,23 @@ for (tx, ty) in sorted(tiles):
                 gg = _G(px_ + (xs[m_] - px_) * fr, pz_ + (zs[m_] - pz_) * fr)
                 surf = R[i0[m_], 2] - a.below + (d0[m_] * fr - a.cut_half) * a.earth_slope
                 c_ok[m_] &= ~(gg < surf - 0.5)
+        # ...and a fill whose toe never lands within `reach` (the ground falls away faster than the fill
+        # slope: a cliff lip, or a trestle's end-dumped bank fanning over a drop) is a dry wall from the
+        # formation's edge instead. Drawn as fill it spread as a flat apron to `reach` and ended in a
+        # 20 m vertical face (2026-12-10, author at km 73.04, 73.19, 75.0: "the classic fill that ends
+        # in vertical cliff")
+        top0 = R_fill[jn0, 2] - a.below
+        need = (dn0 > a.fill_half + 1.0) & (top0 - (dn0 - a.fill_half) * a.fill_slope > g + 0.3) & f_ok
+        landed = ~need
+        if need.any():
+            ix = np.flatnonzero(need); px_, pz_ = R_fill[jn0[ix], 0], R_fill[jn0[ix], 1]
+            ux, uz = (xs[ix] - px_) / dn0[ix], (zs[ix] - pz_) / dn0[ix]; lnd = np.zeros(len(ix), bool)
+            for sd in np.arange(0.0, reach + 0.1, 2.5):
+                s_ = dn0[ix] + sd; m_ = ~lnd & (s_ <= reach)
+                if not m_.any(): break
+                gg = _G(px_[m_] + ux[m_] * s_[m_], pz_[m_] + uz[m_] * s_[m_])
+                lnd[np.flatnonzero(m_)[gg >= top0[ix][m_] - (s_[m_] - a.fill_half) * a.fill_slope]] = True
+            landed[ix] = lnd
         for ox, oz in offs:
             dd, ii = tree.query(np.c_[xs + ox, zs + oz])
             tn = R[ii, 3] > 1.5                                    # tunnel: no cut over it
@@ -169,6 +186,9 @@ for (tx, ty) in sorted(tiles):
                 wall = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
                 rock_acc += walled & (dn > a.fill_half) & (wall > g + 0.3)
                 fill = np.where(walled, wall, fill)
+            wallc = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
+            rock_acc += ~landed & (dn > a.fill_half) & (wallc > g + 0.3)
+            fill = np.where(landed, fill, np.minimum(fill, wallc))
             cut = np.where(c_ok, cut, np.inf); fill = np.where(f_ok, fill, -np.inf)
             acc += np.maximum(np.minimum(g, cut), fill)
         H[near] = acc / len(offs)

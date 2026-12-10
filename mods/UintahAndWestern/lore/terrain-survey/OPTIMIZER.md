@@ -278,6 +278,33 @@ After any re-route, re-run `corridor.py` and check "not fetched" is 0 before bui
   <= 80 m 88 -> 45, cost +0.3%, max grade unchanged. Pricing sharpness in the optimizer instead
   (rmin 73 m, a per-degree price rising below 150 m) was tried and backed out.
 
+**Where we stopped, 2026-12-10 late -- start here.** In the map: **n3l** (n3i, broadened with the
+fixed `broaden.py`, regraded; 135.97 km, 2.80%, radius median 150 / p10 65, 53 trestles, 5 tunnels /
+0.72 km; 22 creek crossings all on trestle; roadbed with connected fills and dry walls where a fill's
+toe never lands). The author flew n3j end to end: "looks great. Real potential here". After n3l was
+built, `cost.py` changed twice and **n3l has not been re-priced under them**:
+1. creek_edge: stations within 4 m of a creek's water (alongside, not crossing) are held like a
+   crossing (km 52.6: the bank buried the water and dammed the creek; the only such place).
+2. The rule that skips a draw already traced as a creek was too loose (any trace within 100 m with
+   30% of the combined channel's area): a 2.67 km2 draw 73 m above its 14 km2 creek was filled 20 m
+   deep at km 41.5. Now: trace within 40 m and area within 3x of the draw's own. Openings 127 -> 149.
+Next, in order:
+- Optimizer pass from n3l under these prices (`optimize.py --init reloc/n3l.json --rail reloc/n3l.json
+  --out reloc/n3m --ruling 0.03 --helpers none --keep '' --steps 25,12`, ~30 min), so the line can
+  step off the creek at km 52.6 rather than trestle along it; then `broaden.py` from n3m's own result
+  (broaden only a line the optimizer left, never a broadened one: the tangent rule compares with the
+  input) -> `optimize.py --rounds 0` -> creekcheck -> tosections -> mainline.py -> mainline_to_map ->
+  roadbed. Check km 41.5 and 52.6.
+- Long straight high fills a few metres off good hillside (km 80.15, 80.83-81.13: 9-12 m for 300 m
+  across a bowl, hillside at rail level 20-30 m to the side). The optimizer's moves can't add the
+  bend toward the hill; a large-step local rerun didn't find it. Idea: a move that splits a long
+  tangent on high fill and pushes the new PI toward the nearest ground at rail level.
+- The full terrain rebuild (`build_terrain.py`) resets the groves: creek_trees.py only adds, so
+  groves from older creek versions (old joins and heads) stay until then.
+- Map km labels (node ids) are mainline.json's km, which drift from the optimizer's ~1 m per
+  12.5 km; the author's node ids read ~0.01 km off reloc km near Myton. Harmless; mind it when
+  looking up a reported node.
+
 **Experiment, dropped (author, 2026-12-10): growing the line from real track pieces** (`lattice.py`,
 `lattice_plot.py`; the author's "tendrils"). A* over (node, 16 headings, rail height, hand of the
 last curve), pieces tangent + arc meeting the book by construction, priced from cost.py, scored as
