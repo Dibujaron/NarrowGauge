@@ -364,6 +364,34 @@ for i, j in cKDTree(pts).query_pairs(a.clear):
     if by_table(pts[i]): continue                            # roundhouse stalls converge on the table
     if sj in adj[si]: continue
     near_pairs.add((min(si, sj), max(si, sj)))
+# crossings: two tracks whose game curves actually cross (polylines intersect) anywhere but at a node they share,
+# however close they are in the graph (2026-12-10: the ready track crossed the shop lead 30 m from their switch;
+# a nearness test can't tell that from a turnout's two legs, which run within a metre of each other for ~15 m)
+curves = {}
+def curve2d(j):
+    if j not in curves:
+        ka, kb, _ = segs[j]; curves[j] = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]]))))[:, [0, 2]]
+    return curves[j]
+def crosses(si, sj):
+    A_, B_ = curve2d(si), curve2d(sj); shared = [np.array([nodes[k]['x'], nodes[k]['z']]) for k in set(segs[si][:2]) & set(segs[sj][:2])]
+    p, r = A_[:-1][:, None], (A_[1:] - A_[:-1])[:, None]; q, u = B_[:-1][None], (B_[1:] - B_[:-1])[None]
+    den = r[..., 0] * u[..., 1] - r[..., 1] * u[..., 0]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        t_ = ((q - p)[..., 0] * u[..., 1] - (q - p)[..., 1] * u[..., 0]) / den
+        w_ = ((q - p)[..., 0] * r[..., 1] - (q - p)[..., 1] * r[..., 0]) / den
+    hit = (np.abs(den) > 1e-12) & (t_ >= 0) & (t_ <= 1) & (w_ >= 0) & (w_ <= 1)
+    for i_, j_ in zip(*np.nonzero(hit)):
+        x_ = p[i_, 0] + t_[i_, j_] * r[i_, 0]
+        if all(np.hypot(*(x_ - s_)) > 0.5 for s_ in shared): return x_
+    return None
+cand = set()
+for i, j in cKDTree(pts).query_pairs(1.5):
+    si, sj = owner[i], owner[j]
+    if si != sj and not by_table(pts[i]): cand.add((min(si, sj), max(si, sj)))
+for si, sj in sorted(cand):
+    x_ = crosses(si, sj)
+    if x_ is not None:
+        problems.append(f"crossing without a switch: {tracks[segs[si][2]]['name'][:30]} and {tracks[segs[sj][2]]['name'][:30]} at ({x_[0]:.0f}, {x_[1]:.0f})")
 for si, sj in sorted(near_pairs)[:20]:
     problems.append(f"fouls: {tracks[segs[si][2]]['name'][:30]} and {tracks[segs[sj][2]]['name'][:30]} closer than {a.clear} m "
                     f"near ({nodes[segs[si][0]]['x']:.0f}, {nodes[segs[si][0]]['z']:.0f})")

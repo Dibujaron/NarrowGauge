@@ -43,12 +43,12 @@ connect(V, *PIN_VERNAL, 320)
 # Mountain Home Branch: leaves the Vernal Subdivision a few hundred metres past the Bridge at Lake Fork Jct, then swings
 # west-northwest to the Lake Fork River, which it follows up to Upalco and Mountain Home. Plain junction, no wye:
 # its trains run into Myton (author, 2026-12-07).
-TB = T(turnout_to_offset(V, 320, -6, 0, name='Mountain Home Branch (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
-connect(TB, *PIN_MTNHOME, 350)
+TB = T(Path(*point_on(V, 320), name='Mountain Home Branch (up the Lake Fork: Upalco, Altamont, Mountain Home, Moon Lake)', kind='branch'))
+connect(TB, *PIN_MTNHOME, 350)          # off the Vernal line's straight straight onto its broad curve (author, 2026-12-10)
 features.append(('Lake Fork Jct', *point_on(V, 320), 0, 0))
 
 # ---- yard (west of the main) -------------------------------------------------------------------
-s_south, s_north = sO - 1380, sO - 380
+s_south, s_north = sO - 970, sO - 380          # 4 tracks of ~250 m (author, 2026-12-10: was 6 of ~600, 'pretty huge')
 # The passing / arrival-departure track follows the main 4.5 m to the west, from the north end of the yard south past
 # both wye legs, so trains can turn on the wye without standing on the main (author, 2026-12-09). Its south end is
 # placed after the wye is solved, below; MM is the main as one path (south approach + M) for chainage.
@@ -66,13 +66,13 @@ def parallel(path, s0, s1, off, taper=60, name='', kind='pass'):
 def chain_of(path, x, z):
     P = np.array(path.pts); k = int(np.argmin(np.hypot(P[:, 0] - x, P[:, 1] - z)))
     return sum(math.dist(a, b) for a, b in zip(path.pts[:k], path.pts[1:k + 1]))
-J1 = sO - 1450                                            # River Jct, where the River Branch leaves the A-D track
+J1 = sO - 1040                                            # River Jct, where the River Branch leaves the A-D track
 # A-D track: double-ended off the main, 4.5 m west, from below River Jct to the north end of the yard.
 AD = T(ladder_track(M, sS + J1 - 110, sS + s_north, -4.5, R=150, frog=9.5, name='Passing track / arrival-departure', kind='pass'))
 def ad_s(s_main): return chain_of(AD, *point_on(MM, sS + s_main)[:2])
 # The yard: six tracks off the A-D track on No. 6 ladders at both ends (one lead each, a switch every ~27 m).
-YW, YE, YT = yard_tracks(AD, ad_s(s_south + 30), ad_s(s_north - 90), [-4.5 * (k + 1) for k in range(6)], R=120, frog=9.5,
-                         names=[f'Yard {k+1}' for k in range(6)])
+YW, YE, YT = yard_tracks(AD, ad_s(s_south + 30), ad_s(s_north - 90), [-4.5 * (k + 1) for k in range(4)], R=120, frog=9.5,
+                         names=[f'Yard {k+1}' for k in range(4)])
 YW.name, YE.name = 'Yard ladder (south)', 'Yard ladder (north)'
 for p_ in (YW, YE, *YT): T(p_)
 YL = T(turnout_to_offset(M, s_north + 15, -40, 0, R=120, frog=9.5, name='Yard lead', kind='yard'))
@@ -151,7 +151,7 @@ L_SVC, tt_r, TT_STOPS = 130.0, 12.0, 36
 svc = T(Path(x0e, z0e, be, 'Engine service track (inbound: ash pit, coal, water, sand)', 'engine')); svc.straight(L_SVC)
 features.append(('Ash pit', *beside(svc, 25, 0)[:2], 0, 0, 0))
 features.append(('Coal, water, sand', *beside(svc, 55, 7)[:2], 0, 0, 0))
-rdy = T(ladder_track(svc, 30, 100, -6, R=80, frog=15, name='Ready track (outbound)', kind='engine'))
+rdy = T(ladder_track(svc, 25, 105, 6, R=60, frog=15, name='Ready track (outbound)', kind='engine'))   # east side: the shop lead is west
 xt, zt = svc.end[0] + tt_r * math.sin(math.radians(be)), svc.end[1] + tt_r * math.cos(math.radians(be))
 features.append(('Turntable (24 m)', xt, zt, 0, 2 * tt_r, 2 * tt_r))
 # the game's stop i is at bearing yaw + i * 360 / stops; yaw = be, so straight through is stop 0, the approach stop 18

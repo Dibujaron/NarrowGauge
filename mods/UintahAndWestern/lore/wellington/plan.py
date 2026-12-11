@@ -9,7 +9,7 @@ import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from trackgeom import Path, point_on, turnout_to_offset, ladder_track, yard_tracks
+from trackgeom import Path, point_on, turnout_to_offset, ladder_track, yard_tracks, ladder, join
 
 tracks, features = [], []
 def T(p): tracks.append(p); return p
@@ -112,11 +112,17 @@ F('Tail end', *P(s_wl - L_TAIL - 20, OFF_MAIN))
 S_W, S_E = s_pt + 80, S_YE - 10                                            # A-D track's ends, yard throats inside them
 def cm(s_): return M.length() - (S_EWE - s_)                               # chainage on M of strip position s
 ADp = T(ladder_track(M, cm(s_pt + 40), cm(S_E), -4.5, R=150, frog=9.5, name='A-D track (double-ended; the run-around)', kind='pass'))
-YW, YE, YT = yard_tracks(M, cm(S_W), cm(S_E - 40), [4.5, 9.0, 13.5, 18.0], R=120, frog=9.5,
-                         names=['Yard 1', 'Yard 2', 'Yard 3', 'Dock lead (double-ended)'])
+# Three yard tracks of ~200 m (author, 2026-12-10: "modest"). The dock lead is the west ladder's outermost track; the
+# docks need ~600 m of it, so it runs on east past the yard and returns to the main on its own switch.
+L_YARD = 200.0
+YW, starts = ladder(M, cm(S_W), [4.5, 9.0, 13.5, 18.0], R=120, frog=9.5)
+S_YE_Y = S_W + 110 + L_YARD + 85                                           # the yard's east ladder (3 tracks)
+YE, ends = ladder(M, cm(S_YE_Y), [4.5, 9.0, 13.5], R=120, frog=9.5, reverse=True)
+YT = [join(starts[k], ends[k], f'Yard {k + 1}') for k in range(3)]
+DE = turnout_to_offset(M, cm(S_E - 40), 18.0, 0, R=120, frog=9.5, reverse=True)   # 40 m inside the A-D track's switch
+DLp = join(starts[3], DE, 'Dock lead (double-ended)')
 YW.name, YE.name = 'Yard ladder (west)', 'Yard ladder (east)'
-for p_ in (YW, YE, *YT): T(p_)
-DLp = YT[3]
+for p_ in (YW, YE, *YT, DLp): T(p_)
 # The docks, west to east: general merchandise, liquids, coal, and livestock at the east end (downwind of town). Each is
 # a 3 ft stub off the dock lead and a standard-gauge stub off the Rio Grande siding, with the dock between them.
 s0d = S_W + 130                                                            # past the west ladder
@@ -133,7 +139,7 @@ for name, L, w in DOCKS:
 # ---- engine servicing: north of the A-D track, at the west end by the wye --------------------------------------------
 # Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
 # 2026-12-09). A service track (ash pit, coal, water, sand) and a 2-stall enginehouse, with room for two more stalls.
-ES = T(turnout_to_offset(ADp, chain(ADp, *P(s_pt + 60, -51)), -9.0, 160, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
+ES = T(turnout_to_offset(ADp, chain(ADp, *P(s_pt + 100, -51)), -9.0, 140, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
 T(turnout_to_offset(ES, 60, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))
 F('Ash pit', *P(s_pt + 150, -60)); F('Coal, water, sand', *P(s_pt + 190, -67))
 F('Enginehouse (2 stalls; room for 2 more)', *P(s_pt + 245, -63), BRG, 40, 12)
@@ -228,6 +234,6 @@ json.dump({'frame': {'A': A.tolist(), 'bearing': BRG},
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks if p.name],
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(float(f[3]), 1), 'w': f[4], 'l': f[5]} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
-print(f'yard parallel from s {S_W + 110:.0f} to {S_E - 150:.0f}; {len(tracks)} tracks; strip bearing {BRG:.1f}; throat PI s {s_q:.0f} (PT {s_pt:.0f}); west leg leaves {d:.0f} m above the '
+print(f'yard parallel s {S_W + 110:.0f}-{S_W + 110 + L_YARD:.0f}; dock lead parallel to s {S_E - 150:.0f}; {len(tracks)} tracks; strip bearing {BRG:.1f}; throat PI s {s_q:.0f} (PT {s_pt:.0f}); west leg leaves {d:.0f} m above the '
       f'throat PC, lands s {s_wl:.0f}; tail to s {s_wl - L_TAIL - 20:.0f}; station s {S_STA0:.0f}-{S_STA1:.0f}; docks to s {s0d - 30:.0f}; '
       f'Smelter Jct {u:.0f} m up the tangent at {J_SM.round(0)}; Ewing s {S_EW0:.0f}-{S_EW1:.0f}; RG smelter spur from s {s_sg:.0f}')

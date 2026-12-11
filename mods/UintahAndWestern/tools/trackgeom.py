@@ -140,14 +140,15 @@ def yard_tracks(main, s0, s1, offsets, R=120.0, frog=9.5, names=(), kind='yard')
     each track runs from its switch on the west lead to its switch on the east lead."""
     lw, sw = ladder(main, s0, offsets, R, frog)
     le, se = ladder(main, s1, offsets, R, frog, reverse=True)
-    out = []
-    for k, (a, e) in enumerate(zip(sw, se)):
-        p = Path(*a.pts[0], a.verts[0][2], names[k] if k < len(names) else '', kind)
-        p.pts = list(a.pts); p.verts = list(a.verts); p.b = a.b
-        ex, ez, eb = e.verts[-1]; gap = math.dist(p.end, (ex, ez))
-        p.straight(gap)
-        p.pts += [tuple(q) for q in e.array()[::-1][1:]]
-        p.verts = p.verts[:-1] + [(vx, vz, (vb + 180) % 360) for vx, vz, vb in e.verts[::-1]]
-        p.b = (e.verts[0][2] + 180) % 360
-        out.append(p)
-    return lw, le, out
+    return lw, le, [join(a, e, names[k] if k < len(names) else '', kind) for k, (a, e) in enumerate(zip(sw, se))]
+
+def join(a, e, name='', kind='yard'):
+    """One track from path a (run forwards) to path e (built backwards from its far end): a, the straight between, e
+    reversed. a and e must end on one line, facing each other (two ladders' or turnouts' parallel ends)."""
+    p = Path(*a.pts[0], a.verts[0][2], name, kind)
+    p.pts = list(a.pts); p.verts = list(a.verts); p.b = a.b
+    p.straight(math.dist(p.end, e.verts[-1][:2]))
+    p.pts += [tuple(q) for q in e.array()[::-1][1:]]
+    p.verts = p.verts[:-1] + [(vx, vz, (vb + 180) % 360) for vx, vz, vb in e.verts[::-1]]
+    p.b = (e.verts[0][2] + 180) % 360
+    return p
