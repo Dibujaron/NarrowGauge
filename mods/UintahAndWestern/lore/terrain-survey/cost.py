@@ -525,7 +525,7 @@ NB = int(round((HL[-1] - HL[0]) / BIN))     # bins per station: its band of HL a
 import numba as nb
 
 @nb.njit(cache=True)
-def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp, m_a, m_b, clr, bed, cen, band, nm):
+def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, rul_t, rul_c, hp, op, cp, m_a, m_b, clr, bed, fwl, frt, fh, cen, band, nm):
     """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
     g0[i] + HL[0] snapped to the global lattice. State s = 3 * structure + helper mode: structure
     0 ground, 1 trestle, 2 tunnel; mode 0 none, 1 helper district climbing up-chainage, 2 climbing
@@ -576,6 +576,9 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
             if h > pr[20]: cg += pr[21] * ((h - pr[20]) + (h - pr[20]) ** 2 / 8.0)   # a high fill (see PRICE['fill_deep'])
             if clr[i] > 0: cg += pr[12]             # a creek: bridged with clearance; short of it (on the ground, or a low deck) all but forbidden
             if bed[i] == bed[i] and e < bed[i] + 0.5: cg += pr[12]   # on the ground below a creek's bed beside the line: the cut takes the creek
+            if fwl[i] == fwl[i]:                    # on the floodplain: washouts and scour, less the higher the rail stands over the water
+                fr = 1.0 - (e - fwl[i]) / (fh + 1.0)
+                if fr > 0: cg += frt[i] * min(fr, 1.0)
             cb = pr[3] + pr[4] * h + pr[11] * h * h if (h >= 1.0 and h <= pr[6]) else INF
             if clr[i] > 0 and h < clr[i]: cb += pr[12]
             if clr[i] > 0: cb *= pr[13]            # bents in a creek's channel: floods and drift knock them down
@@ -667,7 +670,7 @@ def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
     nm = 1 if (hp[0] >= 1e11 and hp[1] >= 1e11 and modes[0] <= 0 and modes[1] <= 0) else 3
     args = (st['g0'], st['cut_e'], st['cut_r'], st['fill'], st['wall'], st['deep'], np.asarray(lam, float), st['wt'],
             st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
-            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'])
+            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'], st['fwl'], st['frt'], float(p['flood_h']))
     tot = math.inf
     if cen is not None:
         # first within BAND of the current grade line (~6x less work); if that finds nothing or the
@@ -752,11 +755,17 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
         # 4-22 m below a 12 km2 creek's bed in the side canyon west of Gate Canyon)
         bedc = np.where((A >= p['stream_area']) & (dch <= p['bed_reach']), g0 - hand, np.nan)
         inpl = (hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400)
-        stream = np.where(inpl, p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])) * (1 - np.clip(hand, 0, None) / (p['flood_h'] + 1)), 0.0)
+        # priced in the grade line by the RAIL's height above the water (2026-12-10, author: the River
+        # Branch "doesn't seem to follow the river at all": by the ground's height, the whole flat floor
+        # of a big river's valley paid ~330 per m whatever the track stood on, so the line climbed 50-60 m
+        # onto the benches; a bank above the flood line is safe, and the DP pays its fill instead)
+        fwl = np.where(inpl, g0 - hand, np.nan)                      # the creek's level beside the station
+        frt = np.where(inpl, p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
+        stream = np.zeros(len(g0))
     else:
         A = W(x, z)
         stream = np.where(A > p['stream_area'], p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
-    if WF is None: bedc = np.full(len(g0), np.nan)
+    if WF is None: bedc = np.full(len(g0), np.nan); fwl = np.full(len(g0), np.nan); frt = np.zeros(len(g0))
     off = np.isnan(g0)
     # near the edge of the fetched ground: the map export leaves out track within ~100 m of an unfetched
     # tile, and the line drifted there unseen (2026-12-10: 1.25 km missing at km 122.8-124.05). A
@@ -846,7 +855,9 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             while j0 > 0 and A5[j0 - 1] >= 0.9 * a_: j0 -= 1
             j1 = i
             while j1 + 1 < len(A5) and A5[j1 + 1] >= 0.9 * a_: j1 += 1
-            jb = max(0, j0 - 2) + int(np.nanargmin(g5[max(0, j0 - 2):j1 + 3]))
+            gb = g5[max(0, j0 - 2):j1 + 3]
+            if not np.isfinite(gb).any(): continue       # no ground under the draw (off the ground data): nothing to read
+            jb = max(0, j0 - 2) + int(np.nanargmin(gb))
             a_ = max(a_, Ach5[i]) if a_ >= 1.0 else a_        # a creek: its whole basin
             half = 8.0 + 3.0 * math.sqrt(a_)            # 2026-12-10: was 12.5 + (long openings, long low trestles)
             # the same creek again within 150 m: the line runs along its channel, so one opening
@@ -865,7 +876,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             if cl > 0:                                       # a creek: bridged with clearance across its channel
                 clear = np.where(wide, np.maximum(clear, cl), clear)
     washes = [w_ for w_ in washes if s0 <= w_[0] <= s1]
-    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc)
+    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc, fwl=fwl, frt=frt)
 
 _CK = False
 def creeks():
@@ -875,7 +886,10 @@ def creeks():
     if _CK is False:
         import glob
         from scipy.spatial import cKDTree
-        fs = sorted(glob.glob(os.path.join(CREEKS, '*.npy')))
+        # UW_CREEKS may list several folders (os.pathsep): the branches see the main line's creeks too
+        # (2026-12-10, author at River Branch km 5.0: "should be a bridge here"; the branch runs read
+        # creeks-branches only, and missed 4 crossings of main-line creeks near Myton)
+        fs = sorted(f for d_ in CREEKS.split(os.pathsep) if d_ for f in glob.glob(os.path.join(d_, '*.npy')))
         if not fs: _CK = None; return None
         seg = []; pts = []; area = []
         for k, f in enumerate(fs):

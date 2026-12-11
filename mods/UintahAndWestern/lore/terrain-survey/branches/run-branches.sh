@@ -4,10 +4,11 @@
 # last tangent of the lower one, at the town where the ruling grade changes.
 set -e
 export UW_GROUND_CACHE=C:/Users/dibuj/dev/uw-ground-branches UW_TILES=C:/Users/dibuj/dev/uw-branch-tiles.json
-export UW_DRAIN_BOX=-70000,-15000,55000,70000 UW_CREEKS="$(pwd -W)/creeks-branches" PYTHONIOENCODING=utf-8
+export UW_DRAIN_BOX=-70000,-15000,55000,70000 UW_CREEKS="$(pwd -W)/creeks-branches;$(pwd -W)/creeks" PYTHONIOENCODING=utf-8
 W=${W:-10}
 seg() {   # key ruling start via [then]
-  python -u branchseed.py "$1" --ruling "$2" --start="$3" --via="$4" ${5:+--then=$5} $( [ -f branches/pass1/$1.json ] && echo --headings-from=branches/pass1/$1.json ) > "branches/$1-seed.log" 2>&1
+  # SEEDED="key ...": those keys' seeds are done (resume after a stop): straight to the optimizer
+  echo " $SEEDED " | grep -q " $1 " ||   python -u branchseed.py "$1" --ruling "$2" --start="$3" --via="$4" ${5:+--then=$5} $( [ -f branches/pass1/$1.json ] && echo --headings-from=branches/pass1/$1.json ) > "branches/$1-seed.log" 2>&1
   z=$(python -c "import json; s=json.load(open('branches/$1-seed.json')); print(s['start_z'], s['end_z'])")
   kp=$(python -c "import json; print(json.load(open('branches/$1-seed.json')).get('keep', ''))")   # town tangents
   python -u optimize.py --init "branches/$1-seed.json" --rail "branches/$1-route.json" --out "branches/$1" --ruling "$2" \

@@ -114,3 +114,33 @@ with `mainline_to_map.py --km 0.325 133.55`: the Myton yard owns the main from k
 N-ml-1b3e-133550; its switches must be in the main's node chain). Wellington end node is N-ml-a537-000326.
 Branches are written without --join-start; the yard joins its leads onto N-rv/N-vs/N-mh-6b59-000000.
 If the main is re-optimized, hold km 0-0.325 and 133.55-end.
+
+**Map edge (2026-12-10, author at N-vs-2c7d-020650: "gets reaaal close to the map edge").** The trim
+(1.5 km, trim.json) was taken from the pass-2 branch lines; the branches have moved since, and the
+optimizer's ground cache predates the trim, so it sees ground the game no longer has. Lines come within
+175-300 m of the trimmed edge on four branches. Fix after the valley re-runs: re-trim from the final
+lines (main, branches, yards), restore the tiles now needed from uw-terrain-pristine (all 2,073 trimmed
+tiles are there), rebuild, re-carve.
+
+**Teleport (2026-12-10).** `/tp` reads Map.json "spawns" (Railroader.dll TeleportCommand), not
+ops.areas. tools/places_to_map.py writes 53 spawns (towns and a milepost every 10 km per line: /tp
+vernal, /tp main-70, /tp river-30) and the towns as areas.
+
+**RESUME (stopped 2026-12-10 22:35 for the night).** Valley re-run (floodplain by rail height, multi-dir
+creeks, ends_ok, all-NaN draw guard):
+- mtnhome-lo: DONE (branches/mtnhome-lo.json, 42.80 km, cost 1.61 M; 5 trestles).
+- river: seed done (river-seed.json, -route.json, 22:20); optimizer was stopped early, river.json is partial.
+- vernal-lo: legs 1-2 routed, leg 3 not; vernal-lo.json is the OLD (pre-fix) line.
+- The map still has the pass-3 lines (backups in branches/pass3/).
+Resume, from lore/terrain-survey:
+  `SEEDED="river" sh branches/run-branches.sh river vernal-lo > branches/run.log 2>&1`
+Then:
+1. Check the River branch follows the Duchesne, the new creek crossings have trestles, and ends_ok holds.
+2. Ask the yard session for a slot and the author to close the map.
+3. Write rv/vs/mh with mainline_to_map --line branches/<k>.json --tag <t> (upper vu/mu with --join-start
+   if their join nodes changed).
+4. Re-trim (tools/trim_tiles.py with the final lines + rail-yd), restore the needed tiles from
+   uw-terrain-pristine, rebuild.
+5. Full carve: UW_GROUND_CACHE=C:/Users/dibuj/dev/uw-ground-all python tools/roadbed.py --no-wall 42.62-42.69.
+   This also clears the old Myton yard grading.
+6. python tools/places_to_map.py (refresh the spawns).
