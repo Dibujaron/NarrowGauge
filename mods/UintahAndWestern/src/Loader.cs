@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Railroader.Modding;
@@ -29,10 +30,13 @@ namespace UintahAndWestern
     }
 
     /// <summary>
-    /// The game ships 0Harmony in Railroader_Data/Managed, but other mods ship their own copy beside their
-    /// DLL, and whichever loads first is the one every mod gets. We build against an old Harmony 2.x so any
-    /// newer copy satisfies the reference; if the runtime still refuses (an older 2.x got there first), hand
-    /// it whichever Harmony 2.x is already loaded.
+    /// The game does not ship Harmony. (A 0Harmony.dll in Railroader_Data/Managed was put there by Railloader
+    /// or another mod manager, and most players don't have one.) Every Harmony mod ships its own copy beside
+    /// its DLL, and the first one loaded is the one every mod gets, so which copy that is, and whether there is
+    /// one at all by the time we need it, depends on load order and can change from one launch to the next.
+    /// We ship our own 0Harmony.dll too, and build against an old Harmony 2.x so any newer copy satisfies the
+    /// reference. Before Patching is touched we make sure a Harmony 2.x is loaded: the newest one already in
+    /// the domain, or else ours. The resolve handler stays in place for any later request.
     /// </summary>
     internal static class HarmonyResolver
     {
@@ -43,6 +47,36 @@ namespace UintahAndWestern
             if (installed) return;
             installed = true;
             AppDomain.CurrentDomain.AssemblyResolve += Resolve;
+            if (Loaded() == null)
+            {
+                Assembly own = LoadOwn();
+                if (own != null) Loader.Log($"Loaded the bundled 0Harmony {own.GetName().Version}");
+            }
+        }
+
+        private static Assembly Loaded() => AppDomain.CurrentDomain.GetAssemblies()
+            .Where(a => a.GetName().Name == "0Harmony" && a.GetName().Version.Major == 2)
+            .OrderByDescending(a => a.GetName().Version)
+            .FirstOrDefault();
+
+        private static Assembly LoadOwn()
+        {
+            try
+            {
+                string dir = Path.GetDirectoryName(typeof(HarmonyResolver).Assembly.Location);
+                string path = string.IsNullOrEmpty(dir) ? null : Path.Combine(dir, "0Harmony.dll");
+                if (path == null || !File.Exists(path))
+                {
+                    Loader.LogError("No Harmony is loaded and 0Harmony.dll is missing beside the mod's DLL: reinstall the mod");
+                    return null;
+                }
+                return Assembly.LoadFrom(path);
+            }
+            catch (Exception ex)
+            {
+                Loader.LogError($"Could not load the bundled 0Harmony.dll: {ex.Message}");
+                return null;
+            }
         }
 
         private static Assembly Resolve(object sender, ResolveEventArgs args)
@@ -51,12 +85,9 @@ namespace UintahAndWestern
             try { wanted = new AssemblyName(args.Name); }
             catch { return null; }
             if (wanted.Name != "0Harmony") return null;
-            Assembly found = AppDomain.CurrentDomain.GetAssemblies()
-                .Where(a => a.GetName().Name == "0Harmony" && a.GetName().Version.Major == 2)
-                .OrderByDescending(a => a.GetName().Version)
-                .FirstOrDefault();
+            Assembly found = Loaded() ?? LoadOwn();
             if (found != null)
-                Loader.Log($"0Harmony {wanted.Version} requested; using the loaded {found.GetName().Version}");
+                Loader.Log($"0Harmony {wanted.Version} requested; using {found.GetName().Version} from {found.Location}");
             return found;
         }
     }

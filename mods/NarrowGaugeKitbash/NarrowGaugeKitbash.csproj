@@ -7,7 +7,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>NarrowGaugeKitbash</AssemblyName>
     <RootNamespace>NarrowGaugeKitbash</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.2</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
@@ -18,9 +18,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
-    <!-- Compile against an old Harmony 2.x, not the game's 2.3.6: other mods ship their own 0Harmony and the first
-         one loaded is what every mod gets, so our reference must accept any 2.x from this version up. Not shipped. -->
+    <!-- Compile against an old Harmony 2.x: every Harmony mod ships its own 0Harmony and the first one loaded is
+         what every mod gets, so our reference must accept any 2.x from this version up. -->
     <PackageReference Include="Lib.Harmony" Version="2.0.4" PrivateAssets="all" ExcludeAssets="runtime" />
+    <!-- The game itself has no Harmony, so we ship one beside our DLL: 2.4.3, the version other mods ship. -->
+    <PackageDownload Include="Lib.Harmony" Version="[2.4.3]" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,6 +40,7 @@
     <MakeDir Directories="$(ModOutputDir)" />
     <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)Info.json" DestinationFolder="$(ModOutputDir)" />
     <Copy SourceFiles="$(MSBuildThisFileDirectory)Scripts\Data.rl" DestinationFolder="$(ModOutputDir)\Scripts" />
+    <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\lib\net48\0Harmony.dll" DestinationFolder="$(ModOutputDir)" />
   </Target>
 
 </Project>
