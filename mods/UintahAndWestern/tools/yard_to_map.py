@@ -46,6 +46,7 @@ ap.add_argument('--smooth', type=float, default=120.0, help='ground smoothing al
 ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
 ap.add_argument('--near', type=float, default=60.0, help='tracks this close to the main take its height across (m)')
 ap.add_argument('--ease', type=float, default=250.0, help='ease from the anchor height and grade over this (m)')
+ap.add_argument('--wander', type=float, default=0.25, help="a segment's game curve further than this from the plan is a problem (m)")
 ap.add_argument('--clear', type=float, default=3.0, help='track centres closer than this without a shared node foul (m)')
 ap.add_argument('--switch-clear', type=float, default=25.0, help='no ordinary node this close to a switch along a track (m)')
 ap.add_argument('--max-straight', type=float, default=50.0, help='longest straight segment (m): heights follow nodes')
@@ -156,22 +157,59 @@ for j, tt in enumerate(TT):
         k_ = key(x_, z_); nodes[k_] = dict(x=x_, z=z_, yaw=b_, id=f'N-yd-{a.site}-tt{j}-{i:02d}', anchor=None, tt=j)
         tt['keys'].append(k_)
 for t in tracks: t['K'] = [node_at(*v) for v in t['V']]
-# Keep ordinary nodes --switch-clear m away from every switch along each track, so a switch's diverging segments are
-# long enough for its frog: the game looks for the frog within them (a No. 6 at R 120 needs ~18 m).
+# Frogs: a switch's two diverging segments must reach 1.435 m apart (the game measures with standard gauge) within
+# themselves, or the game finds no frog. Where one doesn't, drop the ordinary node (not a switch, end, anchor or
+# turntable stop) that ends the shorter leg, and look again. Only where needed: every node dropped lets the game's
+# curve wander from the plan (2026-12-10: dropping all nodes within 25 m of a switch bowed the yard ladders).
 def degrees_():
     dg = {}
     for t in tracks:
         for ka, kb in zip(t['K'], t['K'][1:]):
             if ka != kb: dg[ka] = dg.get(ka, 0) + 1; dg[kb] = dg.get(kb, 0) + 1
     return dg
-dg = degrees_(); removed = 0
-for t in tracks:
-    V, K = t['V'], t['K']
-    hard = [j for j, k in enumerate(K) if dg.get(k, 0) >= 3 or nodes[k]['anchor'] or 'tt' in nodes[k]]
-    d = np.r_[0, np.cumsum([math.dist(V[j][:2], V[j + 1][:2]) for j in range(len(V) - 1)])]
-    keep = [j for j in range(len(K)) if j in (0, len(K) - 1) or j in hard or not hard
-            or min(abs(d[j] - d[i]) for i in hard) >= a.switch_clear]
-    removed += len(K) - len(keep); t['V'] = [V[j] for j in keep]; t['K'] = [K[j] for j in keep]
+def bezier(A, B, ta, tb, n):                                 # Track.TrackSegment.ComputeBezierHandles, as mainline_to_map
+    v = B - A; m = np.linalg.norm(v); u = v / m
+    ta = ta if np.dot(ta, v) >= 0 else -ta; tb = tb if np.dot(tb, -v) >= 0 else -tb
+    def ang_(p_, q_): return math.degrees(math.acos(np.clip(np.dot(p_, q_) / np.linalg.norm(p_) / np.linalg.norm(q_), -1, 1)))
+    n1, n2 = ang_(ta, u), ang_(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1)
+    c = math.cos(math.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * m * (f + skew); p2 = B + tb * m * (f - skew)
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+def flat(k):
+    n = nodes[k]; y = math.radians(n['anchor'][1][1] if n['anchor'] and n['anchor'][1] else n['yaw'])
+    return np.array([n['x'], 0.0, n['z']]), np.array([math.sin(y), 0.0, math.cos(y)])
+def frog_fails(k, legs):
+    """True if the two legs from switch k never get GAUGE_STD apart within their segments (flat game curves)."""
+    A, F = flat(k); C = []
+    for o in legs:
+        B, Fo = flat(o); C.append(bezier(A, B, F, Fo, 200))
+    sep = np.array([np.min(np.hypot(C[1][:, 0] - p_[0], C[1][:, 2] - p_[2])) for p_ in C[0]])
+    hit = np.flatnonzero(sep >= 1.435)
+    return not len(hit) or hit[0] >= len(sep) - 2
+removed = 0
+for _ in range(50):
+    dg = degrees_(); nbr = {}
+    for ti, t in enumerate(tracks):
+        for ka, kb in zip(t['K'], t['K'][1:]):
+            if ka != kb: nbr.setdefault(ka, []).append((kb, ti)); nbr.setdefault(kb, []).append((ka, ti))
+    drop = []
+    for k, lst in nbr.items():
+        if len(lst) != 3: continue
+        A, F = flat(k)
+        for s_ in (1, -1):
+            legs = [(o, ti) for o, ti in lst if np.sign(np.dot(flat(o)[0] - A, F)) == s_]
+            if len(legs) != 2 or not frog_fails(k, [o for o, _ in legs]): continue
+            legs.sort(key=lambda lt: math.dist(A[[0, 2]], flat(lt[0])[0][[0, 2]]))
+            for o, ti in legs:                               # the shorter leg's far node, else the longer's
+                t = tracks[ti]; j = t['K'].index(o)
+                if dg.get(o, 0) == 2 and not nodes[o]['anchor'] and 'tt' not in nodes[o] and 0 < j < len(t['K']) - 1:
+                    drop.append((ti, o)); break
+    if not drop: break
+    for ti, o in set(drop):
+        t = tracks[ti]; j = t['K'].index(o); del t['K'][j]; del t['V'][j]; removed += 1
 segs = []                                                    # (key a, key b, track index)
 for ti, t in enumerate(tracks):
     for ka, kb in zip(t['K'], t['K'][1:]):
@@ -329,6 +367,21 @@ for i, j in cKDTree(pts).query_pairs(a.clear):
 for si, sj in sorted(near_pairs)[:20]:
     problems.append(f"fouls: {tracks[segs[si][2]]['name'][:30]} and {tracks[segs[sj][2]]['name'][:30]} closer than {a.clear} m "
                     f"near ({nodes[segs[si][0]]['x']:.0f}, {nodes[segs[si][0]]['z']:.0f})")
+# wander: how far each segment's game curve strays from the planned centreline (the plan's fine polyline, 0.5 m)
+wander, warnings_ = [], []   # wander is a warning: where a track joins another at an angle (a wye leg landing at its
+                             # frog angle) the game rounds the junction off, which is the better shape
+for ka, kb, ti in segs:
+    P = fine[tracks[ti]['name']]; A, F = flat(ka); B, Fb = flat(kb); C = bezier(A, B, F, Fb, 80)[:, [0, 2]]
+    lo_, hi_ = C.min(0) - 20, C.max(0) + 20                  # the plan's chords near this segment, true distance to them
+    m_ = np.all((P[:-1] >= lo_) & (P[:-1] <= hi_), 1) | np.all((P[1:] >= lo_) & (P[1:] <= hi_), 1)
+    if not m_.any(): m_[:] = True                             # long chords (OSM): test them all
+    P0, P1 = P[:-1][m_], P[1:][m_]; dv = P1 - P0; L2 = np.maximum((dv * dv).sum(1), 1e-12)
+    f_ = np.clip(((C[:, None, :] - P0[None]) * dv[None]).sum(2) / L2[None], 0, 1)
+    dd = np.hypot(*(P0[None] + f_[..., None] * dv[None] - C[:, None, :]).transpose(2, 0, 1)).min(1)
+    wander.append((float(dd.max()), tracks[ti]['name'], nodes[ka]['id'], nodes[kb]['id']))
+for w_, nm, ia, ib in sorted(wander, reverse=True):
+    if w_ < a.wander: break
+    warnings_.append(f'wanders {w_:.2f} m off the plan: {nm[:30]}, {ia} - {ib}')
 grades, radii, short = [], [], []
 for ka, kb, ti in segs:
     C = game_curve(ka, kb, 80); L = np.sum(np.linalg.norm(np.diff(C, axis=0), axis=1))
@@ -349,6 +402,7 @@ print('steepest segments: ' + '; '.join(f'{g*100:.2f}% {n[:30]}' for g, n, _ in 
 print('sharpest game curves: ' + '; '.join(f'R {r:.0f} {n[:30]}' for r, n, _ in rs))
 if short: print(f'{len(short)} segments under 5 m: ' + '; '.join(f'{L:.1f} m {n[:30]}' for L, n, _ in sorted(short)[:6]))
 if missing: print('no height reference (nearest node height used): ' + ', '.join(missing))
+if warnings_: print(f'{len(warnings_)} warnings' + ''.join('\n  ' + w_ for w_ in warnings_[:20]))
 print(f'{len(problems)} problems' + ''.join('\n  ' + p for p in problems[:40]))
 ends = [(t['name'], t['V'][0][:2], t['V'][-1][:2]) for t in tracks if deg.get(t['K'][0], 0) == 1 or deg.get(t['K'][-1], 0) == 1]
 print(f'{len(ends)} tracks with a free end (stubs, bumpers, unjoined)')

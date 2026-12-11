@@ -104,8 +104,8 @@ x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6)
 # west of the main, with a pair of crossovers to the main in the middle (author, 2026-12-09). The River Branch leaves the
 # A-D track, so trains between the wye and the yard never use the main.
 s_mid = (J1 + s_north) / 2
-T(turnout_to_offset(M, s_mid - 60, -4.5, 0, R=150, name='Crossover (main to A-D, mid-yard)', kind='pass'))
-T(turnout_to_offset(M, s_mid + 60, -4.5, 0, R=150, name='Crossover (main to A-D, mid-yard)', kind='pass', reverse=True))
+T(turnout_to_offset(M, s_mid - 60, -4.5, 0, R=150, name='Crossover 1 (main to A-D, mid-yard)', kind='pass'))
+T(turnout_to_offset(M, s_mid + 60, -4.5, 0, R=150, name='Crossover 2 (main to A-D, mid-yard)', kind='pass', reverse=True))
 features.append(('Crossovers', *point_on(M, s_mid), 0, 0))
 D = T(turnout_to_offset(AD, ad_s(J1), -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
 B_RIVER, s_curve_end = connect(D, *PIN_RIVER, 180)   # the branch tangent's bearing (302 +- a hair)
