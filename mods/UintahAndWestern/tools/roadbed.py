@@ -24,7 +24,13 @@ track curve). Updates the tile headers and Terrain.json min/max.
 Only tiles near the line are written: after changing the pre-carve tiles elsewhere (green.py,
 desertify.py), copy them all to Terrain/ first, then run this.
 
-usage: python tools/roadbed.py [--precarve C:/Users/dibuj/dev/uw-terrain-precarve]
+--only GLOB (2026-12-10): carve only the tiles near the rail files matching GLOB (e.g. 'rail-yd-*'), with every
+line's rail as usual, and restore nothing else: a minute instead of half an hour after changing one area. Every rail
+in those tiles is carved as usual, so the result there matches a full run; tiles elsewhere are left as they are.
+Caveat: it skips the restore pass. After MOVING or REMOVING track (or shrinking a yard), tiles the track no longer
+reaches keep their old cuts and fills: run a full carve, without --only.
+
+usage: python tools/roadbed.py [--precarve C:/Users/dibuj/dev/uw-terrain-precarve] [--only 'rail-yd-*']
 """
 import zlib, argparse, glob, json, os, shutil, struct, sys
 import numpy as np
@@ -40,6 +46,7 @@ import cost as _cost
 ap = argparse.ArgumentParser()
 ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
 ap.add_argument('--below', type=float, default=0.5)
+ap.add_argument('--only', default='', help="carve only tiles near rail files matching this glob (e.g. 'rail-yd-*'); restore nothing else")
 ap.add_argument('--cut-half', type=float, default=T_['cut_half'], help='half the cut floor (m): 3.5 m for 3 ft track (was 8, 6, 5; author: "they would not dig that much space on either side of track")')
 ap.add_argument('--cut-slope', type=float, default=T_['rock_slope'], help='rock cut face (rise per metre)')
 ap.add_argument('--earth', type=float, default=T_['earth'], help='the top this many metres of a cut is earth, at --earth-slope; rock below (author 2026-12-08: steep sides "should be rocky, not sandy, but they probably should not be that steep")')
@@ -50,7 +57,8 @@ ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
 ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
 ap.add_argument('--earth-fixed', action='store_true', help='--earth and --cut-slope everywhere (the old way), not from the ground slope')
-ap.add_argument('--wall-min', type=int, default=2, help='walled runs shorter than this many stations are drawn as fill')
+ap.add_argument('--no-wall', default='', help='km ranges of the main line with no wall, comma separated (hand fixes)')
+ap.add_argument('--wall-min', type=int, default=3, help='walled runs shorter than this many stations are drawn as fill (2026-12-10: was 2; two-station walls at km 78.93 and 85.96 read as odd-man-out, author)')
 ap.add_argument('--wall-gap', type=int, default=4, help='stations (25 m) of fill between two walls on one side that are walled too')
 ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
@@ -65,17 +73,33 @@ if not os.path.isdir(a.precarve):
         'U&W terrain tiles before tools/roadbed.py carved the main line (smooth.py, seam.py and desertify.py applied). roadbed.py reads from here.\n')
     print('pre-carve copy made:', a.precarve)
 
-R = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')).astype(np.float64)
+# every line's rail curve (2026-12-10: branches): mainline-rail.npy and rail-<tag>.npy from
+# mainline_to_map.py, carved together (each run restores the rest from the pre-carve copy)
+_rails = [os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')] + sorted(glob.glob(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-*.npy')))
+_Rs = [np.load(f).astype(np.float64) for f in _rails]
+R = np.vstack(_Rs); LID = np.concatenate([np.full(len(r_), i) for i, r_ in enumerate(_Rs)])
+print(f'rail curves: {", ".join(os.path.basename(f) for f in _rails)}')
 tree = cKDTree(R[:, :2])
 # soil depth and rock face per rail point, as the optimizer priced them (cost.soil: from the ground's slope
 # across the line 20 m either side): earth slopes where there's soil, 1/4:1 rock only on steep ground
-_G = _cost.Ground(); _q = np.arange(len(R)); _hd = R[np.minimum(_q + 10, len(R) - 1), :2] - R[np.maximum(_q - 10, 0), :2]; _hd /= np.maximum(np.linalg.norm(_hd, axis=1), 1e-9)[:, None]
+_G = _cost.Ground(); _q = np.arange(len(R))
+_lo = np.r_[0, np.cumsum([len(r_) for r_ in _Rs])][LID]; _hi = np.r_[np.cumsum([len(r_) for r_ in _Rs])][LID] - 1   # neighbours on the same line
+_hd = R[np.minimum(_q + 10, _hi), :2] - R[np.maximum(_q - 10, _lo), :2]; _hd /= np.maximum(np.linalg.norm(_hd, axis=1), 1e-9)[:, None]
 _n = np.c_[-_hd[:, 1], _hd[:, 0]]
 _gl, _gr = _G(R[:, 0] + 20 * _n[:, 0], R[:, 1] + 20 * _n[:, 1]), _G(R[:, 0] - 20 * _n[:, 0], R[:, 1] - 20 * _n[:, 1])
 EA, RS = _cost.soil(np.nan_to_num(np.degrees(np.arctan(np.abs(_gl - _gr) / 40.0))))
 if a.earth_fixed: EA = np.full(len(R), a.earth); RS = np.full(len(R), a.cut_slope)
 R_fill = R[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]                 # track that stands on ground (not trestle)
 tree_fill = cKDTree(R_fill[:, :2])
+# Under a short trestle (under 30 m: the wash openings) the end banks spill only over its outer quarters:
+# from 8 m up at the fill slope the two spills met mid-span and buried a 12 m opening (2026-12-10, author
+# at km 31.6: "trestle too short, the walls on either side fill in around it")
+open_mid = np.zeros(len(R), bool)
+_tb = (R[:, 3] > 0.5) & (R[:, 3] < 1.5); _ed = np.flatnonzero(np.diff(np.r_[0, _tb.astype(int), 0]))
+for _a, _b in zip(_ed[::2], _ed[1::2]):
+    _s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R[_a:_b, :2], axis=0), axis=1))]
+    if _s[-1] < 30: open_mid[_a:_b] = np.minimum(_s, _s[-1] - _s) > 0.25 * _s[-1]
+print(f'{int(open_mid.sum())} rail points under short trestles kept open')
 # Dry rubble walls (cost.py TEMPLATE, 2026-12-09): on sidehill too steep for a fill's toe to land, the
 # optimizer holds the low side with a wall at the formation's edge. wside per station: bit 0 the
 # side along +n = (-hd_z, hd_x), bit 1 the other.
@@ -84,11 +108,13 @@ if not line:
     try: line = os.path.join(ROOT, 'lore', 'terrain-survey', json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline', 'A.json')))['params']['from'])
     except Exception: line = None
 W_tree = None
-if line and os.path.exists(line):
+_wl = [line] + [json.load(open(f[:-4] + '.json')).get('line') for f in _rails[1:] if os.path.exists(f[:-4] + '.json')]
+_W = []
+for line in [l_ for l_ in _wl if l_ and os.path.exists(l_)]:
     Lj = json.load(open(line))
     if 'wside' in Lj:
         Wx = np.c_[Lj['x'], Lj['z']]; Whd = np.gradient(Wx, axis=0); Whd /= np.linalg.norm(Whd, axis=1)[:, None]
-        Wn = np.c_[-Whd[:, 1], Whd[:, 0]]; Ws = np.array(Lj['wside'], int); W_tree = cKDTree(Wx)
+        Wn = np.c_[-Whd[:, 1], Whd[:, 0]]; Ws = np.array(Lj['wside'], int)
         # walls in runs (2026-12-10: fill flipping to wall and back station by station, "45 deg sandy fill
         # between two wall-cut sections"): a gap of up to --wall-gap stations on fill between two walled
         # stations on the same side is walled too
@@ -105,12 +131,27 @@ if line and os.path.exists(line):
                 on = np.r_[0, (Ws & bit) > 0, 0].astype(int); st_, en_ = np.flatnonzero(np.diff(on) == 1), np.flatnonzero(np.diff(on) == -1)
                 for p_, q_ in zip(st_, en_):
                     if q_ - p_ < a.wall_min: Ws[p_:q_] &= ~bit
+        # hand fixes (author, 2026-12-10: "satisfied with hand-tweaks"): no wall over these km of this line
+        if a.no_wall and line == _wl[0]:
+            kmw = np.array(Lj['km'])
+            for r_ in a.no_wall.split(','):
+                k0, k1 = (float(v) for v in r_.split('-')); Ws[(kmw >= k0) & (kmw <= k1)] = 0
         print(f'walls from {line}: {np.sum(Ws > 0)} stations')
+        _W.append((Wx, Wn, Ws))
+if _W:
+    Wx, Wn, Ws = (np.concatenate([w_[i] for w_ in _W]) for i in range(3)); W_tree = cKDTree(Wx)
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
 man_path = os.path.join(terrain, 'Terrain.json'); man = json.load(open(man_path))
 entry = {(t['x'], t['y']): t for t in man['tiles']}
 tiles = {(int(x // 500), int(z // 500)) for x, z in R[::20, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}
+if a.only:
+    import fnmatch
+    _sel = [i for i, f in enumerate(_rails) if fnmatch.fnmatch(os.path.basename(f), a.only)]
+    if not _sel: sys.exit(f'--only {a.only}: no rail file matches')
+    _Ro = np.vstack([_Rs[i] for i in _sel])
+    tiles &= {(int(x // 500), int(z // 500)) for x, z in _Ro[::5, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}
+    print(f'--only {a.only}: {len(_sel)} rail files, {len(tiles)} tiles')
 cut_v = fill_v = 0.0; n_tiles = 0; carved = set()
 for (tx, ty) in sorted(tiles):
     name = f'tile_{fmt(tx)}_{fmt(ty)}.riff'
@@ -191,6 +232,7 @@ for (tx, ty) in sorted(tiles):
             wallc = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
             rock_acc += ~landed & (dn > a.fill_half) & (wallc > g + 0.3)
             fill = np.where(landed, fill, np.minimum(fill, wallc))
+            fill = np.where(open_mid[ii], -np.inf, fill)            # a short trestle's middle stays open ground
             cut = np.where(c_ok, cut, np.inf); fill = np.where(f_ok, fill, -np.inf)
             acc += np.maximum(np.minimum(g, cut), fill)
         H[near] = acc / len(offs)
@@ -232,7 +274,7 @@ for (tx, ty) in sorted(tiles):
 # at km 62, where the old horseshoe ran).
 pre_man = {(t['x'], t['y']): t for t in json.load(open(os.path.join(a.precarve, 'Terrain.json')))['tiles']}
 restored = 0
-for pth in glob.glob(os.path.join(a.precarve, 'tile_*.riff')):
+for pth in ([] if a.only else glob.glob(os.path.join(a.precarve, 'tile_*.riff'))):
     name = os.path.basename(pth); tx, ty = (int(v) for v in name[5:-5].split('_'))
     if (tx, ty) in carved: continue
     dst = os.path.join(terrain, name)

@@ -88,6 +88,23 @@ def apply_move(P, R, mv):
     P2 = np.vstack([P[:i0], np.reshape(newP, (-1, 2)), P[i1 + 1:]]); R2 = np.r_[R[:i0], newR, R[i1 + 1:]]
     return P2, R2
 
+def ends_ok(P, R, s0, end_pt):
+    """The line starts and ends on its frozen tangents: the first curve begins after the start point and
+    the last ends before the end point (2026-12-10: Mountain Home's first curve grew to R 200 over 108 deg,
+    began 128 m behind the start, and the branch left Myton 40 m off its lead, partway round the curve)."""
+    D = cost.defl(P); T = np.abs(R) * np.tan(D / 2)
+    st = np.linalg.norm(P[1] - P[0]) - s0                     # start point to the first PI
+    en = np.linalg.norm(np.asarray(end_pt) - P[-2])           # last PI to the end point
+    return st >= T[1] - 1e-6 and en >= T[-2] - 1e-6
+
+def fit_ends(P, R, s0, end_pt):
+    """Shrink the first and last curves until ends_ok (not below rmin)."""
+    R = R.copy(); D = cost.defl(P)
+    st = np.linalg.norm(P[1] - P[0]) - s0; en = np.linalg.norm(np.asarray(end_pt) - P[-2])
+    if D[1] > 1e-6: R[1] = max(LIMIT['rmin'], min(R[1], st / math.tan(D[1] / 2)))
+    if D[-2] > 1e-6: R[-2] = max(LIMIT['rmin'], min(R[-2], en / math.tan(D[-2] / 2)))
+    return R
+
 def price_move(args):
     """Cost change of one move: (delta, a, b_old, b_new) or (inf, ...)."""
     (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s, h_s, h_m, joins), mv = args
@@ -95,9 +112,11 @@ def price_move(args):
     P2, R2 = apply_move(P, R, mv)
     fr2 = np.r_[fr[:i0], np.zeros(m, bool), fr[i1 + 1:]]
     touched = {i for i in range(i0 - 1, i0 + m + 1) if not fr2[i]}   # frozen PIs keep their radius too
-    R2 = np.clip(R2, 0, LIMIT['rmax']); R2[0] = R2[-1] = 0
+    _D2 = cost.defl(P2); _t = np.zeros(len(R2), bool); _t[list(touched)] = True     # only the curves this move touches:
+    R2 = np.where(_t & (_D2 > 1e-6), np.clip(R2, cost.rmin_of(_D2), cost.rmax_of(_D2)), R2); R2[0] = R2[-1] = 0   # the rest stay as fitted
     R2, lay2 = fit_radii(P2, R2, touched)
     if not lay2.ok or ((R2[1:-1] < LIMIT['rmin'] - 1e-6) & (np.abs(lay2.D[1:-1]) > 1e-6)).any(): return (math.inf, mv, R2)
+    if not ends_ok(P2, R2, s0, end_pt): return (math.inf, mv, R2)
     lay = Layout(P, R)
     ka, kb = i0 - 2, i1 + 2                                   # unchanged PIs bounding the move (old indices)
     kb2 = kb + m - (i1 - i0 + 1)
@@ -158,7 +177,7 @@ def candidates(L, step):
         for dx, dz in dirs:
             out.append((k, (k, k, P[k] + np.array([dx, dz]) * step, [R[k]])))
         for f in (0.75, 1.33):
-            Rn = float(np.clip(R[k] * f, LIMIT['rmin'], LIMIT['rmax']))
+            Rn = float(np.clip(R[k] * f, cost.rmin_of(lay.D[k]), cost.rmax_of(lay.D[k])))
             if abs(Rn - R[k]) > 1: out.append((k, (k, k, P[k], [Rn])))
         if not fr[k - 1:k + 2].any():
             out.append((k, (k, k, np.zeros((0, 2)), [])))                        # drop
@@ -302,13 +321,16 @@ def main():
     f = json.load(open(a.init)); PI = np.array(f['pi'])
     E0 = np.array([f['x'][0], f['z'][0]]); E1 = np.array([f['x'][-1], f['z'][-1]])
     P, R = PI[:, :2], PI[:, 2].copy(); R[0] = R[-1] = 0
-    R[1:-1] = np.clip(R[1:-1], LIMIT['rmin'], LIMIT['rmax'])
+    R[1:-1] = np.clip(R[1:-1], LIMIT['rmin'], cost.rmax_of(cost.defl(P))[1:-1])   # the min-arc floor comes with each curve's next move, priced
     R, lay = fit_radii(P, R, None)
     while not lay.ok:                                         # still short of tangent: drop the flatter PI of the pair
         t = int(np.flatnonzero(lay.slack < -1e-6)[0]); k = t if abs(lay.D[t]) < abs(lay.D[t + 1]) and t > 1 else t + 1
         print(f'  dropping PI {k} (reverse pair without room for {LIMIT["reverse_tangent"]:.0f} m of tangent)')
         P = np.delete(P, k, 0); R = np.delete(R, k); R, lay = fit_radii(P, R, None)
     s0 = float(np.linalg.norm(E0 - P[0]))
+    if not ends_ok(P, R, s0, E1):
+        R = fit_ends(P, R, s0, E1); R, lay = fit_radii(P, R, None)
+        print(f'  first/last curve shrunk to start and end on the frozen tangents: R {R[1]:.0f} / {R[-2]:.0f}', flush=True)
     fr = np.zeros(len(P), bool); fr[[0, 1, -2, -1]] = True          # termini and their tangents (Wellington yard; Myton yard plan)
     for rng in a.keep.split(','):
         if not rng: continue

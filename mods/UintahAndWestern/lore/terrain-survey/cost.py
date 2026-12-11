@@ -158,7 +158,30 @@ def helper_prices(w=WORK, ruling=None):
 
 # gmax: the steepest grade anywhere (in a helper district); UW_GMAX (env, so the workers see it) for a line whose
 # helper districts stop short of 4% (2026-12-09: lines at 3%, 3% + 3.5% helpers, 3% + 4% helpers)
-LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over_c=2e5, comp=0.035, rmin=60.0, rmax=600.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0)
+LIMIT = dict(gmax=float(os.environ.get('UW_GMAX', '0.04')), over_soft=0.01, over_c=2e5, comp=0.035, rmin=60.0, rmax=600.0, reverse_tangent=30.0, clear=40.0, clear_back=800.0,
+             # largest radius by how far the curve turns (2026-12-10, author: R 600 over 89 deg at km 122.8
+             # "unrealistically wide", R 332 at km 108 "not sure they'd be good enough to survey that, in
+             # this era"; hand fixes are "a general rule"): rbase (~52 km/h, 32 mph, on the curve), more
+             # only so a gentle bend gets min_arc of arc, never over rmax
+             rbase=250.0, min_arc=60.0)
+
+def defl(P):
+    """Deflection (rad, unsigned) at each PI of the polyline P; 0 at the ends."""
+    u = np.diff(np.asarray(P, float), axis=0); u /= np.maximum(np.linalg.norm(u, axis=1)[:, None], 1e-9)
+    d = np.arccos(np.clip(np.sum(u[:-1] * u[1:], axis=1), -1, 1))
+    return np.r_[0.0, d, 0.0]
+
+def rmax_of(D):
+    """Largest radius for curves turning D (rad): LIMIT rbase, or enough for min_arc of arc, up to rmax."""
+    D = np.abs(np.asarray(D, float))
+    return np.minimum(LIMIT['rmax'], np.maximum(LIMIT['rbase'], LIMIT['min_arc'] / np.maximum(D, 1e-6)))
+
+def rmin_of(D):
+    """Smallest radius for curves turning D (rad): LIMIT rmin, or enough for min_arc of arc (author,
+    2026-12-10, km 117.12: 6.9 deg on 24 m of arc "still quite sharp", a kink), up to rmax_of(D).
+    Where the tangents leave no room for it fit_radii shrinks the curve anyway (a short arc, not no line)."""
+    D = np.abs(np.asarray(D, float))
+    return np.minimum(rmax_of(D), np.maximum(LIMIT['rmin'], LIMIT['min_arc'] / np.maximum(D, 1e-6)))
 # Rock faces at 1/4:1 (Vose, Handbook of Railroad Construction, 1857, para. 105-106: "slopes one quarter to
 # one"; para. 125: rock is "sometimes cut quite perpendicularly"). They were 1:1 here until 2026-12-09, which
 # made a bench on ground over 45 deg impossible (the face never met the ground) and one on 35-40 deg
@@ -769,8 +792,17 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 if xc and xc[-1][2] == cid and sc - xc[-1][0] < 150: a0 = xc[-1][0]   # along the channel: one opening
                 xc.append((sc, a_, cid)); washes.append((sc, float(a_)))
                 wide = span(s, a0 - half, sc + half)
-                op |= wide
                 c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(max(a_, p['wash_area']) / p['wash_area'])
+                # only where the water can reach: ground no higher than the lowest in the opening plus the
+                # creek's clearance and 1 m. Sized by angle alone, a skewed crossing at the foot of a canyon
+                # wall ran its opening up the hillside, and each station there, in a 10-18 m cut, paid
+                # creek_short as a creek crossed on the ground: 500k a station, so moving the line toward
+                # the wall priced +0.5 to +1 M a step (2026-12-10, author at km 31.35: a long fill beside a
+                # wall it could hug; "there's probably a generalizable bug here")
+                if wide.any():
+                    wlev = np.nanmin(g0[wide]) if np.isfinite(g0[wide]).any() else np.nan
+                    if wlev == wlev: wide &= ~(g0 > wlev + cl + 1.0)
+                op |= wide
                 clear = np.where(wide, np.maximum(clear, cl), clear)
             from scipy.spatial import cKDTree
             near_tr = CK['tree'].query(np.c_[x5, z5], distance_upper_bound=100.0)
@@ -824,9 +856,13 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
                 a0 = dw[-1][0]
             dw.append((s5[jb], float(a_))); washes.append((s5[jb], float(a_)))
             wide = span(s, a0 - half, max(s5[j1], s5[jb]) + half)
+            cl = 0.0
+            if a_ >= p['stream_area']: c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])
+            # only where the water can reach (as the traced crossings above): at km 31.0 a 40 km2 draw's
+            # opening ran up the canyon wall, stations in a 12-18 m cut paying creek_short
+            if wide.any() and np.isfinite(g0[wide]).any(): wide &= ~(g0 > np.nanmin(g0[wide]) + max(cl, 1.5) + 1.0)
             op |= wide
-            if a_ >= p['stream_area']:                        # a creek: bridged with clearance across its channel
-                c0, c1 = p['creek_clear']; cl = c0 + c1 * math.log10(a_ / p['wash_area'])
+            if cl > 0:                                       # a creek: bridged with clearance across its channel
                 clear = np.where(wide, np.maximum(clear, cl), clear)
     washes = [w_ for w_ in washes if s0 <= w_[0] <= s1]
     return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc)

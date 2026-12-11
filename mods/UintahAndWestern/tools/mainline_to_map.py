@@ -51,10 +51,15 @@ ap.add_argument('--tunnel', type=float, default=18, help='tunnel (segment flag 8
 ap.add_argument('--portal', type=float, default=1 / 3, help='portals where the cover is this fraction of --tunnel (was 1/2: bores too short, author 2026-12-08)')
 ap.add_argument('--tunnel-min', type=float, default=45, help='shorter bores become cuts (m)')
 ap.add_argument('--tunnel-gap', type=float, default=60, help='tunnels closer than this (m) become one')
+# branches (2026-12-10): any optimize.py line under its own id tag, replacing only its own track
+ap.add_argument('--line', help='an optimize.py line JSON (x, z, rail, ground, km, state, pi) instead of the main line; geometry from its own PIs')
+ap.add_argument('--tag', default='ml', help='id tag: nodes N-<tag>-..., segments S-<tag>-...; only track with this tag is replaced. Rail curve to mainline-rail.npy (ml) or rail-<tag>.npy for roadbed.py')
+ap.add_argument('--join-start', action='store_true', help='start on the existing node of another line within 2 m of the first node (an upper segment on its lower one)')
+ap.add_argument('--water-bank', type=float, default=4.0, help='a trestle reaches this far past the edge of the water it crosses (m)')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
-m = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline.json')))
+m = json.load(open(a.line or os.path.join(a.root, 'lore', 'terrain-survey', 'mainline.json')))
 x, z, e, g, K = (np.array(m[k], float) for k in ('x', 'z', 'rail', 'ground', 'km'))
 # optimize.py chose the structures inside its cost (0 ground, 1 trestle, 2 tunnel per survey point);
 # then they are built where it put them, and the threshold rules below (--trestle, --toe-max,
@@ -88,6 +93,7 @@ e, g, K = (np.interp(Ld, L, v) for v in (e, g, K)); x, z = xs_, zs_
 geo = None
 _sec = os.path.join(a.root, 'lore', 'terrain-survey', 'mainline', 'A.json')
 _src = json.load(open(_sec)).get('params', {}).get('from') if os.path.exists(_sec) else None
+if a.line: _src = os.path.abspath(a.line)
 if _src and os.path.exists(os.path.join(a.root, 'lore', 'terrain-survey', _src)):
     _f = json.load(open(os.path.join(a.root, 'lore', 'terrain-survey', _src)))
     if 'pi' in _f:
@@ -133,8 +139,9 @@ mp = os.path.join(a.root, 'Data', 'Map.json')
 M = json.load(open(mp, encoding='utf-8'))
 gr = M.setdefault('graph', {})
 for k in ('groups', 'nodes', 'segments', 'turntables'): gr.setdefault(k, {})
-gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not k.startswith('N-ml')}
-gr['segments'] = {k: v for k, v in gr['segments'].items() if not k.startswith('S-ml')}
+TAG = a.tag
+gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not k.startswith(f'N-{TAG}-')}
+gr['segments'] = {k: v for k, v in gr['segments'].items() if not k.startswith(f'S-{TAG}-')}
 tiles = {(t['x'], t['y']) for t in json.load(open(os.path.join(a.root, 'Terrain', 'Terrain.json')))['tiles']}
 def on_terrain(px, pz, pad=100):   # the node and the ground around it are fetched
     return all((int((px + dx) // 500), int((pz + dz) // 500)) in tiles for dx in (-pad, pad) for dz in (-pad, pad))
@@ -160,7 +167,10 @@ pitch = -np.degrees(np.arctan(np.gradient(E, q)))
 # 1.5 m within 40 m on both sides. Its trestle spans the channel: ground within 1.5 m of the
 # bottom, at most 25 m either side, plus 2 m; at least 12 m. Nodes are placed at its ends.
 spans = []
-if a.wash > 0 and ST is None:   # optimize.py opened the washes itself (trestles in its state)
+# Also with the optimizer's structures (2026-12-10, author at km 99.95: "surprised there's no culvert"):
+# it opens only draws over its wash area, so a smaller channel under 9.5 m of fill had nothing. A
+# short timber opening stands in for the culvert (the game has none); spans under its trestles drop.
+if a.wash > 0:
     q5 = np.arange(q[0], q[-1], 5.0)
     X5, Z5 = np.interp(q5, L, x), np.interp(q5, L, z)
     G5 = np.array([T.height(X5[i], Z5[i]) if on_terrain(X5[i], Z5[i], 0) else np.nan for i in range(len(q5))])
@@ -202,6 +212,30 @@ if a.tunnel > 0 and ST is None:
 # Re-space the nodes: every --step m, plus a node at each end of a wash trestle or tunnel
 # (none inside it, none within 15 m of its ends).
 bspans = [] if ST is None else [list(b) for b in opt_b]
+# A trestle spans all the water it crosses (2026-12-10, author at km 117.0: "on a fill in the river").
+# The optimizer opens whole 25 m stations, so an 18 m river 12 m from a station got a trestle starting
+# mid-channel and fill in the water. Each trestle within 30 m of water is stretched over it (the map's
+# river objects, by their widths) plus --water-bank either side.
+if bspans:
+    from scipy.spatial import cKDTree as _KDw
+    _rp, _rw = [], []
+    for _o in M.get('objects', {}).values():
+        if _o.get('builtinId') != 'river': continue
+        _pts = [v_ for k_, v_ in sorted(_o.get('params', {}).get('points', {}).items())]
+        for _p0, _p1 in zip(_pts[:-1], _pts[1:]):
+            _a, _b = np.array(_p0['position'])[[0, 2]], np.array(_p1['position'])[[0, 2]]
+            _n = max(2, int(np.hypot(*(_b - _a)) / 2) + 1); _t = np.linspace(0, 1, _n)[:, None]
+            _rp.append(_a + (_b - _a) * _t); _rw.append(np.full(_n, (_p0.get('width', 5) + _p1.get('width', 5)) / 2))
+    if _rp:
+        _rp = np.vstack(_rp); _rw = np.concatenate(_rw)
+        _dw, _iw = _KDw(_rp).query(np.c_[x, z])
+        wet = _dw <= _rw[_iw] / 2 + a.water_bank
+        n_ext = 0
+        for qa, qb in runs_of(wet, L, 0.5):
+            for sp in bspans:
+                if sp[0] < qb + 30 and sp[1] > qa - 30 and (qa < sp[0] or qb > sp[1]):
+                    sp[0], sp[1] = min(sp[0], qa), max(sp[1], qb); n_ext += 1
+        print(f'{n_ext} trestles stretched over the water they cross')
 spans = [sp for sp in spans if not any(sp[0] < b1 and sp[1] > b0 for b0, b1 in bspans + tspans)]   # washes under a trestle or over a tunnel: no extra span
 if spans or tspans or bspans:
     edges = np.array([v for sp in spans + tspans + bspans for v in sp])
@@ -239,7 +273,7 @@ ok = ok[_keep] if len(ok) == len(_keep) else np.array([a.anywhere or on_terrain(
 _qa, _qb = np.clip(q - d, q[0], q[-1]), np.clip(q + d, q[0], q[-1])
 pitch = -np.degrees(np.arctan((np.interp(_qb, q, E) - np.interp(_qa, q, E)) / np.maximum(_qb - _qa, 1e-6)))
 # Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95).
-ids = [f"N-ml-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}-{int(round(v)):06d}" for v in q]
+ids = [f"N-{TAG}-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}-{int(round(v)):06d}" for v in q]
 bridge = np.zeros(len(q) - 1, bool); wash = np.zeros(len(q) - 1, bool)
 for j in range(len(q) - 1):
     mid = (q[j] + q[j + 1]) / 2
@@ -319,8 +353,15 @@ while j < len(q) - 1:
         while k + 1 <= e_ and all(m <= t for m, t in zip(miss(i, k + 1), a.bridge_tol)): k += 1
         keep[i + 1:k] = False; i = k
     j = e_
+if a.join_start:                          # the first node is the lower segment's last
+    _nd = [(k_, v_['position']) for k_, v_ in gr['nodes'].items()]
+    _dd = [math.hypot(pp[0] - X[0], pp[2] - Z[0]) for _, pp in _nd]
+    if _nd and min(_dd) < 2.0:
+        ids[0] = _nd[int(np.argmin(_dd))][0]; print(f'start joined to {ids[0]} ({min(_dd):.2f} m)')
+    else: print('no node within 2 m of the start to join')
 for j in range(len(q)):
     if not (ok[j] and keep[j]): continue
+    if j == 0 and a.join_start and not ids[0].startswith(f'N-{TAG}-'): continue
     gr['nodes'][ids[j]] = {'position': [round(X[j], 3), round(E[j], 3), round(Z[j], 3)],
                            'rotation': [round(pitch[j], 3), round(yaw[j], 3), 0.0]}
 nb = nt = nseg = 0; kept = np.flatnonzero(keep)
@@ -329,7 +370,7 @@ for i, k in zip(kept[:-1], kept[1:]):
     seg = {'a': ids[i], 'b': ids[k]}
     if bridge[i]: seg['flags'] = 2; nb += 1
     elif tunnel[i]: seg['flags'] = 8; nt += 1
-    gr['segments'][f"S-ml-{hashlib.md5(str(int(round(q[i]))).encode()).hexdigest()[:4]}-{int(round(q[i])):06d}"] = seg
+    gr['segments'][f"S-{TAG}-{hashlib.md5(str(int(round(q[i]))).encode()).hexdigest()[:4]}-{int(round(q[i])):06d}"] = seg
     nseg += 1
 # The game's track curve every ~1 m, for roadbed.py: x, z, rail height, bridge flag.
 rail = []
@@ -338,7 +379,9 @@ for i, k in zip(kept[:-1], kept[1:]):
     C = game_curve(i, k, n=max(4, int(q[k] - q[i]) + 1))
     rail.append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if bridge[i] else 2.0 if tunnel[i] else 0.0)])
 if rail:
-    np.save(os.path.join(a.root, 'lore', 'terrain-survey', 'mainline-rail.npy'), np.vstack(rail).astype(np.float32))
+    _rp = os.path.join(a.root, 'lore', 'terrain-survey', 'mainline-rail.npy' if TAG == 'ml' else f'rail-{TAG}.npy')
+    np.save(_rp, np.vstack(rail).astype(np.float32))
+    if TAG != 'ml': json.dump({'line': os.path.abspath(a.line) if a.line else None}, open(_rp[:-4] + '.json', 'w'))
 M.setdefault('narrowGauge', {})['default'] = '3ft'
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 if ok.any(): d = (E - G)[ok]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')

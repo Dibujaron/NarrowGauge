@@ -65,7 +65,7 @@ def main():
     print(f'{a.inp}: {len(P)} PIs, cost {tot0:,.0f}', flush=True)
 
     R0 = R.copy(); D = np.abs(lay.D); TL0 = lay.BC[1:] - lay.EC[:-1]
-    goal = np.array([max(a.target if R[k] < a.below else R[k], min(LIMIT['rmax'], a.min_arc / max(D[k], 1e-6))) for k in range(len(P))])
+    goal = np.array([max(a.target if R[k] < a.below else R[k], min(float(cost.rmax_of(D[k])), a.min_arc / max(D[k], 1e-6))) for k in range(len(P))])
     todo = {k for k in range(2, len(P) - 2) if not fr[k] and D[k] > math.radians(0.5) and goal[k] > R[k] + 0.5}
     print(f'{len(todo)} curves tight or short of arc', flush=True)
     ex = ProcessPoolExecutor(a.workers, initializer=O._init)
