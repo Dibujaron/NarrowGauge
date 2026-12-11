@@ -2,7 +2,7 @@
 Exterior Colorable|FFFFFF|mgs_wpy-shovelnose|0.35|wpy-shovelnose-albedo
 Interior|2E2B27|mgs_dielectric|0.15
 Underframe|1C1C1C|mgs_dielectric|0.3
-Pilot|1E5A34|mgs_dielectric|0.45
+Pilot|2A5038|mgs_dielectric|0.45
 Grille|2A2A2A|mgs_dielectric|0.3
 Steel|5A5A5A|mgs_metal|0.5
 Lamp|F2EEDC|mgs_dielectric|0.9

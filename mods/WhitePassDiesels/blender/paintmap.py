@@ -58,15 +58,21 @@ SCHEMES = {
 }
 
 
-def rasterize(tris_uv, tris_co, size, rule, geom, pad=6):
-    """Render a control image. tris_uv: (n, 3, 2) in 0..1; tris_co: (n, 3, 3)."""
-    img = np.zeros((size, size), np.int8) - 1
+def rasterize(tris_uv, tris_co, size, rule, geom, pad=6, ss=4):
+    """Render a control image. tris_uv: (n, 3, 2) in 0..1; tris_co: (n, 3, 3).
+
+    Zones are evaluated on an ss x ss grid inside each texel and stored as
+    coverage (R/G/B = fraction of zone 1/2/3, the rest Extra), so bilinear
+    filtering puts a zone edge at its true sub-texel position instead of
+    stepping texel by texel (the shader thresholds with _PaintEdgeSoftness)."""
+    hi = size * ss
+    img = np.zeros((hi, hi), np.int8) - 1
     for uv, co in zip(tris_uv, tris_co):
-        p = uv * size
+        p = uv * hi
         x0, y0 = np.floor(p.min(0)).astype(int)
         x1, y1 = np.ceil(p.max(0)).astype(int)
         x0, y0 = max(x0, 0), max(y0, 0)
-        x1, y1 = min(x1, size - 1), min(y1, size - 1)
+        x1, y1 = min(x1, hi - 1), min(y1, hi - 1)
         if x1 < x0 or y1 < y0:
             continue
         xs, ys = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
@@ -86,7 +92,7 @@ def rasterize(tris_uv, tris_co, size, rule, geom, pad=6):
         cols = (xs[inside] - 0.5).astype(int)
         img[rows, cols] = zone[inside]
     # pad islands outward so mip-mapping and bilinear lookups don't bleed black
-    for _ in range(pad):
+    for _ in range(pad * ss):
         empty = img < 0
         if not empty.any():
             break
@@ -96,4 +102,9 @@ def rasterize(tris_uv, tris_co, size, rule, geom, pad=6):
             fill = empty & (sh >= 0) & (img < 0)
             img[fill] = sh[fill]
     img[img < 0] = 0
-    return ZONE_RGBA[img]      # row 0 is v = 0 (Blender image pixel order)
+    out = np.zeros((size, size, 4), np.uint8)
+    out[..., 3] = 255
+    for k in (1, 2, 3):
+        cov = (img == k).reshape(size, ss, size, ss).mean(axis=(1, 3))
+        out[..., k - 1] = np.round(cov * 255).astype(np.uint8)
+    return out      # row 0 is v = 0 (Blender image pixel order)

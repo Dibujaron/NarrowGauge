@@ -1,7 +1,8 @@
 """Small utility textures for the car materials (white albedo, flat normal, mask maps).
 
-The car shader reads _MetallicGlossMap as a mask: R metallic, G ambient occlusion,
-A smoothness (times _Smoothness). G must be white or the part gets no ambient light."""
+The car shader reads _MetallicGlossMap as a mask: R metallic, G ambient occlusion
+(1 = fully lit), A smoothness (times _Smoothness). Tested in game: G = 0 leaves the
+shaded side black (second and fourth tests), so the plain masks carry G = 255."""
 import os, sys
 from PIL import Image
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pack", "Textures")

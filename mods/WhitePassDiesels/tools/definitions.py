@@ -38,13 +38,22 @@ def renderer_group(style_class, material, name):
     return comp("RendererGroup", name, styleClass=style_class, material={"materialName": material}, colorGamma=1.0)
 
 
-# Default scheme: green over yellow with a black pinstripe and green roof
+# Default scheme (first in SCHEMES): green over yellow with nose wings, a black
+# pinstripe and green roof
 # (the White Pass arrangement, without its herald or lettering).
-GREEN, YELLOW, BLACK, UNDER = "1E5A34", "E2AC22", "141414", "1C1C1C"
+# Colours from the game's own diesel palette (F7 styles), so they sit right next to them.
+GREEN, YELLOW, BLACK, UNDER = "2A5038", "E6BA23", "141414", "1C1C1C"
+# Paint-map zones take their finish from the style string: a plain hex is smoothness 0
+# (dead matte, flat "cartoon" shading in game). Semi-gloss enamel, a little worn.
+PAINT_SMOOTHNESS = 0.45
+
+
+def paint(hex_colour):
+    return f"smooth(#{hex_colour}, {PAINT_SMOOTHNESS})"
 SCHEMES = [
     # id suffix, name, image, (Extra, Primary, Secondary, Tertiary)
+    ("wings", "Two-Tone with Nose Wings", "wings", (GREEN, YELLOW, GREEN, BLACK)),   # default (user's pick)
     ("twotone", "Two-Tone", "twotone", (GREEN, YELLOW, GREEN, BLACK)),
-    ("wings", "Two-Tone with Nose Wings", "wings", (GREEN, YELLOW, GREEN, BLACK)),
     ("stripe", "Belt Stripe", "stripe", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
     ("solid", "Solid", "solid", (UNDER, "2B4B6F", UNDER, UNDER)),
 ]
@@ -52,12 +61,12 @@ SCHEMES = [
 
 def body_style(image, colours):
     base, c1, c2, c3 = colours
-    return {"color": base, "color1": c1, "color2": c2, "color3": c3,
+    return {"color": paint(base), "color1": paint(c1), "color2": paint(c2), "color3": paint(c3),
             "image": f"./wpy-shovelnose-paintmap-{image}"}
 
 
 def locomotive(ident, name, description, truck):
-    _, _, _, default = SCHEMES[0]
+    _, _, default_image, default = SCHEMES[0]
     components = {
         "body": renderer_group("body", "Exterior Colorable", "Body"),
         "paint-apply": comp("Script", "Paint Apply", scriptAsset="rr/PaintMapRendererGroup", scriptInline="",
@@ -118,7 +127,7 @@ def locomotive(ident, name, description, truck):
             "maxVoltage": 600.0,
             "motorContinuousAmps": 600.0,
             "styles": {
-                "Renderer.body": body_style("twotone", default),
+                "Renderer.body": body_style(default_image, default),
                 "Renderer.underframe": {"color": UNDER, "customize-color": "Underframe"},
                 "Renderer.pilot": {"color": GREEN, "customize-color": "Plow / Pilot"},
                 "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
@@ -171,8 +180,9 @@ def car_style(loco_id, suffix, name, image, colours):
 
 def main():
     sg = "dibujaron/wpy-shovelnose"
-    objects = [locomotive(sg, "GE Shovelnose",
-                          "GE 84-ton C-C road switcher of the White Pass type, Alco 251 engine, 800 hp. "
+    objects = [locomotive(sg, 'GE 84-Ton C-C "Shovelnose"',
+                          "GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, "
+                          "Alco 6-251 engine, 800 hp. "
                           "Standard-gauge version on EMD Flexicoil trucks.",
                           "rr/truck.emd.flexcoil")]
     for suffix, name, image, colours in SCHEMES:

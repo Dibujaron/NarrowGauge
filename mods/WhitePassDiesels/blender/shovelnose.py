@@ -56,16 +56,17 @@ TRUCK_R = AXLES_R[1]
 # to the cab, then the nose as a height field seen from the front, y(x, z).
 # In side view the nose is one straight raked line from the roof corner to
 # the plow's toe (the "shovel"; GE diagram, measured at 185 px/m: 0.242 m
-# back per metre up, toe 0.15 m above rail). In plan its face is nearly
-# flat with big rounded corners, on which the outer windshields sit.
+# back per metre up, toe 0.15 m above rail). In plan the face is one smooth
+# curve from side to side (a quarter-superellipse each way, tangent to the
+# body sides; no flat centre, no separate corners), carrying the windshields.
 # Openings (windows) are cut later, through a 5 cm thick shell.
 Y_FRONT = HALF - 0.47       # nose face at the underside of the sill (diagram)
 Y_REAR = -HALF + 0.42       # flat rear end sheet
 RAKE_K = 0.242              # nose face: metres back per metre up
 R_ROOF = 0.55               # roof-to-side radius
-R_PLAN = 0.70               # nose corners in plan (diagram, photos of 95, 98)
+PLAN_DEPTH = 0.75          # how far the face pulls back from centre to the body sides
+PLAN_N = 2.0               # plan curve exponent: 2 = ellipse, lower = pointier centre
 R_TOP = 0.20                # nose into the roof
-CROWN = 0.03                # how far the face's centre stands ahead of its corners
 PNORM = 4.0                 # blend of plan and roof roll-off at the upper corners
 R_REAR_TOP = 0.22
 R_REAR_PLAN = 0.12
@@ -138,10 +139,21 @@ def perimeter(hw=HW, top=H_ROOF, r=R_ROOF):
 
 def nose_y(x, z):
     """y of the nose surface at (x, z), for any point of the full section."""
-    ds = HW - abs(x)
     dt = top_at(x, HW, H_ROOF, R_ROOF) - z
-    a = (roll(ds, R_PLAN) ** PNORM + roll(dt, R_TOP) ** PNORM) ** (1 / PNORM)
-    return profile_y(z) - a - CROWN * (x / HW) ** 2
+    a = (plan_back(x) ** PNORM + roll(dt, R_TOP) ** PNORM) ** (1 / PNORM)
+    return profile_y(z) - a
+
+
+def plan_back(x):
+    """How far the nose face stands back of its centre at x, in plan: one curve."""
+    t = min(abs(x) / HW, 1.0)
+    return PLAN_DEPTH * (1.0 - (1.0 - t ** PLAN_N) ** (1.0 / PLAN_N))
+
+
+def plan_angle(x):
+    """Angle of the plan curve at x off the transverse, radians (numeric slope)."""
+    h = 1e-4
+    return math.atan((plan_back(abs(x) + h) - plan_back(abs(x) - h)) / (2 * h))
 
 
 Y_CAB = min(nose_y(x, z) for x, z in perimeter()) - 0.02   # last plain ring
@@ -367,11 +379,11 @@ def openings():
         side.append((4.255, 2.81, 0.35, 0.60))   # door window
         for yc, zc, w, h in side:
             out.append(((s * HW, yc, zc), Y, Z, n, w, h, "side"))
-    # windshields: a flat centre pane and two on the plan corners (photos of 95, 98)
+    # windshields: a centre pane and two on the curve, each square to it (photos of 95, 98)
     zc = 2.95
     out.append(((0.0, nose_y(0.0, zc), zc), X, Z, Y, 0.78, 0.66, "front"))
     for s in (-1, 1):
-        th = math.radians(38)
+        th = plan_angle(1.12)
         d = Vector((s * math.sin(th), math.cos(th), 0))
         u = Vector((math.cos(th), -s * math.sin(th), 0)) * s
         xc = s * 1.12
@@ -844,6 +856,8 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
     img = bake(ao, "Non-Color")
     px = np.array(img.pixels[:], np.float32).reshape(size, size, 4)
     mask = np.zeros_like(px)
+    # G is the car shader's AO factor (1 = fully lit). Tested in game: G near 0 turns the
+    # shaded side black (second and fourth tests); G = AO lights it properly (third test).
     mask[..., 1] = px[..., 0]
     mask[..., 3] = 1.0
     out = bpy.data.images.new("mask", size, size, alpha=True)
