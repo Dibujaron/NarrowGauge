@@ -867,7 +867,7 @@ def under_equipment(m):
         m.cyl("under", (s * (hx + 0.04), 0.45, zt - 0.06), "x", 0.055, 0.08, seg=16)   # filler neck
         m.cyl("steel", (s * (hx + 0.085), 0.45, zt - 0.06), "x", 0.065, 0.02, seg=16)  # cap
         m.box("under", s * hx - 0.01, s * (hx + 0.03), -0.45, -0.25, zb + 0.20, zb + 0.42)   # sight gauge
-        m.box("lamp", s * (hx + 0.03) - 0.004, s * (hx + 0.03) + 0.004, -0.40, -0.30, zb + 0.24, zb + 0.38)
+        m.box("glass", s * (hx + 0.03) - 0.004, s * (hx + 0.03) + 0.004, -0.40, -0.30, zb + 0.24, zb + 0.38)
         reservoir(m, s * 1.07, y0, y1, 0.885, 0.135)
         # pipes along the sill: brake pipe and main reservoir, on hangers
         for k, (dx, r) in enumerate(((0.12, 0.022), (0.20, 0.018))):
