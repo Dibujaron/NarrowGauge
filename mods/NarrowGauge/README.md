@@ -16,10 +16,10 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 
 ## In the map editor
 
-- **Track panel** (nothing selected): **Map Gauge** sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
-- **Segment inspector**: **Gauge** sets the selected segments. It reads "Gauge (map)" while they follow the map default. Choosing the map default clears the override.
+- **Track panel** (nothing selected): **Map Gauge** (a dropdown) sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
+- **Segment inspector**: the **Gauge** dropdown sets the selected segments. Choosing the map default clears the override.
 - **Node inspector**: shows a warning when the node is a gauge break.
-- **Ballast**: the Track panel's **Narrow Gauge Ballast** sets the map's level for narrow-gauge track, and the segment inspector's **Ballast** sets selected segments ("Ballast (map)" while they follow the map). Choosing what a segment would get anyway clears its override. New track keeps the ballast of the track it joins, and subdivided or dissolved track keeps its own. Undoable.
+- **Ballast**: the Track panel's **Narrow Gauge Ballast** sets the map's level for narrow-gauge track, and the segment inspector's **Ballast** sets selected segments. Choosing what a segment would get anyway clears its override. New track keeps the ballast of the track it joins, and subdivided or dissolved track keeps its own. Undoable.
 - **New track takes the gauge of the track it joins.** That covers Create Segment and Extrude. Subdivide keeps the segment's gauge on both halves. Dissolve gives the merged segment the gauge of the first segment, the same way it takes that segment's other settings.
 
 Every gauge edit can be undone and is saved with the map.
