@@ -769,36 +769,44 @@ def _ring_y(r, y, xc, zc, seg=32):
             for k in range(seg)]
 
 
-def headlight(m, front, r=0.17):
-    """F7-style headlight facing +y, its face at `front`: a body-colour housing
+REAR_LAMP_Y = Y_REAR - 0.17          # rear lamp face (tools/definitions.py rear Headlight)
+
+
+def headlight(m, front, r=0.17, aim=1, housing=0.50):
+    """F7-style headlight facing +y (aim=-1: facing -y), its face at `front`: a body-colour housing
     with a rolled lip, a slim chrome bezel, a conical chrome reflector, the bulb,
     a clear lens. Housing and reflector are each one closed solid, so their
     normals come out right from every side (an open tube vanished from behind)."""
     x, yf, z = front
+
+    def ring(rr, yy):
+        """A ring at depth yf - yy along the aim (yy measured back from the face)."""
+        return _ring_y(rr, yf - aim * (yf - yy), x, z)
     depth, ra = 0.15, 0.035
     ri = r - 0.012                                  # reflector mouth / bezel inside
     # housing: revolved closed profile (radius, y), from the back centre round the
     # outside, over the lip, in to the bezel, back down the reflector's outside
-    prof = [(0.001, yf - 0.50), (r * 0.86, yf - 0.50), (r, yf - 0.08), (r + 0.010, yf - 0.035),
+    prof = [(0.001, yf - housing), (r * 0.86, yf - housing), (r, yf - 0.08), (r + 0.010, yf - 0.035),
             (r + 0.006, yf - 0.012), (r - 0.002, yf - 0.012),
             (ri + 0.010, yf - 0.03), (ra + 0.012, yf - 0.03 - depth), (0.001, yf - 0.03 - depth)]
-    rings = [_ring_y(rr, yy, x, z) for rr, yy in prof]
+    rings = [ring(rr, yy) for rr, yy in prof]
     m.loft("body", rings)
     m.faces("body", [rings[0][::-1], rings[-1]])
     # slim chrome bezel ring just inside the lip
     bz = [(r - 0.002, yf - 0.014), (r - 0.004, yf - 0.002), (ri + 0.002, yf - 0.002), (ri, yf - 0.02)]
-    bzr = [_ring_y(rr, yy, x, z) for rr, yy in bz]
+    bzr = [ring(rr, yy) for rr, yy in bz]
     m.loft("chrome", bzr + [bzr[0]])
     # reflector: a 5 mm shell cone from the bezel's inner edge back to the bulb
-    inner = [_ring_y(ri, yf - 0.02, x, z), _ring_y(ri * 0.62, yf - 0.02 - depth * 0.45, x, z),
-             _ring_y(ra, yf - 0.02 - depth, x, z)]
-    outer = [_ring_y(ra + 0.005, yf - 0.025 - depth, x, z), _ring_y(ri * 0.62 + 0.005, yf - 0.025 - depth * 0.45, x, z),
-             _ring_y(ri + 0.005, yf - 0.025, x, z)]
+    inner = [ring(ri, yf - 0.02), ring(ri * 0.62, yf - 0.02 - depth * 0.45),
+             ring(ra, yf - 0.02 - depth)]
+    outer = [ring(ra + 0.005, yf - 0.025 - depth), ring(ri * 0.62 + 0.005, yf - 0.025 - depth * 0.45),
+             ring(ri + 0.005, yf - 0.025)]
     m.loft("chrome", inner + outer + [inner[0]])
     # bulb and its socket at the apex
-    m.cyl("lamp", (x, yf - 0.02 - depth + 0.03, z), "y", ra * 0.9, 0.06, seg=16)
+    m.cyl("lamp", (x, yf - aim * (0.02 + depth - 0.03), z), "y", ra * 0.9, 0.06, seg=16)
     # clear lens just inside the bezel
-    m.faces("glass", [_ring_y(ri + 0.002, yf - 0.012, x, z)[::-1]])   # faces forward (+y)
+    lens = ring(ri + 0.002, yf - 0.012)
+    m.faces("glass", [lens[::-1] if aim > 0 else lens])         # faces out, along the aim
 
 
 def mirrors(m):
@@ -824,9 +832,8 @@ def underframe(m):
     # couplers are the game's own (drawn at the knuckles): no shank of ours, it stuck
     # out square in front of the knuckle. Rear: end sill.
     m.box("under", -HW + 0.05, HW - 0.05, -HALF + 0.30, Y_REAR, 0.55, Z_SILL_BOT)
-    # rear headlight: round lens in a short visor on the end sheet
-    m.cyl("body", (0.0, Y_REAR - 0.05, 3.45), "y", 0.16, 0.10, seg=28)
-    m.cyl("lamp", (0.0, Y_REAR - 0.105, 3.45), "y", 0.12, 0.02, seg=28)
+    # rear headlight: the same F7-style lamp, smaller, on a short housing off the end sheet
+    headlight(m, (0.0, REAR_LAMP_Y, 3.45), r=0.14, aim=-1, housing=0.24)
 
 
 def reservoir(m, x, y0, y1, z, r):

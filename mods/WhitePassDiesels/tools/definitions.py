@@ -144,7 +144,7 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
                                                                   "defaultEnabled": k == "short"})
            for k in STACKS},
         "front-headlight": comp("Headlight", "Front Headlight", tf(HEADLIGHT), forward=True, lighting="ShadowCasting"),
-        "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.65), FRONT, (0.8, 0.8, 0.8)),
+        "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.72), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
         "horn": comp("Horn", "Horn", tf((0.0, H_ROOF + 0.12, 3.9)), defaultHornIdentifier="rr/horn-nathan-m3"),
         # no Bell: its builder needs an Animator on the model (NRE without one)
