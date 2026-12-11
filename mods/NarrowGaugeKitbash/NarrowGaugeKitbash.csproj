@@ -18,10 +18,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Compile against an old Harmony 2.x, not the game's 2.3.6: other mods ship their own 0Harmony and the first
+         one loaded is what every mod gets, so our reference must accept any 2.x from this version up. Not shipped. -->
+    <PackageReference Include="Lib.Harmony" Version="2.0.4" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="0Harmony"><HintPath>$(RrManagedDir)\0Harmony.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Core"><HintPath>$(RrManagedDir)\Core.dll</HintPath><Private>False</Private></Reference>
