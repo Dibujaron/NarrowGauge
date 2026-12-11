@@ -75,6 +75,7 @@ if __name__ == '__main__':
     a = ap.parse_args()
     total = np.zeros(256, int)
     for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
+        if not os.path.exists(os.path.join(a.terrain_dir, os.path.basename(p))): continue   # trimmed (trim.json)
         src = open(p, 'rb').read()
         try: off, w, h = find_rbio(src)
         except ValueError: print('no land cover (RBIO) in', os.path.basename(p), '- skipped (fetch it again)'); continue

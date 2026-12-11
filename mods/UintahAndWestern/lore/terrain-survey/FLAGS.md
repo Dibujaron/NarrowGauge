@@ -126,7 +126,7 @@ tiles are there), rebuild, re-carve.
 ops.areas. tools/places_to_map.py writes 53 spawns (towns and a milepost every 10 km per line: /tp
 vernal, /tp main-70, /tp river-30) and the towns as areas.
 
-**RESUME (stopped 2026-12-10 22:35 for the night).** Valley re-run (floodplain by rail height, multi-dir
+**DONE 2026-12-11** (re-run finished; rv/vs/mh written, vu/mu re-joined; re-trimmed on n3t + branches, 50 tiles back, 22 dropped; terrain rebuilt (desertify now skips trimmed tiles); full carve; spawns refreshed). Was: **RESUME (stopped 2026-12-10 22:35 for the night).** Valley re-run (floodplain by rail height, multi-dir
 creeks, ends_ok, all-NaN draw guard):
 - mtnhome-lo: DONE (branches/mtnhome-lo.json, 42.80 km, cost 1.61 M; 5 trestles).
 - river: seed done (river-seed.json, -route.json, 22:20); optimizer was stopped early, river.json is partial.
@@ -136,7 +136,7 @@ Resume, from lore/terrain-survey:
   `SEEDED="river" sh branches/run-branches.sh river vernal-lo > branches/run.log 2>&1`
 Then:
 1. Check the River branch follows the Duchesne, the new creek crossings have trestles, and ends_ok holds.
-2. Ask the yard session for a slot and the author to close the map.
+2. Ask the author to close the map (the yard session is gone; this session owns the yards too).
 3. Write rv/vs/mh with mainline_to_map --line branches/<k>.json --tag <t> (upper vu/mu with --join-start
    if their join nodes changed).
 4. Re-trim (tools/trim_tiles.py with the final lines + rail-yd), restore the needed tiles from
