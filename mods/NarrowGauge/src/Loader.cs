@@ -30,6 +30,8 @@ namespace NarrowGauge
                     }
                 }
                 HomeFleetInspector.Register();
+                // Definitions may have loaded before this DLL: read their gauge tags on first use.
+                CarGauges.MarkDirty(Model.Database.AssetPackManager.Shared);
                 Log("Loaded");
             }
             catch (Exception ex)

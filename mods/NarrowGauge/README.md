@@ -6,7 +6,7 @@ A map has a **default gauge**, and any segment can **override** it. Track is dra
 
 The mod doesn't touch saves or multiplayer. Gauge is map data, and every client loads the same map.
 
-**Cars run on one gauge.** A car on track of another gauge derails as soon as it moves, and the car placer refuses to put it there. Cars are standard gauge unless a mod registers them as something else (see below).
+**Cars run on one gauge.** A car on track of another gauge derails as soon as it moves, and the car placer refuses to put it there. Cars are standard gauge unless a mod tags or registers them as something else (see below).
 
 **Industries order cars of their own track's gauge.** An industry on 3 ft track orders only 3 ft cars, and one on standard track only standard cars. If no car of the right gauge exists for an order's car type, the order fails with the game's "Could not order cars" message, naming the gauge. Waybills and the auto-destination picker also leave out industries on track of another gauge.
 
@@ -47,6 +47,23 @@ A top-level `narrowGauge` section:
 
 ## For other mods
 
+### Narrow-gauge cars without a DLL
+
+A data-only equipment mod marks a narrow-gauge car with a tag in its definition's metadata:
+
+```json
+"metadata": { "name": "...", "tags": ["gauge:3ft"] },
+"definition": { "kind": "DieselLocomotive", "visibleInPlacer": false, ... }
+```
+
+The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `gauge:2ft`, `gauge:0.914`). Untagged cars are standard gauge. If a DLL also registers the car with `SetCarGauge`, the DLL wins.
+
+**Shipping both gauges.** Ship two definitions, a standard-gauge one and a tagged narrow one, which can share the body model. Give the narrow one `"visibleInPlacer": false`. This mod shows every tagged narrow car in the placer and the equipment window, so players with Narrow Gauge get both versions. Players without it only see the standard one, and your mod needs no dependency on this one. A tagged car can't stay hidden while this mod is loaded. Tenders are never listed in the placer anyway.
+
+Tags are read the first time anything lists car definitions after packs load or change, so Relay data scripts that add definitions are covered too.
+
+### The DLL API
+
 Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dependencies in your `Info.json`. The API is the public static class `NarrowGauge.TrackGauge`:
 
 | Member | What it gives |
@@ -56,7 +73,7 @@ Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dep
 | `MapDefault`, `Standard`, `AnyNonStandard` | The map default, standard gauge (1.435), and whether any track is other than standard. |
 | `BreakAt(TrackNode)` | The gauges meeting at a node, if they differ; empty otherwise. |
 | `Same`, `Label`, `TryParse` | Compare, display and parse gauges. |
-| `SetCarGauge(definitionId, gauge)` | Registers the gauge a car definition runs on. Call it when your mod loads. Unregistered cars are standard. |
+| `SetCarGauge(definitionId, gauge)` | Registers the gauge a car definition runs on. Call it when your mod loads. Unregistered and untagged cars are standard. |
 | `OfCar(Car)`, `OfCarDefinition(id)` | The gauge a car runs on. |
 | `Changed` | Event raised after a map load or a gauge edit in the editor. |
 
