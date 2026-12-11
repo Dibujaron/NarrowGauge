@@ -55,6 +55,8 @@ def paint(hex_colour):
 SCHEMES = [
     # id suffix, name, image, (Extra, Primary, Secondary, Tertiary)
     ("wings", "Two-Tone with Nose Wings", "wings", (GREEN, YELLOW, GREEN, BLACK)),   # default (user's pick)
+    # belt stripe with the nose chevron, shipped as the Uintah & Western (cross-promotion for the map)
+    ("uw", "Uintah & Western", "stripewings", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
     ("twotone", "Two-Tone", "twotone", (GREEN, YELLOW, GREEN, BLACK)),
     ("stripe", "Belt Stripe", "stripe", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
     ("solid", "Solid", "solid", (UNDER, "2B4B6F", UNDER, UNDER)),
@@ -62,7 +64,14 @@ SCHEMES = [
 
 
 # lettering per scheme: the stripe scheme letters in its cream (red on red was unreadable)
-LETTERING = {"stripe": "E2C27A", "solid": "E2C27A"}
+LETTERING = {"stripe": "E2C27A", "solid": "E2C27A", "uw": "E2C27A"}
+
+
+def scheme_trim(suffix, colours):
+    """Pilot, handrail and lettering colours that go with a scheme."""
+    base, c1, c2, c3 = colours
+    return {"pilot": c2 if suffix in ("twotone", "wings") else base,
+            "handrails": paint(c1), "lettering": LETTERING.get(suffix, c1)}
 
 
 def body_style(image, colours):
@@ -97,7 +106,8 @@ func onModelUnload(car) {
 
 
 def locomotive(ident, name, description, truck, tags=(), visible=True):
-    _, _, default_image, default = SCHEMES[0]
+    default_suffix, _, default_image, default = SCHEMES[0]
+    trim = scheme_trim(default_suffix, default)
     components = {
         "body": renderer_group("body", "Exterior Colorable", "Body"),
         "paint-apply": comp("Script", "Paint Apply", scriptAsset="rr/PaintMapRendererGroup", scriptInline="",
@@ -172,13 +182,13 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
             "styles": {
                 "Renderer.body": body_style(default_image, default),
                 "Renderer.underframe": {"color": UNDER, "customize-color": "Underframe"},
-                "Renderer.pilot": {"color": GREEN, "customize-color": "Plow / Pilot"},
+                "Renderer.pilot": {"color": trim["pilot"], "customize-color": "Plow / Pilot"},
                 "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
                 "Renderer.exhausts": {"color": "4E3426", "customize-color": "Stack"},
                 "Renderer.grilles": {"color": "2A2A2A", "customize-color": "Grilles"},
-                "Renderer.handrails": {"color": paint(YELLOW), "customize-color": "Handrails"},
-                "Decal.railroadName": {"color": YELLOW, "customize-color": "Lettering", "customize-text": "Railroad Name"},
-                "Decal.roadNumber": {"color": YELLOW, "customize-color": "Numbers"},
+                "Renderer.handrails": {"color": trim["handrails"], "customize-color": "Handrails"},
+                "Decal.railroadName": {"color": trim["lettering"], "customize-color": "Lettering", "customize-text": "Railroad Name"},
+                "Decal.roadNumber": {"color": trim["lettering"], "customize-color": "Numbers"},
             },
             "defaultProperties": {"customize.front": "plow", "customize.stack": "short",
                                   "customize.weathering": "clean"},
@@ -213,12 +223,12 @@ def car_style(loco_ids, suffix, name, image, colours):
             "carIdentifiers": list(loco_ids),
             "styles": {
                 "Renderer.body": body_style(image, colours),
-                "Renderer.pilot": {"color": c2 if suffix in ("twotone", "wings") else base},
-                "Renderer.handrails": {"color": paint(c1)},
+                "Renderer.pilot": {"color": scheme_trim(suffix, colours)["pilot"]},
+                "Renderer.handrails": {"color": scheme_trim(suffix, colours)["handrails"]},
                 "Renderer.underframe": {"color": UNDER},
                 "Renderer.truck": {"color": UNDER},
-                "Decal.railroadName": {"color": LETTERING.get(suffix, c1)},
-                "Decal.roadNumber": {"color": LETTERING.get(suffix, c1)},
+                "Decal.railroadName": {"color": scheme_trim(suffix, colours)["lettering"]},
+                "Decal.roadNumber": {"color": scheme_trim(suffix, colours)["lettering"]},
             },
         },
     }

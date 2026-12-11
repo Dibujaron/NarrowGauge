@@ -2268,6 +2268,50 @@
       }
     },
     {
+      "identifier": "dibujaron/wpy-shovelnose-uw",
+      "metadata": {
+        "name": "Uintah & Western",
+        "description": "",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Uintah & Western",
+        "carIdentifiers": [
+          "dibujaron/wpy-shovelnose",
+          "dibujaron/wpy-shovelnose-3ft"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "smooth(#3A3A3A, 0.7)",
+            "color1": "smooth(#8C2A1E, 0.7)",
+            "color2": "smooth(#3A3A3A, 0.7)",
+            "color3": "smooth(#E2C27A, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-stripewings"
+          },
+          "Renderer.pilot": {
+            "color": "3A3A3A"
+          },
+          "Renderer.handrails": {
+            "color": "smooth(#8C2A1E, 0.7)"
+          },
+          "Renderer.underframe": {
+            "color": "1C1C1C"
+          },
+          "Renderer.truck": {
+            "color": "1C1C1C"
+          },
+          "Decal.railroadName": {
+            "color": "E2C27A"
+          },
+          "Decal.roadNumber": {
+            "color": "E2C27A"
+          }
+        }
+      }
+    },
+    {
       "identifier": "dibujaron/wpy-shovelnose-twotone",
       "metadata": {
         "name": "Two-Tone",

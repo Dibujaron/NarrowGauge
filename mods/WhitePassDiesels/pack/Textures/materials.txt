@@ -5,6 +5,7 @@ Underframe|1C1C1C|mgs_dielectric|0.3
 Pilot|3A6B3A|mgs_dielectric|0.9
 Grille|2A2A2A|mgs_dielectric|0.3
 Steel|5A5A5A|mgs_metal|0.5
+Chrome|D8D8D8|mgs_metal|0.95
 Lamp|F2EEDC|mgs_dielectric|0.9
 Exhausts|1C1C1C|mgs_dielectric|0.2
 Glass|SHARED:Window/Railroader Window Glass (Shared)||

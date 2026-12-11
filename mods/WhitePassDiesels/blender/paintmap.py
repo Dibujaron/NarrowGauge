@@ -37,13 +37,26 @@ def scheme_solid(x, y, z, g):
     return np.full(x.shape, 1)
 
 
-def scheme_wings(x, y, z, g):
-    """Two-tone, with the upper colour sweeping down the nose in a chevron:
-    the band drops toward the front and meets in a point under the headlight."""
-    front = g["front"]
-    d = np.clip((y - (front - 1.6)) / 1.6, 0, 1)          # 0 behind the cab, 1 at the nose
+def wing_band(x, y, g):
+    """Belt height with the nose chevron: the line drops toward the front and
+    meets in a point under the headlight."""
+    d = np.clip((y - (g["front"] - 1.6)) / 1.6, 0, 1)     # 0 behind the cab, 1 at the nose
     drop = 0.55 * d * d * (1.0 - 0.5 * np.clip(np.abs(x) / 1.2, 0, 1))
-    band = g["band"] - drop
+    return g["band"] - drop
+
+
+def scheme_stripe_wings(x, y, z, g):
+    """Belt stripe that sweeps down the nose in the same chevron as the wings
+    scheme (Uintah & Western)."""
+    zone = np.full(x.shape, 1)
+    zone = np.where(np.abs(z - wing_band(x, y, g)) < 0.16, 3, zone)
+    zone = np.where(z > g["roof"] - 0.28, 0, zone)
+    return zone
+
+
+def scheme_wings(x, y, z, g):
+    """Two-tone, with the upper colour sweeping down the nose in a chevron."""
+    band = wing_band(x, y, g)
     zone = np.where(z > band, 1, 2)
     zone = np.where(np.abs(z - band) < 0.035, 3, zone)
     zone = np.where(z > g["roof"] - 0.28, 0, zone)
@@ -55,6 +68,7 @@ SCHEMES = {
     "stripe": scheme_stripe,
     "solid": scheme_solid,
     "wings": scheme_wings,
+    "stripewings": scheme_stripe_wings,
 }
 
 

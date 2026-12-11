@@ -73,7 +73,7 @@ R_REAR_PLAN = 0.12
 Z_BAND = 2.32               # yellow over green
 SHELL = 0.05                # carbody sheet thickness as modelled (window reveals)
 TOE_Z, TOE_SCOOP = 0.15, 0.15   # plow foot: height, and how far it scoops ahead of the line
-PLOW_RECESS = 0.08              # how far the plow face is hollowed back between band and foot
+PLOW_RECESS = 0.17              # how far the plow face is hollowed back between band and foot
 PLOW_BAND = 0.18                # depth of the riveted band at the top of the plow (fraction of its height)
 PLOW_WINGS = 1.0                # how far the plow wraps back along the body sides
 
@@ -85,7 +85,7 @@ def plow_offset(s, scoop, recess):
     if s <= PLOW_BAND:
         return 0.0
     t = (s - PLOW_BAND) / (1 - PLOW_BAND)
-    return scoop * t ** 3 - recess * 6.75 * t * (1 - t) ** 2
+    return scoop * t ** 4 - recess * 6.75 * t * (1 - t) ** 2
 
 # hull sampling: columns across (dense at the sides), rows up the side at
 # fixed heights to Z_FIX, then up to the roof line (dense at the roof)
@@ -294,6 +294,7 @@ def make_materials():
         "handrail": mat("handrail", (0.80, 0.55, 0.06), 0.45),
         "step": mat("step", (0.03, 0.22, 0.08), 0.45),
         "marker": mat("marker", (0.6, 0.05, 0.03), 0.2),
+        "chrome": mat("chrome", (0.85, 0.85, 0.85), 0.05, 1.0),
         "hose": mat("hose", (0.02, 0.02, 0.02), 0.6),
     }
     g = mats["glass"].node_tree.nodes["Principled BSDF"]
@@ -651,10 +652,43 @@ def nose_plate(m, mat, c, u, v, d, a0, a1, b0, b1, out, nu=4, nv=4):
                       for (i, j), (k, l) in zip(edge, edge[1:])])
 
 
+def window_trim(m):
+    """Window surrounds, after the close photo of 99's cab: each windshield sits
+    in a broad flat raised frame (~7 cm) whose top edge stands further out, the
+    eyebrow; the cab side and door windows have only a thin rim."""
+    for c, u, v, d, w, h, kind in openings():
+        if kind == "louvre":
+            continue
+        c, u, v, d = Vector(c), Vector(u), Vector(v), Vector(d)
+        front = kind.startswith("front")
+        lip, rise, brow = (0.07, 0.010, 0.016) if front else (0.025, 0.007, 0.0)
+
+        def at(a, b, out):
+            a, b = pane_warp(a, b, w, h, kind)
+            p = c + a * u + b * v if kind == "side" else nose_point(c, d, a, b, u, v)
+            return p + d * out
+
+        def lift(b):
+            """Frame height at b: the eyebrow rises over the top edge."""
+            t = min(max((b - h / 4) / (h / 4 + lip), 0.0), 1.0)
+            return rise + brow * t * t * (3 - 2 * t)
+        rin = rounded_rect(w, h, 0.06, n=6)
+        rout = rounded_rect(w + 2 * lip, h + 2 * lip, 0.06 + lip, n=6)
+        bevel = 0.012                                  # the frame's outer edge rolls down
+        rmid = rounded_rect(w + 2 * (lip - bevel), h + 2 * (lip - bevel), 0.06 + lip - bevel, n=6)
+        rings = [[at(a, b, -0.006) for a, b in rin],
+                 [at(a, b, lift(b)) for a, b in rin],
+                 [at(a, b, lift(b)) for a, b in rmid],
+                 [at(a, b, lift(b) * 0.35) for a, b in rout],
+                 [at(a, b, -0.006) for a, b in rout]]
+        m.loft("body", rings + [rings[0]])
+
+
 def nose_details(m):
     """The front of the nose (photos of 90, 95): wipers on each windshield, the
     box above the herald, two small doors below the outer windshields, the
     corner marker lights in square housings, footholds on the sill ledge."""
+    window_trim(m)
     # wipers: parked, pivot at the bottom of each pane, arm and blade up to the left
     for c, u, v, d, w, h, kind in openings():
         if not kind.startswith("front"):
@@ -711,18 +745,51 @@ def details(m):
             m.box("body", xa, xb, y0, y1, z0, z1)
     # headlight box on the roof roll-over above the windshields
     yh = nose_y(0.0, H_ROOF)
-    # a round housing on a low plinth, its lens a disc matching the game's round
-    # Headlight (a square lens showed as a square inside the game's round lamp)
+    # a round housing on a low plinth, after the F7's: a chrome bezel, a deep
+    # conical chrome reflector with the bulb at its apex, and a clear lens
+    # (the game's Headlight is round, so the lamp is round too)
     zl = H_ROOF + 0.06
     m.box("body", -0.16, 0.16, yh - 0.20, yh + 0.22, H_ROOF - 0.14, zl)
-    m.cyl("body", (0.0, yh + 0.05, zl), "y", 0.17, 0.50, seg=28)
-    m.cyl("body", (0.0, yh + 0.31, zl), "y", 0.185, 0.03, seg=28)          # bezel
-    m.cyl("lamp", (0.0, yh + 0.325, zl), "y", 0.135, 0.02, seg=28)          # lens
+    headlight(m, (0.0, yh + 0.30, zl))
     # the stack is a separate option (stack_short / stack_tall)
     # long low roof hatch over the engine
     m.box("body", -0.85, 0.85, -2.0, 3.25, H_ROOF - 0.1, H_ROOF + 0.06)
     # horns on the cab roof
     m.box("steel", -0.3, 0.3, 3.85, 3.95, H_ROOF - 0.05, H_ROOF + 0.12)
+
+
+def _ring_y(r, y, xc, zc, seg=32):
+    """Circle of radius r in the plane y = const, centred on (xc, zc)."""
+    return [(xc + r * math.cos(2 * math.pi * k / seg), y, zc + r * math.sin(2 * math.pi * k / seg))
+            for k in range(seg)]
+
+
+def headlight(m, front, r=0.17):
+    """F7-style headlight facing +y, its bezel face at `front`: a housing
+    tapering back, a chrome bezel ring, a conical chrome reflector (a thin
+    closed shell, so its inside faces the viewer), the bulb, a clear lens."""
+    x, yf, z = front
+    # housing, slightly tapered toward the back, closed at the back
+    hs = [_ring_y(r * 0.86, yf - 0.50, x, z), _ring_y(r, yf - 0.06, x, z), _ring_y(r, yf - 0.04, x, z)]
+    m.loft("body", hs)
+    m.faces("body", [hs[0][::-1]])
+    # bezel: a rolled ring standing a little proud of the housing
+    rb, ri = r + 0.015, r - 0.018
+    m.loft("chrome", [_ring_y(rb, yf - 0.045, x, z), _ring_y(rb, yf - 0.01, x, z),
+                      _ring_y(rb - 0.012, yf, x, z), _ring_y(ri, yf, x, z),
+                      _ring_y(ri, yf - 0.045, x, z), _ring_y(rb, yf - 0.045, x, z)])
+    # reflector: a cone from the bezel's inner edge back to the bulb, given
+    # 5 mm of thickness and closed at both ends
+    depth, ra = 0.15, 0.035
+    inner = [_ring_y(ri, yf - 0.02, x, z), _ring_y(ri * 0.62, yf - 0.02 - depth * 0.45, x, z),
+             _ring_y(ra, yf - 0.02 - depth, x, z)]
+    outer = [_ring_y(ra + 0.005, yf - 0.025 - depth, x, z), _ring_y(ri * 0.62 + 0.005, yf - 0.025 - depth * 0.45, x, z),
+             _ring_y(ri + 0.005, yf - 0.025, x, z)]
+    m.loft("chrome", inner + outer + [inner[0]])
+    # bulb and its socket at the apex
+    m.cyl("lamp", (x, yf - 0.02 - depth + 0.03, z), "y", ra * 0.9, 0.06, seg=16)
+    # clear lens just inside the bezel
+    m.faces("glass", [_ring_y(ri + 0.002, yf - 0.012, x, z)[::-1]])   # faces forward (+y)
 
 
 def underframe(m):
@@ -795,6 +862,10 @@ def under_equipment(m):
     m.cyl("under", (0, y1 + 0.02, zt - 0.10), "x", 0.10, 1.4, seg=20)
 
 
+NW = 8          # columns along each plow wing
+PROUD = 0.004   # skirt outer sheet stands off the body line
+
+
 def skirt(m, mat, z_bot, scoop, wings, thick=0.04, recess=0.0):
     """A sheet hanging under the nose: the nose line carried on down (the
     plow, its foot scooped ahead and swept-back side wings rising toward
@@ -802,14 +873,14 @@ def skirt(m, mat, z_bot, scoop, wings, thick=0.04, recess=0.0):
     zt = Z_SILL_BOT + 0.03
     cols = []                                 # (x, side offset back from the corner, e)
     if wings:
-        cols += [(-HW, wings * k / 4, 1 - k / 4) for k in range(4, 0, -1)]
+        cols += [(-HW, wings * k / NW, 1 - k / NW) for k in range(NW, 0, -1)]
     cols += [(HW * XN[i], 0.0, 1.0) for i in range(NX + 1)]
     if wings:
-        cols += [(HW, wings * k / 4, 1 - k / 4) for k in range(1, 5)]
+        cols += [(HW, wings * k / NW, 1 - k / NW) for k in range(1, NW + 1)]
     K = 8
     outer, inner = [], []
     for c, (x, back, e) in enumerate(cols):
-        zb = z_bot + (zt - 0.25 - z_bot) * (1 - e) ** 1.5      # wings rise toward their ends
+        zb = z_bot + (zt - 0.25 - z_bot) * (1 - e) ** 2        # wings sweep up toward their ends
         co, ci = [], []
         for k in range(K + 1):
             s = k / K
@@ -824,7 +895,9 @@ def skirt(m, mat, z_bot, scoop, wings, thick=0.04, recess=0.0):
             if nx * x + ny * (y - 4.0) < 0:
                 nx, ny = -nx, -ny
             y += plow_offset(s, scoop, recess) * e * max(ny, 0.0) if scoop else 0.0
-            co.append((x, y, z))
+            # the outer sheet stands 4 mm proud, so where it overlaps the body
+            # sides at the top it isn't coplanar with them (z-fighting)
+            co.append((x + nx * PROUD, y + ny * PROUD, z))
             ci.append((x - nx * thick, y - ny * thick, z))
         outer.append(co)
         inner.append(ci)
@@ -890,9 +963,9 @@ def stack_shape(m, top, a, b, taper=0.0):
              _rounded_ring(a - taper - 0.012, b - taper - 0.012, top)]
     m.loft("exhaust", rings)
     inner = _rounded_ring(a - taper - 0.012, b - taper - 0.012, top)
-    floor = [(x, y, top - 0.05) for x, y, _ in inner]
+    floor = [(x, y, top - 0.20) for x, y, _ in inner]
     m.loft("interior", [inner, floor])
-    m.faces("interior", [floor[::-1]])
+    m.faces("interior", [floor])                 # faces up, into the opening
 
 
 def stack_short(m):
@@ -1153,7 +1226,7 @@ def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0)):
 EXPORT_BODY = {"body": "Exterior Colorable", "interior": "Interior",
                "under": "Underframe", "glass": "Glass", "grille": "Grille", "steel": "Steel",
                "lamp": "Lamp", "exhaust": "Exhausts", "handrail": "Handrails", "step": "Pilot",
-               "marker": "Marker"}
+               "marker": "Marker", "chrome": "Chrome"}
 EXPORT_PLOW = {"body_bottom": "Pilot", "under": "Underframe", "hose": "Underframe",
                "interior": "Interior", "handrail": "Handrails"}
 EXPORT_PILOT = {"under": "Pilot", "hose": "Underframe", "interior": "Interior", "handrail": "Handrails"}
@@ -1399,9 +1472,9 @@ def export_all(models_dir, tex_dir, paint_dir):
     pilot_objs = join_by_material(m.finish("pilot", export_materials(EXPORT_PILOT)))
     smooth(plow_objs + pilot_objs)
     stack_short(m)
-    short_objs = join_by_material(m.finish("stack-short", export_materials(EXPORT_STACK)))
+    short_objs = join_by_material(m.finish("stack-short", export_materials(EXPORT_STACK), recalc=False))
     stack_tall(m)
-    tall_objs = join_by_material(m.finish("stack-tall", export_materials(EXPORT_STACK)))
+    tall_objs = join_by_material(m.finish("stack-tall", export_materials(EXPORT_STACK), recalc=False))
     smooth(short_objs + tall_objs)
     for ob in body + plow_objs + pilot_objs + short_objs + tall_objs:
         if ob.name == "Exterior Colorable":
@@ -1447,7 +1520,7 @@ def main():
     pilot(m)
     pilot_objs = m.finish("pilot", mats)
     (stack_tall if o.tall_stack else stack_short)(m)
-    body += m.finish("stack", mats)
+    body += m.finish("stack", mats, recalc=False)   # wound by hand: an open pocket in the lip
     smooth(body + plow_objs + pilot_objs)
     for ob in (pilot_objs if not o.pilot else plow_objs):
         ob.hide_render = True
