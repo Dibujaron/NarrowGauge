@@ -13,6 +13,12 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 | `pack/` | Asset pack: `Info.json`, `Build.json` (bundles `PaintMaps/` by name), `Scripts/Main.rl` (Customize panel: paint zones, plow/pilot). `Models/`, `PaintMaps/`, utility textures and `Definitions.json` are generated |
 | `reference/` | Photos, not committed (sources below): `shovelnose/` (GE diagram sheet and photos), `DL-535E/` (for the next loco) |
 
+## Release
+
+**0.1.0 (2026-12-11): internal only.** The user approved the shovelnose for release but is holding it for the next patch train (not on Nexus yet). The zip is `Documents/Railroader/Releases/WhitePassDiesels-0.1.0.zip`, a copy of the ModDev build. Before publishing, think about adding the Cape-gauge version (see `DL535E.md`, "Before starting").
+
+The next loco, the DL-535E: goals, photo catalogue and lessons are in `DL535E.md`.
+
 ## Build
 
 `tools/build.sh` needs Blender 4.2, Unity 6000.3.28f1 and the ADK clone. Conventions: Blender +Y is the nose, turned to Unity +Z at export; origin midway between the knuckles at rail head; `length` is 45'-7¾" over knuckles, since the game's `length` is the coupled pitch (couplers sit 0.276 m inside each end).
