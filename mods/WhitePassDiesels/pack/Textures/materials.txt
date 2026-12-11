@@ -10,3 +10,5 @@ Exhausts|1C1C1C|mgs_dielectric|0.2
 Glass|SHARED:Window/Railroader Window Glass (Shared)||
 Handrails|FFFFFF|mgs_dielectric|0.9
 Marker|8A1A10|mgs_dielectric|0.85
+Truck|1C1C1C|mgs_dielectric|0.3
+Wheels|4A4440|mgs_metal|0.45

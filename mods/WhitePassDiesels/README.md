@@ -21,6 +21,7 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 
 - **GE diagram sheet** for WP&Y 90 (side elevation plus spec table): [wpyphotos.com/diesel/90class-specs-plans](https://wpyphotos.com/diesel/90class-specs-plans/index.php), image `gallery/90-diagram.jpg`. Key figures: 45'-7¾" inside knuckles, 21'-2½" between centre plates, 30'-9" total wheelbase, axles 57" + 60⅜", 34" wheels, 12'-4¾" to top of cab, 14'-1½" overall, 9'-6" over cab sheets, 10'-7¾" over bay windows, 167,400 lb loaded, 50,220 lb TE at 30%, 40 mph, Alco 251 at 800 hp, GE GT-584 generator, six GE-842 motors, 540 gal fuel (400 gal fill), 26° minimum curve.
 - Photos: [wpyphotos.com](https://wpyphotos.com/diesel/diesel.html), per-unit pages (`/diesel/90/`, `/95/`, `/98/` and others).
+- Photos the user found, in `reference/` and not committed (copyright with their photographers): `shovelnose.jpg` (99, modern, side), `shovelnose_2.jpeg` (93, weathered, tall stack), `shovelnose_3.webp` (95, tall stack plus heater stack), `shovelnose_trucks_1.jpg` (100, trucks and tanks), `shovelnose_trucks_2.jpeg` (93 at Whitehorse 1977, Doug Phillips), `shovelnose_truck_3.jpeg` (90, A.H. Morscher, the clearest truck view: equalizer and springs), `shovelnose_front.webp` (95, three-quarter front: plow, coupler, herald, windshields).
 - Roster: [The Diesel Shop](https://thedieselshop.us/GE_Shovelnose.HTML). 92+ had the 900 hp 6-251B. Most units were repowered with Cummins engines from 2008 (CERES 140), so modern recordings are the wrong sound.
 - Plans by mail (ordered, not yet received): White Pass fan list sheets LD-1a,b.
 
@@ -52,3 +53,33 @@ The side view is checked against the diagram by overlay (`--side`, then composit
 7. [ ] Surface pass (2026-12-10, built, awaiting a test). `blender/surface.py` writes textures from 3D-position rules, like the paint maps. A 4096 normal map carries the panel seams, the roof lap seam, roof seams, access-door outlines with latches, and rivets on the sill ledge, the seams and the roof. Features are at least 2 texels (~1.2 cm) wide, because narrower ones vanished. Two albedo + mask looks, **clean** (default) and **weathered** (photo of 93: road dirt low down, streaks, rust under the louvres, stack soot, duller gloss where grimy). An inline car script swaps them with `material.setTexture` (Customize > Weathering), so no DLL is needed. Geometry from the photos (93, 95, 99): the six engine-room openings are **louvres** with angled slats, not windows. The stack is an option: **Short** (default) or **Alco (tall)** with the small round cab-heater stack (photo of 95). Each has its own `DieselExhaust` at its top. Round headlight lenses front and rear; no coupler shanks of our own (the game draws the couplers). Fifth test: weathering works; rivets were too faint (now 6.5 mm tall, 15–16 mm radius); grilles and the radiator housing read flat. Those are now framed grilles with depth: vertical bars on the radiator grille, horizontal shutters on the small rear grille and the housing sides, a fan grating on top. First small parts (`greeblies`): grab irons at the cab door, cab front and rear corners, door handles, steps under the cab doors (Pilot colour), red marker lights on the nose corners, the rear door frame and the rear ladder. Grab irons have their own colour group, Handrails (default: the upper colour). Sixth test: paint matte next to the shiny F7, and the colours off. The material's `_Smoothness` (was 0.35) seems to multiply the zone finish, so it is now 1.0 with paint `smooth(#hex, 0.8)`. Colours are now WP-like: green `3A6B3A`, yellow `E8BC3C` (photo of 95). The stacks have a rounded section with a flange, a lip and a dark opening. The plow and pilot have a hooded coupler pocket (the coupler poked through bare sheet), three MU/air hoses each side hanging in a sag (`tube()`), and on the plow, grab rails following its face and foot steps.
 8. [ ] Details: eventually to the F7's level. That means door handholds, grab irons, rivets, handrails, steps, horns, headlights (`Headlight` components), number boards and the snow plow option. Opening doors and a good interior are not wanted.
 9. [ ] DL-535E.
+
+## Trucks (2026-12-10)
+
+Our own GE C-C truck, `blender/truck.py`, modelled from side photos of 90, 93 and 100. It has a straight upper frame rail with a cast web behind it. Below the rail runs a wavy equalizer bar: flat over each journal box, then an S-bend down to a flat dip between the axles. Coil spring nests stand in those dips under the rail. There are round journal box lids and brake cylinders on top. Motors and brake shoes sit inside.
+
+- **Axle spacing.** The game mounts both trucks in the same orientation, so the axle spacing is the mean of the diagram's 57" and 60 3/8", on both sides of the middle axle.
+- **Packs.** There is one model per gauge: `wpy-ge-truck-sg` (56.5") and `wpy-ge-truck-n3` (36"). The headless build puts each `wheelset{i}_*` mesh under a `Wheelset{i}` transform at its axle, with identity rotation. The game spins each wheelset about local X.
+- **Brake clip.** The build adds an AnimationMap with a `Brakes` clip. The clip is a placeholder: the shoes don't move yet.
+- **Locos.** `dibujaron/wpy-shovelnose` runs on the SG truck. `dibujaron/wpy-shovelnose-3ft` is tagged `gauge:3ft`, hidden in the placer, and runs on the n3 truck. Its id must not end in `-n3`: the kitbash mod narrows the trucks of any `dibujaron/*-n3` car.
+
+## Punch list (2026-12-10, after the first truck test)
+
+Done in game: our own GE C-C truck at both gauges (the 3 ft loco loads and runs), and the wheels turn. Built since that test, not yet checked in game:
+- **Truck web.** The web behind the equalizer ended too low and hid the upper wheels. That is why the Trucks colour seemed to paint half the wheels. It now stops at the bar.
+- **Name.** Unquoted: `GE 84-Ton C-C Shovelnose`.
+- **Lettering.** Belt Stripe and Solid letter in cream. They were red on red and blue on blue.
+- **Undercarriage pass.** The fuel tank has chamfered edges, straps, fillers and a sight gauge. The air reservoirs hang on bands and hangers (they floated before). Pipe runs and conduit go under the sill, with junction boxes.
+
+Open. Front items come from `reference/shovelnose_front.webp`:
+1. **Tall stack shows wrong in game.** There's a flat brown shape where the stack should be and an odd wedge at the heater stack. The exported FBX checks out: 0.76 m tall, normals outward, like the short stack. Next step: side-on screenshots with Short and with Alco (tall).
+2. **Plow curved.** The lower plow wraps round more, with a more pronounced foot. Re-hang the hoses to dangle free of it afterwards.
+3. **Coupler mount protrudes.** A striker/pocket casting standing proud of the plow, not a recessed hood.
+4. **Bars above the coupler.** Cut lever and grab/lift bars.
+5. **Box above the herald.** Something sticks out of the nose above the eagle (bell or light housing?).
+6. **Two small doors** in the nose below the outer windshields.
+7. **Windshield shapes.** The outer windows differ from the middle one (sloped outer edge).
+8. **Windshield wipers** on each window.
+9. **Nose herald** (decal spot), carried over.
+10. **Brake shoes move** (the truck's `Brakes` clip is a placeholder).
+11. **Sound DLL** (EMD prime mover from the SD7), carried over.

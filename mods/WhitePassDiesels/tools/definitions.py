@@ -61,6 +61,10 @@ SCHEMES = [
 ]
 
 
+# lettering per scheme: the stripe scheme letters in its cream (red on red was unreadable)
+LETTERING = {"stripe": "E2C27A", "solid": "E2C27A"}
+
+
 def body_style(image, colours):
     base, c1, c2, c3 = colours
     return {"color": paint(base), "color1": paint(c1), "color2": paint(c2), "color3": paint(c3),
@@ -92,7 +96,7 @@ func onModelUnload(car) {
 """
 
 
-def locomotive(ident, name, description, truck):
+def locomotive(ident, name, description, truck, tags=(), visible=True):
     _, _, default_image, default = SCHEMES[0]
     components = {
         "body": renderer_group("body", "Exterior Colorable", "Body"),
@@ -152,7 +156,7 @@ def locomotive(ident, name, description, truck):
     }
     return {
         "identifier": ident,
-        "metadata": {"name": name, "description": description, "tags": ["diesel", "ge", "narrow gauge"],
+        "metadata": {"name": name, "description": description, "tags": ["diesel", "ge", "narrow gauge", *tags],
                      "credits": "dibujaron"},
         "definition": {
             "kind": "DieselLocomotive",
@@ -180,7 +184,7 @@ def locomotive(ident, name, description, truck):
                                   "customize.weathering": "clean"},
             "modelIdentifier": "./wpy-shovelnose",
             "carType": "LD",
-            "visibleInPlacer": True,
+            "visibleInPlacer": visible,
             "basePrice": 30000,
             "baseRoadNumber": "90",
             "weightEmpty": 164600,               # 167,400 lb loaded, less 400 gal of fuel
@@ -198,37 +202,67 @@ def locomotive(ident, name, description, truck):
     }
 
 
-def car_style(loco_id, suffix, name, image, colours):
+def car_style(loco_ids, suffix, name, image, colours):
     base, c1, c2, c3 = colours
     return {
-        "identifier": f"{loco_id}-{suffix}",
+        "identifier": f"{loco_ids[0]}-{suffix}",
         "metadata": {"name": name, "description": "", "tags": [], "credits": "dibujaron"},
         "definition": {
             "kind": "CarStyle",
             "name": name,
-            "carIdentifiers": [loco_id],
+            "carIdentifiers": list(loco_ids),
             "styles": {
                 "Renderer.body": body_style(image, colours),
                 "Renderer.pilot": {"color": c2 if suffix in ("twotone", "wings") else base},
                 "Renderer.handrails": {"color": paint(c1)},
                 "Renderer.underframe": {"color": UNDER},
                 "Renderer.truck": {"color": UNDER},
-                "Decal.railroadName": {"color": c1 if c2 != c1 else c3},
-                "Decal.roadNumber": {"color": c1 if c2 != c1 else c3},
+                "Decal.railroadName": {"color": LETTERING.get(suffix, c1)},
+                "Decal.roadNumber": {"color": LETTERING.get(suffix, c1)},
             },
+        },
+    }
+
+
+WHEEL_D = 34 * IN
+TRUCK_LEN = 4.22                       # side frame length (blender/truck.py: 2 x LEN)
+
+
+def truck(ident, gauge_name):
+    """Our GE C-C truck (blender/truck.py), one model per gauge."""
+    return {
+        "identifier": ident,
+        "metadata": {"name": ident.split("/")[1], "description": f"GE C-C truck, 34 in wheels, {gauge_name}",
+                     "tags": [], "credits": "dibujaron"},
+        "definition": {
+            "kind": "Truck",
+            "modelIdentifier": "./" + ident.split("/")[1],
+            "diameter": round(WHEEL_D, 4),
+            "length": TRUCK_LEN,
+            "numberOfAxles": 3,
+            "wheelTransforms": [{"path": [f"Wheelset{i}"]} for i in range(3)],
+            "brakeAnimation": {"clipName": "Brakes"},
+            "components": {"renderergroup-truck": renderer_group("truck", "Truck", "RendererGroup Truck")},
+            "defaultProperties": {},
         },
     }
 
 
 def main():
     sg = "dibujaron/wpy-shovelnose"
-    objects = [locomotive(sg, 'GE 84-Ton C-C "Shovelnose"',
-                          "GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, "
-                          "Alco 6-251 engine, 800 hp. "
-                          "Standard-gauge version on EMD Flexicoil trucks.",
-                          "rr/truck.emd.flexcoil")]
-    for suffix, name, image, colours in SCHEMES:
-        objects.append(car_style(sg, suffix, name, image, colours))
+    # not "-n3": the kitbash mod narrows the trucks of any dibujaron/*-n3 car
+    n3 = "dibujaron/wpy-shovelnose-3ft"
+    desc = ("GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, "
+            "Alco 6-251 engine, 800 hp. ")
+    name = "GE 84-Ton C-C Shovelnose"
+    objects = [truck("dibujaron/wpy-ge-truck-sg", "standard gauge"),
+               truck("dibujaron/wpy-ge-truck-n3", "3 ft gauge"),
+               locomotive(sg, name, desc + "Standard gauge.", "dibujaron/wpy-ge-truck-sg"),
+               # 3 ft: hidden unless the Narrow Gauge mod is installed (it reads the tag)
+               locomotive(n3, name + " (3 ft)", desc + "3 ft gauge, as built.", "dibujaron/wpy-ge-truck-n3",
+                          tags=["gauge:3ft"], visible=False)]
+    for suffix, sname, image, colours in SCHEMES:
+        objects.append(car_style((sg, n3), suffix, sname, image, colours))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)
         f.write("\n")

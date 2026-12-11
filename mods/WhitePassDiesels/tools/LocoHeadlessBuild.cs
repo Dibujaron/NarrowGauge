@@ -184,9 +184,49 @@ namespace AssetPack.Editor
                     frame.size = new Vector3(2.2f, 0.7f, 13.2f);
                 }
 
+                if (name.StartsWith("wpy-ge-truck"))
+                    SetUpTruck(root, name, go);
+
                 PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");
                 UnityEngine.Object.DestroyImmediate(go);
             }
+        }
+
+        /// A truck model for a TruckDefinition: each wheelset{i}_* mesh goes under a
+        /// "Wheelset{i}" transform at its axle with identity rotation (the game sets
+        /// its localEulerAngles to (spin, 0, 0), so X must be the axle), and an
+        /// AnimationMap carries the brake clip the definition names.
+        static void SetUpTruck(string root, string name, GameObject go)
+        {
+            var parts = go.GetComponentsInChildren<Transform>(true)
+                .Where(t => t != go.transform && t.name.StartsWith("wheelset")).ToList();
+            foreach (var g in parts.GroupBy(t => t.name.Substring(0, t.name.IndexOf('_'))))
+            {
+                var ws = new GameObject("W" + g.Key.Substring(1));
+                ws.transform.SetParent(go.transform, false);
+                var first = g.First();
+                var p = go.transform.InverseTransformPoint(first.position);
+                ws.transform.localPosition = p;
+                ws.transform.localRotation = Quaternion.identity;
+                foreach (var t in g)
+                    t.SetParent(ws.transform, true);
+                Debug.Log($"truck {name}: {ws.name} at {p}");
+            }
+            // brake clip: shoes held where they are (a real curve, so the clip has length)
+            var clipPath = $"{root}/{name}-brakes.anim";
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (clip == null)
+            {
+                clip = new AnimationClip();
+                AssetDatabase.CreateAsset(clip, clipPath);
+            }
+            clip.ClearCurves();
+            var shoes = go.GetComponentsInChildren<Transform>(true).First(t => t.name.StartsWith("truck_shoe"));
+            clip.SetCurve(AnimationUtility.CalculateTransformPath(shoes, go.transform), typeof(Transform),
+                "m_LocalScale.x", AnimationCurve.Linear(0f, 1f, 0.5f, 1f));
+            EditorUtility.SetDirty(clip);
+            var map = go.AddComponent<AnimationMap>();
+            map.animationClips.Add(new AnimationMap.MapEntry { name = "Brakes", clip = clip });
         }
 
         static void Build(string dir, string modDev)

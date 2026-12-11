@@ -5,7 +5,7 @@ import "rr/UIExtensions" as uiExt
 // The body is a paint map: Primary/Secondary/Tertiary/Extra are the four zones
 // of whichever scheme is picked (see the CarStyle definitions).
 
-var locos = ["dibujaron/wpy-shovelnose"]
+var locos = ["dibujaron/wpy-shovelnose", "dibujaron/wpy-shovelnose-3ft"]
 
 func onWorldLoad(ctx) {
     for carId in locos {

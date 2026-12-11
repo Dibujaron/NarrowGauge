@@ -635,17 +635,70 @@ def underframe(m):
     yj = nose_y(HW, Z_SILL_BOT)
     # main sill / deck edge, back from where the nose rounds in
     m.box("under", -HW + 0.02, HW - 0.02, Y_REAR - 0.05, yj, Z_SILL_BOT - 0.10, Z_SILL_BOT + 0.01)
-    # fuel tank between the trucks, air reservoirs beside it
-    m.box("under", -1.05, 1.05, -0.80, 0.79, 0.26, Z_SILL_BOT - 0.1)
-    for s in (-1, 1):
-        m.cyl("under", (s * 1.18, 1.25, 0.80), "y", 0.17, 1.1)
-        m.cyl("under", (s * 1.18, -1.30, 0.80), "y", 0.17, 1.1)
+    under_equipment(m)
     # couplers are the game's own (drawn at the knuckles): no shank of ours, it stuck
     # out square in front of the knuckle. Rear: end sill.
     m.box("under", -HW + 0.05, HW - 0.05, -HALF + 0.30, Y_REAR, 0.55, Z_SILL_BOT)
     # rear headlight: round lens in a short visor on the end sheet
     m.cyl("body", (0.0, Y_REAR - 0.05, 3.45), "y", 0.16, 0.10, seg=28)
     m.cyl("lamp", (0.0, Y_REAR - 0.105, 3.45), "y", 0.12, 0.02, seg=28)
+
+
+def reservoir(m, x, y0, y1, z, r):
+    """Air reservoir hung under the sill: barrel with dished heads, two band
+    straps on hangers up to the sill, a drain cock underneath."""
+    yc, half = (y0 + y1) / 2, (y1 - y0) / 2
+    m.cyl("under", (x, yc, z), "y", r, 2 * half - 0.08, seg=24)
+    for e in (-1, 1):
+        prof = [(0.0, r), (0.02, r * 0.97), (0.04, r * 0.85), (0.055, r * 0.55), (0.06, 0.0001)]
+        rings = [[(x + rr * math.cos(2 * math.pi * k / 24), yc + e * (half - 0.04 + dy),
+                   z + rr * math.sin(2 * math.pi * k / 24)) for k in range(24)] for dy, rr in prof]
+        m.loft("under", rings)
+    sill = Z_SILL_BOT - 0.10
+    for ys in (yc - half * 0.6, yc + half * 0.6):
+        m.cyl("under", (x, ys, z), "y", r + 0.012, 0.05, seg=24)                      # band
+        m.box("under", x - 0.03, x + 0.03, ys - 0.025, ys + 0.025, z + r * 0.7, sill)   # hanger
+        m.box("under", x - 0.08, x + 0.08, ys - 0.04, ys + 0.04, sill - 0.02, sill)     # foot on the sill
+    m.cyl("steel", (x, yc + half * 0.3, z - r - 0.03), "z", 0.018, 0.06, seg=8)          # drain cock
+
+
+def under_equipment(m):
+    """Between the trucks (they swing to about |y| 1.13): the fuel tank, with
+    chamfered lower edges, straps, filler and sight gauge; an air reservoir
+    each side above its top corner; brake and main-reservoir pipes along both
+    sides of the sill on hangers; conduit and junction boxes."""
+    sill = Z_SILL_BOT - 0.10
+    y0, y1 = -0.98, 0.98
+    hx, zb, zt = 0.92, 0.32, 0.86
+    c = 0.12
+    m.prism("under", [(-hx, zt), (hx, zt), (hx, zb + c), (hx - c, zb), (-hx + c, zb), (-hx, zb + c)],
+            (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), -y0, y1)
+    m.box("under", -0.75, 0.75, y0 + 0.05, y1 - 0.05, zt, sill)                           # hanger web
+    for ys in (-0.62, 0.0, 0.62):                                                       # straps
+        m.prism("under", [(-hx - 0.012, zt), (hx + 0.012, zt), (hx + 0.012, zb + c), (hx - c + 0.005, zb - 0.012),
+                          (-hx + c - 0.005, zb - 0.012), (-hx - 0.012, zb + c)],
+                (0, ys, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), 0.025, 0.025)
+    for s in (-1, 1):
+        m.cyl("under", (s * (hx + 0.04), 0.45, zt - 0.06), "x", 0.055, 0.08, seg=16)   # filler neck
+        m.cyl("steel", (s * (hx + 0.085), 0.45, zt - 0.06), "x", 0.065, 0.02, seg=16)  # cap
+        m.box("under", s * hx - 0.01, s * (hx + 0.03), -0.45, -0.25, zb + 0.20, zb + 0.42)   # sight gauge
+        m.box("lamp", s * (hx + 0.03) - 0.004, s * (hx + 0.03) + 0.004, -0.40, -0.30, zb + 0.24, zb + 0.38)
+        reservoir(m, s * 1.07, y0, y1, 0.885, 0.135)
+        # pipes along the sill: brake pipe and main reservoir, on hangers
+        for k, (dx, r) in enumerate(((0.12, 0.022), (0.20, 0.018))):
+            x = s * (HW - dx)
+            z = sill - 0.05 - 0.02 * k
+            m.cyl("steel", (x, (Y_REAR + 0.4 + 4.8) / 2, z), "y", r, 4.8 - Y_REAR - 0.4, seg=8)
+        for y in (-5.6, -4.4, -1.6, -0.2, 1.2, 4.4):
+            m.box("under", s * (HW - 0.24), s * (HW - 0.08), y - 0.015, y + 0.015, sill - 0.09, sill) \
+                if s > 0 else m.box("under", -(HW - 0.08), -(HW - 0.24), y - 0.015, y + 0.015, sill - 0.09, sill)
+        # junction boxes and conduit under the sill behind each truck
+        for y in (-5.75, 5.45):
+            m.box("under", s * 0.95 - 0.12, s * 0.95 + 0.12, y - 0.20, y + 0.20, sill - 0.26, sill)
+            m.box("steel", s * 0.95 - 0.13, s * 0.95 + 0.13, y - 0.21, y + 0.21, sill - 0.27, sill - 0.25)
+        m.cyl("under", (s * 0.55, 0.0, sill - 0.04), "y", 0.03, 10.6, seg=8)              # conduit
+    # main air compressor discharge / equalizing reservoir across the tank end
+    m.cyl("under", (0, y1 + 0.02, zt - 0.10), "x", 0.10, 1.4, seg=20)
 
 
 def skirt(m, mat, z_bot, scoop, wings, thick=0.04):
@@ -783,6 +836,15 @@ def tube(m, mat, pts, r, seg=8):
 
 
 def front_end(m, mat, plow):
+    # the plow sheet flares forward toward its foot (skirt(): scoop * s^2)
+    zt = Z_SILL_BOT + 0.03
+
+    def face_y(x, z):
+        if not plow:
+            return nose_y(x, z)
+        s_ = max(0.0, (zt - z) / (zt - TOE_Z))
+        return nose_y(x, z) + TOE_SCOOP * s_ * s_
+
     """What sits on the plow or pilot (photos of 95, 99): a coupler pocket,
     a hooded opening the game's coupler comes out of instead of poking through
     bare sheet; MU and air hoses hanging either side; grab rails on the plow."""
@@ -806,7 +868,7 @@ def front_end(m, mat, plow):
             for j in range(7):
                 t = j / 6
                 z = 0.98 - (0.98 - bot) * t
-                pts.append((x, nose_y(x, z) + 0.05 + 0.06 * math.sin(math.pi * t), z))
+                pts.append((x, face_y(x, z) + 0.05 + 0.06 * math.sin(math.pi * t), z))
             tube(m, "hose", [(x, y0 - 0.04, 0.98)] + pts, 0.019)
             yb = pts[-1][1]
             m.box("hose", x - 0.035, x + 0.035, yb - 0.025, yb + 0.03, bot - 0.07, bot)   # glad hand
@@ -1221,4 +1283,5 @@ def main():
           f"nose: cab ring {Y_CAB:.3f}, sill junction {nose_y(HW, Z_SILL_BOT):.3f}, roof junction {nose_y(0, H_ROOF):.3f}")
 
 
-main()
+if __name__ == "__main__":
+    main()
