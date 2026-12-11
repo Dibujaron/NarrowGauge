@@ -1,6 +1,6 @@
 # Wellington: the interchange terminal
 
-Status: **proposal** (2026-12-09), not yet laid in `Data/Map.json`. Wellington is MP 0, where the 3 ft line meets the Rio Grande's standard gauge.
+Status: **ready to lay** (2026-12-10), except the smelter: `tools/yard_to_map.py --site we`; see [Into the map](#into-the-map-2026-12-10). Wellington is MP 0, where the 3 ft line meets the Rio Grande's standard gauge.
 
 | File | What it is |
 |---|---|
@@ -103,6 +103,14 @@ From west to east:
 - **The ground falls about 0.9% west to east along the strip** (about 1,651 m at the throat, 1,643 m at Ewing's). Grade the yard flatter, as at Myton.
 - **The main line's end.** `opth5`'s frozen end tangent (PIs 0–1) gives way to this plan's throat: the valley tangent (PI 2 → PI 1) now ends at the throat PI on the strip, at about (-57164, -72521). The optimizer's fixed terminus should come from `plan.json`, as Myton's does.
 - **Track centres are 4.5 m** (standard gauge, for now), as at Myton.
+
+## Into the map (2026-12-10)
+
+The main line (the terrain session's `N-ml-*`) now stops at km 0.326 on n3t's valley straight, at `N-ml-a537-000326`. Below that point the main, the throat, the wye and everything on the strip are the terminal's. The plan is drawn on `reloc/n3t.json`; opth5's last tangent is gone. **The smelter is tabled** (author, 2026-12-10): n3t no longer passes the head of the draw, so the spur off opth5's tangent no longer works. The author leans toward moving the smelter beside the main in the west valley. `yard_to_map.py` leaves the smelter tracks out until then.
+
+Changes from the first sketch: real No. 6 ladders for the yard (one lead each end, a switch about every 27 m; the sketch's tracks crossed each other), and docks 60 m apart so each stub's turnout clears the next. That needed about 400 m more strip, so **Ewing's works moved east to s 2220-2330**. The Rio Grande follows the exact tangent through the strip (s 350-2650), since all its turnouts come off it. Outside that it follows OSM.
+
+`tools/yard_to_map.py --site we` lays `plan.json` into `Data/Map.json` as yard track (`N-yd-we-*` / `S-yd-we-*`) and writes one `lore/terrain-survey/rail-yd-we-NN.npy` per track for `tools/roadbed.py` to carve. Without `--write` it only checks. It checks each switch (in the game, any node with three segments: its two diverging segments' rails have to cross within them, or there is no frog), tracks fouling each other without a switch, the steepest grades and the sharpest game curves. Heights follow the game ground (pre-carve copy), smoothed, plus the 0.6 m roadbed lift `mainline_to_map.py` uses. Tracks beside the main take the main's height, so the yard is level crosswise. Yard, passing, engine and spur tracks get full ballast; standard-gauge tracks are marked `standard`.
 
 ## Steps
 

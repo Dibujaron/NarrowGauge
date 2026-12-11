@@ -1,0 +1,399 @@
+"""Lay a terminal track plan (lore/<site>/plan.json, from plan.py) into Data/Map.json as yard track.
+
+The plan's tracks carry `verts`: (x, z, bearing) at every straight/curve end (curves split every 20 deg). A node goes
+at each, so each game segment (a cubic Bezier between two nodes' positions and headings) is one straight or one short
+arc. Tracks without verts (OSM polylines) get a node every 25 m.
+
+- Switches: in the game a switch is any node with three segments (Track.SwitchGeometry). Where a track's end lies on
+  another track, a node is put into that track there. Its two diverging segments' rails must cross (the frog) within
+  the segments: checked here on the game's own curves, with standard gauge as the game measures it.
+- Anchors: track ends at another line's node (the main line's end nodes, the branches' first nodes; the terrain
+  session owns those) use that node's id, position and height. Its tool recreates them with the same ids.
+- Heights (node y = top of rail + roadbed, the frame mainline_to_map uses): along the yard's main, the game ground
+  (pre-carve copy) smoothed over --smooth m, plus --lift, eased from the anchor's height and grade at the main's
+  start. Tracks within --near m of the main take the main's height across, so a yard is level crosswise. Other tracks
+  follow their own smoothed ground, shifted linearly to meet the heights at both their ends.
+- Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
+  why). Replaces only this site's yard track; keeps everything else in Map.json.
+- Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard". Ballast: yard, passing, engine and spur tracks
+  get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README).
+- Rail for tools/roadbed.py: one lore/terrain-survey/rail-yd-<site>-<n>.npy per track (x, z, node-frame height, flag;
+  1 m), with --write. roadbed.py carves every rail-*.npy.
+
+usage: python tools/yard_to_map.py --site my [--write]     (without --write: checks and a report only)
+"""
+import argparse, hashlib, json, math, os, re, sys
+import numpy as np
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SITES = {
+    'my': dict(plan='lore/myton/plan.json', main='Main line',
+               skip=['Main line (from Wellington)'],
+               anchors={'N-ml-1b3e-133550': ([-721.105, 1564.565, -1943.293], [1.138, 20.602, 0.0]),
+                        'N-rv-6b59-000000': ([-2668.2, 1562.6, -323.0], None),
+                        'N-vs-6b59-000000': ([1280.2, 1567.6, 2985.4], None),
+                        'N-mh-6b59-000000': ([-2933.4, 1578.6, 2332.8], None)},
+               bridges=[('Bridge S', 'Bridge N')]),
+    'we': dict(plan='lore/wellington/plan.json', main='Main line (new end: onto the strip)',
+               skip=['Main line, as located (n3t; to Soldier Creek and Myton)'], skip_kinds=['ore'],
+               skip_re=r'smelter', free=['Rio Grande main line (to Price and Salt Lake; to Green River and Grand Junction)'], anchors={'N-ml-a537-000326': ([-57196.028, 1654.206, -72141.091], [-0.81, 352.728, 0.0])},
+               bridges=[]),
+}
+ap = argparse.ArgumentParser()
+ap.add_argument('--site', required=True, choices=list(SITES))
+ap.add_argument('--write', action='store_true', help='write Data/Map.json and the rail-yd npy files')
+ap.add_argument('--smooth', type=float, default=120.0, help='ground smoothing along a track (m, gaussian sigma)')
+ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
+ap.add_argument('--near', type=float, default=60.0, help='tracks this close to the main take its height across (m)')
+ap.add_argument('--ease', type=float, default=250.0, help='ease from the anchor height and grade over this (m)')
+ap.add_argument('--clear', type=float, default=3.0, help='track centres closer than this without a shared node foul (m)')
+ap.add_argument('--switch-clear', type=float, default=25.0, help='no ordinary node this close to a switch along a track (m)')
+ap.add_argument('--max-straight', type=float, default=50.0, help='longest straight segment (m): heights follow nodes')
+a = ap.parse_args()
+S = SITES[a.site]
+plan = json.load(open(os.path.join(ROOT, S['plan'])))
+sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
+PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+TER = rt.Terrain(PRECARVE if os.path.isdir(PRECARVE) else os.path.join(ROOT, 'Terrain'))
+from scipy.ndimage import gaussian_filter1d
+
+# ---- tracks -> vertex lists ------------------------------------------------------------------------------------------
+def brg(dx, dz): return math.degrees(math.atan2(dx, dz)) % 360
+tracks = []
+for t in plan['tracks']:
+    if t['name'] in S.get('skip', []) or t['kind'] in S.get('skip_kinds', []): continue
+    if S.get('skip_re') and re.search(S['skip_re'], t['name'], re.I): continue
+    if t.get('verts'): V = [tuple(v) for v in t['verts']]
+    else:                                                    # polyline: a node every 25 m, heading from neighbours
+        P = np.array(t['points']); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        q = np.r_[np.arange(0, d[-1], 25.0), d[-1]]; q = q[np.r_[np.diff(q) > 5, True]]
+        x, z = np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1])
+        xa, za = np.interp(np.clip(q - 5, 0, d[-1]), d, P[:, 0]), np.interp(np.clip(q - 5, 0, d[-1]), d, P[:, 1])
+        xb, zb = np.interp(np.clip(q + 5, 0, d[-1]), d, P[:, 0]), np.interp(np.clip(q + 5, 0, d[-1]), d, P[:, 1])
+        V = [(x[i], z[i], brg(xb[i] - xa[i], zb[i] - za[i])) for i in range(len(q))]
+    W = [V[0]]                                               # drop zero-length steps; split long straights
+    for v in V[1:]:
+        L = math.dist(W[-1][:2], v[:2])
+        if L < 0.05: continue
+        n = max(1, math.ceil(L / a.max_straight - 1e-9)) if abs(((v[2] - W[-1][2] + 180) % 360) - 180) < 0.01 else 1
+        for j in range(1, n):
+            f = j / n; W.append((W[-1][0] + (v[0] - W[-1][0]) * (1 / (n - j + 1)), W[-1][1] + (v[1] - W[-1][1]) * (1 / (n - j + 1)), v[2]))
+        W.append(v)
+    tracks.append(dict(name=t['name'], kind=t['kind'], V=W))
+names = [t['name'] for t in tracks]
+assert S['main'] in names, S['main']
+
+def project(V, x, z):
+    """Nearest point on a vertex chain (straight chords): (distance, chord index, fraction)."""
+    best = (1e9, 0, 0.0)
+    for i in range(len(V) - 1):
+        ax, az = V[i][:2]; bx, bz = V[i + 1][:2]; dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz
+        f = min(1.0, max(0.0, ((x - ax) * dx + (z - az) * dz) / L2)) if L2 > 0 else 0.0
+        d = math.hypot(ax + f * dx - x, az + f * dz - z)
+        if d < best[0]: best = (d, i, f)
+    return best
+
+# ---- attachments: a track end on another track becomes a node of that track (a switch) --------------------------------
+# Chords of an arc split every 20 deg miss the arc by up to R(1 - cos 10deg): 1.8 m at R 120. An end must lie on the
+# track's true curve, so test against a fine polyline of it, then insert the node with the curve's own heading.
+fine = {}
+for t in plan['tracks']: fine[t['name']] = np.array(t['points'])
+def on_track(t, x, z, tol=0.5):
+    """The nearest point of t's true curve to (x, z), if within tol; else None."""
+    P = fine[t['name']]; best = None
+    for i in range(len(P) - 1):
+        a_, b_ = P[i], P[i + 1]; d = b_ - a_; L2 = d @ d
+        f = 0.0 if L2 == 0 else min(1.0, max(0.0, ((np.array([x, z]) - a_) @ d) / L2))
+        q = a_ + f * d; e = np.hypot(*(q - [x, z]))
+        if e < tol and (best is None or e < best[0]): best = (e, float(q[0]), float(q[1]))
+    return None if best is None else best[1:]
+inserted = 0
+for t in tracks:
+    for je in (0, -1):
+        end = t['V'][je]
+        if any(math.dist(end[:2], (p[0], p[2])) < 1.0 for p, _ in S['anchors'].values()): continue
+        for u in tracks:
+            if u is t: continue
+            q = on_track(u, *end[:2])
+            if q is None: continue
+            t['V'][je] = end = (q[0], q[1], end[2])                                # snap the end onto u's curve
+            if any(math.dist(end[:2], v[:2]) < 0.2 for v in u['V']): break          # already a node there
+            d, i, f = project(u['V'], *end[:2])
+            # heading of u at the point: interpolate between its chord's end headings (both on the curve)
+            b0, b1 = u['V'][i][2], u['V'][i + 1][2]; db = ((b1 - b0 + 180) % 360) - 180
+            u['V'].insert(i + 1, (end[0], end[1], (b0 + f * db) % 360)); inserted += 1
+            break
+
+# ---- nodes -------------------------------------------------------------------------------------------------------------
+nodes = {}                                                   # key -> dict(x, z, yaw, id, anchor)
+def key(x, z): return (round(x * 5), round(z * 5))           # 0.2 m grid
+def node_at(x, z, yaw):
+    for nid, (p, r) in S['anchors'].items():
+        if math.hypot(p[0] - x, p[2] - z) < 1.0:
+            k = ('A', nid)
+            if k not in nodes: nodes[k] = dict(x=p[0], z=p[2], yaw=(r[1] if r else yaw), id=nid, anchor=(p, r))
+            return k
+    k = key(x, z)
+    for dk in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+        kk = (k[0] + dk[0], k[1] + dk[1])
+        if kk in nodes: return kk
+    nodes[k] = dict(x=x, z=z, yaw=yaw, id=None, anchor=None); return k
+# Turntables: the game places one node per stop on the rim, stop i at bearing yaw + i * 360 / subdivisions, radius out
+# from the centre (Track.Turntable.PoseForIndex), and re-poses them itself. All are listed, used by a track or not.
+TT = plan.get('turntables', [])
+for j, tt in enumerate(TT):
+    tt['keys'] = []
+    for i in range(tt['subdivisions']):
+        b_ = (tt['yaw'] + i * 360.0 / tt['subdivisions']) % 360; r_ = math.radians(b_)
+        x_, z_ = tt['x'] + tt['radius'] * math.sin(r_), tt['z'] + tt['radius'] * math.cos(r_)
+        k_ = key(x_, z_); nodes[k_] = dict(x=x_, z=z_, yaw=b_, id=f'N-yd-{a.site}-tt{j}-{i:02d}', anchor=None, tt=j)
+        tt['keys'].append(k_)
+for t in tracks: t['K'] = [node_at(*v) for v in t['V']]
+# Keep ordinary nodes --switch-clear m away from every switch along each track, so a switch's diverging segments are
+# long enough for its frog: the game looks for the frog within them (a No. 6 at R 120 needs ~18 m).
+def degrees_():
+    dg = {}
+    for t in tracks:
+        for ka, kb in zip(t['K'], t['K'][1:]):
+            if ka != kb: dg[ka] = dg.get(ka, 0) + 1; dg[kb] = dg.get(kb, 0) + 1
+    return dg
+dg = degrees_(); removed = 0
+for t in tracks:
+    V, K = t['V'], t['K']
+    hard = [j for j, k in enumerate(K) if dg.get(k, 0) >= 3 or nodes[k]['anchor'] or 'tt' in nodes[k]]
+    d = np.r_[0, np.cumsum([math.dist(V[j][:2], V[j + 1][:2]) for j in range(len(V) - 1)])]
+    keep = [j for j in range(len(K)) if j in (0, len(K) - 1) or j in hard or not hard
+            or min(abs(d[j] - d[i]) for i in hard) >= a.switch_clear]
+    removed += len(K) - len(keep); t['V'] = [V[j] for j in keep]; t['K'] = [K[j] for j in keep]
+segs = []                                                    # (key a, key b, track index)
+for ti, t in enumerate(tracks):
+    for ka, kb in zip(t['K'], t['K'][1:]):
+        if ka != kb: segs.append((ka, kb, ti))
+deg = {}
+for ka, kb, _ in segs: deg[ka] = deg.get(ka, 0) + 1; deg[kb] = deg.get(kb, 0) + 1
+bad = [k for k, n in deg.items() if n > 3]
+
+# ---- heights -----------------------------------------------------------------------------------------------------------
+def ground(x, z):
+    try: h = TER.height(x, z)
+    except Exception: return np.nan
+    return np.nan if h is None else h
+def ground_line(V, step=5.0):
+    P = np.array([v[:2] for v in V]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    q = np.r_[np.arange(0, d[-1], step), d[-1]]
+    g = np.array([ground(np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])) for s in q])
+    if np.isnan(g).all(): return d, q, None
+    ok = ~np.isnan(g); g = np.interp(q, q[ok], g[ok])
+    return d, q, gaussian_filter1d(g, a.smooth / step, mode='nearest') + a.lift
+main = tracks[names.index(S['main'])]
+dM, qM, EM = ground_line(main['V'])
+k0 = main['K'][0]; an = nodes[k0]['anchor']
+if an:                                                       # ease from the anchor's height and grade
+    y0 = an[0][1]; gr0 = -math.tan(math.radians(an[1][0])) if an[1] else 0.0
+    yaw_anchor = an[1][1] if an[1] else None
+    if yaw_anchor is not None and abs(((main['V'][0][2] - yaw_anchor + 180) % 360) - 180) > 90: gr0 = -gr0
+    w = np.clip(1 - qM / a.ease, 0, 1) ** 2
+    EM = w * (y0 + gr0 * qM) + (1 - w) * EM
+H = {}
+for k, s in zip(main['K'], dM): H[k] = float(np.interp(s, qM, EM))
+def main_height(x, z):
+    d, i, f = project(main['V'], x, z)
+    if d > a.near: return None
+    if (i == 0 and f == 0.0) or (i == len(main['V']) - 2 and f == 1.0): return None
+    return float(np.interp(dM[i] + f * (dM[i + 1] - dM[i]), qM, EM))
+for k, n in nodes.items():
+    if n['anchor']: H[k] = n['anchor'][0][1]
+for t in tracks:                                             # yard tracks beside the main: level across
+    if t is main: continue
+    hs = [main_height(*v[:2]) for v in t['V']]
+    if all(h is not None for h in hs):
+        for k, h in zip(t['K'], hs): H.setdefault(k, h)
+        t['done'] = True
+for t in tracks:                                             # lines of their own (the Rio Grande): their own ground
+    if t['name'] in S.get('free', []):
+        d, q, E = ground_line(t['V'])
+        for k, s_ in zip(t['K'], d): H.setdefault(k, float(np.interp(s_, q, E)))
+        t['done'] = True
+def rim_level():                                             # a turntable's rim is level: one known stop sets them all
+    for tt in TT:
+        known = [H[k] for k in tt['keys'] if k in H]
+        if known:
+            for k in tt['keys']: H[k] = known[0]
+for _ in range(10):                                          # the rest: own ground, fitted to known ends
+    rim_level()
+    for t in tracks:
+        if t.get('done') or t is main: continue
+        ka, kb = t['K'][0], t['K'][-1]
+        if ka not in H and kb not in H: continue
+        d, q, E = ground_line(t['V'])
+        if E is None: E = np.full(len(q), H.get(ka, H.get(kb)))
+        ca = H[ka] - E[0] if ka in H else None; cb = H[kb] - E[-1] if kb in H else None
+        if ca is None: ca = cb
+        if cb is None: cb = ca
+        E = E + ca + (cb - ca) * q / max(q[-1], 1e-6)
+        for k, s in zip(t['K'], d): H.setdefault(k, float(np.interp(s, q, E)))
+        t['done'] = True
+missing = [t['name'] for t in tracks if not all(k in H for k in t['K'])]
+rim_level()
+used = {k for t in tracks for k in t['K']} | {k for tt in TT for k in tt['keys']}
+nodes = {k: n for k, n in nodes.items() if k in used}      # drop nodes cleared from switches
+for t in tracks:                                             # no reference at all (turntable stalls): nearest known height
+    for k in t['K']:
+        if k not in H:
+            kn = min(H, key=lambda h: math.hypot(nodes[h]['x'] - nodes[k]['x'], nodes[h]['z'] - nodes[k]['z']) if h in nodes else 1e18)
+            H[k] = H[kn]
+
+# ---- ids, rotations ----------------------------------------------------------------------------------------------------
+for i, (k, n) in enumerate(sorted(nodes.items(), key=lambda kv: (kv[1]['x'], kv[1]['z']))):
+    if not n['id']: n['id'] = f"N-yd-{a.site}-{hashlib.md5(f'{a.site}N{i}'.encode()).hexdigest()[:4]}-{i:04d}"
+pitch = {}
+for t in tracks:                                             # pitch from the track's own height line, in its yaw direction
+    K = t['K']; d = np.r_[0, np.cumsum([math.dist(t['V'][j][:2], t['V'][j + 1][:2]) for j in range(len(K) - 1)])]
+    for j, k in enumerate(K):
+        if k in pitch or nodes[k]['anchor'] or 'tt' in nodes[k]: continue
+        ja, jb = max(0, j - 1), min(len(K) - 1, j + 1)
+        g = (H[K[jb]] - H[K[ja]]) / max(d[jb] - d[ja], 1e-6)
+        if abs(((t['V'][j][2] - nodes[k]['yaw'] + 180) % 360) - 180) > 90: g = -g
+        pitch[k] = -math.degrees(math.atan(g))
+
+def fwd(k):
+    n = nodes[k]
+    if n['anchor'] and n['anchor'][1]: p, y = map(math.radians, n['anchor'][1][:2])
+    else: p, y = math.radians(pitch.get(k, 0.0)), math.radians(n['yaw'])
+    return np.array([math.sin(y) * math.cos(p), -math.sin(p), math.cos(y) * math.cos(p)])
+def P3(k): return np.array([nodes[k]['x'], H[k], nodes[k]['z']])
+def ang(u, v): return math.degrees(math.acos(np.clip(np.dot(u, v) / np.linalg.norm(u) / np.linalg.norm(v), -1, 1)))
+def game_curve(ka, kb, n=60):                                # Track.TrackSegment.ComputeBezierHandles, as mainline_to_map
+    A, B = P3(ka), P3(kb); v = B - A; m = np.linalg.norm(v); u = v / m
+    ta = fwd(ka) if np.dot(fwd(ka), v) >= 0 else -fwd(ka)
+    tb = fwd(kb) if np.dot(fwd(kb), -v) >= 0 else -fwd(kb)
+    n1, n2 = ang(ta, u), ang(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1)
+    c = math.cos(math.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * m * (f + skew); p2 = B + tb * m * (f - skew)
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+
+# ---- checks ------------------------------------------------------------------------------------------------------------
+GAUGE_STD = 1.435
+problems = []
+def who(k): return ', '.join(sorted({tracks[ti]['name'][:28] for ka, kb, ti in segs if k in (ka, kb)}))
+for k, nseg in deg.items():
+    if nseg != 3: continue
+    S3 = [(kb if ka == k else ka) for ka, kb, _ in segs if k in (ka, kb)]
+    F = fwd(k); side = [np.sign(np.dot(P3(o) - P3(k), F)) for o in S3]
+    for s_ in (1, -1):
+        legs = [o for o, sd in zip(S3, side) if sd == s_]
+        if len(legs) != 2: continue
+        C = [game_curve(k, o, 200) for o in legs]
+        if np.linalg.norm(C[0][0] - P3(k)) > 1e-3: C[0] = C[0][::-1]
+        if np.linalg.norm(C[1][0] - P3(k)) > 1e-3: C[1] = C[1][::-1]
+        sep = np.array([np.min(np.hypot(C[1][:, 0] - p[0], C[1][:, 2] - p[2])) for p in C[0]])
+        hit = np.flatnonzero(sep >= GAUGE_STD)
+        if not len(hit) or hit[0] >= len(sep) - 2:
+            problems.append(f"switch {nodes[k]['id']}: legs never {GAUGE_STD} m apart within their segments "
+                            f"(max {sep.max():.2f} m; legs {math.dist(P3(k)[[0,2]], P3(legs[0])[[0,2]]):.0f} / "
+                            f"{math.dist(P3(k)[[0,2]], P3(legs[1])[[0,2]]):.0f} m) [{who(k)}]")
+    if sorted(side).count(1) not in (1, 2): problems.append(f"switch {nodes[k]['id']}: all three segments on one side")
+for k in bad: problems.append(f"node {nodes[k]['id']} at ({nodes[k]['x']:.1f}, {nodes[k]['z']:.1f}) has {deg[k]} segments [{who(k)}]")
+# fouling: track centres closer than --clear m where the two segments share no node (a crossing or a tight squeeze)
+from scipy.spatial import cKDTree
+pts, owner = [], []
+for j, (ka, kb, ti) in enumerate(segs):
+    C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]]))))
+    pts.append(C[:, [0, 2]]); owner += [j] * len(C)
+pts = np.vstack(pts); owner = np.array(owner); near_pairs = set()
+nb = {}                                                      # segments within two steps of each other through nodes
+for j, (ka, kb, _) in enumerate(segs):
+    for k in (ka, kb): nb.setdefault(k, set()).add(j)
+adj1 = {j: set().union(*(nb[k] for k in (segs[j][0], segs[j][1]))) for j in range(len(segs))}
+adj = {}
+for j in range(len(segs)):                                   # within 4 segments: a turnout's legs stay close for ~40 m
+    seen = {j}; front = {j}
+    for _ in range(4): front = set().union(*(adj1[x] for x in front)) - seen; seen |= front
+    adj[j] = seen
+def by_table(p_): return any(math.hypot(p_[0] - tt['x'], p_[1] - tt['z']) < tt['radius'] + 10 for tt in TT)
+for i, j in cKDTree(pts).query_pairs(a.clear):
+    si, sj = owner[i], owner[j]
+    if by_table(pts[i]): continue                            # roundhouse stalls converge on the table
+    if sj in adj[si]: continue
+    near_pairs.add((min(si, sj), max(si, sj)))
+for si, sj in sorted(near_pairs)[:20]:
+    problems.append(f"fouls: {tracks[segs[si][2]]['name'][:30]} and {tracks[segs[sj][2]]['name'][:30]} closer than {a.clear} m "
+                    f"near ({nodes[segs[si][0]]['x']:.0f}, {nodes[segs[si][0]]['z']:.0f})")
+grades, radii, short = [], [], []
+for ka, kb, ti in segs:
+    C = game_curve(ka, kb, 80); L = np.sum(np.linalg.norm(np.diff(C, axis=0), axis=1))
+    grades.append((abs(H[kb] - H[ka]) / max(L, 1e-6), tracks[ti]['name'], nodes[ka]['id']))
+    if L < 5: short.append((L, tracks[ti]['name'], nodes[ka]['id']))
+    xz = C[:, [0, 2]]; d1 = np.gradient(xz, axis=0); d2 = np.gradient(d1, axis=0)
+    k_ = np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / np.maximum(np.hypot(*d1.T) ** 3, 1e-12)
+    radii.append((1 / max(k_[2:-2].max(), 1e-9), tracks[ti]['name'], nodes[ka]['id']))
+
+for tt in TT:
+    deg_tt = [deg.get(k, 0) for k in tt['keys']]
+    print(f"turntable {tt.get('name', '')}: {tt['subdivisions']} stops, tracks at " + ', '.join(str(i) for i, d_ in enumerate(deg_tt) if d_)
+          + f"; rim at {H[tt['keys'][0]]:.2f} m")
+print(f"{a.site}: {len(tracks)} tracks, {len(nodes)} nodes ({sum(1 for n in nodes.values() if n['anchor'])} anchors), "
+      f"{len(segs)} segments, {sum(1 for n in deg.values() if n == 3)} switches, {inserted} switch nodes put into tracks, {removed} nodes cleared from switches")
+gs = sorted(grades, reverse=True)[:5]; rs = sorted(radii)[:5]
+print('steepest segments: ' + '; '.join(f'{g*100:.2f}% {n[:30]}' for g, n, _ in gs))
+print('sharpest game curves: ' + '; '.join(f'R {r:.0f} {n[:30]}' for r, n, _ in rs))
+if short: print(f'{len(short)} segments under 5 m: ' + '; '.join(f'{L:.1f} m {n[:30]}' for L, n, _ in sorted(short)[:6]))
+if missing: print('no height reference (nearest node height used): ' + ', '.join(missing))
+print(f'{len(problems)} problems' + ''.join('\n  ' + p for p in problems[:40]))
+ends = [(t['name'], t['V'][0][:2], t['V'][-1][:2]) for t in tracks if deg.get(t['K'][0], 0) == 1 or deg.get(t['K'][-1], 0) == 1]
+print(f'{len(ends)} tracks with a free end (stubs, bumpers, unjoined)')
+
+if not a.write: sys.exit(0)
+if problems: sys.exit('not written: fix the problems first')
+mp = os.path.join(ROOT, 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8')); gr = M['graph']
+pre_n, pre_s = f'N-yd-{a.site}-', f'S-yd-{a.site}-'
+gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not k.startswith(pre_n)}
+gr['segments'] = {k: v for k, v in gr['segments'].items() if not k.startswith(pre_s)}
+for k, n in nodes.items():
+    if n['anchor']: continue
+    gr['nodes'][n['id']] = {'position': [round(n['x'], 3), round(H[k], 3), round(n['z'], 3)],
+                            'rotation': [round(pitch.get(k, 0.0), 3), round(n['yaw'] % 360, 3), 0.0]}
+gr.setdefault('turntables', {})
+gr['turntables'] = {k: v for k, v in gr['turntables'].items() if not k.startswith(f'TT-yd-{a.site}-')}
+for j, tt in enumerate(TT):
+    y_ = H[tt['keys'][0]]
+    gr['turntables'][f'TT-yd-{a.site}-{j}'] = {'position': [round(tt['x'], 3), round(y_, 3), round(tt['z'], 3)],
+        'rotation': [0.0, round(tt['yaw'] % 360, 3), 0.0], 'radius': tt['radius'], 'subdivisions': tt['subdivisions'],
+        'nodeIds': [nodes[k]['id'] for k in tt['keys']], 'defaultStopIndex': tt.get('default', 0), 'bridgeGroupId': ''}
+NG = M.setdefault('narrowGauge', {}); NGs = NG.setdefault('segments', {}); NGb = NG.setdefault('ballastSegments', {})
+for d_ in (NGs, NGb):
+    for k in [k for k in d_ if k.startswith(pre_s)]: del d_[k]
+bridge_spans = []
+for s0, s1 in S['bridges']:
+    mk = {f['name']: (f['x'], f['z']) for f in plan['features']}
+    bridge_spans.append((mk[s0], mk[s1]))
+def on_bridge(ka, kb):
+    for (x0, z0), (x1, z1) in bridge_spans:
+        for k in (ka, kb):
+            px, pz = nodes[k]['x'], nodes[k]['z']; dx, dz = x1 - x0, z1 - z0; L2 = dx * dx + dz * dz
+            f = ((px - x0) * dx + (pz - z0) * dz) / L2
+            if not (-0.01 <= f <= 1.01 and abs((px - x0) * dz - (pz - z0) * dx) / math.sqrt(L2) < 1.0): break
+        else: return True
+    return False
+rails = {}
+for j, (ka, kb, ti) in enumerate(segs):
+    sid = f"S-yd-{a.site}-{hashlib.md5(f'{a.site}S{j}'.encode()).hexdigest()[:4]}-{j:04d}"
+    seg = {'a': nodes[ka]['id'], 'b': nodes[kb]['id']}
+    br = on_bridge(ka, kb)
+    if br: seg['flags'] = 2
+    gr['segments'][sid] = seg
+    kind = tracks[ti]['kind']
+    if kind == 'sg': NGs[sid] = 'standard'
+    if kind in ('yard', 'pass', 'engine', 'spur') or kind == 'sg': NGb[sid] = 'full'
+    C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]])) + 1))
+    rails.setdefault(ti, []).append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if br else 0.0)])
+json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+rd = os.path.join(ROOT, 'lore', 'terrain-survey')
+for f in os.listdir(rd):
+    if f.startswith(f'rail-yd-{a.site}-') and f.endswith('.npy'): os.remove(os.path.join(rd, f))
+for ti, parts in rails.items():
+    np.save(os.path.join(rd, f'rail-yd-{a.site}-{ti:02d}.npy'), np.vstack(parts).astype(np.float32))
+print(f'{mp}: wrote {sum(1 for n in nodes.values() if not n["anchor"])} nodes, {len(segs)} segments; {len(rails)} rail-yd files')

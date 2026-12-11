@@ -9,7 +9,7 @@ import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from trackgeom import Path, point_on, turnout_to_offset, ladder_track
+from trackgeom import Path, point_on, turnout_to_offset, ladder_track, yard_tracks
 
 tracks, features = [], []
 def T(p): tracks.append(p); return p
@@ -44,6 +44,10 @@ while segs:
     else: break
 if rg[0, 0] > rg[-1, 0]: rg = rg[::-1]
 rg = rg[(rg[:, 0] > -59500) & (rg[:, 0] < -53800)]
+# Through the strip, the exact tangent (s 350-2650): the siding and every standard-gauge track come off it, and OSM's
+# line wanders up to a metre either side of its own best fit.
+_s = (rg - A) @ U
+rg = np.vstack([rg[_s < 340], [P(s_) for s_ in np.arange(350, 2651, 5.0)], rg[_s > 2660]])
 RGM = Path(*rg[0], 0, 'Rio Grande main line (to Price and Salt Lake; to Green River and Grand Junction)', 'sg'); RGM.pts = [tuple(p) for p in rg]
 T(RGM)
 # The passing siding on the north side, where the real one is (OSM: x -57674 to -55746).
@@ -55,27 +59,30 @@ def chain(path, x, z):
     p = path.array(); k = int(np.argmin(np.hypot(p[:, 0] - x, p[:, 1] - z)))
     return float(np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))][k])
 
-# ---- the 3 ft main line: as located (terrain-survey/reloc/opth5.json), down the west valley into town ------------------
-# Unchanged down to its last tangent (PI 2 to PI 1, due south down the valley). Only its end is new: instead of stopping
-# in the middle of town, it curves east onto the strip along the Rio Grande, 46.5 m north of it.
-old = json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'reloc', 'opth5.json')))
-PI2, PI1 = np.array(old['pi'][2][:2]), np.array(old['pi'][1][:2])
-tv = (PI1 - PI2) / np.hypot(*(PI1 - PI2)); B_V = math.degrees(math.atan2(*tv))   # ~180: the valley tangent, going down
-Z_KEEP = -71400.0                                                          # the located line is kept north of here
-ox, oz, ok_ = np.array(old['x']), np.array(old['z']), np.array(old['km'])
-keep = (oz >= Z_KEEP) & (ok_ < 6.5)
-NORTH = Path(float(ox[keep][0]), float(oz[keep][0]), 0, 'Main line, as located (opth5; to Soldier Creek and Myton)', 'main')
-NORTH.pts = [(float(a), float(b)) for a, b in zip(ox[keep], oz[keep])]
+# ---- the 3 ft main line: as located (terrain-survey/reloc/n3t.json), down the west valley into town ------------------
+# The located line is kept down to km 0.325 on its valley straight (n3t km 0.135-1.059), where the main line's end node
+# N-ml-34d4-000325 is (agreed with the terrain session, 2026-12-10). Everything below it is the terminal's: the main
+# carries on down the same straight, then curves east onto the strip along the Rio Grande, 46.5 m north of it.
+old = json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'reloc', 'opth5.json')))   # only for the smelter, below
+n3t = json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'reloc', 'n3t.json')))
+END_NODE, END_Y, B_V = np.array([-57196.028, -72141.091]), 1654.206, 172.728   # N-ml-a537-000326; B_V: bearing toward town
+tv = np.array([math.sin(math.radians(B_V)), math.cos(math.radians(B_V))]); PI2 = END_NODE
+ox, oz, ok_ = np.array(n3t['x']), np.array(n3t['z']), np.array(n3t['km'])
+keep = (ok_ >= 0.325) & (ok_ < 6.5)
+NORTH = Path(float(ox[keep][0]), float(oz[keep][0]), 0, 'Main line, as located (n3t; to Soldier Creek and Myton)', 'main')
+NORTH.pts = [tuple(END_NODE)] + [(float(a), float(b)) for a, b in zip(ox[keep], oz[keep])][1:]
 T(NORTH)
 OFF_MAIN, R_THROAT = -46.5, 150.0
 t_pi = (OFF_MAIN - so(*PI2)[1]) / (tv @ RT); q = PI2 + t_pi * tv             # PI: the valley tangent meets the strip
 s_q = so(*q)[0]; d_th = -((B_V - BRG) % 360)                               # the throat turns left, onto the strip eastward
 t_th = tangent(R_THROAT, d_th); s_pt = s_q + t_th
-x0 = np.array([ox[keep][0], oz[keep][0]]); x0 = PI2 + tv * ((x0 - PI2) @ tv)   # where the kept line meets the tangent
+x0 = END_NODE                                                              # the main line's end node
 M = Path(*x0, B_V, 'Main line (new end: onto the strip)', 'main')
 M.straight(np.hypot(*(q - x0)) - t_th).mark('Throat PC').curve(R_THROAT, d_th)
 # East along the strip past the yard and the docks to its end in Ewing's shop.
-S_YE, S_EWE = 1650.0, 1930.0                                               # east yard throat; the main's end, in Ewing's shop
+S_YE, S_EWE = 2050.0, 2330.0                                               # east yard throat; the main's end, in Ewing's shop
+# (2026-12-10: 400 m further east than the first sketch: real No. 6 ladders take ~110 m at each end of the yard,
+# and the docks are 60 m apart so each stub's turnout clears the next stub)
 M.straight(S_EWE - s_pt).mark('Ewing works (bumper)')
 T(M)
 MR = along(0, 3100, OFF_MAIN, '', 'main')                                  # the main on the strip, as a frame (eastward)
@@ -102,30 +109,31 @@ F('Tail end', *P(s_wl - L_TAIL - 20, OFF_MAIN))
 #   0 Rio Grande main | -5 RG siding | -10 RG dock tracks | (docks) | -24 3 ft dock tracks | -28.5 dock lead
 #   -33, -37.5, -42 yard | -46.5 main | -51 A-D track | -60, -64.5 engine tracks
 # The ground falls ~0.9% west to east (1,651 m at s 700, 1,643 m at s 1700): grade the yard flatter, as at Myton.
-S_W, S_E = s_pt + 20, S_YE - 10                                            # yard throats
-T(ladder_track(MR, s_pt + 15, S_E, -4.5, R=150, frog=8, name='A-D track (double-ended; the run-around)', kind='pass'))
-for k, off in enumerate((18.0, 13.5, 9.0, 4.5)):                           # the far track first
-    name = 'Dock lead (double-ended)' if k == 0 else f'Yard {4-k}'
-    T(ladder_track(MR, S_W + 12 * k, S_E - 12 * k, off, R=120, frog=12, name=name, kind='yard'))
-DL = along(0, 3100, -28.5, '', 'yard')
+S_W, S_E = s_pt + 80, S_YE - 10                                            # A-D track's ends, yard throats inside them
+def cm(s_): return M.length() - (S_EWE - s_)                               # chainage on M of strip position s
+ADp = T(ladder_track(M, cm(s_pt + 40), cm(S_E), -4.5, R=150, frog=9.5, name='A-D track (double-ended; the run-around)', kind='pass'))
+YW, YE, YT = yard_tracks(M, cm(S_W), cm(S_E - 40), [4.5, 9.0, 13.5, 18.0], R=120, frog=9.5,
+                         names=['Yard 1', 'Yard 2', 'Yard 3', 'Dock lead (double-ended)'])
+YW.name, YE.name = 'Yard ladder (west)', 'Yard ladder (east)'
+for p_ in (YW, YE, *YT): T(p_)
+DLp = YT[3]
 # The docks, west to east: general merchandise, liquids, coal, and livestock at the east end (downwind of town). Each is
 # a 3 ft stub off the dock lead and a standard-gauge stub off the Rio Grande siding, with the dock between them.
-s0d = S_W + 30
+s0d = S_W + 130                                                            # past the west ladder
 DOCKS = [('General transfer dock (platform between the gauges)', 90, 9), ('Liquid transfer (pump house; tank cars only)', 50, 6),
          ('Coal transload (standard-gauge hopper pit, conveyor, bin over the 3 ft track)', 110, 7),
          ('Livestock transfer (pens and chutes, both gauges)', 90, 22)]
 for name, L, w in DOCKS:
-    s0, s1 = s0d, s0d + L; s0d = s1 + 30
+    s0, s1 = s0d, s0d + L; s0d = s1 + 60
     short = name.split(' (')[0]
-    T(turnout_to_offset(DL, s1 + 25, 4.5, 0, R=100, frog=12, name=f'{short}: 3 ft track', kind='spur', reverse=True).straight(s1 - s0 + 10))
+    T(turnout_to_offset(DLp, chain(DLp, *P(s1 + 25, -28.5)), 4.5, 0, R=100, frog=12, name=f'{short}: 3 ft track', kind='spur', reverse=True).straight(s1 - s0 + 10))
     T(turnout_to_offset(SID, s0 - 25, -5.0, 0, R=150, frog=10, name=f'{short}: standard-gauge track', kind='sg').straight(s1 - s0 + 10))
     F(name, *P((s0 + s1) / 2 + 5, -17), BRG, L, w)
 
 # ---- engine servicing: north of the A-D track, at the west end by the wye --------------------------------------------
 # Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
 # 2026-12-09). A service track (ash pit, coal, water, sand) and a 2-stall enginehouse, with room for two more stalls.
-AD = along(0, 3100, -51, '', 'pass')
-ES = T(turnout_to_offset(AD, s_pt + 60, -9.0, 160, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
+ES = T(turnout_to_offset(ADp, chain(ADp, *P(s_pt + 60, -51)), -9.0, 160, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
 T(turnout_to_offset(ES, 60, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))
 F('Ash pit', *P(s_pt + 150, -60)); F('Coal, water, sand', *P(s_pt + 190, -67))
 F('Enginehouse (2 stalls; room for 2 more)', *P(s_pt + 245, -63), BRG, 40, 12)
@@ -194,8 +202,8 @@ S_DEP = S_STA1 - 101                                      # middle of the depot 
 # its own depot track off the siding at -18 (the siding itself stays where the real one is). The island between the two
 # tracks is one platform, with the depot standing on it.
 OFF_DEP, OFF_RGD = -27.5, -18.0
-T(ladder_track(SID, 460, 797, OFF_RGD - (-5), R=190, frog=10, name='Rio Grande depot track', kind='sg'))
-F('Island platform (between the Rio Grande depot track and the 3 ft station track)', *P(624, (OFF_RGD + OFF_STA) / 2), BRG, 114, 15.8)
+T(ladder_track(SID, S_DEP - 188, S_DEP + 149, OFF_RGD - (-5), R=190, frog=10, name='Rio Grande depot track', kind='sg'))
+F('Island platform (between the Rio Grande depot track and the 3 ft station track)', *P(S_DEP - 23.7, (OFF_RGD + OFF_STA) / 2), BRG, 114, 15.8)
 F('Joint depot (tower and porch on the street end)', *P(S_DEP + 3.6, OFF_DEP), BRG, 38.5, 8.0)
 F('Street crossing (tail and station track)', *P(S_DEP + 33, -40), BRG, 8, 22)
 F('Depot square: west end of Main Street', *P(S_DEP + 40, -66), BRG, 50, 30)
@@ -216,9 +224,10 @@ for path in (M, SP):
 F('Town of Wellington', -56900, -72150, 0, 500, 1000)
 
 json.dump({'frame': {'A': A.tolist(), 'bearing': BRG},
-           'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts]} for p in tracks if p.name],
+           'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
+                'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks if p.name],
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(float(f[3]), 1), 'w': f[4], 'l': f[5]} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
-print(f'{len(tracks)} tracks; strip bearing {BRG:.1f}; throat PI s {s_q:.0f} (PT {s_pt:.0f}); west leg leaves {d:.0f} m above the '
+print(f'yard parallel from s {S_W + 110:.0f} to {S_E - 150:.0f}; {len(tracks)} tracks; strip bearing {BRG:.1f}; throat PI s {s_q:.0f} (PT {s_pt:.0f}); west leg leaves {d:.0f} m above the '
       f'throat PC, lands s {s_wl:.0f}; tail to s {s_wl - L_TAIL - 20:.0f}; station s {S_STA0:.0f}-{S_STA1:.0f}; docks to s {s0d - 30:.0f}; '
       f'Smelter Jct {u:.0f} m up the tangent at {J_SM.round(0)}; Ewing s {S_EW0:.0f}-{S_EW1:.0f}; RG smelter spur from s {s_sg:.0f}')

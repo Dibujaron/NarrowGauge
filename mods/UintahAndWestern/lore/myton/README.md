@@ -1,6 +1,6 @@
 # Myton: track plan
 
-A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron/uintah-and-western` test map, origin at Myton, 5.5 km square). Status: **proposal**, not yet laid in `Data/Map.json`.
+A first plan for the hub, drawn on the in-game map's own terrain (the `dibujaron/uintah-and-western` test map, origin at Myton, 5.5 km square). Status: **ready to lay** (2026-12-10): `tools/yard_to_map.py --site my`; see [Into the map](#into-the-map-2026-12-10).
 
 | File | What it is |
 |---|---|
@@ -38,6 +38,14 @@ Results for the last 18 km into Myton ([`../terrain-survey/approach-located.jpg`
 | 4% line | 17.5 km | 3.99% | 228° | 5 m / 4 m | ~55k m³ |
 
 Across the basin the two lines are nearly the same: this part of the route only falls about 1.2% on average, so the ruling grade matters only on the short bench descents. Both have a 20–25 m adverse hump around km 11–12.5 that a wider search might avoid.
+
+## Into the map (2026-12-10)
+
+The main line (the terrain session's `N-ml-*`) now stops at the yard limit, km 133.55, at `N-ml-1b3e-133550`, on n3t's straight into Myton. From there on, the main through the yard, the bridge, and the Vernal and Mountain Home leads are the yard's. The three leads end on the branches' first nodes (`N-rv-`, `N-vs-`, `N-mh-6b59-000000`), exactly at their pinned starts (`PIN_*` in `plan.py`). The plan is drawn on the located line `reloc/n3t.json`.
+
+Changes from the first sketch: the yard comes off the A-D track on real No. 6 ladders (one lead each end, a switch about every 27 m; the sketch's tracks crossed each other). The car shop and MoW tracks come off a small ladder. The service track runs straight at the turntable, which in the game has to be met radially. The ready track is a double-ended track beside it. The **turntable** is the game's own: 24 m, 36 stops 10 deg apart. The approach is stop 18, the stalls are stops 33, 35 and 1, and it rests lined for the approach.
+
+`tools/yard_to_map.py --site my` lays `plan.json` into `Data/Map.json` as yard track (`N-yd-my-*` / `S-yd-my-*`) and writes one `lore/terrain-survey/rail-yd-my-NN.npy` per track for `tools/roadbed.py` to carve. Without `--write` it only checks. It checks each switch (in the game, any node with three segments: its two diverging segments' rails have to cross within them, or there is no frog), tracks fouling each other without a switch, the steepest grades and the sharpest game curves. Heights follow the game ground (pre-carve copy), smoothed, plus the 0.6 m roadbed lift `mainline_to_map.py` uses. Tracks beside the main take the main's height, so the yard is level crosswise. Yard, passing, engine and spur tracks get full ballast; standard-gauge tracks are marked `standard`.
 
 ## Open questions
 
