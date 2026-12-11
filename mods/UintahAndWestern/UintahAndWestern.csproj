@@ -39,6 +39,7 @@
   <Target Name="AssembleMod" AfterTargets="Build">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
     <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\lib\net48\0Harmony.dll" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\LICENSE" DestinationFiles="$(ModOutputDir)\0Harmony.LICENSE.txt" />
   </Target>
 
 </Project>
