@@ -1,6 +1,6 @@
 {
     "identifier": "dibujaron/narrow-gauge",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "name": "Narrow Gauge",
     "author": "dibujaron",
     "description": "Track of any gauge. A map sets a default gauge and per-segment overrides, editable from the map editor; track, switches, bumpers and same-gauge diamonds are drawn at their gauge, and cars stay on track of their own gauge. Beta: gauge-aware car orders, gauge-aware equipment delivery and delivery points, and Home Fleet interchanges. Pair it with Narrow Gauge - Kitbashed Equipment (3 ft locos and cars) and Narrow Gauge Base Map (the stock map at 3 ft, a testbed and example). Built for the upcoming Uintah & Western map.",

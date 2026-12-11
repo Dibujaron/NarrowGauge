@@ -24,7 +24,7 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 
 Every gauge edit can be undone and is saved with the map.
 
-The editor offers Standard, 3 ft and 2 ft. Other gauges can be typed into `Map.json`.
+The editor offers every named gauge in a dropdown, widest first: Standard, 3 ft 6 in, metre, 3 ft, 800 mm, 2 ft 6 in, 2 ft 3 in, 2 ft and 600 mm. Any other width can be typed into `Map.json` in metres.
 
 ## Map.json
 
@@ -38,9 +38,9 @@ A top-level `narrowGauge` section:
 }
 ```
 
-- **Gauge names**: `standard` (1.435 m), `3ft`, `2ft`, `3ft6in`, `metre`, `2ft6in`, `2ft3in`. A number in metres, such as `0.914`, also works.
+- **Gauge names**: `standard` (1.435 m), `3ft6in`, `metre`, `3ft`, `800mm`, `2ft6in`, `2ft3in`, `2ft`, `600mm`. A number in metres, such as `0.914`, also works.
 - **deliveryOnly**: the interchanges that are delivery points, by identifier (`industry.component`). Renaming the industry or component in the editor updates the list.
-- **ballast**: how much ballast narrow-gauge track shows, unless a segment says otherwise. `"full"` is the game's ballast (the default), `"light"` a narrower band, about half the game's (strength 1.0, width 0.5), `"minimal"` a thin, patchy band (0.9, 0.7), suited to logging and industry branches, and `"none"` ties in the dirt, as the game draws track that still needs ballasting. For finer control, `{ "strength": 0.9, "width": 0.7 }`: strength 0–1, width relative to the game's band. Standard-gauge track without an override keeps the game's ballast. *Tried in game 2026-12-10: 0.6 / 0.5 left only specks between the ties; 0.9 / 0.7 became "minimal"; 1.0 / 0.85 looked like full; 1.0 / 0.5 became "light". Strength works almost like a switch (the terrain shader seems to threshold the mask), so width is the knob. **Close parallel tracks:** below full, the fading band edges overlap between tracks a few metres apart and the gap shows dirt blotches through gravel. Give yards Full per segment. The Base Map, laid out at standard-gauge track spacing, stays on full.*
+- **ballast**: how much ballast narrow-gauge track shows, unless a segment says otherwise. `"full"` is the game's ballast (the default), `"light"` a narrower band (strength 1.0, width 0.7), `"minimal"` a thin band, about half the game's (0.9, 0.5), suited to logging and industry branches, and `"none"` ties in the dirt, as the game draws track that still needs ballasting. For finer control, `{ "strength": 0.9, "width": 0.7 }`: strength 0–1, width relative to the game's band. Standard-gauge track without an override keeps the game's ballast. *Tried in game 2026-12-10: 0.6 / 0.5 left only specks between the ties; 1.0 / 0.85 looked like full; 1.0 / 0.5 and 0.9 / 0.7 were named "light" and "minimal" the wrong way round, since width is the knob and 0.7 is the wider band (reported on Discord 2026-12-11, issue #3). Now light is 1.0 / 0.7 and minimal 0.9 / 0.5. Strength works almost like a switch (the terrain shader seems to threshold the mask), so width is the knob. **Close parallel tracks:** below full, the fading band edges overlap between tracks a few metres apart and the gap shows dirt blotches through gravel. Give yards Full per segment. The Base Map, laid out at standard-gauge track spacing, stays on full.*
 - **ballastSegments**: per-segment ballast, by segment id, any gauge: `{ "S1a2b3c": "minimal" }`.
 - **No section** means all standard gauge. The editor doesn't write a section for an all-standard map, so maps that never use this mod are left unchanged.
 - **Layered maps**: the section works in a map's own `Map.json` on top of `mapLayers`. [Narrow Gauge Base Map](../NarrowGaugeBaseMap) is the vanilla base map with `"default": "3ft"`, rebuilt from the current base map on every load.

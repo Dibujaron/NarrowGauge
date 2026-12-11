@@ -14,20 +14,54 @@ namespace NarrowGauge.Patches
             "New track takes the gauge of the track it joins.";
 
         private const string MapTooltip =
-            "The gauge of every segment not set otherwise. Other gauges can be typed into Map.json " +
-            "(narrowGauge section) by name or in metres.";
+            "The gauge of every segment not set otherwise. Any other width can be typed into Map.json " +
+            "(narrowGauge section) in metres.";
 
         internal const string BreakTooltip =
             "Track of different gauges meets here, so the rails don't line up, and cars derail running " +
             "through. Set both sides to one gauge unless the break is meant.";
 
-        /// <summary>The editor's gauge choices, plus <paramref name="current"/> if it is some other gauge.</summary>
-        private static List<float> Choices(float? current)
+        private const string MixedEntry = "(Mixed)";
+
+        /// <summary>
+        /// A dropdown of every named gauge, as the game shows its own long choice lists. <paramref name="current"/>
+        /// is selected; if it has no name (typed into Map.json in metres) it is listed too, and if it is null
+        /// (a mixed selection) a "(Mixed)" entry stands first.
+        /// </summary>
+        private static void AddGaugeDropdown(UIPanelBuilder builder, string label, string tooltip, float? current,
+            System.Action<float> choose)
         {
-            var list = Gauges.All.Take(Gauges.EditorChoiceCount).Select(n => n.Inside).ToList();
-            if (current.HasValue && !list.Any(g => Gauges.Same(g, current.Value))) list.Add(current.Value);
-            return list;
+            var values = Gauges.All.Select(n => n.Inside).ToList();
+            var names = Gauges.All.Select(Gauges.MenuLabel).ToList();
+            if (current.HasValue && !values.Any(g => Gauges.Same(g, current.Value)))
+            {
+                values.Add(current.Value);
+                names.Add(Gauges.Label(current.Value));
+            }
+            if (!current.HasValue)
+            {
+                values.Insert(0, float.NaN);
+                names.Insert(0, MixedEntry);
+            }
+            int selected = current.HasValue ? values.FindIndex(g => Gauges.Same(g, current.Value)) : 0;
+
+            System.Action<UIPanelBuilder> control = row =>
+            {
+                row.AddDropdown(names, selected, index =>
+                {
+                    if (index == selected || index < 0 || index >= values.Count || float.IsNaN(values[index])) return;
+                    choose(values[index]);
+                }).FlexibleWidth(1f);
+            };
+            if (StackedField != null)
+                StackedField.Invoke(null, new object[] { builder, label, tooltip, control, null });
+            else
+                builder.HStack(control).Tooltip(label, tooltip);   // plain fallback if the game renames it
         }
+
+        /// <summary>The game's own label-above-control layout for inspector fields (internal, so by reflection).</summary>
+        private static readonly System.Reflection.MethodInfo StackedField =
+            AccessTools.Method("Game.MapEditor.DtoInspectorPanel:AddStackedField");
 
         internal static void AddSegmentField(UIPanelBuilder builder, MapEditorInspectorContext context, IReadOnlyList<TrackSegment> segments)
         {
@@ -35,46 +69,27 @@ namespace NarrowGauge.Patches
             List<float> gauges = segments.Select(GaugeMap.InsideOf).ToList();
             bool mixed = gauges.Any(g => !Gauges.Same(g, gauges[0]));
             float? shared = mixed ? (float?)null : gauges[0];
-            bool anyOverride = segments.Any(s => GaugeMap.HasOverride(s.id));
-            string label = anyOverride ? "Gauge" : "Gauge (map)";
-
-            InspectorField.AddChoiceField(builder, label, SegmentTooltip, mixed, strip =>
+            AddGaugeDropdown(builder, "Gauge", SegmentTooltip, shared, choice =>
             {
-                foreach (float g in Choices(shared))
+                string action = $"Set Gauge: {Gauges.Label(choice)}" +
+                                (segments.Count > 1 ? $" ({segments.Count} segments)" : "");
+                GraphEditor editor = context.MapEditor.GraphEditor;
+                context.MapEditor.PerformUndoable(action, () =>
                 {
-                    float choice = g;
-                    bool selected = shared.HasValue && Gauges.Same(shared.Value, choice);
-                    InspectorField.AddChoiceSegment(strip, Gauges.Label(choice), selected, () =>
-                    {
-                        string action = $"Set Gauge: {Gauges.Label(choice)}" +
-                                        (segments.Count > 1 ? $" ({segments.Count} segments)" : "");
-                        GraphEditor editor = context.MapEditor.GraphEditor;
-                        context.MapEditor.PerformUndoable(action, () =>
-                        {
-                            foreach (TrackSegment s in segments) GaugeEdits.SetSegment(editor, s, choice);
-                        });
-                        context.Rebuild();
-                    });
-                }
+                    foreach (TrackSegment s in segments) GaugeEdits.SetSegment(editor, s, choice);
+                });
+                context.Rebuild();
             });
         }
 
         internal static void AddMapField(UIPanelBuilder builder, MapEditorInspectorContext context)
         {
-            float current = GaugeMap.DefaultInside;
-            InspectorField.AddChoiceField(builder, "Map Gauge", MapTooltip, false, strip =>
+            AddGaugeDropdown(builder, "Map Gauge", MapTooltip, GaugeMap.DefaultInside, choice =>
             {
-                foreach (float g in Choices(current))
-                {
-                    float choice = g;
-                    InspectorField.AddChoiceSegment(strip, Gauges.Label(choice), Gauges.Same(current, choice), () =>
-                    {
-                        GraphEditor editor = context.MapEditor.GraphEditor;
-                        context.MapEditor.PerformUndoable($"Set Map Gauge: {Gauges.Label(choice)}",
-                            () => GaugeEdits.SetDefault(editor, choice));
-                        context.Rebuild();
-                    });
-                }
+                GraphEditor editor = context.MapEditor.GraphEditor;
+                context.MapEditor.PerformUndoable($"Set Map Gauge: {Gauges.Label(choice)}",
+                    () => GaugeEdits.SetDefault(editor, choice));
+                context.Rebuild();
             });
         }
     }

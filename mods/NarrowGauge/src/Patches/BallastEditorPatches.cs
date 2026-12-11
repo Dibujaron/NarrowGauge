@@ -51,10 +51,7 @@ namespace NarrowGauge.Patches
             List<BallastLevel> levels = segments.Select(Ballast.Of).ToList();
             bool mixed = levels.Any(l => !l.Same(levels[0]));
             BallastLevel shared = mixed ? null : levels[0];
-            bool anyOverride = segments.Any(s => Ballast.HasOverride(s.id));
-            string label = anyOverride ? "Ballast" : "Ballast (map)";
-
-            InspectorField.AddChoiceField(builder, label, SegmentTooltip, mixed, strip =>
+            InspectorField.AddChoiceField(builder, "Ballast", SegmentTooltip, mixed, strip =>
             {
                 foreach (BallastLevel l in Choices(shared))
                 {

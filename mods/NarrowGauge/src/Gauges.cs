@@ -28,19 +28,23 @@ namespace NarrowGauge
             }
         }
 
-        /// <summary>Widest first. The first three are offered in the editor; the rest can be typed into Map.json.</summary>
+        /// <summary>Widest first, the order of the editor's dropdown. Any other width can be typed into Map.json in metres.</summary>
         internal static readonly Named[] All =
         {
             new Named("standard", "Standard", 1.435f),
-            new Named("3ft", "3 ft", 0.9144f),
-            new Named("2ft", "2 ft", 0.6096f),
-            new Named("3ft6in", "3 ft 6 in", 1.0668f),
+            new Named("3ft6in", "3 ft 6 in", 1.0668f),   // Cape gauge: South Africa, Japan, Queensland, WAGR
             new Named("metre", "Metre", 1.000f),
-            new Named("2ft6in", "2 ft 6 in", 0.762f),
-            new Named("2ft3in", "2 ft 3 in", 0.6858f),
+            new Named("3ft", "3 ft", 0.9144f),
+            new Named("800mm", "800 mm", 0.800f),        // Snowdon Mountain Railway
+            new Named("2ft6in", "2 ft 6 in", 0.762f),     // Welshpool & Llanfair, much of India and Austria
+            new Named("2ft3in", "2 ft 3 in", 0.6858f),    // Talyllyn, Corris
+            new Named("2ft", "2 ft", 0.6096f),
+            new Named("600mm", "600 mm", 0.600f),         // Ffestiniog and Welsh Highland (597 mm), Decauville
         };
 
-        internal const int EditorChoiceCount = 3;
+        /// <summary>The editor's dropdown text: the name, plus millimetres unless the name already is.</summary>
+        internal static string MenuLabel(Named n) =>
+            n.Key.EndsWith("mm") ? n.Label : $"{n.Label} ({Math.Round(n.Inside * 1000f):0} mm)";
 
         private static readonly ConstructorInfo GaugeCtor =
             AccessTools.Constructor(typeof(Gauge), new[] { typeof(float), typeof(float), typeof(float) });

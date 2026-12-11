@@ -38,8 +38,9 @@ namespace NarrowGauge
             : new JObject { ["strength"] = Strength, ["width"] = Width };
 
         internal static readonly BallastLevel Full = new BallastLevel("full", 1f, 1f);
-        internal static readonly BallastLevel Light = new BallastLevel("light", 1f, 0.5f);
-        internal static readonly BallastLevel Minimal = new BallastLevel("minimal", 0.9f, 0.7f);
+        // Each step down is lighter in both values: narrower and thinner.
+        internal static readonly BallastLevel Light = new BallastLevel("light", 1f, 0.7f);
+        internal static readonly BallastLevel Minimal = new BallastLevel("minimal", 0.9f, 0.5f);
         internal static readonly BallastLevel NoBallast = new BallastLevel("none", 0f, 0f);
 
         /// <summary>Heaviest first: the order of the editor's choices.</summary>
