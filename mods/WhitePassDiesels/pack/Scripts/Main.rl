@@ -21,6 +21,7 @@ func onWorldLoad(ctx) {
         ui.registerStyleProperty(carId, "Renderer.body", "color", "Roof", "paint")
         ui.registerStyleProperty(carId, "Renderer.pilot", "color", "Plow / Pilot", "paint")
         ui.registerStyleProperty(carId, "Renderer.grilles", "color", "Grilles", "paint")
+        ui.registerStyleProperty(carId, "Renderer.handrails", "color", "Handrails", "paint")
         ui.registerStyleProperty(carId, "Renderer.exhausts", "color", "Stack", "paint")
         ui.registerStyleProperty(carId, "Renderer.underframe", "color", "Underframe", "paint")
         ui.registerStyleProperty(carId, "Renderer.truck", "color", "Trucks", "paint")
@@ -34,6 +35,14 @@ func buildCustomizeUI(builder, car) {
         uiExt.fieldPropertyDropdown(b, car.properties, "Front End", "customize.front", [
             ["Snow Plow", "plow"],
             ["Pilot", "pilot"]
+        ])
+        uiExt.fieldPropertyDropdown(b, car.properties, "Stack", "customize.stack", [
+            ["Short", "short"],
+            ["Alco (tall)", "tall"]
+        ])
+        uiExt.fieldPropertyDropdown(b, car.properties, "Weathering", "customize.weathering", [
+            ["Clean", "clean"],
+            ["Weathered", "weathered"]
         ])
     })
 }

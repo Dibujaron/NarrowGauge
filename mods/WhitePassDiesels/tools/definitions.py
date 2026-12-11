@@ -17,8 +17,8 @@ L_KNUCKLES = 45 * FT + 7.75 * IN
 H_ROOF = 12 * FT + 4.75 * IN
 HW = 9.5 * FT / 2
 TRUCK_SEP = 6.477                      # 21'-2 1/2" between centre plates (axle-derived)
-HEADLIGHT = (0.0, H_ROOF + 0.06, 5.96)       # lamp face of the roof headlight box
-STACK = (0.0, H_ROOF + 0.42, -2.45)
+HEADLIGHT = (0.0, H_ROOF + 0.06, 5.98)       # lens face of the round roof headlight
+STACKS = {"short": (0.0, H_ROOF + 0.42, -2.45), "tall": (0.0, H_ROOF + 0.66, -2.45)}   # stack tops
 
 LEFT = [0.0, 0.7071068, 0.0, 0.7071068]      # decal on the left (-X) side, as the F7
 RIGHT = [0.0, -0.7071068, 0.0, 0.7071068]
@@ -41,11 +41,13 @@ def renderer_group(style_class, material, name):
 # Default scheme (first in SCHEMES): green over yellow with nose wings, a black
 # pinstripe and green roof
 # (the White Pass arrangement, without its herald or lettering).
-# Colours from the game's own diesel palette (F7 styles), so they sit right next to them.
-GREEN, YELLOW, BLACK, UNDER = "2A5038", "E6BA23", "141414", "1C1C1C"
-# Paint-map zones take their finish from the style string: a plain hex is smoothness 0
-# (dead matte, flat "cartoon" shading in game). Semi-gloss enamel, a little worn.
-PAINT_SMOOTHNESS = 0.45
+# White Pass green is a light, yellowish grass green and the yellow a warm one (photo of
+# 95: about #4A7A39 and #D3AB3E in sun). The F7 palette's 2A5038 read nearly black-green.
+GREEN, YELLOW, BLACK, UNDER = "3A6B3A", "E8BC3C", "141414", "1C1C1C"
+# Paint-map zones take their finish from the style string: a plain hex is smoothness 0.
+# The material's _Smoothness (materials.txt, 1.0) multiplies it; 0.45 x 0.35 read matte
+# next to the shiny F7. Glossy enamel, near the game's own default for paint (0.85).
+PAINT_SMOOTHNESS = 0.7
 
 
 def paint(hex_colour):
@@ -65,6 +67,31 @@ def body_style(image, colours):
             "image": f"./wpy-shovelnose-paintmap-{image}"}
 
 
+WEATHERING_SCRIPT = """
+// Swaps the body's albedo and mask for the chosen weathering look. The textures
+// are baked per look by blender/shovelnose.py (clean, weathered).
+var _observer = null
+
+func apply(car) {
+    var look = car.properties["customize.weathering"] ?? "clean"
+    for group in car.getComponentsForStyle("Renderer.body") {
+        group.material.setTexture("_MainTex", "./wpy-shovelnose-albedo-" + look)
+        group.material.setTexture("_MetallicGlossMap", "./mgs_wpy-shovelnose-" + look)
+    }
+}
+
+func onModelLoad(car) {
+    apply(car)
+    _observer = car.properties.observe("customize.weathering", false, (changed) => apply(car))
+}
+
+func onModelUnload(car) {
+    _observer?.dispose()
+    _observer = null
+}
+"""
+
+
 def locomotive(ident, name, description, truck):
     _, _, default_image, default = SCHEMES[0]
     components = {
@@ -75,6 +102,7 @@ def locomotive(ident, name, description, truck):
         "pilot": renderer_group("pilot", "Pilot", "Pilot"),
         "exhausts": renderer_group("exhausts", "Exhausts", "Exhausts"),
         "grilles": renderer_group("grilles", "Grille", "Grilles"),
+        "handrails": renderer_group("handrails", "Handrails", "Handrails"),
         # front end: snow plow or plain pilot (Customize > Configurations)
         "front-plow": comp("DetailModel", "Front Plow", model="./wpy-shovelnose-plow", offset=[0, 0, 0],
                            count=1, cullScreenHeight=0.02, enabled=False),
@@ -88,9 +116,20 @@ def locomotive(ident, name, description, truck):
                                    scriptInline="", parameters={"components": ["front-pilot"],
                                                                 "key": "customize.front", "value": "pilot",
                                                                 "defaultEnabled": False}),
-        "dieselexhaust": comp("DieselExhaust", "DieselExhaust", tf(STACK)),
+        # body weathering: swaps the body's albedo and mask (Customize > Weathering)
+        "weathering": comp("Script", "Weathering", scriptInline=WEATHERING_SCRIPT),
+        # stack: low square (default) or the tall Alco stack with the cab heater stack (Customize)
+        **{f"stack-{k}": comp("DetailModel", f"Stack {k}", model=f"./wpy-shovelnose-stack-{k}", offset=[0, 0, 0],
+                              count=1, cullScreenHeight=0.01, enabled=False) for k in STACKS},
+        **{f"dieselexhaust-{k}": comp("DieselExhaust", f"DieselExhaust {k}", tf(top), enabled=False)
+           for k, top in STACKS.items()},
+        **{f"stack-{k}-script": comp("Script", f"Stack {k} Script", scriptAsset="rr/EnableComponentsPropertyEquals",
+                                     scriptInline="", parameters={"components": [f"stack-{k}", f"dieselexhaust-{k}"],
+                                                                  "key": "customize.stack", "value": k,
+                                                                  "defaultEnabled": k == "short"})
+           for k in STACKS},
         "front-headlight": comp("Headlight", "Front Headlight", tf(HEADLIGHT), forward=True, lighting="ShadowCasting"),
-        "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.62), FRONT, (0.8, 0.8, 0.8)),
+        "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.65), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
         "horn": comp("Horn", "Horn", tf((0.0, H_ROOF + 0.12, 3.9)), defaultHornIdentifier="rr/horn-nathan-m3"),
         # no Bell: its builder needs an Animator on the model (NRE without one)
@@ -131,12 +170,14 @@ def locomotive(ident, name, description, truck):
                 "Renderer.underframe": {"color": UNDER, "customize-color": "Underframe"},
                 "Renderer.pilot": {"color": GREEN, "customize-color": "Plow / Pilot"},
                 "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
-                "Renderer.exhausts": {"color": UNDER, "customize-color": "Stack"},
+                "Renderer.exhausts": {"color": "4E3426", "customize-color": "Stack"},
                 "Renderer.grilles": {"color": "2A2A2A", "customize-color": "Grilles"},
+                "Renderer.handrails": {"color": paint(YELLOW), "customize-color": "Handrails"},
                 "Decal.railroadName": {"color": YELLOW, "customize-color": "Lettering", "customize-text": "Railroad Name"},
                 "Decal.roadNumber": {"color": YELLOW, "customize-color": "Numbers"},
             },
-            "defaultProperties": {"customize.front": "plow"},
+            "defaultProperties": {"customize.front": "plow", "customize.stack": "short",
+                                  "customize.weathering": "clean"},
             "modelIdentifier": "./wpy-shovelnose",
             "carType": "LD",
             "visibleInPlacer": True,
@@ -169,6 +210,7 @@ def car_style(loco_id, suffix, name, image, colours):
             "styles": {
                 "Renderer.body": body_style(image, colours),
                 "Renderer.pilot": {"color": c2 if suffix in ("twotone", "wings") else base},
+                "Renderer.handrails": {"color": paint(c1)},
                 "Renderer.underframe": {"color": UNDER},
                 "Renderer.truck": {"color": UNDER},
                 "Decal.railroadName": {"color": c1 if c2 != c1 else c3},

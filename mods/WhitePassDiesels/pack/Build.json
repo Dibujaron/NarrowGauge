@@ -1,5 +1,9 @@
 {
   "assets": {
-    "folders": [".", "PaintMaps"]
+    "folders": [
+      ".",
+      "PaintMaps",
+      "Textures"
+    ]
   }
 }

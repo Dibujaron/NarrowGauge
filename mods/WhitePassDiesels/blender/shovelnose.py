@@ -278,6 +278,10 @@ def make_materials():
         "steel": mat("steel", (0.25, 0.25, 0.25), 0.4, 0.8),
         "lamp": mat("lamp", (0.9, 0.88, 0.75), 0.1),
         "exhaust": mat("exhaust", (0.03, 0.03, 0.03), 0.7, 0.2),
+        "handrail": mat("handrail", (0.80, 0.55, 0.06), 0.45),
+        "step": mat("step", (0.03, 0.22, 0.08), 0.45),
+        "marker": mat("marker", (0.6, 0.05, 0.03), 0.2),
+        "hose": mat("hose", (0.02, 0.02, 0.02), 0.6),
     }
     g = mats["glass"].node_tree.nodes["Principled BSDF"]
     g.inputs["Transmission Weight"].default_value = 0.92
@@ -377,8 +381,9 @@ def openings():
             side.append((a - 0.19, 2.855, 0.38, 0.61))
         side.append((4.895, 2.81, 0.43, 0.60))   # cab side window
         side.append((4.255, 2.81, 0.35, 0.60))   # door window
-        for yc, zc, w, h in side:
-            out.append(((s * HW, yc, zc), Y, Z, n, w, h, "side"))
+        for k, (yc, zc, w, h) in enumerate(side):
+            # the six engine-room openings are louvres, not windows (photos of 93, 95, 99)
+            out.append(((s * HW, yc, zc), Y, Z, n, w, h, "louvre" if k < 6 else "side"))
     # windshields: a centre pane and two on the curve, each square to it (photos of 95, 98)
     zc = 2.95
     out.append(((0.0, nose_y(0.0, zc), zc), X, Z, Y, 0.78, 0.66, "front"))
@@ -400,13 +405,15 @@ def glazing(m):
     """Glass set into each opening, half way through the shell."""
     polys = []
     for c, u, v, d, w, h, kind in openings():
+        if kind == "louvre":
+            continue
         nu, nv = (1, 1) if kind == "side" else (6, 3)
         g = []
         for i in range(nu + 1):
             col = []
             for j in range(nv + 1):
                 a, b = -w / 2 + w * i / nu, -h / 2 + h * j / nv
-                if kind == "side":
+                if kind in ("side", "louvre"):
                     p = Vector(c) + a * u + b * v
                 else:
                     p = nose_point(c, d, a, b, u, v)
@@ -418,6 +425,27 @@ def glazing(m):
                 nrm = (q[1] - q[0]).cross(q[3] - q[0])
                 polys.append(q if nrm.dot(d) > 0 else q[::-1])
     m.faces("glass", polys)
+
+
+def louvres(m, pitch=0.055, depth=0.045):
+    """Angled slats across each louvre opening, shedding rain outward and
+    down, set back in the shell; the dark interior shows between them."""
+    polys = []
+    for c, u, v, d, w, h, kind in openings():
+        if kind != "louvre":
+            continue
+        c = Vector(c)
+        n = int((h - 0.03) / pitch)
+        for j in range(n):
+            b = -h / 2 + 0.03 + (j + 0.5) * (h - 0.03) / n
+            top_out = c + b * v + (pitch * 0.45) * v - d * 0.008
+            bot_in = c + b * v - (pitch * 0.45) * v - d * depth
+            a0, a1 = -w / 2 + 0.01, w / 2 - 0.01
+            q = [top_out + a0 * u, top_out + a1 * u, bot_in + a1 * u, bot_in + a0 * u]
+            nrm = (q[1] - q[0]).cross(q[3] - q[0])
+            q = q if nrm.dot(d) > 0 else q[::-1]
+            polys += [q, q[::-1]]           # both faces: seen from outside and inside
+    m.faces("grille", polys)
 
 
 def cut_openings(hull, cutter, interior):
@@ -469,6 +497,7 @@ def build_body(m, mats):
     pts = [(x, y, max(z, Z_SILL_BOT + SHELL)) for x, y, z in pts]
     m.faces("interior", [pts])                                  # faces the cab
     glazing(m)
+    louvres(m)
     return parts + m.finish("cab", mats, recalc=False)
 
 
@@ -487,24 +516,99 @@ def roof_radiator(m):
         rings.append([(x, y, z) for x, z in sec])
     m.loft("body", rings)
     m.faces("body", [list(reversed(rings[0])), rings[-1]])
-    # top grille and side shutters
-    m.box("grille", -hw + 0.12, hw - 0.12, y0 + 0.15, y1 - r - 0.05, z1, z1 + 0.012)
+    # top: fan grating (a grid of bars), sides: horizontal shutters
+    framed_grille(m, "z", 1, z1, -hw + 0.12, hw - 0.12, y0 + 0.15, y1 - r - 0.05, "grid", 0.06)
     for s in (-1, 1):
-        x = s * (hw + 0.01)
-        m.box("grille", min(x, x - s * 0.02), max(x, x - s * 0.02), y0 + 0.25, y1 - 0.55, z0 + 0.2, z1 - 0.12)
+        framed_grille(m, "x", s, s * hw, y0 + 0.25, y1 - 0.55, z0 + 0.2, z1 - 0.12, "h", 0.05)
 
 
-def side_panel(m, mat, side, y0, y1, z0, z1, proud=0.012):
-    """A flat rectangle on the straight side sheet (grilles)."""
-    x = side * (HW + proud)
-    m.box(mat, min(x, x - side * 0.03), max(x, x - side * 0.03), y0, y1, z0, z1)
+def _slab(m, mat, plane, side, c, d0, d1, a0, a1, b0, b1):
+    """Box on a face: plane 'x' (a = y, b = z) or 'z' (a = x, b = y); d0..d1
+    is the distance out from the face at c, on the side `side` points to."""
+    e0, e1 = sorted((c + side * d0, c + side * d1))
+    if plane == "x":
+        m.box(mat, e0, e1, a0, a1, b0, b1)
+    else:
+        m.box(mat, a0, a1, b0, b1, e0, e1)
+
+
+def framed_grille(m, plane, side, c, a0, a1, b0, b1, bars, pitch, frame=0.035):
+    """A grille standing on a face: dark backing, bars (vertical 'v',
+    horizontal 'h', or a 'grid'), and a body-colour frame round it, so it
+    has depth instead of being a flat dark panel."""
+    _slab(m, "interior", plane, side, c, 0.0, 0.006, a0, a1, b0, b1)
+    bw = 0.016
+    if bars in ("v", "grid"):
+        n = max(1, int((a1 - a0 - 2 * frame) / pitch))
+        for i in range(n + 1):
+            a = a0 + frame + (a1 - a0 - 2 * frame) * i / n
+            _slab(m, "grille", plane, side, c, 0.006, 0.024, a - bw / 2, a + bw / 2, b0 + frame, b1 - frame)
+    if bars in ("h", "grid"):
+        n = max(1, int((b1 - b0 - 2 * frame) / pitch))
+        for i in range(n + 1):
+            b = b0 + frame + (b1 - b0 - 2 * frame) * i / n
+            _slab(m, "grille", plane, side, c, 0.006, 0.020 if bars == "grid" else 0.026,
+                  a0 + frame, a1 - frame, b - bw / 2, b + bw / 2)
+    for fa0, fa1, fb0, fb1 in ((a0, a1, b0, b0 + frame), (a0, a1, b1 - frame, b1),
+                               (a0, a0 + frame, b0, b1), (a1 - frame, a1, b0, b1)):
+        _slab(m, "body", plane, side, c, 0.0, 0.032, fa0, fa1, fb0, fb1)
+
+
+def side_panel(m, mat, side, y0, y1, z0, z1, bars="v", pitch=0.045):
+    """A framed grille on the straight side sheet."""
+    framed_grille(m, "x", side, side * HW, y0, y1, z0, z1, bars, pitch)
+
+
+def grab_iron(m, x, y, z0, z1, side, out=0.07, r=0.011):
+    """A vertical grab iron on two standoffs, on the side sheet at x."""
+    m.cyl("handrail", (x + side * out, y, (z0 + z1) / 2), "z", r, z1 - z0, seg=10)
+    for z in (z0 + 0.02, z1 - 0.02):
+        x0, x1 = sorted((x, x + side * out))
+        m.box("handrail", x0, x1, y - 0.01, y + 0.01, z - 0.01, z + 0.01)
+
+
+def greeblies(m):
+    """Grab irons, door handles, steps under the cab doors, marker lights,
+    the rear door and ladder (photos of 95, 99; rear photo of 95)."""
+    for s in (-1, 1):
+        x = s * HW
+        # grab irons either side of the cab door, at the cab front, at the rear corner
+        grab_iron(m, x, 4.60, 1.45, 2.95, s)
+        grab_iron(m, x, 3.91, 1.45, 2.95, s)
+        grab_iron(m, x, 5.25, 2.30, 2.95, s)
+        grab_iron(m, x, Y_REAR + 0.12, 1.30, 2.90, s)
+        # door handle
+        x0, x1 = sorted((x, x + s * 0.035))
+        m.box("handrail", x0, x1, 4.40, 4.48, 2.12, 2.16)
+        # steps hung from the sill under the door: stringers and two treads
+        xi, xo = sorted((s * (HW - 0.12), s * (HW + 0.02)))
+        for yy in (4.00, 4.51):
+            m.box("step", xi, xo, yy - 0.012, yy + 0.012, 0.42, Z_SILL_BOT)
+        for zt in (0.42, 0.75):
+            m.box("step", xi, xo, 4.00, 4.51, zt, zt + 0.025)
+        # marker light on the nose corner, at the belt (photo of 99)
+        xm = s * 1.18
+        ym = nose_y(xm, 2.22)
+        m.cyl("body", (xm, ym - 0.02, 2.22), "y", 0.075, 0.10, seg=18)
+        m.cyl("marker", (xm, ym + 0.035, 2.22), "y", 0.055, 0.02, seg=18)
+    # rear end: door frame and a ladder to the roof on the left (rear photo of 95)
+    yr = Y_REAR - 0.012
+    for x0, x1, z0, z1 in ((-0.42, -0.38, 1.25, 3.25), (0.38, 0.42, 1.25, 3.25),
+                           (-0.42, 0.42, 3.21, 3.25), (-0.42, 0.42, 1.25, 1.29)):
+        m.box("body", x0, x1, yr - 0.02, yr + 0.01, z0, z1)
+    m.box("handrail", 0.25, 0.30, yr - 0.05, yr, 2.15, 2.30)         # door handle
+    for xs in (-1.05, -0.70):
+        m.cyl("handrail", (xs, yr - 0.10, 2.35), "z", 0.012, 2.1, seg=10)
+    for k in range(9):
+        z = 1.45 + k * 0.24
+        m.cyl("handrail", (-0.875, yr - 0.10, z), "x", 0.01, 0.35, seg=8)
 
 
 def details(m):
     for s in (-1, 1):
         # rear side radiator grille, and the small mesh window behind it
-        side_panel(m, "grille", s, -5.12, -3.46, 2.08, 3.18)
-        side_panel(m, "grille", s, -6.12, -5.46, 2.31, 3.05)
+        side_panel(m, "grille", s, -5.12, -3.46, 2.08, 3.18, "v", 0.045)
+        side_panel(m, "grille", s, -6.12, -5.46, 2.31, 3.05, "h", 0.05)
         # cab door: a raised frame round the opening
         x0, x1 = s * (HW - 0.01), s * (HW + 0.012)
         xa, xb = min(x0, x1), max(x0, x1)
@@ -513,10 +617,14 @@ def details(m):
             m.box("body", xa, xb, y0, y1, z0, z1)
     # headlight box on the roof roll-over above the windshields
     yh = nose_y(0.0, H_ROOF)
-    m.box("body", -0.22, 0.22, yh - 0.20, yh + 0.30, H_ROOF - 0.14, H_ROOF + 0.20)
-    m.box("lamp", -0.15, 0.15, yh + 0.30, yh + 0.32, H_ROOF - 0.04, H_ROOF + 0.15)
-    # stack just ahead of the radiator housing
-    m.box("exhaust", -0.16, 0.16, -2.65, -2.25, H_ROOF - 0.1, H_ROOF + 0.42)
+    # a round housing on a low plinth, its lens a disc matching the game's round
+    # Headlight (a square lens showed as a square inside the game's round lamp)
+    zl = H_ROOF + 0.06
+    m.box("body", -0.16, 0.16, yh - 0.20, yh + 0.22, H_ROOF - 0.14, zl)
+    m.cyl("body", (0.0, yh + 0.05, zl), "y", 0.17, 0.50, seg=28)
+    m.cyl("body", (0.0, yh + 0.31, zl), "y", 0.185, 0.03, seg=28)          # bezel
+    m.cyl("lamp", (0.0, yh + 0.325, zl), "y", 0.135, 0.02, seg=28)          # lens
+    # the stack is a separate option (stack_short / stack_tall)
     # long low roof hatch over the engine
     m.box("body", -0.85, 0.85, -2.0, 3.25, H_ROOF - 0.1, H_ROOF + 0.06)
     # horns on the cab roof
@@ -532,11 +640,12 @@ def underframe(m):
     for s in (-1, 1):
         m.cyl("under", (s * 1.18, 1.25, 0.80), "y", 0.17, 1.1)
         m.cyl("under", (s * 1.18, -1.30, 0.80), "y", 0.17, 1.1)
-    # front coupler, out through the plow or pilot
-    m.box("steel", -0.12, 0.12, Y_FRONT - 0.3, HALF, 0.72, 0.96)
-    # rear: end sill, steps, coupler
+    # couplers are the game's own (drawn at the knuckles): no shank of ours, it stuck
+    # out square in front of the knuckle. Rear: end sill.
     m.box("under", -HW + 0.05, HW - 0.05, -HALF + 0.30, Y_REAR, 0.55, Z_SILL_BOT)
-    m.box("steel", -0.12, 0.12, -HALF, Y_REAR, 0.72, 0.96)
+    # rear headlight: round lens in a short visor on the end sheet
+    m.cyl("body", (0.0, Y_REAR - 0.05, 3.45), "y", 0.16, 0.10, seg=28)
+    m.cyl("lamp", (0.0, Y_REAR - 0.105, 3.45), "y", 0.12, 0.02, seg=28)
 
 
 def skirt(m, mat, z_bot, scoop, wings, thick=0.04):
@@ -605,19 +714,123 @@ def sill_ledge(m):
     m.faces("body", [rings[0][::-1], rings[-1]])
 
 
+STACK_Y = -2.45
+STACK_TOP = {"short": H_ROOF + 0.42, "tall": H_ROOF + 0.66}
+
+
+def _rounded_ring(a, b, z, n=4.0, seg=32):
+    """Superellipse section (half-widths a across, b along) at height z."""
+    out = []
+    for i in range(seg):
+        t = 2 * math.pi * i / seg
+        c, s_ = math.cos(t), math.sin(t)
+        out.append((a * math.copysign(abs(c) ** (2 / n), c),
+                    STACK_Y + b * math.copysign(abs(s_) ** (2 / n), s_), z))
+    return out
+
+
+def stack_shape(m, top, a, b, taper=0.0):
+    """A stack of rounded-rectangle section: base flange on the roof, the
+    barrel (tapering by `taper` toward the top), a rolled lip, and a dark
+    opening just inside the lip, instead of a plain box."""
+    z0 = H_ROOF - 0.10
+    rings = [_rounded_ring(a + 0.06, b + 0.06, z0),
+             _rounded_ring(a + 0.06, b + 0.06, H_ROOF + 0.025),
+             _rounded_ring(a, b, H_ROOF + 0.025),
+             _rounded_ring(a - taper, b - taper, top - 0.045),
+             _rounded_ring(a - taper + 0.022, b - taper + 0.022, top - 0.035),
+             _rounded_ring(a - taper + 0.022, b - taper + 0.022, top),
+             _rounded_ring(a - taper - 0.012, b - taper - 0.012, top)]
+    m.loft("exhaust", rings)
+    inner = _rounded_ring(a - taper - 0.012, b - taper - 0.012, top)
+    floor = [(x, y, top - 0.05) for x, y, _ in inner]
+    m.loft("interior", [inner, floor])
+    m.faces("interior", [floor[::-1]])
+
+
+def stack_short(m):
+    """The low stack (most photos)."""
+    stack_shape(m, STACK_TOP["short"], 0.14, 0.18)
+
+
+def stack_tall(m):
+    """The tall Alco stack (photos of 93, 95). Optional."""
+    stack_shape(m, STACK_TOP["tall"], 0.14, 0.18, taper=0.015)
+    # small round auxiliary (heater) stack over the back of the cab (photo of 95)
+    m.cyl("steel", (0.0, 3.30, H_ROOF + 0.10), "z", 0.09, 0.30, seg=20)
+    m.cyl("steel", (0.0, 3.30, H_ROOF + 0.265), "z", 0.115, 0.03, seg=20)
+
+
 def plow(m):
     """Snow plow ("shovel"): the nose carried down nearly to the rail in body
     colour, flared forward at the foot. Optional part (customize menu)."""
     skirt(m, "body_bottom", TOE_Z, TOE_SCOOP, 0.6)
-    # coupler pocket
-    yp = nose_y(0.0, 0.84)
-    m.box("under", -0.24, 0.24, yp - 0.05, yp + 0.06, 0.64, 1.04)
+    front_end(m, "body_bottom", plow=True)
+
+
+def tube(m, mat, pts, r, seg=8):
+    """A round tube along a polyline (hoses, curved grab rails)."""
+    pts = [Vector(p) for p in pts]
+    rings = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        a = t.cross(Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))).normalized()
+        b = t.cross(a)
+        rings.append([p + r * (math.cos(2 * math.pi * k / seg) * a + math.sin(2 * math.pi * k / seg) * b)
+                      for k in range(seg)])
+    m.loft(mat, rings)
+    m.faces(mat, [rings[0][::-1], rings[-1]])
+
+
+def front_end(m, mat, plow):
+    """What sits on the plow or pilot (photos of 95, 99): a coupler pocket,
+    a hooded opening the game's coupler comes out of instead of poking through
+    bare sheet; MU and air hoses hanging either side; grab rails on the plow."""
+    Y_POCKET = HALF - 0.30                      # just behind the coupler head
+    zb, zt, hw = 0.62, 1.04, 0.25
+    yb = nose_y(0.0, zt) - 0.06                 # back of the pocket, inside the sheet
+    m.box(mat, -hw, hw, yb, Y_POCKET, zt - 0.04, zt)           # hood
+    m.box(mat, -hw, hw, yb, Y_POCKET, zb, zb + 0.04)           # floor
+    for s in (-1, 1):
+        x0, x1 = sorted((s * (hw - 0.04), s * hw))
+        m.box(mat, x0, x1, yb, Y_POCKET, zb, zt)                # cheeks
+    m.box("interior", -hw + 0.04, hw - 0.04, yb - 0.02, yb, zb + 0.04, zt - 0.04)
+    # MU cables and air hoses: three each side, hanging in loops to near the rail
+    for s in (-1, 1):
+        for k, x in enumerate((0.36, 0.45, 0.54)):
+            x *= s
+            y0 = nose_y(x, 0.98) + 0.03
+            bot = 0.34 + 0.05 * k
+            # out from the angle cock, sagging down the plow face, glad hand at the end
+            pts = []
+            for j in range(7):
+                t = j / 6
+                z = 0.98 - (0.98 - bot) * t
+                pts.append((x, nose_y(x, z) + 0.05 + 0.06 * math.sin(math.pi * t), z))
+            tube(m, "hose", [(x, y0 - 0.04, 0.98)] + pts, 0.019)
+            yb = pts[-1][1]
+            m.box("hose", x - 0.035, x + 0.035, yb - 0.025, yb + 0.03, bot - 0.07, bot)   # glad hand
+            m.box("hose", x - 0.03, x + 0.03, y0 - 0.06, y0 + 0.01, 0.96, 1.02)          # angle cock
+    if plow:
+        # grab rails across the upper plow either side of the pocket, and a step
+        for s in (-1, 1):
+            xs = [s * (0.66 + 0.40 * k / 6) for k in range(7)]
+            tube(m, "handrail", [(x, nose_y(x, 1.0) + 0.07, 1.0) for x in xs], 0.012)
+            for x_ in (xs[0], xs[-1]):
+                y_ = nose_y(x_, 1.0)
+                m.box("handrail", x_ - 0.01, x_ + 0.01, y_ - 0.03, y_ + 0.07, 0.99, 1.01)
+            # a foot step in the plow side, a tread with a toe plate
+            xt = s * 1.02
+            yt = nose_y(xt, 0.55)
+            x0, x1 = sorted((xt - s * 0.16, xt + s * 0.16))
+            m.box("handrail", x0, x1, yt - 0.05, yt + 0.14, 0.53, 0.555)
 
 
 def pilot(m):
     """Plain pilot for engines without the plow: an apron under the nose and
     footboards."""
     skirt(m, "under", 0.45, 0.0, 0.0)
+    front_end(m, "under", plow=False)
     yf = nose_y(0.8, 0.46)
     for s in (-1, 1):
         x0, x1 = sorted((s * 0.35, s * 1.15))
@@ -694,10 +907,33 @@ def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0)):
 # internal material -> exported (game) material name, per model
 EXPORT_BODY = {"body": "Exterior Colorable", "interior": "Interior",
                "under": "Underframe", "glass": "Glass", "grille": "Grille", "steel": "Steel",
-               "lamp": "Lamp", "exhaust": "Exhausts"}
-EXPORT_PLOW = {"body_bottom": "Pilot", "under": "Underframe"}
-EXPORT_PILOT = {"under": "Pilot"}
+               "lamp": "Lamp", "exhaust": "Exhausts", "handrail": "Handrails", "step": "Pilot",
+               "marker": "Marker"}
+EXPORT_PLOW = {"body_bottom": "Pilot", "under": "Underframe", "hose": "Underframe",
+               "interior": "Interior", "handrail": "Handrails"}
+EXPORT_PILOT = {"under": "Pilot", "hose": "Underframe", "interior": "Interior", "handrail": "Handrails"}
+EXPORT_STACK = {"exhaust": "Exhausts", "steel": "Steel", "interior": "Interior"}
 PAINT_SIZE = 2048
+NORMAL_SIZE = 4096
+WEATHERING = ("clean", "weathered")      # body texture looks (Customize > Weathering)
+
+
+def surface_geom():
+    """Where the surface details go (surface.py), from the model's own numbers."""
+    side = [o for o in openings() if o[6] == "louvre" and o[0][0] > 0]
+    return {
+        "hw": HW, "sill_top": Z_SILL_TOP, "roof": H_ROOF,
+        "roof_seam_z": H_ROOF - R_ROOF,
+        # vertical side seams: behind the cab, either side of the louvre groups,
+        # and ahead of the radiator grille (photos of 93, 99)
+        "seams_y": [3.70, 2.70, 0.30, -1.05, -2.20, -3.40],
+        # outlined access doors (y0, y1, z0, z1): under the radiator grille, and the cab
+        "panels": [(-4.60, -3.95, 1.50, 2.15), (4.62, 5.10, 1.50, 2.05), (-1.95, -1.35, 1.45, 2.10)],
+        "roof_seams_y": [3.10, 1.55, 0.0, -1.55],
+        "louvres": [(c[1] - w / 2, c[1] + w / 2, c[2] - h / 2) for c, u, v, d, w, h, k in side],
+        "trucks_y": [TRUCK_F, TRUCK_R],
+        "stack": (STACK_Y, H_ROOF),
+    }
 
 
 def export_materials(mapping):
@@ -841,33 +1077,58 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
         n.inputs["Distance"].default_value = 0.8
         return remap(n.outputs["AO"], 0.0, 1.0, 0.25, 1.0)
 
-    def grime(N, L, remap, mul):
-        geo = N("ShaderNodeNewGeometry")
-        sep = N("ShaderNodeSeparateXYZ")
-        L(geo.outputs["Position"], sep.inputs[0])
-        tc = N("ShaderNodeTexCoord")
-        noise = N("ShaderNodeTexNoise")
-        noise.inputs["Scale"].default_value = 0.7
-        noise.inputs["Detail"].default_value = 6.0
-        L(tc.outputs["Object"], noise.inputs["Vector"])
-        return mul(remap(sep.outputs["Z"], 0.95, 1.9, 0.84, 1.0),
-                   remap(noise.outputs["Fac"], 0.35, 0.65, 0.94, 1.02))
-
     img = bake(ao, "Non-Color")
     px = np.array(img.pixels[:], np.float32).reshape(size, size, 4)
-    mask = np.zeros_like(px)
-    # G is the car shader's AO factor (1 = fully lit). Tested in game: G near 0 turns the
-    # shaded side black (second and fourth tests); G = AO lights it properly (third test).
-    mask[..., 1] = px[..., 0]
-    mask[..., 3] = 1.0
-    out = bpy.data.images.new("mask", size, size, alpha=True)
-    out.colorspace_settings.name = "Non-Color"
-    out.pixels.foreach_set(mask.ravel())
-    for im, name in ((out, "mgs_wpy-shovelnose.png"), (bake(grime, "sRGB"), "wpy-shovelnose-albedo.png")):
+    ao_g = px[..., 0]
+
+    # surface detail from 3D-position rules (surface.py): normal map at twice the
+    # paint-map resolution, grime and wear at the paint-map size
+    import surface
+    me = ob.data
+    me.calc_loop_triangles()
+    uvl = me.uv_layers.active.data
+    tris_uv = np.array([[uvl[li].uv[:] for li in t.loops] for t in me.loop_triangles], np.float64)
+    tris_co = np.array([[me.vertices[vi].co[:] for vi in t.vertices] for t in me.loop_triangles], np.float64)
+    tris_no = np.array([t.normal[:] for t in me.loop_triangles], np.float32)
+    big = NORMAL_SIZE
+    P, Nrm, cov = surface.fields(tris_uv, tris_co, tris_no, big)
+    g = surface_geom()
+    hgt, lines = surface.height(P, Nrm, g)
+    nmap = surface.normal_map(hgt, P, cov)
+    k = big // size
+    looks = {}
+    for look in WEATHERING:
+        rgb, clean = surface.grime(P, Nrm, g, lines, weathered=(look != "clean"))
+        looks[look] = (rgb.reshape(size, k, size, k, 3).mean(axis=(1, 3)),
+                       clean.reshape(size, k, size, k).mean(axis=(1, 3)))
+    del P, Nrm
+
+    def save(name, arr, n):
+        rgba = np.ones((n, n, 4), np.float32)
+        rgba[..., :arr.shape[-1]] = arr
+        im = bpy.data.images.new(name, n, n, alpha=True)
+        im.colorspace_settings.name = "Non-Color"          # bytes written as given
+        im.pixels.foreach_set(rgba.ravel())
         im.filepath_raw = os.path.join(tex_dir, name)
         im.file_format = "PNG"
         im.save()
         print("baked", im.filepath_raw)
+
+    # One albedo and one mask per weathering look; a car script swaps them
+    # (Customize > Weathering). Mask G is the car shader's AO factor (1 = fully lit;
+    # G near 0 turned the shaded side black in the second and fourth tests). A is
+    # smoothness, duller where grimy.
+    for look, (rgb, clean) in looks.items():
+        mask = np.zeros((size, size, 4), np.float32)
+        mask[..., 1] = ao_g
+        # weathered paint is chalky all over and duller still where grimy
+        mask[..., 3] = (0.55 + 0.45 * clean) if look == "clean" else (0.30 + 0.30 * clean)
+        save(f"mgs_wpy-shovelnose-{look}.png", mask, size)
+        # albedo is imported as sRGB: encode the linear grime multiplier
+        srgb = np.where(rgb <= 0.0031308, rgb * 12.92,
+                        1.055 * np.power(np.clip(rgb, 0, None), 1 / 2.4) - 0.055)
+        save(f"wpy-shovelnose-albedo-{look}.png", np.clip(srgb, 0, 1), size)
+    save("wpy-shovelnose-normal.png", nmap, big)
     mat.use_nodes = False
     for o in hide:
         o.hide_render = False
@@ -881,6 +1142,7 @@ def export_all(models_dir, tex_dir, paint_dir):
     parts = build_body(m, mats)
     roof_radiator(m)
     details(m)
+    greeblies(m)
     underframe(m)
     sill_ledge(m)
     body = join_by_material(parts + m.finish("body", mats))
@@ -890,16 +1152,23 @@ def export_all(models_dir, tex_dir, paint_dir):
     pilot(m)
     pilot_objs = join_by_material(m.finish("pilot", export_materials(EXPORT_PILOT)))
     smooth(plow_objs + pilot_objs)
-    for ob in body + plow_objs + pilot_objs:
+    stack_short(m)
+    short_objs = join_by_material(m.finish("stack-short", export_materials(EXPORT_STACK)))
+    stack_tall(m)
+    tall_objs = join_by_material(m.finish("stack-tall", export_materials(EXPORT_STACK)))
+    smooth(short_objs + tall_objs)
+    for ob in body + plow_objs + pilot_objs + short_objs + tall_objs:
         if ob.name == "Exterior Colorable":
             unwrap(ob)
             write_paintmaps(ob, paint_dir)
-            bake_body(ob, tex_dir, hide=plow_objs + pilot_objs)
+            bake_body(ob, tex_dir, hide=plow_objs + pilot_objs + tall_objs)
         else:
             box_uv(ob)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose.fbx"), body)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose-plow.fbx"), plow_objs)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose-pilot.fbx"), pilot_objs)
+    export_fbx(os.path.join(models_dir, "wpy-shovelnose-stack-short.fbx"), short_objs)
+    export_fbx(os.path.join(models_dir, "wpy-shovelnose-stack-tall.fbx"), tall_objs)
 
 
 def main():
@@ -909,6 +1178,7 @@ def main():
     p.add_argument("--side")
     p.add_argument("--export", help="pack dir: writes Models/*.fbx, PaintMaps/*.png, Textures/*albedo.png")
     p.add_argument("--pilot", action="store_true", help="preview with the plain pilot instead of the plow")
+    p.add_argument("--tall-stack", action="store_true", help="preview with the tall Alco stack")
     p.add_argument("--cam", default="-125,12,21,1.0,2.0", help="azimuth,elevation,dist,target y,target z")
     o = p.parse_args(argv)
     if o.export:
@@ -921,6 +1191,7 @@ def main():
     body = build_body(m, mats)
     roof_radiator(m)
     details(m)
+    greeblies(m)
     underframe(m)
     sill_ledge(m)
     body += m.finish("body", mats)
@@ -928,6 +1199,8 @@ def main():
     plow_objs = m.finish("plow", mats)
     pilot(m)
     pilot_objs = m.finish("pilot", mats)
+    (stack_tall if o.tall_stack else stack_short)(m)
+    body += m.finish("stack", mats)
     smooth(body + plow_objs + pilot_objs)
     for ob in (pilot_objs if not o.pilot else plow_objs):
         ob.hide_render = True

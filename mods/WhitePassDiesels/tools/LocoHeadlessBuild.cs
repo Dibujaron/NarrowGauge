@@ -73,6 +73,8 @@ namespace AssetPack.Editor
                 ti.alphaIsTransparency = false;
                 ti.mipmapEnabled = true;
                 ti.wrapMode = TextureWrapMode.Clamp;
+                if (normal && !file.StartsWith("flat"))
+                    ti.maxTextureSize = 4096;      // seams and rivets need the texels
                 if (file.Contains("paintmap"))
                 {
                     // zone edges must stay crisp: no block compression smearing
@@ -119,7 +121,7 @@ namespace AssetPack.Editor
                 ColorUtility.TryParseHtmlString("#" + p[1], out var colour);
                 mat.SetColor("_BaseColor", colour);
                 mat.SetTexture("_MainTex", Tex(p.Length > 4 && p[4].Length > 0 ? p[4] : "white"));
-                mat.SetTexture("_BumpMap", Tex("flat_normal"));
+                mat.SetTexture("_BumpMap", Tex(p.Length > 5 && p[5].Length > 0 ? p[5] : "flat_normal"));
                 mat.SetTexture("_MetallicGlossMap", Tex(p[2]));
                 mat.SetFloat("_Smoothness", float.Parse(p[3], CultureInfo.InvariantCulture));
                 EditorUtility.SetDirty(mat);
