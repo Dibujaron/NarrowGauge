@@ -1334,7 +1334,8 @@ def box_uv(ob, tile=1.0):
             uv.data[li].uv = (u / tile, v / tile)
 
 
-def write_paintmaps(ob, outdir):
+def write_paintmaps(ob, outdir, prefix="wpy-shovelnose", geom=None, schemes=None):
+    """One paint-map control image per scheme (paintmap.py). Defaults: the shovelnose's."""
     import numpy as np
     import paintmap
     me = ob.data
@@ -1342,12 +1343,12 @@ def write_paintmaps(ob, outdir):
     uvl = me.uv_layers.active.data
     tris_uv = np.array([[uvl[li].uv[:] for li in t.loops] for t in me.loop_triangles])
     tris_co = np.array([[me.vertices[vi].co[:] for vi in t.vertices] for t in me.loop_triangles])
-    geom = {"band": Z_BAND, "roof": H_ROOF, "front": Y_FRONT}
-    for name, rule in paintmap.SCHEMES.items():
+    geom = geom or {"band": Z_BAND, "roof": H_ROOF, "front": Y_FRONT}
+    for name, rule in (schemes or paintmap.SCHEMES).items():
         rgba = paintmap.rasterize(tris_uv, tris_co, PAINT_SIZE, rule, geom)
         img = bpy.data.images.new(f"paintmap-{name}", PAINT_SIZE, PAINT_SIZE, alpha=True)
         img.pixels.foreach_set((rgba.astype(np.float32) / 255.0).ravel())
-        path = os.path.join(outdir, f"wpy-shovelnose-paintmap-{name}.png")
+        path = os.path.join(outdir, f"{prefix}-paintmap-{name}.png")
         img.filepath_raw = path
         img.file_format = "PNG"
         img.save()
@@ -1371,7 +1372,7 @@ def export_fbx(path, objs):
     print("fbx", path)
 
 
-def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
+def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE, prefix="wpy-shovelnose", geom=None):
     """Two textures in the paint-map UVs. The mask map (the car shader's
     _MetallicGlossMap: R metallic, G ambient occlusion, A smoothness) carries
     baked AO; the albedo carries a little grime toward the sill and
@@ -1441,7 +1442,7 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
     tris_no = np.array([t.normal[:] for t in me.loop_triangles], np.float32)
     big = NORMAL_SIZE
     P, Nrm, cov = surface.fields(tris_uv, tris_co, tris_no, big)
-    g = surface_geom()
+    g = geom or surface_geom()
     hgt, lines = surface.height(P, Nrm, g)
     nmap = surface.normal_map(hgt, P, cov)
     k = big // size
@@ -1472,12 +1473,12 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE):
         mask[..., 1] = ao_g
         # weathered paint is chalky all over and duller still where grimy
         mask[..., 3] = (0.55 + 0.45 * clean) if look == "clean" else (0.30 + 0.30 * clean)
-        save(f"mgs_wpy-shovelnose-{look}.png", mask, size)
+        save(f"mgs_{prefix}-{look}.png", mask, size)
         # albedo is imported as sRGB: encode the linear grime multiplier
         srgb = np.where(rgb <= 0.0031308, rgb * 12.92,
                         1.055 * np.power(np.clip(rgb, 0, None), 1 / 2.4) - 0.055)
-        save(f"wpy-shovelnose-albedo-{look}.png", np.clip(srgb, 0, 1), size)
-    save("wpy-shovelnose-normal.png", nmap, big)
+        save(f"{prefix}-albedo-{look}.png", np.clip(srgb, 0, 1), size)
+    save(f"{prefix}-normal.png", nmap, big)
     mat.use_nodes = False
     for o in hide:
         o.hide_render = False

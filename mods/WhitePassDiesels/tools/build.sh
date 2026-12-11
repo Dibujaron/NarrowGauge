@@ -23,6 +23,11 @@ python "$HERE/tools/definitions.py"
 mkdir -p "$DEST/Models" "$DEST/Textures" "$DEST/PaintMaps" "$DEST/Scripts"
 # payload only; keep Unity's .meta files and generated Materials/prefabs in the ADK copy
 cp "$HERE"/pack/*.json "$DEST/"
+# models dropped from pack/ go from the ADK copy too, with their prefabs (or they still ship)
+for f in "$DEST"/Models/*.fbx; do
+  [ -e "$f" ] || continue; n=$(basename "$f" .fbx)
+  [ -e "$HERE/pack/Models/$n.fbx" ] || rm -f "$f" "$f.meta" "$DEST/$n.prefab" "$DEST/$n.prefab.meta"
+done
 cp "$HERE"/pack/Models/*.fbx "$DEST/Models/"
 cp "$HERE"/pack/Scripts/*.rl "$DEST/Scripts/"
 for f in "$DEST"/Textures/*.png; do [ -e "$f" ] || continue; [ -e "$HERE/pack/Textures/$(basename "$f")" ] || rm -f "$f" "$f.meta"; done

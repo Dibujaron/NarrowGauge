@@ -198,7 +198,7 @@ def make_materials():
     return mats
 
 
-GAUGES = {"sg": 56.5, "n3": 36.0}
+GAUGES = {"sg": 56.5, "n3": 36.0, "cape": 42.0}
 EXPORT = {"frame": "Truck", "spring": "Truck", "motor": "Truck", "shoe": "Truck", "wheel": "Wheels"}
 
 
@@ -236,7 +236,7 @@ def main():
     p.add_argument("--render")
     p.add_argument("--gauge", type=float, default=36.0, help="track gauge, inches")
     p.add_argument("--cam", default="-120,12,7,0,0.6")
-    p.add_argument("--export", help="pack dir: writes Models/wpy-ge-truck-{sg,n3}.fbx")
+    p.add_argument("--export", help="pack dir: writes Models/wpy-ge-truck-{sg,n3,cape}.fbx")
     o = p.parse_args(argv)
     if o.export:
         export(os.path.join(os.path.abspath(o.export), "Models"))

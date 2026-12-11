@@ -45,6 +45,11 @@ def renderer_group(style_class, material, name):
 # White Pass green is a light, yellowish grass green and the yellow a warm one (photo of
 # 95: about #4A7A39 and #D3AB3E in sun). The F7 palette's 2A5038 read nearly black-green.
 GREEN, YELLOW, BLACK, UNDER = "3A6B3A", "E8BC3C", "141414", "1C1C1C"
+# Builder's Black: a plain delivery scheme, black with an aluminium stripe and
+# lettering (a generic stock look, not a documented builder's standard)
+BUILDER_BLACK, ALUMINIUM = "0C0C0C", "B4B8BC"      # the black of the game's ALW Diesel Standard
+# D&S orange over maroon (photo of 107, 2022: about #F8964B and #883D43 in sun)
+DS_ORANGE, DS_MAROON = "E8822E", "7A2E30"
 # Paint-map zones take their finish from the style string: a plain hex is smoothness 0.
 # The material's _Smoothness (materials.txt, 1.0) multiplies it; 0.45 x 0.35 read matte
 # next to the shiny F7. Glossy enamel, near the game's own default for paint (0.85).
@@ -55,30 +60,43 @@ def paint(hex_colour):
     return f"smooth(#{hex_colour}, {PAINT_SMOOTHNESS})"
 SCHEMES = [
     # id suffix, name, image, (Extra, Primary, Secondary, Tertiary)
-    ("wings", "Two-Tone with Nose Wings", "wings", (GREEN, YELLOW, GREEN, BLACK)),   # default (user's pick)
-    # belt stripe with the nose chevron, shipped as the Uintah & Western (cross-promotion for the map)
-    ("uw", "Uintah & Western", "stripewings", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
-    ("twotone", "Two-Tone", "twotone", (GREEN, YELLOW, GREEN, BLACK)),
-    ("stripe", "Belt Stripe", "stripe", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
+    # named by railroad, the same ids on both locos (wp, ds, uw, solid; builder is the base style)
+    ("wp", "White Pass", "wp", (GREEN, YELLOW, GREEN, BLACK)),   # default, green over yellow with nose wings
+    # belt stripe with the nose chevron (cross-promotion for the map)
+    ("uw", "Uintah & Western", "uw", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
+    ("builder", "Builder's Black", "builder", (BUILDER_BLACK, BUILDER_BLACK, BUILDER_BLACK, ALUMINIUM)),
     ("solid", "Solid", "solid", (UNDER, "2B4B6F", UNDER, UNDER)),
 ]
+# Durango & Silverton: orange over maroon on the wings map, the pinstripe in maroon
+# (so not seen); second in the list
+SCHEMES.insert(1, ("ds", "Durango & Silverton", "wp", (DS_MAROON, DS_ORANGE, DS_MAROON, DS_MAROON)))
 
 
 # lettering per scheme: the stripe scheme letters in its cream (red on red was unreadable)
-LETTERING = {"stripe": "E2C27A", "solid": "E2C27A", "uw": "E2C27A"}
+LETTERING = {"uw": "E2C27A", "builder": ALUMINIUM, "solid": "E2C27A", "ds": "F2F2F2"}
 
 
 def scheme_trim(suffix, colours):
     """Pilot, handrail and lettering colours that go with a scheme."""
     base, c1, c2, c3 = colours
-    return {"pilot": c2 if suffix in ("twotone", "wings") else base,
-            "handrails": paint(c1), "lettering": LETTERING.get(suffix, c1)}
+    pilot = {"wp": c2, "ds": "1C1C1C"}.get(suffix, base)
+    handrails = {"builder": ALUMINIUM, "ds": DS_MAROON}.get(suffix, c1)
+    return {"pilot": pilot, "handrails": paint(handrails), "lettering": LETTERING.get(suffix, c1)}
 
 
-def body_style(image, colours):
+# The game's own "ALW Diesel Standard" (rr/style-alw-diesel, car-styles pack) applies to
+# every diesel (carTypeFilter LD) and sets only the base colour, to black; the other
+# zones, the trim and the paint map come from the loco's base style. So the base style
+# is Builder's Black: ALW Diesel Standard then *is* Builder's Black, and the mod ships
+# no style of its own for it.
+def base_scheme(schemes):
+    return next(sc for sc in schemes if sc[0] == "builder")
+
+
+def body_style(image, colours, prefix="wpy-shovelnose"):
     base, c1, c2, c3 = colours
     return {"color": paint(base), "color1": paint(c1), "color2": paint(c2), "color3": paint(c3),
-            "image": f"./wpy-shovelnose-paintmap-{image}"}
+            "image": f"./{prefix}-paintmap-{image}"}
 
 
 WEATHERING_SCRIPT = """
@@ -107,7 +125,7 @@ func onModelUnload(car) {
 
 
 def locomotive(ident, name, description, truck, tags=(), visible=True):
-    default_suffix, _, default_image, default = SCHEMES[0]
+    default_suffix, _, default_image, default = base_scheme(SCHEMES)
     trim = scheme_trim(default_suffix, default)
     components = {
         "body": renderer_group("body", "Exterior Colorable", "Body"),
@@ -215,8 +233,9 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
     }
 
 
-def car_style(loco_ids, suffix, name, image, colours):
+def car_style(loco_ids, suffix, name, image, colours, prefix="wpy-shovelnose", trim=None, extra=None):
     base, c1, c2, c3 = colours
+    trim = trim or scheme_trim(suffix, colours)
     return {
         "identifier": f"{loco_ids[0]}-{suffix}",
         "metadata": {"name": name, "description": "", "tags": [], "credits": "dibujaron"},
@@ -225,13 +244,14 @@ def car_style(loco_ids, suffix, name, image, colours):
             "name": name,
             "carIdentifiers": list(loco_ids),
             "styles": {
-                "Renderer.body": body_style(image, colours),
-                "Renderer.pilot": {"color": scheme_trim(suffix, colours)["pilot"]},
-                "Renderer.handrails": {"color": scheme_trim(suffix, colours)["handrails"]},
+                "Renderer.body": body_style(image, colours, prefix),
+                "Renderer.pilot": {"color": trim["pilot"]},
+                "Renderer.handrails": {"color": trim["handrails"]},
                 "Renderer.underframe": {"color": UNDER},
                 "Renderer.truck": {"color": UNDER},
-                "Decal.railroadName": {"color": scheme_trim(suffix, colours)["lettering"]},
-                "Decal.roadNumber": {"color": scheme_trim(suffix, colours)["lettering"]},
+                "Decal.railroadName": {"color": trim["lettering"]},
+                "Decal.roadNumber": {"color": trim["lettering"]},
+                **(extra or {}),
             },
         },
     }
@@ -241,17 +261,17 @@ WHEEL_D = 34 * IN
 TRUCK_LEN = 4.22                       # side frame length (blender/truck.py: 2 x LEN)
 
 
-def truck(ident, gauge_name):
-    """Our GE C-C truck (blender/truck.py), one model per gauge."""
+def truck(ident, gauge_name, kind="GE C-C truck, 34 in wheels", diameter=WHEEL_D, length=TRUCK_LEN):
+    """Our C-C trucks (blender/truck.py), one model per gauge."""
     return {
         "identifier": ident,
-        "metadata": {"name": ident.split("/")[1], "description": f"GE C-C truck, 34 in wheels, {gauge_name}",
+        "metadata": {"name": ident.split("/")[1], "description": f"{kind}, {gauge_name}",
                      "tags": [], "credits": "dibujaron"},
         "definition": {
             "kind": "Truck",
             "modelIdentifier": "./" + ident.split("/")[1],
-            "diameter": round(WHEEL_D, 4),
-            "length": TRUCK_LEN,
+            "diameter": round(diameter, 4),
+            "length": length,
             "numberOfAxles": 3,
             "wheelTransforms": [{"path": [f"Wheelset{i}"]} for i in range(3)],
             "brakeAnimation": {"clipName": "Brakes"},
@@ -265,17 +285,23 @@ def main():
     sg = "dibujaron/wpy-shovelnose"
     # not "-n3": the kitbash mod narrows the trucks of any dibujaron/*-n3 car
     n3 = "dibujaron/wpy-shovelnose-3ft"
+    cape = "dibujaron/wpy-shovelnose-3ft6in"
     desc = ("GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, "
             "Alco 6-251 engine, 800 hp. ")
     name = "GE 84-Ton C-C Shovelnose"
     objects = [truck("dibujaron/wpy-ge-truck-sg", "standard gauge"),
                truck("dibujaron/wpy-ge-truck-n3", "3 ft gauge"),
+               truck("dibujaron/wpy-ge-truck-cape", "3 ft 6 in gauge"),
                locomotive(sg, name, desc + "Standard gauge.", "dibujaron/wpy-ge-truck-sg"),
-               # 3 ft: hidden unless the Narrow Gauge mod is installed (it reads the tag)
+               # 3 ft and Cape: hidden unless the Narrow Gauge mod is installed (it reads the tag)
                locomotive(n3, name + " (3 ft)", desc + "3 ft gauge, as built.", "dibujaron/wpy-ge-truck-n3",
-                          tags=["gauge:3ft"], visible=False)]
+                          tags=["gauge:3ft", f"family:{sg}"], visible=False),
+               locomotive(cape, name + " (3 ft 6 in)", desc + "3 ft 6 in (Cape) gauge.",
+                          "dibujaron/wpy-ge-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False)]
     for suffix, sname, image, colours in SCHEMES:
-        objects.append(car_style((sg, n3), suffix, sname, image, colours))
+        if suffix == "builder":            # the game's ALW Diesel Standard (base_scheme)
+            continue
+        objects.append(car_style((sg, n3, cape), suffix, sname, image, colours))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)
         f.write("\n")

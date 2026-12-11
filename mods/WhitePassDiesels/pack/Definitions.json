@@ -137,6 +137,74 @@
       }
     },
     {
+      "identifier": "dibujaron/wpy-ge-truck-cape",
+      "metadata": {
+        "name": "wpy-ge-truck-cape",
+        "description": "GE C-C truck, 34 in wheels, 3 ft 6 in gauge",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./wpy-ge-truck-cape",
+        "diameter": 0.8636,
+        "length": 4.22,
+        "numberOfAxles": 3,
+        "wheelTransforms": [
+          {
+            "path": [
+              "Wheelset0"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset1"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset2"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brakes"
+        },
+        "components": {
+          "renderergroup-truck": {
+            "kind": "RendererGroup",
+            "styleClass": "truck",
+            "material": {
+              "materialName": "Truck"
+            },
+            "colorGamma": 1.0,
+            "name": "RendererGroup Truck",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        },
+        "defaultProperties": {}
+      }
+    },
+    {
       "identifier": "dibujaron/wpy-shovelnose",
       "metadata": {
         "name": "GE 84-Ton C-C Shovelnose",
@@ -174,18 +242,18 @@
         "motorContinuousAmps": 600.0,
         "styles": {
           "Renderer.body": {
-            "color": "smooth(#3A6B3A, 0.7)",
-            "color1": "smooth(#E8BC3C, 0.7)",
-            "color2": "smooth(#3A6B3A, 0.7)",
-            "color3": "smooth(#141414, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-wings"
+            "color": "smooth(#0C0C0C, 0.7)",
+            "color1": "smooth(#0C0C0C, 0.7)",
+            "color2": "smooth(#0C0C0C, 0.7)",
+            "color3": "smooth(#B4B8BC, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-builder"
           },
           "Renderer.underframe": {
             "color": "1C1C1C",
             "customize-color": "Underframe"
           },
           "Renderer.pilot": {
-            "color": "3A6B3A",
+            "color": "0C0C0C",
             "customize-color": "Plow / Pilot"
           },
           "Renderer.truck": {
@@ -201,16 +269,16 @@
             "customize-color": "Grilles"
           },
           "Renderer.handrails": {
-            "color": "smooth(#E8BC3C, 0.7)",
+            "color": "smooth(#B4B8BC, 0.7)",
             "customize-color": "Handrails"
           },
           "Decal.railroadName": {
-            "color": "E8BC3C",
+            "color": "B4B8BC",
             "customize-color": "Lettering",
             "customize-text": "Railroad Name"
           },
           "Decal.roadNumber": {
-            "color": "E8BC3C",
+            "color": "B4B8BC",
             "customize-color": "Numbers"
           }
         },
@@ -1188,7 +1256,8 @@
           "diesel",
           "ge",
           "narrow gauge",
-          "gauge:3ft"
+          "gauge:3ft",
+          "family:dibujaron/wpy-shovelnose"
         ],
         "credits": "dibujaron"
       },
@@ -1218,18 +1287,18 @@
         "motorContinuousAmps": 600.0,
         "styles": {
           "Renderer.body": {
-            "color": "smooth(#3A6B3A, 0.7)",
-            "color1": "smooth(#E8BC3C, 0.7)",
-            "color2": "smooth(#3A6B3A, 0.7)",
-            "color3": "smooth(#141414, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-wings"
+            "color": "smooth(#0C0C0C, 0.7)",
+            "color1": "smooth(#0C0C0C, 0.7)",
+            "color2": "smooth(#0C0C0C, 0.7)",
+            "color3": "smooth(#B4B8BC, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-builder"
           },
           "Renderer.underframe": {
             "color": "1C1C1C",
             "customize-color": "Underframe"
           },
           "Renderer.pilot": {
-            "color": "3A6B3A",
+            "color": "0C0C0C",
             "customize-color": "Plow / Pilot"
           },
           "Renderer.truck": {
@@ -1245,16 +1314,16 @@
             "customize-color": "Grilles"
           },
           "Renderer.handrails": {
-            "color": "smooth(#E8BC3C, 0.7)",
+            "color": "smooth(#B4B8BC, 0.7)",
             "customize-color": "Handrails"
           },
           "Decal.railroadName": {
-            "color": "E8BC3C",
+            "color": "B4B8BC",
             "customize-color": "Lettering",
             "customize-text": "Railroad Name"
           },
           "Decal.roadNumber": {
-            "color": "E8BC3C",
+            "color": "B4B8BC",
             "customize-color": "Numbers"
           }
         },
@@ -2224,19 +2293,1065 @@
       }
     },
     {
-      "identifier": "dibujaron/wpy-shovelnose-wings",
+      "identifier": "dibujaron/wpy-shovelnose-3ft6in",
       "metadata": {
-        "name": "Two-Tone with Nose Wings",
+        "name": "GE 84-Ton C-C Shovelnose (3 ft 6 in)",
+        "description": "GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, Alco 6-251 engine, 800 hp. 3 ft 6 in (Cape) gauge.",
+        "tags": [
+          "diesel",
+          "ge",
+          "narrow gauge",
+          "gauge:3ft6in",
+          "family:dibujaron/wpy-shovelnose"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "DieselLocomotive",
+        "startingTractiveEffort": 50220,
+        "numMotors": 6,
+        "gearRatio": [
+          74,
+          11
+        ],
+        "wheelDiameterIn": 34.0,
+        "maxHorsepower": 800.0,
+        "maxSpeedMph": 40.0,
+        "notchRpm": [
+          400.0,
+          400.0,
+          475.0,
+          550.0,
+          625.0,
+          700.0,
+          775.0,
+          850.0,
+          1000.0
+        ],
+        "maxVoltage": 600.0,
+        "motorContinuousAmps": 600.0,
+        "styles": {
+          "Renderer.body": {
+            "color": "smooth(#0C0C0C, 0.7)",
+            "color1": "smooth(#0C0C0C, 0.7)",
+            "color2": "smooth(#0C0C0C, 0.7)",
+            "color3": "smooth(#B4B8BC, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-builder"
+          },
+          "Renderer.underframe": {
+            "color": "1C1C1C",
+            "customize-color": "Underframe"
+          },
+          "Renderer.pilot": {
+            "color": "0C0C0C",
+            "customize-color": "Plow / Pilot"
+          },
+          "Renderer.truck": {
+            "color": "1C1C1C",
+            "customize-color": "Trucks"
+          },
+          "Renderer.exhausts": {
+            "color": "4E3426",
+            "customize-color": "Stack"
+          },
+          "Renderer.grilles": {
+            "color": "2A2A2A",
+            "customize-color": "Grilles"
+          },
+          "Renderer.handrails": {
+            "color": "smooth(#B4B8BC, 0.7)",
+            "customize-color": "Handrails"
+          },
+          "Decal.railroadName": {
+            "color": "B4B8BC",
+            "customize-color": "Lettering",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.roadNumber": {
+            "color": "B4B8BC",
+            "customize-color": "Numbers"
+          }
+        },
+        "defaultProperties": {
+          "customize.front": "plow",
+          "customize.stack": "short",
+          "customize.weathering": "clean"
+        },
+        "modelIdentifier": "./wpy-shovelnose",
+        "carType": "LD",
+        "visibleInPlacer": false,
+        "basePrice": 30000,
+        "baseRoadNumber": "90",
+        "weightEmpty": 164600,
+        "truckIdentifier": "dibujaron/wpy-ge-truck-cape",
+        "loadSlots": [
+          {
+            "maximumCapacity": 400.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/diesel-fuel"
+          }
+        ],
+        "truckSeparation": 6.477,
+        "length": 13.753,
+        "couplerHeight": 0.835,
+        "airHosePosition": [
+          -0.345,
+          0.877,
+          0.1
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 40.0,
+        "components": {
+          "body": {
+            "kind": "RendererGroup",
+            "styleClass": "body",
+            "material": {
+              "materialName": "Exterior Colorable"
+            },
+            "colorGamma": 1.0,
+            "name": "Body",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-apply": {
+            "kind": "Script",
+            "scriptAsset": "rr/PaintMapRendererGroup",
+            "scriptInline": "",
+            "parameters": {
+              "styleClasses": [
+                "Renderer.body"
+              ]
+            },
+            "name": "Paint Apply",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "underframe": {
+            "kind": "RendererGroup",
+            "styleClass": "underframe",
+            "material": {
+              "materialName": "Underframe"
+            },
+            "colorGamma": 1.0,
+            "name": "Underframe",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "pilot": {
+            "kind": "RendererGroup",
+            "styleClass": "pilot",
+            "material": {
+              "materialName": "Pilot"
+            },
+            "colorGamma": 1.0,
+            "name": "Pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "exhausts": {
+            "kind": "RendererGroup",
+            "styleClass": "exhausts",
+            "material": {
+              "materialName": "Exhausts"
+            },
+            "colorGamma": 1.0,
+            "name": "Exhausts",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "grilles": {
+            "kind": "RendererGroup",
+            "styleClass": "grilles",
+            "material": {
+              "materialName": "Grille"
+            },
+            "colorGamma": 1.0,
+            "name": "Grilles",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "handrails": {
+            "kind": "RendererGroup",
+            "styleClass": "handrails",
+            "material": {
+              "materialName": "Handrails"
+            },
+            "colorGamma": 1.0,
+            "name": "Handrails",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-plow": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-plow",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front Plow",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-pilot": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-pilot",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front Pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-plow-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-plow"
+              ],
+              "key": "customize.front",
+              "value": "plow",
+              "defaultEnabled": true
+            },
+            "name": "Front Plow Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-pilot-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-pilot"
+              ],
+              "key": "customize.front",
+              "value": "pilot",
+              "defaultEnabled": false
+            },
+            "name": "Front Pilot Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "weathering": {
+            "kind": "Script",
+            "scriptInline": "\n// Swaps the body's albedo and mask for the chosen weathering look. The textures\n// are baked per look by blender/shovelnose.py (clean, weathered).\nvar _observer = null\n\nfunc apply(car) {\n    var look = car.properties[\"customize.weathering\"] ?? \"clean\"\n    for group in car.getComponentsForStyle(\"Renderer.body\") {\n        group.material.setTexture(\"_MainTex\", \"./wpy-shovelnose-albedo-\" + look)\n        group.material.setTexture(\"_MetallicGlossMap\", \"./mgs_wpy-shovelnose-\" + look)\n    }\n}\n\nfunc onModelLoad(car) {\n    apply(car)\n    _observer = car.properties.observe(\"customize.weathering\", false, (changed) => apply(car))\n}\n\nfunc onModelUnload(car) {\n    _observer?.dispose()\n    _observer = null\n}\n",
+            "name": "Weathering",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "stack-short": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-stack-short",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Stack short",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "stack-tall": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-stack-tall",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Stack tall",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "dieselexhaust-short": {
+            "kind": "DieselExhaust",
+            "name": "DieselExhaust short",
+            "transform": {
+              "position": [
+                0.0,
+                4.19825,
+                -2.45
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "dieselexhaust-tall": {
+            "kind": "DieselExhaust",
+            "name": "DieselExhaust tall",
+            "transform": {
+              "position": [
+                0.0,
+                4.438249999999999,
+                -2.45
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "stack-short-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "stack-short",
+                "dieselexhaust-short"
+              ],
+              "key": "customize.stack",
+              "value": "short",
+              "defaultEnabled": true
+            },
+            "name": "Stack short Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "stack-tall-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "stack-tall",
+                "dieselexhaust-tall"
+              ],
+              "key": "customize.stack",
+              "value": "tall",
+              "defaultEnabled": false
+            },
+            "name": "Stack tall Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                3.8382499999999995,
+                5.98
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                3.45,
+                -6.72
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "horn": {
+            "kind": "Horn",
+            "defaultHornIdentifier": "rr/horn-nathan-m3",
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0.0,
+                3.8982499999999995,
+                3.9
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.72,
+                2.85,
+                4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "conductor-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Conductor Seat",
+            "transform": {
+              "position": [
+                -0.72,
+                2.85,
+                4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-cab-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Left Cab Ladder",
+            "transform": {
+              "position": [
+                -1.4977999999999998,
+                1.05,
+                4.25
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-cab-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Right Cab Ladder",
+            "transform": {
+              "position": [
+                1.4977999999999998,
+                1.05,
+                4.25
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadtarget": {
+            "kind": "LoadTarget",
+            "radius": 1.8,
+            "slotIndex": 0,
+            "name": "LoadTarget",
+            "transform": {
+              "position": [
+                0.0,
+                0.8,
+                0.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              5.5,
+              0.6,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -1.4577999999999998,
+                1.75,
+                -0.6
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              5.5,
+              0.6,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                1.4577999999999998,
+                1.75,
+                -0.6
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.6,
+              0.4,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Left Road Number",
+            "transform": {
+              "position": [
+                -1.4577999999999998,
+                1.95,
+                4.9
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.6,
+              0.4,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Right Road Number",
+            "transform": {
+              "position": [
+                1.4577999999999998,
+                1.95,
+                4.9
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.5,
+              0.3,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number",
+            "transform": {
+              "position": [
+                0.0,
+                1.95,
+                6.55
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/wpy-shovelnose-wp",
+      "metadata": {
+        "name": "White Pass",
         "description": "",
         "tags": [],
         "credits": "dibujaron"
       },
       "definition": {
         "kind": "CarStyle",
-        "name": "Two-Tone with Nose Wings",
+        "name": "White Pass",
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
-          "dibujaron/wpy-shovelnose-3ft"
+          "dibujaron/wpy-shovelnose-3ft",
+          "dibujaron/wpy-shovelnose-3ft6in"
         ],
         "styles": {
           "Renderer.body": {
@@ -2244,7 +3359,7 @@
             "color1": "smooth(#E8BC3C, 0.7)",
             "color2": "smooth(#3A6B3A, 0.7)",
             "color3": "smooth(#141414, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-wings"
+            "image": "./wpy-shovelnose-paintmap-wp"
           },
           "Renderer.pilot": {
             "color": "3A6B3A"
@@ -2263,6 +3378,51 @@
           },
           "Decal.roadNumber": {
             "color": "E8BC3C"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/wpy-shovelnose-ds",
+      "metadata": {
+        "name": "Durango & Silverton",
+        "description": "",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Durango & Silverton",
+        "carIdentifiers": [
+          "dibujaron/wpy-shovelnose",
+          "dibujaron/wpy-shovelnose-3ft",
+          "dibujaron/wpy-shovelnose-3ft6in"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "smooth(#7A2E30, 0.7)",
+            "color1": "smooth(#E8822E, 0.7)",
+            "color2": "smooth(#7A2E30, 0.7)",
+            "color3": "smooth(#7A2E30, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-wp"
+          },
+          "Renderer.pilot": {
+            "color": "1C1C1C"
+          },
+          "Renderer.handrails": {
+            "color": "smooth(#7A2E30, 0.7)"
+          },
+          "Renderer.underframe": {
+            "color": "1C1C1C"
+          },
+          "Renderer.truck": {
+            "color": "1C1C1C"
+          },
+          "Decal.railroadName": {
+            "color": "F2F2F2"
+          },
+          "Decal.roadNumber": {
+            "color": "F2F2F2"
           }
         }
       }
@@ -2280,7 +3440,8 @@
         "name": "Uintah & Western",
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
-          "dibujaron/wpy-shovelnose-3ft"
+          "dibujaron/wpy-shovelnose-3ft",
+          "dibujaron/wpy-shovelnose-3ft6in"
         ],
         "styles": {
           "Renderer.body": {
@@ -2288,95 +3449,7 @@
             "color1": "smooth(#8C2A1E, 0.7)",
             "color2": "smooth(#3A3A3A, 0.7)",
             "color3": "smooth(#E2C27A, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-stripewings"
-          },
-          "Renderer.pilot": {
-            "color": "3A3A3A"
-          },
-          "Renderer.handrails": {
-            "color": "smooth(#8C2A1E, 0.7)"
-          },
-          "Renderer.underframe": {
-            "color": "1C1C1C"
-          },
-          "Renderer.truck": {
-            "color": "1C1C1C"
-          },
-          "Decal.railroadName": {
-            "color": "E2C27A"
-          },
-          "Decal.roadNumber": {
-            "color": "E2C27A"
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/wpy-shovelnose-twotone",
-      "metadata": {
-        "name": "Two-Tone",
-        "description": "",
-        "tags": [],
-        "credits": "dibujaron"
-      },
-      "definition": {
-        "kind": "CarStyle",
-        "name": "Two-Tone",
-        "carIdentifiers": [
-          "dibujaron/wpy-shovelnose",
-          "dibujaron/wpy-shovelnose-3ft"
-        ],
-        "styles": {
-          "Renderer.body": {
-            "color": "smooth(#3A6B3A, 0.7)",
-            "color1": "smooth(#E8BC3C, 0.7)",
-            "color2": "smooth(#3A6B3A, 0.7)",
-            "color3": "smooth(#141414, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-twotone"
-          },
-          "Renderer.pilot": {
-            "color": "3A6B3A"
-          },
-          "Renderer.handrails": {
-            "color": "smooth(#E8BC3C, 0.7)"
-          },
-          "Renderer.underframe": {
-            "color": "1C1C1C"
-          },
-          "Renderer.truck": {
-            "color": "1C1C1C"
-          },
-          "Decal.railroadName": {
-            "color": "E8BC3C"
-          },
-          "Decal.roadNumber": {
-            "color": "E8BC3C"
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/wpy-shovelnose-stripe",
-      "metadata": {
-        "name": "Belt Stripe",
-        "description": "",
-        "tags": [],
-        "credits": "dibujaron"
-      },
-      "definition": {
-        "kind": "CarStyle",
-        "name": "Belt Stripe",
-        "carIdentifiers": [
-          "dibujaron/wpy-shovelnose",
-          "dibujaron/wpy-shovelnose-3ft"
-        ],
-        "styles": {
-          "Renderer.body": {
-            "color": "smooth(#3A3A3A, 0.7)",
-            "color1": "smooth(#8C2A1E, 0.7)",
-            "color2": "smooth(#3A3A3A, 0.7)",
-            "color3": "smooth(#E2C27A, 0.7)",
-            "image": "./wpy-shovelnose-paintmap-stripe"
+            "image": "./wpy-shovelnose-paintmap-uw"
           },
           "Renderer.pilot": {
             "color": "3A3A3A"
@@ -2412,7 +3485,8 @@
         "name": "Solid",
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
-          "dibujaron/wpy-shovelnose-3ft"
+          "dibujaron/wpy-shovelnose-3ft",
+          "dibujaron/wpy-shovelnose-3ft6in"
         ],
         "styles": {
           "Renderer.body": {

@@ -14,29 +14,6 @@ import numpy as np
 ZONE_RGBA = np.array([[0, 0, 0, 255], [255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255]], np.uint8)
 
 
-def scheme_twotone(x, y, z, g):
-    """Light upper body, dark lower body, a thin pinstripe between, dark roof
-    (the White Pass arrangement: Primary upper, Secondary lower, Tertiary
-    pinstripe, Extra roof and radiator housing)."""
-    zone = np.where(z > g["band"], 1, 2)
-    zone = np.where(np.abs(z - g["band"]) < 0.035, 3, zone)
-    zone = np.where(z > g["roof"] - 0.28, 0, zone)
-    return zone
-
-
-def scheme_stripe(x, y, z, g):
-    """One body colour with a broad stripe at the belt line; roof in Extra."""
-    zone = np.full(x.shape, 1)
-    zone = np.where(np.abs(z - g["band"]) < 0.16, 3, zone)
-    zone = np.where(z > g["roof"] - 0.28, 0, zone)
-    return zone
-
-
-def scheme_solid(x, y, z, g):
-    """Everything Primary."""
-    return np.full(x.shape, 1)
-
-
 def wing_band(x, y, g):
     """Belt height with the nose chevron: the line drops toward the front and
     meets in a point under the headlight."""
@@ -63,13 +40,29 @@ def scheme_wings(x, y, z, g):
     return zone
 
 
+def scheme_builder(x, y, z, g):
+    """Builder's Black: one body colour with a thin stripe along the belt that
+    follows the nose chevron; roof in Extra."""
+    zone = np.full(x.shape, 1)
+    zone = np.where(np.abs(z - wing_band(x, y, g)) < 0.04, 3, zone)
+    zone = np.where(z > g["roof"] - 0.28, 0, zone)
+    return zone
+
+
+def scheme_solid(x, y, z, g):
+    """Everything Primary."""
+    return np.full(x.shape, 1)
+
+
+# The same scheme names on both locos (tools/definitions.py): wp, ds, uw, builder, solid.
+# The shovelnose's D&S uses the wp map in its own colours.
 SCHEMES = {
-    "twotone": scheme_twotone,
-    "stripe": scheme_stripe,
+    "wp": scheme_wings,
+    "uw": scheme_stripe_wings,
+    "builder": scheme_builder,
     "solid": scheme_solid,
-    "wings": scheme_wings,
-    "stripewings": scheme_stripe_wings,
 }
+
 
 
 def rasterize(tris_uv, tris_co, size, rule, geom, pad=6, ss=4):
