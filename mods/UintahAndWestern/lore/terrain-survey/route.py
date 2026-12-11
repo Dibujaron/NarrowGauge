@@ -63,7 +63,8 @@ def cell_tables(G, WF, cell):
     hand, A, dch = WF.flood(X, Z)
     # floodplain per m by the RAIL's height over the water (as cost.py's grade line, 2026-12-10): rail h
     # over the ground stands hand + h over the creek; a bank above the flood line pays its fill, not this
-    frate = np.where((hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400),
+    ffh = cost.flood_height(A)          # the flood stands higher the bigger the creek (cost.flood_height)
+    frate = np.where((hand <= ffh) & (A >= p['stream_area']) & (dch <= 400),
                      p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
     fhand = np.clip(hand, 0, None)
     # the most drainage crossing the cell (a channel through it): sample a 10 m lattice over the cell
@@ -102,7 +103,7 @@ def cell_tables(G, WF, cell):
             tun = np.where(-h >= p['cover'], p['tunnel'] + p['portals'] / 400.0, np.inf)
             fo = fopen[sl, None]
             earth_w = np.where((fo > 0) & (h > 1), np.minimum(earth, 1e9) * (1 - fo) + np.minimum(tres, 1e9) * fo, earth)   # (min: inf x 0 is NaN, and NaN steps broke the search)   # wash: open the channel
-            earth_w = earth_w + frate[sl, None] * np.clip(1 - (fhand[sl, None] + h) / (p['flood_h'] + 1), 0, 1)
+            earth_w = earth_w + frate[sl, None] * np.clip(1 - (fhand[sl, None] + h) / (ffh[sl, None] * 4 / 3), 0, 1)
             c = np.minimum(np.minimum(earth_w, tres), tun) + p['track']
             c = np.where(np.isfinite(c), np.minimum(c, 1e9), 1e9)   # NaN (no ground, no drainage): impassable
             # onto the HS lattice: between the 1 m sections, the dearer neighbour where either is impassable

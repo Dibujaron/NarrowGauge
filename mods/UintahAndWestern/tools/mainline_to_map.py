@@ -56,6 +56,7 @@ ap.add_argument('--line', help='an optimize.py line JSON (x, z, rail, ground, km
 ap.add_argument('--tag', default='ml', help='id tag: nodes N-<tag>-..., segments S-<tag>-...; only track with this tag is replaced. Rail curve to mainline-rail.npy (ml) or rail-<tag>.npy for roadbed.py')
 ap.add_argument('--join-start', action='store_true', help='start on the existing node of another line within 2 m of the first node (an upper segment on its lower one)')
 ap.add_argument('--water-bank', type=float, default=4.0, help='a trestle reaches this far past the edge of the water it crosses (m)')
+ap.add_argument('--vsmooth', type=float, default=50.0, help='vertical curves: smooth the rail along the line with a Gaussian of this sigma (m; 0 = off). The optimizer prices only the grade limit, not grade changes, and humped the rail 1-2 m every 100 m to save earthwork (author, 2026-12-11: "rollercoaster bumps" at N-mh-ece8-028400). A weighted mean of grades: never steeper than the ruling grade. Ends stay put.')
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -126,6 +127,15 @@ if geo is not None:                       # a node at each end of every curve; n
     ends = ends[(ends > q[0] + 12) & (ends < q[-1] - 12) & (np.abs(np.r_[geo['lay'].D[1:-1], geo['lay'].D[1:-1]]) > 1e-6)]
     near = np.array([np.abs(ends - v).min() < 12 if len(ends) else False for v in q]); near[[0, -1]] = False
     q = np.unique(np.r_[q[~near], ends])
+if a.vsmooth > 0:                         # vertical curves (see --vsmooth), on a 1 m grid
+    from scipy.ndimage import gaussian_filter1d as _gf
+    _u = np.arange(0, L[-1] + 1e-9, 1.0); _e = np.interp(_u, L, e)
+    _es = _gf(_e, a.vsmooth, mode='nearest')
+    _r = 3 * a.vsmooth                   # pin the ends (joins, yard leads): fade the difference in over 3 sigma
+    _es += (_e[0] - _es[0]) * np.clip(1 - _u / _r, 0, 1) + (_e[-1] - _es[-1]) * np.clip(1 - (_u[-1] - _u) / _r, 0, 1)
+    _d = np.interp(L, _u, _es) - e
+    print(f'vertical curves (sigma {a.vsmooth:.0f} m): rail moved {np.abs(_d).max():.2f} m at most, median {np.median(np.abs(_d)):.2f} m')
+    e = e + _d
 X, Z, E, G = (np.interp(q, L, v) for v in (x, z, e, g))
 # heading and grade from the dense line around each node (central difference over +-10 m)
 d = 10.0

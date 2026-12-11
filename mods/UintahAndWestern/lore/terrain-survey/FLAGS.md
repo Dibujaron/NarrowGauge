@@ -144,3 +144,11 @@ Then:
 5. Full carve: UW_GROUND_CACHE=C:/Users/dibuj/dev/uw-ground-all python tools/roadbed.py --no-wall 42.62-42.69.
    This also clears the old Myton yard grading.
 6. python tools/places_to_map.py (refresh the spawns).
+
+**2026-12-11: small changes should be small (to do the next time it's needed).** A few branch fixes cost 3 full
+terrain rebuilds and 3 full carves (~2 h). Before the next small change that would need one, build:
+1. an incremental carve: roadbed.py on only the tiles under changed lines (old and new path), restoring just those;
+2. an incremental build_terrain.py: only the tiles new or restored since the last build;
+3. a coverage check before any map write: every line point with live tiles within 100 m (mainline_to_map drops those
+   nodes silently: a 1 km gap on Mountain Home this time). Fetch or restore them in one go first.
+Also: keep the trim for when the lines are final, or a wider margin; refine a km window, not a whole line.

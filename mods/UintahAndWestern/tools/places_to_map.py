@@ -23,12 +23,12 @@ a = ap.parse_args()
 
 # line key -> (file, name on mileposts, km range drawn in the map)
 LINES = {'main': ('mainline.json', 'Main', (0.325, 133.55)),
-         'river': ('branches/river.json', 'River Branch', None),
+         'river': ('branches/river.json', 'Tabiona Branch', None),
          'vernal-lo': ('branches/vernal-lo.json', 'Vernal Sub', None),
          'vernal-hi': ('branches/vernal-hi.json', 'Vernal Sub (Uinta front)', None),
          'mtnhome-lo': ('branches/mtnhome-lo.json', 'Mountain Home Branch', None),
          'mtnhome-hi': ('branches/mtnhome-hi.json', 'Mountain Home Branch (upper)', None)}
-SHORT = {'main': 'main', 'river': 'river', 'vernal-lo': 'vernal', 'vernal-hi': 'uinta', 'mtnhome-lo': 'mtnhome', 'mtnhome-hi': 'moonlake'}
+SHORT = {'main': 'main', 'river': 'tabiona', 'vernal-lo': 'vernal', 'vernal-hi': 'uinta', 'mtnhome-lo': 'mtnhome', 'mtnhome-hi': 'moonlake'}
 # towns: (name, line, x, z) at the surveyed town points (branches/run-branches.sh vias and ends; lore/branches.md);
 # Wellington and Myton at the main line's yard limits
 TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),

@@ -42,6 +42,7 @@ SITES = {
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITES))
 ap.add_argument('--write', action='store_true', help='write Data/Map.json and the rail-yd npy files')
+ap.add_argument('--no-plane', action='store_true', help='leave switches on their own ground lines (to compare)')
 ap.add_argument('--smooth', type=float, default=120.0, help='ground smoothing along a track (m, gaussian sigma)')
 ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
 ap.add_argument('--near', type=float, default=60.0, help='tracks this close to the main take its height across (m)')
@@ -287,6 +288,52 @@ for t in tracks:                                             # no reference at a
         if k not in H:
             kn = min(H, key=lambda h: math.hypot(nodes[h]['x'] - nodes[k]['x'], nodes[h]['z'] - nodes[k]['z']) if h in nodes else 1e18)
             H[k] = H[kn]
+# Switches on a plane (2026-12-11): the game finds the frog in 3D, rails within 2 cm (Track.SwitchGeometry.Intersects,
+# LineSegment.Intersects tolerance 0.02). Legs on their own ground lines left a switch on different grades (one -2.5%,
+# the other -0.1% at Wellington) and passed over each other: 14 switches failed in game. The rails stand at their
+# track centre's height (level across), so at the frog two centres 1.435 m apart must be level with each other: no
+# cross-slope. Each cluster of switches (joined through shared neighbours: a ladder is one) and all their neighbours
+# go on one plane graded along the switches' heading and level across it, fitted to their heights; through an anchor
+# (a main-line end) if the cluster has one, on its grade. Node pitches
+# there come from the plane along each node's own yaw (see pitch below).
+PLANE = {}                                                   # node key -> (a, b, c): y = a + b x + c z
+_nb = {}
+for ka, kb, _ in segs: _nb.setdefault(ka, set()).add(kb); _nb.setdefault(kb, set()).add(ka)
+_sw = [k for k, n in deg.items() if n == 3]
+_par = {k: k for k in _sw}
+def _find(k):
+    while _par[k] != k: _par[k] = _par[_par[k]]; k = _par[k]
+    return k
+_owner = {}
+for k in _sw:
+    for o in _nb[k] | {k}:
+        if o in _owner: _par[_find(k)] = _find(_owner[o])
+        else: _owner[o] = k
+_cl = {}; _moved = []
+for k in _sw: _cl.setdefault(_find(k), set()).update(_nb[k] | {k})
+def _pos(k): return (nodes[k]['x'], nodes[k]['z'])
+for zone in ([] if a.no_plane else _cl.values()):
+    # and nodes a short segment (under 10 m) away: left on their own line, a 0.6 m piece to a dock track
+    # climbed 17% (2026-12-11)
+    for _ in range(5):
+        zone |= {o for k in list(zone) for o in _nb.get(k, ()) if math.dist(_pos(k), _pos(o)) < 10.0}
+    zone = [k for k in zone if 'tt' not in nodes[k]]
+    anc = [k for k in zone if nodes[k]['anchor']]
+    X_ = np.array([[1.0, nodes[k]['x'], nodes[k]['z']] for k in zone]); Y_ = np.array([H[k] for k in zone])
+    if anc:                                                  # through the anchor, on its grade along its yaw, level across
+        n_ = nodes[anc[0]]; p_, y_ = map(math.radians, n_['anchor'][1][:2]) if n_['anchor'][1] else (0.0, 0.0)
+        g_ = -math.tan(p_); b_, c_ = g_ * math.sin(y_), g_ * math.cos(y_)
+        coef = np.array([H[anc[0]] - b_ * n_['x'] - c_ * n_['z'], b_, c_])
+    else:                                                    # its grade along the switches' heading, level across
+        _y2 = np.radians([2 * nodes[k]['yaw'] for k in zone if k in _par])
+        _h = 0.5 * math.atan2(np.sin(_y2).sum(), np.cos(_y2).sum()); ux, uz = math.sin(_h), math.cos(_h)
+        _a, _g = np.linalg.lstsq(np.c_[np.ones(len(zone)), X_[:, 1] * ux + X_[:, 2] * uz], Y_, rcond=None)[0]
+        coef = np.array([_a, _g * ux, _g * uz])
+    for k in zone:
+        if not nodes[k]['anchor']:
+            y_new = float(coef[0] + coef[1] * nodes[k]['x'] + coef[2] * nodes[k]['z']); _moved.append(abs(y_new - H[k])); H[k] = y_new
+        PLANE[k] = coef
+print(f'{len(_cl)} switch clusters on planes ({len(PLANE)} nodes): heights moved {max(_moved + [0.0]):.2f} m at most, median {np.median(_moved + [0.0]):.2f} m')
 
 # ---- ids, rotations ----------------------------------------------------------------------------------------------------
 for i, (k, n) in enumerate(sorted(nodes.items(), key=lambda kv: (kv[1]['x'], kv[1]['z']))):
@@ -296,6 +343,9 @@ for t in tracks:                                             # pitch from the tr
     K = t['K']; d = np.r_[0, np.cumsum([math.dist(t['V'][j][:2], t['V'][j + 1][:2]) for j in range(len(K) - 1)])]
     for j, k in enumerate(K):
         if k in pitch or nodes[k]['anchor'] or 'tt' in nodes[k]: continue
+        if k in PLANE:                                       # on a switch plane: its slope along the node's yaw
+            yr = math.radians(nodes[k]['yaw'])
+            pitch[k] = -math.degrees(math.atan(PLANE[k][1] * math.sin(yr) + PLANE[k][2] * math.cos(yr))); continue
         ja, jb = max(0, j - 1), min(len(K) - 1, j + 1)
         g = (H[K[jb]] - H[K[ja]]) / max(d[jb] - d[ja], 1e-6)
         if abs(((t['V'][j][2] - nodes[k]['yaw'] + 180) % 360) - 180) > 90: g = -g
@@ -340,6 +390,11 @@ for k, nseg in deg.items():
             problems.append(f"switch {nodes[k]['id']}: legs never {GAUGE_STD} m apart within their segments "
                             f"(max {sep.max():.2f} m; legs {math.dist(P3(k)[[0,2]], P3(legs[0])[[0,2]]):.0f} / "
                             f"{math.dist(P3(k)[[0,2]], P3(legs[1])[[0,2]]):.0f} m) [{who(k)}]")
+        else:                                                # the game's frog test is 3D: rails within 2 cm there
+            p = C[0][hit[0]]; j = int(np.argmin(np.hypot(C[1][:, 0] - p[0], C[1][:, 2] - p[2])))
+            dy = abs(p[1] - C[1][j, 1])
+            if dy > 0.035:                                   # in game: 3 cm passed, 4 cm failed (2026-12-11)
+                problems.append(f"switch {nodes[k]['id']}: legs {dy * 100:.0f} cm apart in height at the frog (the game allows ~3) [{who(k)}]")
     if sorted(side).count(1) not in (1, 2): problems.append(f"switch {nodes[k]['id']}: all three segments on one side")
 for k in bad: problems.append(f"node {nodes[k]['id']} at ({nodes[k]['x']:.1f}, {nodes[k]['z']:.1f}) has {deg[k]} segments [{who(k)}]")
 # fouling: track centres closer than --clear m where the two segments share no node (a crossing or a tight squeeze)

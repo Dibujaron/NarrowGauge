@@ -74,6 +74,10 @@ PRICE = dict(
     steep=((0.02, 40.0),),          # extra per m of line above each grade (compensated for curvature below)
     ruling=float(os.environ.get('UW_RULING', '0.03')), ruling_c=20000.0,
     stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
+    # the flood stands higher the bigger the creek (2026-12-11, author: banks around the towns on the flats;
+    # at a flat 3 m for every channel over 2 km2, dry washes of 3-4 km2 put the rail 4 m up on a bank across
+    # Fort Duchesne and Altamont): flood_h_min m at stream_area, rising with log area to flood_h at flood_A km2
+    flood_h_min=0.5, flood_A=1000.0,
     offmap=1e5,                     # per m off the game's terrain tiles
     edge=5000.0, edge_reach=150.0,  # per m within edge_reach m of unfetched ground (see stations())
     trace_area=5.0, trace_reach=300.0,   # km2, m: D8 draws this big within this far of a traced creek are that creek (tools/creeks_all.py --area)
@@ -577,7 +581,7 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
             if clr[i] > 0: cg += pr[12]             # a creek: bridged with clearance; short of it (on the ground, or a low deck) all but forbidden
             if bed[i] == bed[i] and e < bed[i] + 0.5: cg += pr[12]   # on the ground below a creek's bed beside the line: the cut takes the creek
             if fwl[i] == fwl[i]:                    # on the floodplain: washouts and scour, less the higher the rail stands over the water
-                fr = 1.0 - (e - fwl[i]) / (fh + 1.0)
+                fr = 1.0 - (e - fwl[i]) / (fh[i] * 4.0 / 3.0)   # free a third of the flood height over it (1 m on a big river)
                 if fr > 0: cg += frt[i] * min(fr, 1.0)
             cb = pr[3] + pr[4] * h + pr[11] * h * h if (h >= 1.0 and h <= pr[6]) else INF
             if clr[i] > 0 and h < clr[i]: cb += pr[12]
@@ -654,6 +658,12 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
         jl = lo[i] + jl - dd - lo[i - 1]; s_ = sp
     return tot, prof, state
 
+def flood_height(A):
+    """How high a creek of A km2 floods over its level (m): see PRICE flood_h, flood_h_min, flood_A."""
+    p = PRICE
+    f = np.log10(np.maximum(np.asarray(A, float), p['stream_area']) / p['stream_area']) / math.log10(p['flood_A'] / p['stream_area'])
+    return p['flood_h_min'] + (p['flood_h'] - p['flood_h_min']) * np.clip(f, 0.0, 1.0)
+
 BAND = 8.0       # m: the DP first searches rail heights this close to the current grade line (cen)
 
 def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
@@ -670,7 +680,7 @@ def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
     nm = 1 if (hp[0] >= 1e11 and hp[1] >= 1e11 and modes[0] <= 0 and modes[1] <= 0) else 3
     args = (st['g0'], st['cut_e'], st['cut_r'], st['fill'], st['wall'], st['deep'], np.asarray(lam, float), st['wt'],
             st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
-            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'], st['fwl'], st['frt'], float(p['flood_h']))
+            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'], st['fwl'], st['frt'], st['ffh'])
     tot = math.inf
     if cen is not None:
         # first within BAND of the current grade line (~6x less work); if that finds nothing or the
@@ -754,7 +764,8 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
         # bed_reach m of its channel, or the cut becomes the creek (the 3% line ran 3 km in a trench
         # 4-22 m below a 12 km2 creek's bed in the side canyon west of Gate Canyon)
         bedc = np.where((A >= p['stream_area']) & (dch <= p['bed_reach']), g0 - hand, np.nan)
-        inpl = (hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400)
+        ffh = flood_height(A)
+        inpl = (hand <= ffh) & (A >= p['stream_area']) & (dch <= 400)
         # priced in the grade line by the RAIL's height above the water (2026-12-10, author: the River
         # Branch "doesn't seem to follow the river at all": by the ground's height, the whole flat floor
         # of a big river's valley paid ~330 per m whatever the track stood on, so the line climbed 50-60 m
@@ -765,7 +776,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
     else:
         A = W(x, z)
         stream = np.where(A > p['stream_area'], p['stream'] * (1 + np.log10(np.maximum(A, 1e-9) / p['stream_area'])), 0.0)
-    if WF is None: bedc = np.full(len(g0), np.nan); fwl = np.full(len(g0), np.nan); frt = np.zeros(len(g0))
+    if WF is None: bedc = np.full(len(g0), np.nan); fwl = np.full(len(g0), np.nan); frt = np.zeros(len(g0)); ffh = np.full(len(g0), PRICE['flood_h'])
     off = np.isnan(g0)
     # near the edge of the fetched ground: the map export leaves out track within ~100 m of an unfetched
     # tile, and the line drifted there unseen (2026-12-10: 1.25 km missing at km 122.8-124.05). A
@@ -876,7 +887,7 @@ def stations(G, W, lay, s0, s1, ds=20.0, WF=None, anchors=(None, None)):
             if cl > 0:                                       # a creek: bridged with clearance across its channel
                 clear = np.where(wide, np.maximum(clear, cl), clear)
     washes = [w_ for w_ in washes if s0 <= w_[0] <= s1]
-    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc, fwl=fwl, frt=frt)
+    return dict(s=s, x=x, z=z, hd=hd, kap=kap, g0=g0, cut_e=ce, cut_r=cr, fill=fl, wall=wl, deep=dq, wside=wsd, w=w, ds=d, wt=wt, plan=plan, A=A, open=op, washes=washes, comp=comp, clear=clear, bed=bedc, fwl=fwl, frt=frt, ffh=ffh)
 
 _CK = False
 def creeks():

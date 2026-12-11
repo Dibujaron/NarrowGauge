@@ -14,7 +14,7 @@ All are sketch routes at the same 4% / curvature limits as the main line.
 |---|---|---|---|---|---|
 | **Main line, Nine Mile Subdivision** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
 | **Main line, Vernal Subdivision** | Myton – **Roosevelt** (15 km) – **Fort Duchesne** (29) – **Vernal** (66) – up the Uinta front – **Dyer** (130) | 130 km | To Vernal: rolling, at most about 1.6% to Fort Duchesne, then Asphalt Ridge at up to about 2.6%. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 87–103 | To Vernal ~1897–1900; on to Dyer ~1902–04 | **Main line** (not a branch): every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
-| **River Branch** (author, 2026-12-07) | Myton – Bridgeland – **Theodore** (real Duchesne, km 31) – Utahn – **Tabiona** – **Hanna** (about 76) | about 76 km | River grade all the way up the Duchesne: about 0.4% to Theodore, then about 0.8% (at most about 1.3% over 1 km) to Hanna | To Theodore ~1906; on to Hanna ~1908–12 | Farm produce, stock, the county seat after 1914; **logs and lumber** from the **Hanna sawmill** at the top. |
+| **Tabiona Branch** (was the River Branch; renamed 2026-12-11: it leaves the river more than expected) (author, 2026-12-07) | Myton – Bridgeland – **Theodore** (real Duchesne, km 31) – Utahn – **Tabiona** – **Hanna** (about 76) | about 76 km | River grade all the way up the Duchesne: about 0.4% to Theodore, then about 0.8% (at most about 1.3% over 1 km) to Hanna | To Theodore ~1906; on to Hanna ~1908–12 | Farm produce, stock, the county seat after 1914; **logs and lumber** from the **Hanna sawmill** at the top. |
 | **Mountain Home Branch** (in, author 2026-12-07) | Lake Fork Jct (just out of Myton) – up the Lake Fork – Upalco – Altamont – **Mountain Home** – **Moon Lake** | 62 km | Easy up the Lake Fork farmland to Altamont; climbs about 1,000 m in all to 2,475 m, max 3.7% | ~1906–10, after the reservation opens | **Logs** down to the Mountain Home mill; **lumber, ties and mine timbers** out; summer tourists to Moon Lake. |
 
 Total: about **415 km** (sketch lengths).
@@ -48,7 +48,7 @@ Draft, 2026-12-07. Called the **Mountain Home Branch**, not the timber branch: i
 - **Mountain Home is the line's base, and the road's third hub** after Myton and Vernal: the **sawmill**, an engine house and a small yard. **Logs** come down to it from logging spurs in the forest above (steep, temporary, Shay country, which suits the base game's logging engines). **Lumber, ties and mine timbers** go out down the branch. Keeping the mill here takes traffic away from Myton rather than adding to it.
 - **Why ~1906–10.** The 1905 opening of the reservation **(real)** put thousands of homesteaders into a nearly treeless basin, and they all needed lumber. In the progression it is a post-1905 milestone, like the farm branches.
 
-### The River Branch
+### The Tabiona Branch
 
 Draft, 2026-12-07. The old Theodore branch, carried on up the Duchesne River to Tabiona and Hanna (author).
 
@@ -66,7 +66,7 @@ The Uinta forest runs along the whole south face of the range, not just above Mo
 |---|---|---|
 | **Lake Fork and Yellowstone drainages**, above Mountain Home | The biggest stand within reach; the main logging district | Log loaders on spurs above Mountain Home, feeding the **Mountain Home sawmill** (logs → lumber) |
 | **The pine plateau on the Vernal Subdivision** above the Uinta front (Vernal Subdivision km ~103–120, 2,550–2,790 m) | The mine's own timber: props and lagging for Dyer, ties for the road. Real mining districts cut their timber close by | A small **tie and timber camp**: loads `rr/ties` and lumber. Ties feed the road's own siding milestones |
-| **Upper Duchesne**, above Hanna | The hills at the head of the River Branch | Log spurs above Hanna, feeding the **Hanna sawmill** |
+| **Upper Duchesne**, above Hanna | The hills at the head of the Tabiona Branch | Log spurs above Hanna, feeding the **Hanna sawmill** |
 | West Tavaputs near **Soldier Creek summit** | Mostly pinyon and juniper with some fir and aspen near the summit; poor sawtimber | Not used, or a small post-and-pole loading |
 
 So no one mill needs every log on the system: Mountain Home and Hanna each saw their own district's timber, and the plateau camp supplies the mine and the track gangs. Together with the Nine Mile gravel pit (ballast), the road makes most of its own track materials; only rail comes in over the Wellington dock.
@@ -130,7 +130,7 @@ Kilometres from Myton (Lake Fork Jct is at about km 0.3).
 | 57 | 2,326 m | Raspberry Draw | Log spur |
 | 62.3 | 2,474 m | **Moon Lake** | Terminal: summer resort |
 
-### River Branch
+### Tabiona Branch
 
 Kilometres from Myton. Above Theodore the positions come from a rough least-cost path up the river (2026-12-07) and will move.
 
@@ -167,7 +167,7 @@ Kilometres from Myton. Above Theodore the positions come from a rough least-cost
 
 1. **Main line Wellington – Myton**, with the Wellington smelter and transload dock, and Myton yard.
 2. **Vernal Subdivision** to Vernal, then on up the Uinta front to Dyer: the reason the road exists.
-3. **River Branch** to Theodore, later on to Tabiona and Hanna: easy, and it gives Myton something to switch.
+3. **Tabiona Branch** to Theodore, later on to Tabiona and Hanna: easy, and it gives Myton something to switch.
 4. **Mountain Home Branch** to Mountain Home and Moon Lake.
 5. Option: the 3% main-line relocation.
 

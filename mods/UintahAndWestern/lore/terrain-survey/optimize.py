@@ -105,19 +105,59 @@ def fit_ends(P, R, s0, end_pt):
     if D[-2] > 1e-6: R[-2] = max(LIMIT['rmin'], min(R[-2], en / math.tan(D[-2] / 2)))
     return R
 
+# towns the line must pass (UW_TOWNS="x,z;x,z", env so the workers see it): no move takes the line more than
+# TOWN_REACH m from one, or further than it is (2026-12-11: with the stray town locks gone the line drifted 150-250 m
+# off Roosevelt, Fort Duchesne and Altamont)
+TOWNS = [tuple(float(v) for v in t.split(',')) for t in os.environ.get('UW_TOWNS', '').split(';') if t]
+TOWN_REACH = 40.0
+def town_dist(lay):
+    if not TOWNS: return []
+    s_ = np.arange(0.0, lay.length, 10.0); x_, z_, _, _ = lay.at(s_)
+    return [float(np.min(np.hypot(x_ - tx, z_ - tz))) for tx, tz in TOWNS]
+
+TOWN_STRAIGHT = 600.0   # m: a straight between two frozen curves (a town's) never drops below this, or below what it has
+
+def frozen_after(fr, mv):
+    """Frozen flags after move mv. A one-PI move on a frozen PI (its radius, or a slide along its town straight:
+    candidates() makes no other) keeps it frozen (2026-12-11: the town curves came from the seed fit at R 60-66 and,
+    frozen with their PIs, could never ease; author at S-mh-9415-028219 and S-rv-d80f-028173)."""
+    i0, i1, newP, newR = mv; m = len(newR)
+    keep = m == 1 and i0 == i1 and bool(fr[i0])
+    return np.r_[fr[:i0], np.full(m, keep), fr[i1 + 1:]]
+
+def radius_only(P, mv, fr=None):
+    """A move of one frozen PI's radius, or of a frozen PI along its frozen straight (a town's: its partner frozen)."""
+    i0, i1, newP, newR = mv
+    if not (len(newR) == 1 and i0 == i1): return False
+    q = np.reshape(newP, -1)
+    if np.allclose(q, P[i0]): return True
+    if fr is None or not fr[i0]: return False
+    for j in (i0 - 1, i0 + 1):                                # on the line through it and its frozen partner
+        if 0 < j < len(P) - 1 and fr[j]:
+            u = P[i0] - P[j]; u = u / np.linalg.norm(u); w = q - P[i0]
+            if abs(w[0] * u[1] - w[1] * u[0]) < 1e-6 and np.dot(w, u) > 0: return True
+    return False
+
 def price_move(args):
     """Cost change of one move: (delta, a, b_old, b_new) or (inf, ...)."""
     (P, R, fr, s0, s1, end_pt, rail_s, rail, lam_s, lam, pts, pts_s, h_s, h_m, joins), mv = args
     i0, i1, newP, newR = mv; m = len(newR)
     P2, R2 = apply_move(P, R, mv)
-    fr2 = np.r_[fr[:i0], np.zeros(m, bool), fr[i1 + 1:]]
-    touched = {i for i in range(i0 - 1, i0 + m + 1) if not fr2[i]}   # frozen PIs keep their radius too
+    fr2 = frozen_after(fr, mv)
+    touched = {i for i in range(i0 - 1, i0 + m + 1) if not fr2[i]}   # frozen PIs keep their radius too ...
+    if radius_only(P, mv, fr): touched.add(i0)                              # ... unless this move is just that radius
     _D2 = cost.defl(P2); _t = np.zeros(len(R2), bool); _t[list(touched)] = True     # only the curves this move touches:
     R2 = np.where(_t & (_D2 > 1e-6), np.clip(R2, cost.rmin_of(_D2), cost.rmax_of(_D2)), R2); R2[0] = R2[-1] = 0   # the rest stay as fitted
     R2, lay2 = fit_radii(P2, R2, touched)
     if not lay2.ok or ((R2[1:-1] < LIMIT['rmin'] - 1e-6) & (np.abs(lay2.D[1:-1]) > 1e-6)).any(): return (math.inf, mv, R2)
     if not ends_ok(P2, R2, s0, end_pt): return (math.inf, mv, R2)
     lay = Layout(P, R)
+    if TOWNS:                                                 # towns stay on the line
+        for d2, d1 in zip(town_dist(lay2), town_dist(lay)):
+            if d2 > max(TOWN_REACH, d1 + 0.5): return (math.inf, mv, R2)
+    for k in range(1, len(fr2) - 2):                          # town straights keep their length
+        if fr2[k] and fr2[k + 1] and k < len(lay2.tl) and k < len(lay.tl) and len(P2) == len(P):
+            if lay2.tl[k] < min(lay.tl[k], TOWN_STRAIGHT) - 1e-6: return (math.inf, mv, R2)
     ka, kb = i0 - 2, i1 + 2                                   # unchanged PIs bounding the move (old indices)
     kb2 = kb + m - (i1 - i0 + 1)
     if ka < 0 or kb > len(P) - 1: return (math.inf, mv, R2)
@@ -172,8 +212,24 @@ def pikey(L, k, step):
 def candidates(L, step):
     P, R, fr, lay = L.P, L.R, L.frozen, L.lay; n = len(P); out = []
     dirs = [(math.cos(t), math.sin(t)) for t in np.arange(8) * math.pi / 4]
-    for k in range(2, n - 2):
-        if fr[k]: continue
+    for k in range(1, n - 1):
+        if fr[k]:                                             # frozen: its radius only (town and end curves ease) ...
+            if abs(lay.D[k]) > 1e-6:
+                for f in (1.25, 1.6, 0.8):
+                    Rn = float(np.clip(R[k] * f, cost.rmin_of(lay.D[k]), cost.rmax_of(lay.D[k])))
+                    if abs(Rn - R[k]) > 1: out.append((k, (k, k, P[k].copy(), [Rn])))
+                # ... or slid out along its town straight (away from its frozen partner) with a wider curve: the
+                # straight keeps its length, the curve gets room
+                for j in (k - 1, k + 1):
+                    if 1 < j < n - 2 and fr[j]:
+                        u = P[k] - P[j]; u = u / np.linalg.norm(u)
+                        t2 = math.tan(abs(lay.D[k]) / 2)
+                        for Rt in (100.0, 150.0, 200.0, 300.0, R[k] * 1.6):   # slid exactly the curve's extra length
+                            Rn = float(np.clip(Rt, cost.rmin_of(lay.D[k]), cost.rmax_of(lay.D[k])))
+                            d_ = (Rn - R[k]) * t2
+                            if d_ > 0.5: out.append((k, (k, k, P[k] + u * d_, [Rn])))
+            continue
+        if k < 2 or k > n - 3: continue
         for dx, dz in dirs:
             out.append((k, (k, k, P[k] + np.array([dx, dz]) * step, [R[k]])))
         for f in (0.75, 1.33):
@@ -203,7 +259,9 @@ def candidates(L, step):
             if j == 2 and abs(np.linalg.det(M)) > 1e-6:                                 # (j == 1 same hand: merge above)
                 t_, t2 = np.linalg.solve(M, P[k + j] - P[k])
                 span = np.linalg.norm(P[k + j] - P[k])
-                if 0 < t_ < 3 * span + 300 and -3 * span - 300 < t2 < 0:
+                # the corner may also lie ahead of the run's last PI (before the next one): a run that loops, 280 deg
+                # one way for a 75 deg turn the other (2026-12-11: River past Theodore; folded, 75 k cheaper)
+                if 0 < t_ < 3 * span + 300 and -3 * span - 300 < t2 < np.linalg.norm(P[k + j + 1] - P[k + j]) - 1:
                     out.append((k, (k, k + j, P[k] + lay.u[k - 1] * t_, [float(R[k:k + j + 1].max())])))
         if k + 1 < n - 2 and lay.tl[k] > 120:
             mid = (P[k] + P[k + 1]) / 2; nrm = np.array([-lay.u[k, 1], lay.u[k, 0]])
@@ -272,7 +330,7 @@ def apply_one(L, rail_s, rail, lam_s, lam, r):
     m = len(newR)
     P2, R2c = apply_move(L.P, L.R, mv)
     R2c[i0 - 1:i0 + m + 1] = R2[i0 - 1:i0 + m + 1]; R2 = R2c       # this move's radii only (R2 was priced on the round's line)
-    fr2 = np.r_[L.frozen[:i0], np.zeros(m, bool), L.frozen[i1 + 1:]]
+    fr2 = frozen_after(L.frozen, mv)
     shift = wb_n - wb_o
     # rail: keep before wa; after the stretch, shift chainage; in between, interpolate (next regrade solves it)
     sel_a = rail_s <= wa; sel_b = rail_s >= wb_o
@@ -336,6 +394,9 @@ def main():
         if not rng: continue
         k0, k1 = (float(v) * 1000 + s0 for v in rng.split('-'))
         fr |= (lay.EC >= k0) & (lay.BC <= k1)
+    # an optimizer line knows which of its PIs are frozen: --keep's km are the seed's, and a line of another length
+    # froze the wrong curves (2026-12-11, refining the branches from their own lines)
+    if 'frozen' in f and len(f['frozen']) == len(P): fr = np.array(f['frozen'], bool)
     if a.km:
         k0, k1 = (v * 1000 + s0 for v in a.km)
         fr |= ~((lay.EC >= k0) & (lay.BC <= k1))
@@ -477,7 +538,7 @@ def write(a, L, g, e, vol, state, g0, lam_s, lam, tc, quiet=False):
 
 def floodplain_km(x, z):
     hand, A, dch = _WF.flood(x, z); p = PRICE
-    return float(np.sum((hand <= p['flood_h']) & (A >= p['stream_area']) & (dch <= 400)) * DS / 1e3)
+    return float(np.sum((hand <= cost.flood_height(A)) & (A >= p['stream_area']) & (dch <= 400)) * DS / 1e3)
 
 if __name__ == '__main__':
     main()

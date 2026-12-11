@@ -107,7 +107,7 @@ s_mid = (J1 + s_north) / 2
 T(turnout_to_offset(M, s_mid - 60, -4.5, 0, R=150, name='Crossover 1 (main to A-D, mid-yard)', kind='pass'))
 T(turnout_to_offset(M, s_mid + 60, -4.5, 0, R=150, name='Crossover 2 (main to A-D, mid-yard)', kind='pass', reverse=True))
 features.append(('Crossovers', *point_on(M, s_mid), 0, 0))
-D = T(turnout_to_offset(AD, ad_s(J1), -6, 0, name='River Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
+D = T(turnout_to_offset(AD, ad_s(J1), -6, 0, name='Tabiona Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
 B_RIVER, s_curve_end = connect(D, *PIN_RIVER, 180)   # the branch tangent's bearing (302 +- a hair)
 # The Wellington leg, from the main south of River Jct onto the branch tangent, lets a train from the branch head for
 # Wellington; with the tail, the wye is Myton's turning facility (author, 2026-12-09). Solve for where the leg must leave
@@ -116,16 +116,21 @@ dx, dz = point_on(D, s_curve_end)[:2]; ub = (math.sin(math.radians(B_RIVER)), ma
 def leg_from(s, R=150, frog=8):
     x, z, b = point_on(MM, s); turn = (B_RIVER - b) % 360 - 360        # a left turn from the main's bearing to the branch's
     return Path(x, z, b, 'River Jct wye, Wellington leg', 'branch').curve(R, turn + frog)
+# The leg's curve runs right into the branch at the frog angle: no short straight between the end of the sweep and
+# the switch (author, 2026-12-11: "the big sweep should just intersect the other leg", not join it "in a sad little
+# diagonal"). The main is straight here, so the curve keeps its shape as s moves: find where its end lands on the
+# branch tangent, 30 m or more past the branch's curve. At R 150 it lands on the branch's curve; the smallest radius
+# that reaches the tangent (~R 280) is taken.
 best = None
-for s_ in np.arange(max(30.0, sS + J1 - 700), sS + J1 - 150, 1.0):
-    p_ = leg_from(s_); q = Path(*p_.end, p_.b).straight(400, step=0.5)
-    for x, z in q.pts:
-        if abs((x - dx) * ub[1] - (z - dz) * ub[0]) < 0.3:
-            al = (x - dx) * ub[0] + (z - dz) * ub[1]
-            if al > 30 and (best is None or al < best[1]): best = (s_, al, math.dist(p_.end, (x, z)))
-            break
-s_leg, al_J2, tang = best
-W = T(leg_from(s_leg)); W.straight(tang)
+for R_leg in np.arange(150.0, 500.0, 5.0):
+    for s_ in np.arange(max(30.0, sS + J1 - 900), sS + J1 - 50, 0.25):
+        p_ = leg_from(s_, R=R_leg); x, z = p_.end
+        off = abs((x - dx) * ub[1] - (z - dz) * ub[0]); al = (x - dx) * ub[0] + (z - dz) * ub[1]
+        if al > 30 and off < 0.3 and (best is None or off < best[2]): best = (s_, al, off)
+    if best: break
+s_leg, al_J2, off = best
+W = T(leg_from(s_leg, R=R_leg))
+print(f'Wellington leg: R {R_leg:.0f}, lands on the branch {al_J2:.0f} m past its curve ({off:.2f} m off)')
 s_J2 = s_curve_end + al_J2
 features.append(('River Jct', *point_on(AD, ad_s(J1)), 0, 0))
 features.append(('River Jct wye: Wellington leg', *point_on(MM, s_leg), 0, 0))
@@ -147,18 +152,21 @@ EL = T(turnout_to_offset(AD, ad_s(J1) + 40, -90, 0, R=100, frog=30, name='Engine
 # radial, each ending on one of its stop nodes. The ready track is a double-ended track beside it (outbound engines
 # wait there), so both feed the one approach. 24 m table, 36 stops (10 deg); stalls 30 and 10 deg left, 10 deg right
 # of straight through (author, 2026-12-09: 24 m, 3 stalls).
-L_SVC, tt_r, TT_STOPS = 130.0, 12.0, 36
+# The game has one turntable model, built for a 15 m pit radius (Track.Turntable.ModelRadius; any other radius
+# "will not line up with the pit rim"): at 12 m the stall tracks ran 3 m into the pit (author, 2026-12-11). So a
+# 30 m table, centred where the 24 m one was: the service track 3 m shorter, the stalls 3 m shorter from the rim.
+L_SVC, tt_r, TT_STOPS = 142.0 - 15.0, 15.0, 36
 svc = T(Path(x0e, z0e, be, 'Engine service track (inbound: ash pit, coal, water, sand)', 'engine')); svc.straight(L_SVC)
 features.append(('Ash pit', *beside(svc, 25, 0)[:2], 0, 0, 0))
 features.append(('Coal, water, sand', *beside(svc, 55, 7)[:2], 0, 0, 0))
 rdy = T(ladder_track(svc, 25, 105, 6, R=60, frog=15, name='Ready track (outbound)', kind='engine'))   # east side: the shop lead is west
 xt, zt = svc.end[0] + tt_r * math.sin(math.radians(be)), svc.end[1] + tt_r * math.cos(math.radians(be))
-features.append(('Turntable (24 m)', xt, zt, 0, 2 * tt_r, 2 * tt_r))
+features.append(('Turntable (30 m)', xt, zt, 0, 2 * tt_r, 2 * tt_r))
 # the game's stop i is at bearing yaw + i * 360 / stops; yaw = be, so straight through is stop 0, the approach stop 18
 turntables = [dict(name='Myton turntable', x=xt, z=zt, yaw=be % 360, radius=tt_r, subdivisions=TT_STOPS, default=TT_STOPS // 2)]
 for k, ang in enumerate((-30, -10, 10)):
     a = math.radians(be + ang)
-    T(Path(xt + tt_r * math.sin(a), zt + tt_r * math.cos(a), be + ang, f'Roundhouse stall {k+1}', 'engine').straight(28))
+    T(Path(xt + tt_r * math.sin(a), zt + tt_r * math.cos(a), be + ang, f'Roundhouse stall {k+1}', 'engine').straight(40 - tt_r))
 features.append(('Roundhouse (3 stalls)', xt + 30 * math.sin(math.radians(be - 10)), zt + 30 * math.cos(math.radians(be - 10)), be, 30, 14))
 # shop ladder: off the service track just past the engine lead, out to the west, then stubs into the buildings
 SL = T(turnout_to_offset(svc, 3, -40, 12, R=60, frog=25, name='Shop lead', kind='engine'))
