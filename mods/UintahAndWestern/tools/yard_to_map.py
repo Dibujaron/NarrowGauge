@@ -51,6 +51,13 @@ ap.add_argument('--switch-clear', type=float, default=25.0, help='no ordinary no
 ap.add_argument('--max-straight', type=float, default=50.0, help='longest straight segment (m): heights follow nodes')
 a = ap.parse_args()
 S = SITES[a.site]
+# anchors as they are in Map.json now (the other session's tool writes them); the table above is the fallback
+_live = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('graph', {}).get('nodes', {})
+for _id in list(S['anchors']):
+    if _id in _live:
+        _p, _r = S['anchors'][_id]
+        S['anchors'][_id] = (_live[_id]['position'], _live[_id]['rotation'] if _r is not None else None)
+    else: print(f'warning: anchor {_id} is not in Map.json; using the planned position')
 plan = json.load(open(os.path.join(ROOT, S['plan'])))
 sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
 PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
