@@ -46,6 +46,7 @@ ap.add_argument('--no-plane', action='store_true', help='leave switches on their
 ap.add_argument('--smooth', type=float, default=120.0, help='ground smoothing along a track (m, gaussian sigma)')
 ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
 ap.add_argument('--near', type=float, default=60.0, help='tracks this close to the main take its height across (m)')
+ap.add_argument('--bridge-grade', type=float, default=0.02, help='ramp grade up to a bridge raised for clearance')
 ap.add_argument('--ease', type=float, default=250.0, help='ease from the anchor height and grade over this (m)')
 ap.add_argument('--wander', type=float, default=0.25, help="a segment's game curve further than this from the plan is a problem (m)")
 ap.add_argument('--clear', type=float, default=3.0, help='track centres closer than this without a shared node foul (m)')
@@ -224,15 +225,69 @@ def ground(x, z):
     try: h = TER.height(x, z)
     except Exception: return np.nan
     return np.nan if h is None else h
-def ground_line(V, step=5.0):
+# Water: the map's river objects (creeks_all's and any drawn by hand), densified to 2 m with their widths and levels.
+# A track over one is a bridge (author, 2026-12-11: the Rio Grande at Wellington filled a creek) and clears the bed as
+# a branch's creek crossing does (lore/terrain-survey/cost.py creek_clear: 1.5 m plus 0.75 m per tenfold drainage
+# over 0.05 km2), ramped at --bridge-grade (author, 2026-12-11: Myton's Duchesne bridge sat 1.2 m over the river).
+# Drainage: the largest surveyed creek within 25 widths (at least 150 m) of the crossing: the map's river objects carry
+# none, and a hand-drawn river can lie a few hundred metres off the surveyed channel (Myton: 370 m).
+BANK = 3.0
+def _water():
+    W = []
+    for o in json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('objects', {}).values():
+        if o.get('builtinId') != 'river': continue
+        pts = list(o['params']['points'].values())
+        P_ = np.array([q_['position'] for q_ in pts]); w_ = np.array([q_.get('width', 4.0) for q_ in pts])
+        if len(P_) < 2: continue
+        d_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P_[:, [0, 2]], axis=0).T))]; t_ = np.arange(0, d_[-1] + 1e-6, 2.0)
+        W.append(np.c_[np.interp(t_, d_, P_[:, 0]), np.interp(t_, d_, P_[:, 2]), np.interp(t_, d_, P_[:, 1]), np.interp(t_, d_, w_)])
+    return np.vstack(W) if W else np.zeros((0, 4))
+WATER = _water()
+from scipy.spatial import cKDTree
+WTREE = cKDTree(WATER[:, :2]) if len(WATER) else None
+import glob as _glob
+_CK = [np.load(f) for f in _glob.glob(os.path.join(ROOT, 'lore', 'terrain-survey', 'creeks*', '*.npy'))]
+_CKP = np.vstack([c_[:, [0, 2, 4]] for c_ in _CK]) if _CK else np.zeros((0, 3)); _CKT = cKDTree(_CKP[:, :2]) if len(_CKP) else None
+def in_water(xs, zs, want_w=False):
+    """For points: (over the water or its banks?, water level there[, its width])."""
+    xs, zs = np.atleast_1d(xs), np.atleast_1d(zs); wid = np.zeros(len(xs))
+    if WTREE is None: return (np.zeros(len(xs), bool), np.full(len(xs), np.nan)) + ((wid,) if want_w else ())
+    hit = np.zeros(len(xs), bool); lev = np.full(len(xs), np.nan)
+    for j, nb in enumerate(WTREE.query_ball_point(np.c_[xs, zs], r=40.0)):
+        if not nb: continue
+        nb = np.array(nb); dd = np.hypot(WATER[nb, 0] - xs[j], WATER[nb, 1] - zs[j]); m_ = dd < WATER[nb, 3] / 2 + BANK
+        if m_.any(): hit[j] = True; lev[j] = WATER[nb[m_], 2].min(); wid[j] = WATER[nb[m_], 3].max()
+    return (hit, lev, wid) if want_w else (hit, lev)
+def drainage(x, z, r=150.0):
+    if _CKT is None: return 0.05
+    nb = _CKT.query_ball_point([x, z], r=r)
+    return max(0.05, float(_CKP[nb, 2].max())) if nb else 0.05
+def ground_line(V, step=5.0, spans=()):
     P = np.array([v[:2] for v in V]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     q = np.r_[np.arange(0, d[-1], step), d[-1]]
-    g = np.array([ground(np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])) for s in q])
+    xs, zs = np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1])
+    g = np.array([ground(x, z) for x, z in zip(xs, zs)])
     if np.isnan(g).all(): return d, q, None
     ok = ~np.isnan(g); g = np.interp(q, q[ok], g[ok])
-    return d, q, gaussian_filter1d(g, a.smooth / step, mode='nearest') + a.lift
+    E = gaussian_filter1d(g, a.smooth / step, mode='nearest') + a.lift
+    wet, lev, wid = in_water(xs, zs, True)
+    for x0, z0, x1, z1 in spans:                             # bridges named in the plan (Bridge S - Bridge N)
+        u = np.array([x1 - x0, z1 - z0]); L2 = u @ u; f = ((xs - x0) * u[0] + (zs - z0) * u[1]) / L2
+        wet |= (f >= 0) & (f <= 1) & (np.abs((xs - x0) * u[1] - (zs - z0) * u[0]) / math.sqrt(L2) < 1.0)
+    idx = np.flatnonzero(wet)
+    for run in (np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1) if len(idx) else []):
+        bed = float(np.nanmin(np.r_[g[run], lev[run]])); xm, zm = xs[run].mean(), zs[run].mean()
+        A = drainage(xm, zm, max(150.0, 25 * float(wid[run].max()))); cl = 1.5 + 0.75 * math.log10(A / 0.05); need = bed + cl + a.lift
+        dist = np.where(q < q[run[0]], q[run[0]] - q, np.where(q > q[run[-1]], q - q[run[-1]], 0.0))
+        lift = np.maximum(0.0, need - a.bridge_grade * dist - E)
+        lift = np.maximum(gaussian_filter1d(lift, 20.0 / step, mode='nearest'), np.where(dist == 0, lift, 0.0))
+        if lift.max() > 0.05: print(f"  bridge at ({xm:.0f}, {zm:.0f}): bed {bed:.1f} m, drainage {A:,.0f} km2, clearance {cl:.1f} m; raised {lift.max():.1f} m")
+        E = E + lift
+    return d, q, E
 main = tracks[names.index(S['main'])]
-dM, qM, EM = ground_line(main['V'])
+_pf = {f['name']: (f['x'], f['z']) for f in plan['features']}
+PLAN_SPANS = [(*_pf[s0], *_pf[s1]) for s0, s1 in S['bridges']]
+dM, qM, EM = ground_line(main['V'], spans=PLAN_SPANS)
 k0 = main['K'][0]; an = nodes[k0]['anchor']
 if an:                                                       # ease from the anchor's height and grade
     y0 = an[0][1]; gr0 = -math.tan(math.radians(an[1][0])) if an[1] else 0.0
@@ -490,6 +545,11 @@ print(f'{len(problems)} problems' + ''.join('\n  ' + p for p in problems[:40]))
 ends = [(t['name'], t['V'][0][:2], t['V'][-1][:2]) for t in tracks if deg.get(t['K'][0], 0) == 1 or deg.get(t['K'][-1], 0) == 1]
 print(f'{len(ends)} tracks with a free end (stubs, bumpers, unjoined)')
 
+_nb = 0
+for ka, kb, ti in segs:                                      # segments over water (bridges), for the report
+    _t = np.linspace(0, 1, max(3, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]]) / 2) + 1))
+    _nb += bool(in_water(nodes[ka]['x'] + _t * (nodes[kb]['x'] - nodes[ka]['x']), nodes[ka]['z'] + _t * (nodes[kb]['z'] - nodes[ka]['z']))[0].any())
+print(f'  {_nb} segments over water (bridges)')
 if not a.write: sys.exit(0)
 if problems: sys.exit('not written: fix the problems first')
 mp = os.path.join(ROOT, 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8')); gr = M['graph']
@@ -527,6 +587,9 @@ for j, (ka, kb, ti) in enumerate(segs):
     sid = f"S-yd-{a.site}-{hashlib.md5(f'{a.site}S{j}'.encode()).hexdigest()[:4]}-{j:04d}"
     seg = {'a': nodes[ka]['id'], 'b': nodes[kb]['id']}
     br = on_bridge(ka, kb)
+    if not br:                                               # over water: sample the segment
+        _t = np.linspace(0, 1, max(3, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]]) / 2) + 1))
+        br = bool(in_water(nodes[ka]['x'] + _t * (nodes[kb]['x'] - nodes[ka]['x']), nodes[ka]['z'] + _t * (nodes[kb]['z'] - nodes[ka]['z']))[0].any())
     if br: seg['flags'] = 2
     gr['segments'][sid] = seg
     kind = tracks[ti]['kind']
@@ -540,4 +603,5 @@ for f in os.listdir(rd):
     if f.startswith(f'rail-yd-{a.site}-') and f.endswith('.npy'): os.remove(os.path.join(rd, f))
 for ti, parts in rails.items():
     np.save(os.path.join(rd, f'rail-yd-{a.site}-{ti:02d}.npy'), np.vstack(parts).astype(np.float32))
+print(f"  {sum(1 for v in gr['segments'].values() if v.get('flags') == 2 and v['a'].startswith(f'N-yd-{a.site}'))} bridge segments")
 print(f'{mp}: wrote {sum(1 for n in nodes.values() if not n["anchor"])} nodes, {len(segs)} segments; {len(rails)} rail-yd files')

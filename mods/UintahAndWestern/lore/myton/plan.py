@@ -75,15 +75,16 @@ YW, YE, YT = yard_tracks(AD, ad_s(s_south + 30), ad_s(s_north - 90), [-4.5 * (k 
                          names=[f'Yard {k+1}' for k in range(4)])
 YW.name, YE.name = 'Yard ladder (south)', 'Yard ladder (north)'
 for p_ in (YW, YE, *YT): T(p_)
-YL = T(turnout_to_offset(M, s_north + 15, -40, 0, R=120, frog=9.5, name='Yard lead', kind='yard'))
-features.append(('Yard lead (switching from the town end)', *YL.end, 0, 0, 0))
 
 # ---- town end: the town lies west of the main around the depot; industries face it across the tracks ----
 def beside(path, s, off):
     x, z, b = point_on(path, s); r = math.radians(b)
     return x + off * math.cos(r), z - off * math.sin(r), b
 # industry spur off the yard lead, curving west along the south edge of town: flour mill, then the stockyard at the far end
-IS = T(Path(*point_on(YL, 60)[:2], point_on(YL, 60)[2], 'Industry spur (flour mill, stockyard)', 'spur'))
+# The industry spur is also the yard lead: it leaves the A-D track just past the north yard ladder (author, 2026-12-11:
+# the separate yard lead off the main ran out at a diagonal into town; was N-yd-my-c526-0329)
+_s = AD.length() - 53
+IS = T(Path(*point_on(AD, _s)[:2], point_on(AD, _s)[2], 'Industry spur and yard lead (flour mill, stockyard)', 'spur'))
 IS.to_bearing(B_MAIN - 90, 110).straight(260)
 features.append(('Flour mill and elevator', *beside(IS, IS.length() - 200, -20), 45, 22))
 features.append(('Stockyard', *beside(IS, IS.length() - 40, -24), 70, 30))
@@ -107,7 +108,10 @@ s_mid = (J1 + s_north) / 2
 T(turnout_to_offset(M, s_mid - 60, -4.5, 0, R=150, name='Crossover 1 (main to A-D, mid-yard)', kind='pass'))
 T(turnout_to_offset(M, s_mid + 60, -4.5, 0, R=150, name='Crossover 2 (main to A-D, mid-yard)', kind='pass', reverse=True))
 features.append(('Crossovers', *point_on(M, s_mid), 0, 0))
-D = T(turnout_to_offset(AD, ad_s(J1), -6, 0, name='Tabiona Branch (to Bridgeland, Theodore, Tabiona, Hanna)', kind='branch', reverse=True))
+# The branch curves away right at its switch on the A-D track: no S-bend onto a parallel 6 m out first (author,
+# 2026-12-11: the diagonal S-yd-my-eae5-0289 between the switch and the start of the big curve)
+_x, _z, _b = point_on(AD, ad_s(J1))
+D = T(Path(_x, _z, (_b + 180) % 360, 'Tabiona Branch (to Bridgeland, Theodore, Tabiona, Hanna)', 'branch'))
 B_RIVER, s_curve_end = connect(D, *PIN_RIVER, 180)   # the branch tangent's bearing (302 +- a hair)
 # The Wellington leg, from the main south of River Jct onto the branch tangent, lets a train from the branch head for
 # Wellington; with the tail, the wye is Myton's turning facility (author, 2026-12-09). Solve for where the leg must leave
@@ -158,8 +162,10 @@ EL = T(turnout_to_offset(AD, ad_s(J1) + 40, -90, 0, R=100, frog=30, name='Engine
 L_SVC, tt_r, TT_STOPS = 142.0 - 15.0, 15.0, 36
 svc = T(Path(x0e, z0e, be, 'Engine service track (inbound: ash pit, coal, water, sand)', 'engine')); svc.straight(L_SVC)
 features.append(('Ash pit', *beside(svc, 25, 0)[:2], 0, 0, 0))
-features.append(('Coal, water, sand', *beside(svc, 55, 7)[:2], 0, 0, 0))
-rdy = T(ladder_track(svc, 25, 105, 6, R=60, frog=15, name='Ready track (outbound)', kind='engine'))   # east side: the shop lead is west
+features.append(('Coal, water, sand', *beside(svc, 55, -7)[:2], 0, 0, 0))   # west side: the ready track is east
+# ready track: as long as the service track allows (author, 2026-12-11: 25-105 left one engine's room between its
+# switches), from just past the shop lead's switch to just short of the table
+rdy = T(ladder_track(svc, 20, L_SVC - 5, 6, R=60, frog=15, name='Ready track (outbound)', kind='engine'))   # east side: the shop lead is west
 xt, zt = svc.end[0] + tt_r * math.sin(math.radians(be)), svc.end[1] + tt_r * math.cos(math.radians(be))
 features.append(('Turntable (30 m)', xt, zt, 0, 2 * tt_r, 2 * tt_r))
 # the game's stop i is at bearing yaw + i * 360 / stops; yaw = be, so straight through is stop 0, the approach stop 18

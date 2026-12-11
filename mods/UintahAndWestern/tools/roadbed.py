@@ -147,7 +147,7 @@ entry = {(t['x'], t['y']): t for t in man['tiles']}
 tiles = {(int(x // 500), int(z // 500)) for x, z in R[::20, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}
 if a.only:
     import fnmatch
-    _sel = [i for i, f in enumerate(_rails) if fnmatch.fnmatch(os.path.basename(f), a.only)]
+    _sel = [i for i, f in enumerate(_rails) if any(fnmatch.fnmatch(os.path.basename(f), g_) for g_ in a.only.split(','))]   # comma-separated globs
     if not _sel: sys.exit(f'--only {a.only}: no rail file matches')
     _Ro = np.vstack([_Rs[i] for i in _sel])
     tiles &= {(int(x // 500), int(z // 500)) for x, z in _Ro[::5, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}

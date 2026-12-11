@@ -73,7 +73,7 @@ PRICE = dict(
     # Inside one (the DP places them, priced by helper_prices()) it may go to the 4% limit.
     steep=((0.02, 40.0),),          # extra per m of line above each grade (compensated for curvature below)
     ruling=float(os.environ.get('UW_RULING', '0.03')), ruling_c=20000.0,
-    stream=80.0, stream_area=2.0, flood_h=3.0,   # per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
+    stream=80.0, stream_area=2.0, flood_h=2.0,   # (3.0 until 2026-12-11: 4 m banks beside the Uinta at Fort Duchesne, author "weird fills") per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
     # the flood stands higher the bigger the creek (2026-12-11, author: banks around the towns on the flats;
     # at a flat 3 m for every channel over 2 km2, dry washes of 3-4 km2 put the rail 4 m up on a bank across
     # Fort Duchesne and Altamont): flood_h_min m at stream_area, rising with log area to flood_h at flood_A km2

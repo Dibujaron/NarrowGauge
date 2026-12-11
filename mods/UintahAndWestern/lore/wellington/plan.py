@@ -48,6 +48,17 @@ rg = rg[(rg[:, 0] > -59500) & (rg[:, 0] < -53800)]
 # line wanders up to a metre either side of its own best fit.
 _s = (rg - A) @ U
 rg = np.vstack([rg[_s < 340], [P(s_) for s_ in np.arange(350, 2651, 5.0)], rg[_s > 2660]])
+# ...but no further than the terrain: the trim drops tiles away from our own lines, and the OSM line ran 0.7 km past the
+# west edge and 2.3 km past the east one (author, 2026-12-11: "way past the end of the world"). Keep the run whose
+# ground within 150 m is all in Terrain.json; past that, it can be extended again with tiles fetched for it.
+_d = np.r_[0, np.cumsum(np.hypot(*np.diff(rg, axis=0).T))]; _q = np.arange(0, _d[-1], 5.0)
+_rd = np.c_[np.interp(_q, _d, rg[:, 0]), np.interp(_q, _d, rg[:, 1])]
+_man = {(t['x'], t['y']) for t in json.load(open(os.path.join(ROOT, 'Terrain', 'Terrain.json')))['tiles']}
+_ok = np.array([all((math.floor((x + dx) / 500), math.floor((z + dz) / 500)) in _man for dx in (-150, 0, 150) for dz in (-150, 0, 150)) for x, z in _rd])
+_i = np.flatnonzero(_ok); _runs = np.split(_i, np.flatnonzero(np.diff(_i) > 1) + 1); _r = max(_runs, key=len)
+_keep = (_d >= _q[_r[0]]) & (_d <= _q[_r[-1]])
+rg = np.vstack([_rd[_r[0]], rg[_keep], _rd[_r[-1]]])
+rg = rg[np.r_[True, np.hypot(*np.diff(rg, axis=0).T) > 0.5]]
 RGM = Path(*rg[0], 0, 'Rio Grande main line (to Price and Salt Lake; to Green River and Grand Junction)', 'sg'); RGM.pts = [tuple(p) for p in rg]
 T(RGM)
 # The passing siding on the north side, where the real one is (OSM: x -57674 to -55746).

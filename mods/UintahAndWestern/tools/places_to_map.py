@@ -1,7 +1,7 @@
 """Named places for the game's teleport list (author, 2026-12-10: "can we add named places so I can
 teleport"): towns at their surveyed points and a milepost every --every km on the main line and each
 branch. /tp reads the map's spawns (Map.json "spawns": key -> position, rotation; Railroader.dll
-TeleportCommand), so every place is a spawn, keyed for typing (/tp vernal, /tp main-70). The towns are
+TeleportCommand), so every place is a spawn, and a lone track node with its key as id (what /tp actually finds), keyed for typing (/tp vernal, /tp main-70). The towns are
 also areas (ops.areas, ids uw-tp-*), which name them on the map. Only this tool's spawns (towns and
 <line>-NNN) and uw-tp-* areas are replaced; any other spawn or area (the yards') is kept.
 
@@ -31,7 +31,13 @@ LINES = {'main': ('mainline.json', 'Main', (0.325, 133.55)),
 SHORT = {'main': 'main', 'river': 'tabiona', 'vernal-lo': 'vernal', 'vernal-hi': 'uinta', 'mtnhome-lo': 'mtnhome', 'mtnhome-hi': 'moonlake'}
 # towns: (name, line, x, z) at the surveyed town points (branches/run-branches.sh vias and ends; lore/branches.md);
 # Wellington and Myton at the main line's yard limits
+# Main-line stations (lore/nine-mile-route.md; author, 2026-12-11: "no locations for Minnie Maud or anything along
+# the main line"), by km on mainline.json: Minnie Maud and Harper at the GNIS mouths of Minnie Maud and Argyle Creeks
+# (94 and 114 m off the line), Gilsonite nearest the GNIS Gilsonite Draw point (658 m), Dutch at the line's low point
+# where the Gate Canyon climb starts, the summits at the line's high points.
 TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),
+         ('Soldier Summit', 'main', None, 38.23), ('Minnie Maud', 'main', None, 44.50), ('Harper', 'main', None, 61.15),
+         ('Dutch', 'main', None, 69.17), ('Gate Canyon Summit', 'main', None, 87.65), ('Gilsonite', 'main', None, 109.34),
          ('Theodore', 'river', -28954, -3456), ('Tabiona', 'river', -55022, 17782), ('Hanna', 'river', -59697, 23302),
          ('Roosevelt', 'vernal-lo', 6198, 11668), ('Fort Duchesne', 'vernal-lo', 17586, 10402), ('Vernal', 'vernal-lo', 45241, 29013),
          ('Dyer', 'vernal-hi', 41953, 60129),
@@ -78,5 +84,11 @@ print(f'{len(spawns)} spawns ({len(areas)} towns also as areas); kept {len(sp_ke
 print('  /tp keys:', ' '.join(spawns))
 if a.dry: raise SystemExit
 ops['areas'] = {**kept, **areas}; M['spawns'] = {**sp_kept, **spawns}
+# /tp lists only the scene's SpawnPoint objects, never the map's spawns (Railroader.dll TeleportCommand: SpawnPoint.All;
+# map spawns only pick the default and nearest respawn). But /tp also jumps to any track node by id, so each place is
+# also a lone node (no segments) with its key as id: /tp minnie-maud, /tp main-70 (author, 2026-12-11: "still not there").
+GN = M['graph']['nodes']
+for k in [k for k in GN if mine.match(k)]: del GN[k]
+for k, v in spawns.items(): GN[k] = {'position': v['position'], 'rotation': v['rotation']}
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print('wrote', mp)
