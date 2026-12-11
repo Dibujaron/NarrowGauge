@@ -8,7 +8,7 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 
 **Cars run on one gauge.** A car on track of another gauge derails as soon as it moves, and the car placer refuses to put it there. Cars are standard gauge unless a mod tags or registers them as something else (see below).
 
-**One car, several gauges.** A car that a mod builds for several gauges (a gauge family, see below) is listed once in the placer and the equipment window. The placer puts down the version for the track you click. In the equipment window the gauge follows **Deliver to**: you get the version for that interchange's track. Only an interchange with track of more than one of the car's gauges adds a **Gauge** dropdown.
+**One car, several gauges.** A car that a mod builds for several gauges (a gauge family, see below) is listed once in the placer and the equipment window. The placer puts down the version for the track you click. In the equipment window the gauge follows **Deliver to**: you get the version for that interchange's track. Only an interchange with track of more than one of the car's gauges adds a **Gauge** dropdown. The placer's rows list the gauges each car comes in after its weight ("17T (Std, Cape, 3ft)"), since the placer can't know which track you'll click.
 
 **The equipment window only offers what can be delivered.** A car with no gauge that any enabled interchange has track for isn't listed, so a 3 ft map doesn't offer standard-gauge locos.
 

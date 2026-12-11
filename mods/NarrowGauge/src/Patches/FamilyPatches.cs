@@ -28,6 +28,35 @@ namespace NarrowGauge.Patches
     }
 
     /// <summary>
+    /// Placer rows show the gauges a car runs on after its weight ("124T Engine + Tender (Std, 3ft, Cape)"): the placer can't
+    /// tell which track it will be used on, so the player has to. A family shows every member's gauge.
+    /// Shown once any gauge other than standard is in play.
+    /// </summary>
+    [HarmonyPatch(typeof(PlacerWindow), "ConfigureRow")]
+    internal static class PlacerRowShowsGauges
+    {
+        static void Postfix(LibraryRow row, TypedContainerItem<CarDefinition> definitionInfo)
+        {
+            try
+            {
+                if (row?.subtitleLabel == null || definitionInfo == null) return;
+                if (!GaugeMap.AnyNonStandard && !CarGauges.AnyRegistered) return;
+                string id = definitionInfo.Identifier;
+                string family = CarFamilies.FamilyOf(id);
+                IEnumerable<string> ids = family != null ? CarFamilies.MembersOf(family) : new[] { id };
+                List<float> gauges = new List<float>();
+                foreach (float g in ids.Select(CarGauges.Of).OrderByDescending(g => g))
+                    if (!gauges.Exists(x => Gauges.Same(x, g))) gauges.Add(g);
+                row.subtitleLabel.text += " (" + string.Join(", ", gauges.Select(Gauges.ShortLabel)) + ")";
+            }
+            catch (Exception ex)
+            {
+                Loader.LogError($"Placer: showing gauges failed: {ex}");
+            }
+        }
+    }
+
+    /// <summary>
     /// The equipment window lists a gauge family once, under its main definition. The main is listed even if
     /// it isn't for sale itself (some stock cars have no price), as long as another gauge of it is.
     /// It lists only what can be delivered: a car (or every gauge of a family) that no enabled interchange has

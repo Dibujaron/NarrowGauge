@@ -105,6 +105,23 @@ namespace NarrowGauge
             return inside.ToString("0.####", CultureInfo.InvariantCulture);
         }
 
+        /// <summary>A compact name for tight spots (placer rows): Std, Cape, Metre, else the Map.json key ("3ft", "600mm").</summary>
+        internal static string ShortLabel(float inside)
+        {
+            foreach (Named n in All)
+            {
+                if (Math.Abs(n.Inside - inside) >= 0.0005f) continue;
+                switch (n.Key)
+                {
+                    case "standard": return "Std";
+                    case "3ft6in": return "Cape";
+                    case "metre": return "Metre";
+                    default: return n.Key;
+                }
+            }
+            return Label(inside);
+        }
+
         internal static string Label(float inside)
         {
             foreach (Named n in All)
