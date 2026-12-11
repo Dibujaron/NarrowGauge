@@ -183,6 +183,10 @@ namespace NarrowGauge
         /// (so maps that never use this mod stay byte-identical). Overrides for segments that no longer exist
         /// are dropped.
         /// </summary>
+        /// <summary>A turntable's bridge segment is derived at load; keep its override even if it isn't built yet.</summary>
+        private static bool IsTurntableBridge(Graph graph, string segmentId) =>
+            graph.Turntables.Any(t => segmentId == t.id + "-Bridge");
+
         internal static JObject ToJson(Graph graph)
         {
             lock (Lock)
@@ -190,7 +194,7 @@ namespace NarrowGauge
                 var segs = new JObject();
                 foreach (var kv in Overrides.OrderBy(kv => kv.Key, StringComparer.Ordinal))
                 {
-                    if (graph != null && graph.GetSegment(kv.Key) == null) continue;
+                    if (graph != null && graph.GetSegment(kv.Key) == null && !IsTurntableBridge(graph, kv.Key)) continue;
                     segs[kv.Key] = Gauges.Format(kv.Value);
                 }
                 JArray deliveryOnly = DeliveryPoints.ToJson();

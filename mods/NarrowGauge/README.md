@@ -19,6 +19,7 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 - **Track panel** (nothing selected): **Map Gauge** (a dropdown) sets the default. Underneath, **Gauge Breaks** counts the nodes where track of different gauges meets, and **Select Gauge Breaks** selects them.
 - **Segment inspector**: the **Gauge** dropdown sets the selected segments. Choosing the map default clears the override.
 - **Node inspector**: shows a warning when the node is a gauge break.
+- **Turntable inspector**: the **Gauge** dropdown sets the bridge's gauge (it follows the map gauge unless set). The bridge model's rails are redrawn at that gauge.
 - **Ballast**: the Track panel's **Narrow Gauge Ballast** sets the map's level for narrow-gauge track, and the segment inspector's **Ballast** sets selected segments. Choosing what a segment would get anyway clears its override. New track keeps the ballast of the track it joins, and subdivided or dissolved track keeps its own. Undoable.
 - **New track takes the gauge of the track it joins.** That covers Create Segment and Extrude. Subdivide keeps the segment's gauge on both halves. Dissolve gives the merged segment the gauge of the first segment, the same way it takes that segment's other settings.
 

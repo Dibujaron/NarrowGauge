@@ -28,7 +28,7 @@ namespace NarrowGauge.Patches
         /// is selected; if it has no name (typed into Map.json in metres) it is listed too, and if it is null
         /// (a mixed selection) a "(Mixed)" entry stands first.
         /// </summary>
-        private static void AddGaugeDropdown(UIPanelBuilder builder, string label, string tooltip, float? current,
+        internal static void AddGaugeDropdown(UIPanelBuilder builder, string label, string tooltip, float? current,
             System.Action<float> choose)
         {
             var values = Gauges.All.Select(n => n.Inside).ToList();
@@ -82,6 +82,22 @@ namespace NarrowGauge.Patches
             });
         }
 
+        private const string TurntableTooltip =
+            "Distance between the bridge rails. Follows the map gauge unless set otherwise.";
+
+        internal static void AddTurntableField(UIPanelBuilder builder, MapEditorInspectorContext context, Turntable turntable)
+        {
+            TrackSegment bridge = turntable.BridgeSegment;
+            if (bridge == null) return;
+            AddGaugeDropdown(builder, "Gauge", TurntableTooltip, GaugeMap.InsideOf(bridge), choice =>
+            {
+                GraphEditor editor = context.MapEditor.GraphEditor;
+                context.MapEditor.PerformUndoable($"Set Turntable Gauge: {Gauges.Label(choice)}",
+                    () => GaugeEdits.SetSegment(editor, bridge, choice));
+                context.Rebuild();
+            });
+        }
+
         internal static void AddMapField(UIPanelBuilder builder, MapEditorInspectorContext context)
         {
             AddGaugeDropdown(builder, "Map Gauge", MapTooltip, GaugeMap.DefaultInside, choice =>
@@ -100,6 +116,37 @@ namespace NarrowGauge.Patches
     {
         static void Postfix(UIPanelBuilder builder, MapEditorInspectorContext context, IReadOnlyList<TrackSegment> segments) =>
             GaugeChoices.AddSegmentField(builder, context, segments);
+    }
+
+    /// <summary>Gauge of a turntable's bridge, stored as an override on its bridge segment.</summary>
+    [HarmonyPatch(typeof(TurntableInspector), nameof(TurntableInspector.BuildTurntableInspector))]
+    internal static class TurntableGaugeField
+    {
+        static void Postfix(UIPanelBuilder builder, MapEditorInspectorContext context, IReadOnlyList<Turntable> turntables)
+        {
+            if (context.MapEditor == null || turntables == null || turntables.Count != 1) return;
+            builder.AddHRule();
+            GaugeChoices.AddTurntableField(builder, context, turntables[0]);
+        }
+    }
+
+    /// <summary>Renaming a turntable rebuilds its bridge segment under a new id: carry the gauge across.</summary>
+    [HarmonyPatch(typeof(GraphEditor), nameof(GraphEditor.SetTurntableId))]
+    internal static class TurntableRenameKeepsGauge
+    {
+        static void Prefix(Turntable turntable, out (string id, float? gauge) __state)
+        {
+            string id = turntable.BridgeSegment?.id;
+            __state = (id, id == null ? null : GaugeMap.GetOverride(id));
+        }
+
+        static void Postfix(Turntable turntable, bool __result, (string id, float? gauge) __state)
+        {
+            string newId = turntable.BridgeSegment?.id;
+            if (!__result || __state.gauge == null || newId == null || newId == __state.id) return;
+            GaugeMap.Set(__state.id, null);
+            GaugeMap.Set(newId, __state.gauge);
+        }
     }
 
     /// <summary>Map gauge in the Track mode panel (nothing selected).</summary>
