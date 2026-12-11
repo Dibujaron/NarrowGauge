@@ -14,6 +14,7 @@ OUT = os.path.join(HERE, "..", "pack", "Definitions.json")
 IN = 0.0254
 FT = 12 * IN
 L_KNUCKLES = 45 * FT + 7.75 * IN
+COUPLER_IN = 0.08                      # must match blender/shovelnose.py
 H_ROOF = 12 * FT + 4.75 * IN
 HW = 9.5 * FT / 2
 TRUCK_SEP = 6.477                      # 21'-2 1/2" between centre plates (axle-derived)
@@ -202,7 +203,9 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
             "loadSlots": [{"maximumCapacity": 400.0, "loadUnits": "Gallons",
                            "requiredLoadIdentifier": "rr/diesel-fuel"}],
             "truckSeparation": TRUCK_SEP,
-            "length": round(L_KNUCKLES, 3),
+            # coupled length: the diagram's 45'-7 3/4" less 8 cm each end, or the game's
+            # coupler stood too far out (blender/shovelnose.py COUPLER_IN)
+            "length": round(L_KNUCKLES - 2 * COUPLER_IN, 3),
             "couplerHeight": 0.835,
             "airHosePosition": [-0.345, 0.877, 0.1],
             "brakeAnimations": [],

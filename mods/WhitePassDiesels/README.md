@@ -11,7 +11,7 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 | `tools/definitions.py` | Writes `pack/Definitions.json`: the loco and one CarStyle per scheme |
 | `tools/build.sh`, `tools/LocoHeadlessBuild.cs` | Blender export, definitions, headless ADK build into `ModDev/WhitePassDiesels` (a plain folder) |
 | `pack/` | Asset pack: `Info.json`, `Build.json` (bundles `PaintMaps/` by name), `Scripts/Main.rl` (Customize panel: paint zones, plow/pilot). `Models/`, `PaintMaps/`, utility textures and `Definitions.json` are generated |
-| `reference/` | GE diagram sheet and photos (not committed; sources below) |
+| `reference/` | Photos, not committed (sources below): `shovelnose/` (GE diagram sheet and photos), `DL-535E/` (for the next loco) |
 
 ## Build
 
@@ -21,7 +21,7 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 
 - **GE diagram sheet** for WP&Y 90 (side elevation plus spec table): [wpyphotos.com/diesel/90class-specs-plans](https://wpyphotos.com/diesel/90class-specs-plans/index.php), image `gallery/90-diagram.jpg`. Key figures: 45'-7¾" inside knuckles, 21'-2½" between centre plates, 30'-9" total wheelbase, axles 57" + 60⅜", 34" wheels, 12'-4¾" to top of cab, 14'-1½" overall, 9'-6" over cab sheets, 10'-7¾" over bay windows, 167,400 lb loaded, 50,220 lb TE at 30%, 40 mph, Alco 251 at 800 hp, GE GT-584 generator, six GE-842 motors, 540 gal fuel (400 gal fill), 26° minimum curve.
 - Photos: [wpyphotos.com](https://wpyphotos.com/diesel/diesel.html), per-unit pages (`/diesel/90/`, `/95/`, `/98/` and others).
-- Photos the user found, in `reference/` and not committed (copyright with their photographers): `shovelnose.jpg` (99, modern, side), `shovelnose_2.jpeg` (93, weathered, tall stack), `shovelnose_3.webp` (95, tall stack plus heater stack), `shovelnose_trucks_1.jpg` (100, trucks and tanks), `shovelnose_trucks_2.jpeg` (93 at Whitehorse 1977, Doug Phillips), `shovelnose_truck_3.jpeg` (90, A.H. Morscher, the clearest truck view: equalizer and springs), `shovelnose_front.webp` (95, three-quarter front: plow, coupler, herald, windshields).
+- Photos the user found, in `reference/shovelnose/` and not committed (copyright with their photographers): `shovelnose.jpg` (99, modern, side), `shovelnose_2.jpeg` (93, weathered, tall stack), `shovelnose_3.webp` (95, tall stack plus heater stack), `shovelnose_trucks_1.jpg` (100, trucks and tanks), `shovelnose_trucks_2.jpeg` (93 at Whitehorse 1977, Doug Phillips), `shovelnose_truck_3.jpeg` (90, A.H. Morscher, the clearest truck view: equalizer and springs), `shovelnose_front.webp` (95, three-quarter front: plow, coupler, herald, windshields).
 - Roster: [The Diesel Shop](https://thedieselshop.us/GE_Shovelnose.HTML). 92+ had the 900 hp 6-251B. Most units were repowered with Cummins engines from 2008 (CERES 140), so modern recordings are the wrong sound.
 - Plans by mail (ordered, not yet received): White Pass fan list sheets LD-1a,b.
 
@@ -71,7 +71,7 @@ Done in game: our own GE C-C truck at both gauges (the 3 ft loco loads and runs)
 - **Lettering.** Belt Stripe and Solid letter in cream. They were red on red and blue on blue.
 - **Undercarriage pass.** The fuel tank has chamfered edges, straps, fillers and a sight gauge. The air reservoirs hang on bands and hangers (they floated before). Pipe runs and conduit go under the sill, with junction boxes.
 
-Front pass (2026-12-11, built, not yet checked in game), from `reference/shovelnose_front.webp` and photos 90-807, 95-389:
+Front pass (2026-12-11, built, not yet checked in game), from `reference/shovelnose/shovelnose_front.webp` and photos 90-807, 95-389:
 - **Plow.** Wraps further back along the sides (`PLOW_WINGS` 1.0, was 0.6). The profile (`plow_offset`) runs straight through a riveted band at the top, hollows back (`PLOW_RECESS`), then sweeps forward into a pronounced foot. The toe stays where it was, 9 cm behind the knuckle.
 - **Riveted band** across the top of the plow, two rows of rivets.
 - **Coupler.** A striker casting standing proud of the plow (Underframe colour), with a face plate and gussets, in place of the recessed hood.
@@ -91,6 +91,11 @@ Second test (2026-12-11): front pass approved ("looks pretty good"). Fixed since
 - **Window surrounds** from the close photo of 99: each windshield sits in a broad flat raised frame (7 cm) whose top edge stands further out, the eyebrow. The cab side and door windows have a thin rim (`window_trim`).
 - **Headlight** after the F7: a chrome bezel, a deep conical chrome reflector (a closed thin shell, so its inside faces out), the bulb at its apex and a clear lens. New material `Chrome` (metal mask, smoothness 0.95).
 - **New scheme "Uintah & Western"**: the Belt Stripe colours with the stripe sweeping down the nose in the wings chevron (`stripewings`), cross-promotion for the map. The default stays White Pass green and yellow with wings. Loco base trim colours (pilot, handrails, lettering) now follow the first scheme (`scheme_trim`).
+
+Third test (2026-12-11): "really coming together", releasable once these are fixed (built, not yet checked):
+- **Coupler too long.** The game draws its coupler at the definition's knuckle line. The coupled `length` is now the diagram's figure less 8 cm each end (`COUPLER_IN`, in both `shovelnose.py` and `definitions.py`), 13.753 m. The striker follows in, and the plow toe (`TOE_SCOOP` 0.12) stays 3 cm behind the knuckle.
+- **Headlight rim too strong, and the headlight invisible from behind.** The housing was an open tube with flippable normals. It is now one revolved closed solid in body colour, with a rolled lip and a slim chrome bezel inside it.
+- **Mirrors** at the front edge of the cab side windows (photo of 99): a head with an aluminium back and a glass face aft, on two arms from a hinge post.
 
 Still open:
 1. **Tall stack shows wrong in game.** There's a flat brown shape where the stack should be and an odd wedge at the heater stack. The exported FBX checks out: 0.76 m tall, normals outward, like the short stack. Next step: side-on screenshots with Short and with Alco (tall).
@@ -143,7 +148,7 @@ Done in game: our own GE C-C truck at both gauges (the 3 ft loco loads and runs)
 - **Lettering.** Belt Stripe and Solid letter in cream. They were red on red and blue on blue.
 - **Undercarriage pass.** The fuel tank has chamfered edges, straps, fillers and a sight gauge. The air reservoirs hang on bands and hangers (they floated before). Pipe runs and conduit go under the sill, with junction boxes.
 
-Open. Front items come from `reference/shovelnose_front.webp`:
+Open. Front items come from `reference/shovelnose/shovelnose_front.webp`:
 1. **Tall stack shows wrong in game.** There's a flat brown shape where the stack should be and an odd wedge at the heater stack. The exported FBX checks out: 0.76 m tall, normals outward, like the short stack. Next step: side-on screenshots with Short and with Alco (tall).
 2. **Plow curved.** The lower plow wraps round more, with a more pronounced foot. Re-hang the hoses to dangle free of it afterwards.
 3. **Coupler mount protrudes.** A striker/pocket casting standing proud of the plow, not a recessed hood.

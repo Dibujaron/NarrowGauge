@@ -7,7 +7,7 @@ Conventions: 1 unit = 1 m, Z up, +Y = front (the shovel nose, cab end).
 Origin on the car centre (midway between knuckles) at rail head; in Unity
 the nose faces +Z like the base-game diesels.
 
-Dimensions are from the GE diagram (reference/ge90-diagram.jpg):
+Dimensions are from the GE diagram (reference/shovelnose/ge90-diagram.jpg):
   45'-7 3/4" inside knuckles, 21'-2 1/2" between centre plates,
   12'-4 3/4" to top of cab, 14'-1 1/2" overall, 9'-6" over cab sheets,
   10'-7 3/4" over bay windows, 34" wheels, truck wheelbase 57" + 60 3/8",
@@ -72,7 +72,11 @@ R_REAR_TOP = 0.22
 R_REAR_PLAN = 0.12
 Z_BAND = 2.32               # yellow over green
 SHELL = 0.05                # carbody sheet thickness as modelled (window reveals)
-TOE_Z, TOE_SCOOP = 0.15, 0.15   # plow foot: height, and how far it scoops ahead of the line
+# The game's coupler sat too far out at the diagram's knuckle line (test, 2026-12-11), so
+# the definition's coupled length is 2 x COUPLER_IN shorter than L_KNUCKLES
+# (tools/definitions.py) and the striker and plow toe follow it in.
+COUPLER_IN = 0.08
+TOE_Z, TOE_SCOOP = 0.15, 0.12   # plow foot: height, and how far it scoops ahead of the line
 PLOW_RECESS = 0.17              # how far the plow face is hollowed back between band and foot
 PLOW_BAND = 0.18                # depth of the riveted band at the top of the plow (fraction of its height)
 PLOW_WINGS = 1.0                # how far the plow wraps back along the body sides
@@ -689,6 +693,7 @@ def nose_details(m):
     box above the herald, two small doors below the outer windshields, the
     corner marker lights in square housings, footholds on the sill ledge."""
     window_trim(m)
+    mirrors(m)
     # wipers: parked, pivot at the bottom of each pane, arm and blade up to the left
     for c, u, v, d, w, h, kind in openings():
         if not kind.startswith("front"):
@@ -765,22 +770,26 @@ def _ring_y(r, y, xc, zc, seg=32):
 
 
 def headlight(m, front, r=0.17):
-    """F7-style headlight facing +y, its bezel face at `front`: a housing
-    tapering back, a chrome bezel ring, a conical chrome reflector (a thin
-    closed shell, so its inside faces the viewer), the bulb, a clear lens."""
+    """F7-style headlight facing +y, its face at `front`: a body-colour housing
+    with a rolled lip, a slim chrome bezel, a conical chrome reflector, the bulb,
+    a clear lens. Housing and reflector are each one closed solid, so their
+    normals come out right from every side (an open tube vanished from behind)."""
     x, yf, z = front
-    # housing, slightly tapered toward the back, closed at the back
-    hs = [_ring_y(r * 0.86, yf - 0.50, x, z), _ring_y(r, yf - 0.06, x, z), _ring_y(r, yf - 0.04, x, z)]
-    m.loft("body", hs)
-    m.faces("body", [hs[0][::-1]])
-    # bezel: a rolled ring standing a little proud of the housing
-    rb, ri = r + 0.015, r - 0.018
-    m.loft("chrome", [_ring_y(rb, yf - 0.045, x, z), _ring_y(rb, yf - 0.01, x, z),
-                      _ring_y(rb - 0.012, yf, x, z), _ring_y(ri, yf, x, z),
-                      _ring_y(ri, yf - 0.045, x, z), _ring_y(rb, yf - 0.045, x, z)])
-    # reflector: a cone from the bezel's inner edge back to the bulb, given
-    # 5 mm of thickness and closed at both ends
     depth, ra = 0.15, 0.035
+    ri = r - 0.012                                  # reflector mouth / bezel inside
+    # housing: revolved closed profile (radius, y), from the back centre round the
+    # outside, over the lip, in to the bezel, back down the reflector's outside
+    prof = [(0.001, yf - 0.50), (r * 0.86, yf - 0.50), (r, yf - 0.08), (r + 0.010, yf - 0.035),
+            (r + 0.006, yf - 0.012), (r - 0.002, yf - 0.012),
+            (ri + 0.010, yf - 0.03), (ra + 0.012, yf - 0.03 - depth), (0.001, yf - 0.03 - depth)]
+    rings = [_ring_y(rr, yy, x, z) for rr, yy in prof]
+    m.loft("body", rings)
+    m.faces("body", [rings[0][::-1], rings[-1]])
+    # slim chrome bezel ring just inside the lip
+    bz = [(r - 0.002, yf - 0.014), (r - 0.004, yf - 0.002), (ri + 0.002, yf - 0.002), (ri, yf - 0.02)]
+    bzr = [_ring_y(rr, yy, x, z) for rr, yy in bz]
+    m.loft("chrome", bzr + [bzr[0]])
+    # reflector: a 5 mm shell cone from the bezel's inner edge back to the bulb
     inner = [_ring_y(ri, yf - 0.02, x, z), _ring_y(ri * 0.62, yf - 0.02 - depth * 0.45, x, z),
              _ring_y(ra, yf - 0.02 - depth, x, z)]
     outer = [_ring_y(ra + 0.005, yf - 0.025 - depth, x, z), _ring_y(ri * 0.62 + 0.005, yf - 0.025 - depth * 0.45, x, z),
@@ -790,6 +799,21 @@ def headlight(m, front, r=0.17):
     m.cyl("lamp", (x, yf - 0.02 - depth + 0.03, z), "y", ra * 0.9, 0.06, seg=16)
     # clear lens just inside the bezel
     m.faces("glass", [_ring_y(ri + 0.002, yf - 0.012, x, z)[::-1]])   # faces forward (+y)
+
+
+def mirrors(m):
+    """Rear-view mirrors at the front edge of the cab side windows (photo of 99):
+    an aluminium-backed plate on two arms, standing off the side."""
+    y0, y1 = 5.17, 5.20
+    for s in (-1, 1):
+        x0, x1 = sorted((s * (HW + 0.06), s * (HW + 0.22)))
+        m.box("steel", x0, x1, y0, y1, 2.58, 2.98)                       # mirror head
+        m.box("chrome", x0 + 0.01, x1 - 0.01, y0 - 0.004, y0, 2.59, 2.97)   # glass, facing aft
+        for zz in (2.66, 2.90):                                          # arms from a hinge post
+            xa, xb = sorted((s * HW, s * (HW + 0.08)))
+            m.box("steel", xa, xb, 5.175, 5.195, zz - 0.01, zz + 0.01)
+        xa, xb = sorted((s * HW, s * (HW + 0.02)))
+        m.box("steel", xa, xb, 5.16, 5.21, 2.62, 2.94)                   # hinge post
 
 
 def underframe(m):
@@ -1073,7 +1097,7 @@ def front_end(m, mat, plow):
 
     # striker casting: a heavy box round the coupler opening, its face plate
     # just behind the coupler head
-    Y_POCKET = HALF - 0.30
+    Y_POCKET = HALF - COUPLER_IN - 0.30
     zb, zp, hw = 0.62, 1.00, 0.25
     yb = min(face_y(0.0, z) for z in (zb, (zb + zp) / 2, zp)) - 0.06
     th = 0.07
