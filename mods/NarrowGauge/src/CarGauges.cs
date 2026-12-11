@@ -15,7 +15,8 @@ namespace NarrowGauge
     ///
     /// A tagged narrow car is shown in the placer and the equipment window even if its definition says
     /// <c>"visibleInPlacer": false</c>. That lets a mod ship its narrow-gauge version hidden, so players without
-    /// this mod only see the standard-gauge one, and the mod needs no dependency on this one.
+    /// this mod only see the standard-gauge one, and the mod needs no dependency on this one. ScanTags also reads
+    /// family tags (CarFamilies), which group the gauges of one car under a single list entry.
     /// </summary>
     internal static class CarGauges
     {
@@ -34,7 +35,11 @@ namespace NarrowGauge
         }
 
         /// <summary>The game's definitions changed (once per definition while packs load): rescan tags lazily.</summary>
-        internal static void MarkDirty(IContentLibrary library) => _dirtyLibrary = library;
+        internal static void MarkDirty(IContentLibrary library)
+        {
+            _dirtyLibrary = library;
+            CarFamilies.Invalidate();
+        }
 
         /// <summary>Scan now if definitions changed since the last scan. Cheap when nothing changed.</summary>
         internal static void EnsureScanned()
@@ -54,6 +59,7 @@ namespace NarrowGauge
                 else ByCode[definitionIdentifier] = gauge;
                 UpdateAny();
             }
+            CarFamilies.Invalidate();
             // Prices of narrow-gauge freight cars depend on their gauge (Patches.NarrowFreightPrice).
             EquipmentPricing.Invalidate();
         }
@@ -82,10 +88,19 @@ namespace NarrowGauge
         {
             if (library == null) return;
             var found = new Dictionary<string, float>(StringComparer.Ordinal);
+            var families = new Dictionary<string, string>(StringComparer.Ordinal);
             int shown = 0;
             foreach (TypedContainerItem<CarDefinition> info in library.AllCarDefinitionInfos)
             {
                 if (info?.Definition == null || info.Metadata?.Tags == null) continue;
+                foreach (string tag in info.Metadata.Tags)
+                {
+                    if (tag != null && tag.StartsWith(CarFamilies.TagPrefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        string family = tag.Substring(CarFamilies.TagPrefix.Length).Trim();
+                        if (family.Length > 0 && family != info.Identifier) families[info.Identifier] = family;
+                    }
+                }
                 foreach (string tag in info.Metadata.Tags)
                 {
                     if (tag == null || !tag.StartsWith(TagPrefix, StringComparison.OrdinalIgnoreCase)) continue;
@@ -105,6 +120,7 @@ namespace NarrowGauge
                     break;
                 }
             }
+            CarFamilies.SetTags(families);
             bool changed;
             lock (Lock)
             {

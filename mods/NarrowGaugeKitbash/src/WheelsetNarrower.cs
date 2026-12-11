@@ -20,8 +20,13 @@ namespace NarrowGaugeKitbash
     internal static class WheelsetNarrower
     {
         private const float StandardGauge = 1.435f;
-        private const float NarrowGauge = 0.914f;
-        internal const float Delta = (StandardGauge - NarrowGauge) / 2f; // ~0.26 m per side
+
+        /// How far each wheel moves in: half the difference from standard gauge (3 ft ~0.26 m, 3 ft 6 in ~0.18 m,
+        /// 2 ft ~0.41 m). Set for the car being narrowed (UseGauge) before any narrower runs; models load on the
+        /// main thread, one at a time. Mesh caches key on it, as the same stock mesh is narrowed per gauge.
+        internal static float Delta { get; private set; } = (StandardGauge - GaugeRegistration.ThreeFoot) / 2f;
+
+        internal static void UseGauge(float gauge) => Delta = (StandardGauge - gauge) / 2f;
         private const float MinFrameSpace = 0.10f;  // room between the moved wheel and the outboard parts
         private const float SlabSlackIn = 0.02f;
         private const float SlabSlackOut = 0.03f;   // hub bosses sit slightly proud of the tyre
@@ -29,7 +34,7 @@ namespace NarrowGaugeKitbash
 
         // Keyed by mesh and body: an articulated loco's engines can share a driver mesh
         // while sitting differently in their own bodies (body "body" vs engine set "front").
-        private static readonly Dictionary<(Mesh, string), NarrowResult> Cache = new Dictionary<(Mesh, string), NarrowResult>();
+        private static readonly Dictionary<(Mesh, string, float), NarrowResult> Cache = new Dictionary<(Mesh, string, float), NarrowResult>();
 
         /// Narrows driver wheelsets (with generated outside frame and cranks) and other wheelsets
         /// (pony/trailing trucks: wheels only).
@@ -50,7 +55,7 @@ namespace NarrowGaugeKitbash
                 if (!isDriver && dia == 0f) continue;
                 // Other meshes turning with this wheelset (G-16: wheel centres and counterweights are separate).
                 List<MeshFilter> parts = FindCompanions(body, mf, dia, all);
-                var key = (src, body.name);
+                var key = (src, body.name, Delta);
                 if (!Cache.TryGetValue(key, out NarrowResult res))
                 {
                     var input = new List<(Mesh, Matrix4x4)> { (src, BodyFromMesh(body, mf)) };

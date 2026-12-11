@@ -11,8 +11,52 @@
       "definition": {
         "kind": "Map",
         "mapData": "./Map.json",
-        "mapLayers": ["rr/bushnell-whittier"],
-        "terrainTileSets": ["rr/nc-bryson"],
+        "mapLayers": [
+          "rr/bushnell-whittier"
+        ],
+        "terrainTileSets": [
+          "rr/nc-bryson"
+        ],
+        "attribution": "Elevation: Mapterhorn (built-in Bushnell-Whittier tiles)"
+      }
+    },
+    {
+      "identifier": "dibujaron/narrow-gauge-base-map-3ft6in",
+      "metadata": {
+        "name": "Railroader Base Map (3 ft 6 in)",
+        "description": "The base game map with every track 3 ft 6 in (Cape) gauge, for testing the narrow-gauge mods.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Map",
+        "mapData": "./Map-3ft6in.json",
+        "mapLayers": [
+          "rr/bushnell-whittier"
+        ],
+        "terrainTileSets": [
+          "rr/nc-bryson"
+        ],
+        "attribution": "Elevation: Mapterhorn (built-in Bushnell-Whittier tiles)"
+      }
+    },
+    {
+      "identifier": "dibujaron/narrow-gauge-base-map-2ft",
+      "metadata": {
+        "name": "Railroader Base Map (2 ft)",
+        "description": "The base game map with every track 2 ft gauge, for testing the narrow-gauge mods.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Map",
+        "mapData": "./Map-2ft.json",
+        "mapLayers": [
+          "rr/bushnell-whittier"
+        ],
+        "terrainTileSets": [
+          "rr/nc-bryson"
+        ],
         "attribution": "Elevation: Mapterhorn (built-in Bushnell-Whittier tiles)"
       }
     }

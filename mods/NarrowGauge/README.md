@@ -8,6 +8,10 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 
 **Cars run on one gauge.** A car on track of another gauge derails as soon as it moves, and the car placer refuses to put it there. Cars are standard gauge unless a mod tags or registers them as something else (see below).
 
+**One car, several gauges.** A car that a mod builds for several gauges (a gauge family, see below) is listed once in the placer and the equipment window. The placer puts down the version for the track you click. In the equipment window the gauge follows **Deliver to**: you get the version for that interchange's track. Only an interchange with track of more than one of the car's gauges adds a **Gauge** dropdown.
+
+**The equipment window only offers what can be delivered.** A car with no gauge that any enabled interchange has track for isn't listed, so a 3 ft map doesn't offer standard-gauge locos.
+
 **Industries order cars of their own track's gauge.** An industry on 3 ft track orders only 3 ft cars, and one on standard track only standard cars. If no car of the right gauge exists for an order's car type, the order fails with the game's "Could not order cars" message, naming the gauge. Waybills and the auto-destination picker also leave out industries on track of another gauge.
 
 **Bought equipment goes to an interchange with track of its gauge.** The equipment window's **Deliver to** list only offers interchanges with track of the equipment's gauge, and the tender's too. An interchange can have track of more than one gauge. Equipment fits if its gauge is one of them, and on delivery it is placed on track of its own gauge. If no interchange fits, the window says so and **Purchase** stays disabled. The host also refuses an order for an interchange of the wrong gauge.
@@ -59,7 +63,14 @@ A data-only equipment mod marks a narrow-gauge car with a tag in its definition'
 
 The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `gauge:2ft`, `gauge:0.914`). Untagged cars are standard gauge. If a DLL also registers the car with `SetCarGauge`, the DLL wins.
 
-**Shipping both gauges.** Ship two definitions, a standard-gauge one and a tagged narrow one, which can share the body model. Give the narrow one `"visibleInPlacer": false`. This mod shows every tagged narrow car in the placer and the equipment window, so players with Narrow Gauge get both versions. Players without it only see the standard one, and your mod needs no dependency on this one. A tagged car can't stay hidden while this mod is loaded. Tenders are never listed in the placer anyway.
+**Shipping several gauges.** Ship one definition per gauge, a standard-gauge one and tagged narrow ones, which can share the body model. Give the narrow ones `"visibleInPlacer": false`. Players without Narrow Gauge only see the standard one, and your mod needs no dependency on this one. A tagged car can't stay hidden while this mod is loaded. Tenders are never listed in the placer anyway.
+
+**Gauge families.** To list the gauges as one car, tag every other gauge with the main definition's identifier: `"tags": ["gauge:3ft", "family:yourname/your-loco"]`. The main definition needs no tag. The placer and the equipment window then list the family once, under the main definition's name:
+
+- The **placer** puts down the member that runs on the track under the cursor. If the family has no member for that gauge, the placer refuses the track as usual.
+- In the **equipment window**, **Deliver to** lists every interchange with track of one of the family's gauges, and the stats, price, tender and purchase are for the member of the chosen interchange's gauge. An interchange with track of several of them adds a **Gauge** dropdown, starting at the map's default gauge. A family is only listed if some interchange can receive one of its members. Members that aren't for sale (no price) are left out; the main is still listed if another member is for sale.
+
+Members are still separate definitions, so orders, prices, waybills and saves see them as before. Locos with tenders: put the tenders in families too (the tender of each gauge in the family of the main gauge's tender), and pair each loco with the tender of its own gauge. A family whose main definition isn't loaded isn't grouped.
 
 Tags are read the first time anything lists car definitions after packs load or change, so Relay data scripts that add definitions are covered too.
 
@@ -76,6 +87,8 @@ Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dep
 | `Same`, `Label`, `TryParse` | Compare, display and parse gauges. |
 | `SetCarGauge(definitionId, gauge)` | Registers the gauge a car definition runs on. Call it when your mod loads. Unregistered and untagged cars are standard. |
 | `OfCar(Car)`, `OfCarDefinition(id)` | The gauge a car runs on. |
+| `SetCarFamily(id, family)` | Puts a definition in a gauge family, named by its main definition's identifier (see Gauge families). `null` leaves it. Wins over a `family:` tag. |
+| `FamilyOfCarDefinition(id)`, `FamilyMemberFor(id, gauge)` | A definition's family (its main identifier, or null), and the member of that family for a gauge. |
 | `Changed` | Event raised after a map load or a gauge edit in the editor. |
 
 ## How it works

@@ -54,6 +54,21 @@ namespace NarrowGauge
         /// <summary>The gauge a car definition runs on: as registered, else standard.</summary>
         public static float OfCarDefinition(string definitionIdentifier) => CarGauges.Of(definitionIdentifier);
 
+        /// <summary>
+        /// Puts a car definition in a gauge family: one car built for several gauges, each its own definition.
+        /// The family is named by its main definition's identifier, which needs no registration itself. The
+        /// placer and the equipment window list the family once, under the main definition; the placer puts down
+        /// the member for the track's gauge, and the equipment window offers a Gauge dropdown. Pass null to
+        /// leave a family. Data-only mods tag the definition instead: "family:&lt;main identifier&gt;".
+        /// </summary>
+        public static void SetCarFamily(string definitionIdentifier, string family) => CarFamilies.Set(definitionIdentifier, family);
+
+        /// <summary>The family a car definition belongs to (its main definition's identifier), or null.</summary>
+        public static string FamilyOfCarDefinition(string definitionIdentifier) => CarFamilies.FamilyOf(definitionIdentifier);
+
+        /// <summary>The definition in identifier's family that runs on a gauge: identifier itself if it does, else null if none.</summary>
+        public static string FamilyMemberFor(string definitionIdentifier, float gauge) => CarFamilies.MemberFor(definitionIdentifier, gauge);
+
         /// <summary>Raised on the main thread after the map's gauges change: map load, or an edit in the map editor.</summary>
         public static event Action Changed
         {

@@ -8,7 +8,8 @@ namespace NarrowGaugeKitbash
     /// ahead of the next pin, and drops brake gear forward of the gap.
     internal static class FrontDriverRemover
     {
-        private static readonly Dictionary<Mesh, Mesh> Cache = new Dictionary<Mesh, Mesh>();
+        // Caches key on the narrowing amount too: the zones follow the narrowed wheels.
+        private static readonly Dictionary<(Mesh, float), Mesh> Cache = new Dictionary<(Mesh, float), Mesh>();
         internal static readonly Mesh Empty = new Mesh { name = "NarrowGauge_Removed" };
 
         public static void Apply(Transform body, List<(MeshFilter mf, NarrowResult res)> allDrivers, List<(MeshFilter mf, NarrowResult res)> lod0)
@@ -109,7 +110,7 @@ namespace NarrowGaugeKitbash
             }
         }
 
-        private static readonly Dictionary<Mesh, Mesh> ZoneCache = new Dictionary<Mesh, Mesh>();
+        private static readonly Dictionary<(Mesh, float), Mesh> ZoneCache = new Dictionary<(Mesh, float), Mesh>();
 
         private struct IslandBox
         {
@@ -123,7 +124,7 @@ namespace NarrowGaugeKitbash
         private static bool RemoveIslandsInZone(Transform body, MeshFilter mf, Vector3 zlo, Vector3 zhi, float nextZ, float axleY, float pipeZMax)
         {
             Mesh src = mf.sharedMesh;
-            if (!ZoneCache.TryGetValue(src, out Mesh result))
+            if (!ZoneCache.TryGetValue((src, WheelsetNarrower.Delta), out Mesh result))
             {
                 result = null;
                 try
@@ -168,7 +169,7 @@ namespace NarrowGaugeKitbash
                     }
                 }
                 catch (Exception ex) { Loader.LogError($"{src.name}: could not clear gap: {ex}"); }
-                ZoneCache[src] = result;
+                ZoneCache[(src, WheelsetNarrower.Delta)] = result;
             }
             if (result == null) return false;
             mf.sharedMesh = result;
@@ -176,14 +177,14 @@ namespace NarrowGaugeKitbash
         }
 
         private struct Jaw { public float X0, X1, Y0, Y1, Z0, Z1; }
-        private static readonly Dictionary<Mesh, (List<Jaw> jaws, Vector2 uv, int sub)> JawCache = new Dictionary<Mesh, (List<Jaw>, Vector2, int)>();
+        private static readonly Dictionary<(Mesh, float), (List<Jaw> jaws, Vector2 uv, int sub)> JawCache = new Dictionary<(Mesh, float), (List<Jaw>, Vector2, int)>();
 
         /// Finds frame-bar islands (long, inside |x| 0.35..0.75, spanning the missing axle) and the open jaw in
         /// them: the widest gap along z between their lower vertices near the axle. Adds a binder bar there.
         private static int CloseJaws(Transform body, MeshFilter mf, Vector3 front, float rMax)
         {
             Mesh src = mf.sharedMesh;
-            if (!JawCache.TryGetValue(src, out var found))
+            if (!JawCache.TryGetValue((src, WheelsetNarrower.Delta), out var found))
             {
                 found = (new List<Jaw>(), Vector2.zero, 0);
                 try
@@ -229,7 +230,7 @@ namespace NarrowGaugeKitbash
                     foreach (Jaw j in found.jaws) Loader.Log($"  {src.name}: closing jaw x [{j.X0:F2},{j.X1:F2}] y [{j.Y0:F2},{j.Y1:F2}] z [{j.Z0:F2},{j.Z1:F2}]");
                 }
                 catch (Exception ex) { Loader.LogError($"{src.name}: could not close jaws: {ex}"); }
-                JawCache[src] = found;
+                JawCache[(src, WheelsetNarrower.Delta)] = found;
             }
             if (found.jaws.Count == 0) return 0;
             var pb = new PartBuilder(found.uv, found.uv);
@@ -254,7 +255,7 @@ namespace NarrowGaugeKitbash
         private static bool TrimForward(Transform body, MeshFilter mf, float cut)
         {
             Mesh src = mf.sharedMesh;
-            if (!Cache.TryGetValue(src, out Mesh trimmed))
+            if (!Cache.TryGetValue((src, WheelsetNarrower.Delta), out Mesh trimmed))
             {
                 try
                 {
@@ -269,7 +270,7 @@ namespace NarrowGaugeKitbash
                     Loader.LogError($"{src.name}: could not trim: {ex}");
                     trimmed = null;
                 }
-                Cache[src] = trimmed;
+                Cache[(src, WheelsetNarrower.Delta)] = trimmed;
             }
             if (trimmed == null) return false;
             mf.sharedMesh = trimmed;

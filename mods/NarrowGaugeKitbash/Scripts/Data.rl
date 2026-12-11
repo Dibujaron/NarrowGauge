@@ -22,15 +22,27 @@ func retender(item, pairs) {
     item["definition"]["tenders"] = fresh
 }
 
-func tender(definitions, stockId, newId, name, description) {
-    definitions.modifyAs(stockId, newId, (item) => { named(item, name, description) })
+// Gauges: locos are 3 ft; rolling stock is 3 ft and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped with;
+// 3 ft 6 in adds a suffix. Their names add the gauge,
+// as only the family's main shows in the placer and equipment window (GaugeRegistration.cs, which must list every
+// definition made here). gauge: [id suffix, name suffix, label for descriptions].
+var ThreeFoot = ["", "", "3 ft"]
+var Cape = ["-3ft6in", " (3 ft 6 in)", "3 ft 6 in"]
+
+func tender(definitions, stockId, newId, name, gauge) {
+    definitions.modifyAs(stockId, newId + gauge[0], (item) => {
+        named(item, name + " Tender" + gauge[1], "Tender for the " + name + ", " + gauge[2] + " gauge")
+    })
 }
 
-// A stock car on narrowed trucks; the body keeps its stock width. IDs end in "-n3": NarrowGaugeKitbash.dll
-// narrows the trucks of any dibujaron/*-n3 car.
-func narrowCar(definitions, stockId, newId) {
-    definitions.modifyAs(stockId, newId, (item) => {
+// A stock car on narrowed trucks, at 3 ft and 3 ft 6 in; the body keeps its stock width. NarrowGaugeKitbash.dll narrows the trucks of the
+// cars GaugeRegistration lists. The 3 ft id ends in "-n3", the others in their gauge suffix.
+func narrowCar(definitions, name) {
+    definitions.modifyAs("rr/" + name, "dibujaron/" + name + "-n3", (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
+    })
+    definitions.modifyAs("rr/" + name, "dibujaron/" + name + Cape[0], (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
     })
 }
 
@@ -82,57 +94,52 @@ func shortenCar(item, halfCut, keptFraction) {
 }
 
 // stockId: the coach (rr/pb-…) or its stock MoW conversion (rr/mwx-…, own model, same body and length).
-func shortPullman(definitions, stockId, newId, halfCut, kind, label) {
+// Names are short enough for the lists: the gauge is in the Gauge dropdown.
+func shortPullman(definitions, stockId, newId, halfCut, kind, label, gauge) {
     definitions.modifyAs(stockId, newId, (item) => {
-        item["metadata"]["name"] = "Pullman 1900 Open Platform " + kind + ", " + label + " (3 ft)"
+        named(item, "Pullman " + kind + ", " + label + gauge[1], "Pullman 1900 open-platform " + kind + ", shortened to " + label + ", " + gauge[2] + " gauge")
         shortenCar(item, halfCut, (19.85 - 2 * halfCut) / 19.85)
     })
 }
 
-func modifyDefinitions(definitions) {
-    // Pullman 1900 coach (stock 20 windows, 19.85 m), shortened. halfCut must be a window-post centre and match
-    // CarShortener.cs: 16 windows 1.769, 14 windows 2.632, 12 windows 3.4945, 10 windows 4.357.
-    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", 1.769, "Coach", "53 ft")
-    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-n3", 3.4945, "Coach", "42 ft")
-    // The stock work-car conversion of the coach, cut the same way as the coaches.
-    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", 1.769, "Work Car", "53 ft")
-    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", 3.4945, "Work Car", "42 ft")
-
-    // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
-    narrowCar(definitions, "rr/hma-hopper-u18", "dibujaron/hma-hopper-u18-n3")
-    narrowCar(definitions, "rr/hm-hopper02", "dibujaron/hm-hopper02-n3")
-    narrowCar(definitions, "rr/hmr-hopper03", "dibujaron/hmr-hopper03-n3")
-    narrowCar(definitions, "rr/tm-tankcar02", "dibujaron/tm-tankcar02-n3")
-    narrowCar(definitions, "rr/tm-utccicc104", "dibujaron/tm-utccicc104-n3")
-    narrowCar(definitions, "rr/fm-flatcar03", "dibujaron/fm-flatcar03-n3")
-    narrowCar(definitions, "rr/gb-gondola3", "dibujaron/gb-gondola3-n3")
-    narrowCar(definitions, "rr/gs-gondola06", "dibujaron/gs-gondola06-n3")
-    narrowCar(definitions, "rr/xm-boxcar05", "dibujaron/xm-boxcar05-n3")
-    narrowCar(definitions, "rr/xm-sou-class-su-36ft", "dibujaron/xm-sou-class-su-36ft-n3")
-    // Skeleton log car (40 ft, just over the cutoff): log industries on a 3 ft map need one to order.
-    narrowCar(definitions, "rr/fl-skeleton01", "dibujaron/fl-skeleton01-n3")
-    narrowCar(definitions, "rr/ne-caboose01", "dibujaron/ne-caboose01-n3")
-    narrowCar(definitions, "rr/ne-caboose03", "dibujaron/ne-caboose03-n3")
-
-    tender(definitions, "rr/lt-262-g16", "dibujaron/lt-262-gn16", "Gn-16 Tender", "Tender for the Gn-16, 3 ft gauge")
-    tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24 Tender", "Tender for the Gn-24, 3 ft gauge")
-    tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "An-17 Tender", "Tender for the An-17, 3 ft gauge")
-    tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25 Tender", "Tender for the Cn-25, 3 ft gauge")
-    tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35 Tender", "Tender for the Kn-35, 3 ft gauge")
-    tender(definitions, "rr/lt-462-p18", "dibujaron/lt-462-pn18", "Pn-18 Tender", "Tender for the Pn-18, 3 ft gauge")
-    tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27 Tender", "Tender for the Ln-27, 3 ft gauge")
-
-    definitions.modifyAs("rr/ls-262-g16", "dibujaron/ls-262-gn16", (item) => {
-        named(item, "Gn-16 Prairie", "2-6-2 Steam Locomotive, 3 ft gauge (kitbashed G-16)")
-        retender(item, [["rr/lt-262-g16", "dibujaron/lt-262-gn16"], ["rr/lt-460-t17", "dibujaron/lt-460-an17"]])
+// The Pn-18 and its tender at one gauge.
+func pacific(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-462-p18", "dibujaron/lt-462-pn18", "Pn-18", gauge)
+    definitions.modifyAs("rr/ls-462-p18", "dibujaron/ls-462-pn18" + g, (item) => {
+        named(item, "Pn-18 Pacific" + gauge[1], "4-6-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed P-18)")
+        // The P-18's JSON uses the legacy tenderIdentifier field, but the game migrates it into the tenders
+        // map on load, before this script runs, so retender works as for the others.
+        retender(item, [["rr/lt-462-p18", "dibujaron/lt-462-pn18" + g]])
     })
-    definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24", (item) => {
-        named(item, "Gn-24 Mogul", "2-6-0 Steam Locomotive, 3 ft gauge (kitbashed G-24)")
-        retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24"]])
+}
+
+// The Gn-16 and its tenders at one gauge.
+func prairie(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-262-g16", "dibujaron/lt-262-gn16", "Gn-16", gauge)
+    tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "An-17", gauge)
+    definitions.modifyAs("rr/ls-262-g16", "dibujaron/ls-262-gn16" + g, (item) => {
+        named(item, "Gn-16 Prairie" + gauge[1], "2-6-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-16)")
+        retender(item, [["rr/lt-262-g16", "dibujaron/lt-262-gn16" + g], ["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
     })
-    definitions.modifyAs("rr/ls-460-t17", "dibujaron/ls-440-an17", (item) => {
-        named(item, "An-17 American", "4-4-0 Steam Locomotive, 3 ft gauge (kitbashed T-17, front driver removed)")
-        retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17"]])
+}
+
+// The rest of the kitbash locos and their tenders at one gauge (the Ln-27 takes the Pn-18 tender too).
+func otherLocos(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24", gauge)
+    tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25", gauge)
+    tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35", gauge)
+    tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27", gauge)
+
+    definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24" + g, (item) => {
+        named(item, "Gn-24 Mogul" + gauge[1], "2-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24)")
+        retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
+    })
+    definitions.modifyAs("rr/ls-460-t17", "dibujaron/ls-440-an17" + g, (item) => {
+        named(item, "An-17 American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
+        retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
         // Drivers: the T-17's three axles, 2.181 m apart, become the rear two. The group's centre moves back
         // by half a spacing.
         let d = item["definition"]
@@ -148,24 +155,54 @@ func modifyDefinitions(definitions) {
         // a 4-4-0), factor of adhesion ~3.6.
         d["weightOnDrivers"] = 60000
     })
-    definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25", (item) => {
-        named(item, "Cn-25 Consolidation", "2-8-0 Steam Locomotive, 3 ft gauge (kitbashed C-25)")
-        retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25"]])
+    definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25" + g, (item) => {
+        named(item, "Cn-25 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed C-25)")
+        retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g]])
     })
-    definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35", (item) => {
-        named(item, "Kn-35 Logging Mikado", "2-8-2 Steam Locomotive, 3 ft gauge (kitbashed K-35)")
-        retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35"]])
-    })
-    definitions.modifyAs("rr/ls-462-p18", "dibujaron/ls-462-pn18", (item) => {
-        named(item, "Pn-18 Pacific", "4-6-2 Steam Locomotive, 3 ft gauge (kitbashed P-18)")
-        // The P-18's JSON uses the legacy tenderIdentifier field, but the game migrates it into the tenders
-        // map on load, before this script runs, so retender works as for the others.
-        retender(item, [["rr/lt-462-p18", "dibujaron/lt-462-pn18"]])
+    definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
+        named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
+        retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
     })
     // Articulated (2-4-4-2 Mallet): NarrowGaugeKitbash.dll narrows the rear engine (main body) and the front
-    // engine set ("front") separately. The stock L-27 takes most stock tenders; keep the ones we have 3 ft versions of.
-    definitions.modifyAs("rr/ls-2442-l27", "dibujaron/ls-2442-ln27", (item) => {
-        named(item, "Ln-27 Mallet", "2-4-4-2 Articulated Steam Locomotive, 3 ft gauge (kitbashed L-27)")
-        retender(item, [["rr/lt-2442-l27", "dibujaron/lt-2442-ln27"], ["rr/lt-280-c25", "dibujaron/lt-280-cn25"], ["rr/lt-282-k35", "dibujaron/lt-282-kn35"], ["rr/lt-462-p18", "dibujaron/lt-462-pn18"], ["rr/lt-460-t17", "dibujaron/lt-460-an17"]])
+    // engine set ("front") separately. The stock L-27 takes most stock tenders; keep the ones we have kitbash versions of.
+    definitions.modifyAs("rr/ls-2442-l27", "dibujaron/ls-2442-ln27" + g, (item) => {
+        named(item, "Ln-27 Mallet" + gauge[1], "2-4-4-2 Articulated Steam Locomotive, " + gauge[2] + " gauge (kitbashed L-27)")
+        retender(item, [["rr/lt-2442-l27", "dibujaron/lt-2442-ln27" + g], ["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g], ["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g], ["rr/lt-462-p18", "dibujaron/lt-462-pn18" + g], ["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
     })
+}
+
+func modifyDefinitions(definitions) {
+    // Pullman 1900 coach (stock 20 windows, 19.85 m), shortened. halfCut must be a window-post centre and match
+    // CarShortener.cs: 16 windows 1.769, 14 windows 2.632, 12 windows 3.4945, 10 windows 4.357.
+    // The stock work-car conversion of the coach is cut the same way.
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", 1.769, "Coach", "53 ft", ThreeFoot)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-n3", 3.4945, "Coach", "42 ft", ThreeFoot)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", 1.769, "Work Car", "53 ft", ThreeFoot)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", 3.4945, "Work Car", "42 ft", ThreeFoot)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-3ft6in", 1.769, "Coach", "53 ft", Cape)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-3ft6in", 3.4945, "Coach", "42 ft", Cape)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-3ft6in", 1.769, "Work Car", "53 ft", Cape)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-3ft6in", 3.4945, "Work Car", "42 ft", Cape)
+
+    // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
+    narrowCar(definitions, "hma-hopper-u18")
+    narrowCar(definitions, "hm-hopper02")
+    narrowCar(definitions, "hmr-hopper03")
+    narrowCar(definitions, "tm-tankcar02")
+    narrowCar(definitions, "tm-utccicc104")
+    narrowCar(definitions, "fm-flatcar03")
+    narrowCar(definitions, "gb-gondola3")
+    narrowCar(definitions, "gs-gondola06")
+    narrowCar(definitions, "xm-boxcar05")
+    narrowCar(definitions, "xm-sou-class-su-36ft")
+    // Skeleton log car (40 ft, just over the cutoff): log industries on a 3 ft map need one to order.
+    narrowCar(definitions, "fl-skeleton01")
+    narrowCar(definitions, "ne-caboose01")
+    narrowCar(definitions, "ne-caboose03")
+
+    // Locos at 3 ft only. At 3 ft 6 in the narrowed drivers land in the stock frame plates (tried 2026-12-11), and at
+    // 2 ft standard-width bodies look wrong; the functions take a gauge in case that changes.
+    prairie(definitions, ThreeFoot)
+    pacific(definitions, ThreeFoot)
+    otherLocos(definitions, ThreeFoot)
 }

@@ -35,7 +35,7 @@ namespace NarrowGaugeKitbash
                 Matrix4x4 truckFromMesh = truck.worldToLocalMatrix * mf.transform.localToWorldMatrix;
                 // The same mesh can sit at different places (mirrored side frames, both axles), so the
                 // cache key includes the placement.
-                string key = src.GetInstanceID() + ":" + MatrixKey(truckFromMesh);
+                string key = src.GetInstanceID() + ":" + WheelsetNarrower.Delta.ToString("F4") + ":" + MatrixKey(truckFromMesh);
                 if (!Cache.TryGetValue(key, out Mesh res))
                 {
                     res = Narrow(src, truckFromMesh);

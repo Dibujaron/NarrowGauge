@@ -125,6 +125,8 @@ namespace NarrowGauge.Patches
         static IEnumerable<Interchange> Filter(IEnumerable<Interchange> interchanges, EquipmentWindow window)
         {
             if (!DeliveryGauge.Active) return interchanges;
+            // A gauge family: any interchange that can receive one of its gauges (the gauge follows the choice).
+            if (EquipmentFamilyGauge.TryFilter(window, interchanges, out List<Interchange> forFamily)) return forFamily;
             List<float> needed = Needed(window);
             return interchanges.Where(i => DeliveryGauge.Fits(i, needed)).ToList();
         }

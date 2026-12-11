@@ -15,40 +15,8 @@ namespace NarrowGaugeKitbash
     /// their tenders. Whenever such a registration names a stock identifier, it is repeated for the copies.
     internal static class StockOptionSharing
     {
-        /// Stock identifier -> kitbash copies (Scripts/Data.rl).
-        private static readonly Dictionary<string, string[]> Copies = new Dictionary<string, string[]>
-        {
-            { "rr/ls-262-g16", new[] { "dibujaron/ls-262-gn16" } },
-            { "rr/lt-262-g16", new[] { "dibujaron/lt-262-gn16" } },
-            { "rr/ls-260-g24", new[] { "dibujaron/ls-260-gn24" } },
-            { "rr/lt-260-g24", new[] { "dibujaron/lt-260-gn24" } },
-            { "rr/ls-460-t17", new[] { "dibujaron/ls-440-an17" } },
-            { "rr/lt-460-t17", new[] { "dibujaron/lt-460-an17" } },
-            { "rr/ls-280-c25", new[] { "dibujaron/ls-280-cn25" } },
-            { "rr/lt-280-c25", new[] { "dibujaron/lt-280-cn25" } },
-            { "rr/ls-282-k35", new[] { "dibujaron/ls-282-kn35" } },
-            { "rr/lt-282-k35", new[] { "dibujaron/lt-282-kn35" } },
-            { "rr/ls-462-p18", new[] { "dibujaron/ls-462-pn18" } },
-            { "rr/lt-462-p18", new[] { "dibujaron/lt-462-pn18" } },
-            { "rr/ls-2442-l27", new[] { "dibujaron/ls-2442-ln27" } },
-            { "rr/lt-2442-l27", new[] { "dibujaron/lt-2442-ln27" } },
-            { "rr/pb-pullman-lw-wood-19xx", new[] { "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", "dibujaron/pb-pullman-lw-wood-19xx-n3" } },
-            { "rr/mwx-pullman-lw-wood-19xx", new[] { "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", "dibujaron/mwx-pullman-lw-wood-19xx-n3" } },
-        };
-
-        /// Copies of a stock identifier: the explicit ones above, or dibujaron/<x>-n3 for a narrowed car rr/<x>
-        /// (only those Data.rl defines; others are harmless, as nothing carries that identifier).
-        internal static IEnumerable<string> CopiesOf(string stockId)
-        {
-            if (stockId == null) yield break;
-            if (Copies.TryGetValue(stockId, out string[] ids))
-            {
-                foreach (string id in ids) yield return id;
-                yield break;
-            }
-            if (stockId.StartsWith("rr/", StringComparison.Ordinal))
-                yield return "dibujaron/" + stockId.Substring(3) + "-n3";
-        }
+        /// Copies of a stock identifier, every gauge (GaugeRegistration, in step with Scripts/Data.rl).
+        internal static IEnumerable<string> CopiesOf(string stockId) => GaugeRegistration.CopiesOf(stockId);
 
         [HarmonyPatch(typeof(StylePropertyRegistry), nameof(StylePropertyRegistry.Register))]
         private static class RegisterStylePropertyPatch

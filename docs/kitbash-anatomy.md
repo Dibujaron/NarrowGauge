@@ -182,7 +182,7 @@ The code lives in `mods/NarrowGaugeKitbash` (assembly and namespace `NarrowGauge
 | Gn-24 Mogul | `dibujaron/ls-260-gn24` | `dibujaron/lt-260-gn24` |
 | An-17 American | `dibujaron/ls-440-an17` | `dibujaron/lt-460-an17` |
 | Cn-25 Consolidation | `dibujaron/ls-280-cn25` | `dibujaron/lt-280-cn25` |
-| Kn-35 Logging Mikado | `dibujaron/ls-282-kn35` | `dibujaron/lt-282-kn35` |
+| Kn-35 Mikado | `dibujaron/ls-282-kn35` | `dibujaron/lt-282-kn35` |
 
 - **An-17:** the driver wheelset is changed to 2 axles with `length` = one spacing (2.181 m), and its `offset` (the group's centre) moves back half a spacing. `weightOnDrivers` is set to 60,000 lb (stock 66,000). An earlier cut to 2/3 (44,000 lb) left adhesion below the unchanged cylinders' tractive effort, so the loco slipped under heavy throttle.
 - **Tender pairings:** `retender` copies each pairing's settings onto the new tender ID. The T-17, C-25 and K-35 use the legacy `tenderIdentifier`, which deserialisation migrates into `tenders`.

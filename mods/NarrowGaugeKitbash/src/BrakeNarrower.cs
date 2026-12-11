@@ -13,7 +13,7 @@ namespace NarrowGaugeKitbash
     internal static class BrakeNarrower
     {
         private const float Slack = 0.02f;
-        private static readonly Dictionary<Mesh, Mesh> Cache = new Dictionary<Mesh, Mesh>();
+        private static readonly Dictionary<(Mesh, float), Mesh> Cache = new Dictionary<(Mesh, float), Mesh>();
 
         public static void Apply(Transform body, float tyreInner, float slabOuter)
         {
@@ -25,10 +25,10 @@ namespace NarrowGaugeKitbash
                 {
                     Mesh src = mf.sharedMesh;
                     if (src == null || src.vertexCount == 0) continue;
-                    if (!Cache.TryGetValue(src, out Mesh narrowed))
+                    if (!Cache.TryGetValue((src, WheelsetNarrower.Delta), out Mesh narrowed))
                     {
                         narrowed = Narrow(src, WheelsetNarrower.BodyFromMesh(body, mf), tyreInner, slabOuter);
-                        Cache[src] = narrowed;
+                        Cache[(src, WheelsetNarrower.Delta)] = narrowed;
                     }
                     if (narrowed == null) continue;
                     mf.sharedMesh = narrowed;

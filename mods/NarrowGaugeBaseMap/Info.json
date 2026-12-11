@@ -1,14 +1,14 @@
 {
     "identifier": "dibujaron/narrow-gauge-base-map",
-    "version": "0.1.0",
-    "name": "Narrow Gauge - 3ft Base Map",
+    "version": "0.2.0",
+    "name": "Narrow Gauge - Base Map",
     "author": "dibujaron",
-    "description": "The base game map as a separate map with all track 3 ft gauge: a testbed for narrow-gauge equipment and an example of how a narrow-gauge map is set up. It layers over the base map (rr/bushnell-whittier) and ships no copy of its data; the stock map is unchanged. Requires Narrow Gauge; use Narrow Gauge - Kitbashed Equipment for 3 ft locos and cars.",
+    "description": "The base game map with all track narrow gauge, as three separate maps: 3 ft, 3 ft 6 in (Cape) and 2 ft. Testbeds for narrow-gauge equipment and examples of how a narrow-gauge map is set up. They layer over the base map (rr/bushnell-whittier) and ship no copy of its data; the stock map is unchanged. Requires Narrow Gauge; use Narrow Gauge - Kitbashed Equipment for 3 ft locos and for 3 ft and 3 ft 6 in rolling stock. The 2 ft map is a blank canvas for 2 ft equipment from other mods; nothing runs on it yet.",
     "dependencies": {
         "required": [
             "rr/game >=0.6.3",
             "rr/nc-bryson-terrain",
-            "dibujaron/narrow-gauge"
+            "dibujaron/narrow-gauge >=0.8.0"
         ]
     }
 }

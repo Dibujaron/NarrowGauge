@@ -43,7 +43,8 @@ namespace NarrowGaugeKitbash
             try
             {
                 string id = __instance.DefinitionInfo.Identifier ?? "";
-                if (!Specs.TryGetValue(id, out ShortenSpec spec)) return;
+                // Other gauges of a shortened coach are cut the same way (their family's main is the 3 ft one).
+                if (!Specs.TryGetValue(GaugeRegistration.ModelBase(id), out ShortenSpec spec)) return;
                 CarShortener.Apply(__instance.BodyTransform, id, spec);
             }
             catch (Exception ex)

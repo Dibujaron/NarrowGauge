@@ -18,22 +18,17 @@ namespace NarrowGaugeKitbash
     {
         internal const string An17 = "dibujaron/ls-440-an17";
 
-        private static readonly string[] Targets =
-        {
-            "dibujaron/ls-262-gn16", "dibujaron/ls-260-gn24", An17, "dibujaron/ls-280-cn25", "dibujaron/ls-282-kn35",
-            "dibujaron/ls-462-pn18", "dibujaron/ls-2442-ln27",
-        };
-
         private static void Postfix(SteamLocomotive __instance)
         {
             try
             {
                 string id = __instance.DefinitionInfo.Identifier ?? "";
-                if (Array.IndexOf(Targets, id) < 0) return;
+                if (!GaugeRegistration.TryGet(id, out GaugeRegistration.Entry entry) || !entry.IsSteamLoco) return;
                 if (!(__instance.Definition is SteamLocomotiveDefinition def)) return;
+                WheelsetNarrower.UseGauge(entry.Gauge);
                 // The T-17 reads as too long in the wheelbase for narrow gauge; as a 4-4-0 it looks right.
                 // Its definition declares two drivers (Data.rl); the model still has three, and the front one is hidden.
-                bool dropFrontDriver = id == An17;
+                bool dropFrontDriver = GaugeRegistration.ModelBase(id) == An17;
                 Narrow(__instance.BodyTransform, id, def.Wheelsets, def.MainDriverIndex, dropFrontDriver);
 
                 if (__instance is ArticulatedSteamLocomotive art && def is ArticulatedSteamLocomotiveDefinition adef)
