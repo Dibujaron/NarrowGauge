@@ -73,6 +73,19 @@ R_REAR_PLAN = 0.12
 Z_BAND = 2.32               # yellow over green
 SHELL = 0.05                # carbody sheet thickness as modelled (window reveals)
 TOE_Z, TOE_SCOOP = 0.15, 0.15   # plow foot: height, and how far it scoops ahead of the line
+PLOW_RECESS = 0.08              # how far the plow face is hollowed back between band and foot
+PLOW_BAND = 0.18                # depth of the riveted band at the top of the plow (fraction of its height)
+PLOW_WINGS = 1.0                # how far the plow wraps back along the body sides
+
+
+def plow_offset(s, scoop, recess):
+    """How far the plow face stands ahead of the nose line at depth s (0 at the
+    top, 1 at the foot): straight through the band, then hollowed, then swept
+    forward into a pronounced foot (photos of 90, 95)."""
+    if s <= PLOW_BAND:
+        return 0.0
+    t = (s - PLOW_BAND) / (1 - PLOW_BAND)
+    return scoop * t ** 3 - recess * 6.75 * t * (1 - t) ** 2
 
 # hull sampling: columns across (dense at the sides), rows up the side at
 # fixed heights to Z_FIX, then up to the roof line (dense at the roof)
@@ -392,13 +405,27 @@ def openings():
         d = Vector((s * math.sin(th), math.cos(th), 0))
         u = Vector((math.cos(th), -s * math.sin(th), 0)) * s
         xc = s * 1.12
-        out.append(((xc, nose_y(xc, zc), zc), u, Z, d, 0.60, 0.64, "front"))
+        out.append(((xc, nose_y(xc, zc), zc), u, Z, d, 0.60, 0.64, "front_outer"))
     return out
+
+
+# The outer windshields follow the roof roll-over at the corners: their top edge
+# drops toward the outside and their outer edge leans in (photos of 90, 95).
+OUTER_DROP, OUTER_LEAN = 0.09, 0.07
+
+
+def pane_warp(a, b, w, h, kind):
+    """Map a point of the w x h pane rectangle to the pane's real shape."""
+    if kind != "front_outer":
+        return a, b
+    fa, fb = (a + w / 2) / w, (b + h / 2) / h           # 0..1 across (outward) and up
+    return a - OUTER_LEAN * fa * fb, b - OUTER_DROP * fa * fb
 
 
 def cutters(m):
     for c, u, v, d, w, h, kind in openings():
-        m.prism("interior", rounded_rect(w, h, 0.06), c, u, v, d, 0.30, 0.30)
+        outline = [pane_warp(a, b, w, h, kind) for a, b in rounded_rect(w, h, 0.06)]
+        m.prism("interior", outline, c, u, v, d, 0.30, 0.30)
 
 
 def glazing(m):
@@ -412,7 +439,7 @@ def glazing(m):
         for i in range(nu + 1):
             col = []
             for j in range(nv + 1):
-                a, b = -w / 2 + w * i / nu, -h / 2 + h * j / nv
+                a, b = pane_warp(-w / 2 + w * i / nu, -h / 2 + h * j / nv, w, h, kind)
                 if kind in ("side", "louvre"):
                     p = Vector(c) + a * u + b * v
                 else:
@@ -586,11 +613,6 @@ def greeblies(m):
             m.box("step", xi, xo, yy - 0.012, yy + 0.012, 0.42, Z_SILL_BOT)
         for zt in (0.42, 0.75):
             m.box("step", xi, xo, 4.00, 4.51, zt, zt + 0.025)
-        # marker light on the nose corner, at the belt (photo of 99)
-        xm = s * 1.18
-        ym = nose_y(xm, 2.22)
-        m.cyl("body", (xm, ym - 0.02, 2.22), "y", 0.075, 0.10, seg=18)
-        m.cyl("marker", (xm, ym + 0.035, 2.22), "y", 0.055, 0.02, seg=18)
     # rear end: door frame and a ladder to the roof on the left (rear photo of 95)
     yr = Y_REAR - 0.012
     for x0, x1, z0, z1 in ((-0.42, -0.38, 1.25, 3.25), (0.38, 0.42, 1.25, 3.25),
@@ -602,6 +624,78 @@ def greeblies(m):
     for k in range(9):
         z = 1.45 + k * 0.24
         m.cyl("handrail", (-0.875, yr - 0.10, z), "x", 0.01, 0.35, seg=8)
+
+
+def pane_frame(x, z):
+    """Centre, across (u), up (v) and outward (d) directions of the nose surface
+    at (x, z), square to the plan curve."""
+    th = plan_angle(x)
+    s = 1 if x >= 0 else -1
+    d = Vector((s * math.sin(th), math.cos(th), 0))
+    u = Vector((math.cos(th), -s * math.sin(th), 0)) * s if x else Vector((1, 0, 0))
+    return Vector((x, nose_y(x, z), z)), u, Vector((0, 0, 1)), d
+
+
+def nose_plate(m, mat, c, u, v, d, a0, a1, b0, b1, out, nu=4, nv=4):
+    """A slab on the nose, conforming to it: its back just inside the surface,
+    its face out along d."""
+    def g(off):
+        return [[nose_point(c, d, a0 + (a1 - a0) * i / nu, b0 + (b1 - b0) * j / nv, u, v) + d * off
+                 for j in range(nv + 1)] for i in range(nu + 1)]
+    top, bot = g(out), g(-0.01)
+    m.grid(mat, top)
+    m.grid(mat, bot)
+    for edge in ([(i, 0) for i in range(nu + 1)], [(i, nv) for i in range(nu + 1)],
+                 [(0, j) for j in range(nv + 1)], [(nu, j) for j in range(nv + 1)]):
+        m.faces(mat, [[top[i][j], top[k][l], bot[k][l], bot[i][j]]
+                      for (i, j), (k, l) in zip(edge, edge[1:])])
+
+
+def nose_details(m):
+    """The front of the nose (photos of 90, 95): wipers on each windshield, the
+    box above the herald, two small doors below the outer windshields, the
+    corner marker lights in square housings, footholds on the sill ledge."""
+    # wipers: parked, pivot at the bottom of each pane, arm and blade up to the left
+    for c, u, v, d, w, h, kind in openings():
+        if not kind.startswith("front"):
+            continue
+        u, v, d = Vector(u), Vector(v), Vector(d)
+        pa, pb = 0.12, -h / 2 + 0.03          # outer panes mirror, since their u points outward
+        ang = math.radians(118)
+        L = 0.30
+        tip = (pa + L * math.cos(ang), pb + L * math.sin(ang))
+        arm = [nose_point(c, d, pa + (tip[0] - pa) * t, pb + (tip[1] - pb) * t, u, v) + d * 0.03
+               for t in (0, 0.5, 1)]
+        tube(m, "steel", arm, 0.007, seg=6)
+        piv = nose_point(c, d, pa, pb - 0.015, u, v)
+        tube(m, "steel", [piv - d * 0.01, piv + d * 0.035], 0.016, seg=8)
+        ba = math.radians(100)
+        blade = [nose_point(c, d, tip[0] + k * 0.15 * math.cos(ba), tip[1] + k * 0.15 * math.sin(ba), u, v)
+                 + d * 0.04 for k in (-1, 0, 1)]
+        tube(m, "steel", blade, 0.010, seg=6)
+    # box above the herald, centred under the middle windshield
+    c, u, v, d = pane_frame(0.0, 2.47)
+    nose_plate(m, "body", c, u, v, d, -0.13, 0.13, -0.10, 0.10, 0.11)
+    nose_plate(m, "body", c, u, v, d, -0.10, 0.10, -0.13, -0.10, 0.06, nv=1)   # foot bracket
+    # two small doors under the outer windshields: raised frame and a latch
+    for sx in (-1, 1):
+        c, u, v, d = pane_frame(sx * 0.98, 2.42)
+        w, h, t = 0.28, 0.30, 0.02
+        for a0, a1, b0, b1 in ((-w / 2, w / 2, h / 2 - t, h / 2), (-w / 2, w / 2, -h / 2, -h / 2 + t),
+                               (-w / 2, -w / 2 + t, -h / 2, h / 2), (w / 2 - t, w / 2, -h / 2, h / 2)):
+            nose_plate(m, "body", c, u, v, d, a0, a1, b0, b1, 0.008, nu=2, nv=2)
+        la = -sx * (w / 2 - 0.06) if sx < 0 else (w / 2 - 0.06)
+        nose_plate(m, "handrail", c, u, v, d, la - 0.015, la + 0.015, -0.04, 0.04, 0.025, nu=1, nv=1)
+    # corner marker lights: square housings just below the outer windshields
+    for sx in (-1, 1):
+        c, u, v, d = pane_frame(sx * 1.24, 2.50)
+        nose_plate(m, "body", c, u, v, d, -0.07, 0.07, -0.07, 0.07, 0.10, nu=2, nv=2)
+        lens = nose_point(c, d, 0, 0, u, v) + d * 0.10
+        tube(m, "marker", [lens - d * 0.01, lens + d * 0.02], 0.045, seg=14)
+    # footholds on the sill ledge either side of the herald
+    for sx in (-1, 1):
+        c, u, v, d = pane_frame(sx * 0.80, Z_SILL_TOP)
+        nose_plate(m, "body", c, u, v, d, -0.14, 0.14, -0.02, 0.01, 0.15, nu=2, nv=1)
 
 
 def details(m):
@@ -701,7 +795,7 @@ def under_equipment(m):
     m.cyl("under", (0, y1 + 0.02, zt - 0.10), "x", 0.10, 1.4, seg=20)
 
 
-def skirt(m, mat, z_bot, scoop, wings, thick=0.04):
+def skirt(m, mat, z_bot, scoop, wings, thick=0.04, recess=0.0):
     """A sheet hanging under the nose: the nose line carried on down (the
     plow, its foot scooped ahead and swept-back side wings rising toward
     their ends), or a shallow apron for the plain pilot."""
@@ -729,7 +823,7 @@ def skirt(m, mat, z_bot, scoop, wings, thick=0.04):
             nx, ny = ty / ln, -tx / ln
             if nx * x + ny * (y - 4.0) < 0:
                 nx, ny = -nx, -ny
-            y += scoop * s * s * e * max(ny, 0.0)
+            y += plow_offset(s, scoop, recess) * e * max(ny, 0.0) if scoop else 0.0
             co.append((x, y, z))
             ci.append((x - nx * thick, y - ny * thick, z))
         outer.append(co)
@@ -817,8 +911,64 @@ def stack_tall(m):
 def plow(m):
     """Snow plow ("shovel"): the nose carried down nearly to the rail in body
     colour, flared forward at the foot. Optional part (customize menu)."""
-    skirt(m, "body_bottom", TOE_Z, TOE_SCOOP, 0.6)
+    skirt(m, "body_bottom", TOE_Z, TOE_SCOOP, PLOW_WINGS, recess=PLOW_RECESS)
+    plow_band(m, "body_bottom")
     front_end(m, "body_bottom", plow=True)
+
+
+def outline_path(z, x_lim=HW):
+    """Plan points (x, y, nx, ny) along the nose outline at height z, with the
+    outward normal."""
+    path = [(x_lim * XN[i], nose_y(x_lim * XN[i], z)) for i in range(NX + 1)]
+    out = []
+    for k, (x, y) in enumerate(path):
+        a, b = path[max(k - 1, 0)], path[min(k + 1, len(path) - 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(tx, ty) or 1.0
+        nx, ny = ty / ln, -tx / ln
+        if nx * x + ny * (y - 4.0) < 0:
+            nx, ny = -nx, -ny
+        out.append((x, y, nx, ny))
+    return out
+
+
+def rivet(m, mat, p, n, r=0.013, h=0.012, seg=8):
+    """A rivet head: a short octagonal stud standing out from p along n."""
+    n = Vector(n).normalized()
+    a = n.cross(Vector((0, 0, 1)) if abs(n.z) < 0.9 else Vector((1, 0, 0))).normalized()
+    b = n.cross(a)
+    ring = [(r * math.cos(2 * math.pi * k / seg), r * math.sin(2 * math.pi * k / seg)) for k in range(seg)]
+    m.prism(mat, ring, p, a, b, n, 0.01, h)
+
+
+def plow_band(m, mat, out=0.03):
+    """The riveted band across the top of the plow (photos of 90, 95): a strip
+    standing proud of the nose line, two rows of rivets."""
+    zt = Z_SILL_BOT + 0.03
+    zb = zt - PLOW_BAND * (zt - TOE_Z)
+    pts = outline_path(zt)
+    sec = [(-0.02, zb), (out, zb + 0.015), (out, zt), (-0.02, zt)]
+    rings = []
+    for x, y, nx, ny in pts:
+        ring = []
+        for d, z in sec:
+            dy = nose_y(x, z) - nose_y(x, zt)            # follow the rake down the band
+            ring.append((x + nx * d, y + dy + ny * d, z))
+        rings.append(ring)
+    m.loft(mat, rings)
+    m.faces(mat, [rings[0][::-1], rings[-1]])
+    # rivets every ~12 cm along the outline, two rows
+    acc, last = 0.0, None
+    for x, y, nx, ny in pts:
+        if last is not None:
+            acc += math.hypot(x - last[0], y - last[1])
+        last = (x, y)
+        if acc < 0.12 and last != pts[0][:2]:
+            continue
+        acc = 0.0
+        for z in (zb + 0.045, zt - 0.035):
+            dy = nose_y(x, z) - nose_y(x, zt)
+            rivet(m, mat, (x + nx * out, y + dy + ny * out, z), (nx, ny, 0))
 
 
 def tube(m, mat, pts, r, seg=8):
@@ -836,54 +986,87 @@ def tube(m, mat, pts, r, seg=8):
 
 
 def front_end(m, mat, plow):
-    # the plow sheet flares forward toward its foot (skirt(): scoop * s^2)
+    """What sits on the plow or pilot (photos of 90, 95, 99): the coupler's
+    striker casting standing proud of the sheet, MU and air hoses hanging free
+    either side, the train line and angle cocks under the band, the cut lever,
+    and on the plow, grab rails and foot steps."""
     zt = Z_SILL_BOT + 0.03
 
     def face_y(x, z):
         if not plow:
             return nose_y(x, z)
         s_ = max(0.0, (zt - z) / (zt - TOE_Z))
-        return nose_y(x, z) + TOE_SCOOP * s_ * s_
+        return nose_y(x, z) + plow_offset(s_, TOE_SCOOP, PLOW_RECESS)
 
-    """What sits on the plow or pilot (photos of 95, 99): a coupler pocket,
-    a hooded opening the game's coupler comes out of instead of poking through
-    bare sheet; MU and air hoses hanging either side; grab rails on the plow."""
-    Y_POCKET = HALF - 0.30                      # just behind the coupler head
-    zb, zt, hw = 0.62, 1.04, 0.25
-    yb = nose_y(0.0, zt) - 0.06                 # back of the pocket, inside the sheet
-    m.box(mat, -hw, hw, yb, Y_POCKET, zt - 0.04, zt)           # hood
-    m.box(mat, -hw, hw, yb, Y_POCKET, zb, zb + 0.04)           # floor
+    # striker casting: a heavy box round the coupler opening, its face plate
+    # just behind the coupler head
+    Y_POCKET = HALF - 0.30
+    zb, zp, hw = 0.62, 1.00, 0.25
+    yb = min(face_y(0.0, z) for z in (zb, (zb + zp) / 2, zp)) - 0.06
+    th = 0.07
+    m.box("under", -hw, hw, yb, Y_POCKET - 0.03, zp - th, zp)                # top
+    m.box("under", -hw, hw, yb, Y_POCKET - 0.03, zb, zb + th)                # bottom
     for s in (-1, 1):
-        x0, x1 = sorted((s * (hw - 0.04), s * hw))
-        m.box(mat, x0, x1, yb, Y_POCKET, zb, zt)                # cheeks
-    m.box("interior", -hw + 0.04, hw - 0.04, yb - 0.02, yb, zb + 0.04, zt - 0.04)
-    # MU cables and air hoses: three each side, hanging in loops to near the rail
+        x0, x1 = sorted((s * (hw - th), s * hw))
+        m.box("under", x0, x1, yb, Y_POCKET - 0.03, zb, zp)                  # cheeks
+        # gusset back to the sheet, below the cheek
+        x0, x1 = sorted((s * (hw - 0.03), s * (hw + 0.0)))
+        m.box("under", x0, x1, yb, Y_POCKET - 0.10, zb - 0.12, zb)
+    # face plate (striker), a frame a little larger than the box
+    yf0, yf1 = Y_POCKET - 0.03, Y_POCKET
+    m.box("under", -hw - 0.04, hw + 0.04, yf0, yf1, zp - th, zp + 0.03)
+    m.box("under", -hw - 0.04, hw + 0.04, yf0, yf1, zb - 0.03, zb + th)
+    for s in (-1, 1):
+        x0, x1 = sorted((s * (hw - th), s * (hw + 0.04)))
+        m.box("under", x0, x1, yf0, yf1, zb - 0.03, zp + 0.03)
+    m.box("interior", -hw + th, hw - th, yb - 0.02, yb, zb + th, zp - th)
+
+    # train line across under the band, with an angle cock at each hose
+    zl = zt - PLOW_BAND * (zt - TOE_Z) - 0.05 if plow else zt - 0.10
+    xs = [-0.62 + 1.24 * k / 16 for k in range(17)]
+    tube(m, "hose", [(x, face_y(x, zl) + 0.05, zl) for x in xs], 0.018)
+    # MU cables and air hoses: three each side, hanging free of the sheet
     for s in (-1, 1):
         for k, x in enumerate((0.36, 0.45, 0.54)):
             x *= s
-            y0 = nose_y(x, 0.98) + 0.03
-            bot = 0.34 + 0.05 * k
-            # out from the angle cock, sagging down the plow face, glad hand at the end
+            y0 = face_y(x, zl) + 0.09
+            m.box("hose", x - 0.03, x + 0.03, y0 - 0.06, y0 + 0.02, zl - 0.04, zl + 0.03)   # angle cock
+            bot = 0.36 + 0.05 * k
             pts = []
-            for j in range(7):
-                t = j / 6
-                z = 0.98 - (0.98 - bot) * t
-                pts.append((x, face_y(x, z) + 0.05 + 0.06 * math.sin(math.pi * t), z))
-            tube(m, "hose", [(x, y0 - 0.04, 0.98)] + pts, 0.019)
-            yb = pts[-1][1]
-            m.box("hose", x - 0.035, x + 0.035, yb - 0.025, yb + 0.03, bot - 0.07, bot)   # glad hand
-            m.box("hose", x - 0.03, x + 0.03, y0 - 0.06, y0 + 0.01, 0.96, 1.02)          # angle cock
+            for j in range(9):
+                t = j / 8
+                z = zl - 0.04 - (zl - 0.04 - bot) * t
+                y = max(y0, face_y(x, z) + 0.07)
+                pts.append([x, y, z])
+            for _ in range(2):                    # soften the bend where it meets the foot
+                for j in range(1, len(pts) - 1):
+                    pts[j][1] = max(pts[j][1], (pts[j - 1][1] + pts[j + 1][1]) / 2)
+            tube(m, "hose", pts, 0.019)
+            yh = pts[-1][1]
+            m.box("hose", x - 0.035, x + 0.035, yh - 0.025, yh + 0.03, bot - 0.07, bot)   # glad hand
+
+    # cut lever: a rod across the face from the striker to the left corner,
+    # on brackets, its handle bent down at the end
+    zc = 0.86
+    xs = [-0.30 - 0.70 * k / 10 for k in range(11)]
+    rod = [(x, max(face_y(x, zc) + 0.10, face_y(x, zc + 0.08) + 0.06), zc) for x in xs]
+    xe, ye, _ = rod[-1]
+    tube(m, mat, rod + [(xe - 0.03, ye + 0.04, zc - 0.06), (xe - 0.04, ye + 0.05, zc - 0.18)], 0.011)
+    for x, y, z in (rod[2], rod[7]):
+        yf = face_y(x, z)
+        m.box(mat, x - 0.012, x + 0.012, yf - 0.02, y + 0.015, z - 0.03, z + 0.015)
     if plow:
-        # grab rails across the upper plow either side of the pocket, and a step
+        # lift/grab bars on the upper plow either side of the striker, and a step
         for s in (-1, 1):
+            zg = 0.78
             xs = [s * (0.66 + 0.40 * k / 6) for k in range(7)]
-            tube(m, "handrail", [(x, nose_y(x, 1.0) + 0.07, 1.0) for x in xs], 0.012)
+            tube(m, "handrail", [(x, face_y(x, zg) + 0.08, zg) for x in xs], 0.012)
             for x_ in (xs[0], xs[-1]):
-                y_ = nose_y(x_, 1.0)
-                m.box("handrail", x_ - 0.01, x_ + 0.01, y_ - 0.03, y_ + 0.07, 0.99, 1.01)
+                y_ = face_y(x_, zg)
+                m.box("handrail", x_ - 0.01, x_ + 0.01, y_ - 0.03, y_ + 0.08, zg - 0.01, zg + 0.01)
             # a foot step in the plow side, a tread with a toe plate
             xt = s * 1.02
-            yt = nose_y(xt, 0.55)
+            yt = face_y(xt, 0.55)
             x0, x1 = sorted((xt - s * 0.16, xt + s * 0.16))
             m.box("handrail", x0, x1, yt - 0.05, yt + 0.14, 0.53, 0.555)
 
@@ -1205,6 +1388,7 @@ def export_all(models_dir, tex_dir, paint_dir):
     roof_radiator(m)
     details(m)
     greeblies(m)
+    nose_details(m)
     underframe(m)
     sill_ledge(m)
     body = join_by_material(parts + m.finish("body", mats))
@@ -1254,6 +1438,7 @@ def main():
     roof_radiator(m)
     details(m)
     greeblies(m)
+    nose_details(m)
     underframe(m)
     sill_ledge(m)
     body += m.finish("body", mats)
