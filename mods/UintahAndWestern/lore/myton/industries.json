@@ -1,0 +1,50 @@
+{
+  "site": "my",
+  "area": "uw-tp-myton",
+  "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The stockyard waits: the game has no livestock load, and it may move to Minnie Maud.",
+  "industries": {
+    "uw-myton-mill": {
+      "name": "Myton Flour Mill & Elevator",
+      "at": "Flour mill and elevator",
+      "usesContract": true,
+      "spans": {
+        "supplies": ["Industry spur and yard lead (flour mill, stockyard)", 250, 275],
+        "grain": ["Industry spur and yard lead (flour mill, stockyard)", 280, 318]
+      },
+      "components": {
+        "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill (farm supplies)", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},
+        "grain": {"kind": "IndustryLoader", "name": "Myton Elevator", "carLoadRate": 500000.0, "orderAwayLoaded": true, "loadId": "rr/grain", "productionRate": 200000.0, "maxStorage": 400000.0, "orderEmpties": true, "trackSpans": ["grain"], "carTypeFilter": "HMR"}
+      }
+    },
+    "uw-myton-fuel": {
+      "name": "Myton Lumber & Coal",
+      "at": "Lumber and coal",
+      "usesContract": true,
+      "spans": {
+        "coal": ["House track (freight house, team track, lumber and coal; double-ended)", 198, 222],
+        "lumber": ["House track (freight house, team track, lumber and coal; double-ended)", 225, 245]
+      },
+      "components": {
+        "coal": {"kind": "IndustryUnloader", "name": "Myton Lumber & Coal (coal)", "loadId": "rr/coal", "carUnloadRate": 400000.0, "storageConsumptionRate": 133000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["coal"]},
+        "lumber": {"kind": "IndustryUnloader", "name": "Myton Lumber & Coal (lumber)", "loadId": "rr/lumber-dimensional", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 150000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["lumber"], "carTypeFilter": "XM"}
+      }
+    },
+    "uw-myton-freight": {
+      "name": "Myton Freight House",
+      "at": "Freight house",
+      "usesContract": false,
+      "spans": {
+        "fr1": ["House track (freight house, team track, lumber and coal; double-ended)", 36, 130]
+      },
+      "components": {
+        "fr1": {"kind": "TeamTrack", "name": "Myton Freight House & Team Track", "idealCars": 2.0, "profileEntries": [
+          {"tag": "a", "export": false, "loadId": "rr/boxcar-parts", "loadingTime": 1.0, "carTypeFilter": "FM"},
+          {"tag": "b", "export": false, "loadId": "rr/lumber-dimensional", "loadingTime": 0.5, "carTypeFilter": "XM"},
+          {"tag": "c", "export": true, "loadId": "rr/boxcar-generic", "loadingTime": 1.5, "carTypeFilter": "XM"},
+          {"tag": "d", "export": false, "loadId": "rr/boxcar-generic", "loadingTime": 0.75, "carTypeFilter": "XM"},
+          {"tag": "e", "export": false, "loadId": "rr/building-supplies", "loadingTime": 2.0, "carTypeFilter": "XM"}],
+          "trackSpans": ["fr1"], "carTypeFilter": "XM*,FM*"}
+      }
+    }
+  }
+}

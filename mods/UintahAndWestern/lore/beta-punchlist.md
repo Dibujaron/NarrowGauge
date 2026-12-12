@@ -56,6 +56,9 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [ ] Scenery: concentrator, ore bins, supply house, tram terminal, camp.
 - [ ] **2. Lineside industries**: locations, setup, at least placeholder buildings.
   - [ ] Myton flour mill and elevator; Myton lumber and coal; the stock pens (Myton, or move them to Minnie Maud?); Vernal farm supply. Rates already in [`progression.md`](progression.md#first-cut).
+    - [x] Myton (2026-12-12, `lore/myton/industries.json` → `tools/industry_to_map.py --site my`, not yet seen in game): flour mill and elevator (grain out in covered hoppers `HMR`, farm supplies in) on the industry spur; lumber and coal on the house track's north end; the freight house and team track (a TeamTrack like the base game's) on its south end. Spans keep cars 3.5 m or more from the main. Mill and lumber and coal start on tier 1 contracts.
+    - [ ] Stock pens: the game has no livestock load. A load of our own (base mod or map), or boxcars of `rr/boxcar-generic` for now?
+    - [ ] Vernal farm supply: Vernal has no track of its own yet.
   - [ ] Nine Mile gravel pit (ballast), which also supplies the milestones.
   - [ ] **Gilsonite**: the station has no industry yet. Gilsonite in sacks, by boxcar.
   - [ ] Fort Duchesne (army post, agency), wool and hides, Roosevelt and Theodore: placed, and rates set.
@@ -66,7 +69,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 - [ ] **14. Engine service**: water tanks that give water. Coal and sand at Wellington, Myton, Vernal and Dutch. Diesel fuel, if the White Pass diesels should run here.
   - [x] Water and coal placed (2026-12-12, `lore/engine-service.json` → `tools/service_to_map.py`, not yet seen in game): 18 water towers (a water column in the cramped Wellington service track), every 15-30 km and at the foot and top of each climb, plus Dyer; wooden coaling towers at Wellington, Myton, Vernal and Dutch. All are the game's builtins with **infinite supply** for now. Coal hauled to the towers (`"source": "<industry>"`) can come with the Wellington coal dock. The tool puts the structure's body on the side with no track within 7.5 m, else the side whose carved ground is nearest the rail. The side rule is read off the base map; check one in game.
-  - [ ] Sand: the base map has no sand builtin; find out how the game sands engines.
+  - [x] Sand: the game has no sand load, builtin or mechanic (decompile, 2026-12-12). Nothing to place.
   - [ ] Diesel fuel for the White Pass diesels.
 - [ ] **15. Passenger stops**: depots carry the passenger component, so the daily mixed train has riders.
 

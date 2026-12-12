@@ -444769,7 +444769,168 @@
           1564.56,
           -1942.948
         ],
-        "industries": {},
+        "industries": {
+          "uw-myton-mill": {
+            "name": "Myton Flour Mill & Elevator",
+            "position": [
+              -322.5,
+              1551.8,
+              -244.9
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "supplies": [
+                "S-yd-my-db7c-0253|a|33.800",
+                "S-yd-my-3763-0254|a|15.503"
+              ],
+              "grain": [
+                "S-yd-my-3763-0254|a|20.330",
+                "S-yd-my-be0b-0255|a|14.965"
+              ]
+            },
+            "components": {
+              "supplies": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Flour Mill (farm supplies)",
+                "loadId": "rr/farming-supplies",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 200000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "supplies"
+                ],
+                "carTypeFilter": "XM"
+              },
+              "grain": {
+                "kind": "IndustryLoader",
+                "name": "Myton Elevator",
+                "carLoadRate": 500000.0,
+                "orderAwayLoaded": true,
+                "loadId": "rr/grain",
+                "productionRate": 200000.0,
+                "maxStorage": 400000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "grain"
+                ],
+                "carTypeFilter": "HMR"
+              }
+            }
+          },
+          "uw-myton-fuel": {
+            "name": "Myton Lumber & Coal",
+            "position": [
+              58.4,
+              1549.55,
+              67.8
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "coal": [
+                "S-yd-my-e680-0271|a|35.104",
+                "S-yd-my-e053-0272|a|9.215"
+              ],
+              "lumber": [
+                "S-yd-my-e053-0272|a|12.211",
+                "S-yd-my-d081-0273|a|17.378"
+              ]
+            },
+            "components": {
+              "coal": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Lumber & Coal (coal)",
+                "loadId": "rr/coal",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 133000.0,
+                "maxStorage": 200000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "coal"
+                ]
+              },
+              "lumber": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Lumber & Coal (lumber)",
+                "loadId": "rr/lumber-dimensional",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 150000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "lumber"
+                ],
+                "carTypeFilter": "XM"
+              }
+            }
+          },
+          "uw-myton-freight": {
+            "name": "Myton Freight House",
+            "position": [
+              -18.3,
+              1550.48,
+              -123.5
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "fr1": [
+                "S-yd-my-cec4-0267|a|21.109",
+                "S-yd-my-ea57-0270|a|16.586"
+              ]
+            },
+            "components": {
+              "fr1": {
+                "kind": "TeamTrack",
+                "name": "Myton Freight House & Team Track",
+                "idealCars": 2.0,
+                "profileEntries": [
+                  {
+                    "tag": "a",
+                    "export": false,
+                    "loadId": "rr/boxcar-parts",
+                    "loadingTime": 1.0,
+                    "carTypeFilter": "FM"
+                  },
+                  {
+                    "tag": "b",
+                    "export": false,
+                    "loadId": "rr/lumber-dimensional",
+                    "loadingTime": 0.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "c",
+                    "export": true,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 1.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "d",
+                    "export": false,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 0.75,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "e",
+                    "export": false,
+                    "loadId": "rr/building-supplies",
+                    "loadingTime": 2.0,
+                    "carTypeFilter": "XM"
+                  }
+                ],
+                "trackSpans": [
+                  "fr1"
+                ],
+                "carTypeFilter": "XM*,FM*"
+              }
+            }
+          }
+        },
         "order": 101
       },
       "uw-tp-soldier-summit": {

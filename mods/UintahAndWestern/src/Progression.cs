@@ -417,6 +417,8 @@ namespace UintahAndWestern
         private static readonly (string industry, int tier)[] StartingContracts =
         {
             ("uw-dyer-mine", 1),
+            ("uw-myton-mill", 1),   // "the rest of the traffic is at its first tier too" (progression.md)
+            ("uw-myton-fuel", 1),
         };
 
         internal static void StartContracts()
