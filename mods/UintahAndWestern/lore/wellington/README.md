@@ -128,6 +128,7 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 - **Run-around** on the bench-toe straight, on the main's side: 344 m switch to switch, within ±2 m of the ground.
 - **Ore trestle**: along the bluff edge to a bumper, partly on the R 120 curve onto it. The bins span is ~180 m (about 13 hoppers). The bins stand below it on the bluff face, and the plant on the flat below. Scenery placeholders: `features` in `smelter/plan.json`.
 - **Working it**: a loaded train runs in engine first, runs around on the bench toe and shoves the cars onto the trestle, all on the level. The empties come out engine first, facing north onto the main.
+- **Rio Grande siding** (author, 2026-12-12): standard gauge, 275 m switch to switch on the plant side of the Rio Grande main below the plant, between it and the bluff toe. Coke and supplies in; matte and copper out. Its switches are two of the main's own through nodes (`N-yd-we-0131-0040`, `N-yd-we-5575-0051`), so no Wellington id changes. Each gets a third segment. The turnouts are 22 m curves (R 120; R 100 at the south switch, where the main curves toward the siding), so each frog falls inside the main's 25 m segments. Rails at the frogs match within 1.3 cm. The siding stays 4.7–5 m from the main round its curve and takes its heights from the main's nodes. A re-run of `--site we` renumbers those two nodes: re-run `--site sm` after it and update the anchors.
 - `yard_to_map.py` gained a per-track **profile** (`[[metres, node height], ...]`) for this: it replaces the smoothed ground on a site's main.
 
 **Industry** ([`smelter/industries.json`](smelter/industries.json) → `industry_to_map.py --site sm`): `uw-wellington-smelter`, **Mount Royal Smelter**, in the Wellington area. An `IndustryUnloader` for `rr/copper-ore` (any `HM*` hopper) on the trestle, with no contract, sized for Dyer's T5 output (4,600,000 lb/day). **Ore is captive traffic** (author, 2026-12-12), as the base game's logs and sawmills: the smelter orders nothing and sends no empties away. Each hopper's auto destinations take it here loaded and back to Dyer empty, and the smelter pays both legs by distance. It needs neither the interchange nor the home fleet.
@@ -135,7 +136,6 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 **Smelter Road**: a dirt street about 350 m long from the west end of West 100 North to the plant's east end, on the flat (1654–1656 m) between the bench toe and the Rio Grande. It crosses no track. It lives in `town/town.py` (street `smelter`, object `we-town-st-smelter`).
 
 **Not done:**
-- The **Rio Grande siding** below the plant (coke in, copper out). It needs turnouts in the Rio Grande main, whose ids belong to `--site we`, and a re-run of `we` renumbers every Wellington id that stations, service and the interchange point at. Add it to `plan.py` the next time `we` is laid.
 - Scenery: the plant (RTM's Copper Concentrate Mill), bins, stacks, slag dump.
 - Not yet seen in game.
 

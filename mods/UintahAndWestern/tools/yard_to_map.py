@@ -15,6 +15,7 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
   follow their own smoothed ground, shifted linearly to meet the heights at both their ends.
 - Profile (2026-12-12): a plan track may carry "profile": [[metres along it, node height], ...]; on the main it
   replaces the smoothed ground (and the anchor ease), for a spur that must climb evenly and run level (the smelter).
+  On any other track it sets that track's heights (anchors keep their own).
 - Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
   why). Replaces only this site's yard track; keeps everything else in Map.json.
 - Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard". Ballast: yard, passing, engine and spur tracks
@@ -49,12 +50,20 @@ SITES = {
     # every Wellington id) and of this one stay apart. The spur leaves the main line's node at km 1.976 (a switch there).
     # Heights from the plan's own profile (level spur and trestle), not the smoothed ground.
     'sm': dict(plan='lore/wellington/smelter/plan.json', main='Smelter lead and ore trestle',
-               anchors={'N-ml-1f42-001976': ([-57497.911, 1670.888, -70521.26], [-0.536, 346.614, 0.0])},
+               anchors={'N-ml-1f42-001976': ([-57497.911, 1670.888, -70521.26], [-0.536, 346.614, 0.0]),
+                        # the Rio Grande siding's switches: through nodes of --site we's Rio Grande main
+                        'N-yd-we-0131-0040': ([-58119.772, 1654.65, -72120.573], [-0.033, 133.214, 0.0]),
+                        'N-yd-we-5575-0051': ([-57907.033, 1654.164, -72293.818], [0.249, 120.379, 0.0])},
                bridges=[]),
     # Nine Mile gravel pit (lore/ninemile/plan.py): the pit lead leaves the main at a through node (km 56.176), so that
     # node gets a third segment, as siding_to_map's switches do. Heights from the lead's profile (level on the pit bench).
     'nm': dict(plan='lore/ninemile/plan.json', main='Pit lead (loading track 1)',
                anchors={'N-ml-f589-056176': ([-28133.373, 1913.269, -44921.933], [0.105, 19.275, 0.0])},
+               bridges=[]),
+    # Soldier Creek coal mine (lore/coalmine/plan.py): the spur runs straight on from the main's through node at km
+    # 29.079, where the main turns into the horseshoe. A milestone: src/Progression.cs makes S-yd-cm-* its track group.
+    'cm': dict(plan='lore/coalmine/plan.json', main='Mine spur (tipple track 1)',
+               anchors={'N-ml-fd31-029079': ([-46771.808, 2056.727, -55969.883], [-1.296, 302.192, 0.0])},
                bridges=[]),
 }
 ap = argparse.ArgumentParser()
@@ -82,7 +91,8 @@ for _id in list(S['anchors']):
     else: print(f'warning: anchor {_id} is not in Map.json; using the planned position')
 plan = json.load(open(os.path.join(ROOT, S['plan'])))
 sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
-PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+PRECARVE = tp.PRECARVE
 TER = rt.Terrain(PRECARVE if os.path.isdir(PRECARVE) else os.path.join(ROOT, 'Terrain'))
 from scipy.ndimage import gaussian_filter1d
 
@@ -334,6 +344,11 @@ for t in tracks:                                             # yard tracks besid
     if all(h is not None for h in hs):
         for k, h in zip(t['K'], hs): H.setdefault(k, h)
         t['done'] = True
+for t in tracks:                                             # other tracks with a profile of their own (the smelter's
+    if t is main or not t.get('profile'): continue           # Rio Grande siding: on the main's grade at both frogs)
+    d, q, E = ground_line(t['V']); _ps, _py = np.array(t['profile'], dtype=float).T
+    for k, s_ in zip(t['K'], d): H.setdefault(k, float(np.interp(s_, _ps, _py)))
+    t['done'] = True
 for t in tracks:                                             # lines of their own (the Rio Grande): their own ground
     if t['name'] in S.get('free', []):
         d, q, E = ground_line(t['V'])

@@ -44,8 +44,9 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [x] Smelter Road (2026-12-12): a dirt road from the west end of West 100 North to the plant, along the flat between the bench toe and the Rio Grande, crossing no track (`town/town.py`, street `smelter`).
   - [x] Site, track, carve and industry (2026-12-12, [`wellington/`](wellington/README.md#the-smelter-on-the-bluff-2026-12-12); not yet seen in game). Site C of three, on the bench nose above the Rio Grande at the west end of town. A level 2.0 km spur from **Smelter Jct** (main km 1.976) along the bench toe, with a 344 m run-around, then through the gap onto the ore trestle on the bluff edge (`yard_to_map.py --site sm`). `uw-wellington-smelter`, a copper-ore unloader with no contract.
   - [x] **Ore is captive** (author, 2026-12-12), as the base game's logs: Dyer's bins are now a plain loader that leaves loads unwaybilled, and each hopper's auto destinations take it to the smelter and back. No interchange and no home fleet needed.
-  - [ ] Check in game: the junction switch, the spur and run-around, the carve, a hopper loaded at Dyer routed by its auto destination to the smelter and back, and payment.
-  - [ ] The Rio Grande siding below the plant (needs the next `--site we` lay), and scenery.
+  - [ ] Check in game: the junction switch, the Rio Grande siding's two switches, the spur and run-around, the carve, a hopper loaded at Dyer routed by its auto destination to the smelter and back, and payment.
+  - [x] Rio Grande siding below the plant (2026-12-12): standard gauge, 275 m switch to switch, its switches on the Rio Grande main's own nodes (no Wellington ids change).
+  - [ ] Scenery: the plant, bins, stacks, slag dump.
 - [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
 - [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
   - [x] Placeholder: `uw-wellington-interchange`, a plain game Interchange on the general transfer dock's 3 ft stub ("General Transfer Dock", ~110 m). Milestones open next to it, and bought equipment arrives there at 3 ft (tested 2026-12-12).
@@ -75,6 +76,11 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [ ] Fort Duchesne (army post, agency), wool and hides, Roosevelt and Theodore: placed, and rates set.
 - [ ] **3. Timber spurs**: the Hanna and Mountain Home sawmills with their log loaders, beyond the Mountain Home and Tabiona branches. The logging branches into the timber are milestones of their own, after the branch stages that reach them (author, 2026-12-12). Elsewhere: the plateau tie camp is the candidate already in the lore.
 - [ ] **4. Soldier Creek coal mine**: where the seams cross the line, the side draw, a 1–3 km spur (switchback allowed), tipple and camp. A milestone, so it depends on item 9.
+  - [x] Site, track, industry and milestone (2026-12-12, [`coalmine/`](coalmine/README.md); not yet seen in game). **Close to the main, where the seam crosses it** (author): the km 29 horseshoe, where the line meets the Book Cliffs' Blackhawk coal in the first side draw. A 275 m spur straight on from the main's node at km 29.079 up the draw floor, and a second tipple track: `tools/yard_to_map.py --site cm`, carved. `uw-soldier-mine`, Soldier Creek Mine: `rr/coal` into hoppers on both tracks, 400,000 lb/day at T5 (first cut), in its own area. Milestone **"Soldier Creek Mine"**, $750: `IndustrySpurs` in `src/Progression.cs` makes `S-yd-cm-*` the track group, and its map feature carries the industry, so neither shows until bought.
+  - [x] Scenery (2026-12-12, `coalmine/scenery.py`): the base game's Robinson Gap tipple over track 1, its mine head at the face, a mine office and a powder house; no camp (author). The industry and the buildings come on when the milestone completes (a second map feature, `uw-coal-mine-works`).
+  - [ ] Check in game: spur hidden at the start, the milestone, MoW building it, the industry and buildings appearing, cars loading at the tipple.
+  - [ ] Where its coal goes: the Wellington interchange isn't Home Fleet yet, so loads leave the line there.
+
 
 ## Engine service and passengers
 

@@ -13,7 +13,8 @@ A level spur (author, 2026-12-12): loaded ore trains never climb or shove uphill
   terrace and round onto the bluff edge.
 - Ore trestle: along the bluff edge (the bench nose falls ~10 m in 40 m to the flat by the Rio Grande), ending at a
   bumper. The bins stand below it on the bluff face; the plant on the flat below, between the bluff and the Rio Grande.
-  Its standard-gauge siding (coke in, copper out) is not laid yet: it hangs on the Wellington yard's ids.
+- Rio Grande siding (author, 2026-12-12): standard gauge, beside the Rio Grande main below the plant, switch to switch
+  on two of the main's own through nodes, ~5 m off it round its curve.
 - Working it: a loaded train runs in engine first, runs around on the bench toe, and shoves the cars onto the trestle,
   all on the level. Empties come out engine first, facing north onto the main.
 
@@ -80,6 +81,69 @@ s_top = s_tr - 60                                          # level from a little
 profile = [[0.0, Y_JCT], [S_MAIN, y40], [s_top, Y_TOP], [s_end, Y_TOP]]
 B_TR = brg(L.verts[-2][:2], TS)
 
+# ---- the Rio Grande siding (author, 2026-12-12: at least one, under the smelter) -----------------------------------------
+# Standard gauge, on the plant side (north-east) of the Rio Grande main, switch to switch. The switches are the main's
+# own through nodes (ids from --site we; each gets a third segment). Coke and supplies in, matte and copper out.
+RG_A, RG_B = 'N-yd-we-0131-0040', 'N-yd-we-5575-0051'
+RG_POLY = [f'N-yd-we-{h}' for h in ('6a2c-0039', '0131-0040', '4ab0-0041', '0d5f-0042', '8da7-0043', '8a79-0044', 'c578-0045',
+                                    'd225-0046', 'ab79-0047', '17ee-0048', 'e869-0049', 'e6d9-0050', '5575-0051', 'fb60-0052')]
+SG_OFF = 5.0                                               # track centres, standard gauge
+def _rg(nid):
+    p, r = NN[nid]['position'], NN[nid]['rotation']; return p[0], p[2], r[1], p[1]
+def _left(nid, off):
+    x, z, b, _ = _rg(nid); r = math.radians(b); return x - off * math.cos(r), z + off * math.sin(r), b
+xa, za, ba, ya = _rg(RG_A); xb, zb, bb, yb = _rg(RG_B)
+G = T(Path(xa, za, ba, 'Rio Grande smelter siding', 'sg'))
+# Turnouts: a 22 m curve at R 120 straight off each switch (one game segment), so the frog (rails 1.435 m apart, ~19 m out)
+# falls inside both the siding's first segment and the Rio Grande's own (25 m segments here).
+R_TO, L_TO = 120.0, 22.0; A_TO = math.degrees(L_TO / R_TO)
+L_ST = (SG_OFF - 2 * R_TO * (1 - math.cos(math.radians(A_TO)))) / math.sin(math.radians(A_TO))   # straight between the curves
+G.curve(R_TO, -A_TO); G.straight(L_ST); G.curve(R_TO, A_TO)                    # off the main, out to 5 m (plant side)
+# The main's line here (node polyline) and its heading along it, for clearances and for the far turnout
+_rgp = np.array([[NN[i]['position'][0], NN[i]['position'][2]] for i in RG_POLY]); _rgy = np.array([NN[i]['rotation'][1] for i in RG_POLY])
+_rgd = np.r_[0, np.cumsum(np.hypot(*np.diff(_rgp, axis=0).T))]; _rgq = np.arange(0, _rgd[-1], 0.5)
+_rgl = np.c_[np.interp(_rgq, _rgd, _rgp[:, 0]), np.interp(_rgq, _rgd, _rgp[:, 1])]
+def rg_heading(x, z):
+    i = int(np.argmin(np.hypot(_rgl[:, 0] - x, _rgl[:, 1] - z))); return float(np.interp(_rgq[i], _rgd, _rgy))
+def clearance(x, z): return float(np.min(np.hypot(_rgl[:, 0] - x, _rgl[:, 1] - z)))
+# The far turnout, built back from its switch. The main curves through it (3-4 deg in its 49 m), so its last curve is
+# eased to end on the main's heading there; its straight is sized so the far end stands SG_OFF from the main.
+R_TOB = 100.0; A_TOB = math.degrees(L_TO / R_TOB)          # tighter here: the main curves toward the siding at this switch
+def _far(off, d_rg):
+    e = Path(xb, zb, (bb + 180) % 360); e.curve(R_TOB, A_TOB)
+    e.straight(max(0.0, (off - R_TOB * (1 - math.cos(math.radians(A_TOB))) - R_TO * (1 - math.cos(math.radians(A_TOB - d_rg)))) / math.sin(math.radians(A_TOB))))
+    e.curve(R_TO, -(A_TOB - d_rg)); return e
+_e = _far(SG_OFF, 0.0)
+for _ in range(4):
+    _drg = ((rg_heading(*_e.end) - bb + 180) % 360) - 180     # the main's heading change from the switch to the far end
+    _off = SG_OFF
+    for _ in range(20):                                    # size the straight for SG_OFF of clearance at the far end
+        _e = _far(_off, _drg); _off += SG_OFF - clearance(*_e.end)
+# The middle, inside the main's curve: a straight s0, a curve, a straight s2 onto the far turnout. For each s0 the radius
+# and s2 are solved from the two coordinates (connect() loops in this little room); s0 is picked for the most clearance.
+def _middle(s0):
+    g = Path(*G.end, G.b); g.straight(s0) if s0 > 0 else None
+    qx, qz = _e.end; qb = (_e.b + 180) % 360; d_ = ((qb - g.b + 180) % 360) - 180
+    t_ = Path(0.0, 0.0, g.b); t_.curve(1.0, d_); u1 = np.array([math.sin(math.radians(qb)), math.cos(math.radians(qb))])
+    Rm, s2 = np.linalg.solve(np.c_[np.array(t_.end), u1], np.array([qx, qz]) - np.array(g.end))
+    if s2 < 0 or Rm < 200: return None
+    g.curve(Rm, d_); g.straight(s2) if s2 > 1e-3 else None
+    return min(clearance(*p) for p in g.array()), s0, Rm, s2
+_best = max(filter(None, (_middle(s) for s in np.arange(0.0, 120.0, 1.0))))
+SG_CLEAR, _s0, _Rm, _s2 = _best
+G.straight(_s0) if _s0 > 0 else None
+_d = (((_e.b + 180) % 360 - G.b + 180) % 360) - 180
+G.curve(_Rm, _d); G.straight(_s2) if _s2 > 1e-3 else None
+G.pts.extend(_e.pts[::-1][1:])                             # and the far turnout, as built back from its switch
+G.verts.extend((x_, z_, (b_ + 180) % 360) for x_, z_, b_ in _e.verts[::-1][1:]); G.b = (_e.verts[0][2] + 180) % 360
+# Heights: the Rio Grande's own node heights, each taken across to the siding (level across, so the frogs match)
+_GA = G.array(); _Gd = np.r_[0, np.cumsum(np.hypot(*np.diff(_GA, axis=0).T))]
+_rg_ids = [f'N-yd-we-{h}' for h in ('0131-0040', '4ab0-0041', '0d5f-0042', '8da7-0043', '8a79-0044', 'c578-0045', 'd225-0046',
+                                    'ab79-0047', '17ee-0048', 'e869-0049', 'e6d9-0050', '5575-0051')]
+G.profile = sorted([float(_Gd[np.argmin(np.hypot(_GA[:, 0] - NN[i]['position'][0], _GA[:, 1] - NN[i]['position'][2]))]), NN[i]['position'][1]]
+                   for i in _rg_ids)
+G.profile[0][0], G.profile[-1][0] = 0.0, float(_Gd[-1])
+
 # ---- features ------------------------------------------------------------------------------------------------------------
 x, z, b = point_on(L, (s_tr - 60 + s_end) / 2)
 u = np.array([math.sin(math.radians(b)), math.cos(math.radians(b))]); n = np.array([u[1], -u[0]])     # n: right of travel (SW, toward the Rio Grande)
@@ -99,18 +163,20 @@ for p_ in tracks:
     A = p_.array(); d = np.r_[0, np.cumsum(np.hypot(*np.diff(A, axis=0).T))]
     q = np.arange(0, d[-1] + 1e-6, 25.0)
     if p_ is L: y = np.interp(q, ps, py)
+    elif getattr(p_, 'profile', None): y = np.interp(q, *np.array(p_.profile).T)
     else:                                                  # the run-around takes the lead's height across
         y = np.array([np.interp(RA0 + s, ps, py) for s in q])
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) + 0.6 - yy for s, yy in zip(q, y)]
     print(f'{p_.name:32s} {d[-1]:6.0f} m  ground-node (+ cut, - fill): ' + ' '.join(f'{h:5.1f}' for h in g))
+print(f'siding {G.length():.0f} m, middle: straight {_s0:.0f} m, R {_Rm:.0f}, straight {_s2:.0f} m; least centre distance to the main (beyond the turnouts) {SG_CLEAR:.1f} m')
 print(f'lead {s_end:.0f} m: bench straight {S0:.0f}-{S1:.0f} ({S1 - S0:.0f} m), trestle {s_tr:.0f}-{s_end:.0f} '
       f'({s_end - s_tr:.0f} m straight; bins from {s_tr - 60:.0f}); run-around switches at {RA0:.0f} / {RA1:.0f}; fall {(y40 - Y_TOP) / (s_top - S_MAIN) * 100:.2f}%; main grade {G_MAIN*100:.2f}%')
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None,
-                **({'profile': [[round(s, 2), round(y, 3)] for s, y in profile]} if p is L else {})} for p in tracks],
+                **({'profile': [[round(s, 2), round(y, 3)] for s, y in (profile if p is L else getattr(p, 'profile', []))]} if p is L or getattr(p, 'profile', None) else {})} for p in tracks],
            'turntables': [],
-           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)]},
+           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)]},
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': round(f[5], 1)} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track')
