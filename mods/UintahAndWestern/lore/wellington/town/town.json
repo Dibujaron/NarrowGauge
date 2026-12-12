@@ -1,0 +1,2833 @@
+{
+ "streets": {
+  "square": {
+   "name": "Depot square",
+   "width": 25.0,
+   "points": [
+    [
+     -57473.37,
+     -72391.77
+    ],
+    [
+     -57426.12,
+     -72408.12
+    ]
+   ]
+  },
+  "crossing": {
+   "name": "Depot crossing",
+   "width": 6.0,
+   "points": [
+    [
+     -57456.63,
+     -72407.61
+    ],
+    [
+     -57463.73,
+     -72428.12
+    ]
+   ]
+  },
+  "main": {
+   "name": "Main Street",
+   "width": 12.0,
+   "points": [
+    [
+     -57428.95,
+     -72407.14
+    ],
+    [
+     -57393.99,
+     -72419.24
+    ],
+    [
+     -57320.0,
+     -72443.08
+    ],
+    [
+     -56450.0,
+     -72438.55
+    ]
+   ]
+  },
+  "200w": {
+   "name": "200 West",
+   "width": 8.0,
+   "points": [
+    [
+     -57436.0,
+     -72392.54
+    ],
+    [
+     -57436.0,
+     -72175.0
+    ]
+   ]
+  },
+  "100w": {
+   "name": "100 West",
+   "width": 8.0,
+   "points": [
+    [
+     -57321.0,
+     -72443.08
+    ],
+    [
+     -57321.0,
+     -72175.0
+    ]
+   ]
+  },
+  "200n": {
+   "name": "200 North",
+   "width": 8.0,
+   "points": [
+    [
+     -57436.0,
+     -72175.0
+    ],
+    [
+     -56804.23,
+     -72175.0
+    ]
+   ]
+  },
+  "center": {
+   "name": "Center Street",
+   "width": 12.0,
+   "points": [
+    [
+     -57191.71,
+     -72175.0
+    ],
+    [
+     -57157.62,
+     -72442.4
+    ]
+   ]
+  },
+  "100n": {
+   "name": "100 North",
+   "width": 8.0,
+   "points": [
+    [
+     -57168.88,
+     -72307.0
+    ],
+    [
+     -56793.33,
+     -72307.0
+    ]
+   ]
+  },
+  "100n-e": {
+   "name": "100 North",
+   "width": 8.0,
+   "points": [
+    [
+     -56779.33,
+     -72307.0
+    ],
+    [
+     -56667.0,
+     -72307.0
+    ]
+   ]
+  },
+  "100nw": {
+   "name": "West 100 North",
+   "width": 8.0,
+   "points": [
+    [
+     -57585.0,
+     -72307.0
+    ],
+    [
+     -57180.88,
+     -72307.0
+    ]
+   ]
+  },
+  "300n": {
+   "name": "300 North",
+   "width": 8.0,
+   "points": [
+    [
+     -57186.29,
+     -72045.0
+    ],
+    [
+     -56825.97,
+     -72045.0
+    ]
+   ]
+  },
+  "wye": {
+   "name": "Wye Street",
+   "width": 10.0,
+   "points": [
+    [
+     -57177.38,
+     -72287.22
+    ],
+    [
+     -57176.8,
+     -72292.43
+    ],
+    [
+     -57176.39,
+     -72297.55
+    ],
+    [
+     -57176.15,
+     -72302.6
+    ],
+    [
+     -57176.11,
+     -72308.59
+    ],
+    [
+     -57176.32,
+     -72314.54
+    ],
+    [
+     -57176.78,
+     -72320.5
+    ],
+    [
+     -57177.37,
+     -72325.49
+    ],
+    [
+     -57178.14,
+     -72330.53
+    ],
+    [
+     -57179.09,
+     -72335.64
+    ],
+    [
+     -57180.21,
+     -72340.79
+    ],
+    [
+     -57181.47,
+     -72345.81
+    ],
+    [
+     -57182.87,
+     -72350.7
+    ],
+    [
+     -57184.41,
+     -72355.47
+    ],
+    [
+     -57186.47,
+     -72361.08
+    ],
+    [
+     -57188.77,
+     -72366.58
+    ],
+    [
+     -57191.31,
+     -72372.01
+    ],
+    [
+     -57193.63,
+     -72376.51
+    ],
+    [
+     -57196.15,
+     -72381.01
+    ],
+    [
+     -57198.86,
+     -72385.52
+    ],
+    [
+     -57201.68,
+     -72389.91
+    ],
+    [
+     -57204.58,
+     -72394.12
+    ],
+    [
+     -57207.58,
+     -72398.17
+    ],
+    [
+     -57211.33,
+     -72402.84
+    ],
+    [
+     -57215.26,
+     -72407.32
+    ],
+    [
+     -57219.39,
+     -72411.65
+    ],
+    [
+     -57223.01,
+     -72415.16
+    ],
+    [
+     -57226.8,
+     -72418.59
+    ],
+    [
+     -57230.78,
+     -72421.97
+    ],
+    [
+     -57234.89,
+     -72425.25
+    ],
+    [
+     -57239.02,
+     -72428.33
+    ],
+    [
+     -57243.18,
+     -72431.23
+    ],
+    [
+     -57247.38,
+     -72433.94
+    ],
+    [
+     -57252.51,
+     -72436.98
+    ],
+    [
+     -57257.77,
+     -72439.8
+    ],
+    [
+     -57262.28,
+     -72441.98
+    ],
+    [
+     -57264.08,
+     -72442.79
+    ]
+   ]
+  },
+  "front": {
+   "name": "Front Street",
+   "width": 10.0,
+   "points": [
+    [
+     -57473.37,
+     -72391.77
+    ],
+    [
+     -57611.33,
+     -72344.0
+    ]
+   ]
+  },
+  "100e": {
+   "name": "100 East",
+   "width": 8.0,
+   "points": [
+    [
+     -57059.0,
+     -72441.72
+    ],
+    [
+     -57059.0,
+     -72045.0
+    ]
+   ]
+  },
+  "200e": {
+   "name": "200 East",
+   "width": 8.0,
+   "points": [
+    [
+     -56926.5,
+     -72441.03
+    ],
+    [
+     -56926.5,
+     -72045.0
+    ]
+   ]
+  },
+  "300e": {
+   "name": "300 East",
+   "width": 8.0,
+   "points": [
+    [
+     -56797.92,
+     -72440.36
+    ],
+    [
+     -56797.92,
+     -72330.0
+    ],
+    [
+     -56799.51,
+     -72322.19
+    ],
+    [
+     -56800.18,
+     -72310.2
+    ],
+    [
+     -56800.84,
+     -72298.22
+    ],
+    [
+     -56801.45,
+     -72285.78
+    ],
+    [
+     -56801.73,
+     -72273.78
+    ],
+    [
+     -56802.0,
+     -72261.78
+    ],
+    [
+     -56802.28,
+     -72249.94
+    ],
+    [
+     -56802.7,
+     -72237.97
+    ],
+    [
+     -56803.13,
+     -72225.98
+    ],
+    [
+     -56803.56,
+     -72213.99
+    ],
+    [
+     -56803.8,
+     -72201.73
+    ],
+    [
+     -56804.0,
+     -72189.73
+    ],
+    [
+     -56804.2,
+     -72177.73
+    ],
+    [
+     -56804.31,
+     -72165.54
+    ],
+    [
+     -56804.35,
+     -72153.54
+    ],
+    [
+     -56804.38,
+     -72141.54
+    ],
+    [
+     -56804.48,
+     -72130.11
+    ],
+    [
+     -56805.01,
+     -72118.13
+    ],
+    [
+     -56805.54,
+     -72106.14
+    ],
+    [
+     -56806.06,
+     -72094.15
+    ],
+    [
+     -56808.17,
+     -72085.45
+    ],
+    [
+     -56811.25,
+     -72073.85
+    ],
+    [
+     -56814.33,
+     -72062.26
+    ],
+    [
+     -56817.98,
+     -72056.35
+    ],
+    [
+     -56824.88,
+     -72046.54
+    ],
+    [
+     -56825.97,
+     -72045.0
+    ]
+   ]
+  },
+  "400e": {
+   "name": "400 East",
+   "width": 8.0,
+   "points": [
+    [
+     -56667.0,
+     -72439.68
+    ],
+    [
+     -56667.0,
+     -72418.16
+    ]
+   ]
+  },
+  "400e-n": {
+   "name": "400 East",
+   "width": 8.0,
+   "points": [
+    [
+     -56667.0,
+     -72404.16
+    ],
+    [
+     -56667.0,
+     -72307.0
+    ]
+   ]
+  },
+  "200e-s": {
+   "name": "South 200 East",
+   "width": 8.0,
+   "points": [
+    [
+     -56926.5,
+     -72441.03
+    ],
+    [
+     -56926.5,
+     -72576.03
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "rtm.mow.rex-bridge-pack/bridge-1",
+   "label": "100 North bridge",
+   "x": -56786.33,
+   "z": -72307.0,
+   "y": 1647.79,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-bridge-pack/bridge-1",
+   "label": "400 East bridge",
+   "x": -56667.0,
+   "z": -72411.16,
+   "y": 1647.31,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-island-20",
+   "label": "Island platform 1",
+   "x": -57554.96,
+   "z": -72405.85,
+   "y": 1652.1,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-island-20",
+   "label": "Island platform 2",
+   "x": -57536.06,
+   "z": -72412.39,
+   "y": 1651.94,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-island-20",
+   "label": "Island platform 3",
+   "x": -57517.16,
+   "z": -72418.93,
+   "y": 1651.77,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-island-20",
+   "label": "Island platform 4",
+   "x": -57498.26,
+   "z": -72425.47,
+   "y": 1651.61,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-island-20",
+   "label": "Island platform 5",
+   "x": -57479.36,
+   "z": -72432.02,
+   "y": 1651.45,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-depot-union",
+   "label": "Union depot",
+   "x": -57500.53,
+   "z": -72424.69,
+   "y": 1651.63,
+   "yaw": 289.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+   "label": "Union Hotel",
+   "x": -57456.87,
+   "z": -72379.28,
+   "y": 1651.12,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim",
+   "label": "Wells Fargo express office",
+   "x": -57474.08,
+   "z": -72372.43,
+   "y": 1651.13,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Depot saloon",
+   "x": -57411.46,
+   "z": -72390.22,
+   "y": 1650.75,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red",
+   "label": "Bank of Wellington",
+   "x": -57068.25,
+   "z": -72425.78,
+   "y": 1650.17,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green",
+   "label": "",
+   "x": -57075.17,
+   "z": -72425.81,
+   "y": 1650.1,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white",
+   "label": "",
+   "x": -57082.09,
+   "z": -72425.85,
+   "y": 1650.09,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-red",
+   "label": "",
+   "x": -57089.01,
+   "z": -72425.88,
+   "y": 1650.05,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+   "label": "Co-op Mercantile",
+   "x": -57104.79,
+   "z": -72427.15,
+   "y": 1649.96,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Barber",
+   "x": -57121.09,
+   "z": -72426.05,
+   "y": 1649.92,
+   "yaw": 89.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Feed store",
+   "x": -57129.67,
+   "z": -72426.38,
+   "y": 1649.93,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "label": "Saloon",
+   "x": -57139.85,
+   "z": -72426.15,
+   "y": 1649.88,
+   "yaw": 89.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-blue",
+   "label": "",
+   "x": -57048.52,
+   "z": -72425.67,
+   "y": 1650.17,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white",
+   "label": "",
+   "x": -57043.19,
+   "z": -72425.65,
+   "y": 1650.13,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-blue",
+   "label": "",
+   "x": -57036.27,
+   "z": -72425.61,
+   "y": 1650.12,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
+   "label": "Post office",
+   "x": -57026.49,
+   "z": -72432.14,
+   "y": 1650.12,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Hardware",
+   "x": -57016.79,
+   "z": -72425.51,
+   "y": 1650.03,
+   "yaw": 89.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "label": "Drug store",
+   "x": -57009.47,
+   "z": -72425.47,
+   "y": 1649.97,
+   "yaw": 89.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green",
+   "label": "Cafe",
+   "x": -56935.75,
+   "z": -72425.09,
+   "y": 1649.37,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store-red",
+   "label": "Dry goods",
+   "x": -56952.03,
+   "z": -72426.35,
+   "y": 1649.58,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-01",
+   "label": "Harness and saddlery",
+   "x": -56974.71,
+   "z": -72428.0,
+   "y": 1649.75,
+   "yaw": 359.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Millinery",
+   "x": -56917.61,
+   "z": -72424.99,
+   "y": 1649.31,
+   "yaw": 89.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-green",
+   "label": "",
+   "x": -56910.29,
+   "z": -72424.96,
+   "y": 1649.29,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-church",
+   "label": "Wellington Ward meetinghouse",
+   "x": -56887.54,
+   "z": -72410.54,
+   "y": 1649.05,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "Livery stable",
+   "x": -57069.41,
+   "z": -72460.8,
+   "y": 1649.7,
+   "yaw": 359.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/blacksmith-shop-1",
+   "label": "Blacksmith",
+   "x": -57086.06,
+   "z": -72458.48,
+   "y": 1649.64,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Feed and grain",
+   "x": -57100.75,
+   "z": -72457.93,
+   "y": 1649.37,
+   "yaw": 269.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
+   "label": "",
+   "x": -57051.53,
+   "z": -72457.67,
+   "y": 1649.84,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red",
+   "label": "",
+   "x": -57043.02,
+   "z": -72457.63,
+   "y": 1649.82,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Meat market",
+   "x": -57034.1,
+   "z": -72457.58,
+   "y": 1649.8,
+   "yaw": 269.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "label": "Bakery",
+   "x": -57026.78,
+   "z": -72457.54,
+   "y": 1649.78,
+   "yaw": 269.7,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Boarding house",
+   "x": -57015.6,
+   "z": -72457.2,
+   "y": 1649.63,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue",
+   "label": "Pool hall",
+   "x": -56935.36,
+   "z": -72457.07,
+   "y": 1649.25,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green",
+   "label": "",
+   "x": -56944.09,
+   "z": -72457.11,
+   "y": 1649.25,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-01",
+   "label": "Lumber and coal office",
+   "x": -56956.83,
+   "z": -72454.47,
+   "y": 1649.36,
+   "yaw": 179.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-section-house",
+   "label": "Section foreman",
+   "x": -56915.21,
+   "z": -72457.08,
+   "y": 1649.0,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+   "label": "Section bunkhouse",
+   "x": -56896.2,
+   "z": -72457.74,
+   "y": 1648.89,
+   "yaw": 269.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-blue",
+   "label": "Interchange Bank",
+   "x": -57377.7,
+   "z": -72407.69,
+   "y": 1650.5,
+   "yaw": 107.85,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-blue",
+   "label": "",
+   "x": -57370.91,
+   "z": -72409.88,
+   "y": 1650.5,
+   "yaw": 107.85,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white",
+   "label": "",
+   "x": -57364.32,
+   "z": -72412.0,
+   "y": 1650.61,
+   "yaw": 107.85,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Saloon",
+   "x": -57356.78,
+   "z": -72414.43,
+   "y": 1650.68,
+   "yaw": 107.85,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "label": "Cigars and billiards",
+   "x": -57349.81,
+   "z": -72416.67,
+   "y": 1650.51,
+   "yaw": 107.85,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-blue",
+   "label": "",
+   "x": -57341.32,
+   "z": -72419.41,
+   "y": 1650.25,
+   "yaw": 107.85,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green",
+   "label": "Lunch room",
+   "x": -57333.78,
+   "z": -72421.84,
+   "y": 1650.05,
+   "yaw": 107.85,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Silver Dollar saloon",
+   "x": -57484.02,
+   "z": -72372.22,
+   "y": 1651.11,
+   "yaw": 109.1,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
+   "label": "Rooms",
+   "x": -57489.43,
+   "z": -72370.34,
+   "y": 1651.24,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green",
+   "label": "",
+   "x": -57497.47,
+   "z": -72367.56,
+   "y": 1651.37,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Railroad boarding house",
+   "x": -57508.13,
+   "z": -72364.16,
+   "y": 1651.49,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Chop house",
+   "x": -57518.6,
+   "z": -72360.24,
+   "y": 1651.73,
+   "yaw": 109.1,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "label": "Saloon",
+   "x": -57525.52,
+   "z": -72357.85,
+   "y": 1651.78,
+   "yaw": 109.1,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
+   "label": "Laundry",
+   "x": -57534.88,
+   "z": -72358.26,
+   "y": 1651.76,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-01",
+   "label": "Freight forwarder",
+   "x": -57547.34,
+   "z": -72354.22,
+   "y": 1652.11,
+   "yaw": 19.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+   "label": "Trainmen's bunkhouse",
+   "x": -57563.99,
+   "z": -72346.77,
+   "y": 1652.64,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+   "label": "Wellington Commercial Co.",
+   "x": -57583.74,
+   "z": -72338.94,
+   "y": 1653.12,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Assay office",
+   "x": -57451.99,
+   "z": -72359.08,
+   "y": 1651.33,
+   "yaw": 0.0,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
+   "label": "Telegraph office",
+   "x": -57445.41,
+   "z": -72350.34,
+   "y": 1651.63,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Boarding house",
+   "x": -57451.71,
+   "z": -72339.34,
+   "y": 1651.79,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red",
+   "label": "Uintah Hotel",
+   "x": -57420.01,
+   "z": -72358.86,
+   "y": 1650.99,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white",
+   "label": "",
+   "x": -57420.01,
+   "z": -72351.94,
+   "y": 1651.07,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Saddlery",
+   "x": -57420.01,
+   "z": -72343.02,
+   "y": 1651.3,
+   "yaw": 180.0,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue",
+   "label": "Doctor and dentist",
+   "x": -57336.99,
+   "z": -72405.62,
+   "y": 1650.36,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Land office",
+   "x": -57336.99,
+   "z": -72396.48,
+   "y": 1650.45,
+   "yaw": 0.0,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/blacksmith-shop-2",
+   "label": "Wagon shop",
+   "x": -57337.62,
+   "z": -72382.4,
+   "y": 1650.68,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "label": "Undertaker",
+   "x": -57305.01,
+   "z": -72405.62,
+   "y": 1649.75,
+   "yaw": 180.0,
+   "parts": [
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
+     0.0
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
+     3.49
+    ],
+    [
+     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
+     3.59
+    ]
+   ]
+  },
+  {
+   "id": "rr/frontier-store-front-02",
+   "label": "Boarding house",
+   "x": -57305.29,
+   "z": -72395.44,
+   "y": 1649.71,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+   "label": "Junction House",
+   "x": -57178.79,
+   "z": -72430.65,
+   "y": 1649.87,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green",
+   "label": "Wye cafe",
+   "x": -57191.95,
+   "z": -72426.42,
+   "y": 1649.83,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red",
+   "label": "",
+   "x": -57200.46,
+   "z": -72426.46,
+   "y": 1649.74,
+   "yaw": 89.7,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -57040.01,
+   "z": -72284.79,
+   "y": 1651.27,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57048.35,
+   "z": -72267.19,
+   "y": 1651.51,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57008.06,
+   "z": -72288.07,
+   "y": 1651.3,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57007.54,
+   "z": -72260.84,
+   "y": 1651.5,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -56978.76,
+   "z": -72282.59,
+   "y": 1651.02,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56971.26,
+   "z": -72264.83,
+   "y": 1650.96,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56946.69,
+   "z": -72287.67,
+   "y": 1650.68,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -56943.04,
+   "z": -72273.46,
+   "y": 1650.71,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -57038.57,
+   "z": -72329.14,
+   "y": 1651.31,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57036.74,
+   "z": -72344.15,
+   "y": 1651.19,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57007.83,
+   "z": -72327.87,
+   "y": 1651.21,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57010.35,
+   "z": -72340.49,
+   "y": 1651.25,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56977.24,
+   "z": -72329.67,
+   "y": 1650.67,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -56970.3,
+   "z": -72344.54,
+   "y": 1650.18,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56946.69,
+   "z": -72324.43,
+   "y": 1650.24,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -56908.43,
+   "z": -72283.99,
+   "y": 1650.56,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/rural-house-01",
+   "label": "",
+   "x": -56878.2,
+   "z": -72288.6,
+   "y": 1650.42,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -56873.84,
+   "z": -72264.82,
+   "y": 1650.38,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/house-sunbeam",
+   "label": "",
+   "x": -56849.42,
+   "z": -72286.25,
+   "y": 1650.43,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -56822.07,
+   "z": -72285.04,
+   "y": 1650.21,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -56906.99,
+   "z": -72329.89,
+   "y": 1650.06,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -56901.27,
+   "z": -72355.48,
+   "y": 1649.71,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56878.2,
+   "z": -72325.72,
+   "y": 1650.08,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -56874.13,
+   "z": -72338.54,
+   "y": 1649.83,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -56847.98,
+   "z": -72330.74,
+   "y": 1649.99,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56853.57,
+   "z": -72357.28,
+   "y": 1649.33,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/house-sunbeam",
+   "label": "",
+   "x": -56820.63,
+   "z": -72327.24,
+   "y": 1649.57,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56824.86,
+   "z": -72341.6,
+   "y": 1649.24,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -56748.94,
+   "z": -72285.76,
+   "y": 1649.78,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56718.25,
+   "z": -72283.72,
+   "y": 1649.6,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -56723.34,
+   "z": -72268.03,
+   "y": 1649.69,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56687.47,
+   "z": -72285.96,
+   "y": 1649.27,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -56681.54,
+   "z": -72273.27,
+   "y": 1649.42,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56745.53,
+   "z": -72329.12,
+   "y": 1649.15,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -56743.22,
+   "z": -72352.61,
+   "y": 1648.88,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -56714.73,
+   "z": -72331.33,
+   "y": 1649.07,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -56720.24,
+   "z": -72348.93,
+   "y": 1648.89,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -56685.28,
+   "z": -72330.93,
+   "y": 1648.83,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -56684.96,
+   "z": -72352.34,
+   "y": 1648.56,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -57136.99,
+   "z": -72285.05,
+   "y": 1651.68,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57128.79,
+   "z": -72267.51,
+   "y": 1651.82,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57106.96,
+   "z": -72284.6,
+   "y": 1651.75,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57104.52,
+   "z": -72270.97,
+   "y": 1651.76,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/rural-house-01",
+   "label": "",
+   "x": -57078.22,
+   "z": -72288.0,
+   "y": 1651.72,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/rural-house-01",
+   "label": "",
+   "x": -57135.55,
+   "z": -72325.64,
+   "y": 1650.88,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57138.71,
+   "z": -72349.44,
+   "y": 1650.44,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57106.77,
+   "z": -72325.79,
+   "y": 1651.22,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57109.53,
+   "z": -72346.33,
+   "y": 1650.77,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -57076.78,
+   "z": -72329.66,
+   "y": 1651.13,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57084.16,
+   "z": -72359.5,
+   "y": 1650.79,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -57037.25,
+   "z": -72197.21,
+   "y": 1652.19,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57032.14,
+   "z": -72215.66,
+   "y": 1651.87,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57008.06,
+   "z": -72193.8,
+   "y": 1652.1,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57006.64,
+   "z": -72214.63,
+   "y": 1651.72,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56977.44,
+   "z": -72194.07,
+   "y": 1651.75,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -56946.81,
+   "z": -72196.19,
+   "y": 1651.69,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56940.62,
+   "z": -72221.01,
+   "y": 1651.36,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -56850.75,
+   "z": -72196.56,
+   "y": 1651.15,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56844.35,
+   "z": -72219.33,
+   "y": 1650.87,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56823.64,
+   "z": -72195.39,
+   "y": 1651.35,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57135.59,
+   "z": -72198.97,
+   "y": 1652.94,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57107.0,
+   "z": -72194.14,
+   "y": 1652.44,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -57078.33,
+   "z": -72198.98,
+   "y": 1652.25,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57079.68,
+   "z": -72216.18,
+   "y": 1652.12,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57033.58,
+   "z": -72155.76,
+   "y": 1652.63,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/house-sunbeam",
+   "label": "",
+   "x": -56992.75,
+   "z": -72155.18,
+   "y": 1652.44,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -56988.29,
+   "z": -72130.33,
+   "y": 1652.63,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56952.0,
+   "z": -72152.97,
+   "y": 1652.25,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56951.33,
+   "z": -72128.53,
+   "y": 1652.43,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -57374.75,
+   "z": -72196.19,
+   "y": 1663.21,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -57373.18,
+   "z": -72214.24,
+   "y": 1662.33,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57342.14,
+   "z": -72193.48,
+   "y": 1663.54,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57341.38,
+   "z": -72206.7,
+   "y": 1664.0,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/house-sunbeam",
+   "label": "",
+   "x": -57299.75,
+   "z": -72196.97,
+   "y": 1657.98,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57295.41,
+   "z": -72220.87,
+   "y": 1658.12,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57267.17,
+   "z": -72196.98,
+   "y": 1654.32,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57299.94,
+   "z": -72284.96,
+   "y": 1652.85,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57302.17,
+   "z": -72269.04,
+   "y": 1653.58,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/rural-house-01",
+   "label": "",
+   "x": -57267.58,
+   "z": -72288.02,
+   "y": 1651.9,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57263.09,
+   "z": -72262.04,
+   "y": 1652.34,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "label": "",
+   "x": -57236.74,
+   "z": -72283.99,
+   "y": 1651.53,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -57236.7,
+   "z": -72265.2,
+   "y": 1651.69,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -57204.46,
+   "z": -72284.11,
+   "y": 1651.58,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57198.48,
+   "z": -72256.34,
+   "y": 1651.97,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57298.5,
+   "z": -72325.33,
+   "y": 1651.1,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57296.46,
+   "z": -72344.71,
+   "y": 1650.64,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57263.5,
+   "z": -72326.75,
+   "y": 1650.44,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57266.64,
+   "z": -72345.11,
+   "y": 1650.28,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -57416.75,
+   "z": -72282.86,
+   "y": 1652.21,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57414.24,
+   "z": -72254.24,
+   "y": 1657.6,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -57388.25,
+   "z": -72285.89,
+   "y": 1651.92,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -57560.88,
+   "z": -72282.9,
+   "y": 1654.02,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -57528.07,
+   "z": -72283.71,
+   "y": 1653.72,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57529.17,
+   "z": -72267.54,
+   "y": 1654.47,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -57492.38,
+   "z": -72285.23,
+   "y": 1654.26,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57486.88,
+   "z": -72261.89,
+   "y": 1654.97,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57458.12,
+   "z": -72288.26,
+   "y": 1653.48,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57454.65,
+   "z": -72279.08,
+   "y": 1653.93,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -57167.5,
+   "z": -72023.32,
+   "y": 1654.5,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57173.87,
+   "z": -72001.88,
+   "y": 1654.56,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57138.04,
+   "z": -72024.67,
+   "y": 1654.36,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57140.29,
+   "z": -72001.53,
+   "y": 1654.44,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -57109.8,
+   "z": -72023.92,
+   "y": 1654.62,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57108.24,
+   "z": -71994.92,
+   "y": 1654.6,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57078.87,
+   "z": -72023.53,
+   "y": 1654.3,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57167.5,
+   "z": -72064.76,
+   "y": 1654.35,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57174.94,
+   "z": -72075.45,
+   "y": 1654.05,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -57137.81,
+   "z": -72065.17,
+   "y": 1653.96,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57108.28,
+   "z": -72066.01,
+   "y": 1653.75,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57101.51,
+   "z": -72079.81,
+   "y": 1653.52,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57078.71,
+   "z": -72068.42,
+   "y": 1653.81,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57073.2,
+   "z": -72082.75,
+   "y": 1653.75,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57038.81,
+   "z": -72021.91,
+   "y": 1653.81,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "label": "",
+   "x": -57041.64,
+   "z": -72004.44,
+   "y": 1654.0,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -57009.54,
+   "z": -72023.74,
+   "y": 1653.75,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57006.82,
+   "z": -71997.08,
+   "y": 1654.0,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56977.59,
+   "z": -72024.35,
+   "y": 1653.63,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56983.56,
+   "z": -72008.86,
+   "y": 1653.75,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56946.85,
+   "z": -72026.28,
+   "y": 1653.57,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56951.91,
+   "z": -72008.63,
+   "y": 1653.69,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -57038.73,
+   "z": -72069.0,
+   "y": 1653.74,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57035.47,
+   "z": -72084.98,
+   "y": 1653.2,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57008.1,
+   "z": -72063.01,
+   "y": 1653.27,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -57009.56,
+   "z": -72075.05,
+   "y": 1653.05,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56977.36,
+   "z": -72065.22,
+   "y": 1653.31,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56946.74,
+   "z": -72065.62,
+   "y": 1653.12,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -56909.05,
+   "z": -72022.62,
+   "y": 1653.55,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -56879.75,
+   "z": -72021.79,
+   "y": 1653.37,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -56851.89,
+   "z": -72022.41,
+   "y": 1653.32,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56907.61,
+   "z": -72063.94,
+   "y": 1653.06,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56879.67,
+   "z": -72068.15,
+   "y": 1652.78,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56874.51,
+   "z": -72091.67,
+   "y": 1652.45,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -56850.45,
+   "z": -72067.54,
+   "y": 1652.86,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -57167.04,
+   "z": -72155.84,
+   "y": 1653.3,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57167.61,
+   "z": -72131.93,
+   "y": 1653.51,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -57137.69,
+   "z": -72153.01,
+   "y": 1653.12,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -57133.89,
+   "z": -72130.7,
+   "y": 1653.15,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -57108.18,
+   "z": -72152.54,
+   "y": 1653.18,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/barn",
+   "label": "",
+   "x": -57113.62,
+   "z": -72128.18,
+   "y": 1653.21,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -57080.19,
+   "z": -72153.99,
+   "y": 1652.94,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "label": "",
+   "x": -57345.38,
+   "z": -72356.27,
+   "y": 1651.0,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "label": "",
+   "x": -57342.98,
+   "z": -72321.77,
+   "y": 1651.33,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -57360.51,
+   "z": -72317.42,
+   "y": 1651.25,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/town-house-01",
+   "label": "",
+   "x": -56644.4,
+   "z": -72372.87,
+   "y": 1648.09,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56628.13,
+   "z": -72369.11,
+   "y": 1648.06,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/1860s-farm-house",
+   "label": "",
+   "x": -56648.06,
+   "z": -72332.29,
+   "y": 1648.5,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56637.45,
+   "z": -72325.48,
+   "y": 1648.49,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/bungalow-01",
+   "label": "",
+   "x": -56902.63,
+   "z": -72474.78,
+   "y": 1648.79,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/utility-shed",
+   "label": "",
+   "x": -56885.85,
+   "z": -72472.31,
+   "y": 1648.64,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56906.78,
+   "z": -72502.16,
+   "y": 1648.56,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56886.07,
+   "z": -72507.4,
+   "y": 1648.25,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rr/farm-house-02",
+   "label": "",
+   "x": -56945.33,
+   "z": -72474.89,
+   "y": 1649.06,
+   "yaw": 90.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "label": "",
+   "x": -56958.99,
+   "z": -72480.36,
+   "y": 1648.97,
+   "yaw": 0.0,
+   "parts": []
+  },
+  {
+   "id": "rr/suburban-cottage-01",
+   "label": "",
+   "x": -56948.78,
+   "z": -72502.36,
+   "y": 1648.91,
+   "yaw": 180.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "label": "",
+   "x": -56972.66,
+   "z": -72506.32,
+   "y": 1648.63,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rr/school-01",
+   "label": "Wellington school",
+   "x": -56872.3,
+   "z": -72148.41,
+   "y": 1651.87,
+   "yaw": 270.0,
+   "parts": []
+  },
+  {
+   "id": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+   "label": "St. Anthony's mission",
+   "x": -56915.08,
+   "z": -72194.81,
+   "y": 1651.53,
+   "yaw": 0.0,
+   "parts": []
+  }
+ ]
+}

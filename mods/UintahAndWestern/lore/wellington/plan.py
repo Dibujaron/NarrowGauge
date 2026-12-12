@@ -219,7 +219,22 @@ S_DEP = S_STA1 - 101                                      # middle of the depot 
 # its own depot track off the siding at -18 (the siding itself stays where the real one is). The island between the two
 # tracks is one platform, with the depot standing on it.
 OFF_DEP, OFF_RGD = -27.5, -18.0
-T(ladder_track(SID, S_DEP - 188, S_DEP + 149, OFF_RGD - (-5), R=190, frog=10, name='Rio Grande depot track', kind='sg'))
+# It leaves the Rio Grande main itself at s 390, west of the siding's own switch (s 440): SID is the siding's straight
+# line, which the real siding reaches only at s 517, so a switch on SID further west would hang in the air (it did, at
+# s 448, 2026-12-11). It rejoins the siding well east, so the straight at -18 runs about 270 m: a long Rio Grande
+# passenger train stands clear of both switches (author, 2026-12-11: "surely D&RG pass trains were lengthy").
+RGM = along(0, 3100, 0.0, '', 'sg')                                         # the Rio Grande main, as a path
+def ladder2(main_a, s0, off_a, main_b, s1, off_b, R, frog, name, kind):
+    """ladder_track, but leaving one line and rejoining another (both parallel to the frame)."""
+    a_ = turnout_to_offset(main_a, s0, off_a, 0, R, frog); b_ = turnout_to_offset(main_b, s1, off_b, 0, R, frog, reverse=True)
+    A_ = a_.array(); B_ = b_.array()[::-1]
+    gap = float(np.hypot(*(B_[0] - A_[-1]))); n = max(1, int(gap / 5.0))
+    p_ = Path(*A_[0], 0, name, kind)
+    p_.pts = [tuple(q) for q in A_] + [tuple(A_[-1] + (B_[0] - A_[-1]) * i / n) for i in range(1, n)] + [tuple(q) for q in B_]
+    p_.verts = list(a_.verts) + [(vx, vz, (vb + 180) % 360) for vx, vz, vb in b_.verts[::-1]]
+    return p_
+S_RGD0, S_RGD1 = 390.0, S_DEP + 270
+T(ladder2(RGM, S_RGD0, OFF_RGD, SID, S_RGD1, OFF_RGD - (-5), R=190, frog=10, name='Rio Grande depot track', kind='sg'))
 F('Island platform (between the Rio Grande depot track and the 3 ft station track)', *P(S_DEP - 23.7, (OFF_RGD + OFF_STA) / 2), BRG, 114, 15.8)
 F('Joint depot (tower and porch on the street end)', *P(S_DEP + 3.6, OFF_DEP), BRG, 38.5, 8.0)
 F('Street crossing (tail and station track)', *P(S_DEP + 33, -40), BRG, 8, 22)

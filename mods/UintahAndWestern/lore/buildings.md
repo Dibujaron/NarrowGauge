@@ -24,7 +24,11 @@ Not usable: Strange Customs and UMM/FUSE packs (ALW Scenery Assets and others) a
 
 ## Placing them
 
-Map editor: the outline's Map Objects section → **Create Object** / **Add Prop** → pick from the catalog. Packs must be enabled under Mods → Manage Mods. Once the map places another pack's props, add that pack to `Info.json` as a required dependency.
+Map editor: the outline's Map Objects section → **Create Object** / **Add Prop** → pick from the catalog. Packs must be enabled under Mods → Manage Mods. Once the map places another pack's props, add that pack to `Info.json` as a required dependency (done for RTM and Western Structures, 2026-12-11).
+
+**Scripted** (2026-12-11): `tools/scenery.py` lays dirt streets (the road builtin, with level crossings at the rails' height) and places props in rows facing them, checks clearances to track, streets and each other, and writes them into `Data/Map.json`. Footprints and fronts of the props used so far are in `tools/props.json`. First use: [Wellington's town](wellington/README.md#the-town-2026-12-11). For Myton and the line towns, write a `town.py` the same way.
+
+**Terrah's windows** (2026-12-11): Terrah's City Structures (RTM) render their glass flat white: the `window` material has its white spec/gloss map in the base-colour slot. `src/TerrahWindows.cs` repairs those materials as each prop loads (dark glass), only where that fault is present; worth reporting to the pack's author.
 
 ## Scenery to-do
 
@@ -34,7 +38,7 @@ Recorded 2026-12-09. Order not chosen.
 - [ ] A landmark depot at **Myton**: the **headquarters depot** (author, 2026-12-09), because the general offices are at Myton ([premise.md](premise.md#headquarters)). Smaller footprint than Wellington's (that one is about 4× a base-game depot such as Bryson's; Myton about 2×), but two storeys: the station on the ground floor, the general offices upstairs, and the dispatcher's bay facing the main. Perhaps the same kit in another arrangement.
 - [ ] **Station plans for the line towns**: track, depot, tank, section house and a few buildings for **Minnie Maud** (stock pen), **Harper** (stage barn as freight house, the inn), **Dutch** (helper base: engine house, wye, water), **Gilsonite**, and the two summits (wye, water, snow shed or tool house). Same method as [`myton/`](myton/README.md) and [`wellington/`](wellington/README.md): plan on the live terrain, then place. Mostly RTM lineside buildings plus base-game filler. Station list: [nine-mile-route.md](nine-mile-route.md#stations-and-sidings-first-cut).
 - [ ] **Soldier Creek coal mine**: find where the seams cross the line (km 12–20?), pick the side draw, lay the 1–3 km spur (switchback if the ground wants one), tipple and camp. A milestone, so the spur and site are planned but not built at the start ([route](nine-mile-route.md#more-along-the-line-options)).
-- [ ] **The towns themselves**: streets and buildings for Myton, then Vernal and Roosevelt. Needs the false-front kit (bespoke item 4) for the main streets; base-game storefronts and farmhouses as filler.
+- [ ] **The towns themselves**: Wellington done (2026-12-11, [town](wellington/README.md#the-town-2026-12-11)). Next Myton, then Vernal and Roosevelt. Needs the false-front kit (bespoke item 4) for the main streets; base-game storefronts and farmhouses as filler.
 - [ ] Line-side interest from the [options list](nine-mile-route.md#more-along-the-line-options): section houses every 12–15 km, the Nine Mile gravel pit, telegraph line and wagon road, rock art, shearing pens.
 - [ ] Industry scenery: Mount Royal smelter extras (stacks, ore trestle, slag dump), Dyer mine and concentrator, Ewing works.
 - [ ] Set-piece bridges (bespoke item 5).

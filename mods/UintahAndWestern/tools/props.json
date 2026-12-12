@@ -1,0 +1,954 @@
+{
+ "about": "Props the scenery tools place: footprint (local x, z min/max, m; Unity axes, y up), the side the front faces, and whether the prop flattens its own foundation. Bounds read from the packs' bundles (mesh AABBs, LOD0); fronts from clay renders. Packs: rr/* base game, rtm.mow.* RTM Asset Pack (rtm.mow/asset-pack), dibujaron/ws-* Western Structures.",
+ "props": {
+  "rr/1860s-farm-house": {
+   "front": "+z",
+   "min": [
+    -3.89,
+    -2.52
+   ],
+   "max": [
+    3.89,
+    4.35
+   ],
+   "height": 4.63,
+   "foundation": true
+  },
+  "rr/farm-house-02": {
+   "front": "+z",
+   "min": [
+    -6.48,
+    -6.25
+   ],
+   "max": [
+    6.25,
+    5.56
+   ],
+   "height": 11.58,
+   "foundation": true
+  },
+  "rr/bungalow-01": {
+   "front": "-x",
+   "min": [
+    -8.53,
+    -3.45
+   ],
+   "max": [
+    7.32,
+    3.45
+   ],
+   "height": 7.19,
+   "foundation": true
+  },
+  "rr/frontier-store-front-01": {
+   "front": "-z",
+   "min": [
+    -7.85,
+    -3.28
+   ],
+   "max": [
+    7.85,
+    3.28
+   ],
+   "height": 4.85,
+   "foundation": true
+  },
+  "rr/frontier-store-front-02": {
+   "front": "+x",
+   "min": [
+    -6.3,
+    -4.72
+   ],
+   "max": [
+    6.71,
+    4.72
+   ],
+   "height": 8.53,
+   "foundation": true
+  },
+  "rr/house-sunbeam": {
+   "front": "+z",
+   "min": [
+    -5.85,
+    -5.72
+   ],
+   "max": [
+    5.85,
+    6.79
+   ],
+   "height": 6.7,
+   "foundation": true
+  },
+  "rr/rural-house-01": {
+   "front": "-x",
+   "min": [
+    -5.08,
+    -4.58
+   ],
+   "max": [
+    4.32,
+    4.58
+   ],
+   "height": 5.99,
+   "foundation": true
+  },
+  "rr/suburban-cottage-01": {
+   "front": "-x",
+   "min": [
+    -7.98,
+    -2.69
+   ],
+   "max": [
+    6.27,
+    2.53
+   ],
+   "height": 7.24,
+   "foundation": true
+  },
+  "rr/town-house-01": {
+   "front": "+x",
+   "min": [
+    -7.09,
+    -3.51
+   ],
+   "max": [
+    8.15,
+    3.51
+   ],
+   "height": 10.87,
+   "foundation": true
+  },
+  "rr/telegraph-office": {
+   "front": "-x",
+   "min": [
+    -3.73,
+    -5.41
+   ],
+   "max": [
+    2.43,
+    5.26
+   ],
+   "height": 5.94,
+   "foundation": true
+  },
+  "rr/junction-section-house": {
+   "front": "-z",
+   "min": [
+    -1.8,
+    -4.22
+   ],
+   "max": [
+    1.8,
+    4.11
+   ],
+   "height": 3.7,
+   "foundation": true
+  },
+  "rr/utility-shed": {
+   "front": "-z",
+   "min": [
+    -1.82,
+    -2.59
+   ],
+   "max": [
+    1.82,
+    2.59
+   ],
+   "height": 3.26,
+   "foundation": true
+  },
+  "rr/coal-dealer-shed": {
+   "front": "-z",
+   "min": [
+    -1.82,
+    -2.13
+   ],
+   "max": [
+    1.82,
+    1.83
+   ],
+   "height": 4.09,
+   "foundation": true
+  },
+  "rr/barn": {
+   "front": "+z",
+   "min": [
+    -5.02,
+    -7.21
+   ],
+   "max": [
+    5.02,
+    8.03
+   ],
+   "height": 8.41,
+   "foundation": false
+  },
+  "rr/school-01": {
+   "front": "-x",
+   "min": [
+    -8.59,
+    -19.2
+   ],
+   "max": [
+    21.34,
+    19.2
+   ],
+   "height": 9.75,
+   "foundation": true
+  },
+  "rr/freight-house-general": {
+   "front": "+x",
+   "min": [
+    -4.1,
+    -13.24
+   ],
+   "max": [
+    4.92,
+    26.97
+   ],
+   "height": 9.38,
+   "foundation": true
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-hotel": {
+   "front": "+x",
+   "min": [
+    -13.2,
+    -10.26
+   ],
+   "max": [
+    2.69,
+    11.25
+   ],
+   "height": 9.87,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-general-store": {
+   "front": "+x",
+   "min": [
+    -7.0,
+    -10.83
+   ],
+   "max": [
+    5.81,
+    10.83
+   ],
+   "height": 7.25,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-general-store-red": {
+   "front": "+x",
+   "min": [
+    -7.0,
+    -10.83
+   ],
+   "max": [
+    5.81,
+    10.83
+   ],
+   "height": 7.25,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-post-office": {
+   "front": "+x",
+   "min": [
+    -8.85,
+    -3.28
+   ],
+   "max": [
+    0.41,
+    3.28
+   ],
+   "height": 3.76,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-church-1": {
+   "front": "+z",
+   "min": [
+    -3.42,
+    -8.06
+   ],
+   "max": [
+    3.42,
+    7.81
+   ],
+   "height": 15.13,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-church-2": {
+   "front": "+z",
+   "min": [
+    -3.59,
+    -9.11
+   ],
+   "max": [
+    4.52,
+    5.39
+   ],
+   "height": 12.62,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-section-house": {
+   "front": "+x",
+   "min": [
+    -4.11,
+    -5.69
+   ],
+   "max": [
+    4.11,
+    5.69
+   ],
+   "height": 6.88,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-cowley-section-house": {
+   "front": "+x",
+   "min": [
+    -5.06,
+    -7.32
+   ],
+   "max": [
+    4.87,
+    7.32
+   ],
+   "height": 9.79,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed": {
+   "front": "+x",
+   "min": [
+    -2.89,
+    -6.93
+   ],
+   "max": [
+    2.99,
+    7.14
+   ],
+   "height": 5.74,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-shed": {
+   "front": "+x",
+   "min": [
+    -1.73,
+    -1.93
+   ],
+   "max": [
+    1.73,
+    5.64
+   ],
+   "height": 4.04,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-northern-airways-office": {
+   "front": "+x",
+   "min": [
+    -3.54,
+    -2.25
+   ],
+   "max": [
+    3.54,
+    2.25
+   ],
+   "height": 4.84,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim": {
+   "front": "+x",
+   "min": [
+    -3.54,
+    -2.25
+   ],
+   "max": [
+    3.54,
+    2.25
+   ],
+   "height": 4.84,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim": {
+   "front": "+x",
+   "min": [
+    -3.54,
+    -2.25
+   ],
+   "max": [
+    3.54,
+    2.25
+   ],
+   "height": 4.84,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/blacksmith-shop-1": {
+   "front": "+x",
+   "min": [
+    -4.14,
+    -7.62
+   ],
+   "max": [
+    7.62,
+    8.23
+   ],
+   "height": 6.1,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/blacksmith-shop-2": {
+   "front": "+x",
+   "min": [
+    -4.14,
+    -7.62
+   ],
+   "max": [
+    7.62,
+    8.23
+   ],
+   "height": 6.1,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/cass-company-house": {
+   "front": "+x",
+   "min": [
+    -8.44,
+    -4.27
+   ],
+   "max": [
+    8.45,
+    7.15
+   ],
+   "height": 11.69,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/cass-company-house-green-trim": {
+   "front": "+x",
+   "min": [
+    -8.44,
+    -4.27
+   ],
+   "max": [
+    8.45,
+    7.15
+   ],
+   "height": 11.69,
+   "foundation": false
+  },
+  "rtm.mow.nick-building-pack/cass-company-house-red-trim": {
+   "front": "+x",
+   "min": [
+    -8.44,
+    -4.27
+   ],
+   "max": [
+    8.45,
+    7.15
+   ],
+   "height": 11.69,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-church": {
+   "front": "+x",
+   "min": [
+    -13.72,
+    -5.37
+   ],
+   "max": [
+    8.29,
+    5.37
+   ],
+   "height": 18.21,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-red": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-red": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -5.05
+   ],
+   "max": [
+    6.99,
+    1.87
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -5.05
+   ],
+   "max": [
+    6.99,
+    1.87
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-green": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -5.05
+   ],
+   "max": [
+    6.99,
+    1.87
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-blue": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-white": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 7.45,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.49,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.49,
+   "foundation": false
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-no-door": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 3.49,
+   "foundation": false
+  },
+  "dibujaron/ws-depot-union": {
+   "front": "-z",
+   "min": [
+    -6.6,
+    -23.0
+   ],
+   "max": [
+    6.6,
+    15.5
+   ],
+   "height": 16.0,
+   "foundation": true,
+   "note": "tower end toward -Z; awnings to 6.6 m"
+  },
+  "dibujaron/ws-platform-island-20": {
+   "front": "+x",
+   "min": [
+    -7.9,
+    -10.0
+   ],
+   "max": [
+    7.9,
+    10.0
+   ],
+   "height": 0.3,
+   "foundation": true
+  },
+  "dibujaron/ws-enginehouse-2": {
+   "front": "+z",
+   "min": [
+    -5.0,
+    -26.0
+   ],
+   "max": [
+    5.0,
+    0.0
+   ],
+   "height": 8.0,
+   "foundation": true,
+   "note": "origin at rail head between the tracks at the door face; into the building along -Z"
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 3.59,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 3.59,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 3.59,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.87
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 7.24,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.87
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 7.24,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.87
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 7.24,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 4.03,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.85,
+    3.46
+   ],
+   "height": 4.39,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3": {
+   "front": "+x",
+   "min": [
+    6.02,
+    -3.46
+   ],
+   "max": [
+    6.77,
+    3.46
+   ],
+   "height": 5.18,
+   "foundation": false,
+   "part": true
+  },
+  "rtm.mow.rex-house-pack4/rex-am-barn": {
+   "min": [
+    -3.53,
+    -6.19
+   ],
+   "max": [
+    4.43,
+    3.35
+   ],
+   "front": "-z",
+   "foundation": false,
+   "note": "8 x 9.5 m gabled barn, ridge 6 m (bounds from the bundle, 2026-12-11); front not checked on a render",
+   "height": 5.97
+  },
+  "rtm.mow.rex-bridge-pack/bridge-1": {
+   "min": [
+    -2.6,
+    -7.0
+   ],
+   "max": [
+    2.6,
+    7.0
+   ],
+   "front": "+z",
+   "foundation": false,
+   "note": "timber pile bridge: 14 m long (local z), 5.2 m deck, deck top about 1.13 m above the origin, piles to -3 m (bounds from the bundle, 2026-12-11)",
+   "height": 4.13
+  }
+ }
+}
