@@ -1,0 +1,23 @@
+{
+  "site": "nm",
+  "area": "uw-ninemile-pit",
+  "areaDef": {"name": "Nine Mile Gravel Pit", "at": "Loading tipple and screens (over tracks 2-4)", "radius": 200.0, "tagColor": "c8b48cff", "order": 119},
+  "_doc": "The Nine Mile gravel pit in the Sheep Canyon fan (lore/ninemile/plan.py; tools/yard_to_map.py --site nm), written by tools/industry_to_map.py --site nm. Rate: lore/progression.md, First cut (half the base game's Rock Products at Dillsboro, 750,000 lb/day at T5). Tracks 1-3 load ballast for sale (rr/ballast, hoppers and gondolas); track 4 is the company's own: MoW ballast, bought as at the Wellington dock (InterchangedIndustryLoader, ledger MaintenanceOfWay). Spans keep cars ~20 m clear of the switches.",
+  "industries": {
+    "uw-ninemile-pit": {
+      "name": "Nine Mile Gravel Pit",
+      "at": "Loading tipple and screens (over tracks 2-4)",
+      "usesContract": true,
+      "spans": {
+        "t1": ["Pit lead (loading track 1)", 285, 420],
+        "t2": ["Loading track 2", 25, 143],
+        "t3": ["Loading track 3", 25, 117],
+        "t4": ["Loading track 4 (company ballast)", 20, 91]
+      },
+      "components": {
+        "ballast": {"kind": "IndustryLoader", "name": "Nine Mile Gravel Pit (ballast)", "carLoadRate": 1500000.0, "orderAwayLoaded": true, "loadId": "rr/ballast", "productionRate": 750000.0, "maxStorage": 1500000.0, "orderEmpties": true, "trackSpans": ["t1", "t2", "t3"], "carTypeFilter": "HM*,HT*,GB*,GS*"},
+        "mow": {"kind": "InterchangedIndustryLoader", "name": "Nine Mile MoW ballast", "loadId": "rr/ballast", "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["t4"]}
+      }
+    }
+  }
+}
