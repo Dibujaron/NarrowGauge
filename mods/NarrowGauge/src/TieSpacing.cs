@@ -51,6 +51,10 @@ namespace NarrowGauge
 
         internal static string Label(float? metres) => metres == null ? ByGaugeLabel : Label(metres.Value);
 
+        /// <summary>For the editor's segmented choice: short, since every segment is as wide as the widest label.</summary>
+        internal static string ShortLabel(float? metres) =>
+            metres == null ? "Gauge" : metres.Value.ToString("0.0#", CultureInfo.InvariantCulture) + " m";
+
         /// <summary>
         /// The default for narrow gauge: Cape and wider 0.55 m (the game's), 3 ft 0.6 m, 2 ft and narrower 0.65 m,
         /// linear in between. These are also the Base Map's three maps.
