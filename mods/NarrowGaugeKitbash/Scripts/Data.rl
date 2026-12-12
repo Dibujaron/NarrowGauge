@@ -22,12 +22,13 @@ func retender(item, pairs) {
     item["definition"]["tenders"] = fresh
 }
 
-// Gauges: locos are 3 ft; rolling stock is 3 ft and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped with;
-// 3 ft 6 in adds a suffix. Their names add the gauge,
+// Gauges: locos are 3 ft; rolling stock is 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped
+// with; the others add a suffix. Their names add the gauge,
 // as only the family's main shows in the placer and equipment window (GaugeRegistration.cs, which must list every
 // definition made here). gauge: [id suffix, name suffix, label for descriptions].
 var ThreeFoot = ["", "", "3 ft"]
 var Cape = ["-3ft6in", " (3 ft 6 in)", "3 ft 6 in"]
+var Metre = ["-metre", " (metre)", "metre"]
 
 func tender(definitions, stockId, newId, name, gauge) {
     definitions.modifyAs(stockId, newId + gauge[0], (item) => {
@@ -35,7 +36,7 @@ func tender(definitions, stockId, newId, name, gauge) {
     })
 }
 
-// A stock car on narrowed trucks, at 3 ft and 3 ft 6 in; the body keeps its stock width. NarrowGaugeKitbash.dll narrows the trucks of the
+// A stock car on narrowed trucks, at 3 ft, metre and 3 ft 6 in; the body keeps its stock width. NarrowGaugeKitbash.dll narrows the trucks of the
 // cars GaugeRegistration lists. The 3 ft id ends in "-n3", the others in their gauge suffix.
 func narrowCar(definitions, name) {
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + "-n3", (item) => {
@@ -43,6 +44,9 @@ func narrowCar(definitions, name) {
     })
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + Cape[0], (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
+    })
+    definitions.modifyAs("rr/" + name, "dibujaron/" + name + Metre[0], (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + Metre[1]
     })
 }
 
@@ -183,6 +187,10 @@ func modifyDefinitions(definitions) {
     shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-3ft6in", 3.4945, "Coach", "42 ft", Cape)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-3ft6in", 1.769, "Work Car", "53 ft", Cape)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-3ft6in", 3.4945, "Work Car", "42 ft", Cape)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-metre", 1.769, "Coach", "53 ft", Metre)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-metre", 3.4945, "Coach", "42 ft", Metre)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-metre", 1.769, "Work Car", "53 ft", Metre)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-metre", 3.4945, "Work Car", "42 ft", Metre)
 
     // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
     narrowCar(definitions, "hma-hopper-u18")
@@ -200,8 +208,8 @@ func modifyDefinitions(definitions) {
     narrowCar(definitions, "ne-caboose01")
     narrowCar(definitions, "ne-caboose03")
 
-    // Locos at 3 ft only. At 3 ft 6 in the narrowed drivers land in the stock frame plates (tried 2026-12-11), and at
-    // 2 ft standard-width bodies look wrong; the functions take a gauge in case that changes.
+    // Locos at 3 ft only. At 3 ft 6 in the narrowed drivers land in the stock frame plates (tried 2026-12-11; metre,
+    // ~0.22 m in, would too), and at 2 ft standard-width bodies look wrong; the functions take a gauge in case that changes.
     prairie(definitions, ThreeFoot)
     pacific(definitions, ThreeFoot)
     otherLocos(definitions, ThreeFoot)

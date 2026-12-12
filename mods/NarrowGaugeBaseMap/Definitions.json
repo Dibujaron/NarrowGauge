@@ -41,6 +41,26 @@
       }
     },
     {
+      "identifier": "dibujaron/narrow-gauge-base-map-metre",
+      "metadata": {
+        "name": "Railroader Base Map (metre)",
+        "description": "The base game map with every track metre gauge, for testing the narrow-gauge mods.",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Map",
+        "mapData": "./Map-metre.json",
+        "mapLayers": [
+          "rr/bushnell-whittier"
+        ],
+        "terrainTileSets": [
+          "rr/nc-bryson"
+        ],
+        "attribution": "Elevation: Mapterhorn (built-in Bushnell-Whittier tiles)"
+      }
+    },
+    {
       "identifier": "dibujaron/narrow-gauge-base-map-2ft",
       "metadata": {
         "name": "Railroader Base Map (2 ft)",

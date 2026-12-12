@@ -8,7 +8,7 @@ Released on Nexus Mods:
 
 - **[Narrow Gauge](mods/NarrowGauge/README.md)** (`dibujaron/narrow-gauge`, [Nexus](https://www.nexusmods.com/railroader/mods/2607)): the base mod. Track of any gauge, set per map and per segment, editable in the map editor; cars kept to their own gauge; Home Fleet interchanges for a captive fleet; ballast levels per segment.
 - **[Narrow Gauge - Kitbashed Equipment](mods/NarrowGaugeKitbash/README.md)** (`dibujaron/narrow-gauge-kitbash`, [Nexus](https://www.nexusmods.com/railroader/mods/2609)): base-game steam locos, freight cars and coaches rebuilt for 3 ft.
-- **[Narrow Gauge - Base Map](mods/NarrowGaugeBaseMap)** (`dibujaron/narrow-gauge-base-map`): the base game map with every track narrow gauge, as three maps (3 ft, 3 ft 6 in, 2 ft): testbeds and example map setups.
+- **[Narrow Gauge - Base Map](mods/NarrowGaugeBaseMap)** (`dibujaron/narrow-gauge-base-map`): the base game map with every track narrow gauge, as four maps (3 ft, metre, 3 ft 6 in, 2 ft): testbeds and example map setups.
 
 In progress:
 

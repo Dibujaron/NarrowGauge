@@ -57,7 +57,7 @@ namespace NarrowGauge
 
         /// <summary>
         /// The default for narrow gauge: Cape and wider 0.55 m (the game's), 3 ft 0.6 m, 2 ft and narrower 0.65 m,
-        /// linear in between. These are also the Base Map's three maps.
+        /// linear in between. These are also three of the Base Map's maps.
         /// </summary>
         internal static float ByGauge(float inside)
         {

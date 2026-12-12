@@ -8,13 +8,13 @@ namespace NarrowGaugeKitbash
     /// and their registration with the base mod (dibujaron/narrow-gauge). Unregistered cars count as standard gauge
     /// and derail on narrow track, so a new definition in Data.rl must be listed here, tenders included.
     ///
-    /// Locos and tenders are 3 ft only. Rolling stock also comes in 3 ft 6 in: the 3 ft versions keep the ids 0.1.x
-    /// shipped with (saves name them), and 3 ft 6 in adds "-3ft6in". Families (one list entry, see the base mod's README):
-    ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in and 3 ft
+    /// Locos and tenders are 3 ft only. Rolling stock also comes in metre and 3 ft 6 in: the 3 ft versions keep the ids
+    /// 0.1.x shipped with (saves name them), metre adds "-metre" and 3 ft 6 in "-3ft6in". Families (one list entry, see the base mod's README):
+    ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in, metre and 3 ft
     ///   shortened Pullmans    the 3 ft version is the main; they are different cars from the stock coach
     internal static class GaugeRegistration
     {
-        internal const float ThreeFoot = 0.9144f, Cape = 1.0668f;
+        internal const float ThreeFoot = 0.9144f, Metre = 1.000f, Cape = 1.0668f;
 
         internal sealed class Entry
         {
@@ -39,21 +39,24 @@ namespace NarrowGaugeKitbash
             ("rr/ls-2442-l27", "rr/lt-2442-l27", "dibujaron/ls-2442-ln27", "dibujaron/lt-2442-ln27"),
         };
 
-        /// Freight cars and cabooses on narrowed trucks: rr/<name> -> dibujaron/<name>-n3 and -3ft6in.
+        /// Freight cars and cabooses on narrowed trucks: rr/<name> -> dibujaron/<name>-n3, -metre and -3ft6in.
         private static readonly string[] Cars =
         {
             "hma-hopper-u18", "hm-hopper02", "hmr-hopper03", "tm-tankcar02", "tm-utccicc104", "fm-flatcar03",
             "gb-gondola3", "gs-gondola06", "xm-boxcar05", "xm-sou-class-su-36ft", "fl-skeleton01", "ne-caboose01", "ne-caboose03",
         };
 
-        /// Shortened Pullmans: stock, 3 ft id, 3 ft 6 in id.
-        private static readonly (string stock, string threeFoot, string cape)[] Pullmans =
+        /// Shortened Pullmans: stock, 3 ft id, other gauges' ids are "dibujaron/<stock name>-<windows>w-<suffix>".
+        private static readonly (string stock, string threeFoot, string windows)[] Pullmans =
         {
-            ("rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", "dibujaron/pb-pullman-lw-wood-19xx-16w-3ft6in"),
-            ("rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-n3", "dibujaron/pb-pullman-lw-wood-19xx-12w-3ft6in"),
-            ("rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", "dibujaron/mwx-pullman-lw-wood-19xx-16w-3ft6in"),
-            ("rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", "dibujaron/mwx-pullman-lw-wood-19xx-12w-3ft6in"),
+            ("rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-n3", "16w"),
+            ("rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-n3", "12w"),
+            ("rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-n3", "16w"),
+            ("rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", "12w"),
         };
+
+        /// Rolling stock gauges besides 3 ft: id suffix and gauge.
+        private static readonly (string suffix, float gauge)[] OtherGauges = { ("-3ft6in", Cape), ("-metre", Metre) };
 
         static GaugeRegistration()
         {
@@ -65,12 +68,14 @@ namespace NarrowGaugeKitbash
             foreach (string c in Cars)
             {
                 Add("dibujaron/" + c + "-n3", "rr/" + c, ThreeFoot, "rr/" + c, false);
-                Add("dibujaron/" + c + "-3ft6in", "rr/" + c, Cape, "rr/" + c, false);
+                foreach (var g in OtherGauges)
+                    Add("dibujaron/" + c + g.suffix, "rr/" + c, g.gauge, "rr/" + c, false);
             }
             foreach (var p in Pullmans)
             {
                 Add(p.threeFoot, p.stock, ThreeFoot, null, false);
-                Add(p.cape, p.stock, Cape, p.threeFoot, false);
+                foreach (var g in OtherGauges)
+                    Add("dibujaron/" + p.stock.Substring(3) + "-" + p.windows + g.suffix, p.stock, g.gauge, p.threeFoot, false);
             }
         }
         private static void Add(string id, string stock, float gauge, string family, bool steam) =>
