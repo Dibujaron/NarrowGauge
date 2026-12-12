@@ -24,7 +24,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
     - [ ] **Logging branches** (author, 2026-12-12): more milestones beyond Hanna and Mountain Home, the log spurs into the timber (item 3). The track doesn't exist yet.
     - [x] **Starting sidings** (2026-12-12, `tools/siding_to_map.py`, carved with `roadbed.py --only 'rail-sd-*'`; not yet seen in game): four plain doubling sidings, 250 m switch to switch, ~157 m clear, R 120 turnouts, 4.5 m centres, each switch on a main-line node. Foot of Soldier Creek km 14.88–15.13 (left, +1.6%); Soldier Creek summit km 37.83–38.08 (right, +2.5%, below the deep summit cut); Dutch km 69.03–69.28 (right, −0.8%); Gate Canyon summit km 87.38–87.63 (left, +1.6%). If the terrain session moves the main there, re-lay them with the tool.
     - [x] **Siding extensions** (2026-12-12; author: **no stubs or placeholders**, a starting siding looks complete until the extension is built): `siding_to_map.py --extend-of`. The extension leaves the siding at its last node before the end turnout and runs ~150 m on to a new turnout (siding then 400 m switch to switch); the old turnout stays as a crossover. Three milestones: Soldier Creek foot (toward the summit), Soldier summit (toward Wellington), Dutch (toward Myton). Gate Canyon summit has sharp curves both ways: none there.
-    - [x] **Milestone sidings** (2026-12-12): 18 passing sidings as hidden track groups (`uw-sd-<name>`), $250 each (the base game's storage tracks and wyes), in any order. Sites found by `siding_to_map.py --near` (generic score: ground miss, grade, curvature), near the old list's sites remapped onto n3t through the towns and summits. Nine Mile Sub: Bitter Creek 21, upper Soldier Creek 28.6, Minnie Maud 44.6, Sheep Canyon 56.1, Harper 61.0, Gate Canyon 77.5 (the one meet on that climb; the horseshoe dropped: 3.5 km above Dutch and heavy earthwork), Fivemile 94.3, Gilsonite 109.7, Myton Bench 121.0. Vernal Sub: Roosevelt 12.6, Fort Duchesne 27.3, Asphalt 41.7, Ashley 56.7, Vernal 70.5; above Vernal (`vu`) 12.1, 28.7, 47.6, 58.3. Carved (59 tiles). Not yet seen in game.
+    - [x] **Milestone sidings** (2026-12-12): 18 passing sidings as hidden track groups (`uw-sd-<name>`), $250 each (the base game's storage tracks and wyes), in any order. Sites found by `siding_to_map.py --near` (generic score: ground miss, grade, curvature), near the old list's sites remapped onto n3t through the towns and summits. Nine Mile Sub: Bitter Creek 21, upper Soldier Creek 28.6, Minnie Maud 44.6, Sheep Canyon 56.1, Harper 61.0, Gate Canyon 77.5 (the one meet on that climb; the horseshoe dropped: 3.5 km above Dutch and heavy earthwork), Fivemile 94.3, Gilsonite 109.7, Myton Bench 121.0. Vernal Sub: Roosevelt 12.6, Fort Duchesne 27.3, Asphalt 41.7, Ashley 56.7, Vernal 70.5; above Vernal (`vu`): Dry Fork 12.1, Gompers Canyon 28.7, Taylor Mountain 47.6, Grasshopper Flat 58.3 (named from the lore's list by elevation; author, 2026-12-12: no look-alike names). Carved (59 tiles). Not yet seen in game.
     - [ ] **Terminal tracks at Vernal and Dyer**: none yet; with the Dyer mine (item 11).
   - [ ] Try an industry and a map object (scenery) as milestone rewards.
   - [ ] Short milestone titles: the game has no categories, so put the place in the description (author, 2026-12-12).
@@ -72,9 +72,13 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 - [ ] **Weather** (author, 2026-12-12): foggy rain isn't the vibe for the Uinta Basin. High desert: mostly clear and dry, thunderstorms in summer, snow on the plateau in winter. Find out what the game's weather system lets a map or plugin control.
 
+## Map
+
+- [ ] **Place-name labels on the in-game map** (author, 2026-12-12), as the base game has: towns, stations, summits, canyons, the sidings by name. They draw the eye to spots worth exploring. Find out how the base game places them (map labels, or area names) and whether a custom map can declare them in `Map.json` or needs the plugin.
+
 ## Release
 
-- [ ] **19. Stable ids**: settle industry and track-group ids before release so beta saves survive updates. Say in the release notes what to expect.
+- [ ] **19. Stable ids**: settle industry and track-group ids before release so beta saves survive updates. Say in the release notes what to expect. Seen 2026-12-12: new map track looked missing in an old save; it turned out to be there, just small on the map window. Still check what an old save does with new track and new or renamed milestones before promising saves carry over.
 - [ ] **20. Housekeeping**:
   - [ ] README status line (still "standard-gauge track until the base mod exists").
   - [ ] Base mod id in `Info.json` no longer provisional.

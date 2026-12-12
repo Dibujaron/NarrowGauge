@@ -49,6 +49,13 @@ namespace UintahAndWestern
             ("uw-mtnhome-2", "mu", 0, int.MaxValue),
         };
 
+        // Each branch's yard lead: from the branch's first node back to the first switch (AddTrackGroups).
+        private static readonly (string group, string start, string linePrefix)[] Leads =
+        {
+            ("uw-tabiona-1", "N-rv-6b59-000000", "S-rv-"),
+            ("uw-mtnhome-1", "N-mh-6b59-000000", "S-mh-"),
+        };
+
         // Milestone sidings (tools/siding_to_map.py): every segment S-sd-<name>-<hash>-<n> of a siding listed here is
         // its group uw-sd-<name>. The starting sidings (sc-foot, sc-summit, dutch, gc-summit) are not listed: open
         // from the start. An extension (<name>-x) leaves its siding at the last node before the old end turnout,
@@ -72,10 +79,10 @@ namespace UintahAndWestern
             ("asphalt", "Asphalt Siding", "Vernal Subdivision, km 42: a passing siding between Fort Duchesne and Asphalt Ridge."),
             ("ashley", "Ashley Siding", "Vernal Subdivision, km 57: a passing siding on the way over Asphalt Ridge to the Ashley Valley."),
             ("vernal", "Vernal Siding", "Vernal Subdivision, km 70: a passing siding at Vernal."),
-            ("uinta-foot", "Uinta Foot Siding", "Vernal Subdivision, Vernal + 12 km: a passing siding below the Uinta front."),
-            ("uinta-front", "Uinta Front Siding", "Vernal Subdivision, Vernal + 29 km: a passing siding on the climb up the Uinta front."),
-            ("uinta-ledge", "Uinta Ledge Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding high on the Uinta front."),
-            ("plateau", "Plateau Siding", "Vernal Subdivision, Vernal + 58 km: a passing siding on the pine plateau below Dyer."),
+            ("dry-fork", "Dry Fork Siding", "Vernal Subdivision, Vernal + 12 km: a passing siding in the foothills toward Dry Fork, below the Uinta front."),
+            ("gompers", "Gompers Canyon Siding", "Vernal Subdivision, Vernal + 29 km: a passing siding at Gompers Canyon, on the climb up the Uinta front."),
+            ("taylor-mountain", "Taylor Mountain Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding at the top of the Uinta front, on the Taylor Mountain plateau."),
+            ("grasshopper", "Grasshopper Flat Siding", "Vernal Subdivision, Vernal + 58 km: a passing siding at Grasshopper Flat, in the pines on the plateau below Dyer."),
         };
         private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
 
@@ -116,6 +123,32 @@ namespace UintahAndWestern
                     counts[g.group]++;
                     break;
                 }
+            }
+            // The yard's leads out to each branch's first node (tools/yard_to_map.py: S-yd-my-*, ids that change when
+            // the yard is re-run) belong to the branch's first stage: walk back from the branch start to the first
+            // switch. Mountain Home: to the Lake Fork Jct switch on the Vernal lead. Tabiona: to the switch on the River
+            // Jct wye's tail (the wye and its tail stay open; author, 2026-12-12: nothing of a branch before it's built).
+            var adj = new Dictionary<string, List<KeyValuePair<string, TrackSegmentDTO>>>();
+            foreach (var pair in graph.segments)
+                foreach (string n in new[] { pair.Value.a, pair.Value.b })
+                {
+                    if (!adj.TryGetValue(n, out var l)) adj[n] = l = new List<KeyValuePair<string, TrackSegmentDTO>>();
+                    l.Add(pair);
+                }
+            foreach (var (group, start, linePrefix) in Leads)
+            {
+                string node = start;
+                var seen = new HashSet<string>();
+                while (adj.TryGetValue(node, out var here) && (node == start || here.Count == 2))
+                {
+                    var next = here.FirstOrDefault(p => !p.Key.StartsWith(linePrefix) && !seen.Contains(p.Key) && string.IsNullOrEmpty(p.Value.groupId));
+                    if (next.Key == null) break;
+                    seen.Add(next.Key);
+                    next.Value.groupId = group;
+                    counts[group]++;
+                    node = next.Value.a == node ? next.Value.b : next.Value.a;
+                }
+                Loader.Log($"Track group {group}: lead from {start}, {seen.Count} segment(s), to {node}");
             }
             foreach (var c in counts)
             {

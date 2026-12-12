@@ -124310,486 +124310,6 @@
           0.0
         ]
       },
-      "N-sd-uinta-foot-f61a-000": {
-        "position": [
-          45837.317,
-          1721.41,
-          39620.778
-        ],
-        "rotation": [
-          -0.617,
-          35.622,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-9825-001": {
-        "position": [
-          45852.617,
-          1721.656,
-          39638.269
-        ],
-        "rotation": [
-          -0.607,
-          46.733,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-9d08-002": {
-        "position": [
-          45868.999,
-          1721.892,
-          39653.689
-        ],
-        "rotation": [
-          -0.592,
-          46.733,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-9d10-003": {
-        "position": [
-          45885.381,
-          1722.124,
-          39669.109
-        ],
-        "rotation": [
-          -0.594,
-          46.733,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-5738-004": {
-        "position": [
-          45901.763,
-          1722.358,
-          39684.529
-        ],
-        "rotation": [
-          -0.593,
-          46.734,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-6a39-005": {
-        "position": [
-          45918.146,
-          1722.593,
-          39699.949
-        ],
-        "rotation": [
-          -0.61,
-          46.734,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-1440-006": {
-        "position": [
-          45934.528,
-          1722.839,
-          39715.369
-        ],
-        "rotation": [
-          -0.636,
-          46.733,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-6e03-007": {
-        "position": [
-          45950.91,
-          1723.094,
-          39730.789
-        ],
-        "rotation": [
-          -0.668,
-          46.734,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-fe5c-008": {
-        "position": [
-          45967.293,
-          1723.366,
-          39746.209
-        ],
-        "rotation": [
-          -0.716,
-          46.733,
-          0.0
-        ]
-      },
-      "N-sd-uinta-foot-4027-009": {
-        "position": [
-          45985.676,
-          1723.664,
-          39760.423
-        ],
-        "rotation": [
-          -0.762,
-          57.845,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-0632-000": {
-        "position": [
-          44567.44,
-          2092.765,
-          46714.275
-        ],
-        "rotation": [
-          -1.754,
-          226.831,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-63bf-001": {
-        "position": [
-          44549.032,
-          2093.435,
-          46700.092
-        ],
-        "rotation": [
-          -1.569,
-          237.944,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-e769-002": {
-        "position": [
-          44529.964,
-          2094.011,
-          46688.152
-        ],
-        "rotation": [
-          -1.364,
-          237.945,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-08eb-003": {
-        "position": [
-          44510.896,
-          2094.521,
-          46676.211
-        ],
-        "rotation": [
-          -1.259,
-          237.945,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-3411-004": {
-        "position": [
-          44491.828,
-          2095.006,
-          46664.271
-        ],
-        "rotation": [
-          -1.186,
-          237.945,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-cdc4-005": {
-        "position": [
-          44472.761,
-          2095.459,
-          46652.33
-        ],
-        "rotation": [
-          -1.14,
-          237.945,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-6f97-006": {
-        "position": [
-          44453.693,
-          2095.911,
-          46640.39
-        ],
-        "rotation": [
-          -1.145,
-          237.944,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-e157-007": {
-        "position": [
-          44434.625,
-          2096.36,
-          46628.449
-        ],
-        "rotation": [
-          -1.155,
-          237.944,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-54fd-008": {
-        "position": [
-          44415.558,
-          2096.829,
-          46616.508
-        ],
-        "rotation": [
-          -1.228,
-          237.944,
-          0.0
-        ]
-      },
-      "N-sd-uinta-front-af7d-009": {
-        "position": [
-          44394.761,
-          2097.331,
-          46606.14
-        ],
-        "rotation": [
-          -1.283,
-          249.056,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-fe20-000": {
-        "position": [
-          40931.978,
-          2561.4,
-          48259.82
-        ],
-        "rotation": [
-          -1.077,
-          322.595,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-d572-001": {
-        "position": [
-          40919.716,
-          2561.839,
-          48279.56
-        ],
-        "rotation": [
-          -1.099,
-          333.708,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-9dc0-002": {
-        "position": [
-          40909.75,
-          2562.275,
-          48299.73
-        ],
-        "rotation": [
-          -1.123,
-          333.708,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-6346-003": {
-        "position": [
-          40899.785,
-          2562.719,
-          48319.901
-        ],
-        "rotation": [
-          -1.133,
-          333.708,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-4db5-004": {
-        "position": [
-          40889.819,
-          2563.164,
-          48340.071
-        ],
-        "rotation": [
-          -1.136,
-          333.707,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-863c-005": {
-        "position": [
-          40879.854,
-          2563.611,
-          48360.241
-        ],
-        "rotation": [
-          -1.142,
-          333.707,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-2ca4-006": {
-        "position": [
-          40869.888,
-          2564.06,
-          48380.412
-        ],
-        "rotation": [
-          -1.137,
-          333.708,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-b752-007": {
-        "position": [
-          40859.923,
-          2564.507,
-          48400.582
-        ],
-        "rotation": [
-          -1.15,
-          333.707,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-aa07-008": {
-        "position": [
-          40849.957,
-          2564.969,
-          48420.753
-        ],
-        "rotation": [
-          -1.191,
-          333.708,
-          0.0
-        ]
-      },
-      "N-sd-uinta-ledge-2ffe-009": {
-        "position": [
-          40841.73,
-          2565.451,
-          48442.485
-        ],
-        "rotation": [
-          -1.223,
-          344.821,
-          0.0
-        ]
-      },
-      "N-sd-plateau-36f8-000": {
-        "position": [
-          39628.685,
-          2663.268,
-          55325.803
-        ],
-        "rotation": [
-          1.207,
-          321.805,
-          0.0
-        ]
-      },
-      "N-sd-plateau-7323-001": {
-        "position": [
-          39616.152,
-          2662.785,
-          55345.371
-        ],
-        "rotation": [
-          1.183,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-8eff-002": {
-        "position": [
-          39606.327,
-          2662.344,
-          55364.582
-        ],
-        "rotation": [
-          1.161,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-b234-003": {
-        "position": [
-          39596.502,
-          2661.908,
-          55383.794
-        ],
-        "rotation": [
-          1.16,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-7c04-004": {
-        "position": [
-          39586.677,
-          2661.471,
-          55403.005
-        ],
-        "rotation": [
-          1.158,
-          332.913,
-          0.0
-        ]
-      },
-      "N-sd-plateau-0733-005": {
-        "position": [
-          39576.851,
-          2661.035,
-          55422.216
-        ],
-        "rotation": [
-          1.157,
-          332.913,
-          0.0
-        ]
-      },
-      "N-sd-plateau-ae06-006": {
-        "position": [
-          39567.026,
-          2660.599,
-          55441.428
-        ],
-        "rotation": [
-          1.159,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-82f4-007": {
-        "position": [
-          39557.201,
-          2660.162,
-          55460.639
-        ],
-        "rotation": [
-          1.158,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-00d3-008": {
-        "position": [
-          39547.376,
-          2659.726,
-          55479.851
-        ],
-        "rotation": [
-          1.158,
-          332.914,
-          0.0
-        ]
-      },
-      "N-sd-plateau-f517-009": {
-        "position": [
-          39538.849,
-          2659.259,
-          55501.467
-        ],
-        "rotation": [
-          1.158,
-          344.028,
-          0.0
-        ]
-      },
       "N-sd-sc-foot-x-591d-000": {
         "position": [
           -51713.216,
@@ -125039,6 +124559,486 @@
         "rotation": [
           -1.206,
           124.406,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-fd62-000": {
+        "position": [
+          45837.317,
+          1721.41,
+          39620.778
+        ],
+        "rotation": [
+          -0.617,
+          35.622,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-ecd2-001": {
+        "position": [
+          45852.617,
+          1721.656,
+          39638.269
+        ],
+        "rotation": [
+          -0.607,
+          46.733,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-df87-002": {
+        "position": [
+          45868.999,
+          1721.892,
+          39653.689
+        ],
+        "rotation": [
+          -0.592,
+          46.733,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-5ec7-003": {
+        "position": [
+          45885.381,
+          1722.124,
+          39669.109
+        ],
+        "rotation": [
+          -0.594,
+          46.733,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-bfe5-004": {
+        "position": [
+          45901.763,
+          1722.358,
+          39684.529
+        ],
+        "rotation": [
+          -0.593,
+          46.734,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-e9dd-005": {
+        "position": [
+          45918.146,
+          1722.593,
+          39699.949
+        ],
+        "rotation": [
+          -0.61,
+          46.734,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-4731-006": {
+        "position": [
+          45934.528,
+          1722.839,
+          39715.369
+        ],
+        "rotation": [
+          -0.636,
+          46.733,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-2992-007": {
+        "position": [
+          45950.91,
+          1723.094,
+          39730.789
+        ],
+        "rotation": [
+          -0.668,
+          46.734,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-95fd-008": {
+        "position": [
+          45967.293,
+          1723.366,
+          39746.209
+        ],
+        "rotation": [
+          -0.716,
+          46.733,
+          0.0
+        ]
+      },
+      "N-sd-dry-fork-2289-009": {
+        "position": [
+          45985.676,
+          1723.664,
+          39760.423
+        ],
+        "rotation": [
+          -0.762,
+          57.845,
+          0.0
+        ]
+      },
+      "N-sd-gompers-dd0a-000": {
+        "position": [
+          44567.44,
+          2092.765,
+          46714.275
+        ],
+        "rotation": [
+          -1.754,
+          226.831,
+          0.0
+        ]
+      },
+      "N-sd-gompers-9b06-001": {
+        "position": [
+          44549.032,
+          2093.435,
+          46700.092
+        ],
+        "rotation": [
+          -1.569,
+          237.944,
+          0.0
+        ]
+      },
+      "N-sd-gompers-ac68-002": {
+        "position": [
+          44529.964,
+          2094.011,
+          46688.152
+        ],
+        "rotation": [
+          -1.364,
+          237.945,
+          0.0
+        ]
+      },
+      "N-sd-gompers-e0af-003": {
+        "position": [
+          44510.896,
+          2094.521,
+          46676.211
+        ],
+        "rotation": [
+          -1.259,
+          237.945,
+          0.0
+        ]
+      },
+      "N-sd-gompers-53df-004": {
+        "position": [
+          44491.828,
+          2095.006,
+          46664.271
+        ],
+        "rotation": [
+          -1.186,
+          237.945,
+          0.0
+        ]
+      },
+      "N-sd-gompers-56e5-005": {
+        "position": [
+          44472.761,
+          2095.459,
+          46652.33
+        ],
+        "rotation": [
+          -1.14,
+          237.945,
+          0.0
+        ]
+      },
+      "N-sd-gompers-063b-006": {
+        "position": [
+          44453.693,
+          2095.911,
+          46640.39
+        ],
+        "rotation": [
+          -1.145,
+          237.944,
+          0.0
+        ]
+      },
+      "N-sd-gompers-f547-007": {
+        "position": [
+          44434.625,
+          2096.36,
+          46628.449
+        ],
+        "rotation": [
+          -1.155,
+          237.944,
+          0.0
+        ]
+      },
+      "N-sd-gompers-da40-008": {
+        "position": [
+          44415.558,
+          2096.829,
+          46616.508
+        ],
+        "rotation": [
+          -1.228,
+          237.944,
+          0.0
+        ]
+      },
+      "N-sd-gompers-4ab9-009": {
+        "position": [
+          44394.761,
+          2097.331,
+          46606.14
+        ],
+        "rotation": [
+          -1.283,
+          249.056,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-2b04-000": {
+        "position": [
+          40931.978,
+          2561.4,
+          48259.82
+        ],
+        "rotation": [
+          -1.077,
+          322.595,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-3843-001": {
+        "position": [
+          40919.716,
+          2561.839,
+          48279.56
+        ],
+        "rotation": [
+          -1.099,
+          333.708,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-57ec-002": {
+        "position": [
+          40909.75,
+          2562.275,
+          48299.73
+        ],
+        "rotation": [
+          -1.123,
+          333.708,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-224f-003": {
+        "position": [
+          40899.785,
+          2562.719,
+          48319.901
+        ],
+        "rotation": [
+          -1.133,
+          333.708,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-27b3-004": {
+        "position": [
+          40889.819,
+          2563.164,
+          48340.071
+        ],
+        "rotation": [
+          -1.136,
+          333.707,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-3cf7-005": {
+        "position": [
+          40879.854,
+          2563.611,
+          48360.241
+        ],
+        "rotation": [
+          -1.142,
+          333.707,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-688c-006": {
+        "position": [
+          40869.888,
+          2564.06,
+          48380.412
+        ],
+        "rotation": [
+          -1.137,
+          333.708,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-3083-007": {
+        "position": [
+          40859.923,
+          2564.507,
+          48400.582
+        ],
+        "rotation": [
+          -1.15,
+          333.707,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-cacc-008": {
+        "position": [
+          40849.957,
+          2564.969,
+          48420.753
+        ],
+        "rotation": [
+          -1.191,
+          333.708,
+          0.0
+        ]
+      },
+      "N-sd-taylor-mountain-4426-009": {
+        "position": [
+          40841.73,
+          2565.451,
+          48442.485
+        ],
+        "rotation": [
+          -1.223,
+          344.821,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-0916-000": {
+        "position": [
+          39628.685,
+          2663.268,
+          55325.803
+        ],
+        "rotation": [
+          1.207,
+          321.805,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-444f-001": {
+        "position": [
+          39616.152,
+          2662.785,
+          55345.371
+        ],
+        "rotation": [
+          1.183,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-359e-002": {
+        "position": [
+          39606.327,
+          2662.344,
+          55364.582
+        ],
+        "rotation": [
+          1.161,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-2ee6-003": {
+        "position": [
+          39596.502,
+          2661.908,
+          55383.794
+        ],
+        "rotation": [
+          1.16,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-cffa-004": {
+        "position": [
+          39586.677,
+          2661.471,
+          55403.005
+        ],
+        "rotation": [
+          1.158,
+          332.913,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-5772-005": {
+        "position": [
+          39576.851,
+          2661.035,
+          55422.216
+        ],
+        "rotation": [
+          1.157,
+          332.913,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-f67d-006": {
+        "position": [
+          39567.026,
+          2660.599,
+          55441.428
+        ],
+        "rotation": [
+          1.159,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-1ab1-007": {
+        "position": [
+          39557.201,
+          2660.162,
+          55460.639
+        ],
+        "rotation": [
+          1.158,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-4f9a-008": {
+        "position": [
+          39547.376,
+          2659.726,
+          55479.851
+        ],
+        "rotation": [
+          1.158,
+          332.914,
+          0.0
+        ]
+      },
+      "N-sd-grasshopper-fa0b-009": {
+        "position": [
+          39538.849,
+          2659.259,
+          55501.467
+        ],
+        "rotation": [
+          1.158,
+          344.028,
           0.0
         ]
       }
@@ -166408,182 +166408,6 @@
         "a": "N-sd-vernal-7a4a-009",
         "b": "N-vs-bc5c-070700"
       },
-      "S-sd-uinta-foot-cdab-000": {
-        "a": "N-vu-8050-012050",
-        "b": "N-sd-uinta-foot-f61a-000"
-      },
-      "S-sd-uinta-foot-29d1-001": {
-        "a": "N-sd-uinta-foot-f61a-000",
-        "b": "N-sd-uinta-foot-9825-001"
-      },
-      "S-sd-uinta-foot-90af-002": {
-        "a": "N-sd-uinta-foot-9825-001",
-        "b": "N-sd-uinta-foot-9d08-002"
-      },
-      "S-sd-uinta-foot-8a12-003": {
-        "a": "N-sd-uinta-foot-9d08-002",
-        "b": "N-sd-uinta-foot-9d10-003"
-      },
-      "S-sd-uinta-foot-3d3d-004": {
-        "a": "N-sd-uinta-foot-9d10-003",
-        "b": "N-sd-uinta-foot-5738-004"
-      },
-      "S-sd-uinta-foot-1c63-005": {
-        "a": "N-sd-uinta-foot-5738-004",
-        "b": "N-sd-uinta-foot-6a39-005"
-      },
-      "S-sd-uinta-foot-e15d-006": {
-        "a": "N-sd-uinta-foot-6a39-005",
-        "b": "N-sd-uinta-foot-1440-006"
-      },
-      "S-sd-uinta-foot-38a5-007": {
-        "a": "N-sd-uinta-foot-1440-006",
-        "b": "N-sd-uinta-foot-6e03-007"
-      },
-      "S-sd-uinta-foot-358c-008": {
-        "a": "N-sd-uinta-foot-6e03-007",
-        "b": "N-sd-uinta-foot-fe5c-008"
-      },
-      "S-sd-uinta-foot-4c5b-009": {
-        "a": "N-sd-uinta-foot-fe5c-008",
-        "b": "N-sd-uinta-foot-4027-009"
-      },
-      "S-sd-uinta-foot-edcd-010": {
-        "a": "N-sd-uinta-foot-4027-009",
-        "b": "N-vu-25cb-012300"
-      },
-      "S-sd-uinta-front-068f-000": {
-        "a": "N-vu-a6b8-028700",
-        "b": "N-sd-uinta-front-0632-000"
-      },
-      "S-sd-uinta-front-b344-001": {
-        "a": "N-sd-uinta-front-0632-000",
-        "b": "N-sd-uinta-front-63bf-001"
-      },
-      "S-sd-uinta-front-b8c2-002": {
-        "a": "N-sd-uinta-front-63bf-001",
-        "b": "N-sd-uinta-front-e769-002"
-      },
-      "S-sd-uinta-front-7bcc-003": {
-        "a": "N-sd-uinta-front-e769-002",
-        "b": "N-sd-uinta-front-08eb-003"
-      },
-      "S-sd-uinta-front-fe4e-004": {
-        "a": "N-sd-uinta-front-08eb-003",
-        "b": "N-sd-uinta-front-3411-004"
-      },
-      "S-sd-uinta-front-c36f-005": {
-        "a": "N-sd-uinta-front-3411-004",
-        "b": "N-sd-uinta-front-cdc4-005"
-      },
-      "S-sd-uinta-front-71db-006": {
-        "a": "N-sd-uinta-front-cdc4-005",
-        "b": "N-sd-uinta-front-6f97-006"
-      },
-      "S-sd-uinta-front-9a92-007": {
-        "a": "N-sd-uinta-front-6f97-006",
-        "b": "N-sd-uinta-front-e157-007"
-      },
-      "S-sd-uinta-front-47b7-008": {
-        "a": "N-sd-uinta-front-e157-007",
-        "b": "N-sd-uinta-front-54fd-008"
-      },
-      "S-sd-uinta-front-47e1-009": {
-        "a": "N-sd-uinta-front-54fd-008",
-        "b": "N-sd-uinta-front-af7d-009"
-      },
-      "S-sd-uinta-front-79e3-010": {
-        "a": "N-sd-uinta-front-af7d-009",
-        "b": "N-vu-9689-028950"
-      },
-      "S-sd-uinta-ledge-2971-000": {
-        "a": "N-vu-413a-047600",
-        "b": "N-sd-uinta-ledge-fe20-000"
-      },
-      "S-sd-uinta-ledge-7bf1-001": {
-        "a": "N-sd-uinta-ledge-fe20-000",
-        "b": "N-sd-uinta-ledge-d572-001"
-      },
-      "S-sd-uinta-ledge-65a2-002": {
-        "a": "N-sd-uinta-ledge-d572-001",
-        "b": "N-sd-uinta-ledge-9dc0-002"
-      },
-      "S-sd-uinta-ledge-0f30-003": {
-        "a": "N-sd-uinta-ledge-9dc0-002",
-        "b": "N-sd-uinta-ledge-6346-003"
-      },
-      "S-sd-uinta-ledge-5bb9-004": {
-        "a": "N-sd-uinta-ledge-6346-003",
-        "b": "N-sd-uinta-ledge-4db5-004"
-      },
-      "S-sd-uinta-ledge-a887-005": {
-        "a": "N-sd-uinta-ledge-4db5-004",
-        "b": "N-sd-uinta-ledge-863c-005"
-      },
-      "S-sd-uinta-ledge-1c4e-006": {
-        "a": "N-sd-uinta-ledge-863c-005",
-        "b": "N-sd-uinta-ledge-2ca4-006"
-      },
-      "S-sd-uinta-ledge-2382-007": {
-        "a": "N-sd-uinta-ledge-2ca4-006",
-        "b": "N-sd-uinta-ledge-b752-007"
-      },
-      "S-sd-uinta-ledge-1721-008": {
-        "a": "N-sd-uinta-ledge-b752-007",
-        "b": "N-sd-uinta-ledge-aa07-008"
-      },
-      "S-sd-uinta-ledge-0903-009": {
-        "a": "N-sd-uinta-ledge-aa07-008",
-        "b": "N-sd-uinta-ledge-2ffe-009"
-      },
-      "S-sd-uinta-ledge-783f-010": {
-        "a": "N-sd-uinta-ledge-2ffe-009",
-        "b": "N-vu-a0ba-047850"
-      },
-      "S-sd-plateau-5deb-000": {
-        "a": "N-vu-1189-058306",
-        "b": "N-sd-plateau-36f8-000"
-      },
-      "S-sd-plateau-8566-001": {
-        "a": "N-sd-plateau-36f8-000",
-        "b": "N-sd-plateau-7323-001"
-      },
-      "S-sd-plateau-54ee-002": {
-        "a": "N-sd-plateau-7323-001",
-        "b": "N-sd-plateau-8eff-002"
-      },
-      "S-sd-plateau-dcb3-003": {
-        "a": "N-sd-plateau-8eff-002",
-        "b": "N-sd-plateau-b234-003"
-      },
-      "S-sd-plateau-d9cb-004": {
-        "a": "N-sd-plateau-b234-003",
-        "b": "N-sd-plateau-7c04-004"
-      },
-      "S-sd-plateau-fac6-005": {
-        "a": "N-sd-plateau-7c04-004",
-        "b": "N-sd-plateau-0733-005"
-      },
-      "S-sd-plateau-ef29-006": {
-        "a": "N-sd-plateau-0733-005",
-        "b": "N-sd-plateau-ae06-006"
-      },
-      "S-sd-plateau-9965-007": {
-        "a": "N-sd-plateau-ae06-006",
-        "b": "N-sd-plateau-82f4-007"
-      },
-      "S-sd-plateau-ca8c-008": {
-        "a": "N-sd-plateau-82f4-007",
-        "b": "N-sd-plateau-00d3-008"
-      },
-      "S-sd-plateau-c769-009": {
-        "a": "N-sd-plateau-00d3-008",
-        "b": "N-sd-plateau-f517-009"
-      },
-      "S-sd-plateau-5c8b-010": {
-        "a": "N-sd-plateau-f517-009",
-        "b": "N-vu-c00f-058550"
-      },
       "S-sd-sc-foot-x-a5af-000": {
         "a": "N-sd-sc-foot-b22c-008",
         "b": "N-sd-sc-foot-x-591d-000"
@@ -166679,6 +166503,182 @@
       "S-sd-dutch-x-cd3a-007": {
         "a": "N-sd-dutch-x-67f2-006",
         "b": "N-ml-1283-069426"
+      },
+      "S-sd-dry-fork-4481-000": {
+        "a": "N-vu-8050-012050",
+        "b": "N-sd-dry-fork-fd62-000"
+      },
+      "S-sd-dry-fork-deac-001": {
+        "a": "N-sd-dry-fork-fd62-000",
+        "b": "N-sd-dry-fork-ecd2-001"
+      },
+      "S-sd-dry-fork-26bf-002": {
+        "a": "N-sd-dry-fork-ecd2-001",
+        "b": "N-sd-dry-fork-df87-002"
+      },
+      "S-sd-dry-fork-521c-003": {
+        "a": "N-sd-dry-fork-df87-002",
+        "b": "N-sd-dry-fork-5ec7-003"
+      },
+      "S-sd-dry-fork-7323-004": {
+        "a": "N-sd-dry-fork-5ec7-003",
+        "b": "N-sd-dry-fork-bfe5-004"
+      },
+      "S-sd-dry-fork-7f5e-005": {
+        "a": "N-sd-dry-fork-bfe5-004",
+        "b": "N-sd-dry-fork-e9dd-005"
+      },
+      "S-sd-dry-fork-a5d2-006": {
+        "a": "N-sd-dry-fork-e9dd-005",
+        "b": "N-sd-dry-fork-4731-006"
+      },
+      "S-sd-dry-fork-4852-007": {
+        "a": "N-sd-dry-fork-4731-006",
+        "b": "N-sd-dry-fork-2992-007"
+      },
+      "S-sd-dry-fork-29ce-008": {
+        "a": "N-sd-dry-fork-2992-007",
+        "b": "N-sd-dry-fork-95fd-008"
+      },
+      "S-sd-dry-fork-d44d-009": {
+        "a": "N-sd-dry-fork-95fd-008",
+        "b": "N-sd-dry-fork-2289-009"
+      },
+      "S-sd-dry-fork-c2ec-010": {
+        "a": "N-sd-dry-fork-2289-009",
+        "b": "N-vu-25cb-012300"
+      },
+      "S-sd-gompers-ac30-000": {
+        "a": "N-vu-a6b8-028700",
+        "b": "N-sd-gompers-dd0a-000"
+      },
+      "S-sd-gompers-8b29-001": {
+        "a": "N-sd-gompers-dd0a-000",
+        "b": "N-sd-gompers-9b06-001"
+      },
+      "S-sd-gompers-9553-002": {
+        "a": "N-sd-gompers-9b06-001",
+        "b": "N-sd-gompers-ac68-002"
+      },
+      "S-sd-gompers-592b-003": {
+        "a": "N-sd-gompers-ac68-002",
+        "b": "N-sd-gompers-e0af-003"
+      },
+      "S-sd-gompers-19f6-004": {
+        "a": "N-sd-gompers-e0af-003",
+        "b": "N-sd-gompers-53df-004"
+      },
+      "S-sd-gompers-8356-005": {
+        "a": "N-sd-gompers-53df-004",
+        "b": "N-sd-gompers-56e5-005"
+      },
+      "S-sd-gompers-111d-006": {
+        "a": "N-sd-gompers-56e5-005",
+        "b": "N-sd-gompers-063b-006"
+      },
+      "S-sd-gompers-71ec-007": {
+        "a": "N-sd-gompers-063b-006",
+        "b": "N-sd-gompers-f547-007"
+      },
+      "S-sd-gompers-beb4-008": {
+        "a": "N-sd-gompers-f547-007",
+        "b": "N-sd-gompers-da40-008"
+      },
+      "S-sd-gompers-2494-009": {
+        "a": "N-sd-gompers-da40-008",
+        "b": "N-sd-gompers-4ab9-009"
+      },
+      "S-sd-gompers-ea87-010": {
+        "a": "N-sd-gompers-4ab9-009",
+        "b": "N-vu-9689-028950"
+      },
+      "S-sd-taylor-mountain-ae3a-000": {
+        "a": "N-vu-413a-047600",
+        "b": "N-sd-taylor-mountain-2b04-000"
+      },
+      "S-sd-taylor-mountain-9fd2-001": {
+        "a": "N-sd-taylor-mountain-2b04-000",
+        "b": "N-sd-taylor-mountain-3843-001"
+      },
+      "S-sd-taylor-mountain-0aff-002": {
+        "a": "N-sd-taylor-mountain-3843-001",
+        "b": "N-sd-taylor-mountain-57ec-002"
+      },
+      "S-sd-taylor-mountain-932a-003": {
+        "a": "N-sd-taylor-mountain-57ec-002",
+        "b": "N-sd-taylor-mountain-224f-003"
+      },
+      "S-sd-taylor-mountain-d4c5-004": {
+        "a": "N-sd-taylor-mountain-224f-003",
+        "b": "N-sd-taylor-mountain-27b3-004"
+      },
+      "S-sd-taylor-mountain-82fe-005": {
+        "a": "N-sd-taylor-mountain-27b3-004",
+        "b": "N-sd-taylor-mountain-3cf7-005"
+      },
+      "S-sd-taylor-mountain-f971-006": {
+        "a": "N-sd-taylor-mountain-3cf7-005",
+        "b": "N-sd-taylor-mountain-688c-006"
+      },
+      "S-sd-taylor-mountain-02f6-007": {
+        "a": "N-sd-taylor-mountain-688c-006",
+        "b": "N-sd-taylor-mountain-3083-007"
+      },
+      "S-sd-taylor-mountain-c3fb-008": {
+        "a": "N-sd-taylor-mountain-3083-007",
+        "b": "N-sd-taylor-mountain-cacc-008"
+      },
+      "S-sd-taylor-mountain-f735-009": {
+        "a": "N-sd-taylor-mountain-cacc-008",
+        "b": "N-sd-taylor-mountain-4426-009"
+      },
+      "S-sd-taylor-mountain-4070-010": {
+        "a": "N-sd-taylor-mountain-4426-009",
+        "b": "N-vu-a0ba-047850"
+      },
+      "S-sd-grasshopper-45ea-000": {
+        "a": "N-vu-1189-058306",
+        "b": "N-sd-grasshopper-0916-000"
+      },
+      "S-sd-grasshopper-2fe7-001": {
+        "a": "N-sd-grasshopper-0916-000",
+        "b": "N-sd-grasshopper-444f-001"
+      },
+      "S-sd-grasshopper-01db-002": {
+        "a": "N-sd-grasshopper-444f-001",
+        "b": "N-sd-grasshopper-359e-002"
+      },
+      "S-sd-grasshopper-ae52-003": {
+        "a": "N-sd-grasshopper-359e-002",
+        "b": "N-sd-grasshopper-2ee6-003"
+      },
+      "S-sd-grasshopper-9646-004": {
+        "a": "N-sd-grasshopper-2ee6-003",
+        "b": "N-sd-grasshopper-cffa-004"
+      },
+      "S-sd-grasshopper-75fc-005": {
+        "a": "N-sd-grasshopper-cffa-004",
+        "b": "N-sd-grasshopper-5772-005"
+      },
+      "S-sd-grasshopper-1cf3-006": {
+        "a": "N-sd-grasshopper-5772-005",
+        "b": "N-sd-grasshopper-f67d-006"
+      },
+      "S-sd-grasshopper-498c-007": {
+        "a": "N-sd-grasshopper-f67d-006",
+        "b": "N-sd-grasshopper-1ab1-007"
+      },
+      "S-sd-grasshopper-307d-008": {
+        "a": "N-sd-grasshopper-1ab1-007",
+        "b": "N-sd-grasshopper-4f9a-008"
+      },
+      "S-sd-grasshopper-3e0b-009": {
+        "a": "N-sd-grasshopper-4f9a-008",
+        "b": "N-sd-grasshopper-fa0b-009"
+      },
+      "S-sd-grasshopper-780f-010": {
+        "a": "N-sd-grasshopper-fa0b-009",
+        "b": "N-vu-c00f-058550"
       }
     },
     "turntables": {
