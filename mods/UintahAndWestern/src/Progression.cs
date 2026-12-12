@@ -10,6 +10,7 @@ using HarmonyLib;
 using Helpers;
 using KeyValue.Runtime;
 using Model;
+using Model.Database;
 using Track;
 using Track.Data;
 using Track.Serialization;
@@ -330,6 +331,14 @@ namespace UintahAndWestern
                 setup.initialMoney = 38640; // what the old management left in the bank
                 setup.spawnPoint = spawn;
                 setup.showTutorial = false;
+                _fallback = null;
+                int credit = 0;
+                var missing = new List<string>();
+                SetupDescriptor.CarPlacement Placement(Transform p, string location, string[] cars, string[] track, float length)
+                {
+                    string[] have = InstalledCars(cars, ref credit, missing);
+                    return have.Length == 0 ? null : UwProgression.Placement(p, location, have, track, length);
+                }
                 setup.placements = new[]
                 {
                     // Myton ready track (103 m between switches; the turntable is off the far end): the two engines
@@ -348,9 +357,62 @@ namespace UintahAndWestern
                     // a switch): the Gn-16 near the bumper, tender toward it, facing out.
                     Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
                 }.Where(p => p != null).ToArray();
+                if (missing.Count > 0)
+                {
+                    setup.initialMoney += credit;
+                    _fallback = $"U&W: {missing.Count} car(s) of the starting fleet aren't installed (Narrow Gauge Kitbash is recommended), " +
+                        $"so their price, ${credit:N0}, is added to the opening balance. Buy 3 ft equipment in the Company window; " +
+                        "it is delivered to the Wellington General Transfer Dock.";
+                    Loader.Log($"Setup: not installed, paid out ${credit}: {string.Join(", ", missing)}");
+                }
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
             catch (Exception ex) { Loader.LogError($"Adding the setup failed: {ex}"); }
+        }
+
+        // Stock-engine fallback (beta punchlist): the fleet is Kitbash, which is recommended, not required. A car that
+        // isn't installed would make the game throw ("No car for identifier") and drop the rest of the fleet. So we
+        // leave it out and pay its price into the opening balance, at the price of the base-game car it was narrowed
+        // from (engines with their tenders), so the player can buy whatever 3 ft equipment they have.
+        private static readonly Dictionary<string, string[]> StockSource = new Dictionary<string, string[]>
+        {
+            [Gn16[0]] = new[] { "rr/ls-262-g16", "rr/lt-262-g16" },
+            [Gn24[0]] = new[] { "rr/ls-260-g24", "rr/lt-260-g24" },
+            [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
+            [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" },
+            [Gondola] = new[] { "rr/gb-gondola3" },
+        };
+        private const int UnknownCarCredit = 5000; // a car with no stock source on record
+
+        private static string _fallback; // the console message for a fleet paid out, shown once the setup has run
+
+        private static string[] InstalledCars(string[] cars, ref int credit, List<string> missing)
+        {
+            var library = TrainController.Shared.ContentLibrary;
+            var have = new List<string>();
+            foreach (string id in cars)
+            {
+                if (library.CarDefinitionInfoForIdentifier(id) != null) { have.Add(id); continue; }
+                missing.Add(id);
+                int price = 0;
+                bool priced = false;
+                if (StockSource.TryGetValue(id, out string[] stock))
+                    foreach (string s in stock)
+                    {
+                        var info = library.CarDefinitionInfoForIdentifier(s);
+                        if (info == null) continue;
+                        price += info.Definition.BasePrice;
+                        priced = true;
+                    }
+                credit += priced ? price : UnknownCarCredit;
+            }
+            return have.ToArray();
+        }
+
+        internal static void ReportFallback()
+        {
+            if (_fallback == null) return;
+            global::Console.Log(_fallback); // kept: the setup object (and its money) lives on for a second new game
         }
 
         // Where a cut's far end may land (segment ids): the whole track for stubs, one segment to pin a span.
@@ -497,7 +559,12 @@ namespace UintahAndWestern
     {
         private static void Postfix(SetupDescriptor setupDescriptor)
         {
-            try { if (setupDescriptor != null && setupDescriptor.identifier == UwProgression.SetupId) UwProgression.WearFleet(); }
+            try
+            {
+                if (setupDescriptor == null || setupDescriptor.identifier != UwProgression.SetupId) return;
+                UwProgression.WearFleet();
+                UwProgression.ReportFallback();
+            }
             catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }
         }
     }
