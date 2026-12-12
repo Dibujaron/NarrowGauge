@@ -13,6 +13,8 @@ using Model;
 using Track;
 using Track.Data;
 using Track.Serialization;
+using UI.Builder;
+using UI.CompanyWindow;
 using UnityEngine;
 
 namespace UintahAndWestern
@@ -422,6 +424,33 @@ namespace UintahAndWestern
     internal static class ProgressionEnablePatch
     {
         private static void Prefix(ProgressionManager __instance) => UwProgression.EnsureProgression(__instance);
+    }
+
+    /// <summary>
+    /// The milestones panel has no categories: it lists milestones as a tree, each under its prerequisite
+    /// (GoalsPanelBuilder.BuildOutlineItems). Our 21 siding milestones go under one collapsible header so they don't
+    /// bury the rest (author, 2026-12-12). The header has no milestone behind it: selected, the panel shows its
+    /// "Select a milestone" placeholder.
+    /// </summary>
+    [HarmonyPatch(typeof(GoalsPanelBuilder), "BuildOutlineItems")]
+    internal static class GoalsOutlinePatch
+    {
+        internal const string HeaderId = "uw-hdr-mainline";
+
+        private static void Postfix(ref List<UIOutlineItem> __result)
+        {
+            try
+            {
+                if (!Desert.Active || __result == null) return;
+                var sidings = __result.Where(i => i.Identifier != null && i.Identifier.StartsWith("uw-sd-")).ToList();
+                if (sidings.Count == 0) return;
+                int at = __result.IndexOf(sidings[0]);
+                var header = new UIOutlineItem(HeaderId, $"Mainline Improvements ({sidings.Count(i => !(i.Value is Milestone m) || !m.IsCompleted)})");
+                foreach (var item in sidings) { __result.Remove(item); header.AddChild(item); }
+                __result.Insert(Math.Min(at, __result.Count), header);
+            }
+            catch (Exception ex) { Loader.LogError($"Grouping the milestones failed: {ex}"); }
+        }
     }
 
     [HarmonyPatch(typeof(StateManager), nameof(StateManager.ApplyNewGameSetup))]
