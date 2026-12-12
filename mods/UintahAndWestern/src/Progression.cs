@@ -147,7 +147,9 @@ namespace UintahAndWestern
 
         // ---- New-game setup ----
 
-        // Starting fleet (lore/progression.md, "Starting fleet"): Kitbash engines, 3 ft ids.
+        // Starting fleet (lore/progression.md, "Starting fleet"): Kitbash engines, 3 ft ids. Each placement
+        // lists the engine only; the game adds its tender (listing the tender too gave every engine two).
+        // The tender ids are kept for the wear table.
         private static readonly string[] Gn16 = { "dibujaron/ls-262-gn16", "dibujaron/lt-262-gn16" };
         private static readonly string[] Gn24 = { "dibujaron/ls-260-gn24", "dibujaron/lt-260-gn24" };
         private static readonly string[] An17 = { "dibujaron/ls-440-an17", "dibujaron/lt-460-an17" };
@@ -203,11 +205,11 @@ namespace UintahAndWestern
                 setup.placements = new[]
                 {
                     // Myton, Yard 4 (306 m between switches): both Gn-24s and both An-17s.
-                    Placement(go.transform, "S-yd-my-9e0c-0243|a|21", Gn24.Concat(Gn24).Concat(An17).Concat(An17).ToArray()),
+                    Placement(go.transform, "S-yd-my-9e0c-0243|a|21", new[] { Gn24[0], Gn24[0], An17[0], An17[0] }),
                     // Myton, Yard 3 (304 m between switches): the work train.
                     Placement(go.transform, "S-yd-my-55e1-0236|a|22", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }),
                     // Wellington, engine service track: the Gn-16.
-                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", Gn16),
+                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", new[] { Gn16[0] }),
                 }.Where(p => p != null).ToArray();
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
@@ -221,11 +223,14 @@ namespace UintahAndWestern
                 Loader.LogError($"Setup: location {location} not found");
                 return null;
             }
+            // Inactive until the location is set: TrackMarker.OnEnable warns about a marker with no location.
             var go = new GameObject("Marker " + location);
+            go.SetActive(false);
             go.transform.SetParent(parent, false);
             var marker = go.AddComponent<TrackMarker>();
             marker.id = "uw-setup-" + location;
             marker.Location = loc;
+            go.SetActive(true);
             return new SetupDescriptor.CarPlacement
             {
                 carIdentifier = cars,
