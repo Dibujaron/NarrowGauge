@@ -25,19 +25,26 @@ namespace UintahAndWestern
     /// ewh-steam" and runs without them. The New Game menu always asks for those two ids, so we build objects
     /// under exactly those ids and the game takes them as they are.
     ///
-    /// First pass (2026-12-12): a test milestone (build the Wellington liquid-transfer track) and the starting
-    /// fleet at Myton and Wellington, worn but on the rails.
+    /// So far (2026-12-12): the branches as milestones, two stages each, and the starting fleet at Myton and
+    /// Wellington, worn but on the rails.
     /// </summary>
     internal static class UwProgression
     {
         internal const string ProgressionId = "ewh";   // NewGameMenu's only option, on every map
         internal const string SetupId = "ewh-steam";   // what NewGameMenu pairs with it
 
-        // Track groups. The graph in Map.json has none; we add them while it is deserialized.
-        private static readonly Dictionary<string, string[]> TrackGroups = new Dictionary<string, string[]>
+        // Track groups. The graph in Map.json has none; we add them while it is deserialized. Line track is
+        // picked by tag and station: mainline_to_map.py names segments S-<tag>-<hash>-<station m>, the station
+        // counted from the line's start (Myton for every branch), and keeps those ids across re-runs.
+        private static readonly (string group, string tag, int from, int to)[] LineGroups =
         {
-            // Wellington, liquid transfer: 3 ft stub, switch to bumper, 102 m.
-            ["uw-we-liquid"] = new[] { "S-yd-we-21a4-0339", "S-yd-we-068c-0340", "S-yd-we-b4c9-0341", "S-yd-we-1908-0342", "S-yd-we-3a1d-0343" },
+            // Tabiona Branch (S-rv), in two stages (lore/branches.md): to Theodore ~1906, on to Hanna later.
+            // Theodore's town tangent is centred near station 28,000; the split is the first node past it.
+            ("uw-tabiona-1", "rv", 0, 28439),
+            ("uw-tabiona-2", "rv", 28439, int.MaxValue),
+            // Mountain Home Branch: S-mh runs Lake Fork Jct - Mountain Home, S-mu on to Moon Lake.
+            ("uw-mtnhome-1", "mh", 0, int.MaxValue),
+            ("uw-mtnhome-2", "mu", 0, int.MaxValue),
         };
 
         private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
@@ -46,17 +53,30 @@ namespace UintahAndWestern
 
         internal static void AddTrackGroups(GraphDTO graph)
         {
-            foreach (var pair in TrackGroups)
+            var counts = LineGroups.ToDictionary(g => g.group, g => 0);
+            foreach (var g in LineGroups)
+                if (!graph.groups.ContainsKey(g.group))
+                    graph.groups[g.group] = new GraphDTO.GroupInfo { enabled = false, available = false };
+            foreach (var pair in graph.segments)
             {
-                if (!graph.groups.ContainsKey(pair.Key))
-                    graph.groups[pair.Key] = new GraphDTO.GroupInfo { enabled = false, available = false };
-                int found = 0;
-                foreach (string segmentId in pair.Value)
+                string id = pair.Key;
+                if (!id.StartsWith("S-")) continue;
+                int dash = id.IndexOf('-', 2);
+                if (dash < 0) continue;
+                string tag = id.Substring(2, dash - 2);
+                if (!int.TryParse(id.Substring(id.LastIndexOf('-') + 1), out int station)) continue;
+                foreach (var g in LineGroups)
                 {
-                    if (graph.segments.TryGetValue(segmentId, out TrackSegmentDTO segment)) { segment.groupId = pair.Key; found++; }
-                    else Loader.LogError($"Track group {pair.Key}: segment {segmentId} not in the map");
+                    if (g.tag != tag || station < g.from || station >= g.to) continue;
+                    pair.Value.groupId = g.group;
+                    counts[g.group]++;
+                    break;
                 }
-                Loader.Log($"Track group {pair.Key}: {found} segment(s)");
+            }
+            foreach (var c in counts)
+            {
+                if (c.Value == 0) Loader.LogError($"Track group {c.Key}: no segments in the map");
+                else Loader.Log($"Track group {c.Key}: {c.Value} segment(s)");
             }
         }
 
@@ -72,7 +92,10 @@ namespace UintahAndWestern
             {
                 _featureRoot = new GameObject("U&W Map Features").transform;
                 _featureRoot.SetParent(manager.transform, false);
-                Feature("uw-we-liquid-track", "Wellington liquid transfer track", new[] { "uw-we-liquid" });
+                Feature("uw-tabiona-1", "Tabiona Branch: Myton - Theodore", new[] { "uw-tabiona-1" });
+                Feature("uw-tabiona-2", "Tabiona Branch: Theodore - Hanna", new[] { "uw-tabiona-2" });
+                Feature("uw-mtnhome-1", "Mountain Home Branch: Lake Fork Jct - Mountain Home", new[] { "uw-mtnhome-1" });
+                Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Moon Lake", new[] { "uw-mtnhome-2" });
                 AccessTools.Field(typeof(MapFeatureManager), "_features").SetValue(manager, manager.GetComponentsInChildren<MapFeature>(true));
                 Loader.Log($"Map features added under {manager.name}");
             }
@@ -116,14 +139,35 @@ namespace UintahAndWestern
                 progression.mapFeatureManager = MapFeatureManager.Shared;
                 AccessTools.Field(typeof(Game.Progression.Progression), "enableFeaturesAtStart").SetValue(progression, Array.Empty<MapFeature>());
 
-                var liquid = TrackMilestone(go.transform, "uw-we-liquid", "Liquid Transfer Track",
-                    "Wellington: lay the 3 ft track at the liquid transfer dock, for tank cars of fuel oil, gasoline and kerosene off the Rio Grande. (Test milestone.)",
-                    5000, new[] { "uw-we-liquid" }, new[] { "uw-we-liquid-track" });
+                // The branches (lore/progression.md, "Starting state"): none at the start, each built in two
+                // stages, the second only after the first. Costs are placeholders until the playtest.
+                var tab1 = TrackMilestone(go.transform, "uw-tabiona-1", "Myton - Theodore",
+                    "Tabiona Branch, first stage: up the Duchesne River from Myton through Bridgeland to Theodore, 28 km. Farm produce, stock and the county seat.",
+                    25000, "uw-tabiona-1", null);
+                TrackMilestone(go.transform, "uw-tabiona-2", "Theodore - Hanna",
+                    "Tabiona Branch, second stage: on up the river past Utahn to Tabiona and Hanna, 47 km. Farm towns, and timber from the hills above Hanna.",
+                    35000, "uw-tabiona-2", tab1);
+                var mh1 = TrackMilestone(go.transform, "uw-mtnhome-1", "Lake Fork Jct - Mountain Home",
+                    "Mountain Home Branch, first stage: up the Lake Fork farmland past Upalco and Altamont to Mountain Home, 42 km. The homesteads want lumber.",
+                    30000, "uw-mtnhome-1", null);
+                TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Moon Lake",
+                    "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats to Moon Lake, 24 km. Log landings, and summer tourists.",
+                    25000, "uw-mtnhome-2", mh1);
 
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
-                Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s); features found: {liquid.enableFeaturesOnStart.Count}");
+                Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s)");
             }
             catch (Exception ex) { Loader.LogError($"Adding the progression failed: {ex}"); }
+        }
+
+        /// <summary>A milestone that builds one track group, shown by the map feature of the same id.</summary>
+        private static TrackConstructionMilestone TrackMilestone(Transform parent, string id, string title, string description, int cost,
+            string group, Milestone prerequisite)
+        {
+            var m = TrackMilestone(parent, id, title, description, cost, new[] { group }, new[] { group });
+            if (prerequisite != null) AccessTools.Field(typeof(Milestone), "prerequisites").SetValue(m, new List<Milestone> { prerequisite });
+            if (m.enableFeaturesOnStart.Count == 0) Loader.LogError($"Milestone {id}: feature {group} not found");
+            return m;
         }
 
         private static TrackConstructionMilestone TrackMilestone(Transform parent, string id, string title, string description, int cost,

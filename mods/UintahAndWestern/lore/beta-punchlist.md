@@ -19,7 +19,10 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 - [ ] **9. Progression.** ~~Find out how milestones work under MoW~~: done 2026-12-12, see [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) (`TrackConstructionMilestone`: MoW equipment builds the track segment by segment). What's left is building the real starting state.
   - [x] Can our C# plugin build a custom map's milestones (track groups, industries, scenery) at load time? **Yes** (tested 2026-12-12, `src/Progression.cs`): a track group added at graph load, a map feature that shows it, a `TrackConstructionMilestone` that turns it into a construction site when bought, and the new-game setup (spawn, money, fleet). Milestones need track reachable from an interchange: the placeholder Wellington interchange (General Transfer Dock) works, and equipment bought is delivered there at 3 ft. Not yet tried: industries and scenery (map objects) as milestone features.
-  - [ ] **Next:** the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones. Today the branches and sidings are plain track, open from the start: each needs a track group, a feature and a milestone in `src/Progression.cs`. Replace the test milestone (Wellington liquid-transfer track).
+  - [ ] **Next:** the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones.
+    - [ ] **Branches as milestones** (2026-12-12, built, not yet tested in game): four stages in `src/Progression.cs`, track picked by tag and station. Tabiona Branch: Myton – Theodore (`rv` up to station 28,439, just past Theodore's tangent), then Theodore – Hanna. Mountain Home Branch: Lake Fork Jct – Mountain Home (`mh`), then Mountain Home – Moon Lake (`mu`). Each second stage needs the first. Costs are placeholders ($25k–35k). The test milestone (Wellington liquid track) is gone. Check in game: the branches hidden at the start, a stage buildable from its Myton end, and how long MoW takes over 25–47 km (shorter stages if it drags).
+    - [ ] **Logging branches** (author, 2026-12-12): more milestones beyond Hanna and Mountain Home, the log spurs into the timber (item 3). The track doesn't exist yet.
+    - [ ] **Sidings**: the main line and the Vernal Subdivision have **no passing sidings at all** today (the only switches are in the two yards). Lay the four short doubling sidings for the start (foot of Soldier Creek, Soldier Creek summit, Dutch, Gate Canyon summit; ~120–150 m, crossover-ready for extension), then the milestone sidings as hidden track groups.
   - [ ] Try an industry and a map object (scenery) as milestone rewards.
   - [ ] Short milestone titles: the game has no categories, so put the place in the description (author, 2026-12-12).
   - [x] ~~If it can't: a beta with everything already built.~~ Not needed.
@@ -50,7 +53,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [ ] Nine Mile gravel pit (ballast), which also supplies the milestones.
   - [ ] **Gilsonite**: the station has no industry yet. Gilsonite in sacks, by boxcar.
   - [ ] Fort Duchesne (army post, agency), wool and hides, Roosevelt and Theodore: placed, and rates set.
-- [ ] **3. Timber spurs**: the Hanna and Mountain Home sawmills with their log loaders, beyond the Mountain Home and Tabiona branches. Elsewhere: the plateau tie camp is the candidate already in the lore.
+- [ ] **3. Timber spurs**: the Hanna and Mountain Home sawmills with their log loaders, beyond the Mountain Home and Tabiona branches. The logging branches into the timber are milestones of their own, after the branch stages that reach them (author, 2026-12-12). Elsewhere: the plateau tie camp is the candidate already in the lore.
 - [ ] **4. Soldier Creek coal mine**: where the seams cross the line, the side draw, a 1–3 km spur (switchback allowed), tipple and camp. A milestone, so it depends on item 9.
 
 ## Engine service and passengers
