@@ -205,8 +205,8 @@ namespace UintahAndWestern
                 setup.showTutorial = false;
                 setup.placements = new[]
                 {
-                    // Myton ready track (103 m): the two engines in good order, uncoupled, ~45 m apart.
-                    Placement(go.transform, "S-yd-my-b710-0363|a|5.0", new[] { Gn24[0] }, ReadyTrack, EngineLength),
+                    // Myton ready track (103 m): the two engines in good order, uncoupled. The first sits 4 m in from where it fouled the turntable lead.
+                    Placement(go.transform, "S-yd-my-b710-0363|a|9.0", new[] { Gn24[0] }, ReadyTrack, EngineLength),
                     Placement(go.transform, "S-yd-my-96e8-0365|a|10.7", new[] { An17[0] }, ReadyTrack, EngineLength),
                     // The worst-kept Gn-24 is in the back shop (66 m, stub); the other An-17 in roundhouse stall 1.
                     Placement(go.transform, "S-yd-my-afbe-0380|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
