@@ -128,14 +128,14 @@ class Scene:
         return p
 
     # streets ---------------------------------------------------------------------------------------------------
-    def street(self, key, name, pts, width, folder='Streets', ends=(0.0, 0.0), plaza=False, running=False):
+    def street(self, key, name, pts, width, folder='Streets', ends=(0.0, 0.0), plaza=False, running=False, mesh=False):
         """A dirt street along a polyline (x, z). ends: butt-cap falloff (m) at the first / last point, for dead ends.
         running: the track runs down the street (street running): wherever the street is near track its surface follows
         the rails' height (rail - 0.1 m) point by point, and the track-clearance check is waived for it."""
         P = np.array(pts, float)
         seg = np.hypot(*np.diff(P, axis=0).T); s = np.r_[0, np.cumsum(seg)]
         self.streets[key] = dict(key=key, name=name, P=P, s=s, width=width, folder=folder, ends=ends, plaza=plaza,
-                                 running=running)
+                                 running=running, mesh=mesh)
         return self.streets[key]
 
     def at(self, key, s):
@@ -199,27 +199,28 @@ class Scene:
             pitch = -math.degrees(math.atan(dy)) % 360
             pts[f'p{j:03d}'] = {'position': [round(p[0] - origin[0], 3), round(yy - origin[1], 3), round(p[1] - origin[2], 3)],
                                 'rotation': [round(pitch, 3), round(hd, 3), 0.0], 'width': w}
-        par = {'points': pts, 'yOffset': -0.05, 'renderMesh': False}
+        par = {'points': pts, 'yOffset': -0.05, 'renderMesh': bool(st.get('mesh'))}   # mesh: the game's own road surface
         if st['ends'][0]: par['capFalloffStart'] = st['ends'][0]
         if st['ends'][1]: par['capFalloffEnd'] = st['ends'][1]
         return {'kind': 'Builtin', 'builtinId': 'road', 'position': origin, 'rotation': [0.0, 0.0, 0.0],
                 'scale': [1.0, 1.0, 1.0], 'params': par}
 
     # props ------------------------------------------------------------------------------------------------------
-    def prop(self, ident, x, z, yaw, label='', folder='Town', clear=4.0, y=None, parts=None, pad=None, street_ok=None):
+    def prop(self, ident, x, z, yaw, label='', folder='Town', clear=4.0, y=None, parts=None, pad=None, street_ok=None, pitch=0.0):
         """A prop with its origin at (x, z), turned yaw. parts: extra (ident, dy) stacked at the same origin."""
         c = CATALOG[ident]; lo, hi = np.array(c['min']), np.array(c['max'])
         for pid, _ in (parts or []):
             lo = np.minimum(lo, CATALOG[pid]['min']); hi = np.maximum(hi, CATALOG[pid]['max'])
         corners = np.array([rot(a, b, yaw) for a, b in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))]) + [x, z]
         p = dict(id=ident, x=x, z=z, yaw=yaw % 360, label=label, folder=folder, clear=clear, poly=corners, lo=lo, hi=hi,
-                 y=y, parts=parts or [], pad=(not c['foundation']) if pad is None else pad, street_ok=street_ok)
+                 y=y, parts=parts or [], pad=(not c['foundation']) if pad is None else pad, street_ok=street_ok, pitch=pitch)
         self.props.append(p); return p
 
-    def facing(self, ident, C, n, inset=0.0, **kw):
-        """Place a prop so the middle of its front face is at C (x, z) and it faces direction n (unit, world)."""
+    def facing(self, ident, C, n, inset=0.0, turn=0.0, **kw):
+        """Place a prop so the middle of its front face is at C (x, z) and it faces direction n (unit, world),
+        turned a further `turn` degrees about that point (buildings a little off square)."""
         c = CATALOG[ident]; lo, hi = c['min'], c['max']; f = c['front']
-        yaw = brg(*n) - FRONT_BRG[f]
+        yaw = brg(*n) - FRONT_BRG[f] + turn
         if f == '+x': L = (hi[0], (lo[1] + hi[1]) / 2)
         elif f == '-x': L = (lo[0], (lo[1] + hi[1]) / 2)
         elif f == '+z': L = ((lo[0] + hi[0]) / 2, hi[1])
@@ -251,10 +252,11 @@ class Scene:
             n = -left if side == 'L' else left                     # toward the street
             sb = it.get('setback', setback)
             C = p - n * sb
-            self.facing(ident, C, n, label=it.get('label', ''), folder=folder, parts=it.get('parts'))
-            for bid, lat, behind in it.get('back', []):            # outbuildings behind, facing the same way
+            self.facing(ident, C, n, label=it.get('label', ''), folder=folder, parts=it.get('parts'), turn=it.get('turn', 0.0))
+            for b_ in it.get('back', []):                          # outbuildings behind: (id, lateral, behind[, turn])
+                bid, lat, behind = b_[:3]; bt = b_[3] if len(b_) > 3 else 0.0
                 Cb = C + np.array([d[0], d[1]]) * lat * direction - n * (behind + self.depth(ident))
-                self.facing(bid, Cb, n, folder=folder)
+                self.facing(bid, Cb, n, folder=folder, turn=bt)
             s += direction * wdt
         return s
 
@@ -308,6 +310,30 @@ class Scene:
                 if np.hypot(*d1) >= 25 or turn > 3: keepi.append(i)
             keepi.append(len(q) - 1)
             self.trees(q[keepi], width, label)
+
+    def fill(self, box, ok, cell=4.0, biome=30, label='Yards', folder='Yards'):
+        """Land cover over every cell of box (x0, z0, x1, z1) where ok(x, z) holds, as few rectangles as it can:
+        runs along x per row, grown down while the next row has the same run. For green yards between the streets."""
+        x0, z0, x1, z1 = box; xs = np.arange(x0, x1, cell); zs = np.arange(z0, z1, cell)
+        G = np.array([[ok(x + cell / 2, z + cell / 2) for x in xs] for z in zs])
+        open_ = {}; rects = []
+        for i, row in enumerate(G):
+            runs = []
+            if row.any():
+                idx = np.flatnonzero(row); sp = np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1)
+                runs = [(r[0], r[-1]) for r in sp if len(r) >= 2]
+            nxt = {}
+            for r in runs:
+                if r in open_: nxt[r] = open_.pop(r)
+                else: nxt[r] = i
+            for r, i0 in open_.items(): rects.append((r, i0, i - 1))
+            open_ = nxt
+        for r, i0 in open_.items(): rects.append((r, i0, len(zs) - 1))
+        for (a, b), i0, i1 in rects:
+            xa, xb = xs[a], xs[b] + cell; za, zb = zs[i0], zs[i1] + cell
+            self.trees([((xa + xb) / 2, za), ((xa + xb) / 2, zb)], xb - xa, label, folder=folder, clear=0.0, biome=biome)
+            self.trees_[-1]['fill'] = True
+        return len(rects)
 
     # checks -----------------------------------------------------------------------------------------------------
     def check(self):
@@ -378,6 +404,7 @@ class Scene:
             if p['relief'] > 1.5: self.notes.append(f"{p['label'] or p['id']} at ({p['x']:.0f}, {p['z']:.0f}): ground varies {p['relief']:.1f} m under it")
         # tree bands: clear of track, streets and buildings
         for t in self.trees_:
+            if t.get('fill'): continue                               # fills are checked cell by cell when made
             E = edge_pts(t['poly'], 1.0)
             d, _ = self.track.dist(E)
             if d.min() < t['clear']:
@@ -404,7 +431,7 @@ class Scene:
             slug = (p['label'] or p['id'].split('/')[-1]).lower().replace(' ', '-').replace("'", '')[:32]
             key = f'{self.prefix}-{j:03d}-{slug}'
             pos = [round(p['x'], 3), round(p['y'], 3), round(p['z'], 3)]
-            objs[key] = {'kind': 'Prop', 'identifier': p['id'], 'position': pos, 'rotation': [0.0, round(p['yaw'], 3), 0.0],
+            objs[key] = {'kind': 'Prop', 'identifier': p['id'], 'position': pos, 'rotation': [round(p.get('pitch', 0.0) % 360, 4), round(p['yaw'], 3), 0.0],
                          'scale': [1.0, 1.0, 1.0], 'folder': folder(p['folder'])}
             for n_, (pid, dy) in enumerate(p['parts']):
                 objs[f'{key}-{n_}'] = {'kind': 'Prop', 'identifier': pid, 'position': [pos[0], round(p['y'] + dy, 3), pos[2]],
@@ -419,7 +446,7 @@ class Scene:
         for j, t in enumerate(self.trees_):
             m = (t['a'] + t['b']) / 2
             objs[f'{self.prefix}-tr-{j:03d}'] = {'kind': 'RectangleMask', 'sizeX': round(t['width'], 2), 'sizeZ': round(t['L'], 2),
-                                                'order': 2 if t['biome'] == 50 else 1, 'radius': 0.5, 'falloff': 1.0, 'flattenHeightmap': False,
+                                                'order': 0 if t.get('fill') else 2 if t['biome'] == 50 else 1, 'radius': 0.5, 'falloff': 1.0, 'flattenHeightmap': False,
                                                 'biomeClass': t['biome'],
                                                 'position': [round(m[0], 3), round(self.ground.h(*m), 3), round(m[1], 3)],
                                                 'rotation': [0.0, round(t['yaw'], 3), 0.0], 'scale': [1.0, 1.0, 1.0],

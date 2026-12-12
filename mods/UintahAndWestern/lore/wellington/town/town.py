@@ -93,6 +93,8 @@ a_, b_ = wye_pts[k_ - 1], wye_pts[k_]; fa, fb = a_[1] - zM(a_[0]), b_[1] - zM(b_
 wye_pts = np.vstack([wye_pts[:k_], a_ + (b_ - a_) * fa / (fa - fb)])
 S.street('wye', 'Wye Street', wye_pts, 10.0, running=True)
 # Front Street: west from the depot square along the north side of the tracks
+# Dirt, not the game's road mesh: tried 2026-12-11, it is asphalt and clips the ground. Land cover can't set streets
+# apart either (Dirt, Bare and Built all draw the same base ground slot; a desert.json tint on one slot moved nothing).
 S.street('front', 'Front Street', [P(651, -67.5), P(505, -67.5)], 10.0, ends=(0.0, 2.0))
 for key, nm, x, z1 in (('100e', '100 East', X100E, Z300N), ('200e', '200 East', X200E, Z300N),
                        ):
@@ -114,8 +116,11 @@ S_DEP = 636.1                                                 # middle of the de
 def rail_y(s, off): return float(S.track.dist([P(s, off)])[1][0][1])
 def island_y(s): return (rail_y(s, -37.0) + rail_y(s, -18.0)) / 2 - 0.1     # deck (0.3 up) about 0.2 m over the rails
 for j, s in enumerate(np.arange(578.5, 668.6, 20.0)):
+    # tilted to the grade (Unity +x rotation tips local +z, here toward higher s, down), so the segments join without
+    # the 16 cm steps they had when each was level (author, 2026-12-11); the depot itself stays level
+    pitch = -math.degrees(math.atan((island_y(s + 10) - island_y(s - 10)) / 20.0))
     p = S.prop('dibujaron/ws-platform-island-20', *P(s, -27.5), BRG, label=f'Island platform {j + 1}', folder='Depot',
-               clear=1.2, y=island_y(s), street_ok=True)
+               clear=1.2, y=island_y(s), street_ok=True, pitch=pitch)
     p['group'] = 'depot'
 p = S.prop('dibujaron/ws-depot-union', *P(S_DEP, -27.5), BRG + 180, label='Union depot', folder='Depot', clear=2.5,
            y=island_y(S_DEP)); p['group'] = 'depot'
@@ -234,13 +239,15 @@ def house(lot=31.0):
     h = rng.choice(HOUSES); w = Scene.frontage(h)
     back = []
     r = rng.random()
-    if r < 0.16: back = [('rr/barn', rng.uniform(-6, 6), rng.uniform(8, 14))]              # the red barn, now one of several
-    elif r < 0.36: back = [(N_.replace('nick-building-pack', 'rex-house-pack4') + 'rex-am-barn', rng.uniform(-6, 6), rng.uniform(7, 12))]
-    elif r < 0.46: back = [(N_ + 'wp-y-carcross-maintenance-shed', rng.uniform(-6, 6), rng.uniform(6, 10))]
-    elif r < 0.64: back = [('rr/utility-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
-    elif r < 0.8: back = [(N_ + 'wp-y-carcross-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
+    # off square (author, 2026-12-11: "feels like SimCity 2000"): houses a few degrees, outbuildings more
+    def tb(): return rng.uniform(-14, 14)
+    if r < 0.16: back = [('rr/barn', rng.uniform(-6, 6), rng.uniform(8, 14), tb())]              # the red barn, one of several
+    elif r < 0.36: back = [(N_.replace('nick-building-pack', 'rex-house-pack4') + 'rex-am-barn', rng.uniform(-6, 6), rng.uniform(7, 12), tb())]
+    elif r < 0.46: back = [(N_ + 'wp-y-carcross-maintenance-shed', rng.uniform(-6, 6), rng.uniform(6, 10), tb())]
+    elif r < 0.64: back = [('rr/utility-shed', rng.uniform(-8, 8), rng.uniform(4, 8), tb())]
+    elif r < 0.8: back = [(N_ + 'wp-y-carcross-shed', rng.uniform(-8, 8), rng.uniform(4, 8), tb())]
     pad = (lot - w) / 2
-    return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back}, pad]
+    return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back, 'turn': rng.uniform(-4.5, 4.5)}, pad]
 def lots(key, side, x0, x1, n, along='x', direction=1):
     """n house lots between x0 and x1 (or z0, z1) on one side of a street."""
     lot = abs(x1 - x0) / n
@@ -279,6 +286,34 @@ s200 = S.s_of('200n', x=X200E + 50)
 S.row('200n', 'L', s200 - 15, [{'id': 'rr/school-01', 'label': 'Wellington school', 'setback': 18.0}], 0.0)
 S.row('200n', 'R', S.s_of('200n', x=X200E + 8), [{'id': N_ + 'wp-y-carcross-church-1', 'label': "St. Anthony's mission", 'setback': 12.0}], 0.0)
 
+# ---- green yards: irrigated lots and pasture between the streets, so the tan dirt streets show against them --------
+# (author, 2026-12-11). Dirt streets and bare desert draw the same ground slot; land cover Grass on the house blocks sets
+# them apart. Not on the business frontage, the railroad district by the depot, south of Main, or inside the wye.
+_SP = []
+for k_, st_ in S.streets.items():
+    for v_ in np.arange(0, st_['s'][-1], 2.0): _SP.append((*S.at(k_, v_)[0], st_['width'] / 2))
+_SP = np.array(_SP); from scipy.spatial import cKDTree as _KD; _ST = _KD(_SP[:, :2])
+_CK = creek_x(Z100N)
+def yard(x, z):
+    xc = xC(z)
+    if z < zM(x) + 6: return False                                    # south of Main: railroad
+    if X200W - 150 > x or x > X400E + 45: return False
+    if x < xc:                                                         # west of the main: up to 200 North (the bench)
+        if z > Z200N - 4: return False
+        if x < X100W - 5 and z < Z100N - 5: return False               # depot square and Front Street
+        if X100W < x and z < Z100N - 5: return False                   # the wye and its west leg
+    elif x < _CK:
+        if z > Z300N + 45: return False
+    else:
+        if z > Z100N + 45: return False
+    if X200W - 10 < x < X300E + 10 and abs(z - zM(x)) < 32: return False   # Main Street's business frontage
+    d, i = _ST.query((x, z))
+    if d - _SP[i, 2] < 2.5: return False
+    if S.track.dist([(x, z)])[0][0] < 8: return False
+    if S.creek_gap([(x, z)])[0] < 1.5: return False
+    return True
+n_yards = S.fill((X200W - 150, -72460, X400E + 45, Z300N + 45), yard, cell=4.0, label='Yards')
+
 # ---- street trees: poplars along the ditches, as in a Mormon town ------------------------------------------------
 for key in ('100n', '100n-e', '200n', '300n', '100e', '200e', '300e', '400e', '400e-n', '100w', '200w', '100nw', 'main', 'wye'):
     L_ = S.streets[key]['s'][-1]
@@ -294,6 +329,7 @@ for k, st in S.streets.items():
     S._road_object(st)
     if st['crossings']: print(f"  {st['name']}: level crossings at " + ', '.join(f'{(a + b) / 2:.0f} m (rail {y:.2f})' for a, b, y in st['crossings']))
 for n in S.notes: print('  note:', n)
+print(f'yards: {n_yards} grass rectangles')
 print(f'wye park: {park_area:.0f} m2 inside the wye, {park_strips} lawn strips; {len(S.trees_)} tree and lawn bands')
 print(f'{len(probs)} problems' + ''.join('\n  ' + p for p in probs))
 
@@ -312,8 +348,8 @@ for k, st in S.streets.items():
     m = st['P'][len(st['P']) // 2 - 1:len(st['P']) // 2 + 1].mean(axis=0)
     ax.text(*m, st['name'], fontsize=6, color='#6b5530', ha='center', va='center', zorder=5)
 for t in S.trees_:
-    ax.add_patch(Polygon(t['poly'], closed=True, fc='#3a7d2c' if t['biome'] == 50 else '#b5d99c', ec='none',
-                         alpha=0.85 if t['biome'] == 50 else 0.6, zorder=1.5))
+    ax.add_patch(Polygon(t['poly'], closed=True, fc='#3a7d2c' if t['biome'] == 50 else '#cfe3b4' if t.get('fill') else '#b5d99c',
+                         ec='none', alpha=0.85 if t['biome'] == 50 else 0.6, zorder=0.5 if t.get('fill') else 1.5))
 tp = S.track.P; seg = S.track.sid
 for sid in np.unique(seg):
     q = tp[seg == sid]; ax.plot(q[:, 0], q[:, 2], '-', color='#333', lw=0.8, zorder=2)

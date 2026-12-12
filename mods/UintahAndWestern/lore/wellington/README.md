@@ -147,7 +147,9 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 - Residential balance: more lots on West 100 North, 300 North and 200 North's north side. Totals: 17 streets, 236 props (plus 51 stacked parts), 120 pads, 396 tree and lawn bands.
 - **The creek at the east end** (creek-006, 2026-12-11): it comes down the line of 300 East and turns east north of Main. `scenery.py` now checks streets and props against the creeks' beds. **300 East follows its west bank** (14 m off the creek's centreline) instead of the grid; 200 and 300 North end at it; **100 North and 400 East cross on timber bridges** (RTM `rex-bridge-pack/bridge-1`, 14 m; decks about 1.4 m over the water, street ends held at deck height). [`town/town-east.jpg`](town/town-east.jpg) is the close-up.
 - **Barns**: the red `rr/barn` was everywhere; outbuildings now mix it with RTM's `rex-am-barn`, the WP&Y Carcross sheds and the utility shed.
-- **Street colour** (test): dirt streets were the same colour as the desert (Dirt, Bare and Built all draw the base ground slot). `desert.json` warms slot 5 as a test; see its `_tint5_test` note.
+- **Street colour**: dirt streets are the same colour as bare desert, because Dirt, Bare and Built all draw the base ground slot. A tint on one slot (`desert.json`) moved nothing, and the road mesh (`renderMesh`) is asphalt and clips. Instead the town is **greened**: land cover Grass on the house blocks (irrigated lots and pasture; `scenery.py`'s `fill`, 77 rectangles), so the tan streets show against them. Not on Main's business frontage, the railroad district, south of Main, the wye or the creek banks.
+- **Off square**: houses turned up to ±4.5° and outbuildings up to ±14° from their street (author: "feels like SimCity 2000"); the butted brick rows stay square.
+- **Platform**: the five island-platform segments are tilted to the track's 0.8% grade, so they no longer step 16 cm each; the depot stays level.
 - Still open: the enginehouse (track 2 spacing), fences, docks, Ewing's works.
 
 ## Steps
