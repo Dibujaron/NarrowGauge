@@ -587,6 +587,12 @@ def hood_details(m):
                 m.box("body", x0, x1, a0, a1, b0, b1)
             xa, xb = sorted((s * HW_LONG, s * (HW_LONG + 0.03)))
             m.box("handrail", xa, xb, yb - 0.10, yb - 0.06, 2.56, 2.66)          # door latch
+    # a short round cap with a rim on top of the short hood, on the centre line
+    # near its front (110, frontpoint_1)
+    yc, zc = Y_SHORT_F - 0.38, Z_SHORT + SHORT_CROWN - 0.03
+    m.cyl("body", (0.0, yc, zc + 0.08), "z", 0.16, 0.16, seg=24)
+    m.cyl("body", (0.0, yc, zc + 0.165), "z", 0.18, 0.03, seg=24)
+    m.cyl("interior", (0.0, yc, zc + 0.181), "z", 0.15, 0.004, seg=24)
     # rear face
     yr = Y_HOOD_R
     m.box("body", 0.20, 0.70, yr - 0.06, yr + 0.01, 3.20, 3.44)                    # number board (fromback.jpeg: right)
@@ -839,8 +845,10 @@ def topside_wp(m):
     # a straight wall on its outer side (104 sees it as a box), curving over and
     # down to the roof toward the stack (110, model photo)
     exhaust_stack(m, STACK_TOP, 0.14, 0.19)
-    xo, xi, zt = -0.78, -0.08, Z_HOOD + 0.30
-    ln = 0.75                            # short fore and aft (the user, from the in-game look)
+    # short fore and aft and tall at its outer wall, the outlet (107 broadside, 1981); 110 sees
+    # it from ahead, where the curve across the roof makes it look wide and low
+    xo, xi, zt = -0.78, -0.08, Z_HOOD + 0.48
+    ln = 0.45
     z_o = hood_top(xo) - 0.01
     prof = [(xo, z_o - 0.06), (xo, zt)]
     for k in range(1, 17):
@@ -850,7 +858,7 @@ def topside_wp(m):
     prof.append((xi, hood_top(xi) - 0.06))
     # clockwise in (x, z): with u = X, v = Z the end faces come out facing +-y
     m.prism("topside", prof, (0, STACK_Y, 0), X, Z, Y, ln / 2, ln / 2)
-    S.framed_grille(m, "x", -1, xo, STACK_Y - ln / 2 + 0.10, STACK_Y + ln / 2 - 0.10, z_o + 0.04, zt - 0.05,
+    S.framed_grille(m, "x", -1, xo, STACK_Y - ln / 2 + 0.06, STACK_Y + ln / 2 - 0.06, z_o + 0.04, zt - 0.05,
                     "h", 0.04, frame=0.025)
 
 
