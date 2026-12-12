@@ -17,11 +17,14 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 ## Progression and starting state
 
-- [ ] **9. Progression.** Find out how milestones work under **MoW**. There, construction is done by MoW vehicles working along the track step by step, not all at once when deliveries to a site are complete (author, 2026-12-12). [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) may describe the older, all-at-once model: re-check it against the game.
+- [ ] **9. Progression.** ~~Find out how milestones work under MoW~~: done 2026-12-12, see [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) (`TrackConstructionMilestone`: MoW equipment builds the track segment by segment). What's left is building the real starting state.
   - [x] Can our C# plugin build a custom map's milestones (track groups, industries, scenery) at load time? **Yes** (tested 2026-12-12, `src/Progression.cs`): a track group added at graph load, a map feature that shows it, a `TrackConstructionMilestone` that turns it into a construction site when bought, and the new-game setup (spawn, money, fleet). Milestones need track reachable from an interchange: the placeholder Wellington interchange (General Transfer Dock) works, and equipment bought is delivered there at 3 ft. Not yet tried: industries and scenery (map objects) as milestone features.
-  - [ ] If it can: the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones.
+  - [ ] **Next:** the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones. Today the branches and sidings are plain track, open from the start: each needs a track group, a feature and a milestone in `src/Progression.cs`. Replace the test milestone (Wellington liquid-transfer track).
+  - [ ] Try an industry and a map object (scenery) as milestone rewards.
+  - [ ] Short milestone titles: the game has no categories, so put the place in the description (author, 2026-12-12).
   - [x] ~~If it can't: a beta with everything already built.~~ Not needed.
-  - [ ] **Starting fleet**: chosen (author, 2026-12-12): 1 Gn-16, 2 Gn-24, 2 An-17, worn but on the rails ([`progression.md`](progression.md#starting-fleet-author-2026-12-12)). Still to choose: the cars and the opening money. A custom map gets spawn from Map.json `spawns` (Myton has priority); money and equipment need our own setup object.
+  - [x] **Starting fleet** (author, 2026-12-12; [`progression.md`](progression.md#starting-fleet-author-2026-12-12)): 1 Gn-16, 2 Gn-24, 2 An-17, each worn to its own degree, plus the short work coach and four gondolas. Placed at the Myton engine terminal (ready track facing the yard, roundhouse stall, back shop, MoW track 2) and the Wellington enginehouse track; handbrakes on; spawn at the Myton depot; $38,640. Tested in game.
+  - [ ] **Stock-engine fallback** for players without Kitbash: the setup names Kitbash ids, which don't exist without it.
 - [ ] **10. Bonus: Gate Canyon 4% as the starting route.** Two separate milestones, both up to the player, who may keep both lines:
   - [ ] **Build the 3%.** Its cuts and fills appear only when it is built.
   - [ ] **Remove the 4%.** Done in steps, MoW-style, as vehicles work along the line. **Each step may start only when no vehicles are on the line.** Each stretch taken up gives **free materials**: ties, rail, ballast. The 4% grading runs nearly straight down the valley and can probably stay as an old grade, with no terrain swap.
@@ -34,6 +37,8 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 - [ ] **5. Copper smelter at Wellington**: the copper-ore sink, with the ore trestle in the draw. Model candidate: RTM's Copper Concentrate Mill.
 - [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
 - [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
+  - [x] Placeholder: `uw-wellington-interchange`, a plain game Interchange on the general transfer dock's 3 ft stub ("General Transfer Dock", ~110 m). Milestones open next to it, and bought equipment arrives there at 3 ft (tested 2026-12-12).
+  - [ ] The real docks: transfer loaders and unloaders, liquid, coal, livestock.
 - [ ] **Myton engine terminal room** (author, 2026-12-12): with five engines at the start, perhaps one or two more roundhouse stalls, or a track beside the roundhouse. Yard track is the terrain session's.
 - [ ] Rates for the Wellington docks ([`progression.md`](progression.md#open)).
 
