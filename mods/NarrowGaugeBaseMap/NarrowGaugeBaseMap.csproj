@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="Paths.user" Condition="Exists('Paths.user')" />
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>NarrowGaugeBaseMap</AssemblyName>
+    <RootNamespace>NarrowGaugeBaseMap</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
+    <RrManagedDir>$(RrInstallDir)\Railroader_Data\Managed</RrManagedDir>
+    <ModOutputDir Condition="'$(ModOutputDir)' == ''">$(MSBuildThisFileDirectory)build\NarrowGaugeBaseMap</ModOutputDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Compile against an old Harmony 2.x: every Harmony mod ships its own 0Harmony and the first one loaded is
+         what every mod gets, so our reference must accept any 2.x from this version up. -->
+    <PackageReference Include="Lib.Harmony" Version="2.0.4" PrivateAssets="all" ExcludeAssets="runtime" />
+    <!-- The game itself has no Harmony, so we ship one beside our DLL: 2.4.3, the version other mods ship. -->
+    <PackageDownload Include="Lib.Harmony" Version="[2.4.3]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Core"><HintPath>$(RrManagedDir)\Core.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(RrManagedDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(RrManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <!-- The base mod's public API (TrackGauge). Build mods/NarrowGauge first; it ships its own copy. -->
+    <Reference Include="NarrowGauge"><HintPath>$(MSBuildThisFileDirectory)..\NarrowGauge\bin\Release\NarrowGauge.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <!-- The mod folder: the map data and definitions beside the DLL. -->
+  <ItemGroup>
+    <MapData Include="$(MSBuildThisFileDirectory)Data\*.json" />
+  </ItemGroup>
+
+  <Target Name="AssembleMod" AfterTargets="Build">
+    <MakeDir Directories="$(ModOutputDir)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)Info.json;$(MSBuildThisFileDirectory)Definitions.json" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="@(MapData)" DestinationFolder="$(ModOutputDir)\Data" />
+    <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\lib\net48\0Harmony.dll" DestinationFolder="$(ModOutputDir)" />
+    <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\LICENSE" DestinationFiles="$(ModOutputDir)\0Harmony.LICENSE.txt" />
+  </Target>
+
+</Project>
