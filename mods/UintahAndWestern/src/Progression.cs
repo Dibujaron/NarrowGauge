@@ -140,19 +140,20 @@ namespace UintahAndWestern
                 AccessTools.Field(typeof(Game.Progression.Progression), "enableFeaturesAtStart").SetValue(progression, Array.Empty<MapFeature>());
 
                 // The branches (lore/progression.md, "Starting state"): none at the start, each built in two
-                // stages, the second only after the first. Costs are placeholders until the playtest.
+                // stages, the second only after the first. Priced like the base game (a flat $750-1,500 for 4-13 miles of
+                // line): the real cost is the ties, rail and ballast the MoW crews use.
                 var tab1 = TrackMilestone(go.transform, "uw-tabiona-1", "Myton - Theodore",
                     "Tabiona Branch, first stage: up the Duchesne River from Myton through Bridgeland to Theodore, 28 km. Farm produce, stock and the county seat.",
-                    25000, "uw-tabiona-1", null);
+                    1000, "uw-tabiona-1", null);
                 TrackMilestone(go.transform, "uw-tabiona-2", "Theodore - Hanna",
                     "Tabiona Branch, second stage: on up the river past Utahn to Tabiona and Hanna, 47 km. Farm towns, and timber from the hills above Hanna.",
-                    35000, "uw-tabiona-2", tab1);
+                    1500, "uw-tabiona-2", tab1);
                 var mh1 = TrackMilestone(go.transform, "uw-mtnhome-1", "Lake Fork Jct - Mountain Home",
                     "Mountain Home Branch, first stage: up the Lake Fork farmland past Upalco and Altamont to Mountain Home, 42 km. The homesteads want lumber.",
-                    30000, "uw-mtnhome-1", null);
+                    1000, "uw-mtnhome-1", null);
                 TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Moon Lake",
                     "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats to Moon Lake, 24 km. Log landings, and summer tourists.",
-                    25000, "uw-mtnhome-2", mh1);
+                    1500, "uw-mtnhome-2", mh1);
 
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
                 Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s)");

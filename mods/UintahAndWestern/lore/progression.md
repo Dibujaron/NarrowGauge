@@ -19,6 +19,19 @@ From the decompiled game (`Railroader.dll`, MoW experimental branch):
   - `TrackConstructionMilestone`: the player pays, its `constructTrackGroups` are set to *unconstructed*, and MoW equipment builds them segment by segment (`TrackConditionController`). The milestone tracks metres built and completes when every segment is `Complete`. Its panel lists "materials still needed". **This is the one for our sidings and branches.**
   - `TrackActivationMilestone`: instant. Pay, and existing track groups become available.
   - `DeliveryMilestone`: the old model, with deliveries to a site.
+  - **Base-game prices** (read from the scene, `level5`, 2026-12-12). Cheap: the real cost is the materials the MoW crews use.
+
+    | Kind | Examples | Cost |
+    |---|---|---|
+    | Spur extension, wye, water column, storage tracks | Connelly Creek extensions (1–1.1 mi), Alarka Jct wye, Dillsboro storage tracks | $250 |
+    | Diesel fuelling stand | East Whittier, Andrews | $350 |
+    | Small yard, logging extension, wye and interchange | Dillsboro yard, Walker extension (1.2 mi), McClain | $500 |
+    | Branch, line section | Alarka Branch, Almond – Wesser (3.9 mi), Wesser – Nantahala (6.6 mi), Rock Products | $750 |
+    | Long line section | Nantahala – Andrews (12.7 mi, over the 4.6% grade) | $1,000 |
+    | Main-line extension with a big bridge | Bryson – Alarka Jct (7 mi), Alarka Jct – Almond (6.7 mi, over Fontana Lake) | $1,500 |
+    | Engine service, signals | McClain engine shed $2,500; signal sections $2,500–4,500; Dillsboro engine service, CTC | up to $10,000 |
+
+    U&W follows this: branch stages $1,000–1,500 (author, 2026-12-12).
   - Every milestone may also enable `MapFeature`s on start or completion, and disable them on completion. A feature can enable track groups, **`mapObjectsEnableOnUnlock` (Map.json object keys, so our scenery)**, areas, industries and industry components.
 - **How they're found.** Everything is a plain MonoBehaviour. `ProgressionManager` collects `Progression` children; `Progression.Configure` collects `Milestone` children; `MapFeatureManager.Awake` collects `MapFeature` children. `SetupDescriptor` (money, spawn point, car placements with load and style, track class per group, initial track wear, initial industry storage) is found by `FindObjectsByType` and matched on its id. So a plugin can add these objects at load time, **before** those `Awake`/`Configure` calls run.
 - **Custom maps get no choice.** `NewGameMenu.GetMapOptions` is hardcoded: every map offers only "East Whittier Start", progression `ewh`, setup `ewh-steam`.
