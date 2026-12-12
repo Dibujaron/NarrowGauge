@@ -62,6 +62,10 @@ for key, nm, x, z0, z1 in (('300w', '300 West', X300W, MS(MS_t(X300W))[1], Z300N
                            ('200e', '200 East', X200E, Z100S + 1, Z100N - 1.5), ('300e', '300 East', X300E, Z100S + 1, Z100N - 1.5),
                            ('400e', '400 East', X400E, ZM - 1.5, Z100N - 1.5)):
     S.street(key, nm, [(x, z0), (x, z1)], 8.0, ends=(2.0, 2.0) if key in ('300w', '200w', '100w', 'center') else (0.0, 0.0))
+# ---- Shop Road: 100 West carries on south past Mill Street, swings southwest past the end of the MoW tracks, and runs
+# down the west side of the shops and the engine terminal (the westmost shop track is at x -346 to -363), 30 m clear
+X_SHOPRD = -392.0
+S.street('shoprd', 'Shop Road', [MS(MS_t(X100W)), (X100W, -360.0), (X_SHOPRD, -425.0), (X_SHOPRD, -745.0)], 8.0, ends=(0.0, 2.0))
 # ---- Front Street: the railroad street, from 100 South to Main, facing the depot across the station grounds --------
 sF0, sF1 = front_s(Z100S - 14), front_s(ZM)
 S.street('front', 'Front Street', [P(sF0, FRONT), P(sF1, FRONT)], 14.0, ends=(2.0, 0.0))
@@ -148,7 +152,8 @@ items = [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Company commissary
          {'id': N_ + 'wp-y-cowley-section-house', 'label': "Trainmen's bunkhouse", 'setback': 10.0}, 6.0]
 for j in range(4):
     items += [{'id': N_ + rng.choice(['cass-company-house', 'cass-company-house-green-trim', 'cass-company-house-red-trim']),
-               'setback': 11.0, 'back': [('rr/utility-shed', rng.uniform(-4, 4), 3.0)] if rng.random() < 0.5 else []}, 5.0]
+               'setback': 11.0, 'turn': rng.uniform(-3, 3),
+               'back': [('rr/utility-shed', rng.uniform(-4, 4), 3.0, rng.uniform(-14, 14))] if rng.random() < 0.5 else []}, 5.0]
 S.row('shoprow', 'R', 16.0, items, 9.0)
 
 # ---- across the tracks: East Main and East 100 South -------------------------------------------------------------
@@ -185,8 +190,9 @@ def house(lot=31.0):
     elif r < 0.46: back = [(N_ + 'wp-y-carcross-maintenance-shed', rng.uniform(-6, 6), rng.uniform(6, 10))]
     elif r < 0.64: back = [('rr/utility-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
     elif r < 0.8: back = [(N_ + 'wp-y-carcross-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
+    back = [b + (rng.uniform(-14, 14),) for b in back]                 # outbuildings well off square
     pad = max(0.5, (lot - w) / 2)
-    return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back}, pad]
+    return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back, 'turn': rng.uniform(-4.5, 4.5)}, pad]
 def lots(key, side, v0, v1, n, along='x', direction=1):
     lot = abs(v1 - v0) / n
     s0 = S.s_of(key, x=v0) if along == 'x' else S.s_of(key, z=v0)
@@ -218,7 +224,7 @@ lots('100se', 'L', X200E + 5, X300E - 5, 4)
 # Mill Street's south side by Shop Row and 100 West: the drovers' and farmers' corner (hotel, saloon, store, grain buyer,
 # smithy); its north side has the mill office and scale, the stock buyer and a feed barn between the mill and the pens
 sM = lambda x: S.s_of('mill', x=x)
-S.row('mill', 'L', sM(X100W) - 10.0, [{'id': N_ + 'wp-y-carcross-hotel', 'label': "Drovers' Hotel"}, 1.0,
+S.row('mill', 'L', sM(X100W) - 17.0, [{'id': N_ + 'wp-y-carcross-hotel', 'label': "Drovers' Hotel"}, 1.0,
       FF('Stockmen\'s saloon', v=1), 0.4, {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Grain buyer'}, 2.0,
       {'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'South Side Mercantile'}, 3.0,
       {'id': N_ + 'blacksmith-shop-1', 'label': 'Smithy'}], SB, direction=-1)
@@ -230,6 +236,12 @@ mill_w = S.s_of('mill', x=-358.0)
 S.row('mill', 'R', mill_w, [{'id': N_ + 'wp-y-northern-airways-office', 'label': 'Stock buyer'}, 4.0,
       {'id': 'rtm.mow.rex-house-pack4/rex-am-barn', 'label': 'Feed barn', 'setback': SB + 3}], SB)
 lots('mill', 'L', X100W - 75, X300W + 5, 4); lots('mill', 'R', -470.0, X300W + 5, 3)
+# Shop Road's west side, by the shops: the master mechanic, the roundhouse foreman and a shop boarding house
+S.row('shoprd', 'R', S.s_of('shoprd', z=-470.0), [{'id': 'rr/farm-house-02', 'label': "Master mechanic's house", 'setback': 14.0,
+      'back': [('rtm.mow.rex-house-pack4/rex-am-barn', 0.0, 8.0)]}, 12.0,
+      {'id': N_ + 'cass-company-house-green-trim', 'label': 'Roundhouse foreman', 'setback': 12.0}, 12.0,
+      {'id': 'rr/frontier-store-front-02', 'label': 'Shop boarding house', 'setback': 10.0}, 6.0,
+      FF('Shop lunch counter', v=2)], 10.0, direction=1)
 # 100 South's south side: houses, then the farmers' trade toward Front Street
 lots('100s', 'R', X300W + 5, X200W - 5, 4); lots('100s', 'R', X200W + 5, X100W - 5, 3)
 S.row('100s', 'R', sx('100s', X100W + 5.5), [{'id': 'rtm.mow.rex-house-pack4/rex-am-barn', 'label': "Farmers' wagon yard", 'setback': SB + 3}, 3.0,
@@ -237,24 +249,58 @@ S.row('100s', 'R', sx('100s', X100W + 5.5), [{'id': 'rtm.mow.rex-house-pack4/rex
       FF('Harness and saddlery', 'mow21-terrah-first-floor-offset-door', v=1), 2.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Implements', 'setback': SB + 1}], SB)
 # 100 West and 300 West, from 100 South down to Mill Street
-lots('100w', 'L', Z100S - 8, -225.0, 3, along='z', direction=-1); lots('100w', 'R', -175.0, -235.0, 2, along='z', direction=-1)
+lots('100w', 'L', Z100S - 32, -228.0, 3, along='z', direction=-1); lots('100w', 'R', -175.0, -235.0, 2, along='z', direction=-1)
 lots('300w', 'L', Z100S - 8, -180.0, 2, along='z', direction=-1)
 
-# ---- street trees: poplars on the ditches --------------------------------------------------------------------
-for key in ('100n', '200n', '300n', '100w', '200w', '300w', 'center', '200e', '300e', '400e', '100s', '100se', 'shoprow', 'mill', 'freight'):
-    L_ = S.streets[key]['s'][-1]
-    for side in ('L', 'R'): S.street_trees(key, side, 0.0, L_)
-for side in ('L', 'R'): S.street_trees('main', side, 0.0, sx('main', X100W - 60))
-
-# ---- check, draw, write ------------------------------------------------------------------------------------------
-probs = S.check()
-from matplotlib.path import Path as MPath
+# ---- green yards: irrigated lots between the streets, so the tan dirt streets show against them (as Wellington's) ---
+# Not on the business frontages (Main, Center, Front Street, Shop Row's north end, the Mill Street corner), the station
+# grounds and the railroad side of Front Street and Shop Row, the industries' sites, or out past the town's edge.
+_SP = []
+for k_, st_ in S.streets.items():
+    for v_ in np.arange(0, st_['s'][-1], 2.0): _SP.append((*S.at(k_, v_)[0], st_['width'] / 2))
+_SP = np.array(_SP); from scipy.spatial import cKDTree as _KD; _ST = _KD(_SP[:, :2])
+from matplotlib.path import Path as _MP
 plan_ = json.load(open(os.path.join(HERE, '..', 'plan.json')))
 RESERVED = [('depot', DEPOT)]
 for f in plan_['features']:
     if f['name'] in ('Flour mill and elevator', 'Stockyard', 'Freight house', 'Team track', 'Lumber and coal') and f['w']:
         c_ = np.array([f['x'], f['z']]); u_ = unit(f['bearing']); r_ = np.array([u_[1], -u_[0]])
         RESERVED.append((f['name'], np.array([c_ + a_ * u_ * (f['w'] / 2 + 3) + b_ * r_ * (f['l'] / 2 + 3) for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))])))
+_RES_POLYS = [_MP(p_) for _, p_ in RESERVED]
+def _frame(x, z): d_ = np.array([x, z]) - O; return float(d_ @ U), float(d_ @ RT)
+def yard(x, z):
+    if not (X400W - 20 < x < X400E + 45 and z < Z300N + 40): return False
+    s_, off_ = _frame(x, z)
+    if x < X300W - 5 and abs(z - ZM) > 45 and not (x > X300W - 60 and Z100S > z > -185): return False   # west edge
+    if x > 25 and z > Z100N + 45: return False                        # east of the tracks: up to the houses on 100 North
+    if FRONT - 8 < off_ < 48 and z < ZM + 40: return False             # Front Street's block toward the tracks, station grounds
+    if x > 0 and z < ZM - 10 and x < 90: return False                   # Freight Street and the team track side
+    if z < Z100S - 4 and off_ > -130: return False                      # Shop Row and the yard side
+    if z < MS(MS_t(min(max(x, X300W), -150.0)))[1] - 70: return False   # south of Mill Street's houses
+    if z < -340 and x > X_SHOPRD - 60: return False                     # Shop Road and the shops
+    if X100W - 10 < x < 20 and abs(z - ZM) < 32: return False           # Main Street's business frontage
+    if abs(x - XC) < 32 and ZM < z < ZM + 95: return False             # Center Street's business
+    if X100W - 40 < x < X100W + 50 and -345 < z < -260: return False    # the Mill Street corner
+    if abs(z - Z100S) < 30 and X100W - 5 < x < XF100S: return False     # 100 South's farmers' trade
+    d, i = _ST.query((x, z))
+    if d - _SP[i, 2] < 2.5: return False
+    if S.track.dist([(x, z)])[0][0] < 8: return False
+    if S.creek_gap([(x, z)])[0] < 1.5: return False
+    for poly in _RES_POLYS:
+        if poly.contains_point((x, z)): return False
+    return True
+n_yards = S.fill((X400W - 20, -420.0, X400E + 45, Z300N + 45), yard, cell=4.0, label='Yards')
+
+# ---- street trees: poplars on the ditches --------------------------------------------------------------------
+for key in ('100n', '200n', '300n', '100w', '200w', '300w', 'center', '200e', '300e', '400e', '100s', '100se', 'shoprow', 'mill', 'freight'):
+    L_ = S.streets[key]['s'][-1]
+    for side in ('L', 'R'): S.street_trees(key, side, 0.0, L_)
+for side in ('L', 'R'): S.street_trees('main', side, 0.0, sx('main', X100W - 60))
+for side in ('L', 'R'): S.street_trees('shoprd', side, sz('shoprd', -445.0), S.streets['shoprd']['s'][-1])   # the straight only
+
+# ---- check, draw, write ------------------------------------------------------------------------------------------
+probs = S.check()
+from matplotlib.path import Path as MPath
 for nm_, poly_ in RESERVED:
     dp = MPath(poly_)
     for p in S.props:
@@ -266,7 +312,7 @@ for nm_, poly_ in RESERVED:
             l_ = np.array([-d[1], d[0]]) * st['width'] / 2
             if any(dp.contains_point(q + f_ * l_) for f_ in (-1, -0.5, 0, 0.5, 1)):
                 probs.append(f"street {st['name']} runs over the {nm_} site"); break
-print(f"{len(S.streets)} streets, {len(S.props)} props ({sum(1 for p in S.props if p['pad'])} pads)")
+print(f"{n_yards} yard rectangles; {len(S.streets)} streets, {len(S.props)} props ({sum(1 for p in S.props if p['pad'])} pads)")
 for k, st in S.streets.items():
     S._road_object(st)
     if st['crossings']: print(f"  {st['name']}: level crossings at " + ', '.join(f'{(a_ + b_) / 2:.0f} m (rail {y:.2f})' for a_, b_, y in st['crossings']))
@@ -309,9 +355,9 @@ def draw(xl, zl, fn, fs):
                  'light green: lawn;\ngrey: industries from plan.json; dashed red: the headquarters depot, reserved)')
     ax.set_xlabel('x, m east'); ax.set_ylabel('z, m north')
     fig.savefig(os.path.join(HERE, fn), dpi=110, bbox_inches='tight'); plt.close(fig)
-draw((-760, 520), (-420, 460), 'town.jpg', 5.5)
+draw((-760, 520), (-780, 460), 'town.jpg', 5.0)
 draw((-260, 120), (-200, 120), 'town-centre.jpg', 7.5)
-draw((-600, -20), (-330, -90), 'town-south.jpg', 7.0)
+draw((-600, -20), (-760, -90), 'town-south.jpg', 6.5)
 
 json.dump({'streets': {k: dict(name=v['name'], width=v['width'], points=v['P'].round(2).tolist()) for k, v in S.streets.items()},
            'depot_reserved': DEPOT.round(2).tolist(),
