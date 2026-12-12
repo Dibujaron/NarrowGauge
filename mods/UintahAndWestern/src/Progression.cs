@@ -116,8 +116,8 @@ namespace UintahAndWestern
                 progression.mapFeatureManager = MapFeatureManager.Shared;
                 AccessTools.Field(typeof(Game.Progression.Progression), "enableFeaturesAtStart").SetValue(progression, Array.Empty<MapFeature>());
 
-                var liquid = TrackMilestone(go.transform, "uw-we-liquid", "Wellington Liquid Transfer Track",
-                    "Lay the 3 ft track at the liquid transfer dock: tank cars of fuel oil, gasoline and kerosene off the Rio Grande. (Test milestone.)",
+                var liquid = TrackMilestone(go.transform, "uw-we-liquid", "Liquid Transfer Track",
+                    "Wellington: lay the 3 ft track at the liquid transfer dock, for tank cars of fuel oil, gasoline and kerosene off the Rio Grande. (Test milestone.)",
                     5000, new[] { "uw-we-liquid" }, new[] { "uw-we-liquid-track" });
 
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
@@ -217,8 +217,9 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-33a6-0368|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
                     Placement(go.transform, "S-yd-my-d5eb-0397|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
-                    // Wellington, engine service track: the Gn-16.
-                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", new[] { Gn16[0] }, WeEngineService, EngineLength),
+                    // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
+                    // a switch): the Gn-16 near the bumper, tender toward it, facing out.
+                    Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
                 }.Where(p => p != null).ToArray();
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
@@ -230,7 +231,6 @@ namespace UintahAndWestern
         private static readonly string[] BackShop = { "S-yd-my-28cf-0379", "S-yd-my-afbe-0380" };
         private static readonly string[] Stall1 = { "S-yd-my-33a6-0368" };
         private static readonly string[] MowTrack2 = { "S-yd-my-993d-0385", "S-yd-my-1138-0395", "S-yd-my-ae2b-0396", "S-yd-my-d5eb-0397" };
-        private static readonly string[] WeEngineService = { "S-yd-we-e692-0373", "S-yd-we-0ba7-0374", "S-yd-we-240f-0375" };
 
         private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)
         {
