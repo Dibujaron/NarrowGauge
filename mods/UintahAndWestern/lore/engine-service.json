@@ -1,0 +1,27 @@
+{
+  "_doc": "Engine service for the beta (punchlist item 14), written by tools/service_to_map.py. Water every 15-30 km on the open lines, at the stations and the foot and top of each climb; coal at the four engine terminals Wellington, Myton, Vernal and Dutch. All infinite supply for now (no coal hauled in). Water stops are working from the start, not milestones (progression.md).",
+  "objects": [
+    {"id": "uw-svc-wellington-coal", "builtin": "coaling-tower-wooden", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 95},
+    {"id": "uw-svc-wellington-water", "builtin": "water-column", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 130},
+    {"id": "uw-svc-sc-foot-water", "builtin": "water-tower", "line": "ml", "km": 15.4},
+    {"id": "uw-svc-sc-summit-water", "builtin": "water-tower", "line": "ml", "km": 37.5},
+    {"id": "uw-svc-minnie-maud-water", "builtin": "water-tower", "line": "ml", "km": 44.95},
+    {"id": "uw-svc-harper-water", "builtin": "water-tower", "line": "ml", "km": 61.35},
+    {"id": "uw-svc-dutch-water", "builtin": "water-tower", "line": "ml", "km": 68.95},
+    {"id": "uw-svc-dutch-coal", "builtin": "coaling-tower-wooden", "line": "ml", "km": 68.7},
+    {"id": "uw-svc-gc-summit-water", "builtin": "water-tower", "line": "ml", "km": 87.25},
+    {"id": "uw-svc-gilsonite-water", "builtin": "water-tower", "line": "ml", "km": 110.0},
+    {"id": "uw-svc-myton-coal", "builtin": "coaling-tower-wooden", "plan": "lore/myton/plan.json", "track": "Engine service track (inbound: ash pit, coal, water, sand)", "m": 55},
+    {"id": "uw-svc-myton-water", "builtin": "water-tower", "plan": "lore/myton/plan.json", "track": "Engine service track (inbound: ash pit, coal, water, sand)", "m": 85},
+    {"id": "uw-svc-fort-duchesne-water", "builtin": "water-tower", "line": "vs", "km": 27.65},
+    {"id": "uw-svc-asphalt-water", "builtin": "water-tower", "line": "vs", "km": 42.05},
+    {"id": "uw-svc-ashley-water", "builtin": "water-tower", "line": "vs", "km": 57.05},
+    {"id": "uw-svc-vernal-water", "builtin": "water-tower", "line": "vs", "km": 70.85},
+    {"id": "uw-svc-vernal-coal", "builtin": "coaling-tower-wooden", "line": "vs", "km": 70.15},
+    {"id": "uw-svc-dry-fork-water", "builtin": "water-tower", "line": "vu", "km": 12.45},
+    {"id": "uw-svc-gompers-water", "builtin": "water-tower", "line": "vu", "km": 29.05},
+    {"id": "uw-svc-taylor-mountain-water", "builtin": "water-tower", "line": "vu", "km": 47.95},
+    {"id": "uw-svc-grasshopper-water", "builtin": "water-tower", "line": "vu", "km": 58.65},
+    {"id": "uw-svc-dyer-water", "builtin": "water-tower", "plan": "lore/dyer/plan.json", "track": "Dyer main (tail)", "m": 60}
+  ]
+}

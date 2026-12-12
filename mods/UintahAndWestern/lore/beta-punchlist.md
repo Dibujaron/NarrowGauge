@@ -65,6 +65,9 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Engine service and passengers
 
 - [ ] **14. Engine service**: water tanks that give water. Coal and sand at Wellington, Myton, Vernal and Dutch. Diesel fuel, if the White Pass diesels should run here.
+  - [x] Water and coal placed (2026-12-12, `lore/engine-service.json` → `tools/service_to_map.py`, not yet seen in game): 18 water towers (a water column in the cramped Wellington service track), every 15-30 km and at the foot and top of each climb, plus Dyer; wooden coaling towers at Wellington, Myton, Vernal and Dutch. All are the game's builtins with **infinite supply** for now. Coal hauled to the towers (`"source": "<industry>"`) can come with the Wellington coal dock. The tool puts the structure's body on the side with no track within 7.5 m, else the side whose carved ground is nearest the rail. The side rule is read off the base map; check one in game.
+  - [ ] Sand: the base map has no sand builtin; find out how the game sands engines.
+  - [ ] Diesel fuel for the White Pass diesels.
 - [ ] **15. Passenger stops**: depots carry the passenger component, so the daily mixed train has riders.
 
 ## Towns

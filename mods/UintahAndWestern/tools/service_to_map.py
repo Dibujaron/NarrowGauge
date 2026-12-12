@@ -1,0 +1,134 @@
+"""Place engine-service builtins (water towers, coaling towers, water columns) beside the track (lore/engine-service.json).
+
+The base map's own (nc-bryson-terrain, checked 2026-12-12): a builtin object is anchored to a track location
+"segment|a|metres", angle +-90; its position is the track point, its yaw the track's heading leaving the anchor's end
+plus the angle. The structure's body stands on its local -z side: every base water tower has its neighbouring tracks on
++z and none on -z. So the body goes on whichever side we pick by choosing the angle.
+
+Where: a line and km ("line": "ml", "km": 15.25; km counted from the line's start, as the node ids' stations), or a plan
+track and metres along it ("plan": "lore/myton/plan.json", "track": "...", "m": 55) for yard tracks. The point snaps to
+the nearest segment of that line (S-<line>-*) or of the plan's site (S-yd-<site>-*).
+Side: the body goes on the side with no other track within --clear m (hidden milestone track counts too), and if both
+are clear, the side whose carved ground lies nearest the rail (node y - 0.6); "side":
+"left"/"right" (of the anchor segment's a -> b) overrides. A spot within --switch m of a switch is refused.
+Supply: no params = infinite (the game's default). "source": "<industry id>" draws from an industry (coal hauled in).
+
+Ids: the spec's own; only objects listed in the spec, or earlier ones with the uw-svc- prefix, are replaced.
+
+usage: python tools/service_to_map.py [--write]
+"""
+import argparse, json, math, os, sys
+import numpy as np
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
+TER = rt.Terrain(os.path.join(ROOT, 'Terrain'))   # the carved tiles: where the structure will stand
+ap = argparse.ArgumentParser()
+ap.add_argument('--spec', default=os.path.join(ROOT, 'lore', 'engine-service.json'))
+ap.add_argument('--clear', type=float, default=7.5, help='no other track this close on the body side (m): base coaling towers have tracks 9-10 m off on their body side')
+ap.add_argument('--switch', type=float, default=30.0, help='no structure this close to a switch (m)')
+ap.add_argument('--write', action='store_true')
+a = ap.parse_args()
+spec = json.load(open(a.spec, encoding='utf-8'))
+mp = os.path.join(ROOT, 'Data', 'Map.json')
+M = json.load(open(mp, encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
+
+def pos(n): return np.array(N[n]['position'], dtype=float)
+def fwd(n):
+    p, y = map(math.radians, N[n]['rotation'][:2]); return np.array([math.sin(y) * math.cos(p), -math.sin(p), math.cos(y) * math.cos(p)])
+_cache = {}
+def curve(k, n=60):
+    """The game's curve (Track.TrackSegment.ComputeBezierHandles, as yard_to_map), sampled from end a."""
+    if k in _cache: return _cache[k]
+    v = S[k]; A, B = pos(v['a']), pos(v['b']); d = B - A; m = np.linalg.norm(d); u = d / m
+    ta, tb = fwd(v['a']), fwd(v['b'])
+    ta = ta if ta @ d >= 0 else -ta; tb = tb if tb @ -d >= 0 else -tb
+    def ang(p, q): return math.degrees(math.acos(np.clip(p @ q / np.linalg.norm(p) / np.linalg.norm(q), -1, 1)))
+    n1, n2 = ang(ta, u), ang(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1)
+    c = math.cos(math.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * m * (f + skew); p2 = B + tb * m * (f - skew)
+    t = np.linspace(0, 1, max(n, int(m)))[:, None]
+    P = (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+    _cache[k] = (P, np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); return _cache[k]
+
+# every segment's curve, coarsely, for the clearance test; node degree for switches
+ALL = []
+for k, v in S.items():
+    A, B = pos(v['a']), pos(v['b']); L = np.linalg.norm(B - A)
+    for t in np.linspace(0, 1, max(2, int(L / 2))): ALL.append((*(A + (B - A) * t)[[0, 2]], k))
+ALLP = np.array([(x, z) for x, z, _ in ALL]); ALLK = np.array([k for _, _, k in ALL])
+deg = {}
+for v in S.values():
+    for n in (v['a'], v['b']): deg[n] = deg.get(n, 0) + 1
+SW = np.array([pos(n)[[0, 2]] for n, d in deg.items() if d >= 3])
+
+def km_point(line, km):
+    nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-')))
+    st = np.array([s for s, _ in nodes]); target = km * 1000
+    if not st[0] <= target <= st[-1]: sys.exit(f'{line} km {km}: off the line ({st[0] / 1000:.2f} .. {st[-1] / 1000:.2f})')
+    i = int(np.clip(np.searchsorted(st, target), 1, len(st) - 1)); f = (target - st[i - 1]) / (st[i] - st[i - 1])
+    p = pos(nodes[i - 1][1]) * (1 - f) + pos(nodes[i][1]) * f
+    return p[0], p[2], f'S-{line}-'
+def plan_point(planfile, track, m):
+    plan = json.load(open(os.path.join(ROOT, planfile), encoding='utf-8'))
+    t = [t for t in plan['tracks'] if t['name'] == track]
+    if not t: sys.exit(f'{planfile}: no track "{track}"')
+    P = np.array(t[0]['points']); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    site = {'lore/wellington/plan.json': 'we', 'lore/myton/plan.json': 'my', 'lore/dyer/plan.json': 'dy'}[planfile]
+    return float(np.interp(m, d, P[:, 0])), float(np.interp(m, d, P[:, 1])), f'S-yd-{site}-'
+
+out, problems = {}, []
+for item in spec['objects']:
+    oid = item['id']
+    x, z, pref = km_point(item['line'], item['km']) if 'line' in item else plan_point(item['plan'], item['track'], item['m'])
+    best = None
+    for k in S:
+        if not k.startswith(pref): continue
+        P, d = curve(k); e = np.hypot(P[:, 0] - x, P[:, 2] - z); i = int(np.argmin(e))
+        if best is None or e[i] < best[0]: best = (e[i], k, i)
+    e, seg, i = best
+    if e > 2.0: problems.append(f'{oid}: nearest {pref}* track is {e:.1f} m away'); continue
+    P, d = curve(seg); p = P[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P) - 1)
+    tan = P[j1] - P[j0]; yaw_ab = math.degrees(math.atan2(tan[0], tan[2])) % 360
+    if len(SW) and np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])) < a.switch:
+        problems.append(f'{oid}: {np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])):.0f} m from a switch'); continue
+    # side: right of a -> b is +90 from yaw_ab. Body on the right <=> forward (+z) points left <=> yaw = yaw_ab - 90.
+    def blocked(side):                                       # side +1 right, -1 left of a -> b
+        r = math.radians(yaw_ab + 90 * side); u = np.array([math.sin(r), math.cos(r)])
+        q = np.array([p[0], p[2]]) + np.outer(np.arange(2.5, a.clear + 0.01, 0.5), u)
+        hit = 0
+        for qq in q:
+            dd = np.hypot(ALLP[:, 0] - qq[0], ALLP[:, 1] - qq[1]); m_ = (dd < 1.5) & (ALLK != seg)
+            hit += int(m_.any())
+        return hit
+    if item.get('side') in ('left', 'right'): side = 1 if item['side'] == 'right' else -1
+    else:
+        br, bl = blocked(1), blocked(-1)
+        if br and bl: problems.append(f'{oid}: other track within {a.clear} m on both sides'); continue
+        if br == 0 and bl == 0:                               # both clear: the side whose (carved) ground is nearest the rail
+            def miss(sd):
+                r = math.radians(yaw_ab + 90 * sd)
+                return sum(abs(TER.height(p[0] + o * math.sin(r), p[2] + o * math.cos(r)) - (p[1] - 0.6)) for o in (4.0, 6.0, 8.0))
+            side = 1 if miss(1) <= miss(-1) else -1
+        else: side = 1 if br == 0 else -1
+    angle = -90.0 if side == 1 else 90.0
+    yaw = (yaw_ab + angle) % 360
+    obj = {'kind': 'Builtin', 'builtinId': item['builtin'],
+           'anchor': {'location': f'{seg}|a|{d[i]:.3f}', 'offset': [0.0, 0.0, 0.0], 'angle': angle, 'snapToTerrain': False},
+           'position': [round(float(p[0]), 3), round(float(p[1]), 3), round(float(p[2]), 3)],
+           'rotation': [0.0, round(yaw, 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': 'Fuw-service'}
+    if item.get('source'): obj['params'] = {'supply': 'industry', 'sourceIndustryId': item['source']}
+    out[oid] = obj
+    print(f"  {oid:28s} {item['builtin']:22s} {seg}|a|{d[i]:.1f} body {'right' if side == 1 else 'left'} of a->b (snap {e:.2f} m)")
+if problems:
+    print(f'{len(problems)} problems'); [print('  ' + q) for q in problems]; sys.exit(1)
+print(f'{len(out)} objects')
+if not a.write: sys.exit(0)
+objs = M['objects']
+for k in [k for k in objs if k.startswith('uw-svc-')]: del objs[k]
+objs.update(out)
+M.setdefault('folders', {})['Fuw-service'] = {'name': 'Engine service (water, coal)'}
+json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+print(f'{mp}: wrote')
