@@ -18,9 +18,9 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Progression and starting state
 
 - [ ] **9. Progression.** Find out how milestones work under **MoW**. There, construction is done by MoW vehicles working along the track step by step, not all at once when deliveries to a site are complete (author, 2026-12-12). [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) may describe the older, all-at-once model: re-check it against the game.
-  - [ ] Can our C# plugin build a custom map's milestones (track groups, industries, scenery) at load time?
+  - [x] Can our C# plugin build a custom map's milestones (track groups, industries, scenery) at load time? **Yes** (tested 2026-12-12, `src/Progression.cs`): a track group added at graph load, a map feature that shows it, a `TrackConstructionMilestone` that turns it into a construction site when bought, and the new-game setup (spawn, money, fleet). Milestones need track reachable from an interchange: the placeholder Wellington interchange (General Transfer Dock) works, and equipment bought is delivered there at 3 ft. Not yet tried: industries and scenery (map objects) as milestone features.
   - [ ] If it can: the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones.
-  - [ ] If it can't: a beta with everything already built.
+  - [x] ~~If it can't: a beta with everything already built.~~ Not needed.
   - [ ] **Starting fleet**: chosen (author, 2026-12-12): 1 Gn-16, 2 Gn-24, 2 An-17, worn but on the rails ([`progression.md`](progression.md#starting-fleet-author-2026-12-12)). Still to choose: the cars and the opening money. A custom map gets spawn from Map.json `spawns` (Myton has priority); money and equipment need our own setup object.
 - [ ] **10. Bonus: Gate Canyon 4% as the starting route.** Two separate milestones, both up to the player, who may keep both lines:
   - [ ] **Build the 3%.** Its cuts and fills appear only when it is built.
