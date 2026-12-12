@@ -59,7 +59,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [ ] Myton flour mill and elevator; Myton lumber and coal; the stock pens (Myton, or move them to Minnie Maud?); Vernal farm supply. Rates already in [`progression.md`](progression.md#first-cut).
     - [x] Myton (2026-12-12, `lore/myton/industries.json` → `tools/industry_to_map.py --site my`, not yet seen in game): flour mill and elevator (grain out in covered hoppers `HMR`, farm supplies in) on the industry spur; lumber and coal on the house track's north end; the freight house and team track (a TeamTrack like the base game's) on its south end. Spans keep cars 3.5 m or more from the main. Mill and lumber and coal start on tier 1 contracts.
     - [ ] Stock pens: the game has no livestock load. A load of our own (base mod or map), or boxcars of `rr/boxcar-generic` for now?
-    - [ ] Vernal farm supply: Vernal has no track of its own yet.
+    - [x] Vernal (2026-12-12, not yet seen in game): a double-ended **house track** left of the main at km 70.90–71.15 (`siding_to_map.py --name vernal-house`; it isn't a milestone, so it is open from the start), carved. On it, `lore/vernal/industries.json`: **Ashley Valley Farm Supply** (machinery and supplies, tier 1 at the start) and the **Vernal Freight House** team track. `industry_to_map.py` now also takes a span on a rail file (`rail:<name>`).
   - [ ] Nine Mile gravel pit (ballast), which also supplies the milestones.
   - [ ] **Gilsonite**: the station has no industry yet. Gilsonite in sacks, by boxcar.
   - [ ] Fort Duchesne (army post, agency), wool and hides, Roosevelt and Theodore: placed, and rates set.

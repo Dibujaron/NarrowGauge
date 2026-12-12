@@ -419,6 +419,7 @@ namespace UintahAndWestern
             ("uw-dyer-mine", 1),
             ("uw-myton-mill", 1),   // "the rest of the traffic is at its first tier too" (progression.md)
             ("uw-myton-fuel", 1),
+            ("uw-vernal-farm", 1),
         };
 
         internal static void StartContracts()

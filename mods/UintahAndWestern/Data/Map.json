@@ -125497,6 +125497,126 @@
           347.24,
           0.0
         ]
+      },
+      "N-sd-vernal-house-8c2d-000": {
+        "position": [
+          44790.033,
+          1632.409,
+          28744.995
+        ],
+        "rotation": [
+          0.479,
+          32.546,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-a87b-001": {
+        "position": [
+          44804.373,
+          1632.212,
+          28763.281
+        ],
+        "rotation": [
+          0.498,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-b12d-002": {
+        "position": [
+          44819.905,
+          1632.013,
+          28779.558
+        ],
+        "rotation": [
+          0.518,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-ab68-003": {
+        "position": [
+          44835.436,
+          1631.805,
+          28795.834
+        ],
+        "rotation": [
+          0.536,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-3452-004": {
+        "position": [
+          44850.968,
+          1631.589,
+          28812.11
+        ],
+        "rotation": [
+          0.569,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-8f83-005": {
+        "position": [
+          44866.499,
+          1631.366,
+          28828.387
+        ],
+        "rotation": [
+          0.558,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-a902-006": {
+        "position": [
+          44882.031,
+          1631.158,
+          28844.663
+        ],
+        "rotation": [
+          0.505,
+          43.66,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-2f3b-007": {
+        "position": [
+          44897.563,
+          1630.967,
+          28860.939
+        ],
+        "rotation": [
+          0.467,
+          43.66,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-1243-008": {
+        "position": [
+          44913.095,
+          1630.791,
+          28877.215
+        ],
+        "rotation": [
+          0.424,
+          43.659,
+          0.0
+        ]
+      },
+      "N-sd-vernal-house-6e37-009": {
+        "position": [
+          44930.69,
+          1630.632,
+          28892.395
+        ],
+        "rotation": [
+          0.379,
+          54.771,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -167291,6 +167411,50 @@
       "S-yd-dy-aeee-0038": {
         "a": "N-yd-dy-1841-0010",
         "b": "N-yd-dy-9798-0005"
+      },
+      "S-sd-vernal-house-94f0-000": {
+        "a": "N-vs-4883-070900",
+        "b": "N-sd-vernal-house-8c2d-000"
+      },
+      "S-sd-vernal-house-c97e-001": {
+        "a": "N-sd-vernal-house-8c2d-000",
+        "b": "N-sd-vernal-house-a87b-001"
+      },
+      "S-sd-vernal-house-0885-002": {
+        "a": "N-sd-vernal-house-a87b-001",
+        "b": "N-sd-vernal-house-b12d-002"
+      },
+      "S-sd-vernal-house-32c2-003": {
+        "a": "N-sd-vernal-house-b12d-002",
+        "b": "N-sd-vernal-house-ab68-003"
+      },
+      "S-sd-vernal-house-430c-004": {
+        "a": "N-sd-vernal-house-ab68-003",
+        "b": "N-sd-vernal-house-3452-004"
+      },
+      "S-sd-vernal-house-ba07-005": {
+        "a": "N-sd-vernal-house-3452-004",
+        "b": "N-sd-vernal-house-8f83-005"
+      },
+      "S-sd-vernal-house-32e6-006": {
+        "a": "N-sd-vernal-house-8f83-005",
+        "b": "N-sd-vernal-house-a902-006"
+      },
+      "S-sd-vernal-house-3881-007": {
+        "a": "N-sd-vernal-house-a902-006",
+        "b": "N-sd-vernal-house-2f3b-007"
+      },
+      "S-sd-vernal-house-d0ff-008": {
+        "a": "N-sd-vernal-house-2f3b-007",
+        "b": "N-sd-vernal-house-1243-008"
+      },
+      "S-sd-vernal-house-46c4-009": {
+        "a": "N-sd-vernal-house-1243-008",
+        "b": "N-sd-vernal-house-6e37-009"
+      },
+      "S-sd-vernal-house-b5ae-010": {
+        "a": "N-sd-vernal-house-6e37-009",
+        "b": "N-vs-a635-071150"
       }
     },
     "turntables": {
@@ -445206,6 +445370,114 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-vernal-farm": {
+            "name": "Ashley Valley Farm Supply",
+            "position": [
+              44820.0,
+              1632.01,
+              28770.0
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "farm": [
+                "S-sd-vernal-house-c97e-001|a|16.696",
+                "S-sd-vernal-house-430c-004|a|8.329"
+              ]
+            },
+            "components": {
+              "machinery": {
+                "kind": "IndustryUnloader",
+                "name": "Ashley Valley Farm Supply (machinery)",
+                "loadId": "rr/farming-machinery",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 120000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "farm"
+                ],
+                "carTypeFilter": "XM"
+              },
+              "supplies": {
+                "kind": "IndustryUnloader",
+                "name": "Ashley Valley Farm Supply (supplies)",
+                "loadId": "rr/farming-supplies",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 100000.0,
+                "maxStorage": 100000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "farm"
+                ],
+                "carTypeFilter": "XM"
+              }
+            }
+          },
+          "uw-vernal-freight": {
+            "name": "Vernal Freight House",
+            "position": [
+              44890.0,
+              1631.16,
+              28850.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "fr1": [
+                "S-sd-vernal-house-430c-004|a|18.406",
+                "S-sd-vernal-house-46c4-009|a|5.998"
+              ]
+            },
+            "components": {
+              "fr1": {
+                "kind": "TeamTrack",
+                "name": "Vernal Freight House & Team Track",
+                "idealCars": 2.0,
+                "profileEntries": [
+                  {
+                    "tag": "a",
+                    "export": false,
+                    "loadId": "rr/boxcar-parts",
+                    "loadingTime": 1.0,
+                    "carTypeFilter": "FM"
+                  },
+                  {
+                    "tag": "b",
+                    "export": false,
+                    "loadId": "rr/lumber-dimensional",
+                    "loadingTime": 0.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "c",
+                    "export": true,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 1.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "d",
+                    "export": false,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 0.75,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "e",
+                    "export": false,
+                    "loadId": "rr/building-supplies",
+                    "loadingTime": 2.0,
+                    "carTypeFilter": "XM"
+                  }
+                ],
+                "trackSpans": [
+                  "fr1"
+                ],
+                "carTypeFilter": "XM*,FM*"
+              }
+            }
           }
         },
         "order": 113

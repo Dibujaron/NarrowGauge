@@ -6,10 +6,13 @@ game's form, [start, end] locations "segment|a|metres from the segment's a end",
 (S-yd-<site>-*), each point on the segment nearest to it.
 
 industries.json:
-  {"site": "dy", "area": "uw-tp-dyer",
+  {"site": "dy", "area": "uw-tp-dyer", ["prefix": "S-sd-vernal-house-"],
    "industries": {"<id>": {"name": ..., "at": "<plan feature name>" or [x, z], "usesContract": true,
                            "spans": {"<span>": ["<plan track name>", from_m, to_m]},
                            "components": {<the game's own component JSON, as in the base map's Map.json>}}}}
+
+A span's track may also be "rail:<name>", a rail file in lore/terrain-survey (e.g. rail:rail-sd-vernal-house-00, from
+siding_to_map.py), metres from its first point; give "prefix" then for its segments. "at" may be [x, z].
 
 The area must exist (tools/places_to_map.py makes the uw-tp-* town areas and keeps their industries). Only the industries
 listed are replaced; others in the area are kept.
@@ -20,7 +23,7 @@ import argparse, json, math, os, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton'}
+SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal'}
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITE_DIRS))
 ap.add_argument('--write', action='store_true')
@@ -28,10 +31,10 @@ ap.add_argument('--tol', type=float, default=1.0, help='a span point further tha
 a = ap.parse_args()
 here = os.path.join(ROOT, SITE_DIRS[a.site])
 spec = json.load(open(os.path.join(here, 'industries.json'), encoding='utf-8'))
-plan = json.load(open(os.path.join(here, 'plan.json'), encoding='utf-8'))
+plan = json.load(open(os.path.join(here, 'plan.json'), encoding='utf-8')) if os.path.exists(os.path.join(here, 'plan.json')) else {'tracks': [], 'features': []}
 mp = os.path.join(ROOT, 'Data', 'Map.json')
 M = json.load(open(mp, encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
-pref = f'S-yd-{a.site}-'
+pref = spec.get('prefix', f'S-yd-{a.site}-')   # a site of siding_to_map tracks gives its own, e.g. S-sd-vernal-house-
 segs = {k: v for k, v in S.items() if k.startswith(pref)}
 if not segs: sys.exit(f'no {pref}* segments in Map.json: run yard_to_map.py --site {a.site} --write first')
 
@@ -67,6 +70,9 @@ def locate(x, z, along=None):
     return f'{best[1]}|a|{best[2]:.3f}', best
 
 tracks = {t['name']: np.array(t['points']) for t in plan['tracks']}
+for tname in {sp[0] for ind in spec['industries'].values() for sp in ind['spans'].values()}:
+    if tname.startswith('rail:'):                       # a rail file (siding_to_map, yard_to_map): x, z per ~1 m, switch to switch
+        tracks[tname] = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', tname[5:] + '.npy'))[:, :2]
 feats = {f['name']: (f['x'], f['z']) for f in plan['features']}
 def on_plan(name, s):
     P = tracks[name]; d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
