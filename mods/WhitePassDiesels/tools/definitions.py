@@ -5,6 +5,7 @@ origin midway between the knuckles. Model numbers come from blender/shovelnose.p
 
   python tools/definitions.py
 """
+import math
 import json
 import os
 
@@ -289,14 +290,17 @@ DL = "wpy-dl535e"
 DL_KNUCKLES = 46 * FT + 8 * IN
 DL_TRUCK_SEP = 23 * FT
 DL_HW_HOOD = 9.5 * FT / 2                    # cab
-DL_HW_LONG = 1.12                            # long hood (blender/dl535e.py HW_LONG)
+DL_HW_LONG = 1.00                            # long hood (blender/dl535e.py HW_LONG)
 DL_HW_DECK = 1.56
 DL_Y_SILL = 22 * FT
-DL_Y_CAB_F = 11.5 * FT + 4 * FT
+DL_Y_CAB_F = DL_Y_SILL - 0.46 - 2.30          # blender/dl535e.py Y_CAB_F: a 2.3 m short hood
+DL_CAB_POINT = 0.30                          # CAB_POINT: the cab front's point stands this far ahead
+DL_Y_CAB_R = DL_Y_CAB_F - 1.80               # Y_CAB_R
 DL_Y_HOOD_R = -DL_Y_SILL + 0.50
 DL_Z_HOOD = 12 * FT + 8 * IN
-DL_STACK_Y = -2.50
-DL_STACK = (0.0, DL_Z_HOOD + 0.60, DL_STACK_Y)
+DL_STACK_Y = DL_Y_CAB_F - 5.50               # STACK_Y
+DL_STACK = (0.30, DL_Z_HOOD + 0.50, DL_STACK_Y)  # STACK_X: off the centre line
+DL_Z_CAB = 13 * FT                           # Z_CAB, the cab roof's crown
 DL_WHEEL_D = 40 * IN
 DL_TRUCK_LEN = 2 * (63 * IN + 0.55)          # blender/alco_truck.py: 2 x LEN
 
@@ -327,6 +331,13 @@ def dl_trim(suffix, colours):
 DL_WEATHERING_SCRIPT = WEATHERING_SCRIPT.replace("wpy-shovelnose", DL).replace("blender/shovelnose.py", "blender/dl535e.py")
 
 
+def dl_face_rot(sx):
+    """Decal rotation for the cab front half on side sx (+1 right): FRONT turned
+    by the half's angle (CAB_POINT over the cab's half-width)."""
+    phi = math.pi + sx * math.atan2(DL_CAB_POINT, DL_HW_HOOD)
+    return [0.0, round(math.sin(phi / 2), 7), 0.0, round(math.cos(phi / 2), 7)]
+
+
 def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
     suffix, _, image, colours = base_scheme(DL_SCHEMES)
     trim = dl_trim(suffix, colours)
@@ -350,13 +361,15 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
            for k in ("plow", "pilot")},
         # roof equipment (box behind the cab, stack box, radiator housing is in the body):
         # its own model so it takes the Roof Equipment colour
-        "topside": comp("DetailModel", "Topside", model=f"./{DL}-topside", offset=[0, 0, 0],
+        # (its own key: sharing "topside" with the RendererGroup above dropped the group, and the
+        # roof equipment showed unpainted white)
+        "topside-model": comp("DetailModel", "Topside", model=f"./{DL}-topside", offset=[0, 0, 0],
                         count=1, cullScreenHeight=0.01),
         "dieselexhaust": comp("DieselExhaust", "DieselExhaust", tf(DL_STACK)),
         "weathering": comp("Script", "Weathering", scriptInline=DL_WEATHERING_SCRIPT),
         # one headlight each end, the game light on its lens (blender/dl535e.py HEADLIGHT_FRONT / _REAR):
-        # on the roof's front edge over the cab's point; right of centre on the hood's rear end
-        "front-headlight": comp("Headlight", "Front Headlight", tf((0.0, DL_Z_HOOD + 0.09, yf + 0.13)), forward=True,
+        # front: the left lens of the twin beams on the cab's point; rear: left of centre on the hood's end
+        "front-headlight": comp("Headlight", "Front Headlight", tf((-0.11, 3.72, yf + DL_CAB_POINT + 0.14)), forward=True,
                                 lighting="ShadowCasting"),
         "rear-headlight": comp("Headlight", "Rear Headlight", tf((-0.33, 3.32, DL_Y_HOOD_R - 0.16), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
@@ -369,18 +382,22 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
                                            [0.0, 0.7071068, 0.0, sx * 0.7071068]), height=1.4)
            for side, sx in (("left", -1), ("right", 1)) for end, ey in (("front", 1), ("rear", -1))},
         "loadtarget": comp("LoadTarget", "LoadTarget", tf((0.0, 0.8, 0.0)), radius=1.8, slotIndex=0),
-        "left-lettering": comp("Decal", "Left Lettering", tf((-DL_HW_LONG - 0.01, 3.20, -0.60), LEFT),
-                               size=[3.0, 0.55, 0.05], content="RailroadName", image=None),
-        "right-lettering": comp("Decal", "Right Lettering", tf((DL_HW_LONG + 0.01, 3.20, -0.60), RIGHT),
-                                size=[3.0, 0.55, 0.05], content="RailroadName", image=None),
-        "left-roadnum": comp("Decal", "Left Road Number", tf((-DL_HW_HOOD - 0.01, 2.05, 4.15), LEFT),
+        "left-lettering": comp("Decal", "Left Lettering", tf((-DL_HW_LONG - 0.01, 3.20, DL_Y_CAB_F - 5.60), LEFT),
+                               size=[2.8, 0.55, 0.05], content="RailroadName", image=None),
+        "right-lettering": comp("Decal", "Right Lettering", tf((DL_HW_LONG + 0.01, 3.20, DL_Y_CAB_F - 5.60), RIGHT),
+                                size=[2.8, 0.55, 0.05], content="RailroadName", image=None),
+        "left-roadnum": comp("Decal", "Left Road Number", tf((-DL_HW_HOOD - 0.01, 2.05, yf - 0.90), LEFT),
                              size=[0.75, 0.5, 0.08], content="RoadNumber", image=None, styleClass="roadNumber, cab"),
-        "right-roadnum": comp("Decal", "Right Road Number", tf((DL_HW_HOOD + 0.01, 2.05, 4.15), RIGHT),
+        "right-roadnum": comp("Decal", "Right Road Number", tf((DL_HW_HOOD + 0.01, 2.05, yf - 0.90), RIGHT),
                               size=[0.75, 0.5, 0.08], content="RoadNumber", image=None, styleClass="roadNumber, cab"),
-        # number boards: one over the windshields, one at the rear
-        # number board centred over the windshields, across the cab front's point
-        "front-roadnum": comp("Decal", "Front Road Number", tf((0.0, 3.73, yf + 0.13), FRONT),
-                              size=[0.46, 0.10, 0.16], content="RoadNumber", image=None, styleClass="roadNumber, front"),
+        # a number board over the outer half of each windshield, on the two angled halves
+        # of the cab front (blender/dl535e.py NB_X, NB_Z)
+        **{f"front-roadnum-{side}": comp("Decal", f"Front Road Number {side.title()}",
+                                         tf((sx * 0.68, 3.61, yf + DL_CAB_POINT * (1 - 0.68 / DL_HW_HOOD) + 0.06),
+                                            dl_face_rot(sx)),
+                                         size=[0.40, 0.13, 0.14], content="RoadNumber", image=None,
+                                         styleClass="roadNumber, front")
+           for side, sx in (("left", -1), ("right", 1))},
         "rear-roadnum": comp("Decal", "Rear Road Number", tf((0.45, 3.32, DL_Y_HOOD_R - 0.08)),
                              size=[0.40, 0.16, 0.12], content="RoadNumber", image=None, styleClass="roadNumber, rear"),
     }
@@ -435,22 +452,25 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
 
 def dl535e_objects():
     sg, n3, cape = f"dibujaron/{DL}", f"dibujaron/{DL}-3ft", f"dibujaron/{DL}-3ft6in"
+    metre = f"dibujaron/{DL}-metre"
     desc = ("MLW DL-535E (1969-71), the White Pass 100 class: 1,200 hp C-C hood unit, Alco 6-251D "
             "engine, six GE 764 motors. ")
     name = "MLW DL-535E"
     kind = "Alco/MLW cast C-C truck, 40 in wheels"
     out = [truck(f"dibujaron/wpy-alco-truck-{k}", g, kind, DL_WHEEL_D, round(DL_TRUCK_LEN, 3))
-           for k, g in (("sg", "standard gauge"), ("n3", "3 ft gauge"), ("cape", "3 ft 6 in gauge"))]
+           for k, g in (("sg", "standard gauge"), ("n3", "3 ft gauge"), ("cape", "3 ft 6 in gauge"), ("metre", "metre gauge"))]
     out += [dl_locomotive(sg, name, desc + "Standard gauge.", "dibujaron/wpy-alco-truck-sg"),
             dl_locomotive(n3, name + " (3 ft)", desc + "3 ft gauge, as built.", "dibujaron/wpy-alco-truck-n3",
                           tags=["gauge:3ft", f"family:{sg}"], visible=False),
             dl_locomotive(cape, name + " (3 ft 6 in)", desc + "3 ft 6 in (Cape) gauge.",
-                          "dibujaron/wpy-alco-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False)]
+                          "dibujaron/wpy-alco-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False),
+            dl_locomotive(metre, name + " (metre)", desc + "Metre gauge.",
+                          "dibujaron/wpy-alco-truck-metre", tags=["gauge:metre", f"family:{sg}"], visible=False)]
     for suffix, sname, image, colours in DL_SCHEMES:
         if suffix == "builder":            # the game's ALW Diesel Standard (base_scheme)
             continue
         trim = dl_trim(suffix, colours)
-        out.append(car_style((sg, n3, cape), suffix, sname, image, colours, prefix=DL, trim=trim,
+        out.append(car_style((sg, n3, cape, metre), suffix, sname, image, colours, prefix=DL, trim=trim,
                              extra={"Renderer.topside": {"color": trim["topside"]}}))
     return out
 
@@ -460,22 +480,26 @@ def main():
     # not "-n3": the kitbash mod narrows the trucks of any dibujaron/*-n3 car
     n3 = "dibujaron/wpy-shovelnose-3ft"
     cape = "dibujaron/wpy-shovelnose-3ft6in"
+    metre = "dibujaron/wpy-shovelnose-metre"
     desc = ("GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, "
             "Alco 6-251 engine, 800 hp. ")
     name = "GE 84-Ton C-C Shovelnose"
     objects = [truck("dibujaron/wpy-ge-truck-sg", "standard gauge"),
                truck("dibujaron/wpy-ge-truck-n3", "3 ft gauge"),
                truck("dibujaron/wpy-ge-truck-cape", "3 ft 6 in gauge"),
+               truck("dibujaron/wpy-ge-truck-metre", "metre gauge"),
                locomotive(sg, name, desc + "Standard gauge.", "dibujaron/wpy-ge-truck-sg"),
-               # 3 ft and Cape: hidden unless the Narrow Gauge mod is installed (it reads the tag)
+               # 3 ft, Cape and metre: hidden unless the Narrow Gauge mod is installed (it reads the tag)
                locomotive(n3, name + " (3 ft)", desc + "3 ft gauge, as built.", "dibujaron/wpy-ge-truck-n3",
                           tags=["gauge:3ft", f"family:{sg}"], visible=False),
                locomotive(cape, name + " (3 ft 6 in)", desc + "3 ft 6 in (Cape) gauge.",
-                          "dibujaron/wpy-ge-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False)]
+                          "dibujaron/wpy-ge-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False),
+               locomotive(metre, name + " (metre)", desc + "Metre gauge.",
+                          "dibujaron/wpy-ge-truck-metre", tags=["gauge:metre", f"family:{sg}"], visible=False)]
     for suffix, sname, image, colours in SCHEMES:
         if suffix == "builder":            # the game's ALW Diesel Standard (base_scheme)
             continue
-        objects.append(car_style((sg, n3, cape), suffix, sname, image, colours))
+        objects.append(car_style((sg, n3, cape, metre), suffix, sname, image, colours))
     objects += dl535e_objects()
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)

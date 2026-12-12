@@ -203,7 +203,7 @@ def grime(P, N, g, lines, weathered=True):
 
     # faint blotchy unevenness everywhere
     dirt += 0.18 * (fbm(x, y, z, 1.3, 4, seed=3) - 0.5)
-    dirt = np.clip(dirt, 0.0, 0.8)
+    dirt = np.clip(dirt * g.get("dirt", 1.0), 0.0, 0.8)     # per-loco strength (geom "dirt")
 
     # dirt is a warm grey-brown: darkens, and pulls toward rust
     rgb = np.stack([1 - 0.55 * dirt, 1 - 0.62 * dirt, 1 - 0.72 * dirt], -1)

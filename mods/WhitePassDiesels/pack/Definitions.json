@@ -205,6 +205,74 @@
       }
     },
     {
+      "identifier": "dibujaron/wpy-ge-truck-metre",
+      "metadata": {
+        "name": "wpy-ge-truck-metre",
+        "description": "GE C-C truck, 34 in wheels, metre gauge",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./wpy-ge-truck-metre",
+        "diameter": 0.8636,
+        "length": 4.22,
+        "numberOfAxles": 3,
+        "wheelTransforms": [
+          {
+            "path": [
+              "Wheelset0"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset1"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset2"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brakes"
+        },
+        "components": {
+          "renderergroup-truck": {
+            "kind": "RendererGroup",
+            "styleClass": "truck",
+            "material": {
+              "materialName": "Truck"
+            },
+            "colorGamma": 1.0,
+            "name": "RendererGroup Truck",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        },
+        "defaultProperties": {}
+      }
+    },
+    {
       "identifier": "dibujaron/wpy-shovelnose",
       "metadata": {
         "name": "GE 84-Ton C-C Shovelnose",
@@ -3338,6 +3406,1051 @@
       }
     },
     {
+      "identifier": "dibujaron/wpy-shovelnose-metre",
+      "metadata": {
+        "name": "GE 84-Ton C-C Shovelnose (metre)",
+        "description": "GE pattern GEX3341 (1954-66), the White Pass 90 class: 84-ton C-C road switcher, Alco 6-251 engine, 800 hp. Metre gauge.",
+        "tags": [
+          "diesel",
+          "ge",
+          "narrow gauge",
+          "gauge:metre",
+          "family:dibujaron/wpy-shovelnose"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "DieselLocomotive",
+        "startingTractiveEffort": 50220,
+        "numMotors": 6,
+        "gearRatio": [
+          74,
+          11
+        ],
+        "wheelDiameterIn": 34.0,
+        "maxHorsepower": 800.0,
+        "maxSpeedMph": 40.0,
+        "notchRpm": [
+          400.0,
+          400.0,
+          475.0,
+          550.0,
+          625.0,
+          700.0,
+          775.0,
+          850.0,
+          1000.0
+        ],
+        "maxVoltage": 600.0,
+        "motorContinuousAmps": 600.0,
+        "styles": {
+          "Renderer.body": {
+            "color": "smooth(#0C0C0C, 0.7)",
+            "color1": "smooth(#0C0C0C, 0.7)",
+            "color2": "smooth(#0C0C0C, 0.7)",
+            "color3": "smooth(#B4B8BC, 0.7)",
+            "image": "./wpy-shovelnose-paintmap-builder"
+          },
+          "Renderer.underframe": {
+            "color": "1C1C1C",
+            "customize-color": "Underframe"
+          },
+          "Renderer.pilot": {
+            "color": "0C0C0C",
+            "customize-color": "Plow / Pilot"
+          },
+          "Renderer.truck": {
+            "color": "1C1C1C",
+            "customize-color": "Trucks"
+          },
+          "Renderer.exhausts": {
+            "color": "4E3426",
+            "customize-color": "Stack"
+          },
+          "Renderer.grilles": {
+            "color": "2A2A2A",
+            "customize-color": "Grilles"
+          },
+          "Renderer.handrails": {
+            "color": "smooth(#B4B8BC, 0.7)",
+            "customize-color": "Handrails"
+          },
+          "Decal.railroadName": {
+            "color": "B4B8BC",
+            "customize-color": "Lettering",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.roadNumber": {
+            "color": "B4B8BC",
+            "customize-color": "Numbers"
+          }
+        },
+        "defaultProperties": {
+          "customize.front": "plow",
+          "customize.stack": "short",
+          "customize.weathering": "clean"
+        },
+        "modelIdentifier": "./wpy-shovelnose",
+        "carType": "LD",
+        "visibleInPlacer": false,
+        "basePrice": 30000,
+        "baseRoadNumber": "90",
+        "weightEmpty": 164600,
+        "truckIdentifier": "dibujaron/wpy-ge-truck-metre",
+        "loadSlots": [
+          {
+            "maximumCapacity": 400.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/diesel-fuel"
+          }
+        ],
+        "truckSeparation": 6.477,
+        "length": 13.753,
+        "couplerHeight": 0.835,
+        "airHosePosition": [
+          -0.345,
+          0.877,
+          0.1
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 40.0,
+        "components": {
+          "body": {
+            "kind": "RendererGroup",
+            "styleClass": "body",
+            "material": {
+              "materialName": "Exterior Colorable"
+            },
+            "colorGamma": 1.0,
+            "name": "Body",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-apply": {
+            "kind": "Script",
+            "scriptAsset": "rr/PaintMapRendererGroup",
+            "scriptInline": "",
+            "parameters": {
+              "styleClasses": [
+                "Renderer.body"
+              ]
+            },
+            "name": "Paint Apply",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "underframe": {
+            "kind": "RendererGroup",
+            "styleClass": "underframe",
+            "material": {
+              "materialName": "Underframe"
+            },
+            "colorGamma": 1.0,
+            "name": "Underframe",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "pilot": {
+            "kind": "RendererGroup",
+            "styleClass": "pilot",
+            "material": {
+              "materialName": "Pilot"
+            },
+            "colorGamma": 1.0,
+            "name": "Pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "exhausts": {
+            "kind": "RendererGroup",
+            "styleClass": "exhausts",
+            "material": {
+              "materialName": "Exhausts"
+            },
+            "colorGamma": 1.0,
+            "name": "Exhausts",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "grilles": {
+            "kind": "RendererGroup",
+            "styleClass": "grilles",
+            "material": {
+              "materialName": "Grille"
+            },
+            "colorGamma": 1.0,
+            "name": "Grilles",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "handrails": {
+            "kind": "RendererGroup",
+            "styleClass": "handrails",
+            "material": {
+              "materialName": "Handrails"
+            },
+            "colorGamma": 1.0,
+            "name": "Handrails",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-plow": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-plow",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front Plow",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-pilot": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-pilot",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front Pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-plow-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-plow"
+              ],
+              "key": "customize.front",
+              "value": "plow",
+              "defaultEnabled": true
+            },
+            "name": "Front Plow Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-pilot-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-pilot"
+              ],
+              "key": "customize.front",
+              "value": "pilot",
+              "defaultEnabled": false
+            },
+            "name": "Front Pilot Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "weathering": {
+            "kind": "Script",
+            "scriptInline": "\n// Swaps the body's albedo and mask for the chosen weathering look. The textures\n// are baked per look by blender/shovelnose.py (clean, weathered).\nvar _observer = null\n\nfunc apply(car) {\n    var look = car.properties[\"customize.weathering\"] ?? \"clean\"\n    for group in car.getComponentsForStyle(\"Renderer.body\") {\n        group.material.setTexture(\"_MainTex\", \"./wpy-shovelnose-albedo-\" + look)\n        group.material.setTexture(\"_MetallicGlossMap\", \"./mgs_wpy-shovelnose-\" + look)\n    }\n}\n\nfunc onModelLoad(car) {\n    apply(car)\n    _observer = car.properties.observe(\"customize.weathering\", false, (changed) => apply(car))\n}\n\nfunc onModelUnload(car) {\n    _observer?.dispose()\n    _observer = null\n}\n",
+            "name": "Weathering",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "stack-short": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-stack-short",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Stack short",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "stack-tall": {
+            "kind": "DetailModel",
+            "model": "./wpy-shovelnose-stack-tall",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Stack tall",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "dieselexhaust-short": {
+            "kind": "DieselExhaust",
+            "name": "DieselExhaust short",
+            "transform": {
+              "position": [
+                0.0,
+                4.19825,
+                -2.45
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "dieselexhaust-tall": {
+            "kind": "DieselExhaust",
+            "name": "DieselExhaust tall",
+            "transform": {
+              "position": [
+                0.0,
+                4.438249999999999,
+                -2.45
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "stack-short-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "stack-short",
+                "dieselexhaust-short"
+              ],
+              "key": "customize.stack",
+              "value": "short",
+              "defaultEnabled": true
+            },
+            "name": "Stack short Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "stack-tall-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "stack-tall",
+                "dieselexhaust-tall"
+              ],
+              "key": "customize.stack",
+              "value": "tall",
+              "defaultEnabled": false
+            },
+            "name": "Stack tall Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                3.8382499999999995,
+                5.98
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                3.45,
+                -6.72
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "horn": {
+            "kind": "Horn",
+            "defaultHornIdentifier": "rr/horn-nathan-m3",
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0.0,
+                3.8982499999999995,
+                3.9
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.72,
+                2.85,
+                4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "conductor-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Conductor Seat",
+            "transform": {
+              "position": [
+                -0.72,
+                2.85,
+                4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-cab-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Left Cab Ladder",
+            "transform": {
+              "position": [
+                -1.4977999999999998,
+                1.05,
+                4.25
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-cab-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Right Cab Ladder",
+            "transform": {
+              "position": [
+                1.4977999999999998,
+                1.05,
+                4.25
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadtarget": {
+            "kind": "LoadTarget",
+            "radius": 1.8,
+            "slotIndex": 0,
+            "name": "LoadTarget",
+            "transform": {
+              "position": [
+                0.0,
+                0.8,
+                0.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              5.5,
+              0.6,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -1.4577999999999998,
+                1.75,
+                -0.6
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              5.5,
+              0.6,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                1.4577999999999998,
+                1.75,
+                -0.6
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.6,
+              0.4,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Left Road Number",
+            "transform": {
+              "position": [
+                -1.4577999999999998,
+                1.95,
+                4.9
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.6,
+              0.4,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Right Road Number",
+            "transform": {
+              "position": [
+                1.4577999999999998,
+                1.95,
+                4.9
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.5,
+              0.3,
+              0.3
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number",
+            "transform": {
+              "position": [
+                0.0,
+                1.95,
+                6.55
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
       "identifier": "dibujaron/wpy-shovelnose-wp",
       "metadata": {
         "name": "White Pass",
@@ -3351,7 +4464,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
           "dibujaron/wpy-shovelnose-3ft",
-          "dibujaron/wpy-shovelnose-3ft6in"
+          "dibujaron/wpy-shovelnose-3ft6in",
+          "dibujaron/wpy-shovelnose-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -3396,7 +4510,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
           "dibujaron/wpy-shovelnose-3ft",
-          "dibujaron/wpy-shovelnose-3ft6in"
+          "dibujaron/wpy-shovelnose-3ft6in",
+          "dibujaron/wpy-shovelnose-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -3441,7 +4556,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
           "dibujaron/wpy-shovelnose-3ft",
-          "dibujaron/wpy-shovelnose-3ft6in"
+          "dibujaron/wpy-shovelnose-3ft6in",
+          "dibujaron/wpy-shovelnose-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -3486,7 +4602,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-shovelnose",
           "dibujaron/wpy-shovelnose-3ft",
-          "dibujaron/wpy-shovelnose-3ft6in"
+          "dibujaron/wpy-shovelnose-3ft6in",
+          "dibujaron/wpy-shovelnose-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -3664,6 +4781,74 @@
       "definition": {
         "kind": "Truck",
         "modelIdentifier": "./wpy-alco-truck-cape",
+        "diameter": 1.016,
+        "length": 4.3,
+        "numberOfAxles": 3,
+        "wheelTransforms": [
+          {
+            "path": [
+              "Wheelset0"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset1"
+            ]
+          },
+          {
+            "path": [
+              "Wheelset2"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brakes"
+        },
+        "components": {
+          "renderergroup-truck": {
+            "kind": "RendererGroup",
+            "styleClass": "truck",
+            "material": {
+              "materialName": "Truck"
+            },
+            "colorGamma": 1.0,
+            "name": "RendererGroup Truck",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        },
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/wpy-alco-truck-metre",
+      "metadata": {
+        "name": "wpy-alco-truck-metre",
+        "description": "Alco/MLW cast C-C truck, 40 in wheels, metre gauge",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./wpy-alco-truck-metre",
         "diameter": 1.016,
         "length": 4.3,
         "numberOfAxles": 3,
@@ -4039,15 +5224,12 @@
             "enabled": true
           },
           "topside": {
-            "kind": "DetailModel",
-            "model": "./wpy-dl535e-topside",
-            "offset": [
-              0,
-              0,
-              0
-            ],
-            "count": 1,
-            "cullScreenHeight": 0.01,
+            "kind": "RendererGroup",
+            "styleClass": "topside",
+            "material": {
+              "materialName": "Topside"
+            },
+            "colorGamma": 1.0,
             "name": "Topside",
             "transform": {
               "position": [
@@ -4202,14 +5384,46 @@
             "parent": null,
             "enabled": true
           },
+          "topside-model": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-topside",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Topside",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "dieselexhaust": {
             "kind": "DieselExhaust",
             "name": "DieselExhaust",
             "transform": {
               "position": [
-                0.0,
-                4.460799999999999,
-                -2.5
+                0.3,
+                4.360799999999999,
+                -1.5544000000000011
               ],
               "rotation": [
                 0,
@@ -4258,9 +5472,9 @@
             "name": "Front Headlight",
             "transform": {
               "position": [
-                0.0,
-                3.950799999999999,
-                4.854399999999999
+                -0.11,
+                3.72,
+                4.385599999999998
               ],
               "rotation": [
                 0,
@@ -4311,7 +5525,7 @@
               "position": [
                 -0.55,
                 4.0207999999999995,
-                4.324399999999999
+                3.545599999999999
               ],
               "rotation": [
                 0,
@@ -4363,7 +5577,7 @@
               "position": [
                 0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -4388,7 +5602,7 @@
               "position": [
                 -0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -4534,7 +5748,7 @@
           "left-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -4543,9 +5757,9 @@
             "name": "Left Lettering",
             "transform": {
               "position": [
-                -1.1300000000000001,
+                -1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -4565,7 +5779,7 @@
           "right-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -4574,9 +5788,9 @@
             "name": "Right Lettering",
             "transform": {
               "position": [
-                1.1300000000000001,
+                1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -4608,7 +5822,7 @@
               "position": [
                 -1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -4640,7 +5854,7 @@
               "position": [
                 1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -4657,28 +5871,60 @@
             "parent": null,
             "enabled": true
           },
-          "front-roadnum": {
+          "front-roadnum-left": {
             "kind": "Decal",
             "size": [
-              0.46,
-              0.1,
-              0.16
+              0.4,
+              0.13,
+              0.14
             ],
             "content": "RoadNumber",
             "image": null,
             "styleClass": "roadNumber, front",
-            "name": "Front Road Number",
+            "name": "Front Road Number Left",
             "transform": {
               "position": [
-                0.0,
-                3.73,
-                4.854399999999999
+                -0.68,
+                3.61,
+                4.164696560298382
               ],
               "rotation": [
                 0.0,
-                1.0,
+                0.9947862,
                 0.0,
-                0.0
+                0.1019821
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum-right": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.13,
+              0.14
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number Right",
+            "transform": {
+              "position": [
+                0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
+                0.0,
+                0.9947862,
+                0.0,
+                -0.1019821
               ],
               "scale": [
                 1,
@@ -5044,15 +6290,12 @@
             "enabled": true
           },
           "topside": {
-            "kind": "DetailModel",
-            "model": "./wpy-dl535e-topside",
-            "offset": [
-              0,
-              0,
-              0
-            ],
-            "count": 1,
-            "cullScreenHeight": 0.01,
+            "kind": "RendererGroup",
+            "styleClass": "topside",
+            "material": {
+              "materialName": "Topside"
+            },
+            "colorGamma": 1.0,
             "name": "Topside",
             "transform": {
               "position": [
@@ -5207,14 +6450,46 @@
             "parent": null,
             "enabled": true
           },
+          "topside-model": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-topside",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Topside",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "dieselexhaust": {
             "kind": "DieselExhaust",
             "name": "DieselExhaust",
             "transform": {
               "position": [
-                0.0,
-                4.460799999999999,
-                -2.5
+                0.3,
+                4.360799999999999,
+                -1.5544000000000011
               ],
               "rotation": [
                 0,
@@ -5263,9 +6538,9 @@
             "name": "Front Headlight",
             "transform": {
               "position": [
-                0.0,
-                3.950799999999999,
-                4.854399999999999
+                -0.11,
+                3.72,
+                4.385599999999998
               ],
               "rotation": [
                 0,
@@ -5316,7 +6591,7 @@
               "position": [
                 -0.55,
                 4.0207999999999995,
-                4.324399999999999
+                3.545599999999999
               ],
               "rotation": [
                 0,
@@ -5368,7 +6643,7 @@
               "position": [
                 0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -5393,7 +6668,7 @@
               "position": [
                 -0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -5539,7 +6814,7 @@
           "left-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -5548,9 +6823,9 @@
             "name": "Left Lettering",
             "transform": {
               "position": [
-                -1.1300000000000001,
+                -1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -5570,7 +6845,7 @@
           "right-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -5579,9 +6854,9 @@
             "name": "Right Lettering",
             "transform": {
               "position": [
-                1.1300000000000001,
+                1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -5613,7 +6888,7 @@
               "position": [
                 -1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -5645,7 +6920,7 @@
               "position": [
                 1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -5662,28 +6937,60 @@
             "parent": null,
             "enabled": true
           },
-          "front-roadnum": {
+          "front-roadnum-left": {
             "kind": "Decal",
             "size": [
-              0.46,
-              0.1,
-              0.16
+              0.4,
+              0.13,
+              0.14
             ],
             "content": "RoadNumber",
             "image": null,
             "styleClass": "roadNumber, front",
-            "name": "Front Road Number",
+            "name": "Front Road Number Left",
             "transform": {
               "position": [
-                0.0,
-                3.73,
-                4.854399999999999
+                -0.68,
+                3.61,
+                4.164696560298382
               ],
               "rotation": [
                 0.0,
-                1.0,
+                0.9947862,
                 0.0,
-                0.0
+                0.1019821
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum-right": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.13,
+              0.14
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number Right",
+            "transform": {
+              "position": [
+                0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
+                0.0,
+                0.9947862,
+                0.0,
+                -0.1019821
               ],
               "scale": [
                 1,
@@ -6049,15 +7356,12 @@
             "enabled": true
           },
           "topside": {
-            "kind": "DetailModel",
-            "model": "./wpy-dl535e-topside",
-            "offset": [
-              0,
-              0,
-              0
-            ],
-            "count": 1,
-            "cullScreenHeight": 0.01,
+            "kind": "RendererGroup",
+            "styleClass": "topside",
+            "material": {
+              "materialName": "Topside"
+            },
+            "colorGamma": 1.0,
             "name": "Topside",
             "transform": {
               "position": [
@@ -6212,14 +7516,46 @@
             "parent": null,
             "enabled": true
           },
+          "topside-model": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-topside",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Topside",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "dieselexhaust": {
             "kind": "DieselExhaust",
             "name": "DieselExhaust",
             "transform": {
               "position": [
-                0.0,
-                4.460799999999999,
-                -2.5
+                0.3,
+                4.360799999999999,
+                -1.5544000000000011
               ],
               "rotation": [
                 0,
@@ -6268,9 +7604,9 @@
             "name": "Front Headlight",
             "transform": {
               "position": [
-                0.0,
-                3.950799999999999,
-                4.854399999999999
+                -0.11,
+                3.72,
+                4.385599999999998
               ],
               "rotation": [
                 0,
@@ -6321,7 +7657,7 @@
               "position": [
                 -0.55,
                 4.0207999999999995,
-                4.324399999999999
+                3.545599999999999
               ],
               "rotation": [
                 0,
@@ -6373,7 +7709,7 @@
               "position": [
                 0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -6398,7 +7734,7 @@
               "position": [
                 -0.72,
                 3.23,
-                4.1743999999999994
+                3.395599999999999
               ],
               "rotation": [
                 0,
@@ -6544,7 +7880,7 @@
           "left-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -6553,9 +7889,9 @@
             "name": "Left Lettering",
             "transform": {
               "position": [
-                -1.1300000000000001,
+                -1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -6575,7 +7911,7 @@
           "right-lettering": {
             "kind": "Decal",
             "size": [
-              3.0,
+              2.8,
               0.55,
               0.05
             ],
@@ -6584,9 +7920,9 @@
             "name": "Right Lettering",
             "transform": {
               "position": [
-                1.1300000000000001,
+                1.01,
                 3.2,
-                -0.6
+                -1.6544000000000008
               ],
               "rotation": [
                 0.0,
@@ -6618,7 +7954,7 @@
               "position": [
                 -1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -6650,7 +7986,7 @@
               "position": [
                 1.4577999999999998,
                 2.05,
-                4.15
+                3.045599999999999
               ],
               "rotation": [
                 0.0,
@@ -6667,28 +8003,1126 @@
             "parent": null,
             "enabled": true
           },
-          "front-roadnum": {
+          "front-roadnum-left": {
             "kind": "Decal",
             "size": [
-              0.46,
-              0.1,
-              0.16
+              0.4,
+              0.13,
+              0.14
             ],
             "content": "RoadNumber",
             "image": null,
             "styleClass": "roadNumber, front",
-            "name": "Front Road Number",
+            "name": "Front Road Number Left",
             "transform": {
               "position": [
+                -0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
                 0.0,
-                3.73,
-                4.854399999999999
+                0.9947862,
+                0.0,
+                0.1019821
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum-right": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.13,
+              0.14
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number Right",
+            "transform": {
+              "position": [
+                0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
+                0.0,
+                0.9947862,
+                0.0,
+                -0.1019821
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.16,
+              0.12
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, rear",
+            "name": "Rear Road Number",
+            "transform": {
+              "position": [
+                0.45,
+                3.32,
+                -6.285599999999999
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/wpy-dl535e-metre",
+      "metadata": {
+        "name": "MLW DL-535E (metre)",
+        "description": "MLW DL-535E (1969-71), the White Pass 100 class: 1,200 hp C-C hood unit, Alco 6-251D engine, six GE 764 motors. Metre gauge.",
+        "tags": [
+          "diesel",
+          "alco",
+          "mlw",
+          "narrow gauge",
+          "gauge:metre",
+          "family:dibujaron/wpy-dl535e"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "DieselLocomotive",
+        "startingTractiveEffort": 43200,
+        "numMotors": 6,
+        "gearRatio": [
+          90,
+          17
+        ],
+        "wheelDiameterIn": 40.0,
+        "maxHorsepower": 1200.0,
+        "maxSpeedMph": 40.0,
+        "notchRpm": [
+          400.0,
+          400.0,
+          500.0,
+          600.0,
+          700.0,
+          800.0,
+          900.0,
+          1000.0,
+          1100.0
+        ],
+        "maxVoltage": 800.0,
+        "motorContinuousAmps": 750.0,
+        "styles": {
+          "Renderer.body": {
+            "color": "smooth(#0C0C0C, 0.7)",
+            "color1": "smooth(#0C0C0C, 0.7)",
+            "color2": "smooth(#0C0C0C, 0.7)",
+            "color3": "smooth(#B4B8BC, 0.7)",
+            "image": "./wpy-dl535e-paintmap-builder"
+          },
+          "Renderer.underframe": {
+            "color": "1C1C1C",
+            "customize-color": "Underframe"
+          },
+          "Renderer.pilot": {
+            "color": "0C0C0C",
+            "customize-color": "Plow / Pilot"
+          },
+          "Renderer.truck": {
+            "color": "1C1C1C",
+            "customize-color": "Trucks"
+          },
+          "Renderer.exhausts": {
+            "color": "1C1C1C",
+            "customize-color": "Stack"
+          },
+          "Renderer.grilles": {
+            "color": "2A2A2A",
+            "customize-color": "Grilles"
+          },
+          "Renderer.handrails": {
+            "color": "smooth(#B4B8BC, 0.7)",
+            "customize-color": "Handrails"
+          },
+          "Renderer.topside": {
+            "color": "smooth(#0C0C0C, 0.7)",
+            "customize-color": "Roof Equipment"
+          },
+          "Decal.railroadName": {
+            "color": "B4B8BC",
+            "customize-color": "Lettering",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.roadNumber": {
+            "color": "B4B8BC",
+            "customize-color": "Numbers"
+          }
+        },
+        "defaultProperties": {
+          "customize.front": "plow",
+          "customize.weathering": "clean"
+        },
+        "modelIdentifier": "./wpy-dl535e",
+        "carType": "LD",
+        "visibleInPlacer": false,
+        "basePrice": 45000,
+        "baseRoadNumber": "101",
+        "weightEmpty": 208900,
+        "truckIdentifier": "dibujaron/wpy-alco-truck-metre",
+        "loadSlots": [
+          {
+            "maximumCapacity": 1000.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/diesel-fuel"
+          }
+        ],
+        "truckSeparation": 7.01,
+        "length": 14.064,
+        "couplerHeight": 0.835,
+        "airHosePosition": [
+          -0.345,
+          0.877,
+          0.1
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 40.0,
+        "components": {
+          "body": {
+            "kind": "RendererGroup",
+            "styleClass": "body",
+            "material": {
+              "materialName": "DL535E Exterior Colorable"
+            },
+            "colorGamma": 1.0,
+            "name": "Body",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-apply": {
+            "kind": "Script",
+            "scriptAsset": "rr/PaintMapRendererGroup",
+            "scriptInline": "",
+            "parameters": {
+              "styleClasses": [
+                "Renderer.body"
+              ]
+            },
+            "name": "Paint Apply",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "underframe": {
+            "kind": "RendererGroup",
+            "styleClass": "underframe",
+            "material": {
+              "materialName": "Underframe"
+            },
+            "colorGamma": 1.0,
+            "name": "Underframe",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "pilot": {
+            "kind": "RendererGroup",
+            "styleClass": "pilot",
+            "material": {
+              "materialName": "Pilot"
+            },
+            "colorGamma": 1.0,
+            "name": "Pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "exhausts": {
+            "kind": "RendererGroup",
+            "styleClass": "exhausts",
+            "material": {
+              "materialName": "Exhausts"
+            },
+            "colorGamma": 1.0,
+            "name": "Exhausts",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "grilles": {
+            "kind": "RendererGroup",
+            "styleClass": "grilles",
+            "material": {
+              "materialName": "Grille"
+            },
+            "colorGamma": 1.0,
+            "name": "Grilles",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "handrails": {
+            "kind": "RendererGroup",
+            "styleClass": "handrails",
+            "material": {
+              "materialName": "Handrails"
+            },
+            "colorGamma": 1.0,
+            "name": "Handrails",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "topside": {
+            "kind": "RendererGroup",
+            "styleClass": "topside",
+            "material": {
+              "materialName": "Topside"
+            },
+            "colorGamma": 1.0,
+            "name": "Topside",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-plow": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-plow",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front plow",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-pilot": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-pilot",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Front pilot",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": false
+          },
+          "front-plow-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-plow"
+              ],
+              "key": "customize.front",
+              "value": "plow",
+              "defaultEnabled": true
+            },
+            "name": "Front plow Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-pilot-script": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "front-pilot"
+              ],
+              "key": "customize.front",
+              "value": "pilot",
+              "defaultEnabled": false
+            },
+            "name": "Front pilot Script",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "topside-model": {
+            "kind": "DetailModel",
+            "model": "./wpy-dl535e-topside",
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.01,
+            "name": "Topside",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "dieselexhaust": {
+            "kind": "DieselExhaust",
+            "name": "DieselExhaust",
+            "transform": {
+              "position": [
+                0.3,
+                4.360799999999999,
+                -1.5544000000000011
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "weathering": {
+            "kind": "Script",
+            "scriptInline": "\n// Swaps the body's albedo and mask for the chosen weathering look. The textures\n// are baked per look by blender/dl535e.py (clean, weathered).\nvar _observer = null\n\nfunc apply(car) {\n    var look = car.properties[\"customize.weathering\"] ?? \"clean\"\n    for group in car.getComponentsForStyle(\"Renderer.body\") {\n        group.material.setTexture(\"_MainTex\", \"./wpy-dl535e-albedo-\" + look)\n        group.material.setTexture(\"_MetallicGlossMap\", \"./mgs_wpy-dl535e-\" + look)\n    }\n}\n\nfunc onModelLoad(car) {\n    apply(car)\n    _observer = car.properties.observe(\"customize.weathering\", false, (changed) => apply(car))\n}\n\nfunc onModelUnload(car) {\n    _observer?.dispose()\n    _observer = null\n}\n",
+            "name": "Weathering",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                -0.11,
+                3.72,
+                4.385599999999998
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                -0.33,
+                3.32,
+                -6.365599999999999
               ],
               "rotation": [
                 0.0,
                 1.0,
                 0.0,
                 0.0
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "horn": {
+            "kind": "Horn",
+            "defaultHornIdentifier": "rr/horn-nathan-m3",
+            "name": "Horn",
+            "transform": {
+              "position": [
+                -0.55,
+                4.0207999999999995,
+                3.545599999999999
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.72,
+                3.23,
+                3.395599999999999
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "conductor-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Conductor Seat",
+            "transform": {
+              "position": [
+                -0.72,
+                3.23,
+                3.395599999999999
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-front-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Left Front Ladder",
+            "transform": {
+              "position": [
+                -1.61,
+                1.0,
+                6.325599999999999
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-rear-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Left Rear Ladder",
+            "transform": {
+              "position": [
+                -1.61,
+                1.0,
+                -6.325599999999999
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-front-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Right Front Ladder",
+            "transform": {
+              "position": [
+                1.61,
+                1.0,
+                6.325599999999999
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-rear-ladder": {
+            "kind": "Ladder",
+            "height": 1.4,
+            "name": "Right Rear Ladder",
+            "transform": {
+              "position": [
+                1.61,
+                1.0,
+                -6.325599999999999
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadtarget": {
+            "kind": "LoadTarget",
+            "radius": 1.8,
+            "slotIndex": 0,
+            "name": "LoadTarget",
+            "transform": {
+              "position": [
+                0.0,
+                0.8,
+                0.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              2.8,
+              0.55,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -1.01,
+                3.2,
+                -1.6544000000000008
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              2.8,
+              0.55,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                1.01,
+                3.2,
+                -1.6544000000000008
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.75,
+              0.5,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Left Road Number",
+            "transform": {
+              "position": [
+                -1.4577999999999998,
+                2.05,
+                3.045599999999999
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-roadnum": {
+            "kind": "Decal",
+            "size": [
+              0.75,
+              0.5,
+              0.08
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, cab",
+            "name": "Right Road Number",
+            "transform": {
+              "position": [
+                1.4577999999999998,
+                2.05,
+                3.045599999999999
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum-left": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.13,
+              0.14
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number Left",
+            "transform": {
+              "position": [
+                -0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
+                0.0,
+                0.9947862,
+                0.0,
+                0.1019821
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-roadnum-right": {
+            "kind": "Decal",
+            "size": [
+              0.4,
+              0.13,
+              0.14
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "roadNumber, front",
+            "name": "Front Road Number Right",
+            "transform": {
+              "position": [
+                0.68,
+                3.61,
+                4.164696560298382
+              ],
+              "rotation": [
+                0.0,
+                0.9947862,
+                0.0,
+                -0.1019821
               ],
               "scale": [
                 1,
@@ -6748,7 +9182,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-dl535e",
           "dibujaron/wpy-dl535e-3ft",
-          "dibujaron/wpy-dl535e-3ft6in"
+          "dibujaron/wpy-dl535e-3ft6in",
+          "dibujaron/wpy-dl535e-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -6796,7 +9231,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-dl535e",
           "dibujaron/wpy-dl535e-3ft",
-          "dibujaron/wpy-dl535e-3ft6in"
+          "dibujaron/wpy-dl535e-3ft6in",
+          "dibujaron/wpy-dl535e-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -6844,7 +9280,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-dl535e",
           "dibujaron/wpy-dl535e-3ft",
-          "dibujaron/wpy-dl535e-3ft6in"
+          "dibujaron/wpy-dl535e-3ft6in",
+          "dibujaron/wpy-dl535e-metre"
         ],
         "styles": {
           "Renderer.body": {
@@ -6892,7 +9329,8 @@
         "carIdentifiers": [
           "dibujaron/wpy-dl535e",
           "dibujaron/wpy-dl535e-3ft",
-          "dibujaron/wpy-dl535e-3ft6in"
+          "dibujaron/wpy-dl535e-3ft6in",
+          "dibujaron/wpy-dl535e-metre"
         ],
         "styles": {
           "Renderer.body": {

@@ -72,20 +72,27 @@ SCHEMES = {
 # hood; the short hood dark, with the light colour over its top and coming
 # down its front in a "V" to a point on the centre line (outlined in black on
 # the White Pass units). Photos of 101, 104.
-# g: belt, hood (hood top), deck, cab_front, short_front, short_top, short_hw
+# g: belt, hood (hood top), deck, cab_front, cab_point, cab_hw, short_front,
+# short_top, short_crown, short_r, short_hw
+
+def dl_cab_face(x, g):
+    """y of the cab's pointed front wall at x."""
+    return g["cab_front"] + g["cab_point"] * (1.0 - np.clip(np.abs(x) / g["cab_hw"], 0, 1))
+
 
 def dl_arch(x, y, z, g):
     """Height of the V line on the short hood at (x, y), and a mask of where it
-    applies. Straight from near the top at the front corners down to its point
-    at about 40% of the height on the centre line; along the sides it runs at
-    the belt height, so stripes carry on round onto the cab."""
+    applies. Straight from the top of the side at the front corners down to its
+    point at about 40% of the height on the centre line; along the sides it runs
+    where the top's rounding starts, so the sides are the lower colour right up
+    to it (104, 110, model photo of 106)."""
     hw, top, deck = g["short_hw"], g["short_top"], g["deck"]
     yf = g["short_front"]
-    on_short = (y > g["cab_front"] + 0.02) & (z < top + 0.05)
+    on_short = (y > dl_cab_face(x, g) + 0.02) & (z < top + g["short_crown"] + 0.05)
     side_run = np.clip((yf - 0.10) - y, 0.0, None)          # distance back along the side
     p = np.where(np.abs(x) > hw - 0.10, np.abs(x) + side_run, np.abs(x))
     lo_c = deck + 0.38 * (top - deck)          # the point
-    lo_e = g["belt"]                           # at the corners and along the sides: meets the belt line
+    lo_e = top - g["short_r"]                  # at the corners and along the sides: the top's rounding
     arch = lo_c + (lo_e - lo_c) * np.clip(p / hw, 0, 1)
     return arch, on_short
 
@@ -106,7 +113,9 @@ def _dl_body(x, y, z, g, stripe):
 def _dl_roofs(zone, x, y, z, g, cab_roof=True):
     """Extra (0) on the roof of the hood and cab and on the radiator housing;
     the cab front's rounded top edge stays the body colour."""
-    roof = (z > g["hood"] - 0.10) & (y < g["cab_front"] - 0.12)
+    # the hood and cab roofs are arches: the roof colour comes down them to
+    # about where they turn steep (the cab's sides are straight to 0.22 below the hood top)
+    roof = (z > g["hood"] - 0.22) & (y < dl_cab_face(x, g) - 0.12)
     return np.where(roof, 0, zone)
 
 

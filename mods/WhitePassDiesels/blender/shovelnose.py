@@ -1471,8 +1471,10 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE, prefix="wpy-shovelnose", ge
     for look, (rgb, clean) in looks.items():
         mask = np.zeros((size, size, 4), np.float32)
         mask[..., 1] = ao_g
-        # weathered paint is chalky all over and duller still where grimy
-        mask[..., 3] = (0.55 + 0.45 * clean) if look == "clean" else (0.30 + 0.30 * clean)
+        # paint in service is satin, not showroom gloss (the user: the old clean
+        # look, 0.55-1.0, gleamed): the default look keeps the weathered finish
+        # without its dirt; weathered is chalky all over and duller still where grimy
+        mask[..., 3] = (0.42 + 0.12 * clean) if look == "clean" else (0.30 + 0.30 * clean)
         save(f"mgs_{prefix}-{look}.png", mask, size)
         # albedo is imported as sRGB: encode the linear grime multiplier
         srgb = np.where(rgb <= 0.0031308, rgb * 12.92,

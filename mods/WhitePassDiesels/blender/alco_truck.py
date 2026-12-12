@@ -151,7 +151,7 @@ def build_all(gauge, mats):
     return objs
 
 
-GAUGES = {"sg": 56.5, "n3": 36.0, "cape": 42.0}
+GAUGES = {"sg": 56.5, "n3": 36.0, "cape": 42.0, "metre": 1000 / 25.4}
 
 
 def export(models):

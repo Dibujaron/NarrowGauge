@@ -51,37 +51,48 @@ Z_DECK = 1.45                             # walkway / top of the frame
 Z_SILL_BOT = 1.12                         # underside of the side sill
 HW_DECK = 1.56                            # half-width over the frame (10'-3")
 HW_HOOD = 9.5 * FT / 2                    # cab, 9'-6" (the sheet's "hood width")
-LONG_R = 0.30                             # the Alco long hood: big radius on its top edges and round the end (fromback.jpeg)
-HW_LONG = 1.12                            # long hood, narrower than the cab: walkways along it (photo of 107, 2004)
+LONG_R = 0.20                             # the Alco long hood: rounded round its end (fromback.jpeg)
+LONG_ARCH = 0.40                          # its roof an arch across, the sides curving into it (frontpoint_1, the models)
+HW_LONG = 1.00                            # long hood, narrower than the cab: walkways along it to doors in the cab's back wall
 HW_SHORT = 0.95                           # short hood, narrower: walkways to the cab front doors
 Z_HOOD = 12 * FT + 8 * IN                 # 3.861, top of the long hood
-Z_CAB = Z_HOOD                            # original cab: roof in line with the long hood (101, 104, 107)
-Z_SHORT = 3.00                            # top of the short hood
+Z_CAB = 13 * FT                           # cab roof at its crown (the MLW sheet's 13'-0")
+CAB_ARCH = 0.32                           # the cab roof is arched too: the front's outline, the doors' slanted tops (frontpoint_1)
+Z_SHORT = 2.86                            # top of the short hood at its sides, just under the windshields
+SHORT_CROWN = 0.07                        # the short hood's top is curved across (frontpoint_1, model photo frontpoint_2)
+SHORT_R = 0.14                            # its top edges, rounded
 Z_BELT = 2.55                             # upper / lower colour split (about halfway up the hood)
 
 Y_SHORT_F = Y_SILL - 0.46                 # short hood front, a narrow front platform ahead of it
-Y_CAB_F = TRUCK_C + 4 * FT                # cab front wall at its corners, 4 ft ahead of the front truck centre
-CAB_POINT = 0.10                          # the cab front angles forward to a point at the centre line
-Y_CAB_R = Y_CAB_F - 2.40                  # back of the cab, a short one (photo of 107 on a trailer, cab.jpeg)
-CAB_SLIDER_Y = Y_CAB_F - 0.60             # cab side window, two panes
-CAB_DOOR_Y = Y_CAB_R + 0.65               # cab side door, at the back of the cab
-CAB_DOOR_W = 0.78
+# A long nose (broadside of 104 scaled by its trucks: the short hood's side runs
+# about 3.1 m ahead of the front truck centre, the cab front about 0.6 m)
+Y_CAB_F = Y_SHORT_F - 2.30                # cab front wall at its corners: a 2.3 m short hood
+CAB_POINT = 0.30                          # the whole cab front, roof edge included, comes to a point (frontpoint_1)
+CAB_FRONT_R = (0.10, 0.04)                # the cab front's top edge and corners, rounded, following the point
+Y_CAB_R = Y_CAB_F - 1.80                  # back of the cab (104: 1.4-1.5 m of cab side, 103: 1.7 m)
+CAB_SLIDER_Y = (Y_CAB_F + Y_CAB_R) / 2    # cab side window, two panes, about centred (104, 108)
+REAR_DOOR_X = (1.03, 1.43)                # doors in the cab's back wall to the long hood walkways, |x|
 Y_HOOD_R = -Y_SILL + 0.50                 # long hood rear end, a rear platform behind it
 Y_RAD = -4.14                             # radiator housing from here to the rear end
-Z_RAD = Z_HOOD + 0.65
+Z_RAD = Z_HOOD + 0.30                     # low: about half a metre above the hood's shoulder (104)
 SHELL = 0.05
 SINK = 0.02                               # hood solids start this far below the deck
+
+FILTERS_Y = (-4.26, -4.68)
 
 AXLES_F = [TRUCK_C + PITCH, TRUCK_C, TRUCK_C - PITCH]
 AXLES_R = [-TRUCK_C + PITCH, -TRUCK_C, -TRUCK_C - PITCH]
 
-STACK_Y = -2.50
-DOOR_LOUVRES = (0.67, -0.75)          # the two louvred hood doors behind the cab
+STACK_Y = Y_CAB_F - 5.50                  # 104: a third of the way back
+DOOR_LOUVRES = (Y_CAB_R - 0.80, Y_CAB_R - 1.82)   # the two louvred hood doors behind the cab (104)
 # lens faces of the two headlights (the game's Headlight sits on each; one per end,
 # or its glow shows between twin lamps)
-HEADLIGHT_FRONT = (0.0, Y_CAB_F + CAB_POINT + 0.03, Z_HOOD + 0.09)
+# front: twin sealed beams in a box on the point (104, 108, 110); the game light on the left lens
+HL_TWIN_X, HL_Z = 0.11, 3.72
+HEADLIGHT_FRONT = (-HL_TWIN_X, Y_CAB_F + CAB_POINT + 0.14, HL_Z)
+STACK_X = 0.30                            # the stack is off the centre line, a vent box beside it (model photo)
 HEADLIGHT_REAR = (-0.33, Y_HOOD_R - 0.16, 3.32)   # below the end's big top rounding
-STACK_TOP = Z_HOOD + 0.60
+STACK_TOP = Z_HOOD + 0.50
 
 
 # --- rounded blocks ---------------------------------------------------------
@@ -89,15 +100,22 @@ STACK_TOP = Z_HOOD + 0.60
 NA = 8          # segments in a rounded edge
 
 
-def section(hw, z0, top, r, ns=3):
+def section(hw, z0, top, r, ns=3, crown=None):
     """Closed section (x, z): up the left side, round the top corners, down the
-    right; the bottom closes back to the start."""
+    right; the bottom closes back to the start. `crown`: the top bows up this
+    much on the centre line (a parabola between the corner roundings); None
+    for a flat top without the extra points."""
     r = max(min(r, hw - 0.005, top - z0 - 0.005), 0.0)
     zt = top - r
     pts = [(-hw, z0 + (zt - z0) * k / ns) for k in range(ns + 1)]
     for k in range(1, NA + 1):
         a = math.pi - math.pi / 2 * k / NA
         pts.append((-hw + r + r * math.cos(a), zt + r * math.sin(a)))
+    if crown is not None:
+        xc = hw - r
+        for k in range(1, 12):
+            x = -xc + 2 * xc * k / 12
+            pts.append((x, top + crown * (1 - (x / xc) ** 2)))
     for k in range(NA + 1):
         a = math.pi / 2 - math.pi / 2 * k / NA
         pts.append((hw - r + r * math.cos(a), zt + r * math.sin(a)))
@@ -105,7 +123,32 @@ def section(hw, z0, top, r, ns=3):
     return pts
 
 
-def block(m, mat, hw, z0, top, y0, y1, r, front=(0.0, 0.0), rear=(0.0, 0.0), step=0.8):
+def section_arch(hw, z0, top, h, ns=3, na=16):
+    """Closed section (x, z): straight sides up to top - h, then a half-ellipse
+    roof h high to `top` (the sides curve into it, no flat)."""
+    h = max(min(h, top - z0 - 0.01), 0.01)
+    zs = top - h
+    pts = [(-hw, z0 + (zs - z0) * k / ns) for k in range(ns + 1)]
+    pts += [(hw * math.cos(math.pi - math.pi * k / na), zs + h * math.sin(math.pi - math.pi * k / na))
+            for k in range(1, na)]
+    pts += [(hw, zs + (z0 - zs) * k / ns) for k in range(ns + 1)]
+    return pts
+
+
+def hood_top(x):
+    """Height of the long hood's arched roof at x."""
+    t = max(0.0, 1.0 - (x / HW_LONG) ** 2)
+    return Z_HOOD - LONG_ARCH + LONG_ARCH * math.sqrt(t)
+
+
+def cab_top(x):
+    """Height of the cab's arched roof at x (away from its rounded front edge)."""
+    t = max(0.0, 1.0 - (x / HW_HOOD) ** 2)
+    return Z_CAB - CAB_ARCH + CAB_ARCH * math.sqrt(t)
+
+
+def block(m, mat, hw, z0, top, y0, y1, r, front=(0.0, 0.0), rear=(0.0, 0.0), step=0.8, crown=0.0,
+          arch=0.0, xc=0.0, rings_out=None):
     """A closed rounded block along y: section(hw, z0, top, r); each end may be
     rounded, (top-edge radius, plan-corner radius)."""
     ft, fp = front
@@ -127,7 +170,14 @@ def block(m, mat, hw, z0, top, y0, y1, r, front=(0.0, 0.0), rear=(0.0, 0.0), ste
     for y in ys:
         dt = S.round_off(y, y1, ft, 1) + S.round_off(y, y0, rt, -1)
         dp = S.round_off(y, y1, fp, 1) + S.round_off(y, y0, rp, -1)
-        rings.append([(x, y, z) for x, z in section(hw - dp, z0, top - dt, r)])
+        if arch:
+            sec = section_arch(hw - dp, z0, top - dt, arch)
+        else:
+            sec = section(hw - dp, z0, top - dt, r, crown=crown * (1 - dt / max(ft, rt, 1e-6)) if crown else None)
+        rings.append([(x + xc, y, z) for x, z in sec])
+    if rings_out is not None:            # caller makes the faces (the cab's pointed front)
+        rings_out.extend(rings)
+        return
     m.loft(mat, rings)
     m.faces(mat, [list(reversed(rings[0])), rings[-1]])
 
@@ -144,27 +194,44 @@ def cab_face_frame(s):
     return u, d
 
 
-def point_front(ob, run=0.14):
-    """Push the cab front forward to its centre point (the last `run` of the block)."""
-    for v in ob.data.vertices:
-        t = (v.co.y - (Y_CAB_F - run)) / run
-        if t > 0:
-            v.co.y += CAB_POINT * (1.0 - min(abs(v.co.x), HW_HOOD) / HW_HOOD) * min(t, 1.0)
+def cab_solid(m):
+    """The cab: an arched roof (CAB_ARCH) on straight sides, lofted along y with
+    a rounded front edge, then sheared so the front comes to a point on the
+    centre line. The shear moves points only along y by an amount that depends
+    on x, so the arched roof and the flat sides keep their shape; the front
+    face becomes two flat halves, the rounded roof edge following the point."""
+    hw = HW_HOOD
+    rings = []
+    block(m, "body", hw, Z_DECK - SINK, Z_CAB, Y_CAB_R, Y_CAB_F, 0.0, front=CAB_FRONT_R, rear=(0.05, 0.03),
+          step=0.3, arch=CAB_ARCH, rings_out=rings)
+    y_a, y_b = Y_CAB_R + 0.30, Y_CAB_F - max(CAB_FRONT_R)
+    for ring in rings:
+        for i, (x, y, z) in enumerate(ring):
+            ramp = min(max((y - y_a) / (y_b - y_a), 0.0), 1.0)
+            ring[i] = (x, y + CAB_POINT * (1.0 - min(abs(x), hw) / hw) * ramp, z)
+    m.loft("body", rings)
+    front = rings[-1]
+    c = (0.0, Y_CAB_F + CAB_POINT, (Z_DECK + Z_CAB) / 2)        # on the ridge where the two halves meet
+    n = len(front)
+    m.faces("body", [list(reversed(rings[0]))] + [[c, front[i], front[(i + 1) % n]] for i in range(n)])
+
+
+def cab_front_top(x):
+    """Top of the flat part of the cab front at x: under the arched roof's rounded front edge."""
+    return cab_top(x) - CAB_FRONT_R[0] - 0.02
 
 
 def hull_solids(m):
     """Cab, its roof in line with the long hood (101, 104, 107); the long hood,
     narrower, with the Alco end: big rounded top edge and corners (107, 2004);
     the narrow short hood. Unioned afterwards."""
-    block(m, "body", HW_HOOD, Z_DECK - SINK, Z_HOOD, Y_CAB_R, Y_CAB_F, 0.15,
-          front=(0.10, 0.04), rear=(0.06, 0.03), step=0.4)
+    cab_solid(m)
     hood = m.finish("cab", MATS)[0]
-    point_front(hood)
-    block(m, "body", HW_LONG, Z_DECK - SINK - 0.01, Z_HOOD - 0.005, Y_HOOD_R, Y_CAB_R + 0.10, LONG_R,
-          rear=(LONG_R, 0.24), step=0.5)
+    block(m, "body", HW_LONG, Z_DECK - SINK - 0.01, Z_HOOD - 0.005, Y_HOOD_R, Y_CAB_R + 0.10, 0.0,
+          rear=(LONG_R, 0.24), step=0.5, arch=LONG_ARCH)
     long_hood = m.finish("long", MATS)[0]
-    block(m, "body", HW_SHORT, Z_DECK - SINK - 0.02, Z_SHORT, Y_CAB_F - 0.08, Y_SHORT_F, 0.12,
-          front=(0.12, 0.07), step=0.3)
+    block(m, "body", HW_SHORT, Z_DECK - SINK - 0.02, Z_SHORT, Y_CAB_F - 0.08, Y_SHORT_F, SHORT_R,
+          front=(0.22, 0.10), step=0.3, crown=SHORT_CROWN)
     short = m.finish("short", MATS)[0]
     return hood, long_hood, short
 
@@ -194,53 +261,67 @@ def openings():
     # line over the short hood, a door window each side of that
     for s in (-1, 1):
         u, d = cab_face_frame(s)
-        for x, w, h, kind in ((0.47, 0.74, 0.56, "front"), (1.20, 0.30, 0.62, "door")):
-            out.append(((s * x, cab_face_y(x) - 0.004, 3.34 if kind == "front" else 3.31), u, Z, d, w, h, kind))
+        # windshields low and wide with rounded corners, the door windows tall
+        # portholes rounded at their ends (frontpoint_1)
+        for x, w, h, zc, kind in ((0.50, 0.84, 0.46, 3.23, "front"), (1.20, 0.28, 0.72, 3.20, "door")):
+            out.append(((s * x, cab_face_y(x) - 0.004, zc), u, Z, d, w, h, kind))
     for s in (-1, 1):
         n = Vector((s, 0, 0))
-        # cab side: a two-pane sliding window at the front, a door at the back with a
-        # tall window with round corners (cab.jpeg, 107)
-        out.append(((s * HW_HOOD, CAB_SLIDER_Y, 3.30), Y, Z, n, 0.85, 0.62, "slider"))
-        out.append(((s * HW_HOOD, CAB_DOOR_Y, 3.27), Y, Z, n, 0.40, 0.86, "side"))
-        # hood: door louvres, upper and lower, on the two doors behind the cab (104, 108)
+        # cab side: one two-pane window, its sill on the belt, its top well under
+        # the roof (104, 103, 108)
+        out.append(((s * HW_HOOD, CAB_SLIDER_Y, Z_BELT + 0.41), Y, Z, n, 0.80, 0.78, "slider"))
+        # cab back wall: a door each side of the long hood, a tall window in it
+        out.append(((s * sum(REAR_DOOR_X) / 2, Y_CAB_R - 0.004, 3.12), X, Z, -Y, 0.24, 0.66, "door"))
+        # hood: door louvres, upper and lower, on the two doors behind the cab: tall,
+        # the upper one from the belt up, the lower one just under it (104, 108)
         for yc in DOOR_LOUVRES:
-            out.append(((s * HW_LONG, yc, 3.12), Y, Z, n, 0.55, 0.42, "louvre"))
-            out.append(((s * HW_LONG, yc, 2.06), Y, Z, n, 0.55, 0.42, "louvre"))
-        # two narrow upper louvres ahead of the radiator (104)
-        for yc in (-4.26, -4.68):
-            out.append(((s * HW_LONG, yc, 3.15), Y, Z, n, 0.28, 0.46, "louvre"))
+            out.append(((s * HW_LONG, yc, Z_BELT + 0.32), Y, Z, n, 0.50, 0.66, "louvre"))
+            out.append(((s * HW_LONG, yc, Z_BELT - 0.48), Y, Z, n, 0.50, 0.55, "louvre"))
+        # two narrow upper louvres ahead of the radiator on the left (104); the
+        # right has raised filter boxes there instead (model photo, frontpoint_2)
+        if s < 0:
+            for yc in FILTERS_Y:
+                out.append(((s * HW_LONG, yc, Z_BELT + 0.32), Y, Z, n, 0.28, 0.66, "louvre"))
         # big radiator intake at the rear (104, 107 rear, D&S 107)
-        out.append(((s * HW_LONG, -5.38, 2.50), Y, Z, n, 1.05, 1.85, "louvre"))     # nearly deck to roof (fromback.jpeg)
+        out.append(((s * HW_LONG, -5.38, 2.48), Y, Z, n, 1.05, 1.80, "radiator"))     # nearly deck to roof (fromback.jpeg)
     return out
+
+
+OPENING_R = {"louvre": 0.02, "radiator": 0.02, "slider": 0.05, "front": 0.09, "door": 0.11}
+SLATTED = ("louvre", "radiator")
 
 
 def cutters(m):
     for c, u, v, d, w, h, kind in openings():
-        rr = {"louvre": 0.02, "side": 0.10}.get(kind, 0.04)
-        m.prism("interior", S.rounded_rect(w, h, rr), c, u, v, d, 0.30, 0.30)
+        m.prism("interior", S.rounded_rect(w, h, OPENING_R.get(kind, 0.04)), c, u, v, d, 0.30, 0.30)
 
 
 def glazing(m):
     polys = []
     for c, u, v, d, w, h, kind in openings():
-        if kind == "louvre":
+        if kind in SLATTED:
             continue
         c = Vector(c)
         q = [c + a * u + b * v - d * (SHELL / 2) for a, b in
              ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
         nrm = (q[1] - q[0]).cross(q[3] - q[0])
         polys.append(q if nrm.dot(d) > 0 else q[::-1])
-        if kind == "slider":                     # the sash bar between the two panes
-            m.prism("steel", [(-0.012, -h / 2), (0.012, -h / 2), (0.012, h / 2), (-0.012, h / 2)],
-                    c, u, v, d, SHELL / 2 + 0.005, -SHELL / 2 + 0.012)
+        if kind == "slider":                     # the frame between the two panes, lined black
+            m.prism("grille", [(-0.035, -h / 2), (0.035, -h / 2), (0.035, h / 2), (-0.035, h / 2)],
+                    c, u, v, d, SHELL / 2 + 0.005, 0.012)
+            m.prism("body", [(-0.018, -h / 2), (0.018, -h / 2), (0.018, h / 2), (-0.018, h / 2)],
+                    c, u, v, d, SHELL / 2 + 0.005, 0.016)
     m.faces("glass", polys)
 
 
 def louvres(m, pitch=0.055, depth=0.045):
-    """Angled slats in each louvre opening, as on the shovelnose."""
-    polys = []
+    """Angled slats in each louvre opening, as on the shovelnose. The hood doors'
+    slats are body colour (104, 103: painted with the door); the radiator's dark.
+    Body slats are one-sided (only their outside is ever seen, and coincident
+    back faces would spoil the AO bake)."""
+    polys, body = [], []
     for c, u, v, d, w, h, kind in openings():
-        if kind != "louvre":
+        if kind not in SLATTED:
             continue
         c = Vector(c)
         n = int((h - 0.03) / pitch)
@@ -252,8 +333,12 @@ def louvres(m, pitch=0.055, depth=0.045):
             q = [top_out + a0 * u, top_out + a1 * u, bot_in + a1 * u, bot_in + a0 * u]
             nrm = (q[1] - q[0]).cross(q[3] - q[0])
             q = q if nrm.dot(d) > 0 else q[::-1]
-            polys += [q, q[::-1]]
+            if kind == "louvre":
+                body.append(q)
+            else:
+                polys += [q, q[::-1]]
     m.faces("grille", polys)
+    m.faces("body", body)
 
 
 def frame_ring(m, mat, c, u, v, d, w, h, lip, rise, rr=0.04):
@@ -268,11 +353,17 @@ def frame_ring(m, mat, c, u, v, d, w, h, lip, rise, rr=0.04):
 
 
 def window_trim(m):
+    """Raised frames; the cab's windows also have a black rubber lining
+    inside the frame (frontpoint_1, 104)."""
     for c, u, v, d, w, h, kind in openings():
-        if kind == "louvre":
+        if kind in SLATTED:
             continue
-        lip, rise = (0.05, 0.012) if kind == "front" else (0.025, 0.008)
-        frame_ring(m, "body", c, u, v, d, w, h, lip, rise, rr=0.10 if kind == "side" else 0.04)
+        rr = OPENING_R.get(kind, 0.04)
+        if kind in ("front", "door", "slider"):
+            frame_ring(m, "grille", c, u, v, d, w, h, 0.03, 0.016, rr=rr)
+            frame_ring(m, "body", c, u, v, d, w + 0.06, h + 0.06, 0.035, 0.010, rr=rr + 0.03)
+        else:
+            frame_ring(m, "body", c, u, v, d, w, h, 0.025, 0.008, rr=rr)
 
 
 # --- body -------------------------------------------------------------------
@@ -285,7 +376,7 @@ def build_body(m):
     parts = S.cut_openings(hull, cutter, MATS["interior"])
     # bulkhead behind the cab so the windows don't look down the whole hood
     yb = Y_CAB_R
-    pts = [(x, yb, z) for x, z in section(HW_LONG - SHELL - 0.01, Z_DECK + 0.01, Z_HOOD - SHELL - 0.01, 0.10)]
+    pts = [(x, yb, z) for x, z in section_arch(HW_LONG - SHELL - 0.01, Z_DECK + 0.01, Z_HOOD - SHELL - 0.01, LONG_ARCH)]
     m.faces("interior", [pts])
     glazing(m)
     louvres(m)
@@ -401,47 +492,74 @@ def face_rect(m, mat, s, x0, x1, z0, z1, back, front):
     m.prism(mat, [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], c, u, Z, d, back, front)
 
 
+NB_X, NB_Z = (0.45, 0.91), (3.53, 3.69)       # the front number boards, |x| and z
+
+
+def circle(r, n=20):
+    return [(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+def face_poly(m, mat, s, pts, back, front):
+    """A slab on the cab front half on side s, outline (|x|, z) pairs."""
+    u, d = cab_face_frame(s)
+    c = Vector((0.0, Y_CAB_F + CAB_POINT, 0.0))
+    outline = [(s * x / u.x, z) for x, z in pts]
+    if s < 0:
+        outline = outline[::-1]
+    m.prism(mat, outline, c, u, Z, d, back, front)
+
+
 def cab_details(m):
     """Cab front (photos of 101, 104, 107): door frames, a number board centred
     over the windshields, the headlight and class lamps on the roof's front
     edge, wipers; horn and bell on the roof."""
     window_trim(m)
     for s in (-1, 1):
-        # door: raised frame round it, a latch
-        for x0, x1, z0, z1 in ((0.97, 1.00, Z_DECK, 3.70), (1.40, 1.43, Z_DECK, 3.70), (0.97, 1.43, 3.67, 3.70)):
-            face_rect(m, "body", s, x0, x1, z0, z1, 0.01, 0.012)
+        # door: raised frame round it; its top flat, cut down at the outer corner
+        # only, under the arched roof (frontpoint_1, 104)
+        xk = 1.22
+        tf, to = cab_front_top(xk) - 0.04, cab_front_top(1.43) - 0.04
+        face_poly(m, "body", s, [(0.97, Z_DECK), (1.00, Z_DECK), (1.00, tf - 0.03), (0.97, tf)], 0.01, 0.012)
+        face_poly(m, "body", s, [(1.40, Z_DECK), (1.43, Z_DECK), (1.43, to), (1.40, to - 0.03)], 0.01, 0.012)
+        face_poly(m, "body", s, [(0.97, tf - 0.03), (xk, tf - 0.03), (1.43, to - 0.03), (1.43, to), (xk, tf),
+                                 (0.97, tf)], 0.01, 0.012)
         face_rect(m, "handrail", s, 1.005, 1.035, 2.55, 2.65, 0.0, 0.04)
-        # number board, one half each side of the point
-        face_rect(m, "body", s, 0.002, 0.30, 3.66, 3.80, 0.02, 0.05)
-        face_rect(m, "interior", s, 0.004, 0.27, 3.68, 3.78, 0.0, 0.054)
+        # a number board over the outer half of each windshield, three round
+        # class lamps in a row above it (frontpoint_1, 104, 108)
+        face_rect(m, "body", s, NB_X[0], NB_X[1], NB_Z[0], NB_Z[1], 0.02, 0.05)
+        face_rect(m, "interior", s, NB_X[0] + 0.02, NB_X[1] - 0.02, NB_Z[0] + 0.02, NB_Z[1] - 0.02, 0.0, 0.054)
+        u, d = cab_face_frame(s)
+        for xl in (0.52, 0.68, 0.84):
+            c = Vector((s * xl, cab_face_y(xl), 3.765))
+            m.prism("grille", circle(0.058), c, u, Z, d, 0.02, 0.07)
+            m.prism("marker", circle(0.042), c, u, Z, d, 0.0, 0.075)
         # wipers parked across the bottom of each windshield, pivot at the top
         xp, xt = 0.47 - 0.15 * s, 0.47 + 0.20 * s
-        piv = Vector((s * xp, cab_face_y(xp) + 0.03, 3.66))
-        tip = Vector((s * xt, cab_face_y(xt) + 0.03, 3.20))
+        piv = Vector((s * xp, cab_face_y(xp) + 0.03, 3.56))
+        tip = Vector((s * xt, cab_face_y(xt) + 0.03, 3.14))
         S.tube(m, "steel", [piv + Vector((0, -0.03, 0)), piv + Vector((0, 0.02, 0))], 0.014, seg=8)
         S.tube(m, "steel", [piv, (piv + tip) / 2, tip], 0.007, seg=6)
         S.tube(m, "steel", [tip + Vector((0.05, 0.004, 0.13)), tip, tip + Vector((-0.05, 0.004, -0.13))], 0.009, seg=6)
-    # cab side doors at the back of the cab: raised frame, latch, a grab iron behind
+    # doors in the cab's back wall, each side of the long hood: raised frame,
+    # latch, a grab iron on the wall beside it
+    yr = Y_CAB_R
     for s in (-1, 1):
-        x0, x1 = sorted((s * (HW_HOOD - 0.005), s * (HW_HOOD + 0.012)))
-        ya, yb = CAB_DOOR_Y - CAB_DOOR_W / 2, CAB_DOOR_Y + CAB_DOOR_W / 2
-        for a0, a1, b0, b1 in ((ya, ya + 0.03, Z_DECK, 3.74), (yb - 0.03, yb, Z_DECK, 3.74), (ya, yb, 3.71, 3.74)):
-            m.box("body", x0, x1, a0, a1, b0, b1)
-        xa, xb = sorted((s * HW_HOOD, s * (HW_HOOD + 0.04)))
-        m.box("handrail", xa, xb, yb - 0.10, yb - 0.06, 2.55, 2.65)
-        m.cyl("handrail", (s * (HW_HOOD + 0.06), ya - 0.08, Z_DECK + 1.05), "z", 0.012, 1.30, seg=8)
+        x0, x1 = REAR_DOOR_X
+        top = 3.58
+        for a0, a1, b0, b1 in ((x0, x0 + 0.03, Z_DECK, top), (x1 - 0.03, x1, Z_DECK, top), (x0, x1, top - 0.03, top)):
+            xa, xb = sorted((s * a0, s * a1))
+            m.box("body", xa, xb, yr - 0.012, yr + 0.01, b0, b1)
+        xa, xb = sorted((s * (x0 + 0.05), s * (x0 + 0.09)))
+        m.box("handrail", xa, xb, yr - 0.04, yr, 2.55, 2.65)
+        xg = s * (x1 - 0.02)
+        m.cyl("handrail", (xg, yr - 0.07, Z_DECK + 1.05), "z", 0.012, 1.30, seg=8)
         for z in (Z_DECK + 0.42, Z_DECK + 1.68):
-            g0, g1 = sorted((s * HW_HOOD, s * (HW_HOOD + 0.07)))
-            m.box("handrail", g0, g1, ya - 0.09, ya - 0.07, z - 0.01, z + 0.01)
-    # headlight on a pedestal at the roof's front edge, a class lamp each side
-    yl, zl = HEADLIGHT_FRONT[1], HEADLIGHT_FRONT[2]
-    m.box("body", -0.09, 0.09, yl - 0.17, yl - 0.08, Z_HOOD - 0.04, zl - 0.06)
-    S.headlight(m, (0.0, yl, zl), r=0.10, housing=0.16)
-    for s in (-1, 1):
-        x = s * 0.24
-        m.box("body", x - 0.035, x + 0.035, yl - 0.14, yl - 0.08, Z_HOOD - 0.04, Z_HOOD + 0.03)
-        m.cyl("body", (x, yl - 0.08, Z_HOOD + 0.08), "y", 0.050, 0.12, seg=16)
-        m.cyl("lamp", (x, yl - 0.017, Z_HOOD + 0.08), "y", 0.038, 0.006, seg=16)
+            m.box("handrail", xg - 0.01, xg + 0.01, yr - 0.07, yr, z - 0.01, z + 0.01)
+    # twin sealed-beam headlights in a box on the point, just under the roof edge
+    yp = Y_CAB_F + CAB_POINT
+    m.box("body", -0.25, 0.25, yp - 0.12, yp + 0.06, HL_Z - 0.12, HL_Z + 0.11)
+    for x in (-HL_TWIN_X, HL_TWIN_X):
+        S.headlight(m, (x, HEADLIGHT_FRONT[1], HL_Z), r=0.085, housing=0.10)
     yf = Y_CAB_F
     # roof: horn on a stand at the front left, bell at the front right
     zr = Z_CAB
@@ -464,8 +582,8 @@ def hood_details(m):
         x0, x1 = sorted((s * (HW_LONG - 0.005), s * (HW_LONG + 0.010)))
         for yc in DOOR_LOUVRES:
             ya, yb = yc - 0.40, yc + 0.40
-            for a0, a1, b0, b1 in ((ya, ya + 0.025, Z_DECK + 0.05, Z_HOOD - 0.32),
-                                   (yb - 0.025, yb, Z_DECK + 0.05, Z_HOOD - 0.32)):
+            for a0, a1, b0, b1 in ((ya, ya + 0.025, Z_DECK + 0.05, Z_HOOD - LONG_ARCH - 0.03),
+                                   (yb - 0.025, yb, Z_DECK + 0.05, Z_HOOD - LONG_ARCH - 0.03)):
                 m.box("body", x0, x1, a0, a1, b0, b1)
             xa, xb = sorted((s * HW_LONG, s * (HW_LONG + 0.03)))
             m.box("handrail", xa, xb, yb - 0.10, yb - 0.06, 2.56, 2.66)          # door latch
@@ -480,20 +598,29 @@ def hood_details(m):
                            (-0.35, 0.35, 3.07, 3.10)):
         m.box("body", x0, x1, yr - 0.012, yr + 0.01, z0, z1)
     m.box("handrail", 0.20, 0.25, yr - 0.05, yr, 2.40, 2.55)
+    # right side: two raised filter boxes ahead of the radiator (model photo of 106)
+    for yc in FILTERS_Y:
+        block_x = HW_LONG - 0.02
+        m.box("body", block_x, HW_LONG + 0.07, yc - 0.17, yc + 0.17, 2.68, 3.40)
+        m.box("body", block_x, HW_LONG + 0.085, yc - 0.19, yc + 0.19, 2.66, 2.70)      # flange at the foot
+        for z in (2.88, 3.06, 3.24):                                                    # stiffening ribs
+            m.box("body", HW_LONG + 0.07, HW_LONG + 0.08, yc - 0.15, yc + 0.15, z - 0.012, z + 0.012)
     # lift rings on the roof
-    for y in (0.95, -3.45):
+    for y in (Y_CAB_R - 1.80, -3.45):
         for s in (-1, 1):
-            m.box("steel", s * 0.7 - 0.04, s * 0.7 + 0.04, y - 0.01, y + 0.01, Z_HOOD - 0.02, Z_HOOD + 0.06)
+            zr = hood_top(0.7)
+            m.box("steel", s * 0.7 - 0.04, s * 0.7 + 0.04, y - 0.01, y + 0.01, zr - 0.04, zr + 0.06)
 
 
 def radiator_housing(m):
     """Raised radiator housing over the rear of the hood (107 rear, 104): a box
     nearly the hood's width, screened sides, two fan gratings on top."""
-    hw = HW_LONG - 0.08
+    hw = HW_LONG - 0.18                  # sits on the arched roof, in from its shoulders (104)
     yb = Y_HOOD_R + 0.30                 # set in from the hood's rounded end (107)
-    block(m, "body", hw, Z_HOOD - 0.16, Z_RAD, yb, Y_RAD, 0.05, front=(0.05, 0.03), rear=(0.05, 0.03))
+    z0 = hood_top(hw) - 0.03
+    block(m, "body", hw, z0, Z_RAD, yb, Y_RAD, 0.05, front=(0.05, 0.03), rear=(0.05, 0.03))
     for s in (-1, 1):
-        S.framed_grille(m, "x", s, s * hw, yb + 0.18, Y_RAD - 0.20, Z_HOOD + 0.08, Z_RAD - 0.08, "grid", 0.05)
+        S.framed_grille(m, "x", s, s * hw, yb + 0.18, Y_RAD - 0.20, z0 + 0.08, Z_RAD - 0.06, "grid", 0.05)
     for yc in (Y_RAD - 0.55, yb + 0.57):
         S.framed_grille(m, "z", 1, Z_RAD, -0.55, 0.55, yc - 0.52, yc + 0.52, "grid", 0.07)
 
@@ -655,37 +782,73 @@ def pilot(m):
 
 # --- topside (separate models, Customize > Topside) --------------------------
 
-def topside_box(m, y0, y1, hw, h, louvre_face=True, z0=Z_HOOD - 0.05):
-    block(m, "topside", hw, z0, Z_HOOD + h, y0, y1, 0.04, front=(0.03, 0.02), rear=(0.03, 0.02), step=0.4)
-    top = Z_HOOD + h
-    for s in (-1, 1):
-        S.framed_grille(m, "x", s, s * hw, y0 + 0.15, y1 - 0.15, Z_HOOD + 0.10, top - 0.10, "grid", 0.05)
-    if louvre_face:
-        # louvred front face toward the cab (108)
-        m.box("grille", -hw + 0.18, hw - 0.18, y1 - 0.004, y1 + 0.004, Z_HOOD + 0.10, top - 0.10)
-        n = int((h - 0.2) / 0.06)
-        for k in range(n):
-            z = Z_HOOD + 0.12 + k * 0.06
-            m.box("topside", -hw + 0.18, hw - 0.18, y1, y1 + 0.03, z, z + 0.02)
-
-
 def exhaust_stack(m, top, a=0.17, b=0.22):
-    """Square-ish stack with a lip and a dark opening (shovelnose's stack_shape at our STACK_Y)."""
-    saved = S.STACK_Y, S.H_ROOF
-    S.STACK_Y, S.H_ROOF = STACK_Y, Z_HOOD
-    try:
-        S.stack_shape(m, top, a, b)
-    finally:
-        S.STACK_Y, S.H_ROOF = saved
+    """Rounded-rectangle stack (the shovelnose's stack_shape) at (STACK_X,
+    STACK_Y), its flange down on the arched roof: base flange, barrel, rolled
+    lip and a dark opening."""
+    def ring(ra, rb, z, n=4.0, seg=32):
+        out = []
+        for i in range(seg):
+            t = 2 * math.pi * i / seg
+            c, s_ = math.cos(t), math.sin(t)
+            out.append((STACK_X + ra * math.copysign(abs(c) ** (2 / n), c),
+                        STACK_Y + rb * math.copysign(abs(s_) ** (2 / n), s_), z))
+        return out
+    z0 = hood_top(STACK_X + a + 0.06) - 0.04
+    zf = hood_top(STACK_X - a - 0.06) + 0.025
+    rings = [ring(a + 0.06, b + 0.06, z0), ring(a + 0.06, b + 0.06, zf), ring(a, b, zf),
+             ring(a, b, top - 0.045), ring(a + 0.022, b + 0.022, top - 0.035),
+             ring(a + 0.022, b + 0.022, top), ring(a - 0.012, b - 0.012, top)]
+    m.loft("exhaust", rings)
+    inner = ring(a - 0.012, b - 0.012, top)
+    floor = [(x, y, top - 0.20) for x, y, _ in inner]
+    m.loft("interior", [inner, floor])
+    m.faces("interior", [floor])
+
+
+BOX_A = (Y_CAB_R - 1.35, Y_CAB_R + 0.20)      # 104, 108: just over the back of the cab roof, about 1.5 m long
+BOX_A_H = 0.38
+BOX_A_HW = 0.80                               # narrower than the hood: it sits on the arched roof
+DUCT_Y = (Y_CAB_R - 1.30, Y_CAB_R - 0.85)     # right side: a duct from box A down the hood side
 
 
 def topside_wp(m):
-    """White Pass (101, 104, 108): a short, tallish box the full width of the hood
-    just behind the cab, with a louvred face; a small box round the stack. Its
-    sides come down over the hood's rounded roof edges."""
-    topside_box(m, Y_CAB_R - 1.05, Y_CAB_R - 0.05, HW_LONG + 0.01, 0.85, z0=Z_HOOD - 0.32)
-    block(m, "topside", 0.42, Z_HOOD - 0.05, Z_HOOD + 0.42, STACK_Y - 0.45, STACK_Y + 0.40, 0.04, step=0.3)
-    exhaust_stack(m, STACK_TOP, 0.15, 0.20)
+    """White Pass (104, 110, model photo of 106): a box the hood's width behind
+    the cab, starting over the cab roof, about half a metre tall; on its left
+    side a louvre at the rear, on its right a duct down the hood side to the
+    belt. The stack a third of the way back, a small rounded box just behind it."""
+    y0, y1 = BOX_A
+    hw = BOX_A_HW
+    top = Z_HOOD + BOX_A_H
+    z0 = hood_top(hw) - 0.04
+    block(m, "topside", hw, z0, top, y0, y1, 0.05, front=(0.06, 0.03), rear=(0.04, 0.03), step=0.4)
+    # left side: a louvred panel at the rear of the box (104, frontpoint_1)
+    S.framed_grille(m, "x", -1, -hw, y0 + 0.12, y0 + 0.62, Z_HOOD - 0.02, top - 0.07, "h", 0.05)
+    # louvred front face toward the cab, above the cab roof (108)
+    zf = Z_CAB + 0.04
+    m.box("grille", -hw + 0.16, hw - 0.16, y1 - 0.004, y1 + 0.004, zf, top - 0.07)
+    for k in range(max(1, int((top - 0.07 - zf) / 0.06))):
+        z = zf + 0.02 + k * 0.06
+        m.box("topside", -hw + 0.16, hw - 0.16, y1, y1 + 0.03, z, z + 0.02)
+    # right side: the box widens over the duct, which runs down the hood side to the belt
+    d0, d1 = DUCT_Y
+    xo = HW_LONG + 0.14
+    m.box("topside", hw - 0.10, xo, d0, d1, Z_HOOD - 0.34, top - 0.04)
+    m.box("topside", HW_LONG - 0.03, xo, d0, d1, Z_BELT - 0.05, Z_HOOD - 0.30)
+    S.framed_grille(m, "x", 1, xo, d0 + 0.06, d1 - 0.06, Z_BELT + 0.10, Z_BELT + 0.60, "grid", 0.03)
+    # the stack right of centre; beside it on the left a long, low horizontal
+    # vent lying fore and aft, round-topped, with slatted sides (104, 107 in
+    # 2004, model photo)
+    exhaust_stack(m, STACK_TOP, 0.14, 0.19)
+    vx, vhw = -0.30, 0.19
+    vy0, vy1 = STACK_Y - 0.50, STACK_Y + 0.55
+    vz0, vtop = hood_top(vx - vhw) - 0.04, Z_HOOD + 0.24
+    block(m, "topside", vhw, vz0, vtop, vy0, vy1, vhw - 0.01,
+          front=(0.06, 0.06), rear=(0.06, 0.06), step=0.3, xc=vx)
+    for s in (-1, 1):
+        zb = hood_top(vx + s * vhw) + 0.02
+        S.framed_grille(m, "x", s, vx + s * vhw, vy0 + 0.12, vy1 - 0.12, zb, vtop - vhw + 0.02, "h", 0.035,
+                        frame=0.025)
 
 
 # --- preview stand-ins --------------------------------------------------------
@@ -757,20 +920,24 @@ PREFIX = "wpy-dl535e"
 
 
 def paint_geom():
-    return {"belt": Z_BELT, "hood": Z_HOOD, "deck": Z_DECK, "cab_front": Y_CAB_F, "short_front": Y_SHORT_F, "short_top": Z_SHORT, "short_hw": HW_SHORT}
+    return {"belt": Z_BELT, "hood": Z_HOOD, "deck": Z_DECK, "cab_front": Y_CAB_F, "cab_point": CAB_POINT,
+            "cab_hw": HW_HOOD, "short_front": Y_SHORT_F, "short_top": Z_SHORT, "short_crown": SHORT_CROWN,
+            "short_r": SHORT_R, "short_hw": HW_SHORT}
 
 
 def surface_geom():
-    side = [o for o in openings() if o[6] == "louvre" and o[0][0] > 0]
+    side = [o for o in openings() if o[6] in SLATTED and o[0][0] < 0]      # the left has every louvre
     return {
-        "hw": HW_LONG, "sill_top": Z_DECK, "roof": Z_HOOD, "roof_seam_z": Z_HOOD - 0.15,
+        "hw": HW_LONG, "sill_top": Z_DECK, "roof": Z_HOOD, "roof_seam_z": Z_HOOD - LONG_ARCH - 0.06,
         # hood door joints (photos of 104, D&S 107): either side of each door
-        "seams_y": [Y_CAB_R, 1.05, 0.27, -0.36, -1.14, -2.02, -2.94, -3.80, -4.96],
+        "seams_y": [Y_CAB_R, *(y + e * 0.40 for y in DOOR_LOUVRES for e in (1, -1)), -1.14, -2.02, -2.94,
+                    -3.80, -4.96],
         "panels": [(-1.93, -1.25, 1.65, 3.55), (-2.85, -2.12, 1.65, 3.55), (-3.72, -3.04, 1.65, 3.55),
                    ],
         "roof_seams_y": [0.0, -1.6, -3.2],
         "louvres": [(c[1] - w / 2, c[1] + w / 2, c[2] - h / 2) for c, u, v, d, w, h, k in side],
         "trucks_y": [TRUCK_C, -TRUCK_C],
+        "dirt": 1.4,              # the DL-535E's dirt read fainter than the shovelnose's at 1.0
         "stack": (STACK_Y, Z_HOOD),
     }
 
