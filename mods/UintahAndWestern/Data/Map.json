@@ -122149,6 +122149,486 @@
           109.095,
           0.0
         ]
+      },
+      "N-sd-sc-foot-5bba-000": {
+        "position": [
+          -51694.496,
+          1808.746,
+          -59906.979
+        ],
+        "rotation": [
+          -0.761,
+          344.299,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-9b3d-001": {
+        "position": [
+          -51698.589,
+          1809.009,
+          -59884.105
+        ],
+        "rotation": [
+          -0.543,
+          355.411,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-e0ed-002": {
+        "position": [
+          -51700.389,
+          1809.131,
+          -59861.679
+        ],
+        "rotation": [
+          -0.11,
+          355.412,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-ea7b-003": {
+        "position": [
+          -51702.189,
+          1809.204,
+          -59839.253
+        ],
+        "rotation": [
+          -0.397,
+          355.411,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-fd86-004": {
+        "position": [
+          -51703.989,
+          1809.506,
+          -59816.828
+        ],
+        "rotation": [
+          -1.088,
+          355.41,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-856f-005": {
+        "position": [
+          -51705.789,
+          1809.993,
+          -59794.402
+        ],
+        "rotation": [
+          -1.297,
+          355.41,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-9e40-006": {
+        "position": [
+          -51707.589,
+          1810.466,
+          -59771.977
+        ],
+        "rotation": [
+          -1.152,
+          355.411,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-a63b-007": {
+        "position": [
+          -51709.389,
+          1810.919,
+          -59749.551
+        ],
+        "rotation": [
+          -1.155,
+          355.412,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-b22c-008": {
+        "position": [
+          -51711.189,
+          1811.373,
+          -59727.125
+        ],
+        "rotation": [
+          -1.158,
+          355.411,
+          0.0
+        ]
+      },
+      "N-sd-sc-foot-0430-009": {
+        "position": [
+          -51710.796,
+          1811.841,
+          -59703.891
+        ],
+        "rotation": [
+          -1.16,
+          6.524,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-db4f-000": {
+        "position": [
+          -42416.19,
+          2261.017,
+          -50580.315
+        ],
+        "rotation": [
+          -1.606,
+          57.902,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-7629-001": {
+        "position": [
+          -42397.793,
+          2261.666,
+          -50566.119
+        ],
+        "rotation": [
+          -1.603,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-d581-002": {
+        "position": [
+          -42381.395,
+          2262.295,
+          -50550.715
+        ],
+        "rotation": [
+          -1.598,
+          46.79,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-6274-003": {
+        "position": [
+          -42364.998,
+          2262.922,
+          -50535.312
+        ],
+        "rotation": [
+          -1.597,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-272f-004": {
+        "position": [
+          -42348.601,
+          2263.559,
+          -50519.908
+        ],
+        "rotation": [
+          -1.667,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-2cb4-005": {
+        "position": [
+          -42332.203,
+          2264.203,
+          -50504.504
+        ],
+        "rotation": [
+          -1.565,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-ca56-006": {
+        "position": [
+          -42315.806,
+          2264.76,
+          -50489.1
+        ],
+        "rotation": [
+          -1.265,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-796c-007": {
+        "position": [
+          -42299.409,
+          2265.218,
+          -50473.696
+        ],
+        "rotation": [
+          -1.101,
+          46.788,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-e020-008": {
+        "position": [
+          -42283.012,
+          2265.657,
+          -50458.292
+        ],
+        "rotation": [
+          -1.147,
+          46.789,
+          0.0
+        ]
+      },
+      "N-sd-sc-summit-9da5-009": {
+        "position": [
+          -42267.695,
+          2266.115,
+          -50440.816
+        ],
+        "rotation": [
+          -1.126,
+          35.676,
+          0.0
+        ]
+      },
+      "N-sd-dutch-4e46-000": {
+        "position": [
+          -18126.289,
+          1782.543,
+          -42665.485
+        ],
+        "rotation": [
+          1.134,
+          146.631,
+          0.0
+        ]
+      },
+      "N-sd-dutch-2ff6-001": {
+        "position": [
+          -18111.688,
+          1782.085,
+          -42683.564
+        ],
+        "rotation": [
+          1.136,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-4bc6-002": {
+        "position": [
+          -18095.924,
+          1781.632,
+          -42699.616
+        ],
+        "rotation": [
+          1.167,
+          135.518,
+          0.0
+        ]
+      },
+      "N-sd-dutch-63d7-003": {
+        "position": [
+          -18080.16,
+          1781.182,
+          -42715.667
+        ],
+        "rotation": [
+          1.107,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-9f5a-004": {
+        "position": [
+          -18064.397,
+          1780.738,
+          -42731.719
+        ],
+        "rotation": [
+          1.225,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-67d7-005": {
+        "position": [
+          -18048.633,
+          1780.302,
+          -42747.771
+        ],
+        "rotation": [
+          0.861,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-6c89-006": {
+        "position": [
+          -18032.869,
+          1780.146,
+          -42763.823
+        ],
+        "rotation": [
+          -0.105,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-5e3f-007": {
+        "position": [
+          -18017.105,
+          1780.317,
+          -42779.875
+        ],
+        "rotation": [
+          -0.627,
+          135.518,
+          0.0
+        ]
+      },
+      "N-sd-dutch-e9ba-008": {
+        "position": [
+          -18001.341,
+          1780.526,
+          -42795.926
+        ],
+        "rotation": [
+          -0.424,
+          135.519,
+          0.0
+        ]
+      },
+      "N-sd-dutch-8c6f-009": {
+        "position": [
+          -17983.53,
+          1780.711,
+          -42810.852
+        ],
+        "rotation": [
+          -0.449,
+          124.406,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-9692-000": {
+        "position": [
+          -13640.327,
+          2185.845,
+          -35298.278
+        ],
+        "rotation": [
+          -1.028,
+          347.191,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-a795-001": {
+        "position": [
+          -13643.254,
+          2186.248,
+          -35275.193
+        ],
+        "rotation": [
+          -0.97,
+          358.722,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-6067-002": {
+        "position": [
+          -13642.966,
+          2186.617,
+          -35252.366
+        ],
+        "rotation": [
+          -0.915,
+          2.972,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-00cb-003": {
+        "position": [
+          -13640.885,
+          2186.974,
+          -35229.62
+        ],
+        "rotation": [
+          -0.914,
+          7.384,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-8a6b-004": {
+        "position": [
+          -13637.189,
+          2187.338,
+          -35207.112
+        ],
+        "rotation": [
+          -0.928,
+          11.361,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-dc45-005": {
+        "position": [
+          -13631.814,
+          2187.702,
+          -35184.906
+        ],
+        "rotation": [
+          -0.928,
+          15.853,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-5898-006": {
+        "position": [
+          -13624.806,
+          2188.067,
+          -35163.199
+        ],
+        "rotation": [
+          -0.929,
+          19.852,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-102e-007": {
+        "position": [
+          -13616.236,
+          2188.432,
+          -35142.023
+        ],
+        "rotation": [
+          -0.929,
+          24.306,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-28db-008": {
+        "position": [
+          -13606.074,
+          2188.797,
+          -35121.594
+        ],
+        "rotation": [
+          -0.945,
+          28.393,
+          0.0
+        ]
+      },
+      "N-sd-gc-summit-f00e-009": {
+        "position": [
+          -13592.256,
+          2189.187,
+          -35102.599
+        ],
+        "rotation": [
+          -0.956,
+          43.949,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -162723,6 +163203,182 @@
       "S-yd-we-8ed2-0412": {
         "a": "N-yd-we-d9ed-0392",
         "b": "N-yd-we-29c8-0396"
+      },
+      "S-sd-sc-foot-b50d-000": {
+        "a": "N-ml-951a-014876",
+        "b": "N-sd-sc-foot-5bba-000"
+      },
+      "S-sd-sc-foot-2689-001": {
+        "a": "N-sd-sc-foot-5bba-000",
+        "b": "N-sd-sc-foot-9b3d-001"
+      },
+      "S-sd-sc-foot-8920-002": {
+        "a": "N-sd-sc-foot-9b3d-001",
+        "b": "N-sd-sc-foot-e0ed-002"
+      },
+      "S-sd-sc-foot-0083-003": {
+        "a": "N-sd-sc-foot-e0ed-002",
+        "b": "N-sd-sc-foot-ea7b-003"
+      },
+      "S-sd-sc-foot-b1ad-004": {
+        "a": "N-sd-sc-foot-ea7b-003",
+        "b": "N-sd-sc-foot-fd86-004"
+      },
+      "S-sd-sc-foot-88e2-005": {
+        "a": "N-sd-sc-foot-fd86-004",
+        "b": "N-sd-sc-foot-856f-005"
+      },
+      "S-sd-sc-foot-e294-006": {
+        "a": "N-sd-sc-foot-856f-005",
+        "b": "N-sd-sc-foot-9e40-006"
+      },
+      "S-sd-sc-foot-e111-007": {
+        "a": "N-sd-sc-foot-9e40-006",
+        "b": "N-sd-sc-foot-a63b-007"
+      },
+      "S-sd-sc-foot-9e42-008": {
+        "a": "N-sd-sc-foot-a63b-007",
+        "b": "N-sd-sc-foot-b22c-008"
+      },
+      "S-sd-sc-foot-05ce-009": {
+        "a": "N-sd-sc-foot-b22c-008",
+        "b": "N-sd-sc-foot-0430-009"
+      },
+      "S-sd-sc-foot-338e-010": {
+        "a": "N-sd-sc-foot-0430-009",
+        "b": "N-ml-9ef4-015126"
+      },
+      "S-sd-sc-summit-0436-000": {
+        "a": "N-ml-b18f-037826",
+        "b": "N-sd-sc-summit-db4f-000"
+      },
+      "S-sd-sc-summit-99f8-001": {
+        "a": "N-sd-sc-summit-db4f-000",
+        "b": "N-sd-sc-summit-7629-001"
+      },
+      "S-sd-sc-summit-ad5d-002": {
+        "a": "N-sd-sc-summit-7629-001",
+        "b": "N-sd-sc-summit-d581-002"
+      },
+      "S-sd-sc-summit-8165-003": {
+        "a": "N-sd-sc-summit-d581-002",
+        "b": "N-sd-sc-summit-6274-003"
+      },
+      "S-sd-sc-summit-24e2-004": {
+        "a": "N-sd-sc-summit-6274-003",
+        "b": "N-sd-sc-summit-272f-004"
+      },
+      "S-sd-sc-summit-93f0-005": {
+        "a": "N-sd-sc-summit-272f-004",
+        "b": "N-sd-sc-summit-2cb4-005"
+      },
+      "S-sd-sc-summit-55ab-006": {
+        "a": "N-sd-sc-summit-2cb4-005",
+        "b": "N-sd-sc-summit-ca56-006"
+      },
+      "S-sd-sc-summit-29d1-007": {
+        "a": "N-sd-sc-summit-ca56-006",
+        "b": "N-sd-sc-summit-796c-007"
+      },
+      "S-sd-sc-summit-1775-008": {
+        "a": "N-sd-sc-summit-796c-007",
+        "b": "N-sd-sc-summit-e020-008"
+      },
+      "S-sd-sc-summit-f129-009": {
+        "a": "N-sd-sc-summit-e020-008",
+        "b": "N-sd-sc-summit-9da5-009"
+      },
+      "S-sd-sc-summit-5be9-010": {
+        "a": "N-sd-sc-summit-9da5-009",
+        "b": "N-ml-c608-038076"
+      },
+      "S-sd-dutch-8330-000": {
+        "a": "N-ml-170e-069026",
+        "b": "N-sd-dutch-4e46-000"
+      },
+      "S-sd-dutch-3597-001": {
+        "a": "N-sd-dutch-4e46-000",
+        "b": "N-sd-dutch-2ff6-001"
+      },
+      "S-sd-dutch-78ce-002": {
+        "a": "N-sd-dutch-2ff6-001",
+        "b": "N-sd-dutch-4bc6-002"
+      },
+      "S-sd-dutch-419a-003": {
+        "a": "N-sd-dutch-4bc6-002",
+        "b": "N-sd-dutch-63d7-003"
+      },
+      "S-sd-dutch-f7bc-004": {
+        "a": "N-sd-dutch-63d7-003",
+        "b": "N-sd-dutch-9f5a-004"
+      },
+      "S-sd-dutch-3400-005": {
+        "a": "N-sd-dutch-9f5a-004",
+        "b": "N-sd-dutch-67d7-005"
+      },
+      "S-sd-dutch-d473-006": {
+        "a": "N-sd-dutch-67d7-005",
+        "b": "N-sd-dutch-6c89-006"
+      },
+      "S-sd-dutch-a34c-007": {
+        "a": "N-sd-dutch-6c89-006",
+        "b": "N-sd-dutch-5e3f-007"
+      },
+      "S-sd-dutch-0c81-008": {
+        "a": "N-sd-dutch-5e3f-007",
+        "b": "N-sd-dutch-e9ba-008"
+      },
+      "S-sd-dutch-795c-009": {
+        "a": "N-sd-dutch-e9ba-008",
+        "b": "N-sd-dutch-8c6f-009"
+      },
+      "S-sd-dutch-d0a2-010": {
+        "a": "N-sd-dutch-8c6f-009",
+        "b": "N-ml-940c-069276"
+      },
+      "S-sd-gc-summit-1a62-000": {
+        "a": "N-ml-5d4b-087376",
+        "b": "N-sd-gc-summit-9692-000"
+      },
+      "S-sd-gc-summit-4f9a-001": {
+        "a": "N-sd-gc-summit-9692-000",
+        "b": "N-sd-gc-summit-a795-001"
+      },
+      "S-sd-gc-summit-10d7-002": {
+        "a": "N-sd-gc-summit-a795-001",
+        "b": "N-sd-gc-summit-6067-002"
+      },
+      "S-sd-gc-summit-a6ab-003": {
+        "a": "N-sd-gc-summit-6067-002",
+        "b": "N-sd-gc-summit-00cb-003"
+      },
+      "S-sd-gc-summit-995e-004": {
+        "a": "N-sd-gc-summit-00cb-003",
+        "b": "N-sd-gc-summit-8a6b-004"
+      },
+      "S-sd-gc-summit-0c11-005": {
+        "a": "N-sd-gc-summit-8a6b-004",
+        "b": "N-sd-gc-summit-dc45-005"
+      },
+      "S-sd-gc-summit-2b9b-006": {
+        "a": "N-sd-gc-summit-dc45-005",
+        "b": "N-sd-gc-summit-5898-006"
+      },
+      "S-sd-gc-summit-bc4a-007": {
+        "a": "N-sd-gc-summit-5898-006",
+        "b": "N-sd-gc-summit-102e-007"
+      },
+      "S-sd-gc-summit-11e5-008": {
+        "a": "N-sd-gc-summit-102e-007",
+        "b": "N-sd-gc-summit-28db-008"
+      },
+      "S-sd-gc-summit-2bcb-009": {
+        "a": "N-sd-gc-summit-28db-008",
+        "b": "N-sd-gc-summit-f00e-009"
+      },
+      "S-sd-gc-summit-0788-010": {
+        "a": "N-sd-gc-summit-f00e-009",
+        "b": "N-ml-ce5b-087626"
       }
     },
     "turntables": {
