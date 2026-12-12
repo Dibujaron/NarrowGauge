@@ -36,18 +36,42 @@ func tender(definitions, stockId, newId, name, gauge) {
     })
 }
 
+// The load space (LoadModelVolume) of a car, raised to height metres. The game picks a load's model by whether
+// the model's minimum size fits that space, and otherwise shows the generic crates. null leaves it as stock.
+func loadSpaceHeight(item, height) {
+    if height != null {
+        // Components reach the script as a dictionary keyed by name, as in shortenCar.
+        let components = item["definition"]["components"]
+        for key in components {
+            let c = components[key]
+            if c["kind"] == "LoadModelVolume" {
+                let s = c["size"]
+                c["size"] = [s[0], height, s[2]]
+            }
+        }
+    }
+}
+
 // A stock car on narrowed trucks, at 3 ft, metre and 3 ft 6 in; the body keeps its stock width. NarrowGaugeKitbash.dll narrows the trucks of the
 // cars GaugeRegistration lists. The 3 ft id ends in "-n3", the others in their gauge suffix.
-func narrowCar(definitions, name) {
+// loadHeight: see loadSpaceHeight (null for most cars).
+func narrowCarLoad(definitions, name, loadHeight) {
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + "-n3", (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
+        loadSpaceHeight(item, loadHeight)
     })
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + Cape[0], (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
+        loadSpaceHeight(item, loadHeight)
     })
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + Metre[0], (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + Metre[1]
+        loadSpaceHeight(item, loadHeight)
     })
+}
+
+func narrowCar(definitions, name) {
+    narrowCarLoad(definitions, name, null)
 }
 
 // Shortened cars: NarrowGaugeKitbash.dll cuts the band (-halfCut, +halfCut) out of the body mesh (CarShortener.cs,
@@ -199,7 +223,11 @@ func modifyDefinitions(definitions) {
     narrowCar(definitions, "tm-tankcar02")
     narrowCar(definitions, "tm-utccicc104")
     narrowCar(definitions, "fm-flatcar03")
-    narrowCar(definitions, "gb-gondola3")
+    // 35 ft wooden gondola: its stock load space is 1.3 m tall, under the 1.8 m minimum of the game's pulpwood
+    // model (rr/loadmodel-pulpwood-40ft), so pulpwood showed as crates (issue #7). 1.9 m is the pulpwood rack's
+    // own load space: the pile stands above the sides as on the rack. Other loads (ties, rails, crates) now keep
+    // their height instead of being squashed to 1.3 m, and lumber shows as lumber.
+    narrowCarLoad(definitions, "gb-gondola3", 1.9)
     narrowCar(definitions, "gs-gondola06")
     narrowCar(definitions, "xm-boxcar05")
     narrowCar(definitions, "xm-sou-class-su-36ft")
