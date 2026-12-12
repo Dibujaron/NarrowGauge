@@ -122,6 +122,10 @@ Old, small, worn power: a well-built road that hasn't been looked after. All fro
 | Gn-24 (2-6-0) | 2 | Road freight; double every hill. One also switches Myton between runs |
 | An-17 (4-4-0) | 2 | Mixed and passenger: the daily mixed over the mountain, Myton – Vernal |
 
+**Work train** (author, 2026-12-12): the short work coach (Kitbash's 42 ft `mwx-pullman-lw-wood-19xx-n3`) and four 3 ft gondolas (`gb-gondola3-n3`) for ties, rail and ballast. The game has no MoW-specific gondola: any gondola is a MoW car if it carries materials. Starts in Myton Yard 3.
+
+**Each car worn to its own degree** (author, 2026-12-12), set in `src/Progression.cs` (`Wear`): one Gn-24 kept up and not yet due for overhaul, the other run hard and two intervals over; the good An-17 just due, the other half an interval past; the Wellington Gn-16 long neglected (repairs top out at 70%); the work cars middling to poor.
+
 **The ladder, bought later:** Cn-25 (first real freight engine, eight drivers) → Pn-18 → Kn-35 (big road freight) → Ln-27 (slow, heavy mountain engine) → beyond Kitbash (GN M-2, White Pass diesels). The **Pn-18 is the An-17's successor**: same niche, bought when passenger trains outgrow a 4-4-0. That needs passenger traffic that grows, mostly from the branch-line milestones (River Branch towns) and the Vernal Subdivision. Check in game that it really beats the An-17 (same two coaches, flat and 3%); if not, give it a modest bump in its definition.
 
 **Superheated Pn-18 (author, 2026-12-12, an idea).** It probably needs a boost; ideally it keeps its name. The story: the road bought it superheated, or superheated it in the shop. Real superheaters gave roughly 15–25% more power **at speed**, with little change in starting tractive effort, which is exactly the "keeps time with a longer train" niche. In game terms: more steam or power at speed, not more pull at a standstill. "Pns-18" would be a funny name if it ever needs one. The change belongs in Kitbash's `Data.rl` (the mod session's file), as a definition tweak like the An-17's `weightOnDrivers`; it applies to every map, so agree it there first.

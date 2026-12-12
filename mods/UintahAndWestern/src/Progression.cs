@@ -152,7 +152,32 @@ namespace UintahAndWestern
         private static readonly string[] Gn24 = { "dibujaron/ls-260-gn24", "dibujaron/lt-260-gn24" };
         private static readonly string[] An17 = { "dibujaron/ls-440-an17", "dibujaron/lt-460-an17" };
 
-        internal static readonly HashSet<string> FleetIds = new HashSet<string>(Gn16.Concat(Gn24).Concat(An17));
+        // Work train: the short (42 ft) work coach and four 3 ft gondolas for ties, rail and ballast.
+        private const string WorkCoach = "dibujaron/mwx-pullman-lw-wood-19xx-n3";
+        private const string Gondola = "dibujaron/gb-gondola3-n3";
+
+        /// <summary>
+        /// Wear per car, in placement order for each identifier (an engine and its tender share a row):
+        /// condition, and overhaul intervals run since the last overhaul. Each full interval takes 10% off the
+        /// repair cap: under 1 is not yet due, 1.x repairs to 90%, 2.x to 80%, 3.x to 70%.
+        /// </summary>
+        private static readonly Dictionary<string, (float condition, float intervals)[]> Wear = new Dictionary<string, (float, float)[]>
+        {
+            ["Gn-24"] = new[] { (0.78f, 0.70f), (0.48f, 2.15f) }, // one kept up; one run hard and well overdue
+            ["An-17"] = new[] { (0.86f, 1.05f), (0.58f, 1.50f) }, // the passenger engines: the good one just due
+            ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
+            ["Work coach"] = new[] { (0.55f, 1.20f) },
+            ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
+        };
+
+        private static readonly Dictionary<string, string> WearClass = new Dictionary<string, string>
+        {
+            [Gn24[0]] = "Gn-24", [Gn24[1]] = "Gn-24",
+            [An17[0]] = "An-17", [An17[1]] = "An-17",
+            [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
+            [WorkCoach] = "Work coach",
+            [Gondola] = "Gondola",
+        };
 
         internal static void EnsureSetup()
         {
@@ -179,6 +204,8 @@ namespace UintahAndWestern
                 {
                     // Myton, Yard 4 (306 m between switches): both Gn-24s and both An-17s.
                     Placement(go.transform, "S-yd-my-9e0c-0243|a|21", Gn24.Concat(Gn24).Concat(An17).Concat(An17).ToArray()),
+                    // Myton, Yard 3 (304 m between switches): the work train.
+                    Placement(go.transform, "S-yd-my-55e1-0236|a|22", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }),
                     // Wellington, engine service track: the Gn-16.
                     Placement(go.transform, "S-yd-we-0ba7-0374|a|6", Gn16),
                 }.Where(p => p != null).ToArray();
@@ -212,26 +239,31 @@ namespace UintahAndWestern
         }
 
         /// <summary>
-        /// Worn, not wrecked: condition 0.6-0.8, and a little past one overhaul interval, so repairs top out at 90%
-        /// until the engine is overhauled (RepairTrack.RepairCapForKilometersSinceOverhaul).
+        /// Worn, not wrecked, each car to its own degree (<see cref="Wear"/>). The overhaul state is the service
+        /// odometer run since the last overhaul (RepairTrack.RepairCapForKilometersSinceOverhaul), set relative
+        /// to the player's overhaul interval.
         /// </summary>
         internal static void WearFleet()
         {
             if (!Active) return;
             string conditionKey = PropertyChange.KeyForControl(PropertyChange.Control.Condition);
             float intervalKm = Mathf.Max(1, Car.OverhaulMiles) * 1.609344f;
-            var rng = new System.Random(1903);
-            int n = 0;
+            var seen = new Dictionary<string, int>(); // per identifier, so an engine and its tender share a row
+            var log = new List<string>();
             foreach (Car car in TrainController.Shared.Cars)
             {
-                if (!FleetIds.Contains(car.DefinitionInfo.Identifier)) continue;
-                float condition = 0.6f + 0.2f * (float)rng.NextDouble();
+                string id = car.DefinitionInfo.Identifier;
+                if (!WearClass.TryGetValue(id, out string cls)) continue;
+                seen.TryGetValue(id, out int i);
+                seen[id] = i + 1;
+                var rows = Wear[cls];
+                var (condition, intervals) = rows[Math.Min(i, rows.Length - 1)];
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
-                car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * (1.03f + 0.1f * (float)rng.NextDouble()));
-                n++;
+                car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
+                log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }
-            Loader.Log($"Starting fleet worn: {n} car(s), overhaul interval {Car.OverhaulMiles} mi");
+            Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");
         }
     }
 
