@@ -368,8 +368,9 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
         "dieselexhaust": comp("DieselExhaust", "DieselExhaust", tf(DL_STACK)),
         "weathering": comp("Script", "Weathering", scriptInline=DL_WEATHERING_SCRIPT),
         # one headlight each end, the game light on its lens (blender/dl535e.py HEADLIGHT_FRONT / _REAR):
-        # front: the left lens of the twin beams on the cab's point; rear: left of centre on the hood's end
-        "front-headlight": comp("Headlight", "Front Headlight", tf((-0.11, 3.72, yf + DL_CAB_POINT + 0.14)), forward=True,
+        # front: the left lens of the twin beams on the cab's point, scaled down so the game's glow disc
+        # covers that lens only (at full size it spread over both); rear: left of centre on the hood's end
+        "front-headlight": comp("Headlight", "Front Headlight", tf((-0.11, 3.72, yf + DL_CAB_POINT + 0.14), scale=(0.5, 0.5, 0.5)), forward=True,
                                 lighting="ShadowCasting"),
         "rear-headlight": comp("Headlight", "Rear Headlight", tf((-0.33, 3.32, DL_Y_HOOD_R - 0.16), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
@@ -382,10 +383,10 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
                                            [0.0, 0.7071068, 0.0, sx * 0.7071068]), height=1.4)
            for side, sx in (("left", -1), ("right", 1)) for end, ey in (("front", 1), ("rear", -1))},
         "loadtarget": comp("LoadTarget", "LoadTarget", tf((0.0, 0.8, 0.0)), radius=1.8, slotIndex=0),
-        "left-lettering": comp("Decal", "Left Lettering", tf((-DL_HW_LONG - 0.01, 3.20, DL_Y_CAB_F - 5.60), LEFT),
-                               size=[2.8, 0.55, 0.05], content="RailroadName", image=None),
-        "right-lettering": comp("Decal", "Right Lettering", tf((DL_HW_LONG + 0.01, 3.20, DL_Y_CAB_F - 5.60), RIGHT),
-                                size=[2.8, 0.55, 0.05], content="RailroadName", image=None),
+        "left-lettering": comp("Decal", "Left Lettering", tf((-DL_HW_LONG - 0.01, 3.00, DL_Y_CAB_F - 5.95), LEFT),
+                               size=[3.6, 0.80, 0.05], content="RailroadName", image=None),
+        "right-lettering": comp("Decal", "Right Lettering", tf((DL_HW_LONG + 0.01, 3.00, DL_Y_CAB_F - 5.95), RIGHT),
+                                size=[3.6, 0.80, 0.05], content="RailroadName", image=None),
         "left-roadnum": comp("Decal", "Left Road Number", tf((-DL_HW_HOOD - 0.01, 2.05, yf - 0.90), LEFT),
                              size=[0.75, 0.5, 0.08], content="RoadNumber", image=None, styleClass="roadNumber, cab"),
         "right-roadnum": comp("Decal", "Right Road Number", tf((DL_HW_HOOD + 0.01, 2.05, yf - 0.90), RIGHT),
