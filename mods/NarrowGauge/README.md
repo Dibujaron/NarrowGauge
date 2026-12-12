@@ -100,6 +100,8 @@ The game's track builders read `Gauge.Standard` directly. Harmony transpilers re
 
 The rail head and rail height stay standard, so cars ride at the same height.
 
+Two models have standard-gauge rails or flangeways baked in. The turntable bridge's rails are hidden and redrawn at the bridge's gauge, with planks over the old rail slots. The plank road-crossing pads in the base game's world are a short mesh bent along the track; on narrow-gauge track the mod hands the game a copy with the flangeway gaps moved in to the rails, the centre plank narrowed and the outer planks widened, so the pad keeps its width under the road.
+
 ## Home fleet (prototype)
 
 A narrow-gauge line didn't swap cars with the outside world. Its cars couldn't leave its own rails, so it ran its own fleet, and loads crossed to standard-gauge cars at a transfer. The game's interchange model, where foreign cars spawn loaded and disappear when delivered, doesn't fit that. Its interchange yards are also far bigger than a transfer dock would be. Decision D20 in [`docs/open-questions.md`](../../docs/open-questions.md).
