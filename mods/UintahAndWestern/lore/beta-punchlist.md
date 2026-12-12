@@ -1,0 +1,75 @@
+# Beta punchlist
+
+Status: drawn up 2026-12-12 with the author. Goal: a **minimal, fully playable beta** of the U&W map.
+
+Starting point (checked 2026-12-12): track runs through, and the auto engineer finds a route Myton – Wellington. `Data/Map.json` has 19 teleport areas, Wellington to Moon Lake, and **no industries at all**. Wellington and Myton have their towns. So most of the beta is turning places that exist into places that do something.
+
+Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`](buildings.md) (sources, scenery to-do), [`branches.md`](branches.md), [`wellington/`](wellington/README.md), [`myton/`](myton/README.md).
+
+## Order
+
+1. **Progression test first** (item 9). It decides the starting state, and whether item 10 can be done at all.
+2. **One complete ore cycle**: items 11, 5, 7, 14 and the starting fleet. Enough to run Dyer to the smelter and back.
+3. The rest of the industries and the towns.
+4. Playtest (item 21).
+5. Release (item 20).
+6. Item 10 last, if item 9 allows it.
+
+## Progression and starting state
+
+- [ ] **9. Progression.** Find out how milestones work under **MoW**. There, construction is done by MoW vehicles working along the track step by step, not all at once when deliveries to a site are complete (author, 2026-12-12). [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) may describe the older, all-at-once model: re-check it against the game.
+  - [ ] Can our C# plugin build a custom map's milestones (track groups, industries, scenery) at load time?
+  - [ ] If it can: the starting state from [`progression.md`](progression.md#starting-state-proposal): short doubling sidings, branches unbuilt, everything else as milestones.
+  - [ ] If it can't: a beta with everything already built.
+  - [ ] **Starting fleet**: chosen (author, 2026-12-12): 1 Gn-16, 2 Gn-24, 2 An-17, worn but on the rails ([`progression.md`](progression.md#starting-fleet-author-2026-12-12)). Still to choose: the cars and the opening money. A custom map gets spawn from Map.json `spawns` (Myton has priority); money and equipment need our own setup object.
+- [ ] **10. Bonus: Gate Canyon 4% as the starting route.** Two separate milestones, both up to the player, who may keep both lines:
+  - [ ] **Build the 3%.** Its cuts and fills appear only when it is built.
+  - [ ] **Remove the 4%.** Done in steps, MoW-style, as vehicles work along the line. **Each step may start only when no vehicles are on the line.** Each stretch taken up gives **free materials**: ties, rail, ballast. The 4% grading runs nearly straight down the valley and can probably stay as an old grade, with no terrain swap.
+  - [ ] The game has no track-removal milestone. **"Track removal milestones" may need to be a companion mod of its own**, usable on other maps too.
+  - [ ] The 4% helper line: n4h / opth-series in `terrain-survey/reloc`.
+
+## Terminals
+
+- [ ] **1. Myton depot**: the headquarters depot. Two storeys, with the dispatcher's bay facing the main ([`buildings.md`](buildings.md#scenery-to-do)). A placeholder is fine for the beta.
+- [ ] **5. Copper smelter at Wellington**: the copper-ore sink, with the ore trestle in the draw. Model candidate: RTM's Copper Concentrate Mill.
+- [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
+- [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
+- [ ] Rates for the Wellington docks ([`progression.md`](progression.md#open)).
+
+## Industries
+
+- [ ] **11. Dyer mine and concentrator.** The road's reason to exist; nothing reaches the smelter without it. 4,600,000 lb/day at T5.
+- [ ] **2. Lineside industries**: locations, setup, at least placeholder buildings.
+  - [ ] Myton flour mill and elevator; Myton lumber and coal; the stock pens (Myton, or move them to Minnie Maud?); Vernal farm supply. Rates already in [`progression.md`](progression.md#first-cut).
+  - [ ] Nine Mile gravel pit (ballast), which also supplies the milestones.
+  - [ ] **Gilsonite**: the station has no industry yet. Gilsonite in sacks, by boxcar.
+  - [ ] Fort Duchesne (army post, agency), wool and hides, Roosevelt and Theodore: placed, and rates set.
+- [ ] **3. Timber spurs**: the Hanna and Mountain Home sawmills with their log loaders, beyond the Mountain Home and Tabiona branches. Elsewhere: the plateau tie camp is the candidate already in the lore.
+- [ ] **4. Soldier Creek coal mine**: where the seams cross the line, the side draw, a 1–3 km spur (switchback allowed), tipple and camp. A milestone, so it depends on item 9.
+
+## Engine service and passengers
+
+- [ ] **14. Engine service**: water tanks that give water. Coal and sand at Wellington, Myton, Vernal and Dutch. Diesel fuel, if the White Pass diesels should run here.
+- [ ] **15. Passenger stops**: depots carry the passenger component, so the daily mixed train has riders.
+
+## Towns
+
+- [ ] **8. Line towns**: at least depots and roads, some buildings preferred. Minnie Maud, Harper, Dutch, Gilsonite, the summits; then Vernal, Roosevelt, the branch towns. The method: `tools/scenery.py`, as for Wellington and Myton.
+
+## Release
+
+- [ ] **19. Stable ids**: settle industry and track-group ids before release so beta saves survive updates. Say in the release notes what to expect.
+- [ ] **20. Housekeeping**:
+  - [ ] README status line (still "standard-gauge track until the base mod exists").
+  - [ ] Base mod id in `Info.json` no longer provisional.
+  - [ ] **Kitbash recommended, not required** (author, 2026-12-12): today it is the only 3 ft stock with a car for every U&W load, but someone else may build enough later. Say so plainly on the Nexus page.
+  - [ ] Dependencies (RTM is 3.7 GB, Western Structures), Nexus page, screenshots, known issues.
+
+## Playtest
+
+- [ ] **21. Playtest**:
+  - [ ] A whole ore cycle: Dyer to the smelter, empties back, doubling a climb.
+  - [ ] **Myton – Dyer** end to end, the Uinta front especially (Myton – Wellington already routes).
+  - [ ] How much one engine lifts on 3% and 4%, with the game's heavy ore hoppers.
+  - [ ] Every industry gets the cars it asks for.
+  - [ ] Load time and memory on a map this size; holes or seams at tile edges; teleport to every area.

@@ -112,6 +112,23 @@ Extending a siding normally means moving its far switch, which means **removing 
 - **Tandem sidings.** Add a second short siding end to end with the first instead of extending it.
 - **Disable the old switch**, if the game allows it. Test this along with the other milestone tests.
 
+### Starting fleet (author, 2026-12-12)
+
+Old, small, worn power: a well-built road that hasn't been looked after. All from the Kitbash roster, one generation (the An-17 and Gn-24 look like family). **No branch lines at the start**; the main line and the Vernal Subdivision to Dyer only.
+
+| Engine | Count | Job |
+|---|---|---|
+| Gn-16 (2-6-2) | 1 | Switcher (Wellington, the interchange) |
+| Gn-24 (2-6-0) | 2 | Road freight; double every hill. One also switches Myton between runs |
+| An-17 (4-4-0) | 2 | Mixed and passenger: the daily mixed over the mountain, Myton – Vernal |
+
+**The ladder, bought later:** Cn-25 (first real freight engine, eight drivers) → Pn-18 → Kn-35 (big road freight) → Ln-27 (slow, heavy mountain engine) → beyond Kitbash (GN M-2, White Pass diesels). The **Pn-18 is the An-17's successor**: same niche, bought when passenger trains outgrow a 4-4-0. That needs passenger traffic that grows, mostly from the branch-line milestones (River Branch towns) and the Vernal Subdivision. Check in game that it really beats the An-17 (same two coaches, flat and 3%); if not, give it a modest bump in its definition.
+
+**Condition, not wrecks.** The setup's `wreck` flag derails the cars (derailment 0.5, condition 0.7, tender emptied), so no wrecks. Instead the plugin sets car properties after placing them (decompile, 2026-12-12):
+- **condition** (`PropertyChange.Control.Condition`, 0–1; shows as wear on the model and raises wear and oil use per mile): about 0.6–0.8, varied per engine.
+- **Slightly overdue for overhaul**: the repair cap drops 10% for each full `OverhaulMiles` interval since the last overhaul (`RepairTrack.RepairCapForKilometersSinceOverhaul`, at most −50%). Set the service odometer (`_odosvc`, km) a little past one interval beyond `_lastOverhaul`, so repairs top out at 90% until the engine is overhauled. `OverhaulMiles` is a player setting, so set it relative to that.
+- `oiled` below 1 and low coal and water, through the setup itself.
+
 **How much can one engine lift?** Rough figures, real-world rules of thumb (grade 20 lb/ton per 1%, about 5 lb/ton rolling for narrow gauge, curves compensated), at near-rated tractive effort at walking speed. In practice ratings were set a little lower so a train could restart on the grade.
 
 | Engine | Engine + tender | Trailing tons, 4% | 3% | Loaded 3 ft cars (~33 t), 4% | 3% |
