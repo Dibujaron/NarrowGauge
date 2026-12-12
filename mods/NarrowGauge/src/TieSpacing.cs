@@ -10,9 +10,9 @@ namespace NarrowGauge
 {
     /// <summary>
     /// Distance between tie centres on plain track. The game lays every plain segment at 0.55 m
-    /// (<c>TrackObjectBuilder.TieSpacingFor</c>; 0.33 m on bridges), the close-tied look of a modern main line.
-    /// A cheap narrow gauge was laid with fewer ties, so a map can ask for more space: for all its narrow-gauge
-    /// track, and per segment. Switches and diamonds take the closest spacing of the track they join, for their
+    /// (<c>TrackObjectBuilder.TieSpacingFor</c>; 0.33 m on bridges). Real narrow gauge was tied about as closely
+    /// (its ties were smaller, which GaugeScope.TieWidthScale draws), but a light or scrappy line can ask for
+    /// more space: for all its narrow-gauge track, and per segment. Switches and diamonds take the closest spacing of the track they join, for their
     /// timbers and leg ties alike. Bridges keep the game's 0.33 m (open-deck bridges were close-tied anyway).
     ///
     /// Map.json, in the narrowGauge section, metres centre to centre:
@@ -31,7 +31,7 @@ namespace NarrowGauge
         internal const float Max = 1.5f;
 
         /// <summary>The editor's choices, closest first. Anything else can be typed into Map.json.</summary>
-        internal static readonly float[] Presets = { Game, 0.65f, 0.75f, 0.9f };
+        internal static readonly float[] Presets = { Game, 0.6f, 0.65f, 0.75f, 0.9f };
 
         private static readonly object Lock = new object();
         private static float _default = Game;

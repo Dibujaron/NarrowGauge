@@ -152,8 +152,8 @@ namespace NarrowGauge.Patches
     internal static class TieSpacingChoices
     {
         private const string SegmentTooltip =
-            "Distance between tie centres. 0.55 m is the game's, a modern main line; a cheaply laid narrow gauge " +
-            "had fewer ties. Switches take the closest spacing of the track they join; bridges keep the game's. Narrow-gauge track follows the map's " +
+            "Distance between tie centres. 0.55 m is the game's, and about what most real lines used; 0.6-0.65 m " +
+            "suits a light line, 0.75-0.9 m a scrappy branch. Switches take the closest spacing of the track they join; bridges keep the game's. Narrow-gauge track follows the map's " +
             "narrow-gauge tie spacing unless set otherwise.";
 
         private const string MapTooltip =

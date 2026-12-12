@@ -59,8 +59,27 @@ namespace NarrowGauge
             return (g.Inside + 1f) / (Gauge.Standard.Inside + 1f);
         }
 
-        /// <summary>Replacement for the <c>Vector3.one</c> scale of plain-track tie instances.</summary>
-        public static Vector3 TieScale() => new Vector3(1f, TieLengthScale(), 1f);
+        /// <summary>
+        /// Tie width along the track relative to standard (0.23 m, 9 in). Narrow gauge used smaller ties: NZR
+        /// sleepers were 8 in wide, Maine two-footers 5-6 in. Scaling the width like the length gives Cape 7.7 in,
+        /// 3 ft 7 in, 2 ft 6 in. Thickness is left alone: it sets where the tie top sits under the rail.
+        /// </summary>
+        internal static float TieWidthScale() => TieLengthScale();
+
+        /// <summary>
+        /// Replacement for the <c>Vector3.one</c> scale of plain-track tie instances. The tie mesh's local x runs
+        /// along the track (width), y across it (length), z up (thickness).
+        /// </summary>
+        public static Vector3 TieScale() => new Vector3(TieWidthScale(), TieLengthScale(), 1f);
+
+        /// <summary>
+        /// Replacement for the <c>Vector3.one</c> scale of plain-track tie plates. Their local y runs along the
+        /// track; narrow them with the tie so they don't hang over its edges.
+        /// </summary>
+        public static Vector3 PlateScale() => new Vector3(1f, TieWidthScale(), 1f);
+
+        /// <summary>Applies <see cref="PlateScale"/> to a switch or diamond plate's local rotation.</summary>
+        public static Matrix4x4 ScalePlate(Matrix4x4 local) => local * Matrix4x4.Scale(PlateScale());
 
         /// <summary>Replacement for the far-LOD tie half-length constant (1.295 m).</summary>
         public static float TieHalfLength(float standardHalfLength) => standardHalfLength * TieLengthScale();

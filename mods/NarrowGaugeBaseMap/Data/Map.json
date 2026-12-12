@@ -1,6 +1,6 @@
 {
   "narrowGauge": {
     "default": "3ft",
-    "tieSpacing": 0.75
+    "tieSpacing": 0.6
   }
 }

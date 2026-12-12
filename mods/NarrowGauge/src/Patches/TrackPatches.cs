@@ -35,7 +35,8 @@ namespace NarrowGauge.Patches
 
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
         {
-            bool tieScaleDone = original.Name != "CreateTies";
+            // In CreateTies the first Vector3.one is the tie instance scale, the second the tie plates'.
+            int scalesLeft = original.Name == "CreateTies" ? 2 : 0;
             var one = AccessTools.PropertyGetter(typeof(Vector3), nameof(Vector3.one));
             foreach (var ci in instructions)
             {
@@ -44,14 +45,45 @@ namespace NarrowGauge.Patches
                     if (ci.opcode == OpCodes.Ldsfld) { ci.opcode = OpCodes.Call; ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.Current)); }
                     else if (ci.opcode == OpCodes.Ldsflda) { ci.opcode = OpCodes.Call; ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.CurrentRef)); }
                 }
-                else if (!tieScaleDone && ci.Calls(one))
+                else if (scalesLeft > 0 && ci.Calls(one))
                 {
-                    // First Vector3.one in CreateTies is the tie instance scale (tie plates come later).
-                    ci.operand = AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.TieScale));
-                    tieScaleDone = true;
+                    ci.operand = AccessTools.Method(typeof(GaugeScope), scalesLeft == 2 ? nameof(GaugeScope.TieScale) : nameof(GaugeScope.PlateScale));
+                    scalesLeft--;
                 }
                 yield return ci;
             }
+            if (scalesLeft != 0) Loader.LogError($"StandardGaugeTranspiler: tie or plate scale not found in CreateTies ({scalesLeft} left)");
+        }
+    }
+
+    /// <summary>
+    /// Switch and diamond timbers: CreateJunctionTies sizes each from the standard tie by TieTransformValues
+    /// (scale (1, length, 1)). Their length already follows the narrow geometry; narrow their width too.
+    /// </summary>
+    [HarmonyPatch(typeof(TrackObjectBuilder), "TieTransformValues")]
+    internal static class JunctionTieWidth
+    {
+        static void Postfix(ref Vector3 scale) => scale.x *= GaugeScope.TieWidthScale();
+    }
+
+    /// <summary>Switch and diamond tie plates: narrow them along the rail with the timbers.</summary>
+    [HarmonyPatch(typeof(TrackObjectBuilder), "CreateTiePlates")]
+    internal static class JunctionPlateWidth
+    {
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            var rotate = AccessTools.Method(typeof(Matrix4x4), nameof(Matrix4x4.Rotate));
+            int replaced = 0;
+            foreach (var ci in instructions)
+            {
+                yield return ci;
+                if (ci.Calls(rotate))
+                {
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(GaugeScope), nameof(GaugeScope.ScalePlate)));
+                    replaced++;
+                }
+            }
+            if (replaced != 1) Loader.LogError($"JunctionPlateWidth: expected 1 Matrix4x4.Rotate in CreateTiePlates, found {replaced}");
         }
     }
 
