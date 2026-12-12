@@ -57,6 +57,10 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 - [ ] **8. Line towns**: at least depots and roads, some buildings preferred. Minnie Maud, Harper, Dutch, Gilsonite, the summits; then Vernal, Roosevelt, the branch towns. The method: `tools/scenery.py`, as for Wellington and Myton.
 
+## Climate
+
+- [ ] **Weather** (author, 2026-12-12): foggy rain isn't the vibe for the Uinta Basin. High desert: mostly clear and dry, thunderstorms in summer, snow on the plateau in winter. Find out what the game's weather system lets a map or plugin control.
+
 ## Release
 
 - [ ] **19. Stable ids**: settle industry and track-group ids before release so beta saves survive updates. Say in the release notes what to expect.
