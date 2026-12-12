@@ -1,0 +1,25 @@
+{
+  "_doc": "Passenger stations for the beta (punchlist item 15), written by tools/stations_to_map.py. The daily mixed train's stops on the open lines; the branch towns come with their milestones. Populations are the game's basePopulation (base map: 5 for a junction, 15-20 for a village, 50 for its biggest towns).",
+  "stations": {
+    "wellington": {"code": "WE", "name": "Wellington", "area": "uw-tp-wellington", "population": 30, "depot": "Wellington Joint Depot",
+                   "span": {"plan": "lore/wellington/plan.json", "track": "Station track (double-ended, beside the tail)", "from": 90, "to": 215}},
+    "minnie-maud": {"code": "MM", "name": "Minnie Maud", "area": "uw-tp-minnie-maud", "population": 8, "span": {"line": "ml", "half": 70}},
+    "harper": {"code": "HA", "name": "Harper", "area": "uw-tp-harper", "population": 5, "span": {"line": "ml", "half": 70}},
+    "dutch": {"code": "DU", "name": "Dutch", "area": "uw-tp-dutch", "population": 8, "span": {"line": "ml", "half": 70}},
+    "gilsonite": {"code": "GL", "name": "Gilsonite", "area": "uw-tp-gilsonite", "population": 5, "span": {"line": "ml", "half": 70}},
+    "myton": {"code": "MY", "name": "Myton", "area": "uw-tp-myton", "population": 40, "depot": "Myton Depot (U&W headquarters)",
+              "span": {"plan": "lore/myton/plan.json", "track": "Station track (passenger train)", "from": 65, "to": 150}},
+    "roosevelt": {"code": "RO", "name": "Roosevelt", "area": "uw-tp-roosevelt", "population": 25, "span": {"line": "vs", "half": 70}},
+    "fort-duchesne": {"code": "FD", "name": "Fort Duchesne", "area": "uw-tp-fort-duchesne", "population": 20, "span": {"line": "vs", "half": 70}},
+    "vernal": {"code": "VE", "name": "Vernal", "area": "uw-tp-vernal", "population": 50, "span": {"line": "vs", "km": 70.6, "half": 70}},
+    "dyer": {"code": "DY", "name": "Dyer", "area": "uw-tp-dyer", "population": 15, "span": {"plan": "lore/dyer/plan.json", "track": "Dyer main (tail)", "from": 15, "to": 95}}
+  },
+  "lines": {
+    "nine-mile": {"name": "Nine Mile Subdivision", "order": 100,
+                  "stations": ["wellington", "minnie-maud", "harper", "dutch", "gilsonite", "myton"],
+                  "km": {"wellington-minnie-maud": 44.6, "minnie-maud-harper": 16.4, "harper-dutch": 8.1, "dutch-gilsonite": 40.6, "gilsonite-myton": 25.9}},
+    "vernal": {"name": "Vernal Subdivision", "order": 101,
+               "stations": ["myton", "roosevelt", "fort-duchesne", "vernal", "dyer"],
+               "km": {"myton-roosevelt": 13.5, "roosevelt-fort-duchesne": 14.7, "fort-duchesne-vernal": 43.2, "vernal-dyer": 77.7}}
+  }
+}

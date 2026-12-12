@@ -444783,6 +444783,17 @@
                 ]
               }
             }
+          },
+          "uw-wellington-depot": {
+            "name": "Wellington Joint Depot",
+            "position": [
+              -57518.15,
+              1651.82,
+              -72408.53
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 100
@@ -444956,6 +444967,17 @@
                 "carTypeFilter": "XM*,FM*"
               }
             }
+          },
+          "uw-myton-depot": {
+            "name": "Myton Depot (U&W headquarters)",
+            "position": [
+              -29.11,
+              1550.39,
+              -88.24
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 101
@@ -444981,7 +445003,19 @@
           2107.16,
           -46540.184
         ],
-        "industries": {},
+        "industries": {
+          "uw-minnie-maud-depot": {
+            "name": "Minnie Maud Depot",
+            "position": [
+              -38009.82,
+              2107.65,
+              -46542.69
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 103
       },
       "uw-tp-harper": {
@@ -444993,7 +445027,19 @@
           1861.54,
           -43656.808
         ],
-        "industries": {},
+        "industries": {
+          "uw-harper-depot": {
+            "name": "Harper Depot",
+            "position": [
+              -24359.43,
+              1861.81,
+              -43639.35
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 104
       },
       "uw-tp-dutch": {
@@ -445005,7 +445051,19 @@
           1780.1,
           -42750.112
         ],
-        "industries": {},
+        "industries": {
+          "uw-dutch-depot": {
+            "name": "Dutch Depot",
+            "position": [
+              -18035.79,
+              1780.16,
+              -42754.43
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 105
       },
       "uw-tp-gate-canyon-summit": {
@@ -445029,7 +445087,19 @@
           1856.06,
           -18985.532
         ],
-        "industries": {},
+        "industries": {
+          "uw-gilsonite-depot": {
+            "name": "Gilsonite Depot",
+            "position": [
+              -7565.38,
+              1856.26,
+              -18998.85
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 107
       },
       "uw-tp-theodore": {
@@ -445077,7 +445147,19 @@
           1554.6,
           11660.79
         ],
-        "industries": {},
+        "industries": {
+          "uw-roosevelt-depot": {
+            "name": "Roosevelt Depot",
+            "position": [
+              6222.69,
+              1554.57,
+              11648.59
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 111
       },
       "uw-tp-fort-duchesne": {
@@ -445089,7 +445171,19 @@
           1522.6,
           10438.95
         ],
-        "industries": {},
+        "industries": {
+          "uw-fort-duchesne-depot": {
+            "name": "Fort Duchesne Depot",
+            "position": [
+              17580.16,
+              1522.52,
+              10439.58
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 112
       },
       "uw-tp-vernal": {
@@ -445101,7 +445195,19 @@
           1625.8,
           29013.03
         ],
-        "industries": {},
+        "industries": {
+          "uw-vernal-depot": {
+            "name": "Vernal Depot",
+            "position": [
+              44551.43,
+              1631.75,
+              28528.64
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 113
       },
       "uw-tp-dyer": {
@@ -445189,6 +445295,17 @@
                 "carTypeFilter": "XM"
               }
             }
+          },
+          "uw-dyer-depot": {
+            "name": "Dyer Depot",
+            "position": [
+              41927.43,
+              2982.0,
+              60148.65
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 114
@@ -445240,6 +445357,204 @@
         ],
         "industries": {},
         "order": 118
+      }
+    },
+    "stations": {
+      "wellington": {
+        "code": "WE",
+        "name": "Wellington",
+        "passengerStop": {
+          "industry": "uw-wellington-depot",
+          "trackSpans": {
+            "wellington-platform": [
+              "S-yd-we-47e0-0387|a|14.530",
+              "S-yd-we-5eb2-0390|a|12.033"
+            ]
+          },
+          "basePopulation": 30
+        }
+      },
+      "minnie-maud": {
+        "code": "MM",
+        "name": "Minnie Maud",
+        "passengerStop": {
+          "industry": "uw-minnie-maud-depot",
+          "trackSpans": {
+            "minnie-maud-platform": [
+              "S-ml-83da-044360|a|45.513",
+              "S-ml-4154-044526|a|19.623"
+            ]
+          },
+          "basePopulation": 8
+        }
+      },
+      "harper": {
+        "code": "HA",
+        "name": "Harper",
+        "passengerStop": {
+          "industry": "uw-harper-depot",
+          "trackSpans": {
+            "harper-platform": [
+              "S-ml-bc54-061022|a|33.810",
+              "S-ml-33eb-061176|a|19.627"
+            ]
+          },
+          "basePopulation": 5
+        }
+      },
+      "dutch": {
+        "code": "DU",
+        "name": "Dutch",
+        "passengerStop": {
+          "industry": "uw-dutch-depot",
+          "trackSpans": {
+            "dutch-platform": [
+              "S-ml-95a2-069076|a|30.384",
+              "S-ml-7adb-069226|a|19.623"
+            ]
+          },
+          "basePopulation": 8
+        }
+      },
+      "gilsonite": {
+        "code": "GL",
+        "name": "Gilsonite",
+        "passengerStop": {
+          "industry": "uw-gilsonite-depot",
+          "trackSpans": {
+            "gilsonite-platform": [
+              "S-ml-b0e3-109226|a|30.384",
+              "S-ml-32e4-109376|a|19.627"
+            ]
+          },
+          "basePopulation": 5
+        }
+      },
+      "myton": {
+        "code": "MY",
+        "name": "Myton",
+        "passengerStop": {
+          "industry": "uw-myton-depot",
+          "trackSpans": {
+            "myton-platform": [
+              "S-yd-my-0b25-0261|a|19.969",
+              "S-yd-my-e4b8-0263|a|14.396"
+            ]
+          },
+          "basePopulation": 40
+        }
+      },
+      "roosevelt": {
+        "code": "RO",
+        "name": "Roosevelt",
+        "passengerStop": {
+          "industry": "uw-roosevelt-depot",
+          "trackSpans": {
+            "roosevelt-platform": [
+              "S-vs-9e41-012600|a|30.378",
+              "S-vs-45b8-012750|a|19.623"
+            ]
+          },
+          "basePopulation": 25
+        }
+      },
+      "fort-duchesne": {
+        "code": "FD",
+        "name": "Fort Duchesne",
+        "passengerStop": {
+          "industry": "uw-fort-duchesne-depot",
+          "trackSpans": {
+            "fort-duchesne-platform": [
+              "S-vs-10ce-026750|a|30.381",
+              "S-vs-263d-026900|a|19.626"
+            ]
+          },
+          "basePopulation": 20
+        }
+      },
+      "vernal": {
+        "code": "VE",
+        "name": "Vernal",
+        "passengerStop": {
+          "industry": "uw-vernal-depot",
+          "trackSpans": {
+            "vernal-platform": [
+              "S-vs-1c74-070500|a|30.380",
+              "S-vs-b0d8-070650|a|19.623"
+            ]
+          },
+          "basePopulation": 50
+        }
+      },
+      "dyer": {
+        "code": "DY",
+        "name": "Dyer",
+        "passengerStop": {
+          "industry": "uw-dyer-depot",
+          "trackSpans": {
+            "dyer-platform": [
+              "S-yd-dy-3bfa-0000|a|15.036",
+              "S-yd-dy-99c2-0002|a|15.042"
+            ]
+          },
+          "basePopulation": 15
+        }
+      }
+    },
+    "lines": {
+      "nine-mile": {
+        "name": "Nine Mile Subdivision",
+        "order": 100,
+        "stations": {
+          "00": {
+            "station": "wellington",
+            "traverseTimeToNext": 4460
+          },
+          "01": {
+            "station": "minnie-maud",
+            "traverseTimeToNext": 1640
+          },
+          "02": {
+            "station": "harper",
+            "traverseTimeToNext": 810
+          },
+          "03": {
+            "station": "dutch",
+            "traverseTimeToNext": 4060
+          },
+          "04": {
+            "station": "gilsonite",
+            "traverseTimeToNext": 2590
+          },
+          "05": {
+            "station": "myton"
+          }
+        }
+      },
+      "vernal": {
+        "name": "Vernal Subdivision",
+        "order": 101,
+        "stations": {
+          "00": {
+            "station": "myton",
+            "traverseTimeToNext": 1350
+          },
+          "01": {
+            "station": "roosevelt",
+            "traverseTimeToNext": 1470
+          },
+          "02": {
+            "station": "fort-duchesne",
+            "traverseTimeToNext": 4320
+          },
+          "03": {
+            "station": "vernal",
+            "traverseTimeToNext": 7770
+          },
+          "04": {
+            "station": "dyer"
+          }
+        }
       }
     }
   },

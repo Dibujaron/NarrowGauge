@@ -73,6 +73,8 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
   - [x] Sand: the game has no sand load, builtin or mechanic (decompile, 2026-12-12). Nothing to place.
   - [ ] Diesel fuel for the White Pass diesels.
 - [ ] **15. Passenger stops**: depots carry the passenger component, so the daily mixed train has riders.
+  - [x] Ten stations on the open lines (2026-12-12, `lore/stations.json` → `tools/stations_to_map.py`, not yet seen in game): Wellington, Minnie Maud, Harper, Dutch, Gilsonite, Myton; Roosevelt, Fort Duchesne, Vernal, Dyer. Two timetable lines (Nine Mile and Vernal Subdivisions). Each station has a depot industry with no components, as the passenger stop's industry, in its town's area. Platforms: the station tracks at Wellington and Myton, 140 m of the main elsewhere, the tail's first 80 m at Dyer. Branch towns come with their milestones.
+  - [ ] Check in game that a depot industry with no components is accepted (the base game's always have a team track or similar).
 
 ## Towns
 
