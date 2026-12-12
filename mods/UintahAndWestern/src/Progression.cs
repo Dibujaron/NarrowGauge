@@ -88,13 +88,28 @@ namespace UintahAndWestern
         };
         private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
 
+        // Industry spurs as milestones: every segment whose id starts with the prefix (a yard_to_map site, S-yd-<site>-*)
+        // is the group, unlocked when the milestone is bought so MoW crews can build it. A second feature, <id>-works,
+        // unlocked when the milestone completes, carries the industries and the scenery (Map.json object keys): until
+        // then the industries are disabled (a feature not unlocked disables its includeIndustryIds at load), so they stay
+        // out of the Company window and order nothing, and the objects stay hidden.
+        private static readonly (string id, string prefix, string[] industries, string[] mapObjects, string title, string description, int cost)[] IndustrySpurs =
+        {
+            // lore/coalmine: the road's own coal mine at the km 29 horseshoe. Priced as the base game's Rock Products spur.
+            // Objects: lore/coalmine/scenery.py.
+            ("uw-coal-mine", "S-yd-cm-", new[] { "uw-soldier-mine" }, new[] { "cm-tipple", "cm-mine-head", "cm-office", "cm-powder-house" }, "Soldier Creek Mine",
+                "Nine Mile Subdivision, km 29: open the road's own coal mine where the seams cross the line at the Soldier Creek horseshoe. A short spur up the draw to a two-track tipple. Coal for the basin, loaded on the narrow gauge.",
+                750),
+        };
+
         private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
 
         // ---- Track groups ----
 
         internal static void AddTrackGroups(GraphDTO graph)
         {
-            var counts = LineGroups.Select(g => g.group).Concat(Sidings.Select(sd => "uw-sd-" + sd.name)).ToDictionary(g => g, g => 0);
+            var counts = LineGroups.Select(g => g.group).Concat(Sidings.Select(sd => "uw-sd-" + sd.name))
+                .Concat(IndustrySpurs.Select(sp => sp.id)).ToDictionary(g => g, g => 0);
             var sidingNames = new HashSet<string>(Sidings.Select(sd => sd.name));
             foreach (string g in counts.Keys.ToList())
                 if (!graph.groups.ContainsKey(g))
@@ -103,6 +118,13 @@ namespace UintahAndWestern
             {
                 string id = pair.Key;
                 if (!id.StartsWith("S-")) continue;
+                var spur = IndustrySpurs.FirstOrDefault(sp => id.StartsWith(sp.prefix));
+                if (spur.id != null)
+                {
+                    pair.Value.groupId = spur.id;
+                    counts[spur.id]++;
+                    continue;
+                }
                 if (id.StartsWith("S-sd-"))
                 {
                     // S-sd-<name>-<hash>-<n>: the name is everything between the prefix and the last two parts
@@ -176,7 +198,23 @@ namespace UintahAndWestern
                 Feature("uw-mtnhome-1", "Mountain Home Branch: Lake Fork Jct - Mountain Home", new[] { "uw-mtnhome-1" });
                 Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Moon Lake", new[] { "uw-mtnhome-2" });
                 foreach (var sd in Sidings) Feature("uw-sd-" + sd.name, sd.title, new[] { "uw-sd-" + sd.name });
+                foreach (var sp in IndustrySpurs)
+                {
+                    Feature(sp.id, sp.title, new[] { sp.id });
+                    var works = Feature(sp.id + "-works", sp.title + " (works)", Array.Empty<string>());
+                    works.includeIndustryIds = sp.industries;
+                    works.mapObjectsEnableOnUnlock = sp.mapObjects;
+                }
                 AccessTools.Field(typeof(MapFeatureManager), "_features").SetValue(manager, manager.GetComponentsInChildren<MapFeature>(true));
+                // MapFeatureManager.Awake indexed map objects by feature before these existed (IsMapObjectUnlocked: an
+                // object no feature lists is always shown), so index ours too.
+                var byObject = (Dictionary<string, List<MapFeature>>)AccessTools.Field(typeof(MapFeatureManager), "_featuresByMapObject").GetValue(manager);
+                foreach (var f in _featureRoot.GetComponentsInChildren<MapFeature>(true))
+                    foreach (string key in f.mapObjectsEnableOnUnlock ?? Array.Empty<string>())
+                    {
+                        if (!byObject.TryGetValue(key, out var list)) byObject[key] = list = new List<MapFeature>();
+                        if (!list.Contains(f)) list.Add(f);
+                    }
                 Loader.Log($"Map features added under {manager.name}");
             }
             catch (Exception ex) { Loader.LogError($"Adding map features failed: {ex}"); }
@@ -238,6 +276,15 @@ namespace UintahAndWestern
                 // Sidings and siding extensions (lore/progression.md, "Short sidings first"), in any order the player likes.
                 foreach (var sd in Sidings)
                     TrackMilestone(go.transform, "uw-sd-" + sd.name, sd.title, sd.description, SidingCost, "uw-sd-" + sd.name, null);
+
+                // Industry spurs: MoW crews build the track; the industry and its buildings come with the works feature on completion.
+                foreach (var sp in IndustrySpurs)
+                {
+                    var m = TrackMilestone(go.transform, sp.id, sp.title, sp.description, sp.cost, sp.id, null);
+                    var works = FindFeature(sp.id + "-works");
+                    if (works != null) m.enableFeaturesOnComplete.Add(works);
+                    else Loader.LogError($"Milestone {sp.id}: feature {sp.id}-works not found");
+                }
 
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
                 Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s)");

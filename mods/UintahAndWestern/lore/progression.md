@@ -60,6 +60,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
 | **Nine Mile gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
+| **Soldier Creek coal mine** (milestone) | `rr/coal` out | none (the base map has no coal mine) | | **400,000** | 4 hoppers | 3.5 |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
 
@@ -95,7 +96,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Main line Wellington – Myton | Open, worn | One milestone per passing siding |
 | Sidings | **The minimum to work the line** (author, 2026-12-09): a **short** siding at the foot and the top of each climb, for doubling (foot of Soldier Creek, Soldier Creek summit, Dutch, Gate Canyon summit), plus the terminal tracks at Wellington, Myton, Vernal and Dyer. Sized for the start's short trains, not the final ones | Every other siding in the [siding list](nine-mile-route.md#stations-and-sidings-first-cut), one at a time, **in the order the player chooses**; then **extensions** of the short ones (see below) |
 | Water stops | **Working** (author, 2026-12-08): it is a working railroad, if barely. The old tanks are worn but hold water | Not a milestone; more tanks only if a new siding or helper station needs one |
-| Soldier Creek coal mine | Not built | A milestone: the mine and its spur (1–3 km, perhaps a switchback). Then basin coal can come from the road's own mine instead of over the Wellington dock ([route](nine-mile-route.md#more-along-the-line-options)) |
+| Soldier Creek coal mine | Not built | A milestone, "Soldier Creek Mine" ($750; [`coalmine/`](coalmine/README.md)): a short spur at the km 29 horseshoe, close to the main where the seam crosses it (author, 2026-12-12; was 1–3 km). Then basin coal can come from the road's own mine instead of over the Wellington dock ([route](nine-mile-route.md#more-along-the-line-options)) |
 | Helpers | **None.** Every train is what one engine can lift | Helper stations (foot of Soldier Creek, Dutch, the summits) are milestones like the sidings |
 | Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
 | River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |

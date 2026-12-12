@@ -1,0 +1,20 @@
+{
+  "site": "cm",
+  "area": "uw-soldier-mine",
+  "areaDef": {"name": "Soldier Creek Mine", "at": "Tipple (over tracks 1 and 2)", "radius": 200.0, "tagColor": "5a5a64ff"},
+  "_doc": "The Soldier Creek coal mine at the km 29 horseshoe (lore/coalmine/plan.py; tools/yard_to_map.py --site cm), written by tools/industry_to_map.py --site cm. A milestone: its track is the S-yd-cm-* group and the industry is in the milestone's map feature (src/Progression.cs), so neither shows until the milestone is bought. Rate: lore/progression.md, first cut (400,000 lb/day at T5, about 4 hoppers a day). Both tipple tracks load coal into hoppers (HM, HT). Spans stop 20 m short of track 1's end at the face, and start beyond track 2's turnout.",
+  "industries": {
+    "uw-soldier-mine": {
+      "name": "Soldier Creek Mine",
+      "at": "Tipple (over tracks 1 and 2)",
+      "usesContract": true,
+      "spans": {
+        "t1": ["Mine spur (tipple track 1)", 190, 260],
+        "t2": ["Tipple track 2", 70, 140]
+      },
+      "components": {
+        "coal": {"kind": "IndustryLoader", "name": "Soldier Creek Mine (tipple)", "carLoadRate": 800000.0, "orderAwayLoaded": true, "loadId": "rr/coal", "productionRate": 400000.0, "maxStorage": 800000.0, "orderEmpties": true, "trackSpans": ["t1", "t2"], "carTypeFilter": "HM*,HT*"}
+      }
+    }
+  }
+}
