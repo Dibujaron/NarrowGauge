@@ -96,8 +96,8 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 
 - [ ] **19. Stable ids**: settle industry and track-group ids before release so beta saves survive updates. Say in the release notes what to expect. Seen 2026-12-12: new map track looked missing in an old save; it turned out to be there, just small on the map window. Still check what an old save does with new track and new or renamed milestones before promising saves carry over.
 - [ ] **20. Housekeeping**:
-  - [ ] README status line (still "standard-gauge track until the base mod exists").
-  - [ ] Base mod id in `Info.json` no longer provisional.
+  - [x] README status line, and the `Info.json` description (2026-12-12).
+  - [x] Base mod in `Info.json`: `dibujaron/narrow-gauge >=0.9.1` required (2026-12-12; it wasn't listed at all). Version not bumped yet.
   - [ ] **Kitbash recommended, not required** (author, 2026-12-12): today it is the only 3 ft stock with a car for every U&W load, but someone else may build enough later. Say so plainly on the Nexus page.
   - [ ] Dependencies (RTM is 3.7 GB, Western Structures), Nexus page, screenshots, known issues.
 

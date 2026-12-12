@@ -2,7 +2,7 @@
 
 A Railroader map mod: the **Uintah & Western** (U&W), a freelance 3 ft railroad on real terrain in Utah's Uinta Basin. It runs from the standard-gauge Rio Grande at Wellington, over Soldier Creek, down Nine Mile Canyon and over Gate Canyon to Myton. From Myton, lines fan out across the basin to Vernal and up the Uinta front to the Dyer copper district. Era: about 1900 to the 1930s.
 
-Status: **lore, route survey, and a first test map** (standard-gauge track until the base mod exists).
+Status: **beta in progress** (2026-12-12): 3 ft track Wellington – Myton – Vernal – Dyer and the branches, Company mode with a starting fleet and milestones (sidings, branch stages), the Dyer mine, Myton's industries, water and coal, passenger stations. Punchlist: [`lore/beta-punchlist.md`](lore/beta-punchlist.md).
 
 ## Relationship to the other mods
 
@@ -16,7 +16,7 @@ This is one of the NarrowGauge project's mods (D13, D18 in [`docs/open-questions
 
 The dependency runs one way only: the map needs 3 ft track (base mod), but not our locomotives. Lore and the locomotive rebuild story are written for the U&W, and our kitbashed stock is the recommended companion. Still, someone else could build better narrow-gauge equipment, and the map should work with it. The stock mod stays railroad-neutral too, so it can be used on any map.
 
-The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provisional** until the base mod exists.
+`Info.json` requires the base mod (`dibujaron/narrow-gauge` 0.9.1 or later: the map uses its tie spacing). The starting fleet is Kitbash's; without Kitbash its price is paid into the opening balance instead (`src/Progression.cs`).
 
 ## Contents
 
@@ -24,7 +24,8 @@ The base mod's identifier `dibujaron/narrow-gauge` in `Info.json` is **provision
 |---|---|
 | [`lore/`](lore/README.md) | Premise, route, basin lines, naming, history, terrain survey |
 | [`lore/terrain-survey/`](lore/terrain-survey/) | Survey scripts, maps, and KML for Google Earth (`system.kml` = whole system) |
-| `Info.json` | Mod manifest. The base-mod dependency is left out until `dibujaron/narrow-gauge` exists, so the test map loads now. |
+| `Info.json` | Mod manifest: requires the game, the base mod, RTM's MoW asset pack and Western Structures. |
+| `labels.json` | Place names on the in-game map (`tools/map_labels.py` writes it, `src/MapLabels.cs` reads it). Ships with the mod. |
 | `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. |
 | `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored for now; they can be fetched again from Mapterhorn. |
 
