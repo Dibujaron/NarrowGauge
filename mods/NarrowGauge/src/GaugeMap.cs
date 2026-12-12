@@ -18,7 +18,9 @@ namespace NarrowGauge
     ///     "deliveryOnly": [ "industry.interchange" ],  (see DeliveryPoints)
     ///     "homeFleet": [ "industry.interchange" ],     (see HomeFleet)
     ///     "ballast": "light",                          (see Ballast)
-    ///     "ballastSegments": { "S1a2b3c": "minimal" }
+    ///     "ballastSegments": { "S1a2b3c": "minimal" },
+    ///     "tieSpacing": 0.7,                           (see TieSpacing)
+    ///     "tieSpacingSegments": { "S1a2b3c": 0.85 }
     ///   }
     ///
     /// Track only changes in the map editor, so this is map data: every multiplayer client loads the same
@@ -171,6 +173,7 @@ namespace NarrowGauge
                 DeliveryPoints.LoadFrom((section as JObject)?[DeliveryPoints.Key]);
                 HomeFleet.Interchanges.LoadFrom((section as JObject)?[HomeFleet.Interchanges.Key]);
                 Ballast.LoadFrom(section as JObject);
+                TieSpacing.LoadFrom(section as JObject);
                 RecomputeAnyNonStandard();
                 Loader.Log($"Map gauge: default {Gauges.Label(_defaultInside)}, {Overrides.Count} segment override(s)" +
                            (bad > 0 ? $", {bad} unreadable" : ""));
@@ -201,13 +204,18 @@ namespace NarrowGauge
                 JArray homeFleet = HomeFleet.Interchanges.ToJson();
                 JToken ballast = Ballast.DefaultToJson();
                 JObject ballastSegs = Ballast.SegmentsToJson(graph);
-                if (Gauges.IsStandard(_defaultInside) && segs.Count == 0 && deliveryOnly == null && homeFleet == null && ballast == null && ballastSegs == null) return null;
+                JToken ties = TieSpacing.DefaultToJson();
+                JObject tieSegs = TieSpacing.SegmentsToJson(graph);
+                if (Gauges.IsStandard(_defaultInside) && segs.Count == 0 && deliveryOnly == null && homeFleet == null &&
+                    ballast == null && ballastSegs == null && ties == null && tieSegs == null) return null;
                 var obj = new JObject { ["default"] = Gauges.Format(_defaultInside) };
                 if (segs.Count > 0) obj["segments"] = segs;
                 if (deliveryOnly != null) obj[DeliveryPoints.Key] = deliveryOnly;
                 if (homeFleet != null) obj[HomeFleet.Interchanges.Key] = homeFleet;
                 if (ballast != null) obj[Ballast.Key] = ballast;
                 if (ballastSegs != null) obj[Ballast.SegmentsKey] = ballastSegs;
+                if (ties != null) obj[TieSpacing.Key] = ties;
+                if (tieSegs != null) obj[TieSpacing.SegmentsKey] = tieSegs;
                 return obj;
             }
         }
