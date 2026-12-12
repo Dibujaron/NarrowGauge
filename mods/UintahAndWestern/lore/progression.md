@@ -122,7 +122,9 @@ Old, small, worn power: a well-built road that hasn't been looked after. All fro
 | Gn-24 (2-6-0) | 2 | Road freight; double every hill. One also switches Myton between runs |
 | An-17 (4-4-0) | 2 | Mixed and passenger: the daily mixed over the mountain, Myton – Vernal |
 
-**Work train** (author, 2026-12-12): the short work coach (Kitbash's 42 ft `mwx-pullman-lw-wood-19xx-n3`) and four 3 ft gondolas (`gb-gondola3-n3`) for ties, rail and ballast. The game has no MoW-specific gondola: any gondola is a MoW car if it carries materials. Starts in Myton Yard 3.
+**Work train** (author, 2026-12-12): the short work coach (Kitbash's 42 ft `mwx-pullman-lw-wood-19xx-n3`) and four 3 ft gondolas (`gb-gondola3-n3`) for ties, rail and ballast. The game has no MoW-specific gondola: any gondola is a MoW car if it carries materials. Starts on Myton MoW track 2.
+
+**Where the fleet starts** (author, 2026-12-12): at the engine terminal, not in the yard. Myton: the good Gn-24 and An-17 on the ready track; the other An-17 in roundhouse stall 1; the worst-kept Gn-24 already in the back shop. The Gn-16 on the Wellington engine service track. Handbrakes on everything (the game's setup places cuts without them). The player spawns on the platform of the reserved headquarters depot. Opening money $38,640.
 
 **Each car worn to its own degree** (author, 2026-12-12), set in `src/Progression.cs` (`Wear`): one Gn-24 kept up and not yet due for overhaul, the other run hard and two intervals over; the good An-17 just due, the other half an interval past; the Wellington Gn-16 long neglected (repairs top out at 70%); the work cars middling to poor.
 

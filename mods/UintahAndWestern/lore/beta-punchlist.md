@@ -34,6 +34,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 - [ ] **5. Copper smelter at Wellington**: the copper-ore sink, with the ore trestle in the draw. Model candidate: RTM's Copper Concentrate Mill.
 - [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
 - [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
+- [ ] **Myton engine terminal room** (author, 2026-12-12): with five engines at the start, perhaps one or two more roundhouse stalls, or a track beside the roundhouse. Yard track is the terrain session's.
 - [ ] Rates for the Wellington docks ([`progression.md`](progression.md#open)).
 
 ## Industries

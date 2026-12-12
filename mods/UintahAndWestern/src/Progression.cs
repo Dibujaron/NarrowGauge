@@ -191,38 +191,66 @@ namespace UintahAndWestern
                 var go = new GameObject("U&W Setup");
                 if (parent != null) go.transform.SetParent(parent, false);
 
-                var spawnGo = new GameObject("U&W Spawn (Myton)");
+                var spawnGo = new GameObject("U&W Spawn (Myton depot)");
                 spawnGo.transform.SetParent(go.transform, false);
-                spawnGo.transform.position = WorldTransformer.GameToWorld(new Vector3(-720.936f, 1565.56f, -1942.948f));
-                spawnGo.transform.rotation = Quaternion.Euler(0f, 20.6f, 0f);
+                // On the platform of the reserved headquarters depot (lore/myton/town/town.json), facing the station track.
+                spawnGo.transform.position = WorldTransformer.GameToWorld(new Vector3(-20.30f, 1550.6f, -55.22f));
+                spawnGo.transform.rotation = Quaternion.Euler(0f, 110.6f, 0f);
                 var spawn = spawnGo.AddComponent<SpawnPoint>();
 
                 var setup = go.AddComponent<SetupDescriptor>();
                 setup.identifier = SetupId;
-                setup.initialMoney = 50000;
+                setup.initialMoney = 38640; // what the old management left in the bank
                 setup.spawnPoint = spawn;
                 setup.showTutorial = false;
                 setup.placements = new[]
                 {
-                    // Myton, Yard 4 (306 m between switches): both Gn-24s and both An-17s.
-                    Placement(go.transform, "S-yd-my-9e0c-0243|a|21", new[] { Gn24[0], Gn24[0], An17[0], An17[0] }),
-                    // Myton, Yard 3 (304 m between switches): the work train.
-                    Placement(go.transform, "S-yd-my-55e1-0236|a|22", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }),
+                    // Myton ready track (103 m): the two engines in good order, uncoupled, ~45 m apart.
+                    Placement(go.transform, "S-yd-my-b710-0363|a|5.0", new[] { Gn24[0] }, ReadyTrack, EngineLength),
+                    Placement(go.transform, "S-yd-my-96e8-0365|a|10.7", new[] { An17[0] }, ReadyTrack, EngineLength),
+                    // The worst-kept Gn-24 is in the back shop (66 m, stub); the other An-17 in roundhouse stall 1.
+                    Placement(go.transform, "S-yd-my-afbe-0380|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
+                    Placement(go.transform, "S-yd-my-33a6-0368|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
+                    // Myton MoW track 2 (95 m, stub): the work train.
+                    Placement(go.transform, "S-yd-my-d5eb-0397|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
                     // Wellington, engine service track: the Gn-16.
-                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", new[] { Gn16[0] }),
+                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", new[] { Gn16[0] }, WeEngineService, EngineLength),
                 }.Where(p => p != null).ToArray();
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
             catch (Exception ex) { Loader.LogError($"Adding the setup failed: {ex}"); }
         }
 
-        private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars)
+        // Tracks a cut must stay on (segment ids, switch to switch or switch to bumper).
+        private const float EngineLength = 21f; // engine and tender, with slack
+        private static readonly string[] ReadyTrack = { "S-yd-my-ba9c-0361", "S-yd-my-7b48-0362", "S-yd-my-b710-0363", "S-yd-my-0238-0364", "S-yd-my-96e8-0365", "S-yd-my-8c74-0366", "S-yd-my-9590-0367" };
+        private static readonly string[] BackShop = { "S-yd-my-28cf-0379", "S-yd-my-afbe-0380" };
+        private static readonly string[] Stall1 = { "S-yd-my-33a6-0368" };
+        private static readonly string[] MowTrack2 = { "S-yd-my-993d-0385", "S-yd-my-1138-0395", "S-yd-my-ae2b-0396", "S-yd-my-d5eb-0397" };
+        private static readonly string[] WeEngineService = { "S-yd-we-e692-0373", "S-yd-we-0ba7-0374", "S-yd-we-240f-0375" };
+
+        private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)
         {
             if (!Graph.Shared.TryResolveLocation(location, out Location loc))
             {
                 Loader.LogError($"Setup: location {location} not found");
                 return null;
             }
+            // The game lays a cut backwards from its marker (TrainController.HandleCreateCarsAsTrain), and which way
+            // that is depends on the end the location is written from. Keep the orientation whose far end stays on
+            // the intended track.
+            Location? chosen = null;
+            foreach (Location candidate in new[] { loc, loc.Flipped() })
+            {
+                try
+                {
+                    Location far = Graph.Shared.LocationByMoving(candidate, -length);
+                    if (far.IsValid && far.segment != null && track.Contains(far.segment.id)) { chosen = candidate; break; }
+                }
+                catch (Exception) { /* ran off the end of the track */ }
+            }
+            if (chosen == null) Loader.LogError($"Setup: a {length:0} m cut at {location} doesn't fit on its track either way; placing it anyway");
+            else loc = chosen.Value;
             // Inactive until the location is set: TrackMarker.OnEnable warns about a marker with no location.
             var go = new GameObject("Marker " + location);
             go.SetActive(false);
@@ -266,6 +294,7 @@ namespace UintahAndWestern
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
+                car.SetHandbrake(true); // CompanyModeSetup places cuts with no handbrakes; the yards are not dead level
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }
             Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");
