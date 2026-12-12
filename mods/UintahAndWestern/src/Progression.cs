@@ -205,9 +205,13 @@ namespace UintahAndWestern
                 setup.showTutorial = false;
                 setup.placements = new[]
                 {
-                    // Myton ready track (103 m): the two engines in good order, uncoupled. The first sits 4 m in from where it fouled the turntable lead.
-                    Placement(go.transform, "S-yd-my-b710-0363|a|9.0", new[] { Gn24[0] }, ReadyTrack, EngineLength),
-                    Placement(go.transform, "S-yd-my-96e8-0365|a|10.7", new[] { An17[0] }, ReadyTrack, EngineLength),
+                    // Myton ready track (103 m between switches; the turntable is off the far end): the two engines
+                    // in good order, uncoupled, each pinned to a span at least 24 m from either switch (a cut reaching
+                    // 11 m from the yard switch fouled it). The engine's front stands at the marker and the cut trails
+                    // behind it, so a marker at the yard end of the span with the far end toward the turntable faces
+                    // the engine out toward the yard, ready to leave. Engine 1: 24-45 m from the yard switch; engine 2: 58-79 m.
+                    Placement(go.transform, "S-yd-my-b710-0363|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-0238-0364" }, EngineLength),
+                    Placement(go.transform, "S-yd-my-0238-0364|a|19.3", new[] { An17[0] }, new[] { "S-yd-my-96e8-0365" }, EngineLength),
                     // The worst-kept Gn-24 is in the back shop (66 m, stub); the other An-17 in roundhouse stall 1.
                     Placement(go.transform, "S-yd-my-afbe-0380|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
                     Placement(go.transform, "S-yd-my-33a6-0368|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
@@ -221,9 +225,8 @@ namespace UintahAndWestern
             catch (Exception ex) { Loader.LogError($"Adding the setup failed: {ex}"); }
         }
 
-        // Tracks a cut must stay on (segment ids, switch to switch or switch to bumper).
+        // Where a cut's far end may land (segment ids): the whole track for stubs, one segment to pin a span.
         private const float EngineLength = 21f; // engine and tender, with slack
-        private static readonly string[] ReadyTrack = { "S-yd-my-ba9c-0361", "S-yd-my-7b48-0362", "S-yd-my-b710-0363", "S-yd-my-0238-0364", "S-yd-my-96e8-0365", "S-yd-my-8c74-0366", "S-yd-my-9590-0367" };
         private static readonly string[] BackShop = { "S-yd-my-28cf-0379", "S-yd-my-afbe-0380" };
         private static readonly string[] Stall1 = { "S-yd-my-33a6-0368" };
         private static readonly string[] MowTrack2 = { "S-yd-my-993d-0385", "S-yd-my-1138-0395", "S-yd-my-ae2b-0396", "S-yd-my-d5eb-0397" };
