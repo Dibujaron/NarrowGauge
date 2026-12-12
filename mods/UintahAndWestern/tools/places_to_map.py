@@ -77,6 +77,8 @@ mp = os.path.join(ROOT, 'Data', 'Map.json')
 M = json.load(open(mp, encoding='utf-8'))
 ops = M.setdefault('ops', {}); old = ops.setdefault('areas', {})
 kept = {k: v for k, v in old.items() if not k.startswith('uw-tp-')}
+for k, v in areas.items():                                   # industries placed in a town's area (Wellington interchange, Dyer mine) stay
+    if k in old and old[k].get('industries'): v['industries'] = old[k]['industries']
 import re
 mine = re.compile(r'^(%s)$|^(%s)-\d+$' % ('|'.join(re.escape(t[0].lower().replace(' ', '-')) for t in TOWNS), '|'.join(SHORT.values())))
 sp_old = M.get('spawns') or {}; sp_kept = {k: v for k, v in sp_old.items() if not mine.match(k)}

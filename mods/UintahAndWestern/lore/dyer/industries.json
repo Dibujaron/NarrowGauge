@@ -1,0 +1,51 @@
+{
+  "site": "dy",
+  "area": "uw-tp-dyer",
+  "industries": {
+    "uw-dyer-mine": {
+      "name": "Mount Royal Copper Co.",
+      "at": "Concentrator (above the ore bins)",
+      "usesContract": true,
+      "spans": {
+        "loads": ["Ore track (loads, then the bins)", 35, 125],
+        "bins": ["Ore track (loads, then the bins)", 130, 218],
+        "supplies": ["Supplies track (mining supplies in)", 30, 92]
+      },
+      "components": {
+        "formula": {
+          "kind": "FormulaicIndustryComponent",
+          "name": "Mount Royal Copper Co.",
+          "inputTerms": [{"loadId": "rr/mining-supplies", "unitsPerDay": 91000.0}],
+          "outputTerms": [{"loadId": "rr/copper-ore", "unitsPerDay": 4600000.0}],
+          "trackSpans": []
+        },
+        "ore": {
+          "kind": "TeleportLoadingIndustry",
+          "name": "Mount Royal Ore Bins",
+          "loadId": "rr/copper-ore",
+          "carLoadPeriod": 600.0,
+          "inputSpans": ["bins"],
+          "outputSpans": ["loads"],
+          "carLengthFeet": 45.0,
+          "productionRate": 0.0,
+          "maxStorage": 1500000.0,
+          "orderEmpties": true,
+          "trackSpans": ["bins"],
+          "carTypeFilter": "HMA"
+        },
+        "sup": {
+          "kind": "IndustryUnloader",
+          "name": "Mount Royal Supply House",
+          "loadId": "rr/mining-supplies",
+          "carUnloadRate": 200000.0,
+          "storageConsumptionRate": 0.0,
+          "maxStorage": 80000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": ["supplies"],
+          "carTypeFilter": "XM"
+        }
+      }
+    }
+  }
+}

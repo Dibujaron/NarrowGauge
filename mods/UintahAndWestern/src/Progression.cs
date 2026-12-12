@@ -11,6 +11,7 @@ using Helpers;
 using KeyValue.Runtime;
 using Model;
 using Model.Database;
+using Model.Ops;
 using Track;
 using Track.Data;
 using Track.Serialization;
@@ -409,6 +410,28 @@ namespace UintahAndWestern
             return have.ToArray();
         }
 
+        /// <summary>
+        /// Industries under contract from the first day (lore/progression.md, starting state: the Dyer mine "at its first
+        /// contract tier"). The base game starts every contract industry without one, for the player to sign.
+        /// </summary>
+        private static readonly (string industry, int tier)[] StartingContracts =
+        {
+            ("uw-dyer-mine", 1),
+        };
+
+        internal static void StartContracts()
+        {
+            if (!Active) return;
+            foreach (var (id, tier) in StartingContracts)
+            {
+                var industry = OpsController.Shared?.IndustryForId(id);
+                if (industry == null) { Loader.LogError($"Starting contract: industry {id} not found"); continue; }
+                if (industry.Contract.HasValue) continue;
+                industry.SetContract(new Contract(tier));
+                Loader.Log($"Starting contract: {industry.name} at tier {tier}");
+            }
+        }
+
         internal static void ReportFallback()
         {
             if (_fallback == null) return;
@@ -563,6 +586,7 @@ namespace UintahAndWestern
             {
                 if (setupDescriptor == null || setupDescriptor.identifier != UwProgression.SetupId) return;
                 UwProgression.WearFleet();
+                UwProgression.StartContracts();
                 UwProgression.ReportFallback();
             }
             catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }

@@ -38,12 +38,17 @@ SITES = {
                skip=['Main line, as located (n3t; to Soldier Creek and Myton)'], skip_kinds=['ore'],
                skip_re=r'smelter', free=['Rio Grande main line (to Price and Salt Lake; to Green River and Grand Junction)'], anchors={'N-ml-a537-000326': ([-57196.028, 1654.206, -72141.091], [-0.81, 352.728, 0.0])},
                bridges=[]),
+    # Dyer (lore/dyer/plan.py): the terminal runs on from the Vernal Subdivision's end node (the terrain session's vu line)
+    # smooth 400: on the default 120 the tail followed the side hill's bumps to 3.6%; 400 keeps the yard under 1%
+    'dy': dict(plan='lore/dyer/plan.json', main='Dyer main (tail)', smooth=400.0,
+               anchors={'N-vu-a5a3-076738': ([41971.217, 2981.33, 60115.366], [-1.596, 307.24, 0.0])},
+               bridges=[]),
 }
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITES))
 ap.add_argument('--write', action='store_true', help='write Data/Map.json and the rail-yd npy files')
 ap.add_argument('--no-plane', action='store_true', help='leave switches on their own ground lines (to compare)')
-ap.add_argument('--smooth', type=float, default=120.0, help='ground smoothing along a track (m, gaussian sigma)')
+ap.add_argument('--smooth', type=float, default=None, help="ground smoothing along a track (m, gaussian sigma; the site's own, else 120)")
 ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
 ap.add_argument('--near', type=float, default=60.0, help='tracks this close to the main take its height across (m)')
 ap.add_argument('--bridge-grade', type=float, default=0.02, help='ramp grade up to a bridge raised for clearance')
@@ -54,6 +59,7 @@ ap.add_argument('--switch-clear', type=float, default=25.0, help='no ordinary no
 ap.add_argument('--max-straight', type=float, default=50.0, help='longest straight segment (m): heights follow nodes')
 a = ap.parse_args()
 S = SITES[a.site]
+if a.smooth is None: a.smooth = S.get('smooth', 120.0)
 # anchors as they are in Map.json now (the other session's tool writes them); the table above is the fallback
 _live = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('graph', {}).get('nodes', {})
 for _id in list(S['anchors']):

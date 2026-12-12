@@ -125041,6 +125041,462 @@
           344.028,
           0.0
         ]
+      },
+      "N-yd-dy-544b-0037": {
+        "position": [
+          41939.372,
+          2981.997,
+          60139.572
+        ],
+        "rotation": [
+          -0.555,
+          307.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-ef84-0036": {
+        "position": [
+          41907.528,
+          2982.104,
+          60163.778
+        ],
+        "rotation": [
+          0.041,
+          307.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-cf87-0035": {
+        "position": [
+          41888.171,
+          2981.95,
+          60181.355
+        ],
+        "rotation": [
+          0.51,
+          317.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-f6e4-0034": {
+        "position": [
+          41864.409,
+          2981.561,
+          60207.052
+        ],
+        "rotation": [
+          0.721,
+          317.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-d5fe-0033": {
+        "position": [
+          41840.646,
+          2981.069,
+          60232.749
+        ],
+        "rotation": [
+          0.783,
+          317.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-b799-0032": {
+        "position": [
+          41818.041,
+          2980.547,
+          60264.723
+        ],
+        "rotation": [
+          0.599,
+          332.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-a9da-0031": {
+        "position": [
+          41804.481,
+          2980.25,
+          60301.459
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-a608-0030": {
+        "position": [
+          41798.96,
+          2980.09,
+          60325.841
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-3463-0027": {
+        "position": [
+          41793.438,
+          2979.931,
+          60350.224
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-52a3-0025": {
+        "position": [
+          41787.921,
+          2979.771,
+          60374.607
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-e287-0023": {
+        "position": [
+          41782.394,
+          2979.611,
+          60398.989
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-0bda-0018": {
+        "position": [
+          41771.351,
+          2979.247,
+          60447.754
+        ],
+        "rotation": [
+          0.44,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-4f95-0013": {
+        "position": [
+          41760.307,
+          2978.843,
+          60496.52
+        ],
+        "rotation": [
+          0.479,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-4b97-0007": {
+        "position": [
+          41749.264,
+          2978.412,
+          60545.285
+        ],
+        "rotation": [
+          0.519,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-60ff-0004": {
+        "position": [
+          41743.741,
+          2978.185,
+          60569.667
+        ],
+        "rotation": [
+          0.519,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-2a43-0003": {
+        "position": [
+          41738.22,
+          2977.959,
+          60594.05
+        ],
+        "rotation": [
+          0.519,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-6153-0000": {
+        "position": [
+          41727.177,
+          2977.487,
+          60642.815
+        ],
+        "rotation": [
+          0.54,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-b370-0029": {
+        "position": [
+          41796.19,
+          2979.964,
+          60345.521
+        ],
+        "rotation": [
+          0.358,
+          356.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-437a-0028": {
+        "position": [
+          41795.774,
+          2979.919,
+          60352.832
+        ],
+        "rotation": [
+          0.358,
+          356.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-b896-0026": {
+        "position": [
+          41793.004,
+          2979.804,
+          60372.512
+        ],
+        "rotation": [
+          0.37,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-f5b1-0024": {
+        "position": [
+          41784.372,
+          2979.538,
+          60410.63
+        ],
+        "rotation": [
+          0.409,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-8ef3-0020": {
+        "position": [
+          41775.739,
+          2979.247,
+          60448.748
+        ],
+        "rotation": [
+          0.442,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-b3f6-0016": {
+        "position": [
+          41767.107,
+          2978.934,
+          60486.866
+        ],
+        "rotation": [
+          0.472,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-0968-0012": {
+        "position": [
+          41758.475,
+          2978.603,
+          60524.984
+        ],
+        "rotation": [
+          0.49,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-22ab-0009": {
+        "position": [
+          41752.496,
+          2978.43,
+          60543.937
+        ],
+        "rotation": [
+          0.512,
+          337.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-469f-0008": {
+        "position": [
+          41749.722,
+          2978.365,
+          60550.714
+        ],
+        "rotation": [
+          0.512,
+          337.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-69d2-0022": {
+        "position": [
+          41781.936,
+          2979.644,
+          60393.56
+        ],
+        "rotation": [
+          0.364,
+          337.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-8de5-0021": {
+        "position": [
+          41779.163,
+          2979.597,
+          60400.336
+        ],
+        "rotation": [
+          0.364,
+          337.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-a2bb-0017": {
+        "position": [
+          41768.83,
+          2979.424,
+          60425.57
+        ],
+        "rotation": [
+          0.364,
+          337.74,
+          0.0
+        ]
+      },
+      "N-yd-dy-940f-0019": {
+        "position": [
+          41773.183,
+          2979.47,
+          60419.289
+        ],
+        "rotation": [
+          0.366,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-bd1d-0015": {
+        "position": [
+          41764.208,
+          2979.149,
+          60458.919
+        ],
+        "rotation": [
+          0.46,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-e3a5-0011": {
+        "position": [
+          41755.234,
+          2978.817,
+          60498.549
+        ],
+        "rotation": [
+          0.481,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-e4be-0006": {
+        "position": [
+          41746.259,
+          2978.467,
+          60538.179
+        ],
+        "rotation": [
+          0.505,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-addc-0002": {
+        "position": [
+          41737.285,
+          2978.101,
+          60577.809
+        ],
+        "rotation": [
+          0.522,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-38c7-0001": {
+        "position": [
+          41728.31,
+          2977.726,
+          60617.439
+        ],
+        "rotation": [
+          0.529,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-7f83-0014": {
+        "position": [
+          41762.855,
+          2979.257,
+          60444.522
+        ],
+        "rotation": [
+          0.466,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-1841-0010": {
+        "position": [
+          41754.432,
+          2978.952,
+          60481.718
+        ],
+        "rotation": [
+          0.47,
+          347.24,
+          0.0
+        ]
+      },
+      "N-yd-dy-9798-0005": {
+        "position": [
+          41746.008,
+          2978.63,
+          60518.914
+        ],
+        "rotation": [
+          0.484,
+          347.24,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -166679,6 +167135,162 @@
       "S-sd-grasshopper-780f-010": {
         "a": "N-sd-grasshopper-fa0b-009",
         "b": "N-vu-c00f-058550"
+      },
+      "S-yd-dy-3bfa-0000": {
+        "a": "N-vu-a5a3-076738",
+        "b": "N-yd-dy-544b-0037"
+      },
+      "S-yd-dy-5333-0001": {
+        "a": "N-yd-dy-544b-0037",
+        "b": "N-yd-dy-ef84-0036"
+      },
+      "S-yd-dy-99c2-0002": {
+        "a": "N-yd-dy-ef84-0036",
+        "b": "N-yd-dy-cf87-0035"
+      },
+      "S-yd-dy-4355-0003": {
+        "a": "N-yd-dy-cf87-0035",
+        "b": "N-yd-dy-f6e4-0034"
+      },
+      "S-yd-dy-ec8b-0004": {
+        "a": "N-yd-dy-f6e4-0034",
+        "b": "N-yd-dy-d5fe-0033"
+      },
+      "S-yd-dy-13c7-0005": {
+        "a": "N-yd-dy-d5fe-0033",
+        "b": "N-yd-dy-b799-0032"
+      },
+      "S-yd-dy-7d0e-0006": {
+        "a": "N-yd-dy-b799-0032",
+        "b": "N-yd-dy-a9da-0031"
+      },
+      "S-yd-dy-aaf4-0007": {
+        "a": "N-yd-dy-a9da-0031",
+        "b": "N-yd-dy-a608-0030"
+      },
+      "S-yd-dy-d875-0008": {
+        "a": "N-yd-dy-a608-0030",
+        "b": "N-yd-dy-3463-0027"
+      },
+      "S-yd-dy-a278-0009": {
+        "a": "N-yd-dy-3463-0027",
+        "b": "N-yd-dy-52a3-0025"
+      },
+      "S-yd-dy-8898-0010": {
+        "a": "N-yd-dy-52a3-0025",
+        "b": "N-yd-dy-e287-0023"
+      },
+      "S-yd-dy-1085-0011": {
+        "a": "N-yd-dy-e287-0023",
+        "b": "N-yd-dy-0bda-0018"
+      },
+      "S-yd-dy-7e5b-0012": {
+        "a": "N-yd-dy-0bda-0018",
+        "b": "N-yd-dy-4f95-0013"
+      },
+      "S-yd-dy-65c4-0013": {
+        "a": "N-yd-dy-4f95-0013",
+        "b": "N-yd-dy-4b97-0007"
+      },
+      "S-yd-dy-f1d6-0014": {
+        "a": "N-yd-dy-4b97-0007",
+        "b": "N-yd-dy-60ff-0004"
+      },
+      "S-yd-dy-320b-0015": {
+        "a": "N-yd-dy-60ff-0004",
+        "b": "N-yd-dy-2a43-0003"
+      },
+      "S-yd-dy-bb6f-0016": {
+        "a": "N-yd-dy-2a43-0003",
+        "b": "N-yd-dy-6153-0000"
+      },
+      "S-yd-dy-ab81-0017": {
+        "a": "N-yd-dy-a608-0030",
+        "b": "N-yd-dy-b370-0029"
+      },
+      "S-yd-dy-fe2e-0018": {
+        "a": "N-yd-dy-b370-0029",
+        "b": "N-yd-dy-437a-0028"
+      },
+      "S-yd-dy-b4ab-0019": {
+        "a": "N-yd-dy-437a-0028",
+        "b": "N-yd-dy-b896-0026"
+      },
+      "S-yd-dy-ad0d-0020": {
+        "a": "N-yd-dy-b896-0026",
+        "b": "N-yd-dy-f5b1-0024"
+      },
+      "S-yd-dy-d427-0021": {
+        "a": "N-yd-dy-f5b1-0024",
+        "b": "N-yd-dy-8ef3-0020"
+      },
+      "S-yd-dy-719e-0022": {
+        "a": "N-yd-dy-8ef3-0020",
+        "b": "N-yd-dy-b3f6-0016"
+      },
+      "S-yd-dy-421d-0023": {
+        "a": "N-yd-dy-b3f6-0016",
+        "b": "N-yd-dy-0968-0012"
+      },
+      "S-yd-dy-2a15-0024": {
+        "a": "N-yd-dy-0968-0012",
+        "b": "N-yd-dy-22ab-0009"
+      },
+      "S-yd-dy-f2a7-0025": {
+        "a": "N-yd-dy-22ab-0009",
+        "b": "N-yd-dy-469f-0008"
+      },
+      "S-yd-dy-90bb-0026": {
+        "a": "N-yd-dy-469f-0008",
+        "b": "N-yd-dy-60ff-0004"
+      },
+      "S-yd-dy-e0d7-0027": {
+        "a": "N-yd-dy-52a3-0025",
+        "b": "N-yd-dy-69d2-0022"
+      },
+      "S-yd-dy-b78c-0028": {
+        "a": "N-yd-dy-69d2-0022",
+        "b": "N-yd-dy-8de5-0021"
+      },
+      "S-yd-dy-7ab4-0029": {
+        "a": "N-yd-dy-8de5-0021",
+        "b": "N-yd-dy-a2bb-0017"
+      },
+      "S-yd-dy-a4e2-0030": {
+        "a": "N-yd-dy-8de5-0021",
+        "b": "N-yd-dy-940f-0019"
+      },
+      "S-yd-dy-f4c4-0031": {
+        "a": "N-yd-dy-940f-0019",
+        "b": "N-yd-dy-bd1d-0015"
+      },
+      "S-yd-dy-8035-0032": {
+        "a": "N-yd-dy-bd1d-0015",
+        "b": "N-yd-dy-e3a5-0011"
+      },
+      "S-yd-dy-d959-0033": {
+        "a": "N-yd-dy-e3a5-0011",
+        "b": "N-yd-dy-e4be-0006"
+      },
+      "S-yd-dy-f891-0034": {
+        "a": "N-yd-dy-e4be-0006",
+        "b": "N-yd-dy-addc-0002"
+      },
+      "S-yd-dy-6b04-0035": {
+        "a": "N-yd-dy-addc-0002",
+        "b": "N-yd-dy-38c7-0001"
+      },
+      "S-yd-dy-361f-0036": {
+        "a": "N-yd-dy-a2bb-0017",
+        "b": "N-yd-dy-7f83-0014"
+      },
+      "S-yd-dy-cc51-0037": {
+        "a": "N-yd-dy-7f83-0014",
+        "b": "N-yd-dy-1841-0010"
+      },
+      "S-yd-dy-aeee-0038": {
+        "a": "N-yd-dy-1841-0010",
+        "b": "N-yd-dy-9798-0005"
       }
     },
     "turntables": {
@@ -443423,7 +444035,29 @@
       "S-yd-we-a054-0409": "full",
       "S-yd-we-56c0-0410": "full",
       "S-yd-we-3b9d-0411": "full",
-      "S-yd-we-8ed2-0412": "full"
+      "S-yd-we-8ed2-0412": "full",
+      "S-yd-dy-ab81-0017": "full",
+      "S-yd-dy-fe2e-0018": "full",
+      "S-yd-dy-b4ab-0019": "full",
+      "S-yd-dy-ad0d-0020": "full",
+      "S-yd-dy-d427-0021": "full",
+      "S-yd-dy-719e-0022": "full",
+      "S-yd-dy-421d-0023": "full",
+      "S-yd-dy-2a15-0024": "full",
+      "S-yd-dy-f2a7-0025": "full",
+      "S-yd-dy-90bb-0026": "full",
+      "S-yd-dy-e0d7-0027": "full",
+      "S-yd-dy-b78c-0028": "full",
+      "S-yd-dy-7ab4-0029": "full",
+      "S-yd-dy-a4e2-0030": "full",
+      "S-yd-dy-f4c4-0031": "full",
+      "S-yd-dy-8035-0032": "full",
+      "S-yd-dy-d959-0033": "full",
+      "S-yd-dy-f891-0034": "full",
+      "S-yd-dy-6b04-0035": "full",
+      "S-yd-dy-361f-0036": "full",
+      "S-yd-dy-cc51-0037": "full",
+      "S-yd-dy-aeee-0038": "full"
     },
     "tieSpacing": 0.55
   },
@@ -443631,7 +444265,84 @@
           2981.5,
           60115.39
         ],
-        "industries": {},
+        "industries": {
+          "uw-dyer-mine": {
+            "name": "Mount Royal Copper Co.",
+            "position": [
+              41717.3,
+              2978.1,
+              60568.8
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "loads": [
+                "S-yd-dy-f4c4-0031|a|15.042",
+                "S-yd-dy-d959-0033|a|24.082"
+              ],
+              "bins": [
+                "S-yd-dy-d959-0033|a|28.629",
+                "S-yd-dy-6b04-0035|a|35.324"
+              ],
+              "supplies": [
+                "S-yd-dy-cc51-0037|a|10.313",
+                "S-yd-dy-aeee-0038|a|34.139"
+              ]
+            },
+            "components": {
+              "formula": {
+                "kind": "FormulaicIndustryComponent",
+                "name": "Mount Royal Copper Co.",
+                "inputTerms": [
+                  {
+                    "loadId": "rr/mining-supplies",
+                    "unitsPerDay": 91000.0
+                  }
+                ],
+                "outputTerms": [
+                  {
+                    "loadId": "rr/copper-ore",
+                    "unitsPerDay": 4600000.0
+                  }
+                ],
+                "trackSpans": []
+              },
+              "ore": {
+                "kind": "TeleportLoadingIndustry",
+                "name": "Mount Royal Ore Bins",
+                "loadId": "rr/copper-ore",
+                "carLoadPeriod": 600.0,
+                "inputSpans": [
+                  "bins"
+                ],
+                "outputSpans": [
+                  "loads"
+                ],
+                "carLengthFeet": 45.0,
+                "productionRate": 0.0,
+                "maxStorage": 1500000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "bins"
+                ],
+                "carTypeFilter": "HMA"
+              },
+              "sup": {
+                "kind": "IndustryUnloader",
+                "name": "Mount Royal Supply House",
+                "loadId": "rr/mining-supplies",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 80000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "supplies"
+                ],
+                "carTypeFilter": "XM"
+              }
+            }
+          }
+        },
         "order": 114
       },
       "uw-tp-upalco": {

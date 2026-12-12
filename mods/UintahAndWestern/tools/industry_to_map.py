@@ -1,0 +1,106 @@
+"""Write a site's industries (lore/<site>/industries.json) into Data/Map.json's ops.areas.
+
+Track spans are given by plan track name and metres along that track (lore/<site>/plan.json, the plan yard_to_map.py
+laid), not by segment ids: yard_to_map hashes its ids and may renumber them on a re-run. This resolves each span to the
+game's form, [start, end] locations "segment|a|metres from the segment's a end", on the site's own segments
+(S-yd-<site>-*), each point on the segment nearest to it.
+
+industries.json:
+  {"site": "dy", "area": "uw-tp-dyer",
+   "industries": {"<id>": {"name": ..., "at": "<plan feature name>" or [x, z], "usesContract": true,
+                           "spans": {"<span>": ["<plan track name>", from_m, to_m]},
+                           "components": {<the game's own component JSON, as in the base map's Map.json>}}}}
+
+The area must exist (tools/places_to_map.py makes the uw-tp-* town areas and keeps their industries). Only the industries
+listed are replaced; others in the area are kept.
+
+usage: python tools/industry_to_map.py --site dy [--write]
+"""
+import argparse, json, math, os, sys
+import numpy as np
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton'}
+ap = argparse.ArgumentParser()
+ap.add_argument('--site', required=True, choices=list(SITE_DIRS))
+ap.add_argument('--write', action='store_true')
+ap.add_argument('--tol', type=float, default=1.0, help='a span point further than this from any site segment is an error (m)')
+a = ap.parse_args()
+here = os.path.join(ROOT, SITE_DIRS[a.site])
+spec = json.load(open(os.path.join(here, 'industries.json'), encoding='utf-8'))
+plan = json.load(open(os.path.join(here, 'plan.json'), encoding='utf-8'))
+mp = os.path.join(ROOT, 'Data', 'Map.json')
+M = json.load(open(mp, encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
+pref = f'S-yd-{a.site}-'
+segs = {k: v for k, v in S.items() if k.startswith(pref)}
+if not segs: sys.exit(f'no {pref}* segments in Map.json: run yard_to_map.py --site {a.site} --write first')
+
+def pos(n): p = N[n]['position']; return np.array([p[0], p[1], p[2]])
+def fwd(n):
+    p, y = map(math.radians, N[n]['rotation'][:2]); return np.array([math.sin(y) * math.cos(p), -math.sin(p), math.cos(y) * math.cos(p)])
+def curve(k, n=80):
+    """The game's curve of a segment (Track.TrackSegment.ComputeBezierHandles, as yard_to_map), sampled from end a."""
+    v = segs[k]; A, B = pos(v['a']), pos(v['b']); d = B - A; m = np.linalg.norm(d); u = d / m
+    ta, tb = fwd(v['a']), fwd(v['b'])
+    ta = ta if ta @ d >= 0 else -ta; tb = tb if tb @ -d >= 0 else -tb
+    def ang(p, q): return math.degrees(math.acos(np.clip(p @ q / np.linalg.norm(p) / np.linalg.norm(q), -1, 1)))
+    n1, n2 = ang(ta, u), ang(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1)
+    c = math.cos(math.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * m * (f + skew); p2 = B + tb * m * (f - skew)
+    t = np.linspace(0, 1, n)[:, None]
+    P = (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+    return P, np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+CURVES = {k: curve(k) for k in segs}
+
+def locate(x, z, along=None):
+    """'segment|a|metres' of the site track nearest (x, z). `along` (unit x, z) prefers segments running that way."""
+    best = None
+    for k, (P, d) in CURVES.items():
+        e = np.hypot(P[:, 0] - x, P[:, 2] - z); i = int(np.argmin(e))
+        if along is not None:
+            j = min(i + 1, len(P) - 1); h = max(i - 1, 0); t = P[j, [0, 2]] - P[h, [0, 2]]
+            if abs(t @ along) / max(np.linalg.norm(t), 1e-9) < 0.9: continue   # a crossing track, not this one
+        if best is None or e[i] < best[0]: best = (e[i], k, d[i], P[i])
+    if best is None or best[0] > a.tol: return None, best
+    return f'{best[1]}|a|{best[2]:.3f}', best
+
+tracks = {t['name']: np.array(t['points']) for t in plan['tracks']}
+feats = {f['name']: (f['x'], f['z']) for f in plan['features']}
+def on_plan(name, s):
+    P = tracks[name]; d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    if not 0 <= s <= d[-1] + 1e-6: sys.exit(f'{name}: {s} m is off the track (0 .. {d[-1]:.0f} m)')
+    x, z = np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])
+    i = int(np.clip(np.searchsorted(d, s), 1, len(P) - 1)); t = P[i] - P[i - 1]
+    return x, z, t / np.linalg.norm(t)
+
+out, problems = {}, []
+for iid, ind in spec['industries'].items():
+    spans = {}
+    for sp, (tname, s0, s1) in ind['spans'].items():
+        if tname not in tracks: problems.append(f'{iid}.{sp}: no plan track "{tname}"'); continue
+        locs = []
+        for s in (s0, s1):
+            x, z, u = on_plan(tname, s); loc, best = locate(x, z, u)
+            if loc is None: problems.append(f'{iid}.{sp}: {tname} at {s} m is {best[0] if best else float("nan"):.1f} m from any site track')
+            locs.append(loc)
+        spans[sp] = locs
+        print(f'  {iid}.{sp}: {tname} {s0}-{s1} m ({s1 - s0} m) -> {locs}')
+    at = ind['at']
+    x, z = feats[at] if isinstance(at, str) else at
+    near = min(N.values(), key=lambda n: math.hypot(n['position'][0] - x, n['position'][2] - z))
+    out[iid] = {'name': ind['name'], 'position': [round(x, 2), round(near['position'][1], 2), round(z, 2)],
+                'usesContract': ind.get('usesContract', False), 'trackSpans': spans, 'components': ind['components']}
+    for cid, c in ind['components'].items():
+        for sp in c.get('trackSpans', []) + c.get('inputSpans', []) + c.get('outputSpans', []):
+            if sp not in spans: problems.append(f'{iid}.{cid}: span "{sp}" not defined')
+if problems:
+    print(f'{len(problems)} problems'); [print('  ' + p) for p in problems]; sys.exit(1)
+areas = M.setdefault('ops', {}).setdefault('areas', {})
+if spec['area'] not in areas: sys.exit(f'area {spec["area"]} not in Map.json (tools/places_to_map.py makes the town areas)')
+print(f'{len(out)} industries for {spec["area"]}: {", ".join(out)}')
+if not a.write: sys.exit(0)
+areas[spec['area']].setdefault('industries', {}).update(out)
+json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+print(f'{mp}: wrote')
