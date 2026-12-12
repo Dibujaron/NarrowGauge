@@ -83,6 +83,8 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Climate
 
 - [ ] **Weather** (author, 2026-12-12): foggy rain isn't the vibe for the Uinta Basin. High desert: mostly clear and dry, thunderstorms in summer, snow on the plateau in winter. Find out what the game's weather system lets a map or plugin control.
+  - [x] Found out, and a first profile (2026-12-12, `src/Weather.cs`, not yet seen in game). The game drifts a noise field over the map with the wind and maps it to Enviro presets through a `WeatherProfile`: severity anchors, a morning fog window, a pressure field. **No seasons and no snow preset**, so winter snow on the plateau isn't possible. On U&W the plugin swaps in a copy: no fog; clear up to 0.40 of the noise range (the base game: 0.125), then cloudy, overcast, and the **rain-storm** preset at the top end instead of steady rain; wind from 240°. The original profile comes back on other maps.
+  - [ ] Check in game: `/weather forecast` over a day or two. Too dry, or too stormy? The anchors are in `Anchors` at the top of `src/Weather.cs`.
 
 ## Map
 
