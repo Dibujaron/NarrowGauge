@@ -15,9 +15,11 @@ Shipped liveries carry no White Pass herald or lettering. The default is green o
 
 ## Release
 
+**0.3.0 (2026-12-12): the DL-535E joins the shovelnose.** The MLW DL-535E (White Pass 100 class) in all four gauges, with the same schemes (White Pass, Durango & Silverton, Uintah & Western, Solid, Builder's Black), plow or pilot, and weathering; details in `DL535E.md`. Both locos gain a **metre-gauge** version (`gauge:metre`, shown with the Narrow Gauge mod). The default look on both is now a satin finish rather than gloss; Weathered adds the dirt. The zip is `Documents/Railroader/Releases/WhitePassDiesels-0.3.0.zip`, a copy of the ModDev build.
+
 **0.2.0 (2026-12-11): the shovelnose alone, for Nexus.** Adds the 3 ft 6 in (Cape) version, schemes named by railroad (White Pass, Durango & Silverton, Uintah & Western, Solid; the game's ALW Diesel Standard shows Builder's Black, the base style) and gauge-family tags for Narrow Gauge 0.8.0. 0.1.0 was internal only. The zip is `Documents/Railroader/Releases/WhitePassDiesels-0.2.0.zip`, a copy of the ModDev build.
 
-The next loco, the DL-535E (work in progress, back on main after the 0.2.0 release; not in a published zip yet): goals, photo catalogue and lessons are in `DL535E.md`.
+The DL-535E's goals, photo catalogue, dimensions and build passes are in `DL535E.md`.
 
 ## Build
 
