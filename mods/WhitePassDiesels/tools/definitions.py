@@ -60,7 +60,7 @@ def paint(hex_colour):
     return f"smooth(#{hex_colour}, {PAINT_SMOOTHNESS})"
 SCHEMES = [
     # id suffix, name, image, (Extra, Primary, Secondary, Tertiary)
-    # named by railroad, the same ids on both locos (wp, ds, uw, solid; builder is the base style)
+    # named by railroad, the same ids on both locos (wp, uw, builder; ds on the DL-535E only)
     ("wp", "White Pass", "wp", (GREEN, YELLOW, GREEN, BLACK)),   # default, green over yellow with nose wings
     # belt stripe with the nose chevron (cross-promotion for the map)
     ("uw", "Uintah & Western", "uw", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
@@ -68,7 +68,7 @@ SCHEMES = [
     ("solid", "Solid", "solid", (UNDER, "2B4B6F", UNDER, UNDER)),
 ]
 # Durango & Silverton: orange over maroon on the wings map, the pinstripe in maroon
-# (so not seen); second in the list
+# (so not seen); after White Pass in the list, as on the DL-535E
 SCHEMES.insert(1, ("ds", "Durango & Silverton", "wp", (DS_MAROON, DS_ORANGE, DS_MAROON, DS_MAROON)))
 
 
@@ -262,7 +262,7 @@ TRUCK_LEN = 4.22                       # side frame length (blender/truck.py: 2 
 
 
 def truck(ident, gauge_name, kind="GE C-C truck, 34 in wheels", diameter=WHEEL_D, length=TRUCK_LEN):
-    """Our C-C trucks (blender/truck.py), one model per gauge."""
+    """Our C-C trucks (blender/truck.py, blender/alco_truck.py), one model per gauge."""
     return {
         "identifier": ident,
         "metadata": {"name": ident.split("/")[1], "description": f"{kind}, {gauge_name}",
@@ -279,6 +279,180 @@ def truck(ident, gauge_name, kind="GE C-C truck, 34 in wheels", diameter=WHEEL_D
             "defaultProperties": {},
         },
     }
+
+
+# --- MLW DL-535E ------------------------------------------------------------
+# Model numbers from blender/dl535e.py (Blender X right, Y forward, Z up ->
+# Unity X, Z, Y here).
+
+DL = "wpy-dl535e"
+DL_KNUCKLES = 46 * FT + 8 * IN
+DL_TRUCK_SEP = 23 * FT
+DL_HW_HOOD = 9.5 * FT / 2                    # cab
+DL_HW_LONG = 1.12                            # long hood (blender/dl535e.py HW_LONG)
+DL_HW_DECK = 1.56
+DL_Y_SILL = 22 * FT
+DL_Y_CAB_F = 11.5 * FT + 4 * FT
+DL_Y_HOOD_R = -DL_Y_SILL + 0.50
+DL_Z_HOOD = 12 * FT + 8 * IN
+DL_STACK_Y = -2.50
+DL_STACK = (0.0, DL_Z_HOOD + 0.60, DL_STACK_Y)
+DL_WHEEL_D = 40 * IN
+DL_TRUCK_LEN = 2 * (63 * IN + 0.55)          # blender/alco_truck.py: 2 x LEN
+
+DL_SCHEMES = [
+    # id suffix, name, paint-map image, (Extra = roofs, Primary = upper, Secondary = lower, Tertiary = stripe)
+    ("wp", "White Pass", "wp", (GREEN, YELLOW, GREEN, BLACK)),          # default
+    ("ds", "Durango & Silverton", "ds", (DS_MAROON, DS_ORANGE, DS_MAROON, DS_MAROON)),
+    ("uw", "Uintah & Western", "uw", ("3A3A3A", "8C2A1E", "3A3A3A", "E2C27A")),
+    ("builder", "Builder's Black", "builder", (BUILDER_BLACK, BUILDER_BLACK, BUILDER_BLACK, ALUMINIUM)),
+    ("solid", "Solid", "solid", (UNDER, "2B4B6F", UNDER, UNDER)),
+]
+
+
+def dl_trim(suffix, colours):
+    """Plow, railing, roof-equipment and lettering colours per scheme (photos):
+    WP green plow, yellow railings, black lettering; D&S black plow, maroon
+    railings, white lettering."""
+    base, c1, c2, c3 = colours
+    return {
+        "wp": {"pilot": GREEN, "handrails": paint(YELLOW), "topside": paint(GREEN), "lettering": "141414"},
+        "ds": {"pilot": "1C1C1C", "handrails": paint(DS_MAROON), "topside": paint(DS_MAROON), "lettering": "F2F2F2"},
+        "uw": {"pilot": "3A3A3A", "handrails": paint("E2C27A"), "topside": paint("3A3A3A"), "lettering": "E2C27A"},
+        "builder": {"pilot": BUILDER_BLACK, "handrails": paint(ALUMINIUM), "topside": paint(BUILDER_BLACK),
+                    "lettering": ALUMINIUM},
+    }.get(suffix, {"pilot": base, "handrails": paint(c1), "topside": paint(base), "lettering": "E2C27A"})
+
+
+DL_WEATHERING_SCRIPT = WEATHERING_SCRIPT.replace("wpy-shovelnose", DL).replace("blender/shovelnose.py", "blender/dl535e.py")
+
+
+def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
+    suffix, _, image, colours = base_scheme(DL_SCHEMES)
+    trim = dl_trim(suffix, colours)
+    yf = DL_Y_CAB_F
+    components = {
+        "body": renderer_group("body", "DL535E Exterior Colorable", "Body"),
+        "paint-apply": comp("Script", "Paint Apply", scriptAsset="rr/PaintMapRendererGroup", scriptInline="",
+                            parameters={"styleClasses": ["Renderer.body"]}),
+        "underframe": renderer_group("underframe", "Underframe", "Underframe"),
+        "pilot": renderer_group("pilot", "Pilot", "Pilot"),
+        "exhausts": renderer_group("exhausts", "Exhausts", "Exhausts"),
+        "grilles": renderer_group("grilles", "Grille", "Grilles"),
+        "handrails": renderer_group("handrails", "Handrails", "Handrails"),
+        "topside": renderer_group("topside", "Topside", "Topside"),
+        # front end: snow plow or plain pilot (Customize > Configurations)
+        **{f"front-{k}": comp("DetailModel", f"Front {k}", model=f"./{DL}-{k}", offset=[0, 0, 0],
+                              count=1, cullScreenHeight=0.02, enabled=False) for k in ("plow", "pilot")},
+        **{f"front-{k}-script": comp("Script", f"Front {k} Script", scriptAsset="rr/EnableComponentsPropertyEquals",
+                                     scriptInline="", parameters={"components": [f"front-{k}"], "key": "customize.front",
+                                                                  "value": k, "defaultEnabled": k == "plow"})
+           for k in ("plow", "pilot")},
+        # roof equipment (box behind the cab, stack box, radiator housing is in the body):
+        # its own model so it takes the Roof Equipment colour
+        "topside": comp("DetailModel", "Topside", model=f"./{DL}-topside", offset=[0, 0, 0],
+                        count=1, cullScreenHeight=0.01),
+        "dieselexhaust": comp("DieselExhaust", "DieselExhaust", tf(DL_STACK)),
+        "weathering": comp("Script", "Weathering", scriptInline=DL_WEATHERING_SCRIPT),
+        # one headlight each end, the game light on its lens (blender/dl535e.py HEADLIGHT_FRONT / _REAR):
+        # on the roof's front edge over the cab's point; right of centre on the hood's rear end
+        "front-headlight": comp("Headlight", "Front Headlight", tf((0.0, DL_Z_HOOD + 0.09, yf + 0.13)), forward=True,
+                                lighting="ShadowCasting"),
+        "rear-headlight": comp("Headlight", "Rear Headlight", tf((-0.33, 3.32, DL_Y_HOOD_R - 0.16), FRONT, (0.8, 0.8, 0.8)),
+                               forward=False, lighting="ShadowCasting"),
+        "horn": comp("Horn", "Horn", tf((-0.55, DL_Z_HOOD + 0.16, yf - 0.40)), defaultHornIdentifier="rr/horn-nathan-m3"),
+        "compressor": comp("Compressor", "Compressor", tf((0.0, 2.0, 0.5)), style=1, animation=None, animationSpeed=1.0),
+        "engineer-seat": comp("Seat", "Engineer Seat", tf((0.72, 3.23, yf - 0.55)), priority=0),
+        "conductor-seat": comp("Seat", "Conductor Seat", tf((-0.72, 3.23, yf - 0.55)), priority=1),
+        **{f"{side}-{end}-ladder": comp("Ladder", f"{side.title()} {end.title()} Ladder",
+                                        tf((sx * (DL_HW_DECK + 0.05), 1.0, ey * (DL_Y_SILL - 0.38)),
+                                           [0.0, 0.7071068, 0.0, sx * 0.7071068]), height=1.4)
+           for side, sx in (("left", -1), ("right", 1)) for end, ey in (("front", 1), ("rear", -1))},
+        "loadtarget": comp("LoadTarget", "LoadTarget", tf((0.0, 0.8, 0.0)), radius=1.8, slotIndex=0),
+        "left-lettering": comp("Decal", "Left Lettering", tf((-DL_HW_LONG - 0.01, 3.20, -0.60), LEFT),
+                               size=[3.0, 0.55, 0.05], content="RailroadName", image=None),
+        "right-lettering": comp("Decal", "Right Lettering", tf((DL_HW_LONG + 0.01, 3.20, -0.60), RIGHT),
+                                size=[3.0, 0.55, 0.05], content="RailroadName", image=None),
+        "left-roadnum": comp("Decal", "Left Road Number", tf((-DL_HW_HOOD - 0.01, 2.05, 4.15), LEFT),
+                             size=[0.75, 0.5, 0.08], content="RoadNumber", image=None, styleClass="roadNumber, cab"),
+        "right-roadnum": comp("Decal", "Right Road Number", tf((DL_HW_HOOD + 0.01, 2.05, 4.15), RIGHT),
+                              size=[0.75, 0.5, 0.08], content="RoadNumber", image=None, styleClass="roadNumber, cab"),
+        # number boards: one over the windshields, one at the rear
+        # number board centred over the windshields, across the cab front's point
+        "front-roadnum": comp("Decal", "Front Road Number", tf((0.0, 3.73, yf + 0.13), FRONT),
+                              size=[0.46, 0.10, 0.16], content="RoadNumber", image=None, styleClass="roadNumber, front"),
+        "rear-roadnum": comp("Decal", "Rear Road Number", tf((0.45, 3.32, DL_Y_HOOD_R - 0.08)),
+                             size=[0.40, 0.16, 0.12], content="RoadNumber", image=None, styleClass="roadNumber, rear"),
+    }
+    return {
+        "identifier": ident,
+        "metadata": {"name": name, "description": description,
+                     "tags": ["diesel", "alco", "mlw", "narrow gauge", *tags], "credits": "dibujaron"},
+        "definition": {
+            "kind": "DieselLocomotive",
+            "startingTractiveEffort": 43200,     # MLW sheet, 25% adhesion
+            "numMotors": 6,                      # six GE 764
+            "gearRatio": [90, 17],
+            "wheelDiameterIn": 40.0,
+            "maxHorsepower": 1200.0,             # Alco 6-251D
+            "maxSpeedMph": 40.0,
+            "notchRpm": [400.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0],
+            "maxVoltage": 800.0,
+            "motorContinuousAmps": 750.0,
+            "styles": {
+                "Renderer.body": body_style(image, colours, DL),
+                "Renderer.underframe": {"color": UNDER, "customize-color": "Underframe"},
+                "Renderer.pilot": {"color": trim["pilot"], "customize-color": "Plow / Pilot"},
+                "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
+                "Renderer.exhausts": {"color": "1C1C1C", "customize-color": "Stack"},
+                "Renderer.grilles": {"color": "2A2A2A", "customize-color": "Grilles"},
+                "Renderer.handrails": {"color": trim["handrails"], "customize-color": "Handrails"},
+                "Renderer.topside": {"color": trim["topside"], "customize-color": "Roof Equipment"},
+                "Decal.railroadName": {"color": trim["lettering"], "customize-color": "Lettering", "customize-text": "Railroad Name"},
+                "Decal.roadNumber": {"color": trim["lettering"], "customize-color": "Numbers"},
+            },
+            "defaultProperties": {"customize.front": "plow",
+                                  "customize.weathering": "clean"},
+            "modelIdentifier": f"./{DL}",
+            "carType": "LD",
+            "visibleInPlacer": visible,
+            "basePrice": 45000,
+            "baseRoadNumber": "101",
+            "weightEmpty": 208900,               # 216,000 lb loaded, less 1,000 gal of fuel
+            "truckIdentifier": truck_id,
+            "loadSlots": [{"maximumCapacity": 1000.0, "loadUnits": "Gallons",
+                           "requiredLoadIdentifier": "rr/diesel-fuel"}],
+            "truckSeparation": round(DL_TRUCK_SEP, 3),
+            "length": round(DL_KNUCKLES - 2 * COUPLER_IN, 3),
+            "couplerHeight": 0.835,
+            "airHosePosition": [-0.345, 0.877, 0.1],
+            "brakeAnimations": [],
+            "maximumCurveDegrees": 40.0,
+            "components": components,
+        },
+    }
+
+
+def dl535e_objects():
+    sg, n3, cape = f"dibujaron/{DL}", f"dibujaron/{DL}-3ft", f"dibujaron/{DL}-3ft6in"
+    desc = ("MLW DL-535E (1969-71), the White Pass 100 class: 1,200 hp C-C hood unit, Alco 6-251D "
+            "engine, six GE 764 motors. ")
+    name = "MLW DL-535E"
+    kind = "Alco/MLW cast C-C truck, 40 in wheels"
+    out = [truck(f"dibujaron/wpy-alco-truck-{k}", g, kind, DL_WHEEL_D, round(DL_TRUCK_LEN, 3))
+           for k, g in (("sg", "standard gauge"), ("n3", "3 ft gauge"), ("cape", "3 ft 6 in gauge"))]
+    out += [dl_locomotive(sg, name, desc + "Standard gauge.", "dibujaron/wpy-alco-truck-sg"),
+            dl_locomotive(n3, name + " (3 ft)", desc + "3 ft gauge, as built.", "dibujaron/wpy-alco-truck-n3",
+                          tags=["gauge:3ft", f"family:{sg}"], visible=False),
+            dl_locomotive(cape, name + " (3 ft 6 in)", desc + "3 ft 6 in (Cape) gauge.",
+                          "dibujaron/wpy-alco-truck-cape", tags=["gauge:3ft6in", f"family:{sg}"], visible=False)]
+    for suffix, sname, image, colours in DL_SCHEMES:
+        if suffix == "builder":            # the game's ALW Diesel Standard (base_scheme)
+            continue
+        trim = dl_trim(suffix, colours)
+        out.append(car_style((sg, n3, cape), suffix, sname, image, colours, prefix=DL, trim=trim,
+                             extra={"Renderer.topside": {"color": trim["topside"]}}))
+    return out
 
 
 def main():
@@ -302,6 +476,7 @@ def main():
         if suffix == "builder":            # the game's ALW Diesel Standard (base_scheme)
             continue
         objects.append(car_style((sg, n3, cape), suffix, sname, image, colours))
+    objects += dl535e_objects()
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)
         f.write("\n")

@@ -16,6 +16,10 @@ if [ "${1:-}" != "--no-blender" ]; then
     | grep -E "^(paintmap|fbx|baked)|Error|Traceback" || true
   "$BLENDER" -b --factory-startup --python "$HERE/blender/truck.py" -- --export "$HERE/pack" 2>&1 \
     | grep -E "^fbx|Error|Traceback" || true
+  "$BLENDER" -b --factory-startup --python "$HERE/blender/dl535e.py" -- --export "$HERE/pack" 2>&1 \
+    | grep -E "^(paintmap|fbx|baked)|Error|Traceback" || true
+  "$BLENDER" -b --factory-startup --python "$HERE/blender/alco_truck.py" -- --export "$HERE/pack" 2>&1 \
+    | grep -E "^fbx|Error|Traceback" || true
 fi
 python "$HERE/tools/make_textures.py" >/dev/null
 python "$HERE/tools/definitions.py"

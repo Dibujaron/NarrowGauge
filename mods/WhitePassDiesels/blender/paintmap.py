@@ -65,6 +65,90 @@ SCHEMES = {
 
 
 
+# --- DL-535E (dl535e.py) ----------------------------------------------------
+#
+# The hood unit's schemes, from photos of WP 106, 108, 110 and D&S 103, 107:
+# light upper body over a dark lower body at a belt line about halfway up the
+# hood; the short hood dark, with the light colour over its top and coming
+# down its front in a "V" to a point on the centre line (outlined in black on
+# the White Pass units). Photos of 101, 104.
+# g: belt, hood (hood top), deck, cab_front, short_front, short_top, short_hw
+
+def dl_arch(x, y, z, g):
+    """Height of the V line on the short hood at (x, y), and a mask of where it
+    applies. Straight from near the top at the front corners down to its point
+    at about 40% of the height on the centre line; along the sides it runs at
+    the belt height, so stripes carry on round onto the cab."""
+    hw, top, deck = g["short_hw"], g["short_top"], g["deck"]
+    yf = g["short_front"]
+    on_short = (y > g["cab_front"] + 0.02) & (z < top + 0.05)
+    side_run = np.clip((yf - 0.10) - y, 0.0, None)          # distance back along the side
+    p = np.where(np.abs(x) > hw - 0.10, np.abs(x) + side_run, np.abs(x))
+    lo_c = deck + 0.38 * (top - deck)          # the point
+    lo_e = g["belt"]                           # at the corners and along the sides: meets the belt line
+    arch = lo_c + (lo_e - lo_c) * np.clip(p / hw, 0, 1)
+    return arch, on_short
+
+
+def _dl_body(x, y, z, g, stripe):
+    """Upper (1) / lower (2) split with a belt stripe (3) of half-width `stripe`,
+    the short hood's V, and the frame in the lower colour."""
+    zone = np.where(z > g["belt"], 1, 2)
+    zone = np.where(np.abs(z - g["belt"]) < stripe, 3, zone)
+    arch, on_short = dl_arch(x, y, z, g)
+    sh = np.where(z > arch, 1, 2)
+    sh = np.where(np.abs(z - arch) < stripe, 3, sh)
+    zone = np.where(on_short, sh, zone)
+    zone = np.where(z < g["deck"] + 0.01, 2, zone)
+    return zone
+
+
+def _dl_roofs(zone, x, y, z, g, cab_roof=True):
+    """Extra (0) on the roof of the hood and cab and on the radiator housing;
+    the cab front's rounded top edge stays the body colour."""
+    roof = (z > g["hood"] - 0.10) & (y < g["cab_front"] - 0.12)
+    return np.where(roof, 0, zone)
+
+
+def scheme_dl_wp(x, y, z, g):
+    """White Pass: yellow over green, black pinstripe and V outline, green roofs."""
+    return _dl_roofs(_dl_body(x, y, z, g, 0.03), x, y, z, g, cab_roof=False)
+
+
+def scheme_dl_ds(x, y, z, g):
+    """Durango & Silverton: orange over maroon, no pinstripe, maroon roofs."""
+    return _dl_roofs(_dl_body(x, y, z, g, 0.0), x, y, z, g, cab_roof=True)
+
+
+def scheme_dl_stripe(x, y, z, g):
+    """One body colour with a broad belt stripe that follows the short hood's
+    V (Uintah & Western, like the shovelnose's nose chevron)."""
+    zone = np.full(x.shape, 1)
+    zone = np.where(np.abs(z - g["belt"]) < 0.13, 3, zone)
+    arch, on_short = dl_arch(x, y, z, g)
+    zone = np.where(on_short, np.where(np.abs(z - arch) < 0.13, 3, 1), zone)
+    zone = np.where(z < g["deck"] + 0.01, 0, zone)
+    return _dl_roofs(zone, x, y, z, g, cab_roof=True)
+
+
+def scheme_dl_builder(x, y, z, g):
+    """Builder's Black: one body colour, a thin stripe along the belt and down
+    the short hood's V, roofs in Extra."""
+    zone = np.full(x.shape, 1)
+    zone = np.where(np.abs(z - g["belt"]) < 0.04, 3, zone)
+    arch, on_short = dl_arch(x, y, z, g)
+    zone = np.where(on_short, np.where(np.abs(z - arch) < 0.04, 3, 1), zone)
+    return _dl_roofs(zone, x, y, z, g)
+
+
+DL535E_SCHEMES = {
+    "wp": scheme_dl_wp,
+    "ds": scheme_dl_ds,
+    "uw": scheme_dl_stripe,
+    "builder": scheme_dl_builder,
+    "solid": scheme_solid,
+}
+
 def rasterize(tris_uv, tris_co, size, rule, geom, pad=6, ss=4):
     """Render a control image. tris_uv: (n, 3, 2) in 0..1; tris_co: (n, 3, 3).
 

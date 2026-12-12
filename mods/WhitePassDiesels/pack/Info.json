@@ -3,7 +3,7 @@
   "name": "White Pass Diesels",
   "author": "dibujaron",
   "version": "0.2.0",
-  "description": "An original model of the White Pass & Yukon's GE 90-class 'shovelnose' C-C diesel, in standard gauge, 3 ft and 3 ft 6 in (the narrow-gauge versions show with the Narrow Gauge mod). Paint schemes, plow or pilot, short or tall stack and weathering options in Customize.",
+  "description": "Original models of White Pass & Yukon diesels: the GE 90-class 'shovelnose' C-C and the MLW DL-535E (100 class), each in standard gauge, 3 ft and 3 ft 6 in (the narrow-gauge versions show with the Narrow Gauge mod). Paint schemes, plow or pilot, stack or roof-equipment and weathering options in Customize.",
   "license": "Models, textures, configuration and scripts CC0",
   "dependencies": {
     "required": [

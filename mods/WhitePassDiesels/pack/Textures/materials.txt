@@ -1,5 +1,6 @@
 # name | base colour (hex) | mask texture (R metallic, G occlusion, A smoothness) | smoothness [| albedo texture [| normal map]]   (or SHARED:<path>)
 Exterior Colorable|FFFFFF|mgs_wpy-shovelnose-clean|1.0|wpy-shovelnose-albedo-clean|wpy-shovelnose-normal
+DL535E Exterior Colorable|FFFFFF|mgs_wpy-dl535e-clean|1.0|wpy-dl535e-albedo-clean|wpy-dl535e-normal
 Interior|2E2B27|mgs_dielectric|0.15
 Underframe|1C1C1C|mgs_dielectric|0.3
 Pilot|3A6B3A|mgs_dielectric|0.9
@@ -12,4 +13,5 @@ Glass|SHARED:Window/Railroader Window Glass (Shared)||
 Handrails|FFFFFF|mgs_dielectric|0.9
 Marker|8A1A10|mgs_dielectric|0.85
 Truck|1C1C1C|mgs_dielectric|0.3
+Topside|FFFFFF|mgs_dielectric|0.9
 Wheels|4A4440|mgs_metal|0.45

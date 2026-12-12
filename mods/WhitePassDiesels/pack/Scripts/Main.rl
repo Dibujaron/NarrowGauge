@@ -6,6 +6,7 @@ import "rr/UIExtensions" as uiExt
 // of whichever scheme is picked (see the CarStyle definitions).
 
 var shovelnoses = ["dibujaron/wpy-shovelnose", "dibujaron/wpy-shovelnose-3ft", "dibujaron/wpy-shovelnose-3ft6in"]
+var dl535es = ["dibujaron/wpy-dl535e", "dibujaron/wpy-dl535e-3ft", "dibujaron/wpy-dl535e-3ft6in"]
 
 func registerPaint(carId) {
     ui.registerStyleProperty(carId, "Renderer.body", "color1", "Primary", "paint")
@@ -31,6 +32,15 @@ func onWorldLoad(ctx) {
             .with(buildShovelnoseUI)
         registerPaint(carId)
     }
+    for carId in dl535es {
+        ui.extend("carInspector.equipment.customize")
+            .id(carId + "-configurations")
+            .matching({"identifier": carId})
+            .priority(100)
+            .with(buildDl535eUI)
+        registerPaint(carId)
+        ui.registerStyleProperty(carId, "Renderer.topside", "color", "Roof Equipment", "paint")
+    }
 }
 
 func buildShovelnoseUI(builder, car) {
@@ -50,3 +60,15 @@ func buildShovelnoseUI(builder, car) {
     })
 }
 
+func buildDl535eUI(builder, car) {
+    builder.section("Configurations", (b) => {
+        uiExt.fieldPropertyDropdown(b, car.properties, "Front End", "customize.front", [
+            ["Snow Plow", "plow"],
+            ["Pilot", "pilot"]
+        ])
+        uiExt.fieldPropertyDropdown(b, car.properties, "Weathering", "customize.weathering", [
+            ["Clean", "clean"],
+            ["Weathered", "weathered"]
+        ])
+    })
+}

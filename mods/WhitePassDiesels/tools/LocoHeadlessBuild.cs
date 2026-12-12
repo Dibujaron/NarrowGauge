@@ -184,7 +184,27 @@ namespace AssetPack.Editor
                     frame.size = new Vector3(2.2f, 0.7f, 13.2f);
                 }
 
-                if (name.StartsWith("wpy-ge-truck"))
+                if (name == "wpy-dl535e")
+                {
+                    var col = new GameObject("Exterior Collider");
+                    col.transform.SetParent(go.transform, false);
+                    col.layer = CarLayer;
+                    // cab, narrower long hood (blender/dl535e.py: rail-head origin, short hood toward +Z)
+                    var hood = col.AddComponent<BoxCollider>();
+                    hood.center = new Vector3(0f, 2.66f, -1.9f);
+                    hood.size = new Vector3(2.26f, 2.4f, 8.6f);
+                    var cab = col.AddComponent<BoxCollider>();
+                    cab.center = new Vector3(0f, 2.66f, 3.57f);
+                    cab.size = new Vector3(2.92f, 2.4f, 2.5f);
+                    var shortHood = col.AddComponent<BoxCollider>();
+                    shortHood.center = new Vector3(0f, 2.22f, 5.48f);
+                    shortHood.size = new Vector3(1.9f, 1.56f, 1.55f);
+                    var frame = col.AddComponent<BoxCollider>();
+                    frame.center = new Vector3(0f, 1.0f, 0f);
+                    frame.size = new Vector3(3.1f, 0.9f, 13.4f);
+                }
+
+                if (name.StartsWith("wpy-ge-truck") || name.StartsWith("wpy-alco-truck"))
                     SetUpTruck(root, name, go);
 
                 PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");
