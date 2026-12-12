@@ -1,0 +1,281 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Character;
+using Game;
+using Game.Messages;
+using Game.Progression;
+using Game.State;
+using HarmonyLib;
+using Helpers;
+using KeyValue.Runtime;
+using Model;
+using Track;
+using Track.Data;
+using Track.Serialization;
+using UnityEngine;
+
+namespace UintahAndWestern
+{
+    /// <summary>
+    /// U&amp;W's Company-mode start and milestones, built at load time (lore/progression.md, "How the game does it").
+    ///
+    /// In the base game, progressions, milestones, map features and the new-game setup are scene objects. A custom
+    /// map has none: a Company game on U&amp;W logs "Couldn't find progression ewh" and "Failed to find setup:
+    /// ewh-steam" and runs without them. The New Game menu always asks for those two ids, so we build objects
+    /// under exactly those ids and the game takes them as they are.
+    ///
+    /// First pass (2026-12-12): a test milestone (build the Wellington liquid-transfer track) and the starting
+    /// fleet at Myton and Wellington, worn but on the rails.
+    /// </summary>
+    internal static class UwProgression
+    {
+        internal const string ProgressionId = "ewh";   // NewGameMenu's only option, on every map
+        internal const string SetupId = "ewh-steam";   // what NewGameMenu pairs with it
+
+        // Track groups. The graph in Map.json has none; we add them while it is deserialized.
+        private static readonly Dictionary<string, string[]> TrackGroups = new Dictionary<string, string[]>
+        {
+            // Wellington, liquid transfer: 3 ft stub, switch to bumper, 102 m.
+            ["uw-we-liquid"] = new[] { "S-yd-we-21a4-0339", "S-yd-we-068c-0340", "S-yd-we-b4c9-0341", "S-yd-we-1908-0342", "S-yd-we-3a1d-0343" },
+        };
+
+        private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
+
+        // ---- Track groups ----
+
+        internal static void AddTrackGroups(GraphDTO graph)
+        {
+            foreach (var pair in TrackGroups)
+            {
+                if (!graph.groups.ContainsKey(pair.Key))
+                    graph.groups[pair.Key] = new GraphDTO.GroupInfo { enabled = false, available = false };
+                int found = 0;
+                foreach (string segmentId in pair.Value)
+                {
+                    if (graph.segments.TryGetValue(segmentId, out TrackSegmentDTO segment)) { segment.groupId = pair.Key; found++; }
+                    else Loader.LogError($"Track group {pair.Key}: segment {segmentId} not in the map");
+                }
+                Loader.Log($"Track group {pair.Key}: {found} segment(s)");
+            }
+        }
+
+        // ---- Map features ----
+
+        private static Transform _featureRoot;
+
+        internal static void EnsureFeatures(MapFeatureManager manager)
+        {
+            if (!Active || manager == null) return;
+            if (_featureRoot != null && _featureRoot.parent == manager.transform) return;
+            try
+            {
+                _featureRoot = new GameObject("U&W Map Features").transform;
+                _featureRoot.SetParent(manager.transform, false);
+                Feature("uw-we-liquid-track", "Wellington liquid transfer track", new[] { "uw-we-liquid" });
+                AccessTools.Field(typeof(MapFeatureManager), "_features").SetValue(manager, manager.GetComponentsInChildren<MapFeature>(true));
+                Loader.Log($"Map features added under {manager.name}");
+            }
+            catch (Exception ex) { Loader.LogError($"Adding map features failed: {ex}"); }
+        }
+
+        private static MapFeature Feature(string id, string name, string[] trackGroups)
+        {
+            var go = new GameObject("Feature " + id);
+            go.transform.SetParent(_featureRoot, false);
+            var f = go.AddComponent<MapFeature>();
+            f.identifier = id;
+            f.displayName = name;
+            f.description = "";
+            f.defaultEnableInSandbox = true; // sandbox shows everything
+            f.prerequisites = Array.Empty<MapFeature>();
+            f.trackGroupsEnableOnUnlock = trackGroups;
+            f.trackGroupsAvailableOnUnlock = trackGroups;
+            f.gameObjectsEnableOnUnlock = Array.Empty<GameObject>();
+            return f;
+        }
+
+        private static MapFeature FindFeature(string id) =>
+            _featureRoot == null ? null : _featureRoot.GetComponentsInChildren<MapFeature>(true).FirstOrDefault(f => f.identifier == id);
+
+        // ---- Progression and milestones ----
+
+        internal static void EnsureProgression(ProgressionManager manager)
+        {
+            if (!Active || manager == null) return;
+            var field = AccessTools.Field(typeof(ProgressionManager), "_progressions");
+            var existing = (Game.Progression.Progression[])field.GetValue(manager) ?? Array.Empty<Game.Progression.Progression>();
+            if (existing.Any(p => p != null && p.identifier == ProgressionId)) return;
+            try
+            {
+                EnsureFeatures(MapFeatureManager.Shared);
+                var go = new GameObject("U&W Progression");
+                go.transform.SetParent(manager.transform, false);
+                var progression = go.AddComponent<Game.Progression.Progression>();
+                progression.identifier = ProgressionId;
+                progression.mapFeatureManager = MapFeatureManager.Shared;
+                AccessTools.Field(typeof(Game.Progression.Progression), "enableFeaturesAtStart").SetValue(progression, Array.Empty<MapFeature>());
+
+                var liquid = TrackMilestone(go.transform, "uw-we-liquid", "Wellington Liquid Transfer Track",
+                    "Lay the 3 ft track at the liquid transfer dock: tank cars of fuel oil, gasoline and kerosene off the Rio Grande. (Test milestone.)",
+                    5000, new[] { "uw-we-liquid" }, new[] { "uw-we-liquid-track" });
+
+                field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
+                Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s); features found: {liquid.enableFeaturesOnStart.Count}");
+            }
+            catch (Exception ex) { Loader.LogError($"Adding the progression failed: {ex}"); }
+        }
+
+        private static TrackConstructionMilestone TrackMilestone(Transform parent, string id, string title, string description, int cost,
+            string[] trackGroups, string[] featuresOnStart)
+        {
+            var go = new GameObject("Milestone " + id);
+            go.transform.SetParent(parent, false);
+            var m = go.AddComponent<TrackConstructionMilestone>();
+            var t = typeof(Milestone);
+            AccessTools.Field(t, "identifier").SetValue(m, id);
+            AccessTools.Field(t, "title").SetValue(m, title);
+            AccessTools.Field(t, "description").SetValue(m, description);
+            AccessTools.Field(t, "cost").SetValue(m, cost);
+            AccessTools.Field(t, "prerequisites").SetValue(m, new List<Milestone>());
+            m.enableFeaturesOnStart = featuresOnStart.Select(FindFeature).Where(f => f != null).ToList();
+            m.enableFeaturesOnComplete = new List<MapFeature>();
+            m.disableFeaturesOnComplete = new List<MapFeature>();
+            m.constructTrackGroups = trackGroups.ToList();
+            return m;
+        }
+
+        // ---- New-game setup ----
+
+        // Starting fleet (lore/progression.md, "Starting fleet"): Kitbash engines, 3 ft ids.
+        private static readonly string[] Gn16 = { "dibujaron/ls-262-gn16", "dibujaron/lt-262-gn16" };
+        private static readonly string[] Gn24 = { "dibujaron/ls-260-gn24", "dibujaron/lt-260-gn24" };
+        private static readonly string[] An17 = { "dibujaron/ls-440-an17", "dibujaron/lt-460-an17" };
+
+        internal static readonly HashSet<string> FleetIds = new HashSet<string>(Gn16.Concat(Gn24).Concat(An17));
+
+        internal static void EnsureSetup()
+        {
+            if (!Active) return;
+            if (UnityEngine.Object.FindObjectsByType<SetupDescriptor>(FindObjectsSortMode.None).Any(s => s.identifier == SetupId)) return;
+            try
+            {
+                Transform parent = UnityEngine.Object.FindAnyObjectByType<ProgressionManager>()?.transform;
+                var go = new GameObject("U&W Setup");
+                if (parent != null) go.transform.SetParent(parent, false);
+
+                var spawnGo = new GameObject("U&W Spawn (Myton)");
+                spawnGo.transform.SetParent(go.transform, false);
+                spawnGo.transform.position = WorldTransformer.GameToWorld(new Vector3(-720.936f, 1565.56f, -1942.948f));
+                spawnGo.transform.rotation = Quaternion.Euler(0f, 20.6f, 0f);
+                var spawn = spawnGo.AddComponent<SpawnPoint>();
+
+                var setup = go.AddComponent<SetupDescriptor>();
+                setup.identifier = SetupId;
+                setup.initialMoney = 50000;
+                setup.spawnPoint = spawn;
+                setup.showTutorial = false;
+                setup.placements = new[]
+                {
+                    // Myton, Yard 4 (306 m between switches): both Gn-24s and both An-17s.
+                    Placement(go.transform, "S-yd-my-9e0c-0243|a|21", Gn24.Concat(Gn24).Concat(An17).Concat(An17).ToArray()),
+                    // Wellington, engine service track: the Gn-16.
+                    Placement(go.transform, "S-yd-we-0ba7-0374|a|6", Gn16),
+                }.Where(p => p != null).ToArray();
+                Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
+            }
+            catch (Exception ex) { Loader.LogError($"Adding the setup failed: {ex}"); }
+        }
+
+        private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars)
+        {
+            if (!Graph.Shared.TryResolveLocation(location, out Location loc))
+            {
+                Loader.LogError($"Setup: location {location} not found");
+                return null;
+            }
+            var go = new GameObject("Marker " + location);
+            go.transform.SetParent(parent, false);
+            var marker = go.AddComponent<TrackMarker>();
+            marker.id = "uw-setup-" + location;
+            marker.Location = loc;
+            return new SetupDescriptor.CarPlacement
+            {
+                carIdentifier = cars,
+                marker = marker,
+                wreck = false,
+                oiled = 0.6f,       // bearings want oil
+                loadPercent = 0.4f, // engines: coal and water low
+                loadId = null,
+                styleOverrides = Array.Empty<SetupDescriptor.StyleOverride>(),
+            };
+        }
+
+        /// <summary>
+        /// Worn, not wrecked: condition 0.6-0.8, and a little past one overhaul interval, so repairs top out at 90%
+        /// until the engine is overhauled (RepairTrack.RepairCapForKilometersSinceOverhaul).
+        /// </summary>
+        internal static void WearFleet()
+        {
+            if (!Active) return;
+            string conditionKey = PropertyChange.KeyForControl(PropertyChange.Control.Condition);
+            float intervalKm = Mathf.Max(1, Car.OverhaulMiles) * 1.609344f;
+            var rng = new System.Random(1903);
+            int n = 0;
+            foreach (Car car in TrainController.Shared.Cars)
+            {
+                if (!FleetIds.Contains(car.DefinitionInfo.Identifier)) continue;
+                float condition = 0.6f + 0.2f * (float)rng.NextDouble();
+                car.KeyValueObject[conditionKey] = Value.Float(condition);
+                car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
+                car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * (1.03f + 0.1f * (float)rng.NextDouble()));
+                n++;
+            }
+            Loader.Log($"Starting fleet worn: {n} car(s), overhaul interval {Car.OverhaulMiles} mi");
+        }
+    }
+
+    [HarmonyPatch(typeof(GraphSerializer), nameof(GraphSerializer.Deserialize))]
+    internal static class GraphGroupsPatch
+    {
+        private static void Prefix(GraphDTO graphDTO)
+        {
+            try { if (Desert.Active && !ActiveMapDefinition.IsEditTarget && graphDTO != null) UwProgression.AddTrackGroups(graphDTO); }
+            catch (Exception ex) { Loader.LogError($"Adding track groups failed: {ex}"); }
+        }
+    }
+
+    [HarmonyPatch(typeof(MapFeatureManager), "Awake")]
+    internal static class MapFeatureAwakePatch
+    {
+        private static void Postfix(MapFeatureManager __instance) => UwProgression.EnsureFeatures(__instance);
+    }
+
+    [HarmonyPatch(typeof(MapFeatureManager), nameof(MapFeatureManager.HandleSnapshotProperties))]
+    internal static class MapFeatureRestorePatch
+    {
+        private static void Prefix(MapFeatureManager __instance) => UwProgression.EnsureFeatures(__instance);
+    }
+
+    [HarmonyPatch(typeof(ProgressionManager), "OnEnableWithProperties")]
+    internal static class ProgressionEnablePatch
+    {
+        private static void Prefix(ProgressionManager __instance) => UwProgression.EnsureProgression(__instance);
+    }
+
+    [HarmonyPatch(typeof(StateManager), nameof(StateManager.ApplyNewGameSetup))]
+    internal static class NewGameSetupPatch
+    {
+        private static void Prefix() => UwProgression.EnsureSetup();
+    }
+
+    [HarmonyPatch(typeof(CompanyModeSetup), nameof(CompanyModeSetup.Setup))]
+    internal static class CompanySetupPatch
+    {
+        private static void Postfix(SetupDescriptor setupDescriptor)
+        {
+            try { if (setupDescriptor != null && setupDescriptor.identifier == UwProgression.SetupId) UwProgression.WearFleet(); }
+            catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }
+        }
+    }
+}

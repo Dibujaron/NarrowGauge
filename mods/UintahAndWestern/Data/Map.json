@@ -439482,7 +439482,32 @@
           1654.2,
           -72142.0
         ],
-        "industries": {},
+        "industries": {
+          "uw-wellington-interchange": {
+            "name": "Wellington Interchange",
+            "position": [
+              -56832.22,
+              1646.9,
+              -72659.76
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dock-general": [
+                "S-yd-we-774c-0329|a|0",
+                "S-yd-we-0803-0332|a|31.3"
+              ]
+            },
+            "components": {
+              "interchange": {
+                "kind": "Interchange",
+                "name": "Rio Grande Interchange",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              }
+            }
+          }
+        },
         "order": 100
       },
       "uw-tp-myton": {
