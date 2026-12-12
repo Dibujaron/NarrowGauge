@@ -8,8 +8,9 @@ Sources:
     fetched. New fetches go here first (this script copies in any live tile it hasn't got,
     except the Myton block).
   The original 11 x 11 Myton block (x, y in -5..5): smoothed and greened by hand early on
-    (smooth.py, green.py, 2026-12-06), so its tiles as they stand in the current pre-carve set
-    are its source. Never greened again here.
+    (smooth.py, green.py, 2026-12-06), so it can't be fetched again: its tiles are kept in the
+    repository, lossless, as lore/terrain-survey/myton-block.tar.xz (tools/myton_block.py; 2026-12-12).
+    Never greened again here.
 
 Passes, into a fresh OUT directory:
   1. copy the pristine tiles and the Myton block, and Terrain.json (the live manifest);
@@ -30,10 +31,11 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from smooth import read_heights, chunks
 
-ROOT = os.path.join(HERE, '..'); LIVE = os.path.join(ROOT, 'Terrain')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ROOT = os.path.join(HERE, '..'); LIVE = tp.LIVE
 ap = argparse.ArgumentParser()
-ap.add_argument('--pristine', default='C:/Users/dibuj/dev/uw-terrain-pristine')
-ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+ap.add_argument('--pristine', default=tp.PRISTINE)
+ap.add_argument('--precarve', default=tp.PRECARVE)
 ap.add_argument('--block', type=int, default=5)
 ap.add_argument('--dry', action='store_true', help='build OUT but do not swap it in')
 a = ap.parse_args()
@@ -59,8 +61,15 @@ os.makedirs(out)
 tp = os.path.join(ROOT, 'trim.json'); trimmed = {tuple(t) for t in json.load(open(tp))['tiles']} if os.path.exists(tp) else set()
 for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
     if xy(f) not in trimmed: shutil.copy2(f, out)
-block = [f for f in glob.glob(os.path.join(a.precarve, 'tile_*.riff')) if in_block(xy(f))]
-for f in block: shutil.copy2(f, out)
+# the Myton block: from its archive in the repository (tools/myton_block.py), so a clean clone can build; the old way,
+# from the current pre-carve set, only if there is no archive
+import myton_block
+if os.path.exists(myton_block.ARCH):
+    block = myton_block.read_archive()
+    for k, v in block.items(): open(os.path.join(out, k), 'wb').write(v)
+else:
+    block = [f for f in glob.glob(os.path.join(a.precarve, 'tile_*.riff')) if in_block(xy(f))]
+    for f in block: shutil.copy2(f, out)
 shutil.copy2(os.path.join(LIVE, 'Terrain.json'), out)
 print(f'{len(glob.glob(os.path.join(out, "tile_*.riff")))} tiles in {out} ({len(block)} from the Myton block)')
 

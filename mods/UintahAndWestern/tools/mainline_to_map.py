@@ -162,7 +162,8 @@ ok = np.array([a.anywhere or on_terrain(X[j], Z[j]) for j in range(len(q))])
 import sys; sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
 from scipy.ndimage import gaussian_filter1d
 # Ground for the fit: the pre-carve copy if roadbed.py has made one, so the line doesn't chase its own cuts.
-PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+PRECARVE = tp.PRECARVE
 T = rt.Terrain(PRECARVE if os.path.isdir(PRECARVE) else os.path.join(a.root, 'Terrain'))
 dg = np.array([T.height(X[j], Z[j]) - G[j] if on_terrain(X[j], Z[j], 0) else np.nan for j in range(len(q))])
 have = ~np.isnan(dg)

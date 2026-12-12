@@ -27,7 +27,23 @@ The dependency runs one way only: the map needs 3 ft track (base mod), but not o
 | `Info.json` | Mod manifest: requires the game, the base mod, RTM's MoW asset pack and Western Structures. |
 | `labels.json` | Place names on the in-game map (`tools/map_labels.py` writes it, `src/MapLabels.cs` reads it). Ships with the mod. |
 | `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. |
-| `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored for now; they can be fetched again from Mapterhorn. |
+| `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `Documents\Railroader\ModDev\UintahAndWestern` is a junction to this folder. Terrain tiles (`*.riff`) are git-ignored; build them with `tools/build_world_terrain.py` (below), or take the zip from a release. |
+
+## Building the terrain
+
+The terrain tiles aren't in git (~2.8 GB); the repository holds everything that builds them. One command:
+
+```
+python tools/build_world_terrain.py            # fetch, build, pits, carve
+python tools/build_world_terrain.py --dry      # what it would run
+```
+
+1. **fetch**: `fetch_tiles.py --missing` fetches every tile in `Terrain/Terrain.json` that isn't on disk yet (Mapterhorn elevation, ESA WorldCover land cover). On a fresh clone that is ~4,800 tiles.
+2. **build**: `build_terrain.py` makes the pre-carve set from the fetched (pristine) tiles and the hand-made Myton block (`lore/terrain-survey/myton-block.tar.xz`, `tools/myton_block.py`): seams, desert land cover, creek groves, greening.
+3. **pits**: `pit_dig.py` for every `lore/**/plan.json` with a `pit` (the Nine Mile gravel pit).
+4. **carve**: `roadbed.py`, the full carve of every line, siding and yard into `Terrain/`.
+
+The tile sets live beside the repository (`uw-terrain-pristine`, `uw-terrain-precarve`; `tools/terrain_paths.py`, or the `UW_PRISTINE`, `UW_PRECARVE` and `UW_TERRAIN` variables). `--out DIR --compare` builds a test copy elsewhere and compares it with the real sets. `Data/Map.json` is committed and isn't rebuilt. Reproducible: heights re-fetch to within millimetres; fetched land cover differs a little at class edges from the editor's own fetch (`fetch_tiles.py`), so a build elsewhere can place scrub and grass edges a few metres differently.
 
 ## Field notes: second ride (author, 2026-12-07, after the Gate Canyon trace)
 

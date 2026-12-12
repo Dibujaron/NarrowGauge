@@ -12,13 +12,14 @@ take it out of trim.json and rebuild. Re-fetching is also cheap now (tools/fetch
 
 usage: python tools/trim_tiles.py LINE.json [LINE.json ...] [--width 1500] [--dry]
 """
-import argparse, json, os
+import argparse, json, os, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 ap = argparse.ArgumentParser()
 ap.add_argument('lines', nargs='+'); ap.add_argument('--width', type=float, default=1500.0)
-ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ap.add_argument('--precarve', default=tp.PRECARVE)
 ap.add_argument('--keep-tiles', default='', help='extra tiles to keep, "x,y;x,y"')
 ap.add_argument('--dry', action='store_true')
 a = ap.parse_args()

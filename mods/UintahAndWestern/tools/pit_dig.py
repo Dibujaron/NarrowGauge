@@ -31,8 +31,9 @@ from smooth import read_heights, write_heights, chunks, name
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 ap = argparse.ArgumentParser()
 ap.add_argument('--plan', required=True)
-ap.add_argument('--tiles', default='C:/Users/dibuj/dev/uw-terrain-precarve')
-ap.add_argument('--pristine', default='C:/Users/dibuj/dev/uw-terrain-pristine')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ap.add_argument('--tiles', default=tp.PRECARVE)
+ap.add_argument('--pristine', default=tp.PRISTINE)
 ap.add_argument('--out', default='', help='also save the new heights mosaic (npz: H, gx, gz) for a look')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()

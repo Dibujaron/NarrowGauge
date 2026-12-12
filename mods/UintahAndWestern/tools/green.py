@@ -28,8 +28,9 @@ from smooth import read_heights, chunks
 
 WATER, BARE, DIRT, GRASS, SHRUB, TREES, CROPS, BUILT = 10, 20, 22, 30, 40, 50, 70, 80
 ap = argparse.ArgumentParser()
-ap.add_argument('--tiles', default='C:/Users/dibuj/dev/uw-terrain-precarve')
-ap.add_argument('--base', default='C:/Users/dibuj/dev/uw-terrain-landcover-base')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ap.add_argument('--tiles', default=tp.PRECARVE)
+ap.add_argument('--base', default=os.path.join(tp.DEV, 'uw-terrain-landcover-base'))
 ap.add_argument('--scale', type=float, default=60, help='hollow size (m): ground smoothed over this')
 ap.add_argument('--hollow', type=float, default=1.5, help='hollowness (m) for full moisture')
 ap.add_argument('--north', type=float, default=0.5, help='weight of north-facing slopes')

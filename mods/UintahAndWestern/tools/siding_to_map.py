@@ -123,7 +123,8 @@ class Curve:
             if dh > 1e-6: best = min(best, w / math.radians(dh))
         return best
 
-ter = rt.Terrain('C:/Users/dibuj/dev/uw-terrain-precarve' if os.path.isdir('C:/Users/dibuj/dev/uw-terrain-precarve') else os.path.join(ROOT, 'Terrain'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ter = rt.Terrain(tp.PRECARVE if os.path.isdir(tp.PRECARVE) else tp.LIVE)
 def side_cost(cv, sa, sb, sign, n=12):
     c = []
     for s in np.linspace(sa, sb, n):

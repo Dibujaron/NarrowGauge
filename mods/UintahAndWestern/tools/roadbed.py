@@ -44,7 +44,8 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey')); from cost import TEMPLATE as T_
 import cost as _cost
 ap = argparse.ArgumentParser()
-ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ap.add_argument('--precarve', default=tp.PRECARVE)
 ap.add_argument('--below', type=float, default=0.5)
 ap.add_argument('--only', default='', help="carve only tiles near rail files matching this glob (e.g. 'rail-yd-*'); restore nothing else")
 ap.add_argument('--cut-half', type=float, default=T_['cut_half'], help='half the cut floor (m): 3.5 m for 3 ft track (was 8, 6, 5; author: "they would not dig that much space on either side of track")')
@@ -65,7 +66,7 @@ ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where th
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()
 
-terrain = os.path.join(ROOT, 'Terrain')
+terrain = tp.LIVE
 if not os.path.isdir(a.precarve):
     os.makedirs(a.precarve)
     for f in glob.glob(os.path.join(terrain, 'tile_*.riff')) + [os.path.join(terrain, 'Terrain.json')]: shutil.copy2(f, a.precarve)
@@ -264,6 +265,7 @@ for (tx, ty) in sorted(tiles):
     if np.abs(delta).max() == 0 and not moved.any():
         shutil.copy2(src, dst)                 # restore untouched tiles (the line may have moved off them)
         continue
+    if not os.path.exists(dst): shutil.copy2(src, dst)   # a fresh Terrain/ (clean clone): start from the pre-carve tile
     write_heights(dst, H); carved.add((tx, ty))
     db = bytearray(open(dst, 'rb').read()); j, _ = chunks(db)[b'RBIO']
     db[j+20:j+20+bw*bh] = bio.tobytes(); open(dst + '.tmp', 'wb').write(db); os.replace(dst + '.tmp', dst)

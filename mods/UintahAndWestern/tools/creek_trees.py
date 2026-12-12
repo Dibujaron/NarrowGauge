@@ -19,7 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from desertify import find_rbio, TREES, WATER
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--tiles', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+ap.add_argument('--tiles', default=tp.PRECARVE)
 ap.add_argument('--cover', type=float, default=0.4, help='share of creek length with a grove')
 ap.add_argument('--reach', type=float, default=14.0, help='widest grove, metres beyond the water edge')
 ap.add_argument('--grove', type=float, default=250.0, help='typical grove length, m')

@@ -356,8 +356,8 @@ Next, in order:
   groves from older creek versions (old joins and heads) stay until then.
 - **Dug pits live in the pre-carve set** (2026-12-12): the Nine Mile gravel pit (`lore/ninemile/`) is dug into
   pre-carve tiles (-57,-90) and (-57,-89) by `tools/pit_dig.py`, which keeps their undug originals in
-  `<precarve>/_pit-base/`. A fresh set from `build_terrain.py` has no pit: after a rebuild run
-  `python tools/pit_dig.py --plan lore/ninemile/plan.json --write` (before roadbed.py), or make it a pass there.
+  `<precarve>/_pit-base/`. A fresh set from `build_terrain.py` has no pit: rebuild with
+  `tools/build_world_terrain.py` (fetch, build, pits, carve; mods README, Building the terrain), which digs it.
 - Map km labels (node ids) are mainline.json's km, which drift from the optimizer's ~1 m per
   12.5 km; the author's node ids read ~0.01 km off reloc km near Myton. Harmless; mind it when
   looking up a reported node.

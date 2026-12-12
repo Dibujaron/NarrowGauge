@@ -19,6 +19,7 @@ a manifest entry in Terrain/Terrain.json. Then run tools/build_terrain.py as aft
 Do not run it while the map editor has the U&W map open: the editor rewrites Terrain.json on save.
 
 usage: python tools/fetch_tiles.py [--list corridor.json] [--tiles="x,y;x,y"] [--workers 4] [--dry]
+       python tools/fetch_tiles.py --missing [--dry]   (every manifest tile not on disk yet: a clean clone)
        python tools/fetch_tiles.py --check tile_x_y.riff   (re-fetch one tile to a temp file and compare)
 """
 import argparse, io, json, math, os, struct, sys, threading, time, urllib.request, urllib.error
@@ -28,7 +29,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, HERE); from rrterrain import fmt
-LIVE = os.path.join(ROOT, 'Terrain')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
+LIVE = tp.LIVE
 CACHE = os.path.join(os.environ.get('TEMP', os.path.expanduser('~/AppData/Local/Temp')), 'Giraffe Lab LLC', 'Railroader')
 ELEV_CACHE = os.path.join(CACHE, 'Map.GIS.MapterhornLoader_Cache')
 LC_CACHE = os.path.join(CACHE, 'Map.GIS.WorldCover')
@@ -234,6 +236,7 @@ ap.add_argument('--tiles', default='', help='"x,y;x,y" (one string: negative num
 ap.add_argument('--workers', type=int, default=4)
 ap.add_argument('--dry', action='store_true')
 ap.add_argument('--check')
+ap.add_argument('--missing', action='store_true', help='fetch every manifest tile (Terrain.json) whose file is in neither Terrain/ nor the pristine set, but the Myton block (tools/myton_block.py): a clean clone (tools/build_world_terrain.py)')
 ARGS = ap.parse_args()
 os.makedirs(ELEV_CACHE, exist_ok=True); os.makedirs(LC_CACHE, exist_ok=True)
 man_path = os.path.join(LIVE, 'Terrain.json'); man = json.load(open(man_path))
@@ -254,6 +257,8 @@ have = {(e['x'], e['y']) for e in man['tiles']}
 want = [tuple(map(int, s.split(','))) for s in ARGS.tiles.split(';') if s]
 if ARGS.list or not want:
     want += [tuple(v) for v in json.load(open(ARGS.list or os.path.join(ROOT, 'corridor.json')))['tiles']]
+if ARGS.missing:                                             # the manifest's tiles with no file anywhere yet
+    want = sorted(t for t in have if not (abs(t[0]) <= 5 and abs(t[1]) <= 5)); have = {t for t in have if os.path.exists(os.path.join(tp.PRISTINE, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1]))))}
 todo = [t for t in dict.fromkeys(want) if t not in have and not os.path.exists(os.path.join(LIVE, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1]))))]
 print(f'{len(todo)} tiles to fetch ({len(want) - len(todo)} already have)', flush=True)
 if ARGS.dry or not todo: sys.exit()
