@@ -840,7 +840,7 @@ def topside_wp(m):
     # down to the roof toward the stack (110, model photo)
     exhaust_stack(m, STACK_TOP, 0.14, 0.19)
     xo, xi, zt = -0.78, -0.08, Z_HOOD + 0.30
-    ln = 1.30
+    ln = 0.75                            # short fore and aft (the user, from the in-game look)
     z_o = hood_top(xo) - 0.01
     prof = [(xo, z_o - 0.06), (xo, zt)]
     for k in range(1, 17):
@@ -850,7 +850,7 @@ def topside_wp(m):
     prof.append((xi, hood_top(xi) - 0.06))
     # clockwise in (x, z): with u = X, v = Z the end faces come out facing +-y
     m.prism("topside", prof, (0, STACK_Y, 0), X, Z, Y, ln / 2, ln / 2)
-    S.framed_grille(m, "x", -1, xo, STACK_Y - ln / 2 + 0.12, STACK_Y + ln / 2 - 0.12, z_o + 0.04, zt - 0.05,
+    S.framed_grille(m, "x", -1, xo, STACK_Y - ln / 2 + 0.10, STACK_Y + ln / 2 - 0.10, z_o + 0.04, zt - 0.05,
                     "h", 0.04, frame=0.025)
 
 
