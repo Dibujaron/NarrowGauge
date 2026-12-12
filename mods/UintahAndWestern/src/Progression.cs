@@ -47,20 +47,62 @@ namespace UintahAndWestern
             ("uw-mtnhome-2", "mu", 0, int.MaxValue),
         };
 
+        // Milestone sidings (tools/siding_to_map.py): every segment S-sd-<name>-<hash>-<n> of a siding listed here is
+        // its group uw-sd-<name>. The starting sidings (sc-foot, sc-summit, dutch, gc-summit) are not listed: open
+        // from the start. An extension (<name>-x) leaves its siding at the last node before the old end turnout,
+        // which then stays as a crossover; until it is built the siding looks complete (author, 2026-12-12).
+        private static readonly (string name, string title, string description)[] Sidings =
+        {
+            ("bitter-creek", "Bitter Creek Siding", "Nine Mile Subdivision, km 21: a passing siding on the Soldier Creek climb."),
+            ("upper-soldier", "Upper Soldier Creek Siding", "Nine Mile Subdivision, km 29: a passing siding on a breather of the Soldier Creek climb, the mid-climb meet."),
+            ("sc-summit-x", "Soldier Summit Siding Extension", "Nine Mile Subdivision, km 38: lengthen the summit siding downhill toward Wellington, so a longer train can double the hill. The old turnout stays as a crossover."),
+            ("sc-foot-x", "Soldier Creek Siding Extension", "Nine Mile Subdivision, km 15: lengthen the siding at the foot of the Soldier Creek climb toward the summit. The old turnout stays as a crossover."),
+            ("minnie-maud", "Minnie Maud Siding", "Nine Mile Subdivision, km 45: a passing siding at Minnie Maud, the first stop in the canyon."),
+            ("sheep-canyon", "Sheep Canyon Siding", "Nine Mile Subdivision, km 56: a passing siding in Nine Mile Canyon."),
+            ("harper", "Harper Siding", "Nine Mile Subdivision, km 61: a passing siding at Harper, the old stage stop."),
+            ("dutch-x", "Dutch Siding Extension", "Nine Mile Subdivision, km 69: lengthen the siding at Dutch, at the foot of Gate Canyon, toward Myton. The old turnout stays as a crossover."),
+            ("upper-gate", "Gate Canyon Siding", "Nine Mile Subdivision, km 78: a passing siding halfway up the Gate Canyon climb."),
+            ("fivemile", "Fivemile Canyon Siding", "Nine Mile Subdivision, km 94: a passing siding on the way down from Gate Canyon summit."),
+            ("gilsonite", "Gilsonite Siding", "Nine Mile Subdivision, km 110: a passing siding at Gilsonite, where the desert straight begins."),
+            ("myton-bench", "Myton Bench Siding", "Nine Mile Subdivision, km 121: a passing siding on the bench above Myton."),
+            ("roosevelt", "Roosevelt Siding", "Vernal Subdivision, km 13: a passing siding at Roosevelt."),
+            ("fort-duchesne", "Fort Duchesne Siding", "Vernal Subdivision, km 27: a passing siding at Fort Duchesne, the army post and the agency."),
+            ("asphalt", "Asphalt Siding", "Vernal Subdivision, km 42: a passing siding between Fort Duchesne and Asphalt Ridge."),
+            ("ashley", "Ashley Siding", "Vernal Subdivision, km 57: a passing siding on the way over Asphalt Ridge to the Ashley Valley."),
+            ("vernal", "Vernal Siding", "Vernal Subdivision, km 70: a passing siding at Vernal."),
+            ("uinta-foot", "Uinta Foot Siding", "Vernal Subdivision, Vernal + 12 km: a passing siding below the Uinta front."),
+            ("uinta-front", "Uinta Front Siding", "Vernal Subdivision, Vernal + 29 km: a passing siding on the climb up the Uinta front."),
+            ("uinta-ledge", "Uinta Ledge Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding high on the Uinta front."),
+            ("plateau", "Plateau Siding", "Vernal Subdivision, Vernal + 58 km: a passing siding on the pine plateau below Dyer."),
+        };
+        private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
+
         private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
 
         // ---- Track groups ----
 
         internal static void AddTrackGroups(GraphDTO graph)
         {
-            var counts = LineGroups.ToDictionary(g => g.group, g => 0);
-            foreach (var g in LineGroups)
-                if (!graph.groups.ContainsKey(g.group))
-                    graph.groups[g.group] = new GraphDTO.GroupInfo { enabled = false, available = false };
+            var counts = LineGroups.Select(g => g.group).Concat(Sidings.Select(sd => "uw-sd-" + sd.name)).ToDictionary(g => g, g => 0);
+            var sidingNames = new HashSet<string>(Sidings.Select(sd => sd.name));
+            foreach (string g in counts.Keys.ToList())
+                if (!graph.groups.ContainsKey(g))
+                    graph.groups[g] = new GraphDTO.GroupInfo { enabled = false, available = false };
             foreach (var pair in graph.segments)
             {
                 string id = pair.Key;
                 if (!id.StartsWith("S-")) continue;
+                if (id.StartsWith("S-sd-"))
+                {
+                    // S-sd-<name>-<hash>-<n>: the name is everything between the prefix and the last two parts
+                    string[] parts = id.Substring(5).Split('-');
+                    if (parts.Length < 3) continue;
+                    string name = string.Join("-", parts.Take(parts.Length - 2));
+                    if (!sidingNames.Contains(name)) continue;
+                    pair.Value.groupId = "uw-sd-" + name;
+                    counts["uw-sd-" + name]++;
+                    continue;
+                }
                 int dash = id.IndexOf('-', 2);
                 if (dash < 0) continue;
                 string tag = id.Substring(2, dash - 2);
@@ -96,6 +138,7 @@ namespace UintahAndWestern
                 Feature("uw-tabiona-2", "Tabiona Branch: Theodore - Hanna", new[] { "uw-tabiona-2" });
                 Feature("uw-mtnhome-1", "Mountain Home Branch: Lake Fork Jct - Mountain Home", new[] { "uw-mtnhome-1" });
                 Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Moon Lake", new[] { "uw-mtnhome-2" });
+                foreach (var sd in Sidings) Feature("uw-sd-" + sd.name, sd.title, new[] { "uw-sd-" + sd.name });
                 AccessTools.Field(typeof(MapFeatureManager), "_features").SetValue(manager, manager.GetComponentsInChildren<MapFeature>(true));
                 Loader.Log($"Map features added under {manager.name}");
             }
@@ -154,6 +197,10 @@ namespace UintahAndWestern
                 TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Moon Lake",
                     "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats to Moon Lake, 24 km. Log landings, and summer tourists.",
                     1500, "uw-mtnhome-2", mh1);
+
+                // Sidings and siding extensions (lore/progression.md, "Short sidings first"), in any order the player likes.
+                foreach (var sd in Sidings)
+                    TrackMilestone(go.transform, "uw-sd-" + sd.name, sd.title, sd.description, SidingCost, "uw-sd-" + sd.name, null);
 
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
                 Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s)");
