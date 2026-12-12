@@ -444754,6 +444754,33 @@
                 "trackSpans": [
                   "dock-general"
                 ]
+              },
+              "ballast": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wellington MoW ballast",
+                "loadId": "rr/ballast",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "rails": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wellington MoW rails",
+                "loadId": "rr/rails",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "ties": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wellington MoW ties",
+                "loadId": "rr/ties",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
               }
             }
           }

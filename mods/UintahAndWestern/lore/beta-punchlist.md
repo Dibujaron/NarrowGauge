@@ -44,6 +44,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 - [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
 - [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
   - [x] Placeholder: `uw-wellington-interchange`, a plain game Interchange on the general transfer dock's 3 ft stub ("General Transfer Dock", ~110 m). Milestones open next to it, and bought equipment arrives there at 3 ft (tested 2026-12-12).
+  - [x] MoW materials at the placeholder (2026-12-12): ballast, rails and ties for sale on the General Transfer Dock (`InterchangedIndustryLoader`, as the base game's Sylva and East Whittier interchanges). Without them the milestones had no source of materials. Not yet tried in game.
   - [ ] The real docks: transfer loaders and unloaders, liquid, coal, livestock.
 - [ ] **Myton engine terminal room** (author, 2026-12-12): with five engines at the start, perhaps one or two more roundhouse stalls, or a track beside the roundhouse. Yard track is the terrain session's.
 - [ ] Rates for the Wellington docks ([`progression.md`](progression.md#open)).
