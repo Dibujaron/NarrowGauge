@@ -24,7 +24,7 @@ A = np.array(plan['frame']['A']); BRG = plan['frame']['bearing']
 U = unit(BRG); RT = np.array([U[1], -U[0]])                   # along the Rio Grande; to its right (south)
 def P(s, off=0.0): return A + s * U + off * RT                # plan.py's frame: off < 0 is north, the town side
 
-S = Scene('we-town', box=(-57750, -72700, -56500, -72100))
+S = Scene('we-town', box=(-58000, -72700, -56500, -72100))
 N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'
 
 # ---- streets ------------------------------------------------------------------------------------------------------
@@ -63,7 +63,11 @@ BR = 7.0                                                                        
 S.street('100n', '100 North', [(xC(Z100N) + 6.0, Z100N), (creek_x(Z100N) - BR, Z100N)], 8.0)
 S.street('100n-e', '100 North', [(creek_x(Z100N) + BR, Z100N), (X400E, Z100N)], 8.0, ends=(0.0, 2.0))
 Z100NW = Z100N
-S.street('100nw', 'West 100 North', [(-57585.0, Z100NW), (xC(Z100NW) - 6.0, Z100NW)], 8.0, ends=(2.0, 0.0))
+S.street('100nw', 'West 100 North', [(-57585.0, Z100NW), (xC(Z100NW) - 6.0, Z100NW)], 8.0)
+# Smelter Road (2026-12-12): on west from West 100 North to the Mount Royal smelter (../smelter/), along the flat between
+# the bench toe and the Rio Grande (ground 1654-1656 m), north of the 3 ft tail and the Rio Grande, crossing no track.
+S.street('smelter', 'Smelter Road', [(-57925.0, -72232.0), (-57860.0, -72252.0), (-57760.0, -72280.0), (-57660.0, -72302.0),
+                                      (-57585.0, Z100NW)], 8.0, ends=(2.0, 0.0))
 # 300 North: the houses' town north of 200 North, east of the main (west of it the bench rises)
 S.street('300n', '300 North', [(xC(Z300N) + 22.0, Z300N), (x300(Z300N), Z300N)], 8.0, ends=(2.0, 0.0))
 # Wye Street: the wye's west leg, street running from the switch to Main Street. It is the short way from the depot

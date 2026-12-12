@@ -40,7 +40,12 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Terminals
 
 - [ ] **1. Myton depot**: the headquarters depot. Two storeys, with the dispatcher's bay facing the main ([`buildings.md`](buildings.md#scenery-to-do)). A placeholder is fine for the beta.
-- [ ] **5. Copper smelter at Wellington**: the copper-ore sink, with the ore trestle in the draw. Model candidate: RTM's Copper Concentrate Mill.
+- [ ] **5. Copper smelter at Wellington**: the copper-ore sink. Model candidate: RTM's Copper Concentrate Mill.
+  - [x] Smelter Road (2026-12-12): a dirt road from the west end of West 100 North to the plant, along the flat between the bench toe and the Rio Grande, crossing no track (`town/town.py`, street `smelter`).
+  - [x] Site, track, carve and industry (2026-12-12, [`wellington/`](wellington/README.md#the-smelter-on-the-bluff-2026-12-12); not yet seen in game). Site C of three, on the bench nose above the Rio Grande at the west end of town. A level 2.0 km spur from **Smelter Jct** (main km 1.976) along the bench toe, with a 344 m run-around, then through the gap onto the ore trestle on the bluff edge (`yard_to_map.py --site sm`). `uw-wellington-smelter`, a copper-ore unloader with no contract.
+  - [x] **Ore is captive** (author, 2026-12-12), as the base game's logs: Dyer's bins are now a plain loader that leaves loads unwaybilled, and each hopper's auto destinations take it to the smelter and back. No interchange and no home fleet needed.
+  - [ ] Check in game: the junction switch, the spur and run-around, the carve, a hopper loaded at Dyer routed by its auto destination to the smelter and back, and payment.
+  - [ ] The Rio Grande siding below the plant (needs the next `--site we` lay), and scenery.
 - [ ] **6. Ewing Locomotive Works**: also where newly bought equipment arrives, so it is operations as well as scenery.
 - [ ] **7. Wellington transfer platforms**: the Home Fleet interchange. The boxcar transfer dock, the coal transfer trestle (6–8 spots) and the smelter ore trestle. Wellington README, step 4.
   - [x] Placeholder: `uw-wellington-interchange`, a plain game Interchange on the general transfer dock's 3 ft stub ("General Transfer Dock", ~110 m). Milestones open next to it, and bought equipment arrives there at 3 ft (tested 2026-12-12).
@@ -52,8 +57,9 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Industries
 
 - [ ] **11. Dyer mine and concentrator.** The road's reason to exist; nothing reaches the smelter without it. 4,600,000 lb/day at T5.
-  - [x] Track, carve and the industry (2026-12-12, [`dyer/`](dyer/README.md)): `uw-dyer-mine`, Mount Royal Copper Co., ore bins (teleport loader, `HMA` hoppers) and a supply house; tier 1 contract at a new game. Until the smelter exists, ore loads go to the placeholder Wellington interchange, so the cycle can be played now. New tools: `tools/industry_to_map.py` (spans by plan track and metres), `yard_to_map.py --site dy`.
-  - [ ] Check in game: track, carve, spans (a car on the bins span gets loaded and moved to the loads span), empties ordered, the contract.
+  - [x] Track, carve and the industry (2026-12-12, [`dyer/`](dyer/README.md)): `uw-dyer-mine`, Mount Royal Copper Co., ore bins (teleport loader, `HMA` hoppers) and a supply house; tier 1 contract at a new game. New tools: `tools/industry_to_map.py` (spans by plan track and metres), `yard_to_map.py --site dy`.
+  - [ ] Check in game: track, carve, spans (an empty hopper on the ore track gets loaded where it stands), the contract.
+  - [x] Ore is captive (2026-12-12): bins are an `IndustryLoader` over the whole ore track, no empties ordered; see item 5.
   - [ ] Scenery: concentrator, ore bins, supply house, tram terminal, camp.
 - [ ] **2. Lineside industries**: locations, setup, at least placeholder buildings.
   - [ ] Myton flour mill and elevator; Myton lumber and coal; the stock pens (Myton, or move them to Minnie Maud?); Vernal farm supply. Rates already in [`progression.md`](progression.md#first-cut).
@@ -80,6 +86,7 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 ## Towns
 
 - [ ] **8. Line towns**: at least depots and roads, some buildings preferred. Minnie Maud, Harper, Dutch, Gilsonite, the summits; then Vernal, Roosevelt, the branch towns. The method: `tools/scenery.py`, as for Wellington and Myton.
+  - [ ] **Wellington's road bridges look wrong in game** (author, 2026-12-12): the creek bridges on 100 North and 400 East show as bare beams. They are `rtm.mow.rex-bridge-pack/bridge-1`, placed by `tools/scenery.py` `bridge()` (deck 1.13 m). Find out why (a missing deck or part of the prop, the wrong variant, its height, or the road spline over it) and fix it in `scenery.py` before other towns use it.
 
 ## Climate
 

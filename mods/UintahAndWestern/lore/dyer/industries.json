@@ -1,37 +1,55 @@
 {
   "site": "dy",
   "area": "uw-tp-dyer",
+  "_doc": "Dyer's mine (punchlist item 11), written by tools/industry_to_map.py --site dy. Ore is captive traffic, as the base game's logs (author, 2026-12-12): the bins load the road's own hoppers where they stand and leave them unwaybilled (orderAwayLoaded off, orderEmpties off); each hopper's auto destinations take it to the Mount Royal smelter at Wellington loaded and back here empty. The formula sets output from the contract; mining supplies still come through the interchange.",
   "industries": {
     "uw-dyer-mine": {
       "name": "Mount Royal Copper Co.",
       "at": "Concentrator (above the ore bins)",
       "usesContract": true,
       "spans": {
-        "loads": ["Ore track (loads, then the bins)", 35, 125],
-        "bins": ["Ore track (loads, then the bins)", 130, 218],
-        "supplies": ["Supplies track (mining supplies in)", 30, 92]
+        "bins": [
+          "Ore track (loads, then the bins)",
+          35,
+          218
+        ],
+        "supplies": [
+          "Supplies track (mining supplies in)",
+          30,
+          92
+        ]
       },
       "components": {
         "formula": {
           "kind": "FormulaicIndustryComponent",
           "name": "Mount Royal Copper Co.",
-          "inputTerms": [{"loadId": "rr/mining-supplies", "unitsPerDay": 91000.0}],
-          "outputTerms": [{"loadId": "rr/copper-ore", "unitsPerDay": 4600000.0}],
+          "inputTerms": [
+            {
+              "loadId": "rr/mining-supplies",
+              "unitsPerDay": 91000.0
+            }
+          ],
+          "outputTerms": [
+            {
+              "loadId": "rr/copper-ore",
+              "unitsPerDay": 4600000.0
+            }
+          ],
           "trackSpans": []
         },
         "ore": {
-          "kind": "TeleportLoadingIndustry",
+          "kind": "IndustryLoader",
           "name": "Mount Royal Ore Bins",
           "loadId": "rr/copper-ore",
-          "carLoadPeriod": 600.0,
-          "inputSpans": ["bins"],
-          "outputSpans": ["loads"],
-          "carLengthFeet": 45.0,
+          "carLoadRate": 4600000.0,
           "productionRate": 0.0,
           "maxStorage": 1500000.0,
-          "orderEmpties": true,
-          "trackSpans": ["bins"],
-          "carTypeFilter": "HMA"
+          "orderEmpties": false,
+          "orderAwayLoaded": false,
+          "trackSpans": [
+            "bins"
+          ],
+          "carTypeFilter": "HM*"
         },
         "sup": {
           "kind": "IndustryUnloader",
@@ -42,7 +60,9 @@
           "maxStorage": 80000.0,
           "orderAwayEmpties": true,
           "orderLoads": true,
-          "trackSpans": ["supplies"],
+          "trackSpans": [
+            "supplies"
+          ],
           "carTypeFilter": "XM"
         }
       }

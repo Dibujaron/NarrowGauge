@@ -457,9 +457,11 @@ class Scene:
         self.prefix_name = name
         objs, folders = self.objects()
         mp = os.path.join(ROOT, 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8'))
-        O = M['objects']
-        for k in [k for k in O if k.startswith(self.prefix + '-')]: del O[k]
-        O.update(objs)
+        O = M['objects']                                    # replaced in place: kept objects keep their order (small diffs)
+        mine = [k for k in O if k.startswith(self.prefix + '-')]
+        at = list(O).index(mine[0]) if mine else len(O)
+        rest = [(k, v) for k, v in O.items() if not k.startswith(self.prefix + '-')]
+        M['objects'] = dict(rest[:at] + [(k, v) for k, v in objs.items() if k in O] + [(k, v) for k, v in objs.items() if k not in O] + rest[at:])
         F = M.setdefault('folders', {})
         for k in [k for k in F if k == f'F{self.prefix}' or k.startswith(f'F{self.prefix}-')]: del F[k]
         F.update(folders)

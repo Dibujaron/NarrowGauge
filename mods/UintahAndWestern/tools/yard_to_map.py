@@ -13,6 +13,8 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
   (pre-carve copy) smoothed over --smooth m, plus --lift, eased from the anchor's height and grade at the main's
   start. Tracks within --near m of the main take the main's height across, so a yard is level crosswise. Other tracks
   follow their own smoothed ground, shifted linearly to meet the heights at both their ends.
+- Profile (2026-12-12): a plan track may carry "profile": [[metres along it, node height], ...]; on the main it
+  replaces the smoothed ground (and the anchor ease), for a spur that must climb evenly and run level (the smelter).
 - Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
   why). Replaces only this site's yard track; keeps everything else in Map.json.
 - Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard". Ballast: yard, passing, engine and spur tracks
@@ -42,6 +44,17 @@ SITES = {
     # smooth 400: on the default 120 the tail followed the side hill's bumps to 3.6%; 400 keeps the yard under 1%
     'dy': dict(plan='lore/dyer/plan.json', main='Dyer main (tail)', smooth=400.0,
                anchors={'N-vu-a5a3-076738': ([41971.217, 2981.33, 60115.366], [-1.596, 307.24, 0.0])},
+               bridges=[]),
+    # The Mount Royal smelter (lore/wellington/smelter/plan.py): its own site, so a re-run of 'we' (which renumbers
+    # every Wellington id) and of this one stay apart. The spur leaves the main line's node at km 1.976 (a switch there).
+    # Heights from the plan's own profile (level spur and trestle), not the smoothed ground.
+    'sm': dict(plan='lore/wellington/smelter/plan.json', main='Smelter lead and ore trestle',
+               anchors={'N-ml-1f42-001976': ([-57497.911, 1670.888, -70521.26], [-0.536, 346.614, 0.0])},
+               bridges=[]),
+    # Nine Mile gravel pit (lore/ninemile/plan.py): the pit lead leaves the main at a through node (km 56.176), so that
+    # node gets a third segment, as siding_to_map's switches do. Heights from the lead's profile (level on the pit bench).
+    'nm': dict(plan='lore/ninemile/plan.json', main='Pit lead (loading track 1)',
+               anchors={'N-ml-f589-056176': ([-28133.373, 1913.269, -44921.933], [0.105, 19.275, 0.0])},
                bridges=[]),
 }
 ap = argparse.ArgumentParser()
@@ -95,7 +108,7 @@ for t in plan['tracks']:
         for j in range(1, n):
             f = j / n; W.append((W[-1][0] + (v[0] - W[-1][0]) * (1 / (n - j + 1)), W[-1][1] + (v[1] - W[-1][1]) * (1 / (n - j + 1)), v[2]))
         W.append(v)
-    tracks.append(dict(name=t['name'], kind=t['kind'], V=W))
+    tracks.append(dict(name=t['name'], kind=t['kind'], V=W, profile=t.get('profile')))
 names = [t['name'] for t in tracks]
 assert S['main'] in names, S['main']
 
@@ -295,6 +308,11 @@ _pf = {f['name']: (f['x'], f['z']) for f in plan['features']}
 PLAN_SPANS = [(*_pf[s0], *_pf[s1]) for s0, s1 in S['bridges']]
 dM, qM, EM = ground_line(main['V'], spans=PLAN_SPANS)
 k0 = main['K'][0]; an = nodes[k0]['anchor']
+if main.get('profile'):                                      # the plan's own heights: [[metres along the main, node y], ...]
+    _ps, _py = np.array(main['profile'], dtype=float).T
+    EM = np.interp(qM, _ps, _py); an = None
+    if nodes[k0]['anchor'] and abs(EM[0] - nodes[k0]['anchor'][0][1]) > 0.01:
+        sys.exit(f"profile starts at {EM[0]:.3f} m, the anchor is at {nodes[k0]['anchor'][0][1]:.3f} m")
 if an:                                                       # ease from the anchor's height and grade
     y0 = an[0][1]; gr0 = -math.tan(math.radians(an[1][0])) if an[1] else 0.0
     yaw_anchor = an[1][1] if an[1] else None

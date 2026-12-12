@@ -1,6 +1,6 @@
 # Wellington: the interchange terminal
 
-Status: **ready to lay** (2026-12-10), except the smelter: `tools/yard_to_map.py --site we`; see [Into the map](#into-the-map-2026-12-10). Wellington is MP 0, where the 3 ft line meets the Rio Grande's standard gauge.
+Status: **ready to lay** (2026-12-10); the smelter is laid on its own site (2026-12-12, [below](#the-smelter-on-the-bluff-2026-12-12)): `tools/yard_to_map.py --site we`; see [Into the map](#into-the-map-2026-12-10). Wellington is MP 0, where the 3 ft line meets the Rio Grande's standard gauge.
 
 | File | What it is |
 |---|---|
@@ -87,7 +87,10 @@ From west to east:
 
 **The Rio Grande is kept clear for live trains later** (author, 2026-12-09: automatic RG operations someday, or at least the occasional through train). Its main runs through the whole scene on the real alignment. Everything of ours is north of it, and all standard-gauge tracks come off it or its siding with real turnouts. No 3 ft track crosses a standard-gauge one anywhere.
 
-### The smelter, in the draw
+### The smelter, in the draw (superseded 2026-12-12)
+
+Superseded by [the smelter on the bluff](#the-smelter-on-the-bluff-2026-12-12): n3t no longer passes the head of the draw. The draw tracks are still in `plan.py` (kind `ore`, skipped by `yard_to_map.py --site we`).
+
 
 - **Ore arrives from above** (author, 2026-12-09). A plain spur (no loop) leaves the main up on the fan at **Smelter Jct** (opth5 km 2.8, rail 1,684 m), where the located line's tangent toward Soldier Creek passes the head of the draw. It runs due south down the draw, falling about 2% with the fan (1.3 km to the trestle; it could ease to ~1.4% by running out onto the trestle high), onto the **ore trestle and bins**: 300 m, one ore train, ending at a bumper.
 - **Working it:** a loaded train comes down the main and runs onto the spur and the trestle, engine first. The engine runs around on the **run-around track** just above the trestle (320 m). It pulls the empties back up the spur and goes north on the main. Ore trains never come into Wellington itself: the heaviest traffic on the road stays off the strip.
@@ -112,6 +115,29 @@ The main line (the terrain session's `N-ml-*`) now stops at km 0.326 on n3t's va
 Changes from the first sketch: real No. 6 ladders for the yard (one lead each end, a switch about every 27 m; the sketch's tracks crossed each other), and docks 60 m apart so each stub's turnout clears the next. That needed about 400 m more strip, so **Ewing's works moved east to s 2220-2330**. The Rio Grande follows the exact tangent through the strip (s 350-2650), since all its turnouts come off it. Outside that it follows OSM.
 
 `tools/yard_to_map.py --site we` lays `plan.json` into `Data/Map.json` as yard track (`N-yd-we-*` / `S-yd-we-*`) and writes one `lore/terrain-survey/rail-yd-we-NN.npy` per track for `tools/roadbed.py` to carve. Without `--write` it only checks. It checks each switch (in the game, any node with three segments: its two diverging segments' rails have to cross within them, or there is no frog), tracks fouling each other without a switch, the steepest grades and the sharpest game curves. Heights follow the game ground (pre-carve copy), smoothed, plus the 0.6 m roadbed lift `mainline_to_map.py` uses. Tracks beside the main take the main's height, so the yard is level crosswise. Yard, passing, engine and spur tracks get full ballast; standard-gauge tracks are marked `standard`.
+
+## The smelter on the bluff (2026-12-12)
+
+![plan](smelter/plan-overview.jpg)
+
+**Site.** Three sites were compared on the in-game ground ([`smelter_sites.py`](smelter_sites.py), [`smelter-sites.jpg`](smelter-sites.jpg), close-ups `smelter-site-a/b/c.jpg`): A, the bench toe beside the main in the west valley; B, the draw (the old site); C, the nose of the west bench above the Rio Grande at the west end of town. **C** (author, 2026-12-12). Real smelters sat on the parent road, near water and facing down a slope: here the bench falls ~10 m in 40 m to the flat by the Rio Grande, 250 m from the Price River. Its Rio Grande side costs almost nothing, and the westerly smoke drifts over the bench, away from town. No standard-gauge track may cross a 3 ft one, so the plant had to be west of the 3 ft main or past its east end: C is west of it.
+
+**Track** ([`smelter/plan.py`](smelter/plan.py) → `plan.json` → `tools/yard_to_map.py --site sm`; ids `N-yd-sm-*`, `S-yd-sm-*`; carved with `roadbed.py --only 'rail-yd-sm-*'`: cut 18k m³, fill 5k m³):
+- **Smelter Jct** is the main line's node `N-ml-1f42-001976` (km 1.976). The spur leaves it southbound with an S-curve west, so a loaded train from Soldier Creek runs straight in. The frog is checked against the main's own segment (rails 0.3 cm apart in height).
+- **Level, not climbing** (author, 2026-12-12). A junction at km 0.97 would have climbed 7 m through the gap, leaving a choice between shoving loads uphill or a run-around in a deep cut. From km 1.976 (1670.9 m) the spur runs almost level to the trestle (1668.5 m): the main's grade for 100 m, then an even 0.08% fall. It runs 2.0 km along the foot of the west bench, ~90 m west of the main, then turns west through the saddle between the bench lobe and the knob (cut 5 m at most), across the terrace and round onto the bluff edge.
+- **Run-around** on the bench-toe straight, on the main's side: 344 m switch to switch, within ±2 m of the ground.
+- **Ore trestle**: along the bluff edge to a bumper, partly on the R 120 curve onto it. The bins span is ~180 m (about 13 hoppers). The bins stand below it on the bluff face, and the plant on the flat below. Scenery placeholders: `features` in `smelter/plan.json`.
+- **Working it**: a loaded train runs in engine first, runs around on the bench toe and shoves the cars onto the trestle, all on the level. The empties come out engine first, facing north onto the main.
+- `yard_to_map.py` gained a per-track **profile** (`[[metres, node height], ...]`) for this: it replaces the smoothed ground on a site's main.
+
+**Industry** ([`smelter/industries.json`](smelter/industries.json) → `industry_to_map.py --site sm`): `uw-wellington-smelter`, **Mount Royal Smelter**, in the Wellington area. An `IndustryUnloader` for `rr/copper-ore` (any `HM*` hopper) on the trestle, with no contract, sized for Dyer's T5 output (4,600,000 lb/day). **Ore is captive traffic** (author, 2026-12-12), as the base game's logs and sawmills: the smelter orders nothing and sends no empties away. Each hopper's auto destinations take it here loaded and back to Dyer empty, and the smelter pays both legs by distance. It needs neither the interchange nor the home fleet.
+
+**Smelter Road**: a dirt street about 350 m long from the west end of West 100 North to the plant's east end, on the flat (1654–1656 m) between the bench toe and the Rio Grande. It crosses no track. It lives in `town/town.py` (street `smelter`, object `we-town-st-smelter`).
+
+**Not done:**
+- The **Rio Grande siding** below the plant (coke in, copper out). It needs turnouts in the Rio Grande main, whose ids belong to `--site we`, and a re-run of `we` renumbers every Wellington id that stations, service and the interchange point at. Add it to `plan.py` the next time `we` is laid.
+- Scenery: the plant (RTM's Copper Concentrate Mill), bins, stacks, slag dump.
+- Not yet seen in game.
 
 ## The town (2026-12-11)
 
@@ -157,6 +183,6 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 1. [x] **Site** (2026-12-09): [`site.jpg`](site.jpg), [`osm-site.json`](osm-site.json). Re-rendered on the full tile fetch.
 2. [x] **Plan as code** (2026-12-09): `plan.py` → `plan.json`, `render.py`. [ ] `linediagram.py` (terminal schematic, as Myton's).
 3. [ ] **Connect the main line:** the optimizer's Wellington terminus from `plan.json`; `mainline_to_map.py`, `roadbed.py`.
-4. [ ] **Into `Data/Map.json`** (perhaps with Myton): the Home Fleet interchange, the transfer docks as loaders/unloaders, the smelter as the copper-ore sink, the equipment delivery spot at Ewing.
+4. [ ] **Into `Data/Map.json`** (perhaps with Myton): the Home Fleet interchange, the transfer docks as loaders/unloaders, ~~the smelter as the copper-ore sink~~ (done 2026-12-12, captive), the equipment delivery spot at Ewing.
 5. [x] **Town** (2026-12-11): streets, depot and platforms, the civilian town ([above](#the-town-2026-12-11)). [ ] See it in game.
 6. [ ] **Docs:** the system line diagram, and rates for the Wellington docks in [`progression.md`](../progression.md) (an open item there).

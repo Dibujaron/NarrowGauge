@@ -6,7 +6,7 @@ game's form, [start, end] locations "segment|a|metres from the segment's a end",
 (S-yd-<site>-*), each point on the segment nearest to it.
 
 industries.json:
-  {"site": "dy", "area": "uw-tp-dyer", ["prefix": "S-sd-vernal-house-"],
+  {"site": "dy", "area": "uw-tp-dyer", ["prefix": "S-sd-vernal-house-"], ["areaDef": {"name", "at", "radius", "tagColor"}],
    "industries": {"<id>": {"name": ..., "at": "<plan feature name>" or [x, z], "usesContract": true,
                            "spans": {"<span>": ["<plan track name>", from_m, to_m]},
                            "components": {<the game's own component JSON, as in the base map's Map.json>}}}}
@@ -23,7 +23,7 @@ import argparse, json, math, os, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal'}
+SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal', 'sm': 'lore/wellington/smelter', 'nm': 'lore/ninemile'}
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITE_DIRS))
 ap.add_argument('--write', action='store_true')
@@ -104,7 +104,13 @@ for iid, ind in spec['industries'].items():
 if problems:
     print(f'{len(problems)} problems'); [print('  ' + p) for p in problems]; sys.exit(1)
 areas = M.setdefault('ops', {}).setdefault('areas', {})
-if spec['area'] not in areas: sys.exit(f'area {spec["area"]} not in Map.json (tools/places_to_map.py makes the town areas)')
+if spec['area'] not in areas and spec.get('areaDef'):    # a lineside industry's own area (places_to_map keeps non-town areas)
+    ad = spec['areaDef']; x, z = feats[ad['at']] if isinstance(ad['at'], str) else ad['at']
+    near = min(N.values(), key=lambda n: math.hypot(n['position'][0] - x, n['position'][2] - z))
+    areas[spec['area']] = {'name': ad['name'], 'radius': ad.get('radius', 150.0), 'tagColor': ad.get('tagColor', 'ffd27fff'),
+                           'position': [round(x, 3), round(near['position'][1], 3), round(z, 3)], 'industries': {}, 'order': ad.get('order', 199)}
+    print(f'new area {spec["area"]} ({ad["name"]})')
+if spec['area'] not in areas: sys.exit(f'area {spec["area"]} not in Map.json (tools/places_to_map.py makes the town areas; or give "areaDef")')
 print(f'{len(out)} industries for {spec["area"]}: {", ".join(out)}')
 if not a.write: sys.exit(0)
 areas[spec['area']].setdefault('industries', {}).update(out)

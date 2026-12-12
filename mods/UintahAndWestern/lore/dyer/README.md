@@ -19,10 +19,10 @@ The top of the Vernal Subdivision: Mount Royal Copper's mine and concentrator, a
 `industries.json` → `tools/industry_to_map.py --site dy` (spans given by plan track and metres along it; the tool finds the segments). In the `uw-tp-dyer` area.
 
 `uw-dyer-mine`, **Mount Royal Copper Co.**, under contract (rates from progression.md: 4,600,000 lb/day of `rr/copper-ore` at T5, 91,000 of `rr/mining-supplies` in):
-- **Ore bins** (`TeleportLoadingIndustry`, ore hoppers `HMA`): empties go on the **bins** span at the far end of the ore track. Each loaded car moves to the **loads** span, between the bins and the switch, on the same track, as at the base game's Alarka mines. The game moves it along a route search, so the two spans must join without a reversal. Working it: pull the loads, then shove the empties up to the bins. Loads span ~90 m (about 6 cars), bins ~88 m.
+- **Ore bins** (`IndustryLoader`, any ore hopper `HM*`), the whole ore track from 35 m to the stub end (~183 m, about 13 hoppers). **Captive** (author, 2026-12-12), as the base game's logs: hoppers load where they stand and are left without a waybill (`orderAwayLoaded` and `orderEmpties` off). The interchange never sees ore. Each hopper's **auto destinations** route it: loaded to the Mount Royal smelter at Wellington, empty back to these bins. The smelter pays for both legs by distance. Until 2026-12-12 this was a `TeleportLoadingIndustry` as at the base game's Alarka mines, which waybills every load to an interchange.
 - **Supply house** (`IndustryUnloader`, boxcars `XM`) on the supplies track.
 - A new game starts the mine on a **tier 1 contract** (`src/Progression.cs`, StartContracts): about 4 cars a day.
-- Until the Wellington smelter exists (punchlist item 5), loaded ore is waybilled to the placeholder Wellington interchange, and the empties and supplies come from it.
+- Ore goes to the smelter at Wellington ([`../wellington/README.md`](../wellington/README.md#the-smelter-on-the-bluff-2026-12-12)); mining supplies still come through the interchange.
 
 ## Open
 
