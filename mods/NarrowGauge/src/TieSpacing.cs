@@ -11,12 +11,14 @@ namespace NarrowGauge
     /// <summary>
     /// Distance between tie centres on plain track. The game lays every plain segment at 0.55 m
     /// (<c>TrackObjectBuilder.TieSpacingFor</c>; 0.33 m on bridges). Real narrow gauge was tied about as closely
-    /// (its ties were smaller, which GaugeScope.TieWidthScale draws), but a light or scrappy line can ask for
-    /// more space: for all its narrow-gauge track, and per segment. Switches and diamonds take the closest spacing of the track they join, for their
-    /// timbers and leg ties alike. Bridges keep the game's 0.33 m (open-deck bridges were close-tied anyway).
+    /// (its ties were smaller, which GaugeScope.TieWidthScale draws); the lighter the gauge, the lighter the line,
+    /// so narrow-gauge track defaults to a spacing by gauge (<see cref="ByGauge"/>). A map can set one spacing for
+    /// all its narrow-gauge track instead, and any segment its own. Switches and diamonds take the closest spacing
+    /// of the track they join, for their timbers and leg ties alike. Bridges keep the game's 0.33 m (open-deck
+    /// bridges were close-tied anyway).
     ///
     /// Map.json, in the narrowGauge section, metres centre to centre:
-    ///   "tieSpacing": 0.7,                              narrow-gauge track without an override
+    ///   "tieSpacing": 0.7,                              narrow-gauge track without an override (default: by gauge)
     ///   "tieSpacingSegments": { "S1a2b3c": 0.85 }       per segment, any gauge
     /// Standard-gauge track without an override keeps the game's 0.55 m.
     /// </summary>
@@ -34,7 +36,8 @@ namespace NarrowGauge
         internal static readonly float[] Presets = { Game, 0.6f, 0.65f, 0.75f, 0.9f };
 
         private static readonly object Lock = new object();
-        private static float _default = Game;
+        /// <summary>The map's narrow-gauge spacing, or null for <see cref="ByGauge"/>.</summary>
+        private static float? _default;
         private static readonly Dictionary<string, float> Overrides = new Dictionary<string, float>(StringComparer.Ordinal);
 
         internal static bool Same(float a, float b) => Mathf.Abs(a - b) < 0.001f;
@@ -44,7 +47,25 @@ namespace NarrowGauge
         internal static string Label(float metres) =>
             metres.ToString("0.0#", CultureInfo.InvariantCulture) + " m" + (Same(metres, Game) ? " (game)" : "");
 
-        internal static float MapDefault
+        internal const string ByGaugeLabel = "By gauge";
+
+        internal static string Label(float? metres) => metres == null ? ByGaugeLabel : Label(metres.Value);
+
+        /// <summary>
+        /// The default for narrow gauge: Cape and wider 0.55 m (the game's), 3 ft 0.6 m, 2 ft and narrower 0.65 m,
+        /// linear in between. These are also the Base Map's three maps.
+        /// </summary>
+        internal static float ByGauge(float inside)
+        {
+            const float cape = 1.067f, threeFoot = 0.914f, twoFoot = 0.610f;
+            if (inside >= cape) return Game;
+            if (inside >= threeFoot) return Mathf.Lerp(0.6f, Game, (inside - threeFoot) / (cape - threeFoot));
+            if (inside >= twoFoot) return Mathf.Lerp(0.65f, 0.6f, (inside - twoFoot) / (threeFoot - twoFoot));
+            return 0.65f;
+        }
+
+        /// <summary>The map's narrow-gauge spacing, or null when it goes by gauge.</summary>
+        internal static float? MapDefault
         {
             get { lock (Lock) return _default; }
         }
@@ -56,14 +77,18 @@ namespace NarrowGauge
             lock (Lock)
             {
                 if (Overrides.TryGetValue(segment.id, out float s)) return s;
-                if (Same(_default, Game)) return Game;
             }
             return DefaultFor(segment);
         }
 
         /// <summary>What a segment would get with no override.</summary>
-        internal static float DefaultFor(TrackSegment segment) =>
-            segment == null || Gauges.IsStandard(GaugeMap.InsideOf(segment)) ? Game : MapDefault;
+        internal static float DefaultFor(TrackSegment segment)
+        {
+            if (segment == null) return Game;
+            float inside = GaugeMap.InsideOf(segment);
+            if (Gauges.IsStandard(inside)) return Game;
+            return MapDefault ?? ByGauge(inside);
+        }
 
         internal static bool HasOverride(string segmentId)
         {
@@ -85,9 +110,10 @@ namespace NarrowGauge
             }
         }
 
-        internal static void SetDefault(float metres)
+        /// <summary>Sets the map's narrow-gauge spacing; null goes by gauge.</summary>
+        internal static void SetDefault(float? metres)
         {
-            lock (Lock) _default = Clamp(metres);
+            lock (Lock) _default = metres == null ? (float?)null : Clamp(metres.Value);
         }
 
         /// <summary>
@@ -157,7 +183,7 @@ namespace NarrowGauge
         {
             lock (Lock)
             {
-                _default = Game;
+                _default = null;
                 Overrides.Clear();
                 JToken def = section?[Key];
                 if (def != null && def.Type != JTokenType.Null)
@@ -174,7 +200,7 @@ namespace NarrowGauge
                         else bad++;
                     }
                 }
-                if (!Same(_default, Game) || Overrides.Count > 0 || bad > 0)
+                if (_default != null || Overrides.Count > 0 || bad > 0)
                     Loader.Log($"Tie spacing: narrow gauge {Label(_default)}, {Overrides.Count} segment override(s)" +
                                (bad > 0 ? $", {bad} unreadable" : ""));
             }
@@ -182,7 +208,7 @@ namespace NarrowGauge
 
         internal static JToken DefaultToJson()
         {
-            lock (Lock) return Same(_default, Game) ? null : new JValue(Math.Round(_default, 3));
+            lock (Lock) return _default == null ? null : new JValue(Math.Round(_default.Value, 3));
         }
 
         internal static JObject SegmentsToJson(Graph graph)

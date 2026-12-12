@@ -439468,7 +439468,8 @@
       "S-yd-we-56c0-0410": "full",
       "S-yd-we-3b9d-0411": "full",
       "S-yd-we-8ed2-0412": "full"
-    }
+    },
+    "tieSpacing": 0.55
   },
   "ops": {
     "areas": {

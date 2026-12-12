@@ -139,9 +139,9 @@ namespace NarrowGauge.Patches
             GaugeEdits.Touch(editor.Graph, segment);
         }
 
-        internal static void SetDefault(GraphEditor editor, float metres)
+        internal static void SetDefault(GraphEditor editor, float? metres)
         {
-            float old = TieSpacing.MapDefault;
+            float? old = TieSpacing.MapDefault;
             editor.UndoManager.RegisterUndo(() => SetDefault(editor, old), "Change Map Tie Spacing");
             TieSpacing.SetDefault(metres);
             Graph graph = editor.Graph;
@@ -157,8 +157,9 @@ namespace NarrowGauge.Patches
             "narrow-gauge tie spacing unless set otherwise.";
 
         private const string MapTooltip =
-            "Tie spacing for narrow-gauge track not set otherwise. Standard-gauge track keeps the game's 0.55 m. " +
-            "Other spacings can be typed into Map.json (narrowGauge.tieSpacing), in metres.";
+            "Tie spacing for narrow-gauge track not set otherwise. By gauge: Cape and wider 0.55 m, 3 ft 0.6 m, " +
+            "2 ft 0.65 m. Standard-gauge track keeps the game's 0.55 m. Other spacings can be typed into Map.json " +
+            "(narrowGauge.tieSpacing), in metres.";
 
         private static List<float> Choices(float? current)
         {
@@ -196,13 +197,16 @@ namespace NarrowGauge.Patches
 
         internal static void AddMapField(UIPanelBuilder builder, MapEditorInspectorContext context)
         {
-            float current = TieSpacing.MapDefault;
+            float? current = TieSpacing.MapDefault;
+            var choices = new List<float?> { null };
+            choices.AddRange(Choices(current).Select(s => (float?)s));
             InspectorField.AddChoiceField(builder, "Narrow Gauge Tie Spacing", MapTooltip, false, strip =>
             {
-                foreach (float s in Choices(current))
+                foreach (float? s in choices)
                 {
-                    float choice = s;
-                    InspectorField.AddChoiceSegment(strip, TieSpacing.Label(choice), TieSpacing.Same(current, choice), () =>
+                    float? choice = s;
+                    bool selected = current == null ? choice == null : choice != null && TieSpacing.Same(current.Value, choice.Value);
+                    InspectorField.AddChoiceSegment(strip, TieSpacing.Label(choice), selected, () =>
                     {
                         GraphEditor editor = context.MapEditor.GraphEditor;
                         context.MapEditor.PerformUndoable($"Set Narrow Gauge Tie Spacing: {TieSpacing.Label(choice)}",
