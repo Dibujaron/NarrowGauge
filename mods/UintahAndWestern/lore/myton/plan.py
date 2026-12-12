@@ -86,19 +86,19 @@ def beside(path, s, off):
 _s = AD.length() - 53
 IS = T(Path(*point_on(AD, _s)[:2], point_on(AD, _s)[2], 'Industry spur and yard lead (flour mill, stockyard)', 'spur'))
 IS.to_bearing(B_MAIN - 90, 110).straight(260)
-features.append(('Flour mill and elevator', *beside(IS, IS.length() - 200, -20), 45, 22))
+features.append(('Flour mill and elevator', *beside(IS, IS.length() - 150, -20), 45, 22))   # west of 100 West's line (town, 2026-12-11)
 features.append(('Stockyard', *beside(IS, IS.length() - 40, -24), 70, 30))
 u = (math.sin(math.radians(B_MAIN)), math.cos(math.radians(B_MAIN)))
 s_edge = M.pts[0][0] * 0 + max((p[0] - M.pts[0][0]) * u[0] + (p[1] - M.pts[0][1]) * u[1] for p in IS.pts[-60:]) + 25  # town starts north of the spur
 s_top = sO + 160
 features.append(('Town of Myton', *beside(M, (s_edge + s_top) / 2, -190), s_top - s_edge, 320))
 T(ladder_track(M, sO - 200, sO - 20, -5, name='Station track (passenger train)', kind='pass'))
-x, z, b = beside(M, sO - 110, -14); features.append(('Depot', x, z, b, 30, 9))
+x, z, b = beside(M, sO - 62, -14.5); features.append(('Depot', x, z, b, 32, 11))   # the town's reserved HQ depot site (town/town.py)
 # east side, south to north: stock pens (edge of town, downwind), flour mill, house track, lumber and coal
 T(ladder_track(M, sO - 165, sO + 110, 8, name='House track (freight house, team track, lumber and coal; double-ended)', kind='spur'))
-features.append(('Lumber and coal', *beside(M, sO + 45, 26), 60, 20))
-x, z, b = beside(M, sO - 170, 20); features.append(('Freight house', x, z, b, 45, 12))
-x, z, b = beside(M, sO - 90, 18); features.append(('Team track', x, z, b, 60, 6))
+features.append(('Lumber and coal', *beside(M, sO + 84, 22), 60, 20))   # north of Main Street (town, 2026-12-11)
+x, z, b = beside(M, sO - 122, 17.5); features.append(('Freight house', x, z, b, 45, 12))   # on the house track (it starts at sO - 168)
+x, z, b = beside(M, sO - 60, 16); features.append(('Team track', x, z, b, 55, 6))
 
 # ---- A-D track, River Jct wye ------------------------------------------------------------------
 # The passing / arrival-departure track is double-ended, from just south of River Jct to the north end of the yard, 4.5 m
