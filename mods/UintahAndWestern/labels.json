@@ -1,0 +1,279 @@
+{
+ "_doc": "Written by tools/map_labels.py; read by src/MapLabels.cs once per game load. Edit the styles there.",
+ "lift": 30,
+ "styles": {
+  "town": {
+   "size": 14,
+   "color": "#FFFFFF"
+  },
+  "feature": {
+   "size": 11,
+   "color": "#E8D9B0"
+  },
+  "siding": {
+   "size": 7,
+   "color": "#C8C8C8"
+  }
+ },
+ "labels": [
+  {
+   "text": "Wellington",
+   "style": "town",
+   "x": -57195.9,
+   "y": 1654.2,
+   "z": -72142.0
+  },
+  {
+   "text": "Myton",
+   "style": "town",
+   "x": -720.9,
+   "y": 1564.6,
+   "z": -1942.9
+  },
+  {
+   "text": "Soldier Summit",
+   "style": "feature",
+   "x": -42139.9,
+   "y": 2269.6,
+   "z": -50317.7
+  },
+  {
+   "text": "Minnie Maud",
+   "style": "town",
+   "x": -37986.0,
+   "y": 2107.2,
+   "z": -46540.2
+  },
+  {
+   "text": "Harper",
+   "style": "town",
+   "x": -24343.3,
+   "y": 1861.5,
+   "z": -43656.8
+  },
+  {
+   "text": "Dutch",
+   "style": "town",
+   "x": -18040.1,
+   "y": 1780.1,
+   "z": -42750.1
+  },
+  {
+   "text": "Gate Canyon Summit",
+   "style": "feature",
+   "x": -13561.5,
+   "y": 2189.9,
+   "z": -35066.1
+  },
+  {
+   "text": "Gilsonite",
+   "style": "town",
+   "x": -7567.8,
+   "y": 1856.1,
+   "z": -18985.5
+  },
+  {
+   "text": "Theodore",
+   "style": "town",
+   "x": -28951.4,
+   "y": 1682.3,
+   "z": -3448.8
+  },
+  {
+   "text": "Tabiona",
+   "style": "town",
+   "x": -55025.8,
+   "y": 1989.9,
+   "z": 17774.1
+  },
+  {
+   "text": "Hanna",
+   "style": "town",
+   "x": -59696.3,
+   "y": 2062.6,
+   "z": 23301.7
+  },
+  {
+   "text": "Roosevelt",
+   "style": "town",
+   "x": 6228.1,
+   "y": 1554.6,
+   "z": 11660.8
+  },
+  {
+   "text": "Fort Duchesne",
+   "style": "town",
+   "x": 17575.1,
+   "y": 1522.6,
+   "z": 10439.0
+  },
+  {
+   "text": "Vernal",
+   "style": "town",
+   "x": 45241.0,
+   "y": 1625.8,
+   "z": 29013.0
+  },
+  {
+   "text": "Dyer",
+   "style": "town",
+   "x": 41971.2,
+   "y": 2981.5,
+   "z": 60115.4
+  },
+  {
+   "text": "Upalco",
+   "style": "town",
+   "x": -13329.2,
+   "y": 1756.7,
+   "z": 9106.4
+  },
+  {
+   "text": "Altamont",
+   "style": "town",
+   "x": -19073.4,
+   "y": 1946.3,
+   "z": 18328.7
+  },
+  {
+   "text": "Mountain Home",
+   "style": "town",
+   "x": -27728.0,
+   "y": 2135.5,
+   "z": 22747.0
+  },
+  {
+   "text": "Moon Lake",
+   "style": "town",
+   "x": -36533.5,
+   "y": 2476.4,
+   "z": 40762.9
+  },
+  {
+   "text": "Bitter Creek",
+   "style": "siding",
+   "x": -47916.4,
+   "y": 1917.1,
+   "z": -57583.0
+  },
+  {
+   "text": "Upper Soldier Creek",
+   "style": "siding",
+   "x": -46959.8,
+   "y": 2054.4,
+   "z": -56013.9
+  },
+  {
+   "text": "Sheep Canyon",
+   "style": "siding",
+   "x": -28105.1,
+   "y": 1912.6,
+   "z": -44852.4
+  },
+  {
+   "text": "Fivemile Canyon",
+   "style": "siding",
+   "x": -11081.8,
+   "y": 2078.5,
+   "z": -30178.3
+  },
+  {
+   "text": "Myton Bench",
+   "style": "siding",
+   "x": -7547.3,
+   "y": 1687.5,
+   "z": -10042.2
+  },
+  {
+   "text": "Asphalt",
+   "style": "siding",
+   "x": 32177.9,
+   "y": 1580.3,
+   "z": 10623.5
+  },
+  {
+   "text": "Ashley",
+   "style": "siding",
+   "x": 39987.4,
+   "y": 1623.3,
+   "z": 18724.4
+  },
+  {
+   "text": "Dry Fork",
+   "style": "siding",
+   "x": 45910.5,
+   "y": 1722.5,
+   "z": 39691.6
+  },
+  {
+   "text": "Gompers Canyon",
+   "style": "siding",
+   "x": 44481.9,
+   "y": 2095.1,
+   "z": 46659.0
+  },
+  {
+   "text": "Taylor Mountain",
+   "style": "siding",
+   "x": 40885.6,
+   "y": 2563.4,
+   "z": 48350.5
+  },
+  {
+   "text": "Grasshopper Flat",
+   "style": "siding",
+   "x": 39582.5,
+   "y": 2661.3,
+   "z": 55413.0
+  },
+  {
+   "text": "Soldier Creek",
+   "style": "feature",
+   "x": -46737.8,
+   "y": 1988.8,
+   "z": -58387.4
+  },
+  {
+   "text": "Nine Mile Canyon",
+   "style": "feature",
+   "x": -30207.1,
+   "y": 1962.5,
+   "z": -46701.0
+  },
+  {
+   "text": "Gate Canyon",
+   "style": "feature",
+   "x": -16653.2,
+   "y": 1994.2,
+   "z": -38156.3
+  },
+  {
+   "text": "Asphalt Ridge",
+   "style": "feature",
+   "x": 37831.9,
+   "y": 1502.9,
+   "z": 12343.4
+  },
+  {
+   "text": "Uinta Front",
+   "style": "feature",
+   "x": 44247.3,
+   "y": 2130.3,
+   "z": 47271.3
+  },
+  {
+   "text": "Duchesne River",
+   "style": "feature",
+   "x": -12133.0,
+   "y": 1622.7,
+   "z": -1984.1
+  },
+  {
+   "text": "Lake Fork",
+   "style": "feature",
+   "x": -12698.4,
+   "y": 1745.7,
+   "z": 9725.1
+  }
+ ]
+}

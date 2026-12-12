@@ -36,6 +36,9 @@
     <Reference Include="Core"><HintPath>$(RrManagedDir)\Core.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>$(RrManagedDir)\Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine.TerrainModule"><HintPath>$(RrManagedDir)\UnityEngine.TerrainModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(RrManagedDir)\UnityEngine.UIModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(RrManagedDir)\UnityEngine.UI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(RrManagedDir)\Unity.TextMeshPro.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>
 
   <Target Name="AssembleMod" AfterTargets="Build">
