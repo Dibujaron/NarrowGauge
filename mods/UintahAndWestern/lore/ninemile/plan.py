@@ -38,9 +38,11 @@ def beside(path, s, off):
     return x + off * math.cos(r), z - off * math.sin(r), b
 
 LEAD_TURN = -6.0                # the lead swings this much further left once clear of the turnout: away from the main
-S_RA = (80.0, 225.0)             # runaround, metres along the lead (right of it: between the lead and the main)
-S_LAD = 250.0                    # ladder, metres along the lead
-S_BEND = 355.0                   # beyond the ladder all tracks bend at this line across the lead (m along it)
+S_RA = (75.0, 200.0)             # runaround, metres along the lead (right of it: between the lead and the main)
+S_LAD = 215.0                    # ladder, metres along the lead
+S_BEND = 320.0                   # beyond the ladder all tracks bend at this line across the lead (m along it)
+# (2026-12-13, author: the tracks ran into the wall at the canyon's north spur and the bench cut into it. The ladder and
+# bend line moved 35 m back toward the main, so the tracks keep their lengths and end at ~390 m, short of the wall.)
 REACH = 70.0                    # and run on this far past it (m, along the lead's direction)
 FAN = [0.0, -6.0, -12.0, -18.0]  # extra bend left beyond the bend line: the lead, then the tracks outward
 
@@ -77,19 +79,31 @@ features.append(('Switch on the main (N-ml)', *SW, B_ML, 0, 0))
 # itself a hole beside them, 8 m deeper, dug into the apron west of the fan (faces up to ~20 m), and a ramp road from
 # its floor up the pit's east wall to the bench at the tipple, where the wagons come up to the loading tracks. The main's side stays open: the
 # ground there is already at bench height.
-PIT_FROM = 215.0                 # the bench starts this far along the lead (m): beyond the runaround
+PIT_FROM = 190.0                 # the bench starts this far along the lead (m): near the runaround's end
 BENCH = _n['position'][1] - 0.6 + 0.8               # switch rail + 0.8 m
 HOLE = BENCH - 8.0
 def _part(p_, s_from):
     A = p_.array(); d = np.r_[0, np.cumsum(np.hypot(*np.diff(A, axis=0).T))]; return A[d >= s_from]
 def _xz(L_): return [[round(float(a_), 2), round(float(c_), 2)] for a_, c_ in L_]
 bench_lines = [_part(lead, PIT_FROM)] + [p_.array() for p_ in tracks if p_.kind == 'spur']
-hole_line = [beside(lead, 295, -92)[:2], beside(lead, 360, -95)[:2]]      # the canyon mouth's apron, 8-16 m over the bench
-ramp_pts = [(*beside(lead, 380, -50)[:2], BENCH), (*beside(lead, 290, -57)[:2], HOLE)]   # down the pit's east wall from the tipple end, ~90 m, 8.9%
-pit = {'face': 1.5, 'top': 20.0, 'parts': [
-    {'kind': 'floor', 'name': 'track bench', 'h': round(BENCH, 2), 'radius': 30.0, 'depth': 12.0, 'lines': [_xz(L_) for L_ in bench_lines]},
-    {'kind': 'floor', 'name': 'pit', 'h': round(HOLE, 2), 'radius': 32.0, 'depth': 24.0, 'lines': [_xz(hole_line)]},
-    {'kind': 'ramp', 'name': 'ramp road', 'width': 8.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp_pts]}]}
+# Three tiers, worked at different times (author, 2026-12-13: bigger, into the canyon behind, uneven tiers): the old hole
+# at the canyon mouth, deepest; a middle tier on the apron north-west of it; the newest, highest tier cut into the canyon
+# floor itself, where the faces stand tallest. Ramps join them; each tier's faces are benched a little differently.
+MID, UPPER = BENCH - 3.0, BENCH + 14.0
+hole_line = [beside(lead, 285, -92)[:2], beside(lead, 345, -100)[:2], beside(lead, 370, -135)[:2]]   # the canyon mouth's apron
+mid_line = [beside(lead, 380, -165)[:2], beside(lead, 420, -190)[:2], beside(lead, 450, -215)[:2]]   # apron, 19-26 m over the bench
+up_line = [beside(lead, 478, -236)[:2], beside(lead, 512, -246)[:2]]    # the canyon floor, 32-49 m (floor 12 m up)
+ramp_pts = [(*beside(lead, 360, -42)[:2], BENCH), (*beside(lead, 290, -60)[:2], HOLE)]   # down the hole's east wall from the bench's end, ~75 m, 11%
+ramp2 = [(*beside(lead, 350, -125)[:2], HOLE), (*beside(lead, 392, -160)[:2], MID)]      # hole up to the middle tier, ~55 m
+ramp3 = [(*beside(lead, 440, -205)[:2], MID), (*beside(lead, 488, -238)[:2], UPPER)]    # middle up to the upper tier, ~60 m
+pit = {'face': 1.5, 'top': 22.0, 'parts': [
+    {'kind': 'floor', 'name': 'track bench', 'h': round(BENCH, 2), 'radius': 14.0, 'depth': 12.0, 'steps': {'h': 4.0, 'w': 3.0}, 'lines': [_xz(L_) for L_ in bench_lines]},
+    {'kind': 'floor', 'name': 'old hole', 'h': round(HOLE, 2), 'radius': 30.0, 'depth': 26.0, 'lines': [_xz(hole_line)], 'steps': {'h': 6.0, 'w': 4.0}},
+    {'kind': 'floor', 'name': 'middle tier', 'h': round(MID, 2), 'radius': 26.0, 'depth': 24.0, 'lines': [_xz(mid_line)], 'steps': {'h': 4.0, 'w': 5.0}},
+    {'kind': 'floor', 'name': 'upper tier', 'h': round(UPPER, 2), 'radius': 20.0, 'depth': 22.0, 'lines': [_xz(up_line)], 'steps': {'h': 7.0, 'w': 3.5}},
+    {'kind': 'ramp', 'name': 'ramp road', 'width': 8.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp_pts]},
+    {'kind': 'ramp', 'name': 'ramp to the middle tier', 'width': 7.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp2]},
+    {'kind': 'ramp', 'name': 'ramp to the upper tier', 'width': 7.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp3]}]}
 features.append(('Ramp road (pit floor up to the bench)', *ramp_pts[0][:2], 0, 8, 85))
 
 # ---- report: ground under each track, relative to the main's rail at the switch ----------------------------------------

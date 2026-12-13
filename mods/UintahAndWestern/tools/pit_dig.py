@@ -8,7 +8,9 @@
   {"kind": "ramp", "name": ..., "width": 8, "line": [[x, z, h], ...]}
       a road whose surface follows the heights along its centre line (linear between points), `width` m wide.
 Every part gets faces rising `face` m per m from its edge, dug no higher than `top` m over it (fading out over the
-next 5 m, so the hill above is left alone). The new ground is min(ground, every part's surface): the pit only cuts.
+next 5 m, so the hill above is left alone). A part (or the whole pit) may give "steps": {"h": 5, "w": 4}: its face then rises
+in lifts of h m at the face slope with a w m ledge between them, as a pit worked in benches, and from `top` m up as a
+3:1 highwall until it meets the hill (no fade there: the benches would never reach a hill steeper than they are). The new ground is min(ground, every part's surface): the pit only cuts.
 Floors are decided on the pristine (as fetched) tiles, which never change. Each tile is dug from a snapshot of
 itself as it was before any dig (<tiles>/_pit-base/, made on the first write), so a second run, or a changed pit, starts
 from the undug ground. After tools/build_terrain.py makes a fresh pre-carve set (no _pit-base in it), run this again.
@@ -57,7 +59,7 @@ for q in pit['parts']:
 allp = np.vstack([p[:, :2] for _, p in parts])
 meta_p = os.path.join(a.tiles, 'Terrain.json'); meta = json.load(open(meta_p))
 size, res = meta['tileDimension'], meta['heightmapResolution']; n = res - 1; c = size / n
-reach = max(q.get('radius', q.get('width', 0) / 2) for q, _ in parts) + (TOP + 5) / S + 5
+reach = max(q.get('radius', q.get('width', 0) / 2) for q, _ in parts) + 2 * (max([TOP] + [q.get('top', 0) for q, _ in parts]) + 5) / S + 5
 x0, z0 = allp.min(0) - reach; x1, z1 = allp.max(0) + reach
 entry = {(t['x'], t['y']): t for t in meta['tiles']}
 keys = [(tx, ty) for tx in range(int(math.floor(x0 / size)), int(math.floor(x1 / size)) + 1)
@@ -89,7 +91,16 @@ for q, pts in parts:
         d, j = tree.query(XZ, distance_upper_bound=reach); d = d.reshape(MH.shape); j = j.reshape(MH.shape)
         ok = np.isfinite(d); h = np.full(MH.shape, np.inf); h[ok] = pts[j[ok], 2]
         dist = np.where(ok, np.maximum(0.0, d - float(q['width']) / 2), np.inf); fl = ok & (dist == 0)
-    up = S * dist; w = np.clip((TOP + 5.0 - up) / 5.0, 0.0, 1.0)
+    st = q.get('steps', pit.get('steps'))
+    if st:                                                     # benched face: lifts of h m, ledges w m wide
+        per = st['h'] / S + st['w']; k_ = np.floor(dist / per)
+        up = k_ * st['h'] + np.minimum(st['h'], S * (dist - k_ * per))
+    else: up = S * dist
+    top_ = float(q.get('top', TOP))
+    if st:                                                     # above `top`: a steep highwall (3:1) up to the hill, no cliff
+        d_top = np.interp(top_, up.ravel()[np.argsort(up.ravel())], np.sort(dist.ravel())) if np.isfinite(up).any() else 0
+        up = np.where(up > top_, top_ + 3.0 * np.maximum(0.0, dist - d_top), up); w = np.ones_like(up)
+    else: w = np.clip((top_ + 5.0 - up) / 5.0, 0.0, 1.0)
     surf = h + up
     cq = np.where(np.isfinite(surf), w * np.maximum(0.0, MH - surf), 0.0)
     fl &= MH >= h - 0.5                                           # a ramp or floor over lower ground is not dug, so not on it

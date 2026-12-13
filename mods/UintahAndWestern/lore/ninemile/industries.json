@@ -9,7 +9,7 @@
       "at": "Loading tipple and screens (over tracks 2-4)",
       "usesContract": true,
       "spans": {
-        "t1": ["Pit lead (loading track 1)", 285, 420],
+        "t1": ["Pit lead (loading track 1)", 250, 385],
         "t2": ["Loading track 2", 25, 143],
         "t3": ["Loading track 3", 25, 117],
         "t4": ["Loading track 4 (company ballast)", 20, 91]
