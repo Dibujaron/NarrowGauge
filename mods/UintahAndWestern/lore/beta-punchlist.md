@@ -15,6 +15,30 @@ Related: [`progression.md`](progression.md) (rates, milestones), [`buildings.md`
 5. Release (item 20).
 6. Item 10 last, if item 9 allows it.
 
+## Check in game
+
+Things built but not yet seen in game, gathered from the items below (2026-12-13). Tick one here once it has been seen working; if it hasn't, note what went wrong in its item below.
+
+**Finishing a milestone without waiting** (decompile, `UI.Console.Commands.ProgressionCommand`): in the game console, `/progression list` shows the milestones you can start (identifier and title); `/progression advance <id>` starts one if it isn't started (with no charge) and finishes it at once (`TrackConstructionMilestone.DebugAdvance` marks every construction segment complete). Its prerequisites must be complete first. Our ids: `uw-coal-mine`; `uw-tabiona-1`, `uw-tabiona-2`, `uw-mtnhome-1`, `uw-mtnhome-2`; `uw-sd-<name>` for the sidings (the extensions too; `/progression list` shows the exact ones).
+
+- [ ] **New game setup**: starting fleet still at Myton and Wellington; the Kitbash-disabled fallback (item 9): cars left out, their price added to the balance, the console note.
+- [ ] **Hidden at the start**: branches, siding extensions, milestone sidings, the coal mine spur; each one shows and works once advanced (item 9).
+- [ ] **One milestone built by MoW the slow way**, at least once: the coal mine (short) and one branch stage (how long 25–47 km takes).
+- [ ] **Starting sidings**: the four doubling sidings' switches and carve (item 9).
+- [ ] **Milestone sidings**: a few of the 18, and their carve (item 9).
+- [ ] **Dyer** (item 11): terminal tracks, carve, an empty hopper loaded where it stands on the ore track, the contract.
+- [ ] **Smelter** (item 5): Smelter Jct switch, the Rio Grande siding's switches, spur and run-around, carve; a hopper loaded at Dyer goes by its auto destination to the smelter and back, and is paid for.
+- [ ] **Wellington interchange** (item 7): MoW ballast, rails and ties for sale on the General Transfer Dock.
+- [ ] **Myton and Vernal industries** (item 2): flour mill, lumber and coal, freight houses, Ashley Valley Farm Supply, the Vernal house track; the contracts.
+- [ ] **Nine Mile gravel pit** (item 2): the switch on the main, the spans, MoW ballast bought there, the contract.
+- [ ] **Soldier Creek coal mine** (item 4): spur hidden at the start, the milestone, the industry and buildings appearing on completion, cars loading at the tipple (tipple overhang on track 2).
+- [ ] **Engine service** (item 14): water towers and coaling towers take water and coal; one tower's side checked.
+- [ ] **Stations** (item 15): a depot with no components accepted; passengers at the ten stations.
+- [ ] **Wellington road bridges** (item 8): known wrong, bare beams.
+- [ ] **Weather** (Climate): `/weather forecast` over a day or two.
+- [ ] **Map labels** (Map): shown, the right way up, sensible size at both zoom ends, moving with the map.
+- [ ] **Old saves** (item 19): what an old save does with new track and new or renamed milestones.
+
 ## Progression and starting state
 
 - [ ] **9. Progression.** ~~Find out how milestones work under MoW~~: done 2026-12-12, see [`progression.md`](progression.md#how-the-game-does-it-checked-2026-12-07) (`TrackConstructionMilestone`: MoW equipment builds the track segment by segment). What's left is building the real starting state.
