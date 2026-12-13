@@ -1,7 +1,7 @@
 {
     "identifier": "dibujaron/narrow-gauge-base-map",
     "version": "0.5.0",
-    "name": "Narrow Gauge - Base Map",
+    "name": "Narrow Gauge - Base Maps",
     "author": "dibujaron",
     "description": "The base game map with all track narrow gauge, as four separate maps: 3 ft, metre, 3 ft 6 in (Cape) and 2 ft. Testbeds for narrow-gauge equipment and examples of how a narrow-gauge map is set up. They layer over the base map (rr/bushnell-whittier) and ship no copy of its data; the stock map is unchanged. Company mode works: the stock starting equipment is swapped for the closest installed equipment of the map's gauge, and whatever has no match is paid into the opening balance. Requires Narrow Gauge; use Narrow Gauge - Kitbashed Equipment for 3 ft locos and for 3 ft, metre and 3 ft 6 in rolling stock. The 2 ft map is a blank canvas for 2 ft equipment from other mods; nothing runs on it yet.",
     "assemblies": [

@@ -44,6 +44,11 @@ TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),
          ('Upalco', 'mtnhome-lo', -13276, 9291), ('Altamont', 'mtnhome-lo', -19052, 18333), ('Mountain Home', 'mtnhome-lo', -27728, 22747),
          ('Moon Lake', 'mtnhome-hi', -36546, 40771)]
 
+# towns placed off their line: Myton on its station grounds in front of the headquarters depot (lore/myton/town),
+# not at the main line's yard limit 2 km south; its area covers the town, yard, shops and mill
+AT = {'Myton': [-20.3, 1549.6, -55.22]}
+RADIUS = {'Myton': 550.0}
+
 def load(key):
     d = json.load(open(os.path.join(TS, LINES[key][0])))
     km, x, z, r = (np.array(d[k], float) for k in ('km', 'x', 'z', 'rail'))
@@ -60,11 +65,11 @@ def heading(key, pos):
     km, x, z, r = load(key); i = int(np.argmin(np.hypot(x - pos[0], z - pos[2]))); j = min(i + 1, len(x) - 1); i = j - 1
     return round(float(np.degrees(np.arctan2(x[j] - x[i], z[j] - z[i])) % 360), 1)
 def add(aid, name, pos, order, color, key, line, area=True):
-    if area: areas['uw-tp-' + aid] = dict(name=name, radius=a.radius, tagColor=color, position=[round(v, 3) for v in pos], industries={}, order=order)
+    if area: areas['uw-tp-' + aid] = dict(name=name, radius=RADIUS.get(name, a.radius), tagColor=color, position=[round(v, 3) for v in pos], industries={}, order=order)
     spawns[aid] = dict(position=[round(pos[0], 3), round(pos[1] + 1.0, 3), round(pos[2], 3)], rotation=[0.0, heading(line, pos), 0.0])
 
 for k, (name, line, px, pz) in enumerate(TOWNS):
-    pos = at_km(line, pz) if px is None else near(line, px, pz)[0]
+    pos = AT[name] if name in AT else at_km(line, pz) if px is None else near(line, px, pz)[0]
     add(name.lower().replace(' ', '-'), name, pos, 100 + k, 'ffd27fff', None, line)
 if a.every > 0:
     for j, (key, (_, label, rng)) in enumerate(LINES.items()):
@@ -82,6 +87,8 @@ for k, v in areas.items():                                   # industries placed
 import re
 mine = re.compile(r'^(%s)$|^(%s)-\d+$' % ('|'.join(re.escape(t[0].lower().replace(' ', '-')) for t in TOWNS), '|'.join(SHORT.values())))
 sp_old = M.get('spawns') or {}; sp_kept = {k: v for k, v in sp_old.items() if not mine.match(k)}
+for k, v in spawns.items():                                  # keep a spawn's priority (Myton's is the new-game spawn)
+    if 'priority' in sp_old.get(k, {}): spawns[k] = {'priority': sp_old[k]['priority'], **v}
 print(f'{len(spawns)} spawns ({len(areas)} towns also as areas); kept {len(sp_kept)} other spawns, {len(kept)} other areas')
 print('  /tp keys:', ' '.join(spawns))
 if a.dry: raise SystemExit

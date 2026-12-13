@@ -1,0 +1,37 @@
+town 1 at -28954,-3456: tangent heading 154 deg
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg1 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-2795.4,-243.5,1562.0 --end=-28685.1,-3589.0,1681.8 --start-heading=148.0 --end-heading=153.7 --tangent=-28685.1,-3589.0,-29222.9,-3323.0
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 148 s
+town tangent -28685.1,-3589.0,-29222.9,-3323.0: 145 cells closed
+search: 426 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg1.json: 29.2 km, cost 859,106, 520 steps, max step grade 2.5%, over 3%: 0.0 km
+town 2 at -55022,17782: tangent heading 117 deg
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg2 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-29222.9,-3323.0,1681.8 --end=-54885.7,17514.7,1989.5 --start-heading=153.7 --end-heading=117.0 --tangent=-54885.7,17514.7,-55158.3,18049.3 --tangent=-28685.1,-3589.0,-29222.9,-3323.0
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 115 s
+town tangent -54885.7,17514.7,-55158.3,18049.3: 143 cells closed
+town tangent -28685.1,-3589.0,-29222.9,-3323.0: 145 cells closed
+search: 510 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg2.json: 44.2 km, cost 1,709,308, 750 steps, max step grade 2.0%, over 3%: 0.0 km
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg3 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-55158.3,18049.3,1989.5 --end=-59697.0,23302.0,2062.2 --start-heading=117.0 --tangent=-54885.7,17514.7,-55158.3,18049.3
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 127 s
+town tangent -54885.7,17514.7,-55158.3,18049.3: 143 cells closed
+search: 138 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-leg3.json: 7.2 km, cost 204,618, 107 steps, max step grade 2.4%, over 3%: 0.0 km
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-route.json: 81.7 km through 2 towns
+simplified: 0 same-hand curves merged, 0 wiggles dropped, 0 compounded, 0 widened, 0 tightened to the district standard
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-rfit: 81.25 km, 136 PIs (0 merged, 0 dropped), radius 60-87 m (median 60; 0% at rmax), tangent 94% of length, off the trace: median 0.0 m, max 18.8 m
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\river-seed.json: 136 PIs; optimize with --start-z 1562.0 --end-z 2062.0

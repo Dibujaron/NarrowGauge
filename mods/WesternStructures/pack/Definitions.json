@@ -367,6 +367,214 @@
         "modelIdentifier": "./smelter-gallery",
         "cullingRadius": 85
       }
+    },
+    {
+      "identifier": "dibujaron/ws-depot-hq",
+      "metadata": {
+        "name": "Headquarters Depot, Two Storeys",
+        "description": "Frame Victorian depot for a division headquarters: baggage and express wing, two-storey office block (station below, general offices upstairs) with a two-storey dispatcher's bay under a cross gable on the track side, entrance porch on the street side, waiting-room wing, louvred cupola on the ridge. Body 9 x 32 m. Origin at ground level on the long axis at the middle; floor 0.3 m up. Track side is -X: the awning reaches x = -7.1; the street porch reaches x = +7.65. Body along Z (baggage end toward +Z).",
+        "tags": [
+          "western",
+          "railway",
+          "depot",
+          "station",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./depot-hq",
+        "cullingRadius": 60,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              10.0,
+              33.0
+            ],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-roundhouse-3",
+      "metadata": {
+        "name": "Frame Roundhouse, 3 Stalls",
+        "description": "Board-and-batten roundhouse, three radial stalls 20 degrees apart, corrugated shed roof falling from the doors to the back wall, smoke jacks. Origin at the turntable's centre at rail head; the middle stall runs along -Z, the others 20 degrees either side. Front (door) wall 18.5 m from the centre, back wall 41.5 m. Doors open toward the turntable. Walls reach 0.8 m below rail head.",
+        "tags": [
+          "western",
+          "railway",
+          "roundhouse",
+          "enginehouse",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./roundhouse-3",
+        "cullingRadius": 100
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-flourmill",
+      "metadata": {
+        "name": "Country Flour Mill and Elevator",
+        "description": "Frame roller flour mill (four storeys, roof monitor), wooden country elevator with its spout over the track and a driveway shed on the wagon side, board-and-batten warehouse with a car-floor dock and dock roof, brick boiler house and stack. Origin on the spur's centreline at rail head; the track runs along Z, the buildings stand on +X (walls from x = 4.5; dock edge at x = 1.65, 0.9 m above the rail). Elevator and spout toward -Z (spout at z = -17), warehouse and dock toward +Z (z 7 to 22). Foundations reach 1.6 m below the rail.",
+        "tags": [
+          "western",
+          "industry",
+          "mill",
+          "elevator",
+          "grain",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./flourmill",
+        "cullingRadius": 110
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-backshop-1",
+      "metadata": {
+        "name": "Frame Back Shop, 1 Track",
+        "description": "Board-and-batten locomotive back shop, 11 x 32 m, 8 m eaves, one stub track off-centre (the machine bay on the other side), corrugated roof, smoke jacks. Origin at rail head on the building's centreline at the door face; the track is at x = +2.0 and runs into the building along -Z.",
+        "tags": [
+          "western",
+          "railway",
+          "shop",
+          "enginehouse",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./backshop-1",
+        "cullingRadius": 50,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              12.0,
+              33.0
+            ],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                -16.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-carshop-2",
+      "metadata": {
+        "name": "Frame Car Shop, 2 Tracks",
+        "description": "Board-and-batten car repair shop, 11 x 40 m, two stub tracks 5 m apart (x = -2.5 and +2.5), corrugated roof, no smoke jacks. Origin at rail head on the centreline at the door face; the tracks run into the building along -Z.",
+        "tags": [
+          "western",
+          "railway",
+          "shop",
+          "car shop",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./carshop-2",
+        "cullingRadius": 60,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              12.0,
+              41.0
+            ],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                -20.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-yard-dump",
+      "metadata": {
+        "name": "Smelter Slag Dump",
+        "description": "A flat-topped heap of dark glassy slag, about 14 x 20 m on top, its sides at the angle of repose 3 m down; the tipping end at -Z. Origin at the middle of the top, which is the slag line's roadbed (the 2 ft track runs out on it).",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "slag",
+          "dump"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-yard-dump",
+        "cullingRadius": 30
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-yard-copperhouse",
+      "metadata": {
+        "name": "Smelter Copper House and Dock",
+        "description": "Corrugated-iron copper house, 24 x 7.5 m, on a timber loading dock at car-floor height along a standard-gauge track on its -X side; copper pigs stacked at the dock's ends. Origin at the dock floor, mid-length on the house's centreline; walls and posts run 6 m below.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "iron",
+          "dock",
+          "copper"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-yard-copperhouse",
+        "cullingRadius": 25
+      }
     }
   ]
 }

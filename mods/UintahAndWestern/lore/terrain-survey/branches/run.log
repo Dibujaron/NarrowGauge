@@ -1,0 +1,4 @@
+branches/mtnhome-lo.json: 41.96 km, 46 curves (radius median 166, p10 72, p90 250 m), 2440 deg, tangent 88% of length; max grade 2.80%, cut 77k m3 (21k rock), fill 142k m3, walls 0.0k m3 on 0.0 km, max cut 9.5 m, max fill 9.8 m; 3 trestles / 0.1 km, 0 tunnels / 0.00 km; on floodplain 4.5 km; over 3%: 0.0 km
+branches/river.json: 76.26 km, 57 curves (radius median 243, p10 64, p90 427 m), 1764 deg, tangent 95% of length; max grade 2.80%, cut 57k m3 (5k rock), fill 234k m3, walls 0.0k m3 on 0.0 km, max cut 4.5 m, max fill 4.4 m; 9 trestles / 0.3 km, 0 tunnels / 0.00 km; on floodplain 11.1 km; over 3%: 0.0 km
+branches/vernal-lo.json: 72.21 km, 82 curves (radius median 211, p10 60, p90 321 m), 3887 deg, tangent 86% of length; max grade 2.80%, cut 227k m3 (53k rock), fill 296k m3, walls 0.8k m3 on 0.2 km, max cut 9.9 m, max fill 13.6 m; 10 trestles / 0.3 km, 0 tunnels / 0.00 km; on floodplain 3.4 km; over 3%: 0.0 km
+all done

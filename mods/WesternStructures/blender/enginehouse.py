@@ -30,6 +30,8 @@ def args():
     p.add_argument("--pitch", type=float, default=0.5)  # rise / run (6:12)
     p.add_argument("--door-w", type=float, default=3.8)
     p.add_argument("--door-h", type=float, default=5.6)
+    p.add_argument("--shift", type=float, default=0.0)  # move the tracks (doors) across the building, m; origin stays on the building centreline
+    p.add_argument("--jacks", type=int, default=1)  # smoke jacks over each stall (0 for a car shop)
     p.add_argument("--render")
     p.add_argument("--fbx")
     return p.parse_args(argv)
@@ -47,7 +49,7 @@ def solid_intervals(lo, hi, holes):
     return out
 
 
-def wall(b, plane, coord, outward, a0, a1, z0, z1, openings, t=0.15):
+def wall(b, plane, coord, outward, a0, a1, z0, z1, openings, t=0.15, glazed=True):
     """A wall in plane 'x' (runs along y at x=coord) or 'y' (runs along x at
     y=coord). outward = +1/-1: which side is outside. openings: (a_lo, a_hi,
     z_lo, z_hi). Builds the wall body, exterior battens and opening casings."""
@@ -81,7 +83,7 @@ def wall(b, plane, coord, outward, a0, a1, z0, z1, openings, t=0.15):
     # casings and glass
     for lo, hi, zl, zh in openings:
         w = 0.12
-        window = zl > 0.05
+        window = glazed and zl > 0.05
         casing = "sash" if window else "trim"
         put(casing, lo - w, lo, 0, 0.05, zl, zh + w)
         put(casing, hi, hi + w, 0, 0.05, zl, zh + w)
@@ -117,7 +119,7 @@ def obox(b, mat, ox, oy, ux, uy, length, thick, z0, z1):
 def build(o):
     b = kit.Builder()
     n, c = o.stalls, o.centres
-    xs = [(i - (n - 1) / 2) * c for i in range(n)]
+    xs = [(i - (n - 1) / 2) * c + o.shift for i in range(n)]
     W = (n - 1) * c + 2 * o.side_clear
     L, E = o.length, o.eave
     hw = W / 2
@@ -181,7 +183,7 @@ def build(o):
             b.prism("trim", [(-0.03, -0.28), (0.03, -0.28), (0.03, 0.025), (-0.03, 0.025)], a, e)
 
     # smoke jacks over each stall
-    for x in xs:
+    for x in (xs if o.jacks else []):
         for y in (6.0, L - 9.0):
             z = ridge - abs(x) * o.pitch
             b.box("siding", x - 0.7, x + 0.7, y - 0.7, y + 0.7, z - 0.4, z + 0.9)
@@ -225,4 +227,5 @@ def main():
         kit.preview(o.render, target=(0, L * 0.45, 3.5), dist=max(30, L * 1.5))
 
 
-main()
+if __name__ == "__main__":
+    main()

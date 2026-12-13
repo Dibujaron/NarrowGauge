@@ -1,0 +1,39 @@
+town 1 at -13276,9291: tangent heading 132 deg
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg1 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-2946.5,2482.2,1578.0 --end=-13076.2,9067.3,1753.9 --start-heading=95.0 --end-heading=131.8 --tangent=-13076.2,9067.3,-13475.8,9514.7
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 147 s
+town tangent -13076.2,9067.3,-13475.8,9514.7: 147 cells closed
+search: 301 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg1.json: 16.2 km, cost 610,043, 277 steps, max step grade 2.4%, over 3%: 0.0 km
+town 2 at -19052,18333: tangent heading 88 deg
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg2 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-13475.8,9514.7,1753.9 --end=-19061.2,18033.1,1946.0 --start-heading=131.8 --end-heading=88.2 --tangent=-19061.2,18033.1,-19042.8,18632.9 --tangent=-13076.2,9067.3,-13475.8,9514.7
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 104 s
+town tangent -19061.2,18033.1,-19042.8,18632.9: 147 cells closed
+town tangent -13076.2,9067.3,-13475.8,9514.7: 148 cells closed
+search: 143 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg2.json: 12.5 km, cost 408,855, 201 steps, max step grade 2.0%, over 3%: 0.0 km
+town 3 at -27728,22747: tangent heading 176 deg
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg3 --cell 50.0 --hs 0.25 --ruling 0.03 --start=-19042.8,18632.9,1946.0 --end=-27428.9,22723.9,2134.9 --start-heading=88.2 --end-heading=175.6 --tangent=-27428.9,22723.9,-27728.0,22747.0 --tangent=-19061.2,18033.1,-19042.8,18632.9
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 115 s
+town tangent -27428.9,22723.9,-27728.0,22747.0: 86 cells closed
+town tangent -19061.2,18033.1,-19042.8,18632.9: 146 cells closed
+search: 174 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-leg3.json: 13.7 km, cost 557,190, 220 steps, max step grade 2.5%, over 3%: 0.0 km
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-route.json: 44.0 km through 2 towns
+simplified: 0 same-hand curves merged, 0 wiggles dropped, 0 compounded, 0 widened, 0 tightened to the district standard
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-rfit: 43.61 km, 86 PIs (1 merged, 0 dropped), radius 60-98 m (median 60; 0% at rmax), tangent 92% of length, off the trace: median 0.1 m, max 21.6 m
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\mtnhome-lo-seed.json: 82 PIs; optimize with --start-z 1578.0 --end-z 2134.9

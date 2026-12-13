@@ -147,10 +147,10 @@ features.append(('Wye tail', *TAIL.end, 0, 0, 0))
 # ---- engine terminal and shops: one compact group by the wye ----------------------------------------
 # Modelled on small narrow-gauge terminals like the EBT at Rockhill Furnace and the D&RGW at Chama: the engine facilities
 # and shops sit together off one lead at the yard throat, not strung along a long track. Here the throat is the south
-# end, next to the wye. The engine lead leaves the A-D track just north of River Jct and swings out west of the yard's
-# south ladder. Off it: the inbound service track (ash pit, coal, water, sand) and the ready track, both into a 24 m
+# end, next to the wye. The engine lead leaves the A-D track just north of River Jct and swings out to run 38 m west of it
+# (author, 2026-12-13: was 90 m, an empty wedge from the yard). Off it: the inbound service track (ash pit, coal, water, sand) and the ready track, both into a 24 m
 # turntable with a 3-stall roundhouse (author, 2026-12-09); west of them, a short ladder to the back shop and car shop.
-EL = T(turnout_to_offset(AD, ad_s(J1) + 40, -90, 0, R=100, frog=30, name='Engine lead (off the A-D track at River Jct)', kind='engine'))
+EL = T(turnout_to_offset(AD, ad_s(J1) + 40, -38, 100, R=100, frog=30, name='Engine lead (off the A-D track at River Jct)', kind='engine'))
 (x0e, z0e), be = EL.end, EL.b          # EL.b, not point_on: the last chord of a curve is off by half a step
 # The service track runs straight at the turntable's centre and ends on its rim: in the game a turntable's tracks are
 # radial, each ending on one of its stop nodes. The ready track is a double-ended track beside it (outbound engines

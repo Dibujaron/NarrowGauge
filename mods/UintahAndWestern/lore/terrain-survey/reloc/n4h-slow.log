@@ -1,0 +1,82 @@
+helper district: enter 1409985 climbing up, 1640384 down; per m 14.3 up, 31.0 down; ruling grade 3.0%
+278 PIs, 4 frozen, 136.77 km; 7 workers
+round 0: step 100 m, 278 PIs, 136.77 km, cost 12,024,879 earth 3,444,297 trestle 671,849 tunnel 0 run 1,397,525 helpers 2,337,181 curves 754,756 track 3,419,271 n_bridges 21 n_tunnels 0 n_helper_districts 1; cut 1,106k fill 1,256k m3 (6 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3672 trial moves, 136 PIs could improve, 31 moves taken {'slide/radius': 27, 'drop': 2, 'split': 2}, gain 544,304
+   realized on the whole line: -48,581 (claimed 544,304)
+round 1: step 100 m, 278 PIs, 136.47 km, cost 11,929,018 earth 3,420,276 trestle 602,729 tunnel 0 run 1,405,605 helpers 2,335,394 curves 753,312 track 3,411,702 n_bridges 19 n_tunnels 0 n_helper_districts 1; cut 1,061k fill 1,409k m3 (48 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3666 trial moves, 138 PIs could improve, 29 moves taken {'slide/radius': 24, 'split': 3, 'bend': 1, 'drop': 1}, gain 610,119
+   realized on the whole line: 131,362 (claimed 610,119)
+round 2: step 100 m, 281 PIs, 136.54 km, cost 11,929,547 earth 3,337,083 trestle 693,113 tunnel 0 run 1,393,065 helpers 2,336,466 curves 756,413 track 3,413,407 n_bridges 23 n_tunnels 0 n_helper_districts 1; cut 1,058k fill 1,382k m3 (82 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3700 trial moves, 132 PIs could improve, 27 moves taken {'slide/radius': 22, 'merge': 2, 'bend': 1, 'drop': 1, 'split': 1}, gain 541,914
+   realized on the whole line: -82,242 (claimed 541,914)
+round 3: step 100 m, 280 PIs, 136.92 km, cost 11,944,607 earth 3,361,522 trestle 675,268 tunnel 0 run 1,404,995 helpers 2,333,607 curves 746,237 track 3,422,979 n_bridges 22 n_tunnels 0 n_helper_districts 1; cut 1,103k fill 1,218k m3 (117 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3685 trial moves, 136 PIs could improve, 25 moves taken {'merge': 1, 'slide/radius': 22, 'drop': 2}, gain 223,611
+   realized on the whole line: -45,525 (claimed 223,611)
+round 4: step 100 m, 277 PIs, 136.86 km, cost 12,054,276 earth 3,346,406 trestle 805,975 tunnel 0 run 1,412,045 helpers 2,330,390 curves 737,860 track 3,421,599 n_bridges 26 n_tunnels 0 n_helper_districts 1; cut 1,010k fill 1,430k m3 (152 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3653 trial moves, 128 PIs could improve, 30 moves taken {'slide/radius': 28, 'merge': 1, 'drop': 1}, gain 776,450
+   realized on the whole line: -154,568 (claimed 776,450)
+round 5: step 100 m, 275 PIs, 136.93 km, cost 11,950,323 earth 3,315,167 trestle 743,526 tunnel 0 run 1,403,625 helpers 2,331,820 curves 732,841 track 3,423,345 n_bridges 25 n_tunnels 0 n_helper_districts 1; cut 1,014k fill 1,445k m3 (188 s)
+   3624 trial moves, 127 PIs could improve, 29 moves taken {'merge': 2, 'slide/radius': 26, 'drop': 1}, gain 306,434
+   realized on the whole line: 263,155 (claimed 306,434)
+round 6: step 100 m, 272 PIs, 136.95 km, cost 11,963,651 earth 3,398,619 trestle 703,867 tunnel 0 run 1,380,535 helpers 2,332,534 curves 724,280 track 3,423,816 n_bridges 22 n_tunnels 0 n_helper_districts 1; cut 1,094k fill 1,303k m3 (228 s)
+   3593 trial moves, 123 PIs could improve, 27 moves taken {'slide/radius': 26, 'split': 1}, gain 498,051
+   realized on the whole line: 388,245 (claimed 498,051)
+round 7: step 100 m, 273 PIs, 136.89 km, cost 11,761,789 earth 3,342,837 trestle 543,270 tunnel 0 run 1,398,245 helpers 2,331,820 curves 723,450 track 3,422,167 n_bridges 18 n_tunnels 0 n_helper_districts 1; cut 1,105k fill 1,233k m3 (267 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:664: RuntimeWarning: All-NaN slice encountered
+  else:
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:665: RuntimeWarning: All-NaN slice encountered
+  A = W(x, z)
+   3608 trial moves, 125 PIs could improve, 26 moves taken {'split': 4, 'slide/radius': 18, 'bend': 1, 'drop': 3}, gain 638,183
+   realized on the whole line: -576,942 (claimed 638,183)
+round 8: step 100 m, 275 PIs, 136.81 km, cost 11,953,318 earth 3,276,635 trestle 677,396 tunnel 115,000 run 1,406,135 helpers 2,330,747 curves 727,145 track 3,420,260 n_bridges 20 n_tunnels 1 n_helper_districts 1; cut 1,078k fill 1,209k m3 (305 s)
+   3628 trial moves, 120 PIs could improve, 25 moves taken {'split': 3, 'slide/radius': 21, 'drop': 1}, gain 561,176
+   realized on the whole line: 404,664 (claimed 561,176)
+round 9: step 100 m, 277 PIs, 137.00 km, cost 11,825,180 earth 3,363,787 trestle 584,524 tunnel 0 run 1,384,565 helpers 2,333,249 curves 734,144 track 3,424,911 n_bridges 20 n_tunnels 0 n_helper_districts 1; cut 1,096k fill 1,254k m3 (345 s)
+   3645 trial moves, 120 PIs could improve, 22 moves taken {'slide/radius': 16, 'drop': 2, 'bend': 2, 'merge': 2}, gain 351,837
+   realized on the whole line: -103,450 (claimed 351,837)
+round 10: step 100 m, 275 PIs, 136.99 km, cost 11,859,021 earth 3,389,620 trestle 592,051 tunnel 0 run 1,388,845 helpers 2,332,177 curves 731,586 track 3,424,742 n_bridges 18 n_tunnels 0 n_helper_districts 1; cut 1,046k fill 1,393k m3 (388 s)
+   3626 trial moves, 119 PIs could improve, 23 moves taken {'merge': 1, 'drop': 3, 'slide/radius': 18, 'split': 1}, gain 487,153
+   realized on the whole line: -185,784 (claimed 487,153)
+round 11: step 100 m, 272 PIs, 137.02 km, cost 11,860,980 earth 3,388,024 trestle 600,041 tunnel 0 run 1,390,155 helpers 2,332,892 curves 724,386 track 3,425,482 n_bridges 19 n_tunnels 0 n_helper_districts 1; cut 1,085k fill 1,277k m3 (431 s)
+Traceback (most recent call last):
+  File "C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\optimize.py", line 388, in <module>
+    cut_e=vol['cut_e'].round(1).tolist(), cut_r=vol['cut_r'].round(1).tolist(), fill=vol['fill'].round(1).tolist(),
+    
+  File "C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\optimize.py", line 312, in main
+    if rnd - best_rnd >= 8:
+                       ^^^^
+  File "C:\Python314\Lib\concurrent\futures\process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

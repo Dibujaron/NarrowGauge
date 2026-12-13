@@ -223,16 +223,8 @@
      -302.02
     ],
     [
-     -270.0,
-     -360.0
-    ],
-    [
-     -392.0,
-     -425.0
-    ],
-    [
-     -392.0,
-     -745.0
+     -338.0,
+     -725.0
     ]
    ]
   },
@@ -3587,46 +3579,46 @@
   {
    "id": "rr/farm-house-02",
    "label": "Master mechanic's house",
-   "x": -411.56,
-   "z": -476.51,
-   "y": 1552.0,
-   "yaw": 90.0,
+   "x": -317.36,
+   "z": -473.4,
+   "y": 1551.5,
+   "yaw": 99.13,
    "parts": []
   },
   {
    "id": "rtm.mow.rex-house-pack4/rex-am-barn",
    "label": "",
-   "x": -432.0,
-   "z": -476.85,
-   "y": 1552.16,
-   "yaw": 270.0,
+   "x": -337.6,
+   "z": -470.49,
+   "y": 1552.51,
+   "yaw": 279.13,
    "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
    "label": "Roundhouse foreman",
-   "x": -412.45,
-   "z": -501.91,
-   "y": 1552.01,
-   "yaw": 0.0,
+   "x": -322.27,
+   "z": -498.34,
+   "y": 1551.53,
+   "yaw": 9.13,
    "parts": []
   },
   {
    "id": "rr/frontier-store-front-02",
    "label": "Shop boarding house",
-   "x": -408.71,
-   "z": -522.9,
-   "y": 1552.0,
-   "yaw": 0.0,
+   "x": -321.91,
+   "z": -519.66,
+   "y": 1551.75,
+   "yaw": 9.13,
    "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
    "label": "Shop lunch counter",
-   "x": -408.99,
-   "z": -537.08,
-   "y": 1552.02,
-   "yaw": 0.0,
+   "x": -324.44,
+   "z": -533.61,
+   "y": 1551.75,
+   "yaw": 9.13,
    "parts": [
     [
      "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",

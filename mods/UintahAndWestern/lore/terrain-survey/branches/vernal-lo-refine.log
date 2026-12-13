@@ -1,0 +1,160 @@
+helper districts: none (--helpers none); ruling grade 3.0%
+mass-haul prices and 42 station joins from branches/pass5/vernal-lo-noloop.json
+84 PIs, 4 frozen, 72.02 km; 10 workers
+round 0: step 100 m, 84 PIs, 72.02 km, cost 3,031,096 earth 533,828 trestle 198,753 tunnel 0 run 286,891 helpers 0 curves 211,220 track 1,800,403 n_bridges 9 n_tunnels 0 n_helper_districts 0; cut 222k fill 296k m3 (3 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1222 trial moves, 6 PIs could improve, 5 moves taken {'drop': 1, 'slide/radius': 4}, gain 9,771
+   realized on the whole line: 9,640 (claimed 9,771)
+round 1: step 100 m, 81 PIs, 71.36 km, cost 3,055,509 earth 546,281 trestle 185,733 tunnel 0 run 341,427 helpers 0 curves 198,124 track 1,783,944 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 235k fill 276k m3 (11 s)
+   406 trial moves, 8 PIs could improve, 4 moves taken {'slide/radius': 4}, gain 35,828
+   realized on the whole line: 37,722 (claimed 35,828)
+round 2: step 100 m, 81 PIs, 71.36 km, cost 3,047,708 earth 556,522 trestle 174,066 tunnel 0 run 338,161 helpers 0 curves 194,863 track 1,784,095 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 238k fill 275k m3 (15 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1079 trial moves, 6 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 5,455
+   realized on the whole line: 4,932 (claimed 5,455)
+round 3: step 100 m, 81 PIs, 71.39 km, cost 3,040,479 earth 549,578 trestle 174,554 tunnel 0 run 335,607 helpers 0 curves 195,939 track 1,784,801 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 240k fill 267k m3 (20 s)
+   313 trial moves, 7 PIs could improve, 3 moves taken {'slide/radius': 3}, gain 3,067
+   realized on the whole line: 4,121 (claimed 3,067)
+round 4: step 100 m, 81 PIs, 71.43 km, cost 3,035,555 earth 549,569 trestle 172,913 tunnel 0 run 333,822 helpers 0 curves 193,596 track 1,785,655 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 237k fill 270k m3 (23 s)
+   1176 trial moves, 8 PIs could improve, 3 moves taken {'merge': 1, 'slide/radius': 2}, gain 1,661
+   realized on the whole line: 1,274 (claimed 1,661)
+round 5: step 100 m, 80 PIs, 71.43 km, cost 3,038,265 earth 552,377 trestle 172,840 tunnel 0 run 335,852 helpers 0 curves 191,391 track 1,785,804 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 239k fill 269k m3 (29 s)
+   218 trial moves, 2 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 1,450
+   realized on the whole line: 1,470 (claimed 1,450)
+round 6: step 100 m, 80 PIs, 71.44 km, cost 3,033,773 earth 549,668 trestle 173,919 tunnel 0 run 332,410 helpers 0 curves 191,671 track 1,786,105 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 239k fill 269k m3 (31 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   986 trial moves, 3 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 2,607
+   realized on the whole line: 2,813 (claimed 2,607)
+round 7: step 100 m, 80 PIs, 71.43 km, cost 3,029,810 earth 548,136 trestle 173,862 tunnel 0 run 331,726 helpers 0 curves 190,215 track 1,785,873 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 238k fill 269k m3 (35 s)
+   342 trial moves, 5 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 6,395
+   realized on the whole line: 5,765 (claimed 6,395)
+round 8: step 100 m, 80 PIs, 71.45 km, cost 3,021,673 earth 541,575 trestle 173,866 tunnel 0 run 329,672 helpers 0 curves 190,227 track 1,786,332 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 234k fill 271k m3 (38 s)
+   1160 trial moves, 5 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 2,841
+   realized on the whole line: 2,023 (claimed 2,841)
+round 9: step 100 m, 80 PIs, 71.45 km, cost 3,019,706 earth 540,069 trestle 173,741 tunnel 0 run 329,524 helpers 0 curves 190,183 track 1,786,188 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 235k fill 271k m3 (42 s)
+   185 trial moves, 3 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 325
+   realized on the whole line: -5 (claimed 325)
+round 10: step 100 m, 80 PIs, 71.45 km, cost 3,020,626 earth 540,911 trestle 173,741 tunnel 0 run 329,614 helpers 0 curves 190,023 track 1,786,337 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 234k fill 271k m3 (45 s)
+   1085 trial moves, 3 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 79
+   realized on the whole line: 8 (claimed 79)
+round 11: step 100 m, 80 PIs, 71.45 km, cost 3,019,577 earth 539,002 trestle 173,741 tunnel 0 run 330,584 helpers 0 curves 190,061 track 1,786,188 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 234k fill 271k m3 (50 s)
+   185 trial moves, 3 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 325
+   realized on the whole line: -7 (claimed 325)
+round 12: step 100 m, 80 PIs, 71.45 km, cost 3,020,243 earth 539,527 trestle 173,741 tunnel 0 run 330,614 helpers 0 curves 190,023 track 1,786,337 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 233k fill 271k m3 (52 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1159 trial moves, 4 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 158
+   realized on the whole line: -1,375 (claimed 158)
+round 13: step 100 m, 80 PIs, 71.45 km, cost 3,019,121 earth 537,854 trestle 174,099 tunnel 0 run 330,531 helpers 0 curves 190,464 track 1,786,174 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 272k m3 (56 s)
+   186 trial moves, 4 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 1,905
+   realized on the whole line: 2,392 (claimed 1,905)
+round 14: step 100 m, 80 PIs, 71.45 km, cost 3,018,971 earth 538,312 trestle 173,741 tunnel 0 run 330,584 helpers 0 curves 189,997 track 1,786,337 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 233k fill 271k m3 (58 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1159 trial moves, 3 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 83
+   realized on the whole line: -368 (claimed 83)
+round 15: step 100 m, 80 PIs, 71.45 km, cost 3,017,455 earth 536,606 trestle 174,009 tunnel 0 run 330,524 helpers 0 curves 190,127 track 1,786,188 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 271k m3 (63 s)
+   111 trial moves, 3 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 324
+   realized on the whole line: 367 (claimed 324)
+   no gain in 8 rounds: back to the best line (3,017,455), step 50 m
+round 16: step 50 m, 80 PIs, 71.45 km, cost 3,017,455 earth 536,606 trestle 174,009 tunnel 0 run 330,524 helpers 0 curves 190,127 track 1,786,188 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 271k m3 (65 s)
+   1158 trial moves, 5 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 1,768
+   realized on the whole line: 1,538 (claimed 1,768)
+round 17: step 50 m, 80 PIs, 71.48 km, cost 3,020,629 earth 553,811 trestle 155,117 tunnel 0 run 334,554 helpers 0 curves 190,107 track 1,787,039 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 241k fill 268k m3 (70 s)
+   184 trial moves, 4 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 351
+   realized on the whole line: 425 (claimed 351)
+round 18: step 50 m, 80 PIs, 71.48 km, cost 3,020,286 earth 554,241 trestle 155,117 tunnel 0 run 334,584 helpers 0 curves 189,414 track 1,786,929 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 242k fill 269k m3 (72 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1068 trial moves, 4 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 498
+   realized on the whole line: 216 (claimed 498)
+round 19: step 50 m, 80 PIs, 71.46 km, cost 3,019,592 earth 553,634 trestle 155,117 tunnel 0 run 334,434 helpers 0 curves 189,849 track 1,786,558 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 242k fill 268k m3 (76 s)
+   184 trial moves, 2 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 147
+   realized on the whole line: 402 (claimed 147)
+round 20: step 50 m, 80 PIs, 71.47 km, cost 3,021,493 earth 555,538 trestle 154,849 tunnel 0 run 334,464 helpers 0 curves 189,776 track 1,786,867 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 242k fill 269k m3 (79 s)
+   1158 trial moves, 2 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 192
+   realized on the whole line: -206 (claimed 192)
+round 21: step 50 m, 80 PIs, 71.47 km, cost 3,019,908 earth 553,654 trestle 155,117 tunnel 0 run 334,524 helpers 0 curves 189,768 track 1,786,844 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 241k fill 269k m3 (84 s)
+   93 trial moves, 2 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 86
+   realized on the whole line: -37 (claimed 86)
+round 22: step 50 m, 80 PIs, 71.47 km, cost 3,020,109 earth 553,169 trestle 155,117 tunnel 0 run 335,464 helpers 0 curves 189,578 track 1,786,780 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 241k fill 270k m3 (86 s)
+   1127 trial moves, 3 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 183
+   realized on the whole line: 208 (claimed 183)
+round 23: step 50 m, 80 PIs, 71.48 km, cost 3,022,950 earth 556,413 trestle 155,117 tunnel 0 run 334,584 helpers 0 curves 189,842 track 1,786,994 n_bridges 7 n_tunnels 0 n_helper_districts 0; cut 243k fill 269k m3 (90 s)
+   215 trial moves, 1 PIs could improve, 1 moves taken {'slide/radius': 1}, gain 396
+   realized on the whole line: 286 (claimed 396)
+   no gain in 8 rounds: back to the best line (3,017,455), step 25 m
+round 24: step 25 m, 80 PIs, 71.45 km, cost 3,017,455 earth 536,606 trestle 174,009 tunnel 0 run 330,524 helpers 0 curves 190,127 track 1,786,188 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 242k fill 269k m3 (93 s)
+   1158 trial moves, 9 PIs could improve, 4 moves taken {'slide/radius': 4}, gain 2,071
+   realized on the whole line: 733 (claimed 2,071)
+round 25: step 25 m, 80 PIs, 71.47 km, cost 3,018,327 earth 539,205 trestle 173,264 tunnel 0 run 329,254 helpers 0 curves 189,800 track 1,786,805 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 272k m3 (97 s)
+   346 trial moves, 10 PIs could improve, 5 moves taken {'slide/radius': 5}, gain 1,707
+   realized on the whole line: 1,789 (claimed 1,707)
+round 26: step 25 m, 80 PIs, 71.46 km, cost 3,017,305 earth 539,839 trestle 173,189 tunnel 0 run 327,644 helpers 0 curves 190,244 track 1,786,389 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 233k fill 272k m3 (100 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1160 trial moves, 8 PIs could improve, 3 moves taken {'slide/radius': 3}, gain 974
+   realized on the whole line: 1,222 (claimed 974)
+round 27: step 25 m, 80 PIs, 71.45 km, cost 3,015,529 earth 539,878 trestle 173,449 tunnel 0 run 326,404 helpers 0 curves 189,505 track 1,786,292 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 233k fill 273k m3 (105 s)
+   249 trial moves, 5 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 664
+   realized on the whole line: 818 (claimed 664)
+round 28: step 25 m, 80 PIs, 71.46 km, cost 3,015,445 earth 538,807 trestle 173,180 tunnel 0 run 327,404 helpers 0 curves 189,591 track 1,786,463 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 273k m3 (107 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1160 trial moves, 3 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 363
+   realized on the whole line: 143 (claimed 363)
+round 29: step 25 m, 80 PIs, 71.48 km, cost 3,016,527 earth 540,019 trestle 173,180 tunnel 0 run 326,434 helpers 0 curves 189,891 track 1,787,003 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 273k m3 (112 s)
+   168 trial moves, 0 PIs could improve, 0 moves taken {}, gain -0
+   realized on the whole line: 0 (claimed -0)
+round 30: step 25 m, 80 PIs, 71.48 km, cost 3,016,520 earth 540,012 trestle 173,180 tunnel 0 run 326,434 helpers 0 curves 189,891 track 1,787,003 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 232k fill 273k m3 (114 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1160 trial moves, 0 PIs could improve, 0 moves taken {}, gain -0
+   realized on the whole line: 0 (claimed -0)
+round 31: step 12 m, 80 PIs, 71.48 km, cost 3,016,136 earth 538,628 trestle 173,180 tunnel 0 run 327,434 helpers 0 curves 189,891 track 1,787,003 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 233k fill 273k m3 (119 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:855: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:857: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   1160 trial moves, 10 PIs could improve, 7 moves taken {'slide/radius': 6, 'bend': 1}, gain 1,881
+   realized on the whole line: 1,561 (claimed 1,881)
+round 32: step 12 m, 81 PIs, 71.46 km, cost 3,013,788 earth 538,255 trestle 173,235 tunnel 0 run 325,502 helpers 0 curves 190,176 track 1,786,619 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 231k fill 275k m3 (124 s)
+   1175 trial moves, 12 PIs could improve, 5 moves taken {'slide/radius': 5}, gain 1,368
+   realized on the whole line: 1,653 (claimed 1,368)
+round 33: step 12 m, 81 PIs, 71.47 km, cost 3,011,061 earth 538,486 trestle 173,238 tunnel 0 run 322,867 helpers 0 curves 189,804 track 1,786,666 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 231k fill 274k m3 (129 s)
+   418 trial moves, 9 PIs could improve, 5 moves taken {'slide/radius': 5}, gain 1,034
+   realized on the whole line: 884 (claimed 1,034)
+round 34: step 12 m, 81 PIs, 71.46 km, cost 3,010,349 earth 536,971 trestle 174,061 tunnel 0 run 322,657 helpers 0 curves 190,079 track 1,786,581 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 230k fill 274k m3 (131 s)
+   1162 trial moves, 6 PIs could improve, 3 moves taken {'slide/radius': 3}, gain 633
+   realized on the whole line: 297 (claimed 633)
+round 35: step 12 m, 81 PIs, 71.46 km, cost 3,009,575 earth 536,575 trestle 174,061 tunnel 0 run 322,717 helpers 0 curves 189,636 track 1,786,584 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 230k fill 273k m3 (136 s)
+   235 trial moves, 4 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 279
+   realized on the whole line: 187 (claimed 279)
+round 36: step 12 m, 81 PIs, 71.46 km, cost 3,009,764 earth 536,841 trestle 174,061 tunnel 0 run 322,777 helpers 0 curves 189,524 track 1,786,560 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 230k fill 273k m3 (138 s)
+   1174 trial moves, 3 PIs could improve, 2 moves taken {'slide/radius': 1, 'split': 1}, gain 200
+   realized on the whole line: 143 (claimed 200)
+round 37: step 12 m, 82 PIs, 71.47 km, cost 3,009,503 earth 536,568 trestle 174,061 tunnel 0 run 322,777 helpers 0 curves 189,448 track 1,786,648 n_bridges 8 n_tunnels 0 n_helper_districts 0; cut 230k fill 274k m3 (143 s)
+   186 trial moves, 5 PIs could improve, 2 moves taken {'slide/radius': 2}, gain 149
+   realized on the whole line: 203 (claimed 149)
+branches/vernal-lo.json: 71.47 km, 77 curves (radius median 249, p10 75, p90 309 m), 3708 deg, tangent 86% of length; max grade 2.80%, cut 230k m3 (51k rock), fill 274k m3, walls 0.8k m3 on 0.2 km, max cut 9.9 m, max fill 13.6 m; 8 trestles / 0.2 km, 0 tunnels / 0.00 km; on floodplain 3.4 km; over 3%: 0.0 km

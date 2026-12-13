@@ -1,0 +1,5 @@
+box 2.6 x 2.3 km, 9765 nodes, 40 M states (~0.4 GB)
+price tables 4 s
+692 pieces (43 per heading), 12180 samples
+2.5D heuristic 4 s: start 69,213
+heuristic: start 33,192 (+ rise 11,325)

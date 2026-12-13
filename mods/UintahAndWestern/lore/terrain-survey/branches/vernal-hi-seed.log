@@ -1,0 +1,13 @@
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\route.py --out C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\vernal-hi-leg1 --cell 50.0 --hs 0.25 --ruling 0.04 --start=45385.5,29053.1,1625.2 --end=41953.0,60129.0,2981.7 --start-heading=15.5
+413500 cells of 50 m
+  axis 0: sections done
+  axis 1: sections done
+  axis 2: sections done
+  axis 3: sections done
+tables: 100 s
+search: 1412 s
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\vernal-hi-leg1.json: 82.0 km, cost 4,846,938, 1388 steps, max step grade 3.5%, over 3%: 12.6 km
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\vernal-hi-route.json: 81.4 km through 0 towns
+simplified: 0 same-hand curves merged, 0 wiggles dropped, 0 compounded, 0 widened, 0 tightened to the district standard
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\vernal-hi-rfit: 79.21 km, 348 PIs (7 merged, 0 dropped), radius 60-300 m (median 60; 1% at rmax), tangent 78% of length, off the trace: median 1.2 m, max 20.6 m
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\branches\vernal-hi-seed.json: 346 PIs; optimize with --start-z 1625.2 --end-z 2980.9

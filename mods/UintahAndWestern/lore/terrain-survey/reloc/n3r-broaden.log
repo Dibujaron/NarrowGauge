@@ -1,0 +1,11 @@
+reloc/n3p.json: 276 PIs, cost 11,840,669
+127 curves tight or short of arc
+sweep 0: 1238 trials, 18 curves could widen within budget, 15 taken, claimed 7,807; whole line 11,869,347 (+28,678)
+sweep 1: 72 trials, 5 curves could widen within budget, 5 taken, claimed 6,293; whole line 11,865,775 (+25,106)
+sweep 2: 36 trials, 2 curves could widen within budget, 2 taken, claimed -30; whole line 11,871,604 (+30,934)
+18 curves widened, median 111 -> 150 m; cost 11,840,669 -> 11,872,882 (+0.3%)
+  curves <= 61 m: 40 -> 40
+  curves <= 73 m: 70 -> 68
+  curves <= 80 m: 81 -> 79
+  curves <= 100 m: 101 -> 93
+reloc/n3r.json: 135.40 km, 272 curves (radius median 134, p10 60, p90 362 m), 16606 deg, tangent 72% of length; max grade 2.95%, cut 1,204k m3 (567k rock), fill 1,377k m3, walls 23.6k m3 on 4.0 km, max cut 21.4 m, max fill 15.9 m; 52 trestles / 2.5 km, 4 tunnels / 0.47 km; on floodplain 7.4 km; over 3%: 0.0 km

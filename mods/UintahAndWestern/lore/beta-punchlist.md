@@ -64,7 +64,7 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
 
 ## Terminals
 
-- [ ] **1. Myton depot**: the headquarters depot. Two storeys, with the dispatcher's bay facing the main ([`buildings.md`](buildings.md#scenery-to-do)). A placeholder is fine for the beta.
+- [x] **1. Myton depot**: the headquarters depot. Two storeys, with the dispatcher's bay facing the main ([`buildings.md`](buildings.md#scenery-to-do)). A placeholder is fine for the beta. Built and placed 2026-12-13 (`ws-depot-hq`, `lore/myton/scenery.py`), with the mill and elevator, roundhouse, shops, freight house, lumber and coal, and pens; not yet seen in game.
 - [ ] **5. Copper smelter at Wellington**: the copper-ore sink. Model candidate: RTM's Copper Concentrate Mill.
   - [x] Smelter Road (2026-12-12): a dirt road from the west end of West 100 North to the plant, along the flat between the bench toe and the Rio Grande, crossing no track (`town/town.py`, street `smelter`).
   - [x] Site, track, carve and industry (2026-12-12, [`wellington/`](wellington/README.md#the-smelter-on-the-bluff-2026-12-12); not yet seen in game). Site C of three, on the bench nose above the Rio Grande at the west end of town. A level 2.0 km spur from **Smelter Jct** (main km 1.976) along the bench toe, with a 344 m run-around, then through the gap onto the ore trestle on the bluff edge (`yard_to_map.py --site sm`). `uw-wellington-smelter`, a copper-ore unloader with no contract.

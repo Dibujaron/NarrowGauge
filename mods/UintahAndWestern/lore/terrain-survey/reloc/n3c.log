@@ -1,0 +1,371 @@
+helper district: enter 1000000000000 climbing up, 1000000000000 down; per m 14.3 up, 31.0 down; ruling grade 3.0%
+  dropping PI 45 (reverse pair without room for 30 m of tangent)
+  dropping PI 59 (reverse pair without room for 30 m of tangent)
+  dropping PI 60 (reverse pair without room for 30 m of tangent)
+  dropping PI 84 (reverse pair without room for 30 m of tangent)
+  dropping PI 87 (reverse pair without room for 30 m of tangent)
+  dropping PI 102 (reverse pair without room for 30 m of tangent)
+  dropping PI 140 (reverse pair without room for 30 m of tangent)
+  dropping PI 165 (reverse pair without room for 30 m of tangent)
+  dropping PI 197 (reverse pair without room for 30 m of tangent)
+  dropping PI 222 (reverse pair without room for 30 m of tangent)
+  dropping PI 231 (reverse pair without room for 30 m of tangent)
+  dropping PI 237 (reverse pair without room for 30 m of tangent)
+  dropping PI 238 (reverse pair without room for 30 m of tangent)
+  dropping PI 263 (reverse pair without room for 30 m of tangent)
+  dropping PI 279 (reverse pair without room for 30 m of tangent)
+  dropping PI 283 (reverse pair without room for 30 m of tangent)
+  dropping PI 282 (reverse pair without room for 30 m of tangent)
+  dropping PI 305 (reverse pair without room for 30 m of tangent)
+  dropping PI 331 (reverse pair without room for 30 m of tangent)
+  dropping PI 340 (reverse pair without room for 30 m of tangent)
+  dropping PI 358 (reverse pair without room for 30 m of tangent)
+  dropping PI 366 (reverse pair without room for 30 m of tangent)
+  dropping PI 364 (reverse pair without room for 30 m of tangent)
+  dropping PI 415 (reverse pair without room for 30 m of tangent)
+472 PIs, 4 frozen, 135.08 km; 11 workers
+round 0: step 100 m, 472 PIs, 135.08 km, cost 77,522,822 earth 9,179,685 trestle 6,190,057 tunnel 1,025,000 run 55,590,705 helpers 0 curves 2,160,491 track 3,376,883 n_bridges 80 n_tunnels 5 n_helper_districts 0; cut 2,478k fill 2,060k m3 (2 s)
+   5853 trial moves, 455 PIs could improve, 69 moves taken {'merge': 6, 'slide/radius': 37, 'drop': 24, 'bend': 2}, gain 24,265,853
+   realized on the whole line: 36,841,611 (claimed 24,265,853)
+round 1: step 100 m, 444 PIs, 135.87 km, cost 43,765,665 earth 8,550,859 trestle 6,800,893 tunnel 607,500 run 22,373,635 helpers 0 curves 2,035,989 track 3,396,789 n_bridges 69 n_tunnels 3 n_helper_districts 0; cut 2,346k fill 2,075k m3 (15 s)
+   5484 trial moves, 410 PIs could improve, 67 moves taken {'slide/radius': 38, 'split': 2, 'merge': 9, 'bend': 1, 'drop': 17}, gain 10,753,994
+   realized on the whole line: 10,926,239 (claimed 10,753,994)
+round 2: step 100 m, 421 PIs, 136.87 km, cost 33,606,735 earth 7,173,009 trestle 5,947,060 tunnel 342,500 run 14,765,695 helpers 0 curves 1,956,842 track 3,421,629 n_bridges 57 n_tunnels 2 n_helper_districts 0; cut 1,997k fill 2,150k m3 (25 s)
+   5258 trial moves, 389 PIs could improve, 64 moves taken {'slide/radius': 35, 'drop': 21, 'split': 2, 'merge': 6}, gain 7,478,534
+   realized on the whole line: 3,266,514 (claimed 7,478,534)
+round 3: step 100 m, 396 PIs, 136.78 km, cost 30,031,040 earth 6,782,189 trestle 4,768,095 tunnel 532,500 run 12,725,775 helpers 0 curves 1,803,038 track 3,419,444 n_bridges 59 n_tunnels 3 n_helper_districts 0; cut 1,938k fill 2,027k m3 (35 s)
+   4944 trial moves, 357 PIs could improve, 59 moves taken {'slide/radius': 33, 'split': 2, 'merge': 7, 'drop': 15, 'bend': 2}, gain 8,280,400
+   realized on the whole line: 3,253,808 (claimed 8,280,400)
+round 4: step 100 m, 378 PIs, 137.23 km, cost 26,911,111 earth 6,235,387 trestle 4,867,724 tunnel 947,500 run 9,722,125 helpers 0 curves 1,707,739 track 3,430,636 n_bridges 57 n_tunnels 4 n_helper_districts 0; cut 1,838k fill 1,863k m3 (45 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4823 trial moves, 332 PIs could improve, 56 moves taken {'slide/radius': 33, 'drop': 15, 'bend': 2, 'split': 2, 'merge': 4}, gain 6,785,223
+   realized on the whole line: 2,960,753 (claimed 6,785,223)
+round 5: step 100 m, 363 PIs, 137.28 km, cost 23,946,600 earth 5,886,577 trestle 4,495,135 tunnel 872,500 run 7,644,135 helpers 0 curves 1,616,188 track 3,432,064 n_bridges 58 n_tunnels 4 n_helper_districts 0; cut 1,671k fill 2,047k m3 (54 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4489 trial moves, 311 PIs could improve, 58 moves taken {'slide/radius': 28, 'bend': 4, 'drop': 21, 'merge': 5}, gain 5,829,238
+   realized on the whole line: 3,298,149 (claimed 5,829,238)
+round 6: step 100 m, 341 PIs, 137.30 km, cost 20,649,195 earth 5,399,629 trestle 4,307,153 tunnel 910,000 run 5,097,815 helpers 0 curves 1,502,011 track 3,432,586 n_bridges 48 n_tunnels 4 n_helper_districts 0; cut 1,654k fill 1,728k m3 (63 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4287 trial moves, 289 PIs could improve, 53 moves taken {'slide/radius': 42, 'drop': 5, 'merge': 3, 'bend': 1, 'split': 2}, gain 10,112,734
+   realized on the whole line: 706,021 (claimed 10,112,734)
+round 7: step 100 m, 336 PIs, 137.19 km, cost 20,375,155 earth 5,657,195 trestle 3,834,969 tunnel 872,500 run 5,135,255 helpers 0 curves 1,445,366 track 3,429,870 n_bridges 52 n_tunnels 4 n_helper_districts 0; cut 1,663k fill 1,895k m3 (72 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4313 trial moves, 287 PIs could improve, 51 moves taken {'slide/radius': 42, 'bend': 1, 'drop': 4, 'merge': 3, 'split': 1}, gain 6,500,635
+   realized on the whole line: 5,232,579 (claimed 6,500,635)
+round 8: step 100 m, 331 PIs, 137.48 km, cost 16,391,615 earth 6,115,896 trestle 2,830,479 tunnel 950,000 run 1,635,445 helpers 0 curves 1,422,836 track 3,436,959 n_bridges 48 n_tunnels 5 n_helper_districts 0; cut 1,724k fill 2,068k m3 (82 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4288 trial moves, 273 PIs could improve, 51 moves taken {'drop': 5, 'slide/radius': 44, 'split': 1, 'merge': 1}, gain 3,072,011
+   realized on the whole line: 756,715 (claimed 3,072,011)
+round 9: step 100 m, 326 PIs, 137.44 km, cost 15,393,495 earth 5,659,309 trestle 2,582,599 tunnel 720,000 run 1,607,935 helpers 0 curves 1,387,630 track 3,436,023 n_bridges 44 n_tunnels 3 n_helper_districts 0; cut 1,663k fill 1,906k m3 (92 s)
+   4051 trial moves, 256 PIs could improve, 50 moves taken {'slide/radius': 42, 'merge': 4, 'drop': 3, 'split': 1}, gain 2,048,515
+   realized on the whole line: 100,705 (claimed 2,048,515)
+round 10: step 100 m, 320 PIs, 137.47 km, cost 15,252,077 earth 5,756,500 trestle 2,505,769 tunnel 607,500 run 1,617,725 helpers 0 curves 1,327,803 track 3,436,780 n_bridges 47 n_tunnels 3 n_helper_districts 0; cut 1,705k fill 1,671k m3 (102 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+   4004 trial moves, 248 PIs could improve, 50 moves taken {'slide/radius': 45, 'split': 1, 'merge': 2, 'drop': 2}, gain 1,626,637
+   realized on the whole line: 641,238 (claimed 1,626,637)
+round 11: step 100 m, 317 PIs, 137.34 km, cost 14,999,825 earth 5,735,512 trestle 2,224,525 tunnel 722,500 run 1,606,885 helpers 0 curves 1,276,882 track 3,433,522 n_bridges 43 n_tunnels 4 n_helper_districts 0; cut 1,728k fill 1,523k m3 (112 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3925 trial moves, 239 PIs could improve, 51 moves taken {'slide/radius': 43, 'split': 1, 'bend': 1, 'merge': 3, 'drop': 3}, gain 1,387,660
+   realized on the whole line: 823,252 (claimed 1,387,660)
+round 12: step 100 m, 313 PIs, 137.01 km, cost 14,537,613 earth 5,478,906 trestle 2,427,733 tunnel 342,500 run 1,623,805 helpers 0 curves 1,239,424 track 3,425,246 n_bridges 45 n_tunnels 2 n_helper_districts 0; cut 1,607k fill 1,855k m3 (121 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   4091 trial moves, 222 PIs could improve, 46 moves taken {'slide/radius': 41, 'merge': 1, 'split': 2, 'drop': 1, 'bend': 1}, gain 1,260,342
+   realized on the whole line: -1,097,466 (claimed 1,260,342)
+round 13: step 100 m, 314 PIs, 137.01 km, cost 14,833,196 earth 5,495,047 trestle 2,556,476 tunnel 532,500 run 1,590,765 helpers 0 curves 1,233,049 track 3,425,358 n_bridges 46 n_tunnels 3 n_helper_districts 0; cut 1,645k fill 1,759k m3 (131 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3784 trial moves, 227 PIs could improve, 46 moves taken {'slide/radius': 40, 'drop': 2, 'merge': 2, 'split': 1, 'bend': 1}, gain 1,977,624
+   realized on the whole line: 536,562 (claimed 1,977,624)
+round 14: step 100 m, 312 PIs, 136.96 km, cost 14,731,884 earth 5,981,299 trestle 2,383,632 tunnel 190,000 run 1,559,475 helpers 0 curves 1,193,514 track 3,423,964 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,704k fill 1,895k m3 (140 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3869 trial moves, 213 PIs could improve, 46 moves taken {'slide/radius': 33, 'bend': 3, 'split': 4, 'drop': 4, 'merge': 2}, gain 1,888,532
+   realized on the whole line: 380,086 (claimed 1,888,532)
+round 15: step 100 m, 313 PIs, 136.70 km, cost 14,491,841 earth 5,486,569 trestle 2,633,161 tunnel 190,000 run 1,606,205 helpers 0 curves 1,158,413 track 3,417,494 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,662k fill 1,713k m3 (149 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3757 trial moves, 216 PIs could improve, 46 moves taken {'split': 6, 'slide/radius': 35, 'drop': 3, 'merge': 2}, gain 1,336,354
+   realized on the whole line: -91,941 (claimed 1,336,354)
+round 16: step 100 m, 314 PIs, 136.70 km, cost 14,362,545 earth 5,633,256 trestle 2,388,865 tunnel 190,000 run 1,571,335 helpers 0 curves 1,161,573 track 3,417,516 n_bridges 51 n_tunnels 1 n_helper_districts 0; cut 1,687k fill 1,710k m3 (157 s)
+   4104 trial moves, 221 PIs could improve, 45 moves taken {'slide/radius': 39, 'drop': 3, 'bend': 1, 'merge': 2}, gain 1,643,343
+   realized on the whole line: 358,732 (claimed 1,643,343)
+round 17: step 100 m, 310 PIs, 137.05 km, cost 13,906,358 earth 5,372,846 trestle 2,244,146 tunnel 190,000 run 1,530,595 helpers 0 curves 1,142,535 track 3,426,236 n_bridges 44 n_tunnels 1 n_helper_districts 0; cut 1,602k fill 1,757k m3 (166 s)
+   3662 trial moves, 216 PIs could improve, 46 moves taken {'slide/radius': 37, 'merge': 3, 'bend': 2, 'split': 2, 'drop': 2}, gain 2,392,963
+   realized on the whole line: -676,692 (claimed 2,392,963)
+round 18: step 100 m, 309 PIs, 137.03 km, cost 14,347,698 earth 5,547,921 trestle 2,472,639 tunnel 190,000 run 1,576,915 helpers 0 curves 1,134,419 track 3,425,803 n_bridges 51 n_tunnels 1 n_helper_districts 0; cut 1,645k fill 1,749k m3 (174 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3760 trial moves, 205 PIs could improve, 45 moves taken {'merge': 4, 'slide/radius': 35, 'split': 4, 'drop': 2}, gain 2,300,569
+   realized on the whole line: 447,774 (claimed 2,300,569)
+round 19: step 100 m, 307 PIs, 136.70 km, cost 14,062,334 earth 5,350,036 trestle 2,436,004 tunnel 190,000 run 1,587,435 helpers 0 curves 1,081,322 track 3,417,538 n_bridges 48 n_tunnels 1 n_helper_districts 0; cut 1,557k fill 1,877k m3 (183 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:694: RuntimeWarning: All-NaN slice encountered
+  bed = np.nanmin(g5[max(0, i - 3):i + 4])
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   3655 trial moves, 191 PIs could improve, 43 moves taken {'slide/radius': 36, 'split': 4, 'bend': 2, 'merge': 1}, gain 1,792,773
+   realized on the whole line: 344,607 (claimed 1,792,773)
+round 20: step 100 m, 312 PIs, 137.12 km, cost 13,735,451 earth 5,143,110 trestle 2,318,896 tunnel 190,000 run 1,568,095 helpers 0 curves 1,087,416 track 3,427,934 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,568k fill 1,666k m3 (192 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:695: RuntimeWarning: All-NaN slice encountered
+  lb = np.nanmax(g5[max(0, i - 16):max(1, i - 3)]) if i > 3 else np.nan
+   4086 trial moves, 197 PIs could improve, 44 moves taken {'slide/radius': 37, 'split': 2, 'bend': 1, 'merge': 2, 'drop': 2}, gain 1,439,621
+   realized on the whole line: -723,317 (claimed 1,439,621)
+round 21: step 100 m, 311 PIs, 137.29 km, cost 14,011,792 earth 5,088,161 trestle 2,592,959 tunnel 190,000 run 1,611,105 helpers 0 curves 1,097,217 track 3,432,350 n_bridges 49 n_tunnels 1 n_helper_districts 0; cut 1,596k fill 1,509k m3 (200 s)
+   3563 trial moves, 192 PIs could improve, 44 moves taken {'slide/radius': 35, 'drop': 3, 'split': 2, 'merge': 4}, gain 1,660,564
+   realized on the whole line: 1,518,582 (claimed 1,660,564)
+round 22: step 100 m, 306 PIs, 137.19 km, cost 13,581,510 earth 5,056,696 trestle 2,275,600 tunnel 227,500 run 1,526,215 helpers 0 curves 1,065,640 track 3,429,859 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,508k fill 1,796k m3 (207 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3682 trial moves, 188 PIs could improve, 44 moves taken {'drop': 4, 'slide/radius': 37, 'split': 2, 'merge': 1}, gain 2,019,346
+   realized on the whole line: -64,459 (claimed 2,019,346)
+round 23: step 100 m, 303 PIs, 136.89 km, cost 13,398,805 earth 4,936,375 trestle 2,294,202 tunnel 190,000 run 1,520,465 helpers 0 curves 1,035,611 track 3,422,151 n_bridges 48 n_tunnels 1 n_helper_districts 0; cut 1,562k fill 1,485k m3 (214 s)
+   3521 trial moves, 184 PIs could improve, 44 moves taken {'slide/radius': 34, 'drop': 3, 'bend': 2, 'split': 3, 'merge': 2}, gain 848,740
+   realized on the whole line: 19,127 (claimed 848,740)
+round 24: step 100 m, 303 PIs, 136.64 km, cost 13,613,229 earth 5,161,480 trestle 2,009,487 tunnel 417,500 run 1,581,425 helpers 0 curves 1,027,242 track 3,416,096 n_bridges 43 n_tunnels 2 n_helper_districts 0; cut 1,592k fill 1,511k m3 (223 s)
+   3991 trial moves, 175 PIs could improve, 42 moves taken {'slide/radius': 34, 'drop': 4, 'merge': 1, 'split': 2, 'bend': 1}, gain 1,065,778
+   realized on the whole line: -52,374 (claimed 1,065,778)
+round 25: step 100 m, 301 PIs, 137.03 km, cost 13,710,022 earth 5,246,125 trestle 2,294,287 tunnel 190,000 run 1,545,215 helpers 0 curves 1,008,718 track 3,425,676 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,537k fill 1,821k m3 (231 s)
+   3275 trial moves, 160 PIs could improve, 40 moves taken {'slide/radius': 31, 'bend': 3, 'split': 2, 'merge': 2, 'drop': 2}, gain 2,642,657
+   realized on the whole line: -1,189,328 (claimed 2,642,657)
+round 26: step 100 m, 302 PIs, 137.47 km, cost 14,642,881 earth 5,702,451 trestle 2,754,640 tunnel 190,000 run 1,544,345 helpers 0 curves 1,014,616 track 3,436,829 n_bridges 44 n_tunnels 1 n_helper_districts 0; cut 1,557k fill 2,062k m3 (239 s)
+   3547 trial moves, 169 PIs could improve, 40 moves taken {'slide/radius': 34, 'split': 3, 'drop': 1, 'merge': 2}, gain 2,041,524
+   realized on the whole line: 955,552 (claimed 2,041,524)
+round 27: step 100 m, 302 PIs, 137.24 km, cost 13,851,600 earth 5,137,169 trestle 2,601,151 tunnel 190,000 run 1,494,185 helpers 0 curves 998,033 track 3,431,061 n_bridges 41 n_tunnels 1 n_helper_districts 0; cut 1,456k fill 2,017k m3 (248 s)
+   3440 trial moves, 165 PIs could improve, 39 moves taken {'slide/radius': 32, 'merge': 2, 'drop': 3, 'split': 2}, gain 1,420,805
+   realized on the whole line: 2,386 (claimed 1,420,805)
+round 28: step 100 m, 299 PIs, 136.70 km, cost 13,678,214 earth 4,750,002 trestle 2,799,851 tunnel 190,000 run 1,530,315 helpers 0 curves 990,500 track 3,417,546 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,377k fill 1,962k m3 (257 s)
+   3959 trial moves, 159 PIs could improve, 37 moves taken {'slide/radius': 32, 'drop': 2, 'merge': 2, 'split': 1}, gain 1,816,678
+   realized on the whole line: 750,977 (claimed 1,816,678)
+round 29: step 100 m, 296 PIs, 136.58 km, cost 13,570,789 earth 5,132,108 trestle 2,018,709 tunnel 455,000 run 1,598,325 helpers 0 curves 952,206 track 3,414,441 n_bridges 38 n_tunnels 2 n_helper_districts 0; cut 1,455k fill 1,932k m3 (266 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3099 trial moves, 157 PIs could improve, 40 moves taken {'slide/radius': 34, 'drop': 3, 'split': 1, 'bend': 1, 'merge': 1}, gain 822,700
+   realized on the whole line: -106,702 (claimed 822,700)
+round 30: step 100 m, 294 PIs, 136.82 km, cost 13,635,271 earth 5,047,034 trestle 2,426,536 tunnel 190,000 run 1,593,265 helpers 0 curves 957,859 track 3,420,577 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,425k fill 2,004k m3 (275 s)
+   3698 trial moves, 150 PIs could improve, 36 moves taken {'split': 4, 'slide/radius': 28, 'drop': 3, 'merge': 1}, gain 922,710
+   realized on the whole line: 202,695 (claimed 922,710)
+   no gain in 8 rounds: back to the best line (13,398,805), step 50 m
+round 31: step 50 m, 303 PIs, 136.89 km, cost 13,398,805 earth 4,936,375 trestle 2,294,202 tunnel 190,000 run 1,520,465 helpers 0 curves 1,035,611 track 3,422,151 n_bridges 48 n_tunnels 1 n_helper_districts 0; cut 1,425k fill 2,165k m3 (285 s)
+   3985 trial moves, 218 PIs could improve, 47 moves taken {'slide/radius': 38, 'bend': 4, 'drop': 2, 'merge': 2, 'split': 1}, gain 1,254,115
+   realized on the whole line: 123,614 (claimed 1,254,115)
+round 32: step 50 m, 304 PIs, 136.89 km, cost 13,374,590 earth 4,839,639 trestle 2,354,788 tunnel 190,000 run 1,555,375 helpers 0 curves 1,012,439 track 3,422,349 n_bridges 51 n_tunnels 1 n_helper_districts 0; cut 1,458k fill 1,587k m3 (294 s)
+   4019 trial moves, 221 PIs could improve, 47 moves taken {'slide/radius': 39, 'bend': 2, 'drop': 2, 'split': 2, 'merge': 2}, gain 1,806,443
+   realized on the whole line: 481,844 (claimed 1,806,443)
+round 33: step 50 m, 304 PIs, 136.89 km, cost 13,084,155 earth 4,923,377 trestle 1,974,523 tunnel 227,500 run 1,520,405 helpers 0 curves 1,016,055 track 3,422,294 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,497k fill 1,581k m3 (304 s)
+   3762 trial moves, 216 PIs could improve, 45 moves taken {'slide/radius': 42, 'merge': 2, 'split': 1}, gain 1,403,883
+   realized on the whole line: 101,157 (claimed 1,403,883)
+round 34: step 50 m, 303 PIs, 136.81 km, cost 12,870,978 earth 4,793,770 trestle 1,943,296 tunnel 190,000 run 1,514,135 helpers 0 curves 1,009,571 track 3,420,206 n_bridges 40 n_tunnels 1 n_helper_districts 0; cut 1,462k fill 1,563k m3 (313 s)
+   3726 trial moves, 217 PIs could improve, 46 moves taken {'slide/radius': 44, 'drop': 2}, gain 1,002,548
+   realized on the whole line: -234,404 (claimed 1,002,548)
+round 35: step 50 m, 301 PIs, 136.65 km, cost 12,891,442 earth 4,819,369 trestle 1,897,833 tunnel 190,000 run 1,562,155 helpers 0 curves 1,005,954 track 3,416,131 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,446k fill 1,602k m3 (321 s)
+   3760 trial moves, 204 PIs could improve, 45 moves taken {'merge': 2, 'drop': 4, 'slide/radius': 37, 'bend': 2}, gain 2,160,611
+   realized on the whole line: 467,875 (claimed 2,160,611)
+round 36: step 50 m, 297 PIs, 136.43 km, cost 12,541,742 earth 4,640,931 trestle 1,702,860 tunnel 342,500 run 1,469,865 helpers 0 curves 974,721 track 3,410,865 n_bridges 42 n_tunnels 2 n_helper_districts 0; cut 1,427k fill 1,518k m3 (329 s)
+   3923 trial moves, 209 PIs could improve, 41 moves taken {'drop': 1, 'slide/radius': 35, 'merge': 2, 'bend': 1, 'split': 2}, gain 2,346,883
+   realized on the whole line: -88,892 (claimed 2,346,883)
+round 37: step 50 m, 297 PIs, 136.62 km, cost 12,692,541 earth 4,572,549 trestle 1,828,776 tunnel 380,000 run 1,541,435 helpers 0 curves 954,366 track 3,415,415 n_bridges 43 n_tunnels 2 n_helper_districts 0; cut 1,416k fill 1,507k m3 (337 s)
+   3502 trial moves, 199 PIs could improve, 40 moves taken {'slide/radius': 32, 'bend': 3, 'drop': 4, 'merge': 1}, gain 1,884,180
+   realized on the whole line: -399,775 (claimed 1,884,180)
+round 38: step 50 m, 295 PIs, 136.62 km, cost 12,966,757 earth 4,530,030 trestle 2,161,293 tunnel 417,500 run 1,499,195 helpers 0 curves 943,220 track 3,415,520 n_bridges 46 n_tunnels 2 n_helper_districts 0; cut 1,367k fill 1,577k m3 (345 s)
+   3580 trial moves, 189 PIs could improve, 41 moves taken {'merge': 1, 'slide/radius': 38, 'drop': 1, 'bend': 1}, gain 2,104,230
+   realized on the whole line: 276,352 (claimed 2,104,230)
+round 39: step 50 m, 294 PIs, 136.83 km, cost 13,080,001 earth 4,896,286 trestle 1,971,389 tunnel 342,500 run 1,502,425 helpers 0 curves 946,753 track 3,420,647 n_bridges 42 n_tunnels 2 n_helper_districts 0; cut 1,410k fill 1,792k m3 (353 s)
+   3513 trial moves, 191 PIs could improve, 39 moves taken {'slide/radius': 33, 'bend': 3, 'split': 1, 'merge': 1, 'drop': 1}, gain 1,291,018
+   realized on the whole line: -14,058 (claimed 1,291,018)
+round 40: step 50 m, 296 PIs, 136.71 km, cost 12,863,389 earth 4,778,624 trestle 2,054,295 tunnel 190,000 run 1,462,685 helpers 0 curves 959,975 track 3,417,810 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,455k fill 1,528k m3 (362 s)
+   3904 trial moves, 196 PIs could improve, 45 moves taken {'slide/radius': 41, 'merge': 3, 'drop': 1}, gain 1,706,076
+   realized on the whole line: 88,261 (claimed 1,706,076)
+round 41: step 50 m, 292 PIs, 136.73 km, cost 12,738,551 earth 4,759,893 trestle 1,861,419 tunnel 227,500 run 1,528,705 helpers 0 curves 942,737 track 3,418,297 n_bridges 41 n_tunnels 1 n_helper_districts 0; cut 1,470k fill 1,474k m3 (371 s)
+   3445 trial moves, 183 PIs could improve, 42 moves taken {'slide/radius': 38, 'drop': 1, 'merge': 2, 'bend': 1}, gain 1,151,928
+   realized on the whole line: 92,095 (claimed 1,151,928)
+round 42: step 50 m, 290 PIs, 136.36 km, cost 12,651,513 earth 4,573,898 trestle 2,001,829 tunnel 227,500 run 1,508,515 helpers 0 curves 930,771 track 3,409,001 n_bridges 44 n_tunnels 1 n_helper_districts 0; cut 1,415k fill 1,414k m3 (379 s)
+   3532 trial moves, 186 PIs could improve, 40 moves taken {'slide/radius': 35, 'merge': 2, 'split': 1, 'bend': 1, 'drop': 1}, gain 1,204,439
+   realized on the whole line: -158,119 (claimed 1,204,439)
+round 43: step 50 m, 289 PIs, 136.22 km, cost 12,722,469 earth 4,279,913 trestle 2,452,737 tunnel 190,000 run 1,469,925 helpers 0 curves 924,286 track 3,405,608 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,318k fill 1,482k m3 (387 s)
+   3400 trial moves, 175 PIs could improve, 39 moves taken {'slide/radius': 35, 'split': 2, 'drop': 2}, gain 1,550,908
+   realized on the whole line: -96,069 (claimed 1,550,908)
+   no gain in 8 rounds: back to the best line (12,541,742), step 25 m
+round 44: step 25 m, 297 PIs, 136.43 km, cost 12,541,742 earth 4,640,931 trestle 1,702,860 tunnel 342,500 run 1,469,865 helpers 0 curves 974,721 track 3,410,865 n_bridges 42 n_tunnels 2 n_helper_districts 0; cut 1,330k fill 1,423k m3 (395 s)
+   3923 trial moves, 237 PIs could improve, 42 moves taken {'drop': 1, 'merge': 2, 'slide/radius': 35, 'bend': 3, 'split': 1}, gain 2,292,185
+   realized on the whole line: 306,962 (claimed 2,292,185)
+round 45: step 25 m, 298 PIs, 136.72 km, cost 12,503,815 earth 4,644,462 trestle 1,746,813 tunnel 190,000 run 1,543,185 helpers 0 curves 961,464 track 3,417,891 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,371k fill 1,700k m3 (404 s)
+   3666 trial moves, 229 PIs could improve, 43 moves taken {'slide/radius': 36, 'drop': 2, 'bend': 3, 'merge': 2}, gain 1,985,095
+   realized on the whole line: -147,541 (claimed 1,985,095)
+round 46: step 25 m, 297 PIs, 136.19 km, cost 12,677,882 earth 4,637,023 trestle 1,914,924 tunnel 190,000 run 1,579,115 helpers 0 curves 952,177 track 3,404,643 n_bridges 44 n_tunnels 1 n_helper_districts 0; cut 1,375k fill 1,642k m3 (413 s)
+   3731 trial moves, 218 PIs could improve, 47 moves taken {'slide/radius': 43, 'bend': 2, 'split': 1, 'merge': 1}, gain 1,738,414
+   realized on the whole line: -259,007 (claimed 1,738,414)
+round 47: step 25 m, 299 PIs, 136.32 km, cost 12,619,956 earth 4,695,817 trestle 1,824,575 tunnel 190,000 run 1,533,185 helpers 0 curves 968,266 track 3,408,113 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,360k fill 1,746k m3 (421 s)
+   3751 trial moves, 223 PIs could improve, 45 moves taken {'slide/radius': 38, 'bend': 5, 'drop': 1, 'split': 1}, gain 1,436,340
+   realized on the whole line: 638,187 (claimed 1,436,340)
+round 48: step 25 m, 304 PIs, 136.25 km, cost 12,188,562 earth 4,424,535 trestle 1,701,933 tunnel 190,000 run 1,502,395 helpers 0 curves 963,437 track 3,406,263 n_bridges 41 n_tunnels 1 n_helper_districts 0; cut 1,311k fill 1,632k m3 (430 s)
+   4004 trial moves, 225 PIs could improve, 46 moves taken {'bend': 4, 'merge': 2, 'slide/radius': 37, 'split': 3}, gain 2,023,656
+   realized on the whole line: -619,629 (claimed 2,023,656)
+round 49: step 25 m, 309 PIs, 136.29 km, cost 12,428,370 earth 4,298,637 trestle 2,003,047 tunnel 190,000 run 1,554,305 helpers 0 curves 975,013 track 3,407,368 n_bridges 46 n_tunnels 1 n_helper_districts 0; cut 1,326k fill 1,499k m3 (438 s)
+   3796 trial moves, 224 PIs could improve, 43 moves taken {'slide/radius': 38, 'split': 1, 'merge': 2, 'bend': 1, 'drop': 1}, gain 1,329,182
+   realized on the whole line: 343,273 (claimed 1,329,182)
+round 50: step 25 m, 308 PIs, 136.03 km, cost 12,383,548 earth 4,326,165 trestle 1,898,204 tunnel 227,500 run 1,574,855 helpers 0 curves 955,996 track 3,400,828 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,340k fill 1,480k m3 (447 s)
+   3815 trial moves, 229 PIs could improve, 44 moves taken {'slide/radius': 39, 'merge': 2, 'split': 1, 'drop': 1, 'bend': 1}, gain 1,759,054
+   realized on the whole line: -65,560 (claimed 1,759,054)
+round 51: step 25 m, 307 PIs, 135.97 km, cost 12,586,152 earth 4,324,512 trestle 2,114,113 tunnel 227,500 run 1,578,645 helpers 0 curves 942,219 track 3,399,164 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,277k fill 1,622k m3 (455 s)
+   3738 trial moves, 226 PIs could improve, 46 moves taken {'slide/radius': 34, 'merge': 5, 'split': 2, 'bend': 2, 'drop': 3}, gain 2,374,767
+   realized on the whole line: -166,964 (claimed 2,374,767)
+round 52: step 25 m, 303 PIs, 136.12 km, cost 12,374,735 earth 3,890,416 trestle 2,187,521 tunnel 380,000 run 1,576,765 helpers 0 curves 937,039 track 3,402,994 n_bridges 38 n_tunnels 2 n_helper_districts 0; cut 1,207k fill 1,416k m3 (464 s)
+   4009 trial moves, 226 PIs could improve, 43 moves taken {'split': 1, 'slide/radius': 39, 'drop': 1, 'merge': 1, 'bend': 1}, gain 1,313,370
+   realized on the whole line: 679,075 (claimed 1,313,370)
+round 53: step 25 m, 303 PIs, 136.29 km, cost 11,882,691 earth 3,863,835 trestle 1,813,076 tunnel 380,000 run 1,483,405 helpers 0 curves 935,189 track 3,407,186 n_bridges 41 n_tunnels 2 n_helper_districts 0; cut 1,214k fill 1,408k m3 (474 s)
+   3614 trial moves, 216 PIs could improve, 45 moves taken {'split': 1, 'merge': 4, 'bend': 2, 'slide/radius': 37, 'drop': 1}, gain 1,745,202
+   realized on the whole line: 368,306 (claimed 1,745,202)
+round 54: step 25 m, 301 PIs, 136.29 km, cost 11,831,407 earth 3,789,375 trestle 1,813,669 tunnel 380,000 run 1,504,845 helpers 0 curves 936,181 track 3,407,337 n_bridges 40 n_tunnels 2 n_helper_districts 0; cut 1,178k fill 1,436k m3 (484 s)
+   3835 trial moves, 208 PIs could improve, 42 moves taken {'slide/radius': 38, 'drop': 2, 'merge': 1, 'split': 1}, gain 1,509,215
+   realized on the whole line: -68,645 (claimed 1,509,215)
+round 55: step 25 m, 299 PIs, 136.16 km, cost 11,907,799 earth 3,800,117 trestle 1,865,522 tunnel 380,000 run 1,533,925 helpers 0 curves 924,290 track 3,403,945 n_bridges 40 n_tunnels 2 n_helper_districts 0; cut 1,146k fill 1,476k m3 (495 s)
+C:\Users\dibuj\dev\NarrowGauge\mods\UintahAndWestern\lore\terrain-survey\cost.py:696: RuntimeWarning: All-NaN slice encountered
+  rb = np.nanmax(g5[i + 4:i + 17]) if i + 4 < len(g5) else np.nan
+   3494 trial moves, 202 PIs could improve, 45 moves taken {'slide/radius': 37, 'drop': 2, 'bend': 4, 'split': 2}, gain 2,009,086
+   realized on the whole line: 67,682 (claimed 2,009,086)
+round 56: step 25 m, 303 PIs, 136.33 km, cost 11,623,707 earth 3,833,857 trestle 1,689,042 tunnel 227,500 run 1,529,905 helpers 0 curves 935,157 track 3,408,246 n_bridges 40 n_tunnels 1 n_helper_districts 0; cut 1,191k fill 1,411k m3 (505 s)
+   4000 trial moves, 213 PIs could improve, 44 moves taken {'slide/radius': 39, 'bend': 2, 'merge': 2, 'split': 1}, gain 1,832,330
+   realized on the whole line: 225,957 (claimed 1,832,330)
+round 57: step 25 m, 304 PIs, 136.45 km, cost 11,505,177 earth 4,031,946 trestle 1,444,800 tunnel 190,000 run 1,516,955 helpers 0 curves 910,281 track 3,411,194 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,268k fill 1,396k m3 (516 s)
+   3533 trial moves, 200 PIs could improve, 41 moves taken {'slide/radius': 38, 'drop': 2, 'merge': 1}, gain 998,161
+   realized on the whole line: -255,352 (claimed 998,161)
+round 58: step 25 m, 301 PIs, 136.31 km, cost 11,675,730 earth 3,948,831 trestle 1,652,280 tunnel 227,500 run 1,524,735 helpers 0 curves 914,720 track 3,407,665 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,176k fill 1,559k m3 (526 s)
+   3666 trial moves, 195 PIs could improve, 43 moves taken {'slide/radius': 38, 'merge': 1, 'bend': 1, 'drop': 2, 'split': 1}, gain 1,825,534
+   realized on the whole line: -317,032 (claimed 1,825,534)
+round 59: step 25 m, 300 PIs, 136.36 km, cost 11,635,333 earth 3,802,555 trestle 1,767,239 tunnel 227,500 run 1,516,455 helpers 0 curves 912,655 track 3,408,929 n_bridges 46 n_tunnels 1 n_helper_districts 0; cut 1,164k fill 1,470k m3 (535 s)
+   3527 trial moves, 198 PIs could improve, 41 moves taken {'slide/radius': 37, 'merge': 4}, gain 1,262,560
+   realized on the whole line: -72,249 (claimed 1,262,560)
+round 60: step 25 m, 296 PIs, 136.35 km, cost 11,597,781 earth 3,844,126 trestle 1,755,892 tunnel 190,000 run 1,494,815 helpers 0 curves 904,182 track 3,408,766 n_bridges 41 n_tunnels 1 n_helper_districts 0; cut 1,204k fill 1,398k m3 (544 s)
+   3905 trial moves, 203 PIs could improve, 42 moves taken {'slide/radius': 39, 'bend': 2, 'drop': 1}, gain 1,804,841
+   realized on the whole line: 535,064 (claimed 1,804,841)
+round 61: step 25 m, 297 PIs, 136.37 km, cost 11,594,794 earth 4,000,316 trestle 1,546,394 tunnel 190,000 run 1,539,395 helpers 0 curves 909,442 track 3,409,247 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,266k fill 1,388k m3 (553 s)
+   3421 trial moves, 186 PIs could improve, 40 moves taken {'slide/radius': 37, 'bend': 1, 'merge': 1, 'split': 1}, gain 1,726,583
+   realized on the whole line: 44,291 (claimed 1,726,583)
+round 62: step 25 m, 298 PIs, 136.31 km, cost 11,616,308 earth 4,037,910 trestle 1,549,077 tunnel 190,000 run 1,536,995 helpers 0 curves 894,628 track 3,407,698 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,232k fill 1,475k m3 (561 s)
+   3539 trial moves, 195 PIs could improve, 44 moves taken {'bend': 2, 'drop': 1, 'slide/radius': 41}, gain 1,914,131
+   realized on the whole line: -484,058 (claimed 1,914,131)
+round 63: step 25 m, 299 PIs, 136.18 km, cost 11,580,944 earth 3,889,446 trestle 1,717,060 tunnel 190,000 run 1,495,455 helpers 0 curves 884,475 track 3,404,509 n_bridges 40 n_tunnels 1 n_helper_districts 0; cut 1,251k fill 1,305k m3 (570 s)
+   3610 trial moves, 183 PIs could improve, 42 moves taken {'slide/radius': 35, 'merge': 1, 'split': 3, 'drop': 3}, gain 2,712,732
+   realized on the whole line: 36,603 (claimed 2,712,732)
+round 64: step 25 m, 298 PIs, 136.27 km, cost 11,808,589 earth 4,086,280 trestle 1,692,558 tunnel 190,000 run 1,546,355 helpers 0 curves 886,618 track 3,406,779 n_bridges 40 n_tunnels 1 n_helper_districts 0; cut 1,262k fill 1,417k m3 (580 s)
+   3921 trial moves, 180 PIs could improve, 43 moves taken {'slide/radius': 35, 'split': 2, 'bend': 2, 'drop': 4}, gain 1,292,907
+   realized on the whole line: 481,282 (claimed 1,292,907)
+   no gain in 8 rounds: back to the best line (11,505,177), step 12 m
+round 65: step 12 m, 304 PIs, 136.45 km, cost 11,505,177 earth 4,031,946 trestle 1,444,800 tunnel 190,000 run 1,516,955 helpers 0 curves 910,281 track 3,411,194 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,273k fill 1,305k m3 (593 s)
+   4013 trial moves, 236 PIs could improve, 41 moves taken {'split': 2, 'slide/radius': 35, 'bend': 2, 'drop': 1, 'merge': 1}, gain 1,189,183
+   realized on the whole line: 18,417 (claimed 1,189,183)
+round 66: step 12 m, 306 PIs, 136.28 km, cost 11,503,508 earth 3,857,667 trestle 1,581,216 tunnel 227,500 run 1,515,875 helpers 0 curves 914,139 track 3,407,111 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,186k fill 1,430k m3 (604 s)
+   3676 trial moves, 237 PIs could improve, 47 moves taken {'bend': 6, 'slide/radius': 39, 'merge': 1, 'split': 1}, gain 1,612,293
+   realized on the whole line: 71,443 (claimed 1,612,293)
+round 67: step 12 m, 312 PIs, 136.07 km, cost 11,302,760 earth 3,831,900 trestle 1,474,265 tunnel 190,000 run 1,496,085 helpers 0 curves 908,681 track 3,401,829 n_bridges 37 n_tunnels 1 n_helper_districts 0; cut 1,220k fill 1,356k m3 (614 s)
+   3990 trial moves, 240 PIs could improve, 47 moves taken {'merge': 2, 'drop': 1, 'slide/radius': 41, 'bend': 3}, gain 2,273,036
+   realized on the whole line: -486,121 (claimed 2,273,036)
+round 68: step 12 m, 312 PIs, 136.21 km, cost 11,563,160 earth 3,789,362 trestle 1,704,636 tunnel 227,500 run 1,522,355 helpers 0 curves 914,068 track 3,405,239 n_bridges 44 n_tunnels 1 n_helper_districts 0; cut 1,184k fill 1,360k m3 (626 s)
+   4111 trial moves, 240 PIs could improve, 46 moves taken {'slide/radius': 39, 'merge': 1, 'drop': 5, 'bend': 1}, gain 1,515,205
+   realized on the whole line: 614,910 (claimed 1,515,205)
+round 69: step 12 m, 307 PIs, 136.13 km, cost 11,365,800 earth 3,784,062 trestle 1,566,062 tunnel 190,000 run 1,538,965 helpers 0 curves 883,550 track 3,403,160 n_bridges 37 n_tunnels 1 n_helper_districts 0; cut 1,204k fill 1,298k m3 (638 s)
+   3656 trial moves, 231 PIs could improve, 47 moves taken {'bend': 4, 'slide/radius': 38, 'split': 3, 'merge': 1, 'drop': 1}, gain 1,771,066
+   realized on the whole line: -40,433 (claimed 1,771,066)
+round 70: step 12 m, 312 PIs, 136.07 km, cost 11,325,781 earth 3,772,185 trestle 1,545,112 tunnel 190,000 run 1,511,365 helpers 0 curves 905,457 track 3,401,661 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,169k fill 1,398k m3 (650 s)
+   3913 trial moves, 235 PIs could improve, 44 moves taken {'slide/radius': 40, 'drop': 2, 'bend': 2}, gain 1,984,005
+   realized on the whole line: 65,747 (claimed 1,984,005)
+round 71: step 12 m, 312 PIs, 135.91 km, cost 11,159,041 earth 3,561,068 trestle 1,593,825 tunnel 190,000 run 1,503,505 helpers 0 curves 912,841 track 3,397,803 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,178k fill 1,174k m3 (661 s)
+   3824 trial moves, 230 PIs could improve, 46 moves taken {'slide/radius': 39, 'drop': 3, 'bend': 3, 'merge': 1}, gain 890,859
+   realized on the whole line: -91,527 (claimed 890,859)
+round 72: step 12 m, 311 PIs, 135.80 km, cost 11,122,745 earth 3,623,428 trestle 1,488,559 tunnel 227,500 run 1,492,205 helpers 0 curves 896,080 track 3,394,973 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,174k fill 1,262k m3 (672 s)
+   4075 trial moves, 231 PIs could improve, 45 moves taken {'slide/radius': 43, 'bend': 2}, gain 1,838,619
+   realized on the whole line: -333,740 (claimed 1,838,619)
+round 73: step 12 m, 313 PIs, 136.01 km, cost 11,382,612 earth 3,595,236 trestle 1,701,923 tunnel 227,500 run 1,558,185 helpers 0 curves 899,638 track 3,400,130 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,116k fill 1,360k m3 (683 s)
+   3774 trial moves, 223 PIs could improve, 44 moves taken {'slide/radius': 41, 'bend': 2, 'merge': 1}, gain 2,151,726
+   realized on the whole line: 704,477 (claimed 2,151,726)
+round 74: step 12 m, 314 PIs, 135.94 km, cost 11,074,179 earth 3,535,830 trestle 1,499,086 tunnel 190,000 run 1,550,405 helpers 0 curves 900,286 track 3,398,572 n_bridges 35 n_tunnels 1 n_helper_districts 0; cut 1,117k fill 1,293k m3 (694 s)
+   3870 trial moves, 228 PIs could improve, 45 moves taken {'slide/radius': 40, 'bend': 3, 'drop': 2}, gain 1,132,460
+   realized on the whole line: -79,577 (claimed 1,132,460)
+round 75: step 12 m, 315 PIs, 136.20 km, cost 11,059,521 earth 3,530,537 trestle 1,489,214 tunnel 227,500 run 1,502,285 helpers 0 curves 905,109 track 3,404,876 n_bridges 36 n_tunnels 1 n_helper_districts 0; cut 1,169k fill 1,184k m3 (705 s)
+   3812 trial moves, 234 PIs could improve, 48 moves taken {'slide/radius': 43, 'drop': 3, 'bend': 1, 'merge': 1}, gain 1,155,946
+   realized on the whole line: -338,006 (claimed 1,155,946)
+round 76: step 12 m, 312 PIs, 136.09 km, cost 11,113,415 earth 3,428,825 trestle 1,693,415 tunnel 190,000 run 1,497,535 helpers 0 curves 901,403 track 3,402,237 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,103k fill 1,232k m3 (716 s)
+   4097 trial moves, 224 PIs could improve, 45 moves taken {'slide/radius': 40, 'merge': 3, 'bend': 2}, gain 967,196
+   realized on the whole line: 295,997 (claimed 967,196)
+round 77: step 12 m, 311 PIs, 136.03 km, cost 11,130,753 earth 3,513,144 trestle 1,609,677 tunnel 190,000 run 1,531,635 helpers 0 curves 885,623 track 3,400,674 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,072k fill 1,390k m3 (728 s)
+   3729 trial moves, 217 PIs could improve, 42 moves taken {'slide/radius': 36, 'bend': 1, 'merge': 2, 'drop': 2, 'split': 1}, gain 945,569
+   realized on the whole line: -699,956 (claimed 945,569)
+round 78: step 12 m, 309 PIs, 135.89 km, cost 11,307,543 earth 3,523,600 trestle 1,723,885 tunnel 190,000 run 1,602,715 helpers 0 curves 870,091 track 3,397,252 n_bridges 41 n_tunnels 1 n_helper_districts 0; cut 1,089k fill 1,347k m3 (739 s)
+   3677 trial moves, 218 PIs could improve, 46 moves taken {'slide/radius': 42, 'bend': 3, 'drop': 1}, gain 952,305
+   realized on the whole line: 690,510 (claimed 952,305)
+round 79: step 12 m, 311 PIs, 136.07 km, cost 11,032,548 earth 3,463,512 trestle 1,550,168 tunnel 227,500 run 1,526,735 helpers 0 curves 862,991 track 3,401,642 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,137k fill 1,219k m3 (750 s)
+   3824 trial moves, 226 PIs could improve, 47 moves taken {'slide/radius': 40, 'merge': 1, 'bend': 5, 'drop': 1}, gain 1,638,385
+   realized on the whole line: -226,443 (claimed 1,638,385)
+round 80: step 12 m, 314 PIs, 136.08 km, cost 11,265,472 earth 3,442,210 trestle 1,766,982 tunnel 227,500 run 1,541,335 helpers 0 curves 885,350 track 3,402,096 n_bridges 45 n_tunnels 1 n_helper_districts 0; cut 1,057k fill 1,377k m3 (762 s)
+   4122 trial moves, 234 PIs could improve, 46 moves taken {'slide/radius': 42, 'bend': 1, 'drop': 3}, gain 1,330,047
+   realized on the whole line: -125,937 (claimed 1,330,047)
+round 81: step 12 m, 312 PIs, 136.07 km, cost 11,174,788 earth 3,323,901 trestle 1,831,101 tunnel 227,500 run 1,520,775 helpers 0 curves 869,864 track 3,401,647 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,096k fill 1,154k m3 (773 s)
+   3787 trial moves, 235 PIs could improve, 47 moves taken {'slide/radius': 41, 'bend': 5, 'merge': 1}, gain 1,622,906
+   realized on the whole line: 449,534 (claimed 1,622,906)
+round 82: step 12 m, 316 PIs, 136.00 km, cost 10,903,244 earth 3,368,664 trestle 1,570,224 tunnel 190,000 run 1,500,565 helpers 0 curves 873,886 track 3,399,904 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,104k fill 1,189k m3 (784 s)
+   3916 trial moves, 229 PIs could improve, 49 moves taken {'slide/radius': 47, 'bend': 2}, gain 1,412,276
+   realized on the whole line: 335,473 (claimed 1,412,276)
+round 83: step 12 m, 318 PIs, 136.03 km, cost 10,813,995 earth 3,349,833 trestle 1,485,447 tunnel 227,500 run 1,471,355 helpers 0 curves 879,140 track 3,400,719 n_bridges 37 n_tunnels 1 n_helper_districts 0; cut 1,104k fill 1,193k m3 (796 s)
+   3872 trial moves, 228 PIs could improve, 44 moves taken {'bend': 1, 'slide/radius': 39, 'split': 2, 'drop': 1, 'merge': 1}, gain 1,253,250
+   realized on the whole line: -638,125 (claimed 1,253,250)
+round 84: step 12 m, 319 PIs, 135.84 km, cost 11,222,353 earth 3,417,424 trestle 1,824,438 tunnel 227,500 run 1,479,715 helpers 0 curves 877,382 track 3,395,895 n_bridges 42 n_tunnels 1 n_helper_districts 0; cut 1,094k fill 1,254k m3 (806 s)
+   4183 trial moves, 229 PIs could improve, 47 moves taken {'slide/radius': 42, 'merge': 1, 'drop': 4}, gain 1,863,498
+   realized on the whole line: 112,898 (claimed 1,863,498)
+round 85: step 12 m, 314 PIs, 135.94 km, cost 10,979,450 earth 3,426,787 trestle 1,584,418 tunnel 190,000 run 1,507,095 helpers 0 curves 872,528 track 3,398,622 n_bridges 40 n_tunnels 1 n_helper_districts 0; cut 1,096k fill 1,253k m3 (818 s)
+   3758 trial moves, 229 PIs could improve, 48 moves taken {'slide/radius': 42, 'merge': 2, 'split': 2, 'bend': 2}, gain 1,826,718
+   realized on the whole line: -167,248 (claimed 1,826,718)
+round 86: step 12 m, 316 PIs, 136.02 km, cost 11,127,406 earth 3,484,169 trestle 1,664,308 tunnel 190,000 run 1,519,315 helpers 0 curves 869,015 track 3,400,599 n_bridges 39 n_tunnels 1 n_helper_districts 0; cut 1,115k fill 1,308k m3 (829 s)
+   3936 trial moves, 231 PIs could improve, 43 moves taken {'slide/radius': 41, 'merge': 2}, gain 1,445,498
+   realized on the whole line: -380,299 (claimed 1,445,498)
+round 87: step 12 m, 314 PIs, 135.99 km, cost 11,376,228 earth 3,393,845 trestle 1,973,761 tunnel 190,000 run 1,540,205 helpers 0 curves 878,661 track 3,399,756 n_bridges 47 n_tunnels 1 n_helper_districts 0; cut 1,043k fill 1,285k m3 (840 s)
+   3733 trial moves, 221 PIs could improve, 44 moves taken {'slide/radius': 38, 'merge': 1, 'split': 1, 'drop': 3, 'bend': 1}, gain 1,707,755
+   realized on the whole line: 413,148 (claimed 1,707,755)
+round 88: step 12 m, 312 PIs, 135.98 km, cost 11,090,986 earth 3,385,411 trestle 1,697,385 tunnel 227,500 run 1,510,465 helpers 0 curves 870,766 track 3,399,458 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,128k fill 1,111k m3 (851 s)
+   4090 trial moves, 226 PIs could improve, 46 moves taken {'slide/radius': 42, 'drop': 1, 'split': 1, 'bend': 2}, gain 1,363,892
+   realized on the whole line: -9,451 (claimed 1,363,892)
+round 89: step 12 m, 314 PIs, 136.16 km, cost 11,290,246 earth 3,559,223 trestle 1,726,459 tunnel 190,000 run 1,544,625 helpers 0 curves 866,031 track 3,403,909 n_bridges 43 n_tunnels 1 n_helper_districts 0; cut 1,124k fill 1,284k m3 (861 s)
+   3753 trial moves, 222 PIs could improve, 43 moves taken {'slide/radius': 37, 'split': 2, 'drop': 2, 'bend': 1, 'merge': 1}, gain 1,482,059
+   realized on the whole line: 122,170 (claimed 1,482,059)
+round 90: step 12 m, 314 PIs, 136.17 km, cost 11,008,071 earth 3,551,634 trestle 1,502,585 tunnel 190,000 run 1,489,165 helpers 0 curves 870,460 track 3,404,228 n_bridges 38 n_tunnels 1 n_helper_districts 0; cut 1,154k fill 1,225k m3 (872 s)
+   3878 trial moves, 216 PIs could improve, 47 moves taken {'split': 2, 'merge': 1, 'slide/radius': 42, 'drop': 1, 'bend': 1}, gain 1,763,753
+   realized on the whole line: 301,575 (claimed 1,763,753)
+reloc/n3c.json: 136.03 km, 304 curves (radius median 108, p10 60, p90 200 m), 16964 deg, tangent 76% of length; max grade 2.80%, cut 1,103k m3 (650k rock), fill 1,194k m3, walls 19.8k m3 on 3.5 km, max cut 29.2 m, max fill 21.1 m; 37 trestles / 1.7 km, 1 tunnels / 0.12 km; on floodplain 6.5 km; over 3%: 0.0 km

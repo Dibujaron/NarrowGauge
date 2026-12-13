@@ -62,10 +62,13 @@ for key, nm, x, z0, z1 in (('300w', '300 West', X300W, MS(MS_t(X300W))[1], Z300N
                            ('200e', '200 East', X200E, Z100S + 1, Z100N - 1.5), ('300e', '300 East', X300E, Z100S + 1, Z100N - 1.5),
                            ('400e', '400 East', X400E, ZM - 1.5, Z100N - 1.5)):
     S.street(key, nm, [(x, z0), (x, z1)], 8.0, ends=(2.0, 2.0) if key in ('300w', '200w', '100w', 'center') else (0.0, 0.0))
-# ---- Shop Road: 100 West carries on south past Mill Street, swings southwest past the end of the MoW tracks, and runs
-# down the west side of the shops and the engine terminal (the westmost shop track is at x -346 to -363), 30 m clear
-X_SHOPRD = -392.0
-S.street('shoprd', 'Shop Road', [MS(MS_t(X100W)), (X100W, -360.0), (X_SHOPRD, -425.0), (X_SHOPRD, -745.0)], 8.0, ends=(0.0, 2.0))
+# ---- Shop Road: 100 West carries on south past Mill Street in one straight, a few degrees off the grid, down the west
+# side of the shops and the engine terminal to the ash pit (author, 2026-12-13: the old road's two turns made a Z; the
+# terminal now sits beside the yard). 13 m or more from every track; the shop yard is between it and the shop ladder.
+SHOPRD = [MS(MS_t(X100W)), np.array([-338.0, -725.0])]
+S.street('shoprd', 'Shop Road', SHOPRD, 8.0, ends=(0.0, 2.0))
+def shoprd_x(z):
+    (x0, z0), (x1, z1) = SHOPRD; return x0 + (x1 - x0) * (z - z0) / (z1 - z0)
 # ---- Front Street: the railroad street, from 100 South to Main, facing the depot across the station grounds --------
 sF0, sF1 = front_s(Z100S - 14), front_s(ZM)
 S.street('front', 'Front Street', [P(sF0, FRONT), P(sF1, FRONT)], 14.0, ends=(2.0, 0.0))
@@ -277,7 +280,7 @@ def yard(x, z):
     if x > 0 and z < ZM - 10 and x < 90: return False                   # Freight Street and the team track side
     if z < Z100S - 4 and off_ > -130: return False                      # Shop Row and the yard side
     if z < MS(MS_t(min(max(x, X300W), -150.0)))[1] - 70: return False   # south of Mill Street's houses
-    if z < -340 and x > X_SHOPRD - 60: return False                     # Shop Road and the shops
+    if z < -340 and x > shoprd_x(max(z, -725.0)) - 60: return False      # Shop Road, the shop yard and the shops
     if X100W - 10 < x < 20 and abs(z - ZM) < 32: return False           # Main Street's business frontage
     if abs(x - XC) < 32 and ZM < z < ZM + 95: return False             # Center Street's business
     if X100W - 40 < x < X100W + 50 and -345 < z < -260: return False    # the Mill Street corner
@@ -296,7 +299,7 @@ for key in ('100n', '200n', '300n', '100w', '200w', '300w', 'center', '200e', '3
     L_ = S.streets[key]['s'][-1]
     for side in ('L', 'R'): S.street_trees(key, side, 0.0, L_)
 for side in ('L', 'R'): S.street_trees('main', side, 0.0, sx('main', X100W - 60))
-for side in ('L', 'R'): S.street_trees('shoprd', side, sz('shoprd', -445.0), S.streets['shoprd']['s'][-1])   # the straight only
+S.street_trees('shoprd', 'R', sz('shoprd', -420.0), S.streets['shoprd']['s'][-1])   # the west side only: the shop yard is east
 
 # ---- check, draw, write ------------------------------------------------------------------------------------------
 probs = S.check()

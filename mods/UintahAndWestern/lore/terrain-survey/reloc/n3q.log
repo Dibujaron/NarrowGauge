@@ -1,0 +1,4 @@
+helper districts: none (--helpers none); ruling grade 3.0%
+mass-haul prices and 137 station joins from reloc/n3p-broad-pi.json
+276 PIs, 4 frozen, 135.16 km; 20 workers
+reloc/n3q.json: 135.16 km, 272 curves (radius median 148, p10 64, p90 389 m), 16579 deg, tangent 71% of length; max grade 3.00%, cut 1,035k m3 (443k rock), fill 1,767k m3, walls 28.7k m3 on 4.5 km, max cut 18.2 m, max fill 19.6 m; 70 trestles / 4.0 km, 4 tunnels / 0.50 km; on floodplain 7.8 km; over 3%: 0.0 km
