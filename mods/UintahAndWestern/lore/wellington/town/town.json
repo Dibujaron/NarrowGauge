@@ -547,20 +547,20 @@
  },
  "props": [
   {
-   "id": "rtm.mow.rex-bridge-pack/bridge-1",
+   "id": "dibujaron/ws-road-bridge-14",
    "label": "100 North bridge",
    "x": -56786.33,
    "z": -72307.0,
-   "y": 1647.79,
+   "y": 1648.92,
    "yaw": 90.0,
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-bridge-pack/bridge-1",
+   "id": "dibujaron/ws-road-bridge-14",
    "label": "400 East bridge",
    "x": -56667.0,
    "z": -72411.16,
-   "y": 1647.31,
+   "y": 1648.44,
    "yaw": 0.0,
    "parts": []
   },

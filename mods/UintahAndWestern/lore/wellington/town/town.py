@@ -59,7 +59,7 @@ def xC(z): return -57189.8 + (z + 72190.0) * (-31.2 / 244.7)   # the main's stra
 S.street('center', 'Center Street', [(xC(Z200N), Z200N), (xC(-72442.4), -72442.4)], 12.0, running=True)
 # 100 North meets Center Street from both sides on the grid line, at the wye switch (points at z -72287, frog about
 # -72305): the switch lies in the street, as on any street-running line
-BR = 7.0                                                                            # half a bridge (rex bridge-1, 14 m)
+BR = 7.0                                                                            # half a bridge (Western Structures road-bridge-14, 14 m)
 S.street('100n', '100 North', [(xC(Z100N) + 6.0, Z100N), (creek_x(Z100N) - BR, Z100N)], 8.0)
 S.street('100n-e', '100 North', [(creek_x(Z100N) + BR, Z100N), (X400E, Z100N)], 8.0, ends=(0.0, 2.0))
 Z100NW = Z100N

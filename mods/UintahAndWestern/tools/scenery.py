@@ -116,7 +116,7 @@ class Scene:
         if x0 is not None: m &= (c[:, 0] >= min(x0, x1)) & (c[:, 0] <= max(x0, x1))
         return c[m]
 
-    def bridge(self, key_a, key_b, label='Bridge', ident='rtm.mow.rex-bridge-pack/bridge-1', deck=1.13, folder='Streets'):
+    def bridge(self, key_a, key_b, label='Bridge', ident='dibujaron/ws-road-bridge-14', deck=0.0, folder='Streets'):
         """A bridge between the end of street key_a and the start of street key_b (the same street, split at a
         creek): the prop spans the gap, level, and both street ends are held at its deck height."""
         A_, B_ = self.streets[key_a]['P'][-1], self.streets[key_b]['P'][0]

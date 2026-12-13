@@ -657,6 +657,25 @@
           }
         }
       }
+    },
+    {
+      "identifier": "dibujaron/ws-road-bridge-14",
+      "metadata": {
+        "name": "Timber Road Bridge, 14 m",
+        "description": "County wagon-road bridge over a creek: 6 m plank deck on seven stringers with running planks, wheel guards and a post-and-rail, on pile bents at both banks and mid-span, plank bulkheads and wings behind the end bents. Origin at the deck's top surface on the centreline, mid-span; runs 14 m along Z. Piles run 6 m below the deck.",
+        "tags": [
+          "western",
+          "road",
+          "timber",
+          "bridge"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./road-bridge-14",
+        "cullingRadius": 20
+      }
     }
   ]
 }

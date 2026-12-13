@@ -231226,10 +231226,10 @@
     },
     "we-town-000-100-north-bridge": {
       "kind": "Prop",
-      "identifier": "rtm.mow.rex-bridge-pack/bridge-1",
+      "identifier": "dibujaron/ws-road-bridge-14",
       "position": [
         -56786.332,
-        1647.793,
+        1648.923,
         -72307.0
       ],
       "rotation": [
@@ -231246,10 +231246,10 @@
     },
     "we-town-001-400-east-bridge": {
       "kind": "Prop",
-      "identifier": "rtm.mow.rex-bridge-pack/bridge-1",
+      "identifier": "dibujaron/ws-road-bridge-14",
       "position": [
         -56667.0,
-        1647.307,
+        1648.437,
         -72411.162
       ],
       "rotation": [

@@ -947,7 +947,7 @@
    ],
    "front": "+z",
    "foundation": false,
-   "note": "timber pile bridge: 14 m long (local z), 5.2 m deck, deck top about 1.13 m above the origin, piles to -3 m (bounds from the bundle, 2026-12-11)",
+   "note": "narrow steel truss footbridge on concrete abutments: 12 m deck plate only 3.2 m wide, its top 0.11 m above the origin; the truss sides rise to 1.13 m, abutments 5.2 m wide to -3 m (meshes read from the bundle, 2026-12-13). Too narrow for a street: use dibujaron/ws-road-bridge-14",
    "height": 4.13
   },
   "rtm.mow.nick-building-pack/copper-concentrate-mill": {
@@ -1061,6 +1061,20 @@
    "height": 9.4,
    "foundation": false,
    "note": "track-hopper house over a stub track (origin at rail head on the centreline): open -Z end, closed +Z end past the bumper"
+  },
+  "dibujaron/ws-road-bridge-14": {
+   "front": "+z",
+   "min": [
+    -3.68,
+    -8.9
+   ],
+   "max": [
+    3.68,
+    8.9
+   ],
+   "height": 1.14,
+   "foundation": false,
+   "note": "timber wagon-road bridge, 6 m deck, 14 m span between the end bents (local z), plank wings 2 m further back into each bank; origin at the deck top mid-span; piles 6 m below the deck (prefab bounds from the build log, 2026-12-13)"
   },
   "dibujaron/ws-smelter-bridge-20": {
    "front": "-z",
