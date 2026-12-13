@@ -101,6 +101,38 @@ namespace UintahAndWestern
             ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill" }),   // Theodore, rv km 27.8-28.05
         };
 
+        // Branch towns (props and streets, by map-object key prefix): hidden until their branch stage is complete, shown by
+        // the stage's "<stage>-works" feature (as its house-track industries). Map objects only exist once the map loads,
+        // after the features are made, so the keys are collected as the MapObjectManager is built (MapObjectsPatch).
+        private static readonly (string stage, string[] prefixes)[] BranchTowns =
+        {
+            ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-" }),     // Theodore, Bridgeland
+        };
+        private static IEnumerable<string> WorksStages =>
+            BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Distinct();
+
+        internal static void AddBranchTownObjects(IEnumerable<string> keys)
+        {
+            if (!Active || keys == null) return;
+            var manager = MapFeatureManager.Shared;
+            if (manager == null || _featureRoot == null) { Loader.LogError("Branch towns: map features not ready"); return; }
+            var byObject = (Dictionary<string, List<MapFeature>>)AccessTools.Field(typeof(MapFeatureManager), "_featuresByMapObject").GetValue(manager);
+            var all = keys.ToList();
+            foreach (var t in BranchTowns)
+            {
+                var works = FindFeature(t.stage + "-works");
+                if (works == null) { Loader.LogError($"Branch towns: no feature {t.stage}-works"); continue; }
+                var mine = all.Where(k => t.prefixes.Any(k.StartsWith)).ToList();
+                works.mapObjectsEnableOnUnlock = (works.mapObjectsEnableOnUnlock ?? Array.Empty<string>()).Union(mine).ToArray();
+                foreach (string key in mine)
+                {
+                    if (!byObject.TryGetValue(key, out var list)) byObject[key] = list = new List<MapFeature>();
+                    if (!list.Contains(works)) list.Add(works);
+                }
+                Loader.Log($"Branch towns: {mine.Count} objects ({string.Join(", ", t.prefixes)}) shown when {t.stage} is complete");
+            }
+        }
+
         private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
 
         // Industry spurs as milestones: every segment whose id starts with the prefix (a yard_to_map site, S-yd-<site>-*)
@@ -249,9 +281,9 @@ namespace UintahAndWestern
                     works.includeIndustryIds = sp.industries;
                     works.mapObjectsEnableOnUnlock = sp.mapObjects;
                 }
-                foreach (var g in BranchHouseTracks.GroupBy(h => h.stage))
-                    Feature(g.Key + "-works", g.Key + " (industries)", Array.Empty<string>()).includeIndustryIds =
-                        g.SelectMany(h => h.industries).ToArray();
+                foreach (var stage in WorksStages)
+                    Feature(stage + "-works", stage + " (industries, towns)", Array.Empty<string>()).includeIndustryIds =
+                        BranchHouseTracks.Where(h => h.stage == stage).SelectMany(h => h.industries).ToArray();
                 foreach (var ds in DieselStands)
                 {
                     var f = Feature(ds.id, ds.title, Array.Empty<string>());
@@ -327,7 +359,7 @@ namespace UintahAndWestern
                     1500, "uw-mtnhome-2", mh1);
 
                 // Branch stages' house-track industries: on when the stage completes.
-                foreach (var stage in BranchHouseTracks.Select(h => h.stage).Distinct())
+                foreach (var stage in WorksStages)
                 {
                     var m = go.GetComponentsInChildren<Milestone>(true).FirstOrDefault(x => x.Identifier == stage);
                     var works = FindFeature(stage + "-works");
@@ -660,6 +692,19 @@ namespace UintahAndWestern
     internal static class MapFeatureAwakePatch
     {
         private static void Postfix(MapFeatureManager __instance) => UwProgression.EnsureFeatures(__instance);
+    }
+
+    // Branch towns: register their objects with the stage features just before the map's objects spawn (each spawned
+    // object asks MapFeatureManager.IsMapObjectUnlocked once, at spawn).
+    [HarmonyPatch(typeof(MapObjectManager), MethodType.Constructor,
+        new[] { typeof(UnityEngine.SceneManagement.Scene), typeof(IReadOnlyDictionary<string, Track.Data.MapObjectDTO>), typeof(MapFolders.Resolution) })]
+    internal static class MapObjectsPatch
+    {
+        private static void Prefix(IReadOnlyDictionary<string, Track.Data.MapObjectDTO> objects)
+        {
+            try { UwProgression.AddBranchTownObjects(objects?.Keys); }
+            catch (Exception ex) { Loader.LogError($"Branch towns failed: {ex}"); }
+        }
     }
 
     [HarmonyPatch(typeof(MapFeatureManager), nameof(MapFeatureManager.HandleSnapshotProperties))]
