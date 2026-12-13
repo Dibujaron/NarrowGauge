@@ -93,6 +93,14 @@ namespace UintahAndWestern
             { "minnie-maud", new[] { "uw-minnie-maud-pens" } },   // Minnie Maud stock pens (lt-mm-017 beside the siding)
         };
 
+        // House tracks along a branch (siding_to_map, S-sd-<name>-*): built with the branch stage they stand on (their
+        // segments join its track group), and their industries come on when that stage completes (a "<stage>-works"
+        // feature), so nothing of a branch shows before it's built (author, 2026-12-12).
+        private static readonly (string name, string stage, string[] industries)[] BranchHouseTracks =
+        {
+            ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill" }),   // Theodore, rv km 27.8-28.05
+        };
+
         private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
 
         // Industry spurs as milestones: every segment whose id starts with the prefix (a yard_to_map site, S-yd-<site>-*)
@@ -155,6 +163,13 @@ namespace UintahAndWestern
                     string[] parts = id.Substring(5).Split('-');
                     if (parts.Length < 3) continue;
                     string name = string.Join("-", parts.Take(parts.Length - 2));
+                    var house = BranchHouseTracks.FirstOrDefault(h => h.name == name);
+                    if (house.name != null)
+                    {
+                        pair.Value.groupId = house.stage;
+                        counts[house.stage]++;
+                        continue;
+                    }
                     if (!sidingNames.Contains(name)) continue;
                     pair.Value.groupId = "uw-sd-" + name;
                     counts["uw-sd-" + name]++;
@@ -234,6 +249,9 @@ namespace UintahAndWestern
                     works.includeIndustryIds = sp.industries;
                     works.mapObjectsEnableOnUnlock = sp.mapObjects;
                 }
+                foreach (var g in BranchHouseTracks.GroupBy(h => h.stage))
+                    Feature(g.Key + "-works", g.Key + " (industries)", Array.Empty<string>()).includeIndustryIds =
+                        g.SelectMany(h => h.industries).ToArray();
                 foreach (var ds in DieselStands)
                 {
                     var f = Feature(ds.id, ds.title, Array.Empty<string>());
@@ -307,6 +325,15 @@ namespace UintahAndWestern
                 TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Moon Lake",
                     "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats to Moon Lake, 24 km. Log landings, and summer tourists.",
                     1500, "uw-mtnhome-2", mh1);
+
+                // Branch stages' house-track industries: on when the stage completes.
+                foreach (var stage in BranchHouseTracks.Select(h => h.stage).Distinct())
+                {
+                    var m = go.GetComponentsInChildren<Milestone>(true).FirstOrDefault(x => x.Identifier == stage);
+                    var works = FindFeature(stage + "-works");
+                    if (m != null && works != null) m.enableFeaturesOnComplete.Add(works);
+                    else Loader.LogError($"Branch stage {stage}: milestone or works feature not found");
+                }
 
                 // Sidings and siding extensions (lore/progression.md, "Short sidings first"), in any order the player likes.
                 foreach (var sd in Sidings)
