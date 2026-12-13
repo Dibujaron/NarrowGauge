@@ -114,5 +114,6 @@ if spec['area'] not in areas: sys.exit(f'area {spec["area"]} not in Map.json (to
 print(f'{len(out)} industries for {spec["area"]}: {", ".join(out)}')
 if not a.write: sys.exit(0)
 areas[spec['area']].setdefault('industries', {}).update(out)
+import span_orient; span_orient.orient(M)   # spans point inward, as the game reads them
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print(f'{mp}: wrote')

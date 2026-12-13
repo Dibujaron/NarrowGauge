@@ -107,7 +107,7 @@ for lid, ln in spec['lines'].items():
             dist = ln.get('km', {}).get(f'{sid}-{nxt}')
             dist = dist * 1000 if dist else 1.25 * math.dist(where[sid], where[nxt])   # crow-fly plus curves, if no km given
             e['traverseTimeToNext'] = int(round(dist / a.speed))
-        keys[f'{k:02d}'] = e
+        keys['bcdefghijklmnopqrstuvwxyz'[k]] = e   # the game's entry keys: lowercase letters, not ending in 'a' (FractionalIndex)
     lines[lid] = {'name': ln['name'], 'order': ln.get('order', 100), 'stations': keys}
     print(f"  line {lid}: " + ' - '.join(ln['stations']))
 if not a.write: sys.exit(0)
@@ -115,5 +115,6 @@ ops = M['ops']
 ops['stations'] = {k: v for k, v in ops.get('stations', {}).items() if k not in spec['stations']} | stations
 ops['lines'] = {k: v for k, v in ops.get('lines', {}).items() if k not in spec['lines']} | lines
 for (area, dep), ind in depots.items(): AREAS[area].setdefault('industries', {})[dep] = ind
+import span_orient; span_orient.orient(M)   # spans point inward, as the game reads them
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print(f'{mp}: wrote {len(stations)} stations, {len(lines)} lines')

@@ -104,7 +104,12 @@ for p_ in tracks:
     print(f'{p_.name:40s} {d[-1]:6.0f} m  ground-rail: ' + ' '.join(f'{h:5.1f}' for h in g))
 
 # the lead's own heights (yard_to_map "profile", node y = ground + 0.6): from the switch, up 0.8 m to the bench, then level
-lead.profile = [[0.0, round(_n['position'][1], 3)], [PIT_FROM, round(BENCH + 0.6, 3)], [round(lead.length() + 1, 1), round(BENCH + 0.6, 3)]]
+# The game builds a switch only if the two legs' rails meet in 3D within 2 cm (Track.SwitchGeometry.LayOutLegs,
+# Core.LineSegment.Intersects): the lead must leave on the main's grade through the frog (~15 m out). The main falls
+# ~5 cm in the 25 m to the lead's first node (the end of the turnout curve); that node's height is tuned to it
+# (0.0 cm at the frog on the game's curves at 3 ft, 2026-12-13; the first lay climbed from the switch, missed by 6.6 cm, and the switch failed in game).
+FROG_NODE, FROG_Y = 25.1, 1913.245
+lead.profile = [[0.0, round(_n['position'][1], 3)], [FROG_NODE, FROG_Y], [PIT_FROM, round(BENCH + 0.6, 3)], [round(lead.length() + 1, 1), round(BENCH + 0.6, 3)]]
 json.dump({'tracks': [{**({'profile': p.profile} if getattr(p, 'profile', None) else {}), 'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks],
            'turntables': [], 'pit': pit,

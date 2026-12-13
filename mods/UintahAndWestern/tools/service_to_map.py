@@ -21,7 +21,7 @@ import argparse, json, math, os, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
+sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt, span_orient
 TER = rt.Terrain(os.path.join(ROOT, 'Terrain'))   # the carved tiles: where the structure will stand
 ap = argparse.ArgumentParser()
 ap.add_argument('--spec', default=os.path.join(ROOT, 'lore', 'engine-service.json'))
@@ -116,7 +116,7 @@ for item in spec['objects']:
     angle = -90.0 if side == 1 else 90.0
     yaw = (yaw_ab + angle) % 360
     obj = {'kind': 'Builtin', 'builtinId': item['builtin'],
-           'anchor': {'location': f'{seg}|a|{d[i]:.3f}', 'offset': [0.0, 0.0, 0.0], 'angle': angle, 'snapToTerrain': False},
+           'anchor': {'location': f'{seg}|a|{min(d[i], span_orient.seg_length(M["graph"]["nodes"], M["graph"]["segments"][seg]) - 0.01):.3f}', 'offset': [0.0, 0.0, 0.0], 'angle': angle, 'snapToTerrain': False},
            'position': [round(float(p[0]), 3), round(float(p[1]), 3), round(float(p[2]), 3)],
            'rotation': [0.0, round(yaw, 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': 'Fuw-service'}
     if item.get('source'): obj['params'] = {'supply': 'industry', 'sourceIndustryId': item['source']}

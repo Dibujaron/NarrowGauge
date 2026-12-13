@@ -72,7 +72,7 @@ namespace NarrowGauge.Patches
     {
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var rotate = AccessTools.Method(typeof(Matrix4x4), nameof(Matrix4x4.Rotate));
+            var rotate = AccessTools.Method(typeof(Matrix4x4), nameof(Matrix4x4.Rotate), new[] { typeof(Quaternion) });   // typed: newer Unity has more than one Rotate
             int replaced = 0;
             foreach (var ci in instructions)
             {
