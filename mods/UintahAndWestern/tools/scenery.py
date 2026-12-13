@@ -116,13 +116,17 @@ class Scene:
         if x0 is not None: m &= (c[:, 0] >= min(x0, x1)) & (c[:, 0] <= max(x0, x1))
         return c[m]
 
-    def bridge(self, key_a, key_b, label='Bridge', ident='dibujaron/ws-road-bridge-14', deck=0.0, folder='Streets'):
+    def bridge(self, key_a, key_b, label='Bridge', ident='dibujaron/ws-road-bridge-14', deck=0.0, folder='Streets', cap=1.0):
         """A bridge between the end of street key_a and the start of street key_b (the same street, split at a
         creek): the prop spans the gap, level, and both street ends are held at its deck height."""
         A_, B_ = self.streets[key_a]['P'][-1], self.streets[key_b]['P'][0]
         mid = (A_ + B_) / 2; yaw = brg(*(B_ - A_))
         y = max(self.ground.h(*A_), self.ground.h(*B_))
         self.streets[key_a]['hold_end'] = y; self.streets[key_b]['hold_start'] = y
+        # butt caps at the deck ends: a round road end blends 20 m out (roadbed falloff) and, applied after the river
+        # builtin's Min cut (heightmap modifier order 1 over 0), fills the creek's channel under the bridge
+        A = self.streets[key_a]; B = self.streets[key_b]
+        A['ends'] = (A['ends'][0], cap); B['ends'] = (cap, B['ends'][1])
         p = self.prop(ident, float(mid[0]), float(mid[1]), yaw, label=label, folder=folder, clear=3.0, y=y - deck, pad=False, street_ok=True)
         p['water_ok'] = True; p['bridge_gap'] = float(np.hypot(*(B_ - A_)))
         return p

@@ -228237,7 +228237,8 @@
           }
         },
         "yOffset": -0.05,
-        "renderMesh": false
+        "renderMesh": false,
+        "capFalloffEnd": 1.0
       },
       "folder": "Fwe-town-streets"
     },
@@ -228342,6 +228343,7 @@
         },
         "yOffset": -0.05,
         "renderMesh": false,
+        "capFalloffStart": 1.0,
         "capFalloffEnd": 2.0
       },
       "folder": "Fwe-town-streets"
@@ -231010,7 +231012,8 @@
           }
         },
         "yOffset": -0.05,
-        "renderMesh": false
+        "renderMesh": false,
+        "capFalloffEnd": 1.0
       },
       "folder": "Fwe-town-streets"
     },
@@ -231102,6 +231105,7 @@
         },
         "yOffset": -0.05,
         "renderMesh": false,
+        "capFalloffStart": 1.0,
         "capFalloffEnd": 2.0
       },
       "folder": "Fwe-town-streets"
