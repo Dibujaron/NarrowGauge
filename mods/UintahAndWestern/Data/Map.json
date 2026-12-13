@@ -126902,7 +126902,7 @@
           0.0
         ]
       },
-      "N-yd-cm-b8de-0017": {
+      "N-yd-cm-95a2-0016": {
         "position": [
           -46577.166,
           2058.743,
@@ -126914,7 +126914,7 @@
           0.0
         ]
       },
-      "N-yd-cm-d05e-0018": {
+      "N-yd-cm-b8de-0017": {
         "position": [
           -46551.776,
           2059.232,
@@ -126926,7 +126926,7 @@
           0.0
         ]
       },
-      "N-yd-cm-1959-0019": {
+      "N-yd-cm-d05e-0018": {
         "position": [
           -46524.226,
           2059.915,
@@ -126938,7 +126938,7 @@
           0.0
         ]
       },
-      "N-yd-cm-6b37-0020": {
+      "N-yd-cm-1959-0019": {
         "position": [
           -46499.226,
           2060.541,
@@ -126950,7 +126950,7 @@
           0.0
         ]
       },
-      "N-yd-cm-eafd-0021": {
+      "N-yd-cm-6b37-0020": {
         "position": [
           -46474.226,
           2061.166,
@@ -127065,28 +127065,16 @@
           -56054.957
         ],
         "rotation": [
-          -0.83,
+          -0.818,
           122.192,
           0.0
         ]
       },
       "N-yd-cm-41d3-0014": {
         "position": [
-          -46602.837,
-          2058.305,
-          -56070.94
-        ],
-        "rotation": [
-          -0.86,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-95a2-0016": {
-        "position": [
-          -46577.449,
-          2058.755,
-          -56086.922
+          -46614.685,
+          2058.095,
+          -56063.481
         ],
         "rotation": [
           -0.86,
@@ -169374,23 +169362,23 @@
       },
       "S-yd-cm-c750-0005": {
         "a": "N-yd-cm-8748-0015",
-        "b": "N-yd-cm-b8de-0017"
+        "b": "N-yd-cm-95a2-0016"
       },
       "S-yd-cm-1591-0006": {
+        "a": "N-yd-cm-95a2-0016",
+        "b": "N-yd-cm-b8de-0017"
+      },
+      "S-yd-cm-acef-0007": {
         "a": "N-yd-cm-b8de-0017",
         "b": "N-yd-cm-d05e-0018"
       },
-      "S-yd-cm-acef-0007": {
+      "S-yd-cm-113f-0008": {
         "a": "N-yd-cm-d05e-0018",
         "b": "N-yd-cm-1959-0019"
       },
-      "S-yd-cm-113f-0008": {
+      "S-yd-cm-1d11-0009": {
         "a": "N-yd-cm-1959-0019",
         "b": "N-yd-cm-6b37-0020"
-      },
-      "S-yd-cm-1d11-0009": {
-        "a": "N-yd-cm-6b37-0020",
-        "b": "N-yd-cm-eafd-0021"
       },
       "S-yd-cm-04af-0010": {
         "a": "N-yd-cm-339e-0002",
@@ -169435,10 +169423,6 @@
       "S-yd-cm-e951-0020": {
         "a": "N-yd-cm-4d2e-0010",
         "b": "N-yd-cm-41d3-0014"
-      },
-      "S-yd-cm-0b15-0021": {
-        "a": "N-yd-cm-41d3-0014",
-        "b": "N-yd-cm-95a2-0016"
       }
     },
     "turntables": {
@@ -381623,6 +381607,267 @@
       },
       "folder": "Fwe-town-streets"
     },
+    "we-town-st-smelter": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -57925.0,
+        1656.541,
+        -72232.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "rotation": [
+              0.698,
+              107.103,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p001": {
+            "position": [
+              23.894,
+              -0.419,
+              -7.352
+            ],
+            "rotation": [
+              0.177,
+              107.103,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p002": {
+            "position": [
+              47.789,
+              0.052,
+              -14.704
+            ],
+            "rotation": [
+              359.384,
+              107.103,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p003": {
+            "position": [
+              65.003,
+              -0.252,
+              -20.001
+            ],
+            "rotation": [
+              2.29,
+              106.372,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p004": {
+            "position": [
+              71.734,
+              -0.486,
+              -21.885
+            ],
+            "rotation": [
+              1.272,
+              105.642,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p005": {
+            "position": [
+              95.808,
+              -0.899,
+              -28.626
+            ],
+            "rotation": [
+              1.061,
+              105.642,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p006": {
+            "position": [
+              119.882,
+              -1.453,
+              -35.367
+            ],
+            "rotation": [
+              0.764,
+              105.642,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p007": {
+            "position": [
+              143.956,
+              -1.703,
+              -42.108
+            ],
+            "rotation": [
+              0.202,
+              105.642,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p008": {
+            "position": [
+              164.997,
+              -1.678,
+              -47.999
+            ],
+            "rotation": [
+              359.427,
+              104.027,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p009": {
+            "position": [
+              168.073,
+              -1.644,
+              -48.676
+            ],
+            "rotation": [
+              359.39,
+              102.407,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p010": {
+            "position": [
+              192.489,
+              -1.907,
+              -54.048
+            ],
+            "rotation": [
+              1.509,
+              102.407,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p011": {
+            "position": [
+              216.905,
+              -2.591,
+              -59.419
+            ],
+            "rotation": [
+              0.596,
+              102.407,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p012": {
+            "position": [
+              241.321,
+              -2.686,
+              -64.791
+            ],
+            "rotation": [
+              359.999,
+              102.407,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p013": {
+            "position": [
+              264.995,
+              -2.6,
+              -69.999
+            ],
+            "rotation": [
+              358.869,
+              98.118,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p014": {
+            "position": [
+              265.754,
+              -2.584,
+              -70.05
+            ],
+            "rotation": [
+              358.857,
+              97.027,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p015": {
+            "position": [
+              290.698,
+              -2.314,
+              -71.713
+            ],
+            "rotation": [
+              0.449,
+              93.814,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p016": {
+            "position": [
+              315.643,
+              -2.526,
+              -73.376
+            ],
+            "rotation": [
+              0.535,
+              93.814,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p017": {
+            "position": [
+              339.999,
+              -2.812,
+              -75.0
+            ],
+            "rotation": [
+              0.777,
+              93.814,
+              0.0
+            ],
+            "width": 8.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 2.0
+      },
+      "folder": "Fwe-town-streets"
+    },
     "we-town-st-300n": {
       "kind": "Builtin",
       "builtinId": "road",
@@ -405635,17 +405880,23 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-st-smelter": {
-      "kind": "Builtin",
-      "builtinId": "road",
+    "we-town-tr-459": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
       "position": [
-        -57925.0,
-        1656.541,
-        -72232.0
+        -57910.516,
+        1656.127,
+        -72229.133
       ],
       "rotation": [
         0.0,
-        0.0,
+        107.103,
         0.0
       ],
       "scale": [
@@ -405653,248 +405904,709 @@
         1.0,
         1.0
       ],
-      "params": {
-        "points": {
-          "p000": {
-            "position": [
-              0.0,
-              -0.0,
-              0.0
-            ],
-            "rotation": [
-              0.698,
-              107.103,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p001": {
-            "position": [
-              23.894,
-              -0.419,
-              -7.352
-            ],
-            "rotation": [
-              0.177,
-              107.103,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p002": {
-            "position": [
-              47.789,
-              0.052,
-              -14.704
-            ],
-            "rotation": [
-              359.384,
-              107.103,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p003": {
-            "position": [
-              65.003,
-              -0.252,
-              -20.001
-            ],
-            "rotation": [
-              2.29,
-              106.372,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p004": {
-            "position": [
-              71.734,
-              -0.486,
-              -21.885
-            ],
-            "rotation": [
-              1.272,
-              105.642,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p005": {
-            "position": [
-              95.808,
-              -0.899,
-              -28.626
-            ],
-            "rotation": [
-              1.061,
-              105.642,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p006": {
-            "position": [
-              119.882,
-              -1.453,
-              -35.367
-            ],
-            "rotation": [
-              0.764,
-              105.642,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p007": {
-            "position": [
-              143.956,
-              -1.703,
-              -42.108
-            ],
-            "rotation": [
-              0.202,
-              105.642,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p008": {
-            "position": [
-              164.997,
-              -1.678,
-              -47.999
-            ],
-            "rotation": [
-              359.427,
-              104.027,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p009": {
-            "position": [
-              168.073,
-              -1.644,
-              -48.676
-            ],
-            "rotation": [
-              359.39,
-              102.407,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p010": {
-            "position": [
-              192.489,
-              -1.907,
-              -54.048
-            ],
-            "rotation": [
-              1.509,
-              102.407,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p011": {
-            "position": [
-              216.905,
-              -2.591,
-              -59.419
-            ],
-            "rotation": [
-              0.596,
-              102.407,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p012": {
-            "position": [
-              241.321,
-              -2.686,
-              -64.791
-            ],
-            "rotation": [
-              359.999,
-              102.407,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p013": {
-            "position": [
-              264.995,
-              -2.6,
-              -69.999
-            ],
-            "rotation": [
-              358.869,
-              98.118,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p014": {
-            "position": [
-              265.754,
-              -2.584,
-              -70.05
-            ],
-            "rotation": [
-              358.857,
-              97.027,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p015": {
-            "position": [
-              290.698,
-              -2.314,
-              -71.713
-            ],
-            "rotation": [
-              0.449,
-              93.814,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p016": {
-            "position": [
-              315.643,
-              -2.526,
-              -73.376
-            ],
-            "rotation": [
-              0.535,
-              93.814,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p017": {
-            "position": [
-              339.999,
-              -2.812,
-              -75.0
-            ],
-            "rotation": [
-              0.777,
-              93.814,
-              0.0
-            ],
-            "width": 8.0
-          }
-        },
-        "yOffset": -0.05,
-        "renderMesh": false,
-        "capFalloffStart": 2.0
-      },
-      "folder": "Fwe-town-streets"
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-460": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57885.666,
+        1657.857,
+        -72236.779
+      ],
+      "rotation": [
+        0.0,
+        107.103,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-461": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 25.82,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57860.865,
+        1657.321,
+        -72244.278
+      ],
+      "rotation": [
+        0.0,
+        106.543,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-462": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57835.971,
+        1656.224,
+        -72251.459
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-463": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57810.934,
+        1655.57,
+        -72258.469
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-464": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57785.897,
+        1655.06,
+        -72265.48
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-465": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 15.6,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57765.866,
+        1654.913,
+        -72271.09
+      ],
+      "rotation": [
+        0.0,
+        105.653,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-466": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57745.656,
+        1655.1,
+        -72275.988
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-467": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57720.264,
+        1654.115,
+        -72281.575
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-468": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57694.871,
+        1653.744,
+        -72287.161
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-469": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 24.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57670.455,
+        1654.324,
+        -72292.533
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-470": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.95,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57645.288,
+        1654.563,
+        -72295.986
+      ],
+      "rotation": [
+        0.0,
+        93.725,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-471": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57618.869,
+        1654.18,
+        -72297.726
+      ],
+      "rotation": [
+        0.0,
+        93.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-472": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 16.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57597.916,
+        1653.978,
+        -72299.123
+      ],
+      "rotation": [
+        0.0,
+        93.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-473": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57914.633,
+        1656.546,
+        -72242.514
+      ],
+      "rotation": [
+        0.0,
+        107.103,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-474": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57889.783,
+        1655.92,
+        -72250.16
+      ],
+      "rotation": [
+        0.0,
+        107.103,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-475": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.18,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57864.811,
+        1655.485,
+        -72257.709
+      ],
+      "rotation": [
+        0.0,
+        106.54,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-476": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57839.746,
+        1655.408,
+        -72264.94
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-477": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57814.709,
+        1654.975,
+        -72271.951
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-478": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57789.672,
+        1654.664,
+        -72278.961
+      ],
+      "rotation": [
+        0.0,
+        105.642,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-479": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 16.39,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57769.257,
+        1654.686,
+        -72284.667
+      ],
+      "rotation": [
+        0.0,
+        105.574,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-480": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57748.664,
+        1654.818,
+        -72289.661
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-481": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57723.272,
+        1654.438,
+        -72295.248
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-482": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57697.879,
+        1653.512,
+        -72300.834
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-483": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 24.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57673.463,
+        1653.503,
+        -72306.206
+      ],
+      "rotation": [
+        0.0,
+        102.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-484": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 25.04,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57649.253,
+        1654.052,
+        -72309.674
+      ],
+      "rotation": [
+        0.0,
+        94.078,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-485": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 26.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57623.792,
+        1654.029,
+        -72311.429
+      ],
+      "rotation": [
+        0.0,
+        93.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
+    },
+    "we-town-tr-486": {
+      "kind": "RectangleMask",
+      "sizeX": 3.0,
+      "sizeZ": 20.0,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 40,
+      "position": [
+        -57600.843,
+        1653.858,
+        -72312.959
+      ],
+      "rotation": [
+        0.0,
+        93.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-trees"
     },
     "my-town-st-main": {
       "kind": "Builtin",
@@ -446587,6 +447299,126 @@
       ],
       "folder": "Fnm"
     },
+    "we-smelter-000-mount-royal-smelter": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/copper-concentrate-mill",
+      "position": [
+        -58066.0,
+        1657.15,
+        -72076.0
+      ],
+      "rotation": [
+        0.0,
+        142.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
+    "we-smelter-001-dust-flue-1": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-smelter-flue-12",
+      "position": [
+        -58037.176,
+        1665.774,
+        -72041.425
+      ],
+      "rotation": [
+        0.2458,
+        200.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
+    "we-smelter-002-dust-flue-2": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-smelter-flue-12",
+      "position": [
+        -58033.072,
+        1665.826,
+        -72030.148
+      ],
+      "rotation": [
+        0.4767,
+        200.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
+    "we-smelter-003-dust-flue-3": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-smelter-flue-12",
+      "position": [
+        -58028.968,
+        1665.926,
+        -72018.872
+      ],
+      "rotation": [
+        1.3692,
+        200.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
+    "we-smelter-004-dust-flue-4": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-smelter-flue-12",
+      "position": [
+        -58024.864,
+        1666.213,
+        -72007.596
+      ],
+      "rotation": [
+        2.0539,
+        200.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
+    "we-smelter-005-smelter-stack": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-smelter-stack-80",
+      "position": [
+        -58019.152,
+        1666.82,
+        -71991.903
+      ],
+      "rotation": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-smelter-mount royal smelter"
+    },
     "cm-tipple": {
       "kind": "Prop",
       "identifier": "rr/robinson-mine",
@@ -446631,13 +447463,13 @@
       "kind": "Prop",
       "identifier": "rr/engine-supply-house",
       "position": [
-        -46597.101,
-        2058.34,
-        -56065.571
+        -46600.4,
+        2058.33,
+        -56070.7
       ],
       "rotation": [
         0.0,
-        302.163,
+        122.2,
         0.0
       ],
       "scale": [
@@ -446651,13 +447483,13 @@
       "kind": "Prop",
       "identifier": "rr/coal-dealer-shed",
       "position": [
-        -46716.244,
-        2064.223,
-        -55994.227
+        -46586.7,
+        2058.33,
+        -56079.3
       ],
       "rotation": [
         0.0,
-        32.16,
+        32.2,
         0.0
       ],
       "scale": [
@@ -447559,8 +448391,7 @@
       "S-yd-cm-0c66-0017": "full",
       "S-yd-cm-77e5-0018": "full",
       "S-yd-cm-13f0-0019": "full",
-      "S-yd-cm-e951-0020": "full",
-      "S-yd-cm-0b15-0021": "full"
+      "S-yd-cm-e951-0020": "full"
     },
     "tieSpacing": 0.55
   },
@@ -448421,8 +449252,8 @@
                 "S-yd-cm-1d11-0009|b|4.868"
               ],
               "supplies": [
-                "S-yd-cm-e951-0020|a|2.758",
-                "S-yd-cm-0b15-0021|b|5.076"
+                "S-yd-cm-e951-0020|a|0.845",
+                "S-yd-cm-e951-0020|b|2.091"
               ]
             },
             "components": {
@@ -449397,6 +450228,12 @@
     "Fuw-service": {
       "name": "Engine service (water, coal)"
     },
+    "Fcm": {
+      "name": "Soldier Creek Mine"
+    },
+    "Fnm": {
+      "name": "Nine Mile Gravel Pit"
+    },
     "Fwe-town": {
       "name": "Wellington"
     },
@@ -449424,11 +450261,12 @@
       "name": "Trees",
       "parent": "Fwe-town"
     },
-    "Fcm": {
-      "name": "Soldier Creek Mine"
+    "Fwe-smelter": {
+      "name": "Mount Royal smelter"
     },
-    "Fnm": {
-      "name": "Nine Mile Gravel Pit"
+    "Fwe-smelter-mount royal smelter": {
+      "name": "Mount Royal smelter",
+      "parent": "Fwe-smelter"
     }
   }
 }

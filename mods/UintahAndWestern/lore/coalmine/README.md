@@ -19,9 +19,9 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 - **Switch** on the main at `N-ml-fd31-029079` (km 29.079), the straight's lower end. The spur runs straight on and the main curves away into the horseshoe. Facing for trains coming down from the summit; a train up from Wellington pulls onto the straight past the switch and shoves in (engine downhill, which is how the yard works). The upper Soldier Creek milestone siding (km 28.6) is the nearest run-around on the main.
 - **Track 1** (tipple track), 336 m. Straight down the north side of the draw to 230 m. It then curves left with the draw (R 100, 32°), **the tipple on the curve** at 258 m, and runs 50 m straight up the upper draw to its end. The grade is 1.5% up to the tipple, then 2.5% above it. Empties are shoved up above the tipple and dropped through it one at a time on the handbrake; the loads roll down below it.
 - **Loads track**: to the right (south), 4.5 m centres, between switches on track 1 at 92 m and 205 m, both before the curve. Loads collect on it, clear of track 1, and the engine takes them from its lower end. It holds about 6 cars.
-- **Supplies track**: a stub to the left (north) from 120 m, about 60 m beyond its turnout, with the supply house.
+- **Supplies track**: a one-car stub to the left (north) from 120 m, 16 m beyond its turnout (63 m in all; author, 2026-12-13: it only needs one car), the supply house in line past its bumper.
 - **The frog in 3D.** The game builds a switch only if the two diverging legs' rails meet within 2 cm in 3D (`SwitchGeometry.LayOutLegs` → `Core.LineSegment.Intersects`, at 3 ft under the narrow-gauge mod), and `yard_to_map.py`'s own frog check is flat. The spur's other leg is the main, falling about 2.2% into the horseshoe, so track 1 dips with the main through the frog: its first node (45.8 m) sits about 0.56 m below the switch, at the pitch the loads-track switch's plane gives it. 0.6 cm at the frog. The first lay climbed straight from the switch, missed by 15 cm, and the switch failed in game (2026-12-13). Check any change with a 3D frog test; the three yard switches are at 0.1 cm.
-- **Pads** (`plan.json` "pit", dug by `pit_dig.py` into the pre-carve tiles): the mine head's bench at the ground line under track 1's end (2060.6 m, cut up to 12.7 m into the upper draw) and the supply house's bench beside the supplies track (2058.3 m), which runs in a 4–5 m cut. After a fresh pre-carve build, run `pit_dig.py` again before the carve.
+- **Pads** (`plan.json` "pit", dug by `pit_dig.py` into the pre-carve tiles): the mine head's bench at the ground line under track 1's end (2060.6 m, cut up to 12.7 m into the upper draw) and the supply house and office's bench past the supplies stub's bumper, on the old 60 m stub's line (2058.3 m, 4 m either side of the house's centre line, 6 m off track 1). After a fresh pre-carve build, run `pit_dig.py` again before the carve.
 - Earthwork: 1–4 m of cut along track 1, a little fill under the loads track on the draw side.
 
 ## Industry
@@ -30,7 +30,7 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 
 `uw-soldier-mine`, **Soldier Creek Mine**, under contract:
 - **Tipple**: an `IndustryLoader` for `rr/coal` into hoppers (`HM*`, `HT*`) on track 1 from 246 m (just below the tipple) to 331 m (85 m, about 8 hoppers): empties ordered there, loads ordered away. **400,000 lb/day at T5** (first cut): about 4 of the 100k 2-bay hoppers a day, half a car a day at T1. Three times Myton Lumber & Coal's 133,000, so there is coal left for the coaling towers once they stop being infinite (punchlist item 14). The loads track has no span: loads wait there for the road.
-- **Supply house**: an `IndustryUnloader` for `rr/mining-supplies` in boxcars (`XM`) on the supplies track (50–102 m), 40,000 lb/day used (first cut), loads ordered in and empties sent away, as at Dyer.
+- **Supply house**: an `IndustryUnloader` for `rr/mining-supplies` in boxcars (`XM`) on the supplies track (48–61 m, one car), 40,000 lb/day used (first cut), loads ordered in and empties sent away, as at Dyer.
 
 ## Scenery
 
@@ -38,8 +38,8 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 
 - **Tipple**: `rr/robinson-mine` (Robinson Gap Coal Mine Tipple) on track 1's curve at 258 m, at the track's height, as the base map seats it at its Alarka Jct coal loader. The building stands on the inside of the curve (north), against the draw's north side.
 - **Mine head** (portal): `rr/robinson-mine-head` on its pad at the rails' level, its near face 6 m past the end of track 1.
-- **Supply house**: `rr/engine-supply-house` on its pad north of the supplies track, 7.6 m off it as the base map seats its own.
-- **Mine office**: `rr/coal-dealer-shed` on the north bank above the lead, at 60 m. **Powder house**: `rr/utility-shed` up the draw's south side, well away from the tipple.
+- **Supply house**: `rr/engine-supply-house` on its pad in line past the supplies stub's bumper, its long side along track 1 and 6 m off it (2026-12-13: the first one stood beside a 60 m stub on a pad cut deep into the north side).
+- **Mine office**: `rr/coal-dealer-shed` on the same pad, just past the supply house, facing track 1 (it stood on the north bank above the lead's cut at first, which looked odd). **Powder house**: `rr/utility-shed` up the draw's south side, well away from the tipple.
 - **No camp** (author, 2026-12-12): modellers assume it's nearby, off the scene.
 
 ## Milestone

@@ -47,7 +47,9 @@ R_CURVE, TURN = 100.0, -32.0     # ...round the bend (the tipple stands on this 
 L_UP = 50.0                      # straight up the upper draw above the curve: the empties
 S_TIPPLE = S_CURVE + R_CURVE * math.radians(abs(TURN)) / 2   # the tipple, mid-curve
 S_LOADS = (2 * DS, 205.0)        # loads track (right, 4.5 m): its switches on track 1, both before the curve
-S_SUP, L_SUP = 120.0, 60.0       # supplies track (left, 4.5 m): a stub on the north side
+S_SUP, L_SUP = 120.0, 16.0       # supplies track (left, 4.5 m): a one-car stub on the north side (author, 2026-12-13)
+OFF_HOUSE = -6.0                 # the supply house's centre line off track 1: on the old (60 m) stub's line, 1.5 m out
+                                 # so its south wall (house x +-3.07) clears cars on track 1 by ~1.6 m
 G_YARD, G_UP = 0.015, 0.025      # up from 2 DS to the tipple; above the tipple
 
 spur = Path(*SW, B_SP, 'Mine spur (tipple track 1)', 'spur').straight(DS).straight(DS).straight(S_CURVE - 2 * DS)
@@ -79,8 +81,15 @@ for p_ in tracks:
 x, z, b = beside(spur, S_TIPPLE, 0.0); features.append(('Tipple (over track 1, on the curve)', x, z, b, 16, 23))
 S_HEAD = LENGTH + 15.6          # rr/robinson-mine-head's near face (local z -9.6) 6 m past the rails' end
 x, z, b = beside(spur, S_HEAD, 0); features.append(('Mine head (past track 1\'s end, on its pad)', x, z, b, 20, 20))
-x, z, b = beside(sup, sup.length() - 25, -8); features.append(('Supply house (north of the supplies track)', x, z, b, 8, 15))
-x, z, b = beside(spur, 60, -9); features.append(('Mine office (north bank)', x, z, b, 4, 4))   # no camp: off the scene (author)
+# supply house on the old stub's line, just past the one-car stub's bumper, its long axis along the track (author,
+# 2026-12-13: the house by the 60 m stub was dug too far into the hill; put it where the track was). Track 1's s at the
+# stub's end, by projection; rr/engine-supply-house z -11.89..12.85, the mine office (rr/coal-dealer-shed, 3.6 m) past it.
+_e = np.array(sup.pts[-1]); _A = spur.array(); _d = np.r_[0, np.cumsum(np.hypot(*np.diff(_A, axis=0).T))]
+S_SUP_END = float(_d[np.argmin(np.hypot(*(_A - _e).T))])
+S_HOUSE = S_SUP_END + 3.0 + 11.89                 # house origin: its near end 3 m past the bumper
+S_OFFICE = S_HOUSE + 12.85 + 1.5 + 1.82
+x, z, b = beside(spur, S_HOUSE, OFF_HOUSE); features.append(('Supply house (past the supplies stub, on its line)', x, z, b, 6, 25))
+x, z, b = beside(spur, S_OFFICE, OFF_HOUSE); features.append(('Mine office (past the supply house)', x, z, b, 4, 4))   # no camp: off the scene (author)
 features.append(('Switch on the main (N-ml)', *SW, B_SP, 0, 0))
 
 # ---- report: ground under each track, relative to the main's rail at the switch ----------------------------------------
@@ -112,18 +121,17 @@ spur.profile = [[0.0, round(Y0, 3)], [round(DS, 2), round(Y0 - DIP, 3)], [round(
 # end (node y - 0.6), cut back into the upper draw, so the building stands at the rails' level 6 m past their end
 # instead of up the 10% floor above them (author, 2026-12-13: the top of the tracks sat under the building)
 H_PAD = spur.profile[-1][1] - 0.6 - G_UP * 1.0
-def line_sup(off, s0, s1): return [[round(c, 2) for c in beside(sup, s_, off)[:2]] for s_ in np.arange(s0, s1 + 0.1, 4.0)]
 def line_at(off, s0, s1): return [[round(c, 2) for c in beside(spur, s_, off)[:2]] for s_ in np.arange(s0, s1 + 0.1, 5.0)]
 PIT = {'face': 1.2, 'top': 14.0, 'parts': [
     {'kind': 'floor', 'name': 'mine head pad', 'h': round(H_PAD, 2), 'radius': 11.0, 'depth': 9.0,   # footprint x -6.6..14
      'lines': [line_at(3.7, LENGTH - 3, S_HEAD + 11)]},
-    # the supply house's bench beside the supplies track (scenery.py: its -x side 7.6 m from the track, centred 28 m short
-    # of the track's end), level with the track there: the track runs in a 4-5 m cut along the north side
-    {'kind': 'floor', 'name': 'supply house pad', 'h': round(Y0 + G_YARD * (S_SUP + sup.length() - 28 - 2 * DS), 2),
-     'radius': 5.0, 'depth': 9.0, 'lines': [line_sup(-10.5, sup.length() - 40, sup.length() - 16)]}]}
+    # the supply house and office's bench past the stub's bumper, on the old stub's roadbed, level with track 1 at the house
+    # (radius 4: the house is 6.1 m wide), so it cuts only ~2.5 m past the old roadbed into the north side
+    {'kind': 'floor', 'name': 'supply house pad', 'h': round(Y0 + G_YARD * (S_HOUSE - 2 * DS), 2),
+     'radius': 4.0, 'depth': 9.0, 'lines': [line_at(OFF_HOUSE, S_HOUSE - 13.5, S_OFFICE + 2.5)]}]}
 json.dump({'tracks': [{**({'profile': p.profile} if getattr(p, 'profile', None) else {}), 'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks],
            'turntables': [], 'pit': PIT,
            'features': [{'name': f[0], 'x': round(f[1], 1), 'z': round(f[2], 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': f[5]} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
-print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track; track 1 {LENGTH:.0f} m, tipple at {S_TIPPLE:.0f} m (node y {LEVEL:.2f}), end node y {spur.profile[-1][1]:.2f}')
+print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track; track 1 {LENGTH:.0f} m, supplies {sup.length():.0f} m (house at s {S_HOUSE:.0f}, ends {S_OFFICE + 2:.0f}), tipple at {S_TIPPLE:.0f} m (node y {LEVEL:.2f}), end node y {spur.profile[-1][1]:.2f}')

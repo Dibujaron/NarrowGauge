@@ -11,7 +11,8 @@ Placement, from the base game's own (nc-bryson-terrain, checked 2026-12-12/13):
   height, yaw along the track. Mesh x -4.2..12.4, z -12.8..10.0, 15.4 m high: the chutes reach 4 m over the track, the
   building stands on +x (7 x 20 m foundation at x +7.5). The base map has a second track at x -5.1, under the overhang.
   Here: on track 1's curve at the bend (layout v2), building on the inside (north), against the draw's north side.
-- rr/engine-supply-house (`al-engine-supply-house`): its track 7.6 m off its -x side, parallel, at track height.
+- rr/engine-supply-house (`al-engine-supply-house`): mesh x +-3.07, z -11.89..12.85, origin at floor level; the base map
+  puts its track 7.6 m off, parallel. Here: in line past the supplies stub's bumper, on a pad (2026-12-13).
 - rr/robinson-mine-head (x -6.6..14.0, z -9.6..10.7, 12 m; no base placement): on its own pad (plan.json "pit",
   tools/pit_dig.py) at the ground line under track 1's end, its near face 6 m past the rails' end.
 """
@@ -55,12 +56,13 @@ def prop(key, ident, x, z, y, yaw):
 
 x, z, b = at(T1, S_TIPPLE, 0.0); prop('tipple', 'rr/robinson-mine', x, z, y1(S_TIPPLE), b + 180.0)   # building +x: left (north)
 x, z, b = at(T1, S_HEAD, 0.0); prop('mine-head', 'rr/robinson-mine-head', x, z, H_PAD, b)
-# supply house beside the supplies track, its -x side 7.6 m from the track (as the base map), on the north (left) side
-LS = along(TS)[1][-1]; s_sup = LS - 28.0
-x, z, b = at(TS, s_sup, -7.6); s_on1 = float(np.argmin([math.dist((x, z), q) for q in along(T1)[0]]))
-prop('supply-house', 'rr/engine-supply-house', x, z, plan['pit']['parts'][1]['h'], b + 180.0)   # on its pad      # +x points left: away from the track
-# mine office (the base game's coal dealer's office, front -z) on the north bank by the lead, facing it
-x, z, b = at(T1, 60.0, -9.0); prop('office', 'rr/coal-dealer-shed', x, z, ground(x, z) - 0.5, b - 90.0)
+# supply house and mine office on their pad past the one-car supplies stub's bumper, on the old stub's line (plan.py
+# features: author, 2026-12-13, the house where the track was), the house's long axis (z) along the track, the office's
+# front (-z) facing track 1
+H_SUP = plan['pit']['parts'][1]['h']
+for key, ident, yaw_off in (('supply-house', 'rr/engine-supply-house', 0.0), ('office', 'rr/coal-dealer-shed', -90.0)):
+    f = F['Supply house' if key == 'supply-house' else 'Mine office']
+    prop(key, ident, f['x'], f['z'], H_SUP, f['bearing'] + yaw_off)
 # powder house (the base game's utility shed, front -z), well away up the draw's south side, facing the track
 x, z, b = at(T1, 300.0, 24.0); prop('powder-house', 'rr/utility-shed', x, z, ground(x, z), b + 90.0)
 
