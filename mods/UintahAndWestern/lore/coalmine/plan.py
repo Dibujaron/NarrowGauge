@@ -15,7 +15,8 @@ Layout:
 - Switch on the main at N-ml-fd31-029079 (km 29.079), the straight's lower end, where the main turns into the horseshoe.
   The spur runs straight on; the main curves away (its frog ~13 m out, inside both segments). Facing for trains coming
   down from the summit; a train up from Wellington pulls past onto the straight and shoves in.
-- Spur: up 1 m in its first 80 m (~1.2%), then level to the face. Track 1 runs to the face, under the tipple.
+- Spur: down 0.7 m with the main through the frog, back up to the switch's height at 92 m, up 0.5 m more by 115 m, then
+  level to the face (see the profile below: the game's 3D frog check). Track 1 runs to the face, under the tipple.
 - Track 2 on the right (the draw floor's side, ground a few metres lower than the spur), from a turnout ~120 m in,
   also under the tipple: a two-track tipple, empties shoved in, loads pulled.
 """
@@ -81,9 +82,16 @@ for p_ in tracks:
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) - y_sw for s in q]
     print(f'{p_.name:32s} {d[-1]:6.0f} m  ground-rail(switch): ' + ' '.join(f'{h:5.1f}' for h in g))
 
-# the spur's own heights (yard_to_map "profile", node y): from the switch, up 1 m over 80 m, then level to the face
-LEVEL = _n['position'][1] + 1.0
-spur.profile = [[0.0, round(_n['position'][1], 3)], [80.0, round(LEVEL, 3)], [round(spur.length() + 1, 1), round(LEVEL, 3)]]
+# the spur's own heights (yard_to_map "profile", node y). The game builds a switch only if the two diverging legs' rails
+# meet in 3D within 2 cm (Track.SwitchGeometry.LayOutLegs, Core.LineSegment.Intersects): the spur's other leg here is the
+# main falling ~2.2% into the horseshoe, so the spur must leave on that grade through the frog (~11 m out). Its first node
+# (yard_to_map spaces the 275 m straight at 275/6 m) sits 0.7 m down with a level pitch (its neighbours at the switch's
+# height): 0.3 cm at the frog, on the game's curves at 3 ft (2026-12-13; the first lay, up 1 m from the switch, missed
+# by 15 cm and the switch failed in game). Then up to level before track 2's turnout at 120 m.
+Y0 = _n['position'][1]; DS = spur.length() / 6
+LEVEL = Y0 + 0.5
+spur.profile = [[0.0, round(Y0, 3)], [round(DS, 2), round(Y0 - 0.7, 3)], [round(2 * DS, 2), round(Y0, 3)],
+                [S_T2 - 5.0, round(LEVEL, 3)], [round(spur.length() + 1, 1), round(LEVEL, 3)]]
 json.dump({'tracks': [{**({'profile': p.profile} if getattr(p, 'profile', None) else {}), 'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks],
            'turntables': [],

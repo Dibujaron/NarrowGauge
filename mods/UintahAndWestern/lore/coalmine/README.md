@@ -13,7 +13,8 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 `plan.py` → `plan.json` → `tools/yard_to_map.py --site cm` (ids `N-yd-cm-*`, `S-yd-cm-*`; rail `lore/terrain-survey/rail-yd-cm-*.npy`, carved with `roadbed.py --only 'rail-yd-cm-*'`).
 
 - **Switch** on the main at `N-ml-fd31-029079` (km 29.079), the straight's lower end. The spur runs straight on and the main curves away into the horseshoe. The frog is about 13.5 m out on the game's curves, inside the spur's first segment (46 m) and the main's (53 m). Facing for trains coming down from the summit; a train up from Wellington pulls onto the straight past the switch and shoves in.
-- **Spur** (tipple track 1): 275 m, up 1 m over its first 80 m (1.25%), then level. **Tipple track 2**, on the right (the draw floor's side), leaves at 120 m (R 120, 4.5 m centres) and ends 5 m short of track 1.
+- **Spur** (tipple track 1): 275 m. It goes down 0.7 m with the main through the frog and is back at the switch's height by 92 m. It then rises 0.5 m more by 115 m and runs level to the face (rail 0.5 m above the switch).
+  The first lay climbed straight from the switch, and in game the switch failed with "Switch tracks do not intersect" (2026-12-13). The game checks the frog in 3D: the two legs' rails must meet within 2 cm (`SwitchGeometry.LayOutLegs` → `Core.LineSegment.Intersects`, at 3 ft under the narrow-gauge mod). The spur's other leg is the main, falling about 2.2% into the horseshoe, so the spur missed by 15 cm. Now 0.2 cm. `yard_to_map.py`'s own frog check is flat, so it doesn't catch this. **Tipple track 2**, on the right (the draw floor's side), leaves at 120 m (R 120, 4.5 m centres) and ends 5 m short of track 1.
 - Earthwork: 2–3 m of cut along the spur, rising to about 7 m where track 1 ends against the face.
 
 ## Industry
