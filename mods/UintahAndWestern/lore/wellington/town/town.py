@@ -24,7 +24,7 @@ A = np.array(plan['frame']['A']); BRG = plan['frame']['bearing']
 U = unit(BRG); RT = np.array([U[1], -U[0]])                   # along the Rio Grande; to its right (south)
 def P(s, off=0.0): return A + s * U + off * RT                # plan.py's frame: off < 0 is north, the town side
 
-S = Scene('we-town', box=(-58000, -72700, -56500, -72100))
+S = Scene('we-town', box=(-58000, -72700, -56500, -71900))   # north edge past 300 North's back lots: creek points load only 100 m beyond it (2026-12-13, a barn in the creek)
 N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'
 
 # ---- streets ------------------------------------------------------------------------------------------------------
@@ -275,8 +275,9 @@ lots('100nw', 'L', X100W + 5, xC(Z100NW) - 12, 4); lots('100nw', 'R', X100W + 5,
 lots('100nw', 'L', X200W + 5, X200W + 62, 2)                   # east of here the bench toe
 lots('100nw', 'L', -57578, X200W - 5, 4, direction=1)
 # north of 200 North, east of the main: 300 North both sides, 200 North's north side
-for (xa, xb, n) in ((xC(Z300N) + 26, X100E - 5, 4), (X100E + 5, X200E - 5, 4), (X200E + 5, X300E - 40, 3)):                 # short of 300 East: a dip there
-    lots('300n', 'L', xa, xb, n); lots('300n', 'R', xa, xb, n)
+for (xa, xb, xbL, n) in ((xC(Z300N) + 26, X100E - 5, X100E - 5, 4), (X100E + 5, X200E - 5, X200E - 5, 4),
+                         (X200E + 5, X300E - 40, X300E - 62, 3)):    # short of 300 East: a dip there; north of 300 North the creek bends west (a barn stood in it)
+    lots('300n', 'L', xa, xbL, n); lots('300n', 'R', xa, xb, n)
 lots('200n', 'L', xC(Z200N) + 10, X100E - 5, 4)
 # 100 West and 200 West north of the business blocks
 lots('100w', 'L', -72372, Z100NW + 4, 2, along='z')

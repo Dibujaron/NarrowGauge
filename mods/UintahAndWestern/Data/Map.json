@@ -230402,7 +230402,7 @@
           "p001": {
             "position": [
               -0.0,
-              -0.86,
+              -0.861,
               25.0
             ],
             "rotation": [
@@ -230445,7 +230445,7 @@
               100.0
             ],
             "rotation": [
-              357.459,
+              357.46,
               0.0,
               0.0
             ],
@@ -230459,20 +230459,20 @@
             ],
             "rotation": [
               356.519,
-              354.275,
+              354.292,
               0.0
             ],
             "width": 8.0
           },
           "p006": {
             "position": [
-              -1.583,
-              -0.097,
-              118.171
+              -1.586,
+              -0.094,
+              118.211
             ],
             "rotation": [
-              356.293,
-              352.668,
+              356.289,
+              352.692,
               0.0
             ],
             "width": 8.0
@@ -230492,12 +230492,12 @@
           },
           "p008": {
             "position": [
-              -2.253,
-              0.637,
-              130.152
+              -2.255,
+              0.638,
+              130.193
             ],
             "rotation": [
-              357.704,
+              357.713,
               356.804,
               0.0
             ],
@@ -230505,51 +230505,51 @@
           },
           "p009": {
             "position": [
-              -2.922,
-              0.965,
-              142.134
+              -2.924,
+              0.966,
+              142.174
             ],
             "rotation": [
-              358.634,
-              357.001,
+              358.633,
+              357.004,
               0.0
             ],
             "width": 8.0
           },
           "p010": {
             "position": [
-              -3.297,
+              -3.296,
               1.138,
-              149.794
+              149.795
             ],
             "rotation": [
               359.105,
-              357.2,
+              357.205,
               0.0
             ],
             "width": 8.0
           },
           "p011": {
             "position": [
-              -3.531,
-              1.194,
-              154.589
+              -3.532,
+              1.195,
+              154.619
             ],
             "rotation": [
-              359.413,
-              357.948,
+              359.414,
+              357.95,
               0.0
             ],
             "width": 8.0
           },
           "p012": {
             "position": [
-              -3.804,
-              1.339,
-              166.586
+              -3.805,
+              1.34,
+              166.616
             ],
             "rotation": [
-              359.458,
+              359.46,
               358.695,
               0.0
             ],
@@ -230571,25 +230571,25 @@
           "p014": {
             "position": [
               -4.078,
-              1.43,
-              178.583
+              1.431,
+              178.613
             ],
             "rotation": [
-              359.604,
-              358.676,
+              359.605,
+              358.675,
               0.0
             ],
             "width": 8.0
           },
           "p015": {
             "position": [
-              -4.355,
-              1.517,
-              190.419
+              -4.356,
+              1.518,
+              190.46
             ],
             "rotation": [
-              359.269,
-              358.306,
+              359.268,
+              358.304,
               0.0
             ],
             "width": 8.0
@@ -230598,7 +230598,7 @@
             "position": [
               -4.689,
               1.663,
-              199.773
+              199.774
             ],
             "rotation": [
               359.02,
@@ -230609,12 +230609,12 @@
           },
           "p017": {
             "position": [
-              -4.783,
-              1.707,
-              202.382
+              -4.784,
+              1.708,
+              202.422
             ],
             "rotation": [
-              359.051,
+              359.052,
               357.953,
               0.0
             ],
@@ -230622,12 +230622,12 @@
           },
           "p018": {
             "position": [
-              -5.211,
-              1.899,
-              214.374
+              -5.213,
+              1.9,
+              214.414
             ],
             "rotation": [
-              359.084,
+              359.085,
               357.953,
               0.0
             ],
@@ -230637,37 +230637,37 @@
             "position": [
               -5.582,
               2.012,
-              224.757
+              224.758
             ],
             "rotation": [
               359.712,
-              358.172,
+              358.167,
               0.0
             ],
             "width": 8.0
           },
           "p020": {
             "position": [
-              -5.64,
+              -5.641,
               2.017,
-              226.366
+              226.407
             ],
             "rotation": [
-              359.801,
-              358.426,
+              359.803,
+              358.428,
               0.0
             ],
             "width": 8.0
           },
           "p021": {
             "position": [
-              -5.875,
+              -5.876,
               1.995,
-              238.634
+              238.664
             ],
             "rotation": [
-              0.323,
-              358.966,
+              0.321,
+              358.967,
               0.0
             ],
             "width": 8.0
@@ -230676,10 +230676,10 @@
             "position": [
               -6.063,
               2.052,
-              249.752
+              249.753
             ],
             "rotation": [
-              359.022,
+              359.021,
               359.031,
               0.0
             ],
@@ -230687,12 +230687,12 @@
           },
           "p023": {
             "position": [
-              -6.078,
-              2.069,
-              250.632
+              -6.079,
+              2.07,
+              250.663
             ],
             "rotation": [
-              358.966,
+              358.964,
               359.031,
               0.0
             ],
@@ -230700,12 +230700,12 @@
           },
           "p024": {
             "position": [
-              -6.281,
+              -6.282,
               2.258,
-              262.631
+              262.661
             ],
             "rotation": [
-              359.261,
+              359.259,
               359.262,
               0.0
             ],
@@ -230713,13 +230713,13 @@
           },
           "p025": {
             "position": [
-              -6.389,
+              -6.388,
               2.493,
-              274.75
+              274.751
             ],
             "rotation": [
               359.234,
-              359.659,
+              359.658,
               0.0
             ],
             "width": 8.0
@@ -230728,11 +230728,11 @@
             "position": [
               -6.389,
               2.494,
-              274.82
+              274.861
             ],
             "rotation": [
-              359.241,
-              359.663,
+              359.245,
+              359.664,
               0.0
             ],
             "width": 8.0
@@ -230741,10 +230741,10 @@
             "position": [
               -6.424,
               2.536,
-              286.82
+              286.86
             ],
             "rotation": [
-              359.688,
+              359.684,
               359.834,
               0.0
             ],
@@ -230753,12 +230753,12 @@
           "p028": {
             "position": [
               -6.459,
-              2.678,
-              298.82
+              2.679,
+              298.86
             ],
             "rotation": [
-              359.328,
-              359.659,
+              359.329,
+              359.656,
               0.0
             ],
             "width": 8.0
@@ -230771,32 +230771,32 @@
             ],
             "rotation": [
               359.339,
-              359.605,
+              359.603,
               0.0
             ],
             "width": 8.0
           },
           "p030": {
             "position": [
-              -6.562,
+              -6.563,
               2.815,
-              310.25
+              310.28
             ],
             "rotation": [
               359.26,
-              358.483,
+              358.481,
               0.0
             ],
             "width": 8.0
           },
           "p031": {
             "position": [
-              -7.089,
+              -7.09,
               2.964,
-              322.238
+              322.268
             ],
             "rotation": [
-              359.206,
+              359.205,
               357.483,
               0.0
             ],
@@ -230817,9 +230817,9 @@
           },
           "p033": {
             "position": [
-              -7.616,
-              3.14,
-              334.226
+              -7.617,
+              3.141,
+              334.257
             ],
             "rotation": [
               359.101,
@@ -230830,48 +230830,48 @@
           },
           "p034": {
             "position": [
-              -8.143,
+              -8.144,
               3.319,
-              346.215
+              346.245
             ],
             "rotation": [
-              359.241,
-              351.932,
+              359.242,
+              351.917,
               0.0
             ],
             "width": 8.0
           },
           "p035": {
             "position": [
-              -8.967,
+              -8.963,
               3.362,
               349.617
             ],
             "rotation": [
               359.309,
-              346.39,
+              346.341,
               0.0
             ],
             "width": 8.0
           },
           "p036": {
             "position": [
-              -10.249,
+              -10.257,
               3.429,
-              354.913
+              354.942
             ],
             "rotation": [
               359.263,
-              345.756,
+              345.733,
               0.0
             ],
             "width": 8.0
           },
           "p037": {
             "position": [
-              -13.33,
+              -13.338,
               3.615,
-              366.511
+              366.54
             ],
             "rotation": [
               358.908,
@@ -230895,38 +230895,38 @@
           },
           "p039": {
             "position": [
-              -16.412,
+              -16.419,
               3.877,
-              378.109
+              378.138
             ],
             "rotation": [
               358.64,
-              336.707,
+              336.672,
               0.0
             ],
             "width": 8.0
           },
           "p040": {
             "position": [
-              -20.053,
-              4.032,
-              384.005
+              -20.075,
+              4.033,
+              384.037
             ],
             "rotation": [
-              358.82,
-              326.588,
+              358.821,
+              326.535,
               0.0
             ],
             "width": 8.0
           },
           "p041": {
             "position": [
-              -26.959,
+              -26.981,
               4.218,
-              393.819
+              393.85
             ],
             "rotation": [
-              359.365,
+              359.366,
               324.865,
               0.0
             ],
@@ -230934,9 +230934,9 @@
           },
           "p042": {
             "position": [
-              -27.891,
+              -27.89,
               4.232,
-              395.144
+              395.142
             ],
             "rotation": [
               359.372,
@@ -230947,9 +230947,9 @@
           },
           "p043": {
             "position": [
-              -28.046,
+              -28.045,
               4.24,
-              395.365
+              395.363
             ],
             "rotation": [
               359.367,
@@ -239810,8 +239810,8 @@
       "kind": "Prop",
       "identifier": "rr/suburban-cottage-01",
       "position": [
-        -56907.074,
-        1653.5,
+        -56910.74,
+        1653.562,
         -72022.428
       ],
       "rotation": [
@@ -239830,8 +239830,8 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
       "position": [
-        -56905.062,
-        1653.701,
+        -56908.729,
+        1653.673,
         -72009.975
       ],
       "rotation": [
@@ -239859,8 +239859,8 @@
         "cutTrees": 1.0
       },
       "position": [
-        -56903.257,
-        1653.651,
+        -56906.924,
+        1653.623,
         -72010.401
       ],
       "rotation": [
@@ -239879,8 +239879,8 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
       "position": [
-        -56881.276,
-        1653.38,
+        -56892.276,
+        1653.437,
         -72021.483
       ],
       "rotation": [
@@ -239908,8 +239908,8 @@
         "cutTrees": 1.0
       },
       "position": [
-        -56879.836,
-        1653.33,
+        -56890.836,
+        1653.387,
         -72021.473
       ],
       "rotation": [
@@ -239928,8 +239928,8 @@
       "kind": "Prop",
       "identifier": "rr/utility-shed",
       "position": [
-        -56879.272,
-        1653.583,
+        -56890.272,
+        1653.699,
         -72004.306
       ],
       "rotation": [
@@ -239948,1037 +239948,13 @@
       "kind": "Prop",
       "identifier": "rr/farm-house-02",
       "position": [
-        -56851.91,
-        1653.279,
+        -56870.243,
+        1653.356,
         -72023.642
       ],
       "rotation": [
         0.0,
         180.983,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-206-barn": {
-      "kind": "Prop",
-      "identifier": "rr/barn",
-      "position": [
-        -56848.262,
-        1650.725,
-        -72001.377
-      ],
-      "rotation": [
-        0.0,
-        168.511,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-206-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 11.04,
-      "sizeZ": 16.24,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56848.18,
-        1650.675,
-        -72001.779
-      ],
-      "rotation": [
-        0.0,
-        168.511,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-207-town-house-01": {
-      "kind": "Prop",
-      "identifier": "rr/town-house-01",
-      "position": [
-        -56907.21,
-        1653.015,
-        -72067.655
-      ],
-      "rotation": [
-        0.0,
-        267.202,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-208-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56911.035,
-        1652.726,
-        -72084.119
-      ],
-      "rotation": [
-        0.0,
-        265.655,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-208-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56912.884,
-        1652.676,
-        -72084.26
-      ],
-      "rotation": [
-        0.0,
-        265.655,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-209-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -56879.604,
-        1652.811,
-        -72066.556
-      ],
-      "rotation": [
-        0.0,
-        89.535,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-210-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56880.92,
-        1652.629,
-        -72080.541
-      ],
-      "rotation": [
-        0.0,
-        263.736,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-210-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56882.763,
-        1652.579,
-        -72080.743
-      ],
-      "rotation": [
-        0.0,
-        263.736,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-211-1860s-farm-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -56851.751,
-        1652.989,
-        -72064.423
-      ],
-      "rotation": [
-        0.0,
-        358.169,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-212-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56849.019,
-        1652.738,
-        -72075.705
-      ],
-      "rotation": [
-        0.0,
-        271.64,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-212-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56850.874,
-        1652.688,
-        -72075.651
-      ],
-      "rotation": [
-        0.0,
-        271.64,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-213-bungalow-01": {
-      "kind": "Prop",
-      "identifier": "rr/bungalow-01",
-      "position": [
-        -57166.531,
-        1653.371,
-        -72150.824
-      ],
-      "rotation": [
-        0.0,
-        273.394,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-214-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57171.602,
-        1653.5,
-        -72134.714
-      ],
-      "rotation": [
-        0.0,
-        87.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-214-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57169.749,
-        1653.45,
-        -72134.626
-      ],
-      "rotation": [
-        0.0,
-        87.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-215-1860s-farm-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -57137.406,
-        1653.072,
-        -72155.487
-      ],
-      "rotation": [
-        0.0,
-        182.66,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-216-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -57132.439,
-        1653.132,
-        -72139.555
-      ],
-      "rotation": [
-        0.0,
-        5.418,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-216-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57132.125,
-        1653.082,
-        -72141.011
-      ],
-      "rotation": [
-        0.0,
-        5.418,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-217-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -57110.263,
-        1653.188,
-        -72151.821
-      ],
-      "rotation": [
-        0.0,
-        85.606,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-217-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57108.827,
-        1653.138,
-        -72151.716
-      ],
-      "rotation": [
-        0.0,
-        85.606,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-218-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -57106.092,
-        1653.228,
-        -72127.583
-      ],
-      "rotation": [
-        0.0,
-        350.375,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-218-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57105.411,
-        1653.178,
-        -72128.908
-      ],
-      "rotation": [
-        0.0,
-        350.375,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-219-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -57080.331,
-        1652.977,
-        -72152.162
-      ],
-      "rotation": [
-        0.0,
-        89.051,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-219-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57078.891,
-        1652.927,
-        -72152.143
-      ],
-      "rotation": [
-        0.0,
-        89.051,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-220-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57081.803,
-        1653.066,
-        -72136.289
-      ],
-      "rotation": [
-        0.0,
-        94.407,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-220-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57079.954,
-        1653.016,
-        -72136.432
-      ],
-      "rotation": [
-        0.0,
-        94.407,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-221-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -57343.921,
-        1651.0,
-        -72354.868
-      ],
-      "rotation": [
-        0.0,
-        180.311,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-222-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57359.098,
-        1650.987,
-        -72354.154
-      ],
-      "rotation": [
-        0.0,
-        346.998,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-222-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57359.515,
-        1650.937,
-        -72352.346
-      ],
-      "rotation": [
-        0.0,
-        346.998,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-223-farm-house-02": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -57342.166,
-        1651.349,
-        -72320.223
-      ],
-      "rotation": [
-        0.0,
-        92.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-224-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -56643.025,
-        1648.099,
-        -72371.264
-      ],
-      "rotation": [
-        0.0,
-        178.864,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-224-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56643.001,
-        1648.049,
-        -72372.704
-      ],
-      "rotation": [
-        0.0,
-        178.864,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-225-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56625.027,
-        1647.991,
-        -72371.882
-      ],
-      "rotation": [
-        0.0,
-        174.237,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-225-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56624.841,
-        1647.941,
-        -72373.728
-      ],
-      "rotation": [
-        0.0,
-        174.237,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-226-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -56645.388,
-        1648.5,
-        -72331.611
-      ],
-      "rotation": [
-        0.0,
-        355.694,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-227-town-house-01": {
-      "kind": "Prop",
-      "identifier": "rr/town-house-01",
-      "position": [
-        -56905.47,
-        1648.795,
-        -72474.936
-      ],
-      "rotation": [
-        0.0,
-        181.097,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-228-house-sunbeam": {
-      "kind": "Prop",
-      "identifier": "rr/house-sunbeam",
-      "position": [
-        -56905.395,
-        1648.549,
-        -72502.021
-      ],
-      "rotation": [
-        0.0,
-        267.814,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-229-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -56886.337,
-        1648.25,
-        -72506.861
-      ],
-      "rotation": [
-        0.0,
-        97.974,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-229-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56887.805,
-        1648.2,
-        -72507.11
-      ],
-      "rotation": [
-        0.0,
-        97.974,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-230-house-sunbeam": {
-      "kind": "Prop",
-      "identifier": "rr/house-sunbeam",
-      "position": [
-        -56949.195,
-        1649.033,
-        -72474.292
-      ],
-      "rotation": [
-        0.0,
-        94.116,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-231-cass-company-house-red-trim": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
-      "position": [
-        -56949.876,
-        1648.885,
-        -72503.887
-      ],
-      "rotation": [
-        0.0,
-        358.866,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-231-cass-company-house-red-trim-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56949.899,
-        1648.835,
-        -72502.447
-      ],
-      "rotation": [
-        0.0,
-        358.866,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-232-wellington-school": {
-      "kind": "Prop",
-      "identifier": "rr/school-01",
-      "position": [
-        -56872.3,
-        1651.875,
-        -72148.41
-      ],
-      "rotation": [
-        0.0,
-        270.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-233-st.-anthonys-mission": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
-      "position": [
-        -56915.08,
-        1651.528,
-        -72194.81
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-233-st.-anthonys-mission-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 7.84,
-      "sizeZ": 16.87,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56915.08,
-        1651.478,
-        -72194.935
-      ],
-      "rotation": [
-        0.0,
-        0.0,
         0.0
       ],
       "scale": [
@@ -244215,7 +243191,7 @@
     "we-town-tr-124": {
       "kind": "RectangleMask",
       "sizeX": 372.0,
-      "sizeZ": 8.0,
+      "sizeZ": 4.0,
       "order": 0,
       "radius": 0.5,
       "falloff": 1.0,
@@ -244223,8 +243199,8 @@
       "biomeClass": 30,
       "position": [
         -57016.0,
-        1653.712,
-        -72032.0
+        1653.908,
+        -72034.0
       ],
       "rotation": [
         0.0,
@@ -244239,6 +243215,32 @@
       "folder": "Fwe-town-yards"
     },
     "we-town-tr-125": {
+      "kind": "RectangleMask",
+      "sizeX": 368.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -57018.0,
+        1653.696,
+        -72030.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-126": {
       "kind": "RectangleMask",
       "sizeX": 20.0,
       "sizeZ": 8.0,
@@ -244264,7 +243266,33 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-126": {
+    "we-town-tr-127": {
+      "kind": "RectangleMask",
+      "sizeX": 364.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -57020.0,
+        1653.771,
+        -72026.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-128": {
       "kind": "RectangleMask",
       "sizeX": 24.0,
       "sizeZ": 4.0,
@@ -244290,19 +243318,19 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-127": {
+    "we-town-tr-129": {
       "kind": "RectangleMask",
-      "sizeX": 368.0,
-      "sizeZ": 8.0,
+      "sizeX": 360.0,
+      "sizeZ": 4.0,
       "order": 0,
       "radius": 0.5,
       "falloff": 1.0,
       "flattenHeightmap": false,
       "biomeClass": 30,
       "position": [
-        -57018.0,
-        1653.772,
-        -72024.0
+        -57022.0,
+        1653.844,
+        -72022.0
       ],
       "rotation": [
         0.0,
@@ -244316,9 +243344,9 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-128": {
+    "we-town-tr-130": {
       "kind": "RectangleMask",
-      "sizeX": 372.0,
+      "sizeX": 356.0,
       "sizeZ": 4.0,
       "order": 0,
       "radius": 0.5,
@@ -244326,8 +243354,8 @@
       "flattenHeightmap": false,
       "biomeClass": 30,
       "position": [
-        -57016.0,
-        1653.807,
+        -57024.0,
+        1653.875,
         -72018.0
       ],
       "rotation": [
@@ -244342,7 +243370,7 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-129": {
+    "we-town-tr-131": {
       "kind": "RectangleMask",
       "sizeX": 28.0,
       "sizeZ": 8.0,
@@ -244368,19 +243396,19 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-130": {
+    "we-town-tr-132": {
       "kind": "RectangleMask",
-      "sizeX": 420.0,
-      "sizeZ": 16.0,
+      "sizeX": 356.0,
+      "sizeZ": 4.0,
       "order": 0,
       "radius": 0.5,
       "falloff": 1.0,
       "flattenHeightmap": false,
       "biomeClass": 30,
       "position": [
-        -56996.0,
-        1653.883,
-        -72008.0
+        -57028.0,
+        1653.875,
+        -72014.0
       ],
       "rotation": [
         0.0,
@@ -244394,7 +243422,189 @@
       ],
       "folder": "Fwe-town-yards"
     },
-    "we-town-tr-131": {
+    "we-town-tr-133": {
+      "kind": "RectangleMask",
+      "sizeX": 32.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -56802.0,
+        1653.674,
+        -72014.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-134": {
+      "kind": "RectangleMask",
+      "sizeX": 352.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -57030.0,
+        1653.877,
+        -72010.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-135": {
+      "kind": "RectangleMask",
+      "sizeX": 36.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -56804.0,
+        1653.807,
+        -72010.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-136": {
+      "kind": "RectangleMask",
+      "sizeX": 348.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -57032.0,
+        1653.937,
+        -72006.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-137": {
+      "kind": "RectangleMask",
+      "sizeX": 40.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -56806.0,
+        1653.852,
+        -72006.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-138": {
+      "kind": "RectangleMask",
+      "sizeX": 344.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -57034.0,
+        1653.999,
+        -72002.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-139": {
+      "kind": "RectangleMask",
+      "sizeX": 44.0,
+      "sizeZ": 4.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -56808.0,
+        1653.93,
+        -72002.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-yards"
+    },
+    "we-town-tr-140": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244420,7 +243630,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-132": {
+    "we-town-tr-141": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244446,7 +243656,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-133": {
+    "we-town-tr-142": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244472,7 +243682,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-134": {
+    "we-town-tr-143": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -244498,7 +243708,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-135": {
+    "we-town-tr-144": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244524,7 +243734,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-136": {
+    "we-town-tr-145": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244550,7 +243760,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-137": {
+    "we-town-tr-146": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244576,7 +243786,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-138": {
+    "we-town-tr-147": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244602,7 +243812,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-139": {
+    "we-town-tr-148": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -244628,7 +243838,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-140": {
+    "we-town-tr-149": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244654,7 +243864,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-141": {
+    "we-town-tr-150": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244680,7 +243890,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-142": {
+    "we-town-tr-151": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244706,7 +243916,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-143": {
+    "we-town-tr-152": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244732,7 +243942,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-144": {
+    "we-town-tr-153": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 2.0,
@@ -244758,7 +243968,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-145": {
+    "we-town-tr-154": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244784,7 +243994,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-146": {
+    "we-town-tr-155": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244810,7 +244020,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-147": {
+    "we-town-tr-156": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244836,7 +244046,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-148": {
+    "we-town-tr-157": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 16.0,
@@ -244862,7 +244072,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-149": {
+    "we-town-tr-158": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244888,7 +244098,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-150": {
+    "we-town-tr-159": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244914,7 +244124,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-151": {
+    "we-town-tr-160": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244940,7 +244150,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-152": {
+    "we-town-tr-161": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -244966,7 +244176,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-153": {
+    "we-town-tr-162": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -244992,7 +244202,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-154": {
+    "we-town-tr-163": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245018,7 +244228,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-155": {
+    "we-town-tr-164": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245044,7 +244254,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-156": {
+    "we-town-tr-165": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245070,7 +244280,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-157": {
+    "we-town-tr-166": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245096,7 +244306,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-158": {
+    "we-town-tr-167": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 4.0,
@@ -245122,7 +244332,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-159": {
+    "we-town-tr-168": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245148,7 +244358,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-160": {
+    "we-town-tr-169": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245174,7 +244384,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-161": {
+    "we-town-tr-170": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245200,7 +244410,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-162": {
+    "we-town-tr-171": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 24.0,
@@ -245226,7 +244436,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-163": {
+    "we-town-tr-172": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245252,7 +244462,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-164": {
+    "we-town-tr-173": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245278,7 +244488,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-165": {
+    "we-town-tr-174": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245304,7 +244514,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-166": {
+    "we-town-tr-175": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 22.0,
@@ -245330,7 +244540,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-167": {
+    "we-town-tr-176": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245356,7 +244566,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-168": {
+    "we-town-tr-177": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245382,7 +244592,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-169": {
+    "we-town-tr-178": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245408,7 +244618,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-170": {
+    "we-town-tr-179": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245434,7 +244644,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-171": {
+    "we-town-tr-180": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 2.0,
@@ -245460,7 +244670,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-172": {
+    "we-town-tr-181": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245486,7 +244696,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-173": {
+    "we-town-tr-182": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245512,7 +244722,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-174": {
+    "we-town-tr-183": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245538,7 +244748,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-175": {
+    "we-town-tr-184": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245564,7 +244774,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-176": {
+    "we-town-tr-185": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.0,
@@ -245590,7 +244800,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-177": {
+    "we-town-tr-186": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245616,7 +244826,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-178": {
+    "we-town-tr-187": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245642,7 +244852,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-179": {
+    "we-town-tr-188": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245668,7 +244878,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-180": {
+    "we-town-tr-189": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245694,7 +244904,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-181": {
+    "we-town-tr-190": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -245720,7 +244930,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-182": {
+    "we-town-tr-191": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245746,7 +244956,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-183": {
+    "we-town-tr-192": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245772,7 +244982,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-184": {
+    "we-town-tr-193": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245798,7 +245008,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-185": {
+    "we-town-tr-194": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245824,7 +245034,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-186": {
+    "we-town-tr-195": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -245850,7 +245060,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-187": {
+    "we-town-tr-196": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245876,7 +245086,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-188": {
+    "we-town-tr-197": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245902,7 +245112,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-189": {
+    "we-town-tr-198": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245928,7 +245138,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-190": {
+    "we-town-tr-199": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245954,7 +245164,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-191": {
+    "we-town-tr-200": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -245980,7 +245190,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-192": {
+    "we-town-tr-201": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246006,7 +245216,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-193": {
+    "we-town-tr-202": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246032,7 +245242,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-194": {
+    "we-town-tr-203": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -246058,7 +245268,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-195": {
+    "we-town-tr-204": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246084,7 +245294,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-196": {
+    "we-town-tr-205": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246110,7 +245320,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-197": {
+    "we-town-tr-206": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246136,7 +245346,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-198": {
+    "we-town-tr-207": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246162,7 +245372,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-199": {
+    "we-town-tr-208": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -246188,7 +245398,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-200": {
+    "we-town-tr-209": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246214,7 +245424,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-201": {
+    "we-town-tr-210": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246240,7 +245450,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-202": {
+    "we-town-tr-211": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246266,7 +245476,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-203": {
+    "we-town-tr-212": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246292,7 +245502,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-204": {
+    "we-town-tr-213": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -246318,7 +245528,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-205": {
+    "we-town-tr-214": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246344,7 +245554,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-206": {
+    "we-town-tr-215": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246370,7 +245580,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-207": {
+    "we-town-tr-216": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246396,7 +245606,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-208": {
+    "we-town-tr-217": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246422,7 +245632,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-209": {
+    "we-town-tr-218": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -246448,7 +245658,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-210": {
+    "we-town-tr-219": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246474,7 +245684,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-211": {
+    "we-town-tr-220": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246500,7 +245710,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-212": {
+    "we-town-tr-221": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246526,7 +245736,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-213": {
+    "we-town-tr-222": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246552,7 +245762,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-214": {
+    "we-town-tr-223": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246578,7 +245788,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-215": {
+    "we-town-tr-224": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246604,7 +245814,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-216": {
+    "we-town-tr-225": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246630,7 +245840,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-217": {
+    "we-town-tr-226": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246656,7 +245866,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-218": {
+    "we-town-tr-227": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -246682,7 +245892,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-219": {
+    "we-town-tr-228": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246708,7 +245918,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-220": {
+    "we-town-tr-229": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246734,7 +245944,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-221": {
+    "we-town-tr-230": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246760,7 +245970,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-222": {
+    "we-town-tr-231": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246786,7 +245996,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-223": {
+    "we-town-tr-232": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -246812,7 +246022,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-224": {
+    "we-town-tr-233": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246838,7 +246048,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-225": {
+    "we-town-tr-234": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246864,7 +246074,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-226": {
+    "we-town-tr-235": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246890,7 +246100,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-227": {
+    "we-town-tr-236": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.0,
@@ -246916,7 +246126,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-228": {
+    "we-town-tr-237": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246942,7 +246152,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-229": {
+    "we-town-tr-238": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246968,7 +246178,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-230": {
+    "we-town-tr-239": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -246994,7 +246204,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-231": {
+    "we-town-tr-240": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247020,7 +246230,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-232": {
+    "we-town-tr-241": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.0,
@@ -247046,7 +246256,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-233": {
+    "we-town-tr-242": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247072,7 +246282,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-234": {
+    "we-town-tr-243": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247098,7 +246308,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-235": {
+    "we-town-tr-244": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247124,7 +246334,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-236": {
+    "we-town-tr-245": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247150,7 +246360,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-237": {
+    "we-town-tr-246": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -247176,7 +246386,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-238": {
+    "we-town-tr-247": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247202,7 +246412,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-239": {
+    "we-town-tr-248": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247228,7 +246438,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-240": {
+    "we-town-tr-249": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247254,7 +246464,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-241": {
+    "we-town-tr-250": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -247280,7 +246490,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-242": {
+    "we-town-tr-251": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247306,7 +246516,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-243": {
+    "we-town-tr-252": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247332,7 +246542,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-244": {
+    "we-town-tr-253": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247358,7 +246568,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-245": {
+    "we-town-tr-254": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 22.0,
@@ -247384,7 +246594,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-246": {
+    "we-town-tr-255": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247410,7 +246620,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-247": {
+    "we-town-tr-256": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247436,7 +246646,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-248": {
+    "we-town-tr-257": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247462,7 +246672,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-249": {
+    "we-town-tr-258": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247488,7 +246698,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-250": {
+    "we-town-tr-259": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -247514,7 +246724,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-251": {
+    "we-town-tr-260": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247540,7 +246750,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-252": {
+    "we-town-tr-261": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247566,7 +246776,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-253": {
+    "we-town-tr-262": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247592,7 +246802,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-254": {
+    "we-town-tr-263": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247618,7 +246828,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-255": {
+    "we-town-tr-264": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -247644,7 +246854,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-256": {
+    "we-town-tr-265": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247670,7 +246880,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-257": {
+    "we-town-tr-266": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247696,7 +246906,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-258": {
+    "we-town-tr-267": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247722,7 +246932,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-259": {
+    "we-town-tr-268": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 22.0,
@@ -247748,7 +246958,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-260": {
+    "we-town-tr-269": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247774,7 +246984,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-261": {
+    "we-town-tr-270": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247800,7 +247010,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-262": {
+    "we-town-tr-271": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247826,7 +247036,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-263": {
+    "we-town-tr-272": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 2.0,
@@ -247852,7 +247062,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-264": {
+    "we-town-tr-273": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 16.0,
@@ -247878,7 +247088,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-265": {
+    "we-town-tr-274": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247904,7 +247114,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-266": {
+    "we-town-tr-275": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247930,7 +247140,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-267": {
+    "we-town-tr-276": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247956,7 +247166,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-268": {
+    "we-town-tr-277": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -247982,7 +247192,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-269": {
+    "we-town-tr-278": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -248008,7 +247218,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-270": {
+    "we-town-tr-279": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248034,7 +247244,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-271": {
+    "we-town-tr-280": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248060,7 +247270,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-272": {
+    "we-town-tr-281": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 4.0,
@@ -248086,7 +247296,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-273": {
+    "we-town-tr-282": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248112,7 +247322,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-274": {
+    "we-town-tr-283": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -248138,7 +247348,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-275": {
+    "we-town-tr-284": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 22.0,
@@ -248164,7 +247374,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-276": {
+    "we-town-tr-285": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248190,7 +247400,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-277": {
+    "we-town-tr-286": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248216,7 +247426,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-278": {
+    "we-town-tr-287": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248242,7 +247452,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-279": {
+    "we-town-tr-288": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -248268,7 +247478,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-280": {
+    "we-town-tr-289": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248294,7 +247504,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-281": {
+    "we-town-tr-290": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248320,7 +247530,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-282": {
+    "we-town-tr-291": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248346,7 +247556,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-283": {
+    "we-town-tr-292": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248372,7 +247582,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-284": {
+    "we-town-tr-293": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -248398,7 +247608,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-285": {
+    "we-town-tr-294": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248424,7 +247634,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-286": {
+    "we-town-tr-295": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248450,7 +247660,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-287": {
+    "we-town-tr-296": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 2.0,
@@ -248476,7 +247686,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-288": {
+    "we-town-tr-297": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248502,7 +247712,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-289": {
+    "we-town-tr-298": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.0,
@@ -248528,7 +247738,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-290": {
+    "we-town-tr-299": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248554,7 +247764,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-291": {
+    "we-town-tr-300": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248580,7 +247790,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-292": {
+    "we-town-tr-301": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248606,7 +247816,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-293": {
+    "we-town-tr-302": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.0,
@@ -248632,7 +247842,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-294": {
+    "we-town-tr-303": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248658,7 +247868,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-295": {
+    "we-town-tr-304": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248684,7 +247894,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-296": {
+    "we-town-tr-305": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248710,7 +247920,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-297": {
+    "we-town-tr-306": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248736,7 +247946,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-298": {
+    "we-town-tr-307": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -248762,7 +247972,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-299": {
+    "we-town-tr-308": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248788,7 +247998,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-300": {
+    "we-town-tr-309": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248814,7 +248024,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-301": {
+    "we-town-tr-310": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248840,7 +248050,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-302": {
+    "we-town-tr-311": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 20.0,
@@ -248866,7 +248076,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-303": {
+    "we-town-tr-312": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -248876,13 +248086,13 @@
       "flattenHeightmap": false,
       "biomeClass": 50,
       "position": [
-        -56805.459,
+        -56805.457,
         1649.328,
-        -72326.794
+        -72326.79
       ],
       "rotation": [
         0.0,
-        348.544,
+        348.58,
         0.0
       ],
       "scale": [
@@ -248892,23 +248102,23 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-304": {
+    "we-town-tr-313": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
-      "sizeZ": 6.97,
+      "sizeZ": 6.96,
       "order": 2,
       "radius": 0.5,
       "falloff": 1.0,
       "flattenHeightmap": false,
       "biomeClass": 50,
       "position": [
-        -56806.308,
+        -56806.306,
         1649.42,
-        -72320.38
+        -72320.377
       ],
       "rotation": [
         0.0,
-        355.833,
+        355.797,
         0.0
       ],
       "scale": [
@@ -248918,7 +248128,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-305": {
+    "we-town-tr-314": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.17,
@@ -248930,11 +248140,11 @@
       "position": [
         -56808.107,
         1650.244,
-        -72283.81
+        -72283.809
       ],
       "rotation": [
         0.0,
-        358.073,
+        358.074,
         0.0
       ],
       "scale": [
@@ -248944,7 +248154,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-306": {
+    "we-town-tr-315": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 25.91,
@@ -248970,7 +248180,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-307": {
+    "we-town-tr-316": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -248982,7 +248192,7 @@
       "position": [
         -56809.678,
         1650.854,
-        -72231.835
+        -72231.834
       ],
       "rotation": [
         0.0,
@@ -248996,7 +248206,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-308": {
+    "we-town-tr-317": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.13,
@@ -249008,7 +248218,7 @@
       "position": [
         -56810.422,
         1651.061,
-        -72205.783
+        -72205.782
       ],
       "rotation": [
         0.0,
@@ -249022,7 +248232,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-309": {
+    "we-town-tr-318": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -249048,7 +248258,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-310": {
+    "we-town-tr-319": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249074,7 +248284,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-311": {
+    "we-town-tr-320": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 25.76,
@@ -249100,7 +248310,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-312": {
+    "we-town-tr-321": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 20.0,
@@ -249126,7 +248336,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-313": {
+    "we-town-tr-322": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.54,
@@ -249152,7 +248362,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-314": {
+    "we-town-tr-323": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 4.0,
@@ -249164,7 +248374,7 @@
       "position": [
         -56819.971,
         1652.673,
-        -72067.319
+        -72067.32
       ],
       "rotation": [
         0.0,
@@ -249178,23 +248388,23 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-315": {
+    "we-town-tr-324": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
-      "sizeZ": 6.0,
+      "sizeZ": 13.6,
       "order": 2,
       "radius": 0.5,
       "falloff": 1.0,
       "flattenHeightmap": false,
       "biomeClass": 50,
       "position": [
-        -56821.943,
-        1652.919,
-        -72062.778
+        -56824.115,
+        1653.06,
+        -72059.674
       ],
       "rotation": [
         0.0,
-        328.308,
+        326.393,
         0.0
       ],
       "scale": [
@@ -249204,33 +248414,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-316": {
-      "kind": "RectangleMask",
-      "sizeX": 2.5,
-      "sizeZ": 7.59,
-      "order": 2,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 50,
-      "position": [
-        -56825.699,
-        1653.132,
-        -72057.117
-      ],
-      "rotation": [
-        0.0,
-        324.946,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-trees"
-    },
-    "we-town-tr-317": {
+    "we-town-tr-325": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249256,7 +248440,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-318": {
+    "we-town-tr-326": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249282,7 +248466,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-319": {
+    "we-town-tr-327": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249308,7 +248492,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-320": {
+    "we-town-tr-328": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -249334,7 +248518,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-321": {
+    "we-town-tr-329": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -249360,7 +248544,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-322": {
+    "we-town-tr-330": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249386,7 +248570,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-323": {
+    "we-town-tr-331": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249412,7 +248596,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-324": {
+    "we-town-tr-332": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249438,7 +248622,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-325": {
+    "we-town-tr-333": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -249464,7 +248648,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-326": {
+    "we-town-tr-334": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249490,7 +248674,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-327": {
+    "we-town-tr-335": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249516,7 +248700,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-328": {
+    "we-town-tr-336": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249542,7 +248726,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-329": {
+    "we-town-tr-337": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -249568,7 +248752,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-330": {
+    "we-town-tr-338": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 6.0,
@@ -249594,7 +248778,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-331": {
+    "we-town-tr-339": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249620,7 +248804,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-332": {
+    "we-town-tr-340": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249646,7 +248830,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-333": {
+    "we-town-tr-341": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 2.0,
@@ -249672,7 +248856,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-334": {
+    "we-town-tr-342": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249698,7 +248882,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-335": {
+    "we-town-tr-343": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249724,7 +248908,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-336": {
+    "we-town-tr-344": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249750,7 +248934,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-337": {
+    "we-town-tr-345": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249776,7 +248960,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-338": {
+    "we-town-tr-346": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -249802,7 +248986,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-339": {
+    "we-town-tr-347": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -249828,7 +249012,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-340": {
+    "we-town-tr-348": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249854,7 +249038,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-341": {
+    "we-town-tr-349": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249880,7 +249064,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-342": {
+    "we-town-tr-350": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -249906,7 +249090,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-343": {
+    "we-town-tr-351": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249932,7 +249116,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-344": {
+    "we-town-tr-352": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249958,7 +249142,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-345": {
+    "we-town-tr-353": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -249984,7 +249168,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-346": {
+    "we-town-tr-354": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250010,7 +249194,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-347": {
+    "we-town-tr-355": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -250036,7 +249220,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-348": {
+    "we-town-tr-356": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.0,
@@ -250062,7 +249246,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-349": {
+    "we-town-tr-357": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250088,7 +249272,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-350": {
+    "we-town-tr-358": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250114,7 +249298,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-351": {
+    "we-town-tr-359": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250140,7 +249324,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-352": {
+    "we-town-tr-360": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250166,7 +249350,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-353": {
+    "we-town-tr-361": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.0,
@@ -250192,7 +249376,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-354": {
+    "we-town-tr-362": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 22.0,
@@ -250218,7 +249402,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-355": {
+    "we-town-tr-363": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 20.0,
@@ -250244,7 +249428,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-356": {
+    "we-town-tr-364": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250270,7 +249454,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-357": {
+    "we-town-tr-365": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250296,7 +249480,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-358": {
+    "we-town-tr-366": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250322,7 +249506,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-359": {
+    "we-town-tr-367": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250348,7 +249532,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-360": {
+    "we-town-tr-368": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -250374,7 +249558,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-361": {
+    "we-town-tr-369": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250400,7 +249584,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-362": {
+    "we-town-tr-370": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250426,7 +249610,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-363": {
+    "we-town-tr-371": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250452,7 +249636,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-364": {
+    "we-town-tr-372": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250478,7 +249662,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-365": {
+    "we-town-tr-373": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250504,7 +249688,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-366": {
+    "we-town-tr-374": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 4.0,
@@ -250530,7 +249714,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-367": {
+    "we-town-tr-375": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250556,7 +249740,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-368": {
+    "we-town-tr-376": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250582,7 +249766,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-369": {
+    "we-town-tr-377": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250608,7 +249792,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-370": {
+    "we-town-tr-378": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -250634,7 +249818,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-371": {
+    "we-town-tr-379": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250660,7 +249844,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-372": {
+    "we-town-tr-380": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250686,7 +249870,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-373": {
+    "we-town-tr-381": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250712,7 +249896,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-374": {
+    "we-town-tr-382": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250738,7 +249922,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-375": {
+    "we-town-tr-383": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 20.0,
@@ -250764,7 +249948,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-376": {
+    "we-town-tr-384": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250790,7 +249974,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-377": {
+    "we-town-tr-385": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250816,7 +250000,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-378": {
+    "we-town-tr-386": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250842,7 +250026,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-379": {
+    "we-town-tr-387": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250868,7 +250052,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-380": {
+    "we-town-tr-388": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250894,7 +250078,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-381": {
+    "we-town-tr-389": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 4.0,
@@ -250920,7 +250104,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-382": {
+    "we-town-tr-390": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250946,7 +250130,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-383": {
+    "we-town-tr-391": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -250972,7 +250156,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-384": {
+    "we-town-tr-392": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 24.0,
@@ -250998,7 +250182,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-385": {
+    "we-town-tr-393": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251024,7 +250208,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-386": {
+    "we-town-tr-394": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251050,7 +250234,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-387": {
+    "we-town-tr-395": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251076,7 +250260,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-388": {
+    "we-town-tr-396": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251102,7 +250286,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-389": {
+    "we-town-tr-397": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 20.0,
@@ -251128,7 +250312,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-390": {
+    "we-town-tr-398": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 23.81,
@@ -251154,7 +250338,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-391": {
+    "we-town-tr-399": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251180,7 +250364,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-392": {
+    "we-town-tr-400": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 16.0,
@@ -251206,7 +250390,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-393": {
+    "we-town-tr-401": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 24.0,
@@ -251232,7 +250416,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-394": {
+    "we-town-tr-402": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -251258,7 +250442,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-395": {
+    "we-town-tr-403": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251284,7 +250468,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-396": {
+    "we-town-tr-404": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251310,7 +250494,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-397": {
+    "we-town-tr-405": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251336,7 +250520,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-398": {
+    "we-town-tr-406": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -251362,7 +250546,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-399": {
+    "we-town-tr-407": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251388,7 +250572,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-400": {
+    "we-town-tr-408": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251414,7 +250598,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-401": {
+    "we-town-tr-409": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251440,7 +250624,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-402": {
+    "we-town-tr-410": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251466,7 +250650,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-403": {
+    "we-town-tr-411": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 8.0,
@@ -251492,7 +250676,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-404": {
+    "we-town-tr-412": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251518,7 +250702,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-405": {
+    "we-town-tr-413": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251544,7 +250728,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-406": {
+    "we-town-tr-414": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251570,7 +250754,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-407": {
+    "we-town-tr-415": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251596,7 +250780,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-408": {
+    "we-town-tr-416": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251622,7 +250806,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-409": {
+    "we-town-tr-417": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251648,7 +250832,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-410": {
+    "we-town-tr-418": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251674,7 +250858,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-411": {
+    "we-town-tr-419": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 24.0,
@@ -251700,7 +250884,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-412": {
+    "we-town-tr-420": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.19,
@@ -251726,7 +250910,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-413": {
+    "we-town-tr-421": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251752,7 +250936,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-414": {
+    "we-town-tr-422": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251778,7 +250962,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-415": {
+    "we-town-tr-423": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 10.0,
@@ -251804,7 +250988,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-416": {
+    "we-town-tr-424": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251830,7 +251014,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-417": {
+    "we-town-tr-425": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251856,7 +251040,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-418": {
+    "we-town-tr-426": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251882,7 +251066,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-419": {
+    "we-town-tr-427": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 18.0,
@@ -251908,7 +251092,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-420": {
+    "we-town-tr-428": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251934,7 +251118,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-421": {
+    "we-town-tr-429": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.0,
@@ -251960,7 +251144,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-422": {
+    "we-town-tr-430": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -251986,7 +251170,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-423": {
+    "we-town-tr-431": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.0,
@@ -252012,7 +251196,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-424": {
+    "we-town-tr-432": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252038,7 +251222,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-425": {
+    "we-town-tr-433": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252064,7 +251248,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-426": {
+    "we-town-tr-434": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252090,7 +251274,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-427": {
+    "we-town-tr-435": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252116,7 +251300,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-428": {
+    "we-town-tr-436": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252142,7 +251326,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-429": {
+    "we-town-tr-437": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252168,7 +251352,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-430": {
+    "we-town-tr-438": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252194,7 +251378,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-431": {
+    "we-town-tr-439": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252220,7 +251404,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-432": {
+    "we-town-tr-440": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252246,7 +251430,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-433": {
+    "we-town-tr-441": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252272,7 +251456,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-434": {
+    "we-town-tr-442": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252298,7 +251482,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-435": {
+    "we-town-tr-443": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252324,7 +251508,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-436": {
+    "we-town-tr-444": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252350,7 +251534,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-437": {
+    "we-town-tr-445": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252376,7 +251560,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-438": {
+    "we-town-tr-446": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252402,7 +251586,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-439": {
+    "we-town-tr-447": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252428,7 +251612,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-440": {
+    "we-town-tr-448": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 26.0,
@@ -252454,7 +251638,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-441": {
+    "we-town-tr-449": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 24.0,
@@ -252480,7 +251664,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-442": {
+    "we-town-tr-450": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.95,
@@ -252506,7 +251690,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-443": {
+    "we-town-tr-451": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 16.73,
@@ -252532,7 +251716,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-444": {
+    "we-town-tr-452": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 14.51,
@@ -252558,7 +251742,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-445": {
+    "we-town-tr-453": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.96,
@@ -252584,7 +251768,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-446": {
+    "we-town-tr-454": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 16.55,
@@ -252610,7 +251794,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-447": {
+    "we-town-tr-455": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 12.73,
@@ -252636,7 +251820,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-448": {
+    "we-town-tr-456": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 13.18,
@@ -252662,7 +251846,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-449": {
+    "we-town-tr-457": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 15.26,
@@ -252688,7 +251872,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-450": {
+    "we-town-tr-458": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 13.42,
@@ -252714,7 +251898,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-451": {
+    "we-town-tr-459": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 13.03,
@@ -252740,7 +251924,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-452": {
+    "we-town-tr-460": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 13.49,
@@ -252766,7 +251950,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-453": {
+    "we-town-tr-461": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 15.24,
@@ -252792,7 +251976,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-454": {
+    "we-town-tr-462": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 11.03,
@@ -252818,7 +252002,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-455": {
+    "we-town-tr-463": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 15.43,
@@ -252844,7 +252028,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-456": {
+    "we-town-tr-464": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 15.01,
@@ -252870,7 +252054,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-457": {
+    "we-town-tr-465": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 9.43,
@@ -252896,7 +252080,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-458": {
+    "we-town-tr-466": {
       "kind": "RectangleMask",
       "sizeX": 2.5,
       "sizeZ": 9.66,
@@ -252922,7 +252106,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-459": {
+    "we-town-tr-467": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -252948,7 +252132,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-460": {
+    "we-town-tr-468": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -252974,7 +252158,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-461": {
+    "we-town-tr-469": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 25.82,
@@ -253000,7 +252184,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-462": {
+    "we-town-tr-470": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253026,7 +252210,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-463": {
+    "we-town-tr-471": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253052,7 +252236,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-464": {
+    "we-town-tr-472": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253078,7 +252262,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-465": {
+    "we-town-tr-473": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 15.6,
@@ -253104,7 +252288,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-466": {
+    "we-town-tr-474": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253130,7 +252314,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-467": {
+    "we-town-tr-475": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253156,7 +252340,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-468": {
+    "we-town-tr-476": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253182,7 +252366,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-469": {
+    "we-town-tr-477": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 24.0,
@@ -253208,7 +252392,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-470": {
+    "we-town-tr-478": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.95,
@@ -253234,7 +252418,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-471": {
+    "we-town-tr-479": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253260,7 +252444,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-472": {
+    "we-town-tr-480": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 16.0,
@@ -253286,7 +252470,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-473": {
+    "we-town-tr-481": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253312,7 +252496,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-474": {
+    "we-town-tr-482": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253338,7 +252522,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-475": {
+    "we-town-tr-483": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.18,
@@ -253364,7 +252548,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-476": {
+    "we-town-tr-484": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253390,7 +252574,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-477": {
+    "we-town-tr-485": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253416,7 +252600,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-478": {
+    "we-town-tr-486": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253442,7 +252626,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-479": {
+    "we-town-tr-487": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 16.39,
@@ -253468,7 +252652,982 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-480": {
+    "we-town-206-town-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/town-house-01",
+      "position": [
+        -56907.21,
+        1653.015,
+        -72067.655
+      ],
+      "rotation": [
+        0.0,
+        267.202,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-207-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56911.035,
+        1652.726,
+        -72084.119
+      ],
+      "rotation": [
+        0.0,
+        265.655,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-207-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56912.884,
+        1652.676,
+        -72084.26
+      ],
+      "rotation": [
+        0.0,
+        265.655,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-208-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -56879.604,
+        1652.811,
+        -72066.556
+      ],
+      "rotation": [
+        0.0,
+        89.535,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-209-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56880.919,
+        1652.629,
+        -72080.541
+      ],
+      "rotation": [
+        0.0,
+        263.736,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-209-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56882.763,
+        1652.579,
+        -72080.743
+      ],
+      "rotation": [
+        0.0,
+        263.736,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-210-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -56851.751,
+        1652.989,
+        -72064.423
+      ],
+      "rotation": [
+        0.0,
+        358.169,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-211-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56849.019,
+        1652.738,
+        -72075.705
+      ],
+      "rotation": [
+        0.0,
+        271.64,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-211-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56850.873,
+        1652.688,
+        -72075.651
+      ],
+      "rotation": [
+        0.0,
+        271.64,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-212-bungalow-01": {
+      "kind": "Prop",
+      "identifier": "rr/bungalow-01",
+      "position": [
+        -57166.531,
+        1653.371,
+        -72150.824
+      ],
+      "rotation": [
+        0.0,
+        273.394,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-213-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57171.602,
+        1653.5,
+        -72134.714
+      ],
+      "rotation": [
+        0.0,
+        87.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-213-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57169.749,
+        1653.45,
+        -72134.626
+      ],
+      "rotation": [
+        0.0,
+        87.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-214-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -57137.406,
+        1653.072,
+        -72155.487
+      ],
+      "rotation": [
+        0.0,
+        182.66,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-215-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -57132.439,
+        1653.132,
+        -72139.555
+      ],
+      "rotation": [
+        0.0,
+        5.418,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-215-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57132.125,
+        1653.082,
+        -72141.011
+      ],
+      "rotation": [
+        0.0,
+        5.418,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-216-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -57110.263,
+        1653.188,
+        -72151.821
+      ],
+      "rotation": [
+        0.0,
+        85.606,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-216-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57108.827,
+        1653.138,
+        -72151.716
+      ],
+      "rotation": [
+        0.0,
+        85.606,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-217-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -57106.092,
+        1653.228,
+        -72127.583
+      ],
+      "rotation": [
+        0.0,
+        350.375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-217-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57105.411,
+        1653.178,
+        -72128.908
+      ],
+      "rotation": [
+        0.0,
+        350.375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-218-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -57080.331,
+        1652.977,
+        -72152.162
+      ],
+      "rotation": [
+        0.0,
+        89.051,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-218-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57078.891,
+        1652.927,
+        -72152.143
+      ],
+      "rotation": [
+        0.0,
+        89.051,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-219-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57081.803,
+        1653.066,
+        -72136.289
+      ],
+      "rotation": [
+        0.0,
+        94.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-219-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57079.954,
+        1653.016,
+        -72136.432
+      ],
+      "rotation": [
+        0.0,
+        94.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-220-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -57343.921,
+        1651.0,
+        -72354.868
+      ],
+      "rotation": [
+        0.0,
+        180.311,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-221-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57359.098,
+        1650.987,
+        -72354.154
+      ],
+      "rotation": [
+        0.0,
+        346.998,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-221-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57359.515,
+        1650.937,
+        -72352.346
+      ],
+      "rotation": [
+        0.0,
+        346.998,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-222-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -57342.166,
+        1651.349,
+        -72320.223
+      ],
+      "rotation": [
+        0.0,
+        92.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-223-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -56643.025,
+        1648.099,
+        -72371.264
+      ],
+      "rotation": [
+        0.0,
+        178.864,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-223-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56643.001,
+        1648.049,
+        -72372.704
+      ],
+      "rotation": [
+        0.0,
+        178.864,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-224-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56625.027,
+        1647.991,
+        -72371.882
+      ],
+      "rotation": [
+        0.0,
+        174.237,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-224-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56624.841,
+        1647.941,
+        -72373.728
+      ],
+      "rotation": [
+        0.0,
+        174.237,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-225-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -56645.388,
+        1648.5,
+        -72331.611
+      ],
+      "rotation": [
+        0.0,
+        355.694,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-226-town-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/town-house-01",
+      "position": [
+        -56905.47,
+        1648.795,
+        -72474.936
+      ],
+      "rotation": [
+        0.0,
+        181.097,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-227-house-sunbeam": {
+      "kind": "Prop",
+      "identifier": "rr/house-sunbeam",
+      "position": [
+        -56905.395,
+        1648.549,
+        -72502.021
+      ],
+      "rotation": [
+        0.0,
+        267.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-228-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -56886.337,
+        1648.25,
+        -72506.861
+      ],
+      "rotation": [
+        0.0,
+        97.974,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-228-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56887.805,
+        1648.2,
+        -72507.11
+      ],
+      "rotation": [
+        0.0,
+        97.974,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-229-house-sunbeam": {
+      "kind": "Prop",
+      "identifier": "rr/house-sunbeam",
+      "position": [
+        -56949.195,
+        1649.033,
+        -72474.292
+      ],
+      "rotation": [
+        0.0,
+        94.116,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-230-cass-company-house-red-trim": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+      "position": [
+        -56949.876,
+        1648.885,
+        -72503.887
+      ],
+      "rotation": [
+        0.0,
+        358.866,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-230-cass-company-house-red-trim-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56949.899,
+        1648.835,
+        -72502.447
+      ],
+      "rotation": [
+        0.0,
+        358.866,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-231-wellington-school": {
+      "kind": "Prop",
+      "identifier": "rr/school-01",
+      "position": [
+        -56872.3,
+        1651.875,
+        -72148.41
+      ],
+      "rotation": [
+        0.0,
+        270.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-232-st.-anthonys-mission": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+      "position": [
+        -56915.08,
+        1651.528,
+        -72194.81
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-232-st.-anthonys-mission-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 7.84,
+      "sizeZ": 16.87,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56915.08,
+        1651.478,
+        -72194.935
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-tr-488": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253494,7 +253653,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-481": {
+    "we-town-tr-489": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253520,7 +253679,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-482": {
+    "we-town-tr-490": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253546,7 +253705,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-483": {
+    "we-town-tr-491": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 24.0,
@@ -253572,7 +253731,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-484": {
+    "we-town-tr-492": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 25.04,
@@ -253598,7 +253757,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-485": {
+    "we-town-tr-493": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 26.0,
@@ -253624,7 +253783,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-486": {
+    "we-town-tr-494": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
       "sizeZ": 20.0,
@@ -253650,7 +253809,7 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-tr-487": {
+    "we-town-tr-495": {
       "kind": "RectangleMask",
       "sizeX": 16.0,
       "sizeZ": 146.0,

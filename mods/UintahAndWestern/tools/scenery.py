@@ -260,6 +260,9 @@ class Scene:
             for b_ in it.get('back', []):                          # outbuildings behind: (id, lateral, behind[, turn])
                 bid, lat, behind = b_[:3]; bt = b_[3] if len(b_) > 3 else 0.0
                 Cb = C + np.array([d[0], d[1]]) * lat * direction - n * (behind + self.depth(ident))
+                r_ = math.hypot(self.frontage(bid), self.depth(bid)) / 2   # an outbuilding is optional: none in a creek's bed
+                if self.creek_gap([Cb])[0] < r_ + 2.0:                     # (2026-12-13, a Wellington barn stood in the creek)
+                    self.notes.append(f'{bid} behind {ident} at ({Cb[0]:.0f}, {Cb[1]:.0f}) left out: creek'); continue
                 self.facing(bid, Cb, n, folder=folder, turn=bt)
             s += direction * wdt
         return s
