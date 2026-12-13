@@ -18,7 +18,7 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
   On any other track it sets that track's heights (anchors keep their own).
 - Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
   why). Replaces only this site's yard track; keeps everything else in Map.json.
-- Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard", kind '2ft' as "2ft". Ballast: yard, passing, engine and spur tracks
+- Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard", kind '2ft' as "2ft" with ties 0.85 m apart (tieSpacingSegments). Ballast: yard, passing, engine and spur tracks
   get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README).
 - Rail for tools/roadbed.py: one lore/terrain-survey/rail-yd-<site>-<n>.npy per track (x, z, node-frame height, flag;
   1 m), with --write. roadbed.py carves every rail-*.npy.
@@ -606,8 +606,10 @@ for j, tt in enumerate(TT):
     gr['turntables'][f'TT-yd-{a.site}-{j}'] = {'position': [round(tt['x'], 3), round(y_, 3), round(tt['z'], 3)],
         'rotation': [0.0, round(tt['yaw'] % 360, 3), 0.0], 'radius': tt['radius'], 'subdivisions': tt['subdivisions'],
         'nodeIds': [nodes[k]['id'] for k in tt['keys']], 'defaultStopIndex': tt.get('default', 0), 'bridgeGroupId': ''}
+TIE_2FT = 0.85                                           # 2 ft plant lines: ties a scrappy line's distance apart (author, 2026-12-13: "less dense ties on the 2ft")
 NG = M.setdefault('narrowGauge', {}); NGs = NG.setdefault('segments', {}); NGb = NG.setdefault('ballastSegments', {})
-for d_ in (NGs, NGb):
+NGt = NG.setdefault('tieSpacingSegments', {})
+for d_ in (NGs, NGb, NGt):
     for k in [k for k in d_ if k.startswith(pre_s)]: del d_[k]
 bridge_spans = []
 for s0, s1 in S['bridges']:
@@ -633,7 +635,7 @@ for j, (ka, kb, ti) in enumerate(segs):
     gr['segments'][sid] = seg
     kind = tracks[ti]['kind']
     if kind == 'sg': NGs[sid] = 'standard'
-    if kind == '2ft': NGs[sid] = '2ft'
+    if kind == '2ft': NGs[sid] = '2ft'; NGt[sid] = TIE_2FT
     if kind in ('yard', 'pass', 'engine', 'spur') or kind == 'sg': NGb[sid] = 'full'
     C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]])) + 1))
     rails.setdefault(ti, []).append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if br else 0.0)])

@@ -7,11 +7,11 @@ bins:   a row of timber ore-bedding bins, 70 x 10 m and 9 m tall, with a conveyo
         charge-car deck are on +X (downhill): the deck is 5 m wide on bents whose legs run --sink below it, and its
         edge is where the feed-floor bridges to the furnace building start (x = 10). The bin body also runs --sink
         down, so the uphill side can sit in the bank. The conveyor house is entered from the gallery at the +Y end
-        (Unity -Z), floor at z = 9.
-hopper: the track-hopper house over the end of the ore track, 20 x 9 m: the track runs in through the open +Y end
-        (Unity -Z) to its bumper inside; the -Y end is closed. Hoppers are shoved in, dump into the pits and are
-        pulled back out. The ore leaves the pits on a belt underground (the gallery rises out of the ground
-        beside the house). Origin at the rail head on the track's centreline, mid-length.
+        (Unity -Z), floor at z = 9; --gallery-at Y brings it in square through the uphill (-X) wall instead (Wellington).
+hopper: the drive-through track-hopper house on the ore track, 20 x 9 m, open at both ends. Hoppers are shoved
+        through one at a time over the pits, the empties going on out the far end onto the track's tail, then
+        pulled back out together. The gallery leaves its side wall. Origin at the rail head on the track's
+        centreline, mid-length.
 """
 import argparse
 import math
@@ -31,6 +31,9 @@ def args():
     p.add_argument("--length", type=float, default=70.0)
     p.add_argument("--sink", type=float, default=10.0)
     p.add_argument("--bridges", default="-22,0,22", help="Y of the charge-car bridges off the deck (bins)")
+    p.add_argument("--gallery-at", type=float, default=None,
+                   help="bins: the gallery comes in square through the conveyor house's -X (uphill) wall at this Y, "
+                        "instead of at the +Y end (Wellington: from the drive-through hopper house)")
     p.add_argument("--render")
     p.add_argument("--fbx")
     return p.parse_args(argv)
@@ -88,7 +91,7 @@ def build_bins(o):
         b.box("iron", hx + 0.2, hx + 1.4, y - 0.04, y + 0.04, 2.0, 2.15)           # gate lever
     # deck over the bins, catwalk and the conveyor house along the top
     b.box("deck", -hx - 0.2, hx + 0.2, -hy - 0.2, hy + 0.2, H, H + 0.2)
-    gx, gH = 2.0, 3.4
+    gx, gH = 2.0, 4.0                            # tall enough to take the gallery's roof under its eave
     z0 = H + 0.2
     b.box("rust_iron", -gx, gx, -hy, hy, z0, z0 + gH)
     for i in range(int(L / 7)):
@@ -98,12 +101,23 @@ def build_bins(o):
             b.box("window_dark", x0, x1, y - 0.6, y + 0.6, z0 + 1.6, z0 + 2.6)
     r = gable_roof(b, "roof", gx, z0 + gH, 25, -hy, hy, oh=0.35)
     gables(b, "rust_iron", gx, z0 + gH, r - 0.02, -hy, hy)
-    b.box("window_dark", -1.4, 1.4, hy - 0.02, hy + 0.04, z0, z0 + 2.8)    # the gallery's way in (+Y end)
+    if o.gallery_at is None:
+        b.box("window_dark", -1.4, 1.4, hy - 0.02, hy + 0.04, z0, z0 + 2.8)    # the gallery's way in (+Y end)
+    else:
+        ga = o.gallery_at
+        b.box("window_dark", -gx - 0.04, -gx + 0.02, ga - 1.4, ga + 1.4, z0, z0 + 2.8)   # way in, -X wall
     for s in (-1, 1):                                                      # catwalk rail along the bin tops
         x = s * (hx + 0.05)
-        b.box("timber", x - 0.06, x + 0.06, -hy, hy, H + 1.05, H + 1.15)
+        if o.gallery_at is not None and s < 0:                             # broken where the gallery comes over
+            for y0, y1 in ((-hy, o.gallery_at - 2.4), (o.gallery_at + 2.4, hy)):
+                b.box("timber", x - 0.06, x + 0.06, y0, y1, H + 1.05, H + 1.15)
+        else:
+            b.box("timber", x - 0.06, x + 0.06, -hy, hy, H + 1.05, H + 1.15)
+        gap = (o.gallery_at - 2.4, o.gallery_at + 2.4) if (o.gallery_at is not None and s < 0) else None
         for i in range(n + 1):
             y = -hy + i * step
+            if gap and gap[0] < y < gap[1]:
+                continue
             b.box("timber", x - 0.06, x + 0.06, y - 0.06, y + 0.06, H + 0.2, H + 1.1)
     # charge deck on +X: planks on bents, a 2 ft charge-car track, a rail along the edge
     dx0, dx1 = hx + 0.3, hx + 5.3
@@ -156,8 +170,8 @@ def build_bins(o):
 
 
 def build_hopper(o):
-    """The track runs in through the open +Y end (Unity -Z) to its bumper inside; the -Y end is closed. Cars are
-    shoved in, dumped into the pits between the rails and pulled back out the same way."""
+    """A drive-through track-hopper house: open at both ends, the pits between the rails inside. Hoppers are shoved
+    through one at a time over the pits, the empties going on out the far end; then pulled back out together."""
     b = kit.Builder()
     L, hy, hx, E = 20.0, 10.0, 4.5, 7.0
     ft = -0.25                                   # top of the footing and foot of the walls: under the ties
@@ -165,30 +179,29 @@ def build_hopper(o):
     for s in (-1, 1):
         x0, x1 = sorted((s * (hx + 0.15), s * (hx - 0.35)))
         b.box("flue_stone", x0, x1, -hy - 0.15, hy + 0.15, -2.5, ft)
-    b.box("flue_stone", -hx + 0.35, hx - 0.35, -hy - 0.15, -hy + 0.35, -2.5, ft)
     for xa, xb in ((-hx + 0.35, -2.2), (2.2, hx - 0.35)):
-        b.box("flue_stone", xa, xb, hy - 0.35, hy + 0.15, -2.5, ft)
+        for y0, y1 in ((hy - 0.35, hy + 0.15), (-hy - 0.15, -hy + 0.35)):
+            b.box("flue_stone", xa, xb, y0, y1, -2.5, ft)
     for s in (-1, 1):
         x0, x1 = sorted((s * hx, s * (hx - 0.2)))
         b.box("siding", x0, x1, -hy, hy, ft, E)
-    # closed -Y end; open +Y end with the track doorway
-    b.box("siding", -hx + 0.2, hx - 0.2, -hy, -hy + 0.2, ft, E)
-    ya, yb = hy - 0.2, hy
-    for xa, xb in ((-hx + 0.2, -2.0), (2.0, hx - 0.2)):
-        b.box("siding", xa, xb, ya, yb, ft, E)
-    b.box("siding", -2.0, 2.0, ya, yb, 5.6, E)
-    b.box("trim", -2.15, 2.15, ya - 0.02, yb + 0.02, 5.45, 5.6)
-    for x in (-2.12, 2.12):
-        b.box("trim", x - 0.1, x + 0.1, ya - 0.02, yb + 0.02, ft, 5.45)
-    # dark inside: lining just inside the walls and under the roof, so the open door shows a dark interior
+    # open at both ends (author, 2026-12-13): hoppers are shoved through, one over the pits at a time, the empties
+    # going on out of the far end onto the tail of the track, then all pulled back out together
     li = 0.25
-    for s in (-1, 1):
-        x0, x1 = sorted((s * (hx - li), s * (hx - li - 0.02)))
+    for ya, yb, la, lb in ((hy - 0.2, hy, hy - li - 0.02, hy - li), (-hy, -hy + 0.2, -hy + li, -hy + li + 0.02)):
+        for xa, xb in ((-hx + 0.2, -2.0), (2.0, hx - 0.2)):
+            b.box("siding", xa, xb, ya, yb, ft, E)
+        b.box("siding", -2.0, 2.0, ya, yb, 5.6, E)
+        b.box("trim", -2.15, 2.15, ya - 0.02, yb + 0.02, 5.45, 5.6)
+        for x in (-2.12, 2.12):
+            b.box("trim", x - 0.1, x + 0.1, ya - 0.02, yb + 0.02, ft, 5.45)
+        for xa, xb in ((-hx + li, -2.0), (2.0, hx - li)):                 # the dark lining inside the end wall
+            b.box("window_dark", xa, xb, la, lb, ft, E)
+        b.box("window_dark", -2.0, 2.0, la, lb, 5.6, E)
+    # dark inside: lining just inside the walls and under the roof, so the open doors show a dark interior
+    for s_ in (-1, 1):
+        x0, x1 = sorted((s_ * (hx - li), s_ * (hx - li - 0.02)))
         b.box("window_dark", x0, x1, -hy + li, hy - li, ft, E)
-    b.box("window_dark", -hx + li, hx - li, -hy + li, -hy + li + 0.02, ft, E)
-    for xa, xb in ((-hx + li, -2.0), (2.0, hx - li)):
-        b.box("window_dark", xa, xb, hy - li - 0.02, hy - li, ft, E)
-    b.box("window_dark", -2.0, 2.0, hy - li - 0.02, hy - li, 5.6, E)
     b.box("window_dark", -hx + li, hx - li, -hy + li, hy - li, E - 0.05, E - 0.03)
     # the pits' steel edge between and beside the rails, inside
     for x in (-1.3, 1.3):

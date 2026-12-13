@@ -110,34 +110,61 @@ def build_pot(o, tipped):
 
 
 def build_dump(o):
-    """A flat top (an irregular lobe, longest along Y) and sides at ~34 degrees down to -sink, with tongues of
-    poured slag down the +Y face."""
+    """A slag dump: a gently lumpy top of trodden cindery crust (the slag line's roadbed, at the origin) and sides of
+    dull dark slag at about the angle of repose, rounded over at the rim, in pour lobes, longest on the tipping end
+    (+Y). Two materials, so the FBX has two objects (see kit.export_fbx); smooth shaded, so it reads as a heap."""
     random.seed(7)
     b = kit.Builder()
-    bm = b.bm("slag")
-    n = 48
+    top_bm, side_bm = b.bm("slag_crust"), b.bm("slag")
+    n = 96
     ry, rx = 9.0, 7.0
-    top, bot = [], []
     drop = o.sink
-    run = drop / math.tan(math.radians(34))
+    run = drop / math.tan(math.radians(33))
+    def lobe(t):                                          # pour lobes: many small, bigger on the tipping end
+        tip = max(0.0, math.sin(t)) ** 2
+        return (0.12 * math.sin(11 * t + 0.4) + 0.08 * math.sin(17 * t + 1.9) + random.uniform(-0.05, 0.05)) * (0.4 + tip) \
+            + 0.55 * tip * max(0.0, math.sin(6 * t + 0.3))
+    rim, rings = [], []
     for i in range(n):
         t = 2 * math.pi * i / n
-        wob = 1.0 + 0.08 * math.sin(3 * t + 0.7) + 0.05 * math.sin(7 * t) + random.uniform(-0.03, 0.03)
+        wob = 1.0 + 0.06 * math.sin(3 * t + 0.7) + 0.04 * math.sin(7 * t) + random.uniform(-0.015, 0.015)
         x, y = rx * math.cos(t) * wob, ry * math.sin(t) * wob
-        if y > 0:                                             # the tipping end bulges out
-            y *= 1.0 + 0.25 * (y / ry) ** 2
-        top.append(bm.verts.new((x, y, random.uniform(-0.25, 0.1))))
+        if y > 0:                                         # the tipping end bulges out
+            y *= 1.0 + 0.2 * (y / ry) ** 2
         nx, ny = math.cos(t) / rx, math.sin(t) / ry
-        L = math.hypot(nx, ny)
-        tongue = 1.0 + (0.35 * max(0.0, math.sin(5 * t)) if math.sin(t) > 0.3 else 0.0)
-        r = run * tongue
-        bot.append(bm.verts.new((x + nx / L * r, y + ny / L * r, -drop)))
-    bm.faces.new(top)
+        L = math.hypot(nx, ny); nx, ny = nx / L, ny / L
+        lb = lobe(t)
+        # profile out from the rim: rounded shoulder, steep face, a flatter apron at the toe, then below ground
+        prof = [(0.0, 0.0), (0.45, -0.18), (1.0, -0.55), (run * 0.55 * (1 + lb), -drop * 0.55),
+                (run * 0.95 * (1 + lb), -drop * 0.92), (run * 1.25 * (1 + lb), -drop - 0.6)]
+        ring = []
+        for k, (d, z) in enumerate(prof):
+            jit = random.uniform(-0.12, 0.12) * (1 if 0 < k < len(prof) - 1 else 0)
+            ring.append((x + nx * (d + jit), y + ny * (d + jit), z + (random.uniform(-0.04, 0.04) if k == 0 else 0)))
+        rings.append(ring)
+        rim.append(ring[0])
+    # the top: the rim and two inner rings toward the middle, lumpy by a few cm (the roadbed under the track stays level)
+    tv = [[top_bm.verts.new(p) for p in rim]]
+    for f in (0.66, 0.33):
+        tv.append([top_bm.verts.new((p[0] * f, p[1] * f, random.uniform(-0.08, 0.05))) for p in rim])
+    c = top_bm.verts.new((0.0, 0.0, 0.0))
+    for a_, b_ in zip(tv[:-1], tv[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            top_bm.faces.new([a_[i], a_[j], b_[j], b_[i]])
+    for i in range(n):
+        top_bm.faces.new([tv[-1][i], tv[-1][(i + 1) % n], c])
+    sv = [[side_bm.verts.new(p) for p in ring] for ring in rings]
+    m = len(rings[0])
     for i in range(n):
         j = (i + 1) % n
-        bm.faces.new([top[i], bot[i], bot[j], top[j]])
-    bm.faces.new(list(reversed(bot)))
-    return b.finish("smelter_dump")
+        for k in range(m - 1):
+            side_bm.faces.new([sv[i][k], sv[j][k], sv[j][k + 1], sv[i][k + 1]])
+    objs = b.finish("smelter_dump")
+    for ob in objs:
+        for poly in ob.data.polygons:
+            poly.use_smooth = True
+    return objs
 
 
 def build_copperhouse(o):

@@ -59,28 +59,41 @@ v0, v1 = BIV + 10.3, FV - 10.0 - 1.2
 BR_L = round(v1 - v0, 2)
 for i, d in enumerate((-22.0, 0.0, 22.0)):                                 # the furnace's feed doors (Blender y)
     put('bridge-20', FU + d, v0, BV + 180.0, f'Feed-floor bridge {i + 1}', FEED)
-# track hopper: over the end of the ore track, its closed end 2.5 m past the bumper and the open end (Blender +Y =
-# local -Z, bearing yaw + 180) facing the incoming track. Hoppers are shoved in, dumped and pulled back out.
+# track hopper (author, 2026-12-13: "once you shove one car in there, you can't really get it out past the other
+# loads"): a drive-through house at the start of the ore track's straight, open at both ends, the rest of the straight
+# (~100 m to the bumper) its tail. Hoppers are shoved through one at a time over the pits, the empties going on out of the
+# far end; then the string of empties is pulled back out. (The game unloads every car on the span at once; this is so the
+# scene reads right.)
 TP = S.track.P[:, [0, 2]] - A0
 near = (np.abs(TP @ V - 5.0) < 4.0) & (TP @ U > 100.0) & (TP @ U < 220.0) & np.array(['-sm-' in k for k in S.track.sid])
 U_BUMP = float((TP @ U)[near].max())
-HU, HV = U_BUMP + 2.5 - 10.0, 4.45                                          # the track sits ~4.5 m off the frame line here
-hp = W(HU, HV)
+_pl0 = json.load(open(os.path.join(HERE, 'plan.json')))
+_ore = [t for t in _pl0['tracks'] if t['name'] == 'Smelter lead and ore trestle'][0]
+_ov = np.array(_ore['verts']); TB = float(_ov[-1][2])                     # the straight's bearing (148.5; the frame's 149.3)
+_s0 = _ov[-2][:2]; _su = float((_s0 - A0) @ U)                            # where the straight starts (u 39.6)
+HU = _su + 2.0 + 10.0                                                      # the house 2 m into the straight
+_tb = np.array([math.sin(math.radians(TB)), math.cos(math.radians(TB))])
+hp = _s0 + _tb * ((HU - _su) / float(_tb @ U))                             # on the track's centreline at u = HU
+HV = float((hp - A0) @ V)
 rail = float(S.track.dist(hp)[1][0][1])                                    # the rail's height there
-put('hopper', HU, HV, BV - 90.0, 'Track-hopper house', rail, clear=-1.0)
-# conveyor gallery: the belt leaves the pits underground and the gallery rises out of the ground 5 m off the house's
-# downhill wall, up to the bins' conveyor-house door at their Blender +Y end (u = BIU + 35), floor 9.2 above the deck.
-# Its top end is cut on a slant to lie flat on that wall (which runs along V).
-# Revised (author, 2026-12-13: "the conveyor ... is now disconnected from the unloading hut"): the gallery leaves the
-# house's downhill wall at the house's floor (rail) level, its low end cut on a slant to lie flat on that wall (along U).
-g0 = W(HU - 2.0, HV + 5.0); g1 = W(BIU + 35.0, BIV)
+put('hopper', 0, 0, 0, 'Track-hopper house', rail, clear=-1.0)
+S.props[-1].update(x=float(hp[0]), z=float(hp[1]), yaw=TB % 360)
+_q = S.props[-1]; _lo, _hi = _q['lo'], _q['hi']
+_q['poly'] = np.array([rot(a_, b2, _q['yaw']) for a_, b2 in ((_lo[0], _lo[1]), (_hi[0], _lo[1]), (_hi[0], _hi[1]), (_lo[0], _hi[1]))]) + [_q['x'], _q['z']]
+# conveyor gallery: square off the house's downhill wall (4.5 m off the track) at floor (rail) level, straight across to
+# the uphill wall of the conveyor house on top of the bins (2 m off their centreline), floor 9.2 above the bins' deck.
+_tn = np.array([_tb[1], -_tb[0]])
+if _tn @ V < 0: _tn = -_tn
+g0 = hp + _tn * 4.5
+g1 = g0 + V * ((BIV - 2.0) - float((g0 - A0) @ V))
 gy0 = rail; gy1 = FEED + 9.2
 GL = float(np.hypot(*(g1 - g0))); GR = gy1 - gy0
 GH = brg(*(g1 - g0))
-G_SHEAR = 1.0 / math.tan(math.radians(BV - GH))                            # dy = shear * x (Blender frame) at the top end
-G_SHEAR0 = 1.0 / math.tan(math.radians(BU - GH))                           # and at the low end, on the house wall (along U)
+G_SHEAR = 1.0 / math.tan(math.radians(BU - GH))                            # top end on the conveyor house wall (along U): ~0
+G_SHEAR0 = 1.0 / math.tan(math.radians(TB - GH))                           # low end on the hopper house wall (along the track)
+G_AT = float((g1 - A0) @ U) - BIU                                         # the bins' --gallery-at (Blender y = u - centre)
 gp = S.prop(WS + 'gallery', float(g0[0]), float(g0[1]), (GH + 180.0) % 360, label='Conveyor gallery', folder=F_,
-            clear=1.0, y=gy0, pad=False)                                  # its bounding box's slanted-end corner reaches into the house; the gallery stops at the wall, 5 m off the track
+            clear=1.0, y=gy0, pad=False)
 gp['group'] = 'works'
 
 # ---- the slag dump and the copper house (author, 2026-12-13) ---------------------------------------------------------
@@ -139,7 +152,7 @@ st['group'] = 'works'
 # ---- check, draw, write ---------------------------------------------------------------------------------------------
 probs = S.check()
 print(f'frame: ore track bearing {BU:.1f}, down the step {BV:.1f}')
-print(f'bumper at u {U_BUMP:.1f}; bridges {BR_L:.2f} m; gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f}, end shear {G_SHEAR:.3f}, start shear {G_SHEAR0:.3f}; flue {N_SEG} x {SEG:.2f} m, '
+print(f'bumper at u {U_BUMP:.1f}; bridges {BR_L:.2f} m; hopper house at u {HU:.1f} (tail to the bumper {U_BUMP - HU - 10:.0f} m); gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f}, end shear {G_SHEAR:.3f}, start shear {G_SHEAR0:.3f}, bins --gallery-at {G_AT:.2f}; flue {N_SEG} x {SEG:.2f} m, '
       f'floor {yy[0]:.2f} -> {yy[-1]:.2f}; stack on {ys:.2f}')
 for p in S.props:
     if p['id'].endswith(('flue-12', 'bridge-20')): continue
