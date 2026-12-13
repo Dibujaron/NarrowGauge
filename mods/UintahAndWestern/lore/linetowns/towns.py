@@ -317,6 +317,30 @@ if want('ml'):
             if sp and place_free(S, ident, F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label=label, folder='Camp',
                                  rng=rng, clear=5.0, max_relief=3.5): break
 
+# The Nutter cattle outfit's headquarters (Preston Nutter ran cattle in this country; where his headquarters stood is
+# not checked): the best flat bench beside the main in Nine Mile Canyon between Minnie Maud and Harper, a ranch
+# headquarters with its shipping pens toward the track. Scenery only; the shipping is Minnie Maud's pens.
+def line_point(M, line, km):
+    import re
+    L = sorted((int(k.rsplit('-', 1)[1]), v['position']) for k, v in M['graph']['nodes'].items() if re.match(rf'N-{line}-[0-9a-f]{{4}}-\d+$', k))
+    st = np.array([a for a, _ in L]); return np.array(L[int(np.argmin(abs(st - km * 1000)))][1])[[0, 2]]
+
+if want('nu'):
+    c = line_point(M, 'ml', 52.0); S = place('nu', 'Nutter ranch', box_around(c, 900)); F = Frame(S, c, 'ml')
+    rng = random.Random(1893)
+    best = None
+    for sd in (1, -1):
+        sp = spot(S, F, (-700, 700), (sd * 45, sd * 90), clear=8.0, creek=8.0, size=44, step=10.0)
+        if sp and best is None: best = sp
+    if best:
+        s0, o0 = best[0], best[1]; sd = int(np.sign(o0))
+        place_free(S, N_ + 'stockyard-2', F.P(s0, o0), F.toward_track(sd, s0), label='Nutter shipping pens', folder='Ranch', rng=rng, clear=6.0, max_relief=4.0)
+        pens = F.P(s0, o0); hq = None
+        for sp in [spot(S, F, (s0 + a_, s0 + a_ + 40), sorted((o0 + sd * 20, o0 + sd * 90)), clear=10.0, creek=8.0, size=30, step=6.0) for a_ in (40, -80)]:
+            if sp and hq is None: hq = sp
+        if hq: ranch(S, F.P(hq[0], hq[1]), F.toward_track(sd, hq[0]), rng, label='Nutter ranch', folder='Ranch', barns=2)
+    else: S.problems.append('Nutter ranch: no bench found')
+
 if want('gli'):                                          # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
     beside_house('gli', 'Gilsonite Draw Mine', 'gilsonite-house', 'ml', [
         (100, 10, 'rr/freight-house-general', 'Sacking house'),

@@ -906683,6 +906683,222 @@
         1.0
       ],
       "folder": "Flt-mth-sawmill"
+    },
+    "lt-nu-000-nutter-shipping-pens": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/stockyard-2",
+      "position": [
+        -30675.801,
+        1965.755,
+        -46256.954
+      ],
+      "rotation": [
+        0.0,
+        340.153,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-000-nutter-shipping-pens-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 41.37,
+      "sizeZ": 28.52,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -30675.797,
+        1965.705,
+        -46256.953
+      ],
+      "rotation": [
+        0.0,
+        340.153,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-001-nutter-ranch-house": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -30602.833,
+        1964.814,
+        -46226.549
+      ],
+      "rotation": [
+        0.0,
+        52.86,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-002-nutter-ranch-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -30579.054,
+        1964.737,
+        -46231.452
+      ],
+      "rotation": [
+        0.0,
+        220.497,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-002-nutter-ranch-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -30579.32,
+        1964.687,
+        -46231.764
+      ],
+      "rotation": [
+        0.0,
+        220.497,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-003-wp-y-carcross-maintenance-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -30589.21,
+        1964.796,
+        -46252.765
+      ],
+      "rotation": [
+        0.0,
+        136.073,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-003-wp-y-carcross-maintenance-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -30589.173,
+        1964.746,
+        -46252.875
+      ],
+      "rotation": [
+        0.0,
+        136.073,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-004-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -30586.864,
+        1964.709,
+        -46222.349
+      ],
+      "rotation": [
+        0.0,
+        239.353,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
+    },
+    "lt-nu-004-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -30588.46,
+        1964.659,
+        -46223.294
+      ],
+      "rotation": [
+        0.0,
+        239.353,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-nu-ranch"
     }
   },
   "narrowGauge": {
@@ -911236,6 +911452,13 @@
     "Flt-mth-sawmill": {
       "name": "Sawmill",
       "parent": "Flt-mth"
+    },
+    "Flt-nu": {
+      "name": "Nutter ranch"
+    },
+    "Flt-nu-ranch": {
+      "name": "Ranch",
+      "parent": "Flt-nu"
     }
   }
 }
