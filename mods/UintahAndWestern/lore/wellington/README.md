@@ -144,8 +144,12 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 - Everything is laid out in a frame along the ore track (u along it, v square to it toward the Rio Grande). The WS FBX export mirrors X (Blender +X is Unity −X), so the long buildings take yaw 329.3 to put their downhill side toward the Rio Grande.
 - **Smelter Road** was in the map but invisible: on bare ground a dirt street is the same colour as the desert (Dirt and Bare draw one ground slot). It now has 3 m bands of brush (land cover Shrub) along both ditches, in `town/town.py`.
 
+- **Slag line** (author, 2026-12-13: "a little 2ft line to the slag pits... just to show off our mod"): slag is the plant's waste, tapped into pots under the furnace building's shed and run out on the smelter's own 2 ft line, as at many western smelters. Scenery models only (`ws-smelter-yard-track`, 6 m pieces pitched to the grade; not game track): along the tapping shed, past the converter shed's downhill side, climbing 2 m onto the **slag dump** (`ws-smelter-yard-dump`) on the open terrace south-east of the converter. Four slag-pot cars wait at the tapping spots, one on the dump and one tipped at its edge.
+- **Copper out by rail**: the converters' blister copper (pigs) goes east to a refinery by the Rio Grande. The **copper house** (`ws-smelter-yard-copperhouse`, corrugated iron on a timber dock at car-floor height, pigs stacked on the dock) stands on the new **plant track**, between the furnace building and the converter shed.
+- **Plant track** (author: the siding is "pretty wimpy for an industry of this scale"): standard gauge, a 174 m stub off the Rio Grande siding's south-east end (switch at 195 m along it) running back north-west along the plant 5 m to its plant side, following the siding's curve. In `smelter/plan.py`, laid by `yard_to_map.py --site sm` and carved (`roadbed.py --only 'rail-yd-sm-*'`). Coke, flux and supplies in, copper out. Scenery traffic for now: the game's smelter industry only takes ore in.
+
 **Not done:**
-- Slag dump below the furnace building toward the Rio Grande; an office and engine house at the north end; smoke.
+- An office and engine house at the north end; smoke; a copper loader on the plant track if the Rio Grande ever carries traffic.
 - Not yet seen in game.
 
 ## The town (2026-12-11)

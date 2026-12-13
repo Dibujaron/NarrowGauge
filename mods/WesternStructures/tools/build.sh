@@ -21,5 +21,5 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
 "$UNITY" -batchmode -quit -nographics -projectPath "$(cygpath -w "$ADK")" \
   -executeMethod AssetPack.Editor.HeadlessBuild.Run -packDir "$DIR" \
   -modDev "$(cygpath -w "$MODDEV")" -logFile "$(cygpath -w "$LOG")" || true
-grep -E "^(HEADLESS BUILD|prefab |material )|error CS|OVER BUDGET|Within Budget|  Prop  " "$LOG" | head -40
+grep -E "^(HEADLESS BUILD|prefab |material )|error CS|OVER BUDGET|Within Budget|  Prop  " "$LOG" | head -80
 grep -q "HEADLESS BUILD OK" "$LOG"

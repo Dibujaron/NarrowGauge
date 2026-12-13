@@ -26,7 +26,7 @@ import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from trackgeom import Path, point_on, ladder_track, connect
+from trackgeom import Path, point_on, ladder_track, connect, turnout_to_offset
 
 M_ = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')); NN = M_['graph']['nodes']
 JCT_ID, NEXT_ID = 'N-ml-1f42-001976', 'N-ml-82d3-001926'  # the junction node and the main's next node south
@@ -144,6 +144,27 @@ G.profile = sorted([float(_Gd[np.argmin(np.hypot(_GA[:, 0] - NN[i]['position'][0
                    for i in _rg_ids)
 G.profile[0][0], G.profile[-1][0] = 0.0, float(_Gd[-1])
 
+# ---- the plant track (author, 2026-12-13: "an additional D&RG siding; this one is pretty wimpy") ---------------------------
+# Standard gauge, a stub off the siding's south-east end running back north-west along the plant, PT_OFF m further
+# toward it: coke, flux and supplies in, copper pigs out at the copper house and dock (scenery: lore/wellington/smelter/
+# scenery.py). Its switch faces trains coming off the siding's far end; the bumper is short of the siding's first turnout.
+PT_S0, PT_OFF, PT_END, PT_TO = 195.0, 5.0, 22.0, 90.0     # switch and end (metres along the siding), offset (m, plant side), turnout run
+def _g_off(s_):                                            # the siding's line PT_OFF m to its left (the plant side), heading back up it
+    x_, z_, b_ = point_on(G, s_); r_ = math.radians(b_); return x_ - PT_OFF * math.cos(r_), z_ + PT_OFF * math.sin(r_), (b_ + 180) % 360
+_sx, _sz, _sb = point_on(G, PT_S0)
+PT = T(Path(_sx, _sz, (_sb + 180) % 360, 'Smelter plant track', 'sg'))
+connect(PT, *_g_off(PT_S0 - PT_TO), 150.0)                 # the turnout: an S-curve onto the offset line
+if len(PT.verts) > 2 and math.dist(PT.verts[-2][:2], PT.verts[-1][:2]) < 5.0: PT.verts.pop(-2)   # no sliver segment
+_n = max(1, int(round((PT_S0 - PT_TO - PT_END) / 20.0)))   # then along the offset line, nodes ~20 m apart
+for s_ in np.linspace(PT_S0 - PT_TO, PT_END, _n + 1)[1:]:
+    x_, z_, b_ = _g_off(s_); PT.pts.append((x_, z_)); PT.verts.append((x_, z_, b_)); PT.b = b_
+_GA2 = G.array(); _Gd2 = np.r_[0, np.cumsum(np.hypot(*np.diff(_GA2, axis=0).T))]
+_PA = PT.array(); _Pd = np.r_[0, np.cumsum(np.hypot(*np.diff(_PA, axis=0).T))]
+def _s_on_G(x, z): return float(_Gd2[np.argmin(np.hypot(_GA2[:, 0] - x, _GA2[:, 1] - z))])
+_gp = np.array(G.profile, dtype=float)
+PT.profile = [[float(d_), float(np.interp(_s_on_G(*_PA[i]), _gp[:, 0], _gp[:, 1]))] for i, d_ in enumerate(_Pd) if i % 4 == 0 or i == len(_Pd) - 1]
+PT_GAP = [float(np.min(np.hypot(_GA2[:, 0] - x_, _GA2[:, 1] - z_))) for x_, z_ in _PA[int(len(_PA) * 0.25):]]
+
 # ---- features ------------------------------------------------------------------------------------------------------------
 x, z, b = point_on(L, (s_tr - 60 + s_end) / 2)
 u = np.array([math.sin(math.radians(b)), math.cos(math.radians(b))]); n = np.array([u[1], -u[0]])     # n: right of travel (SW, toward the Rio Grande)
@@ -168,6 +189,7 @@ for p_ in tracks:
         y = np.array([np.interp(RA0 + s, ps, py) for s in q])
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) + 0.6 - yy for s, yy in zip(q, y)]
     print(f'{p_.name:32s} {d[-1]:6.0f} m  ground-node (+ cut, - fill): ' + ' '.join(f'{h:5.1f}' for h in g))
+print(f'plant track {PT.length():.0f} m off the siding at {PT_S0:.0f} m; centres to the siding {min(PT_GAP):.2f}-{max(PT_GAP):.2f} m')
 print(f'siding {G.length():.0f} m, middle: straight {_s0:.0f} m, R {_Rm:.0f}, straight {_s2:.0f} m; least centre distance to the main (beyond the turnouts) {SG_CLEAR:.1f} m')
 print(f'lead {s_end:.0f} m: bench straight {S0:.0f}-{S1:.0f} ({S1 - S0:.0f} m), trestle {s_tr:.0f}-{s_end:.0f} '
       f'({s_end - s_tr:.0f} m straight; bins from {s_tr - 60:.0f}); run-around switches at {RA0:.0f} / {RA1:.0f}; fall {(y40 - Y_TOP) / (s_top - S_MAIN) * 100:.2f}%; main grade {G_MAIN*100:.2f}%')
@@ -176,7 +198,7 @@ json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), 
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None,
                 **({'profile': [[round(s, 2), round(y, 3)] for s, y in (profile if p is L else getattr(p, 'profile', []))]} if p is L or getattr(p, 'profile', None) else {})} for p in tracks],
            'turntables': [],
-           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)]},
+           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)], 'planttrack': [0.0, round(PT.length(), 1)]},
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': round(f[5], 1)} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track')

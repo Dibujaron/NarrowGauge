@@ -1,0 +1,206 @@
+"""Mount Royal smelter yard pieces: the 2 ft slag line, its slag-pot cars, the slag dump and the copper house.
+
+Run: blender -b --factory-startup --python smelter_yard.py -- --kind track|potcar|pottipped|dump|copperhouse
+     [--length 6] [--render out.png] [--fbx out.fbx]
+
+track:       2 ft gauge track on cinders, --length m (default 6). Origin at the rail head on the centreline at one
+             end; runs along Y (Unity -Z). Laid end to end in the map and pitched to the line's grade (scenery only:
+             not game track).
+potcar:      a slag-pot car: a cast-iron bowl in a trunnion cradle on a small four-wheel frame, 2 ft gauge, a crust
+             of slag in the bowl. Origin at the rail head, centred; long axis along Y.
+pottipped:   the same car with its bowl tipped over on the trunnions to pour (Blender +X side), at the dump's edge.
+dump:        the slag dump: a flat-topped heap of dark glassy slag, its top at the origin (where the line runs out on
+             it), its sides at the angle of repose down to --sink. Long axis along Y, the tipping face at +Y.
+copperhouse: the copper house: a corrugated-iron shed, 24 x 7.5 m, on a timber loading dock at car-floor height along
+             a standard-gauge track (+X side, the track's centre at x = 6.0 + 1.75). Origin at the dock's floor level,
+             mid-length on the shed's centreline; the walls and dock posts run --sink below.
+"""
+import argparse
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+G2 = 0.61       # 2 ft gauge, rail centres
+
+
+def args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    p = argparse.ArgumentParser()
+    p.add_argument("--kind", default="track", choices=["track", "potcar", "pottipped", "dump", "copperhouse"])
+    p.add_argument("--length", type=float, default=6.0)
+    p.add_argument("--sink", type=float, default=6.0)
+    p.add_argument("--render")
+    p.add_argument("--fbx")
+    return p.parse_args(argv)
+
+
+def frustum(b, mat, c, r0, r1, h, seg=16, rot=None, cap0=True, cap1=True):
+    """A truncated cone from radius r0 at c up its axis h to radius r1. rot: function mapping a local offset
+    (x, y, z), z along the axis, to world, for tipped bowls."""
+    rot = rot or (lambda v: v)
+    bm = b.bm(mat)
+    lo = [bm.verts.new(Vector(c) + Vector(rot((r0 * math.cos(t), r0 * math.sin(t), 0.0))))
+          for t in (2 * math.pi * i / seg for i in range(seg))]
+    hi = [bm.verts.new(Vector(c) + Vector(rot((r1 * math.cos(t), r1 * math.sin(t), h))))
+          for t in (2 * math.pi * i / seg for i in range(seg))]
+    if cap0:
+        bm.faces.new(list(reversed(lo)))
+    if cap1:
+        bm.faces.new(hi)
+    for i in range(seg):
+        j = (i + 1) % seg
+        bm.faces.new([lo[i], lo[j], hi[j], hi[i]])
+
+
+def build_track(o):
+    b = kit.Builder()
+    L = o.length
+    b.box("cinders", -0.9, 0.9, 0.0, L, -0.42, -0.2)                     # cinder bed
+    n = int(round(L / 0.6))
+    for i in range(n):
+        y = (i + 0.5) * L / n
+        b.box("timber", -0.6, 0.6, y - 0.09, y + 0.09, -0.24, -0.12)
+    for x in (-G2 / 2, G2 / 2):
+        b.box("iron", x - 0.03, x + 0.03, 0.0, L, -0.12, 0.0)
+    return b.finish("smelter_track2ft")
+
+
+def car_frame(b):
+    b.box("iron", -0.6, 0.6, -1.5, 1.5, 0.35, 0.55)                      # frame
+    for y in (-1.6, 1.6):
+        b.box("timber", -0.55, 0.55, y - 0.1, y + 0.1, 0.32, 0.6)          # end beams
+    for y in (-0.9, 0.9):
+        for x in (-G2 / 2, G2 / 2):
+            # wheels as short cylinders across the rail (axis X): build a disc as a frustum along X
+            frustum(b, "iron", (x - 0.04 if x < 0 else x - 0.04, y, 0.2), 0.2, 0.2, 0.08, seg=12,
+                    rot=lambda v: (v[2], v[0], v[1]))
+    for s in (-1, 1):                                                     # trunnion cradles
+        b.box("iron", s * 0.55 - 0.08, s * 0.55 + 0.08, -0.25, 0.25, 0.55, 1.35)
+
+
+def build_pot(o, tipped):
+    b = kit.Builder()
+    car_frame(b)
+    # the bowl: ~1 m deep, 1.6 m across the rim, on trunnions across X at z 1.25
+    piv = Vector((0, 0, 1.25))
+    if tipped:
+        a = math.radians(115)            # tipped toward +X about the trunnion axis (Y)
+        def rot(v):
+            x, y, z = v[0], v[1], v[2] - 0.55            # axis through the trunnions
+            return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a) + 0.55)
+    else:
+        rot = None
+    base = piv + Vector((0, 0, -0.55)) if not tipped else piv + Vector((0, 0, -0.55))
+    frustum(b, "pot_iron", base, 0.42, 0.78, 1.05, seg=18, rot=rot, cap1=False)
+    frustum(b, "pot_iron", base, 0.38, 0.74, 1.01, seg=18, rot=(lambda v: rot((v[0], v[1], v[2] + 0.04))) if rot else
+            (lambda v: (v[0], v[1], v[2] + 0.04)), cap0=False, cap1=False)       # the inside wall
+    if tipped:
+        # a frozen pour below the lip: a lumpy dark cone on the ground beside the car
+        frustum(b, "slag", (1.6, 0, -0.4), 0.9, 0.2, 1.1, seg=10)
+    else:
+        frustum(b, "slag", base, 0.72, 0.72, 0.9, seg=18, cap0=False)            # the crust, 0.15 below the rim
+    for s in (-1, 1):                                                             # the bowl's trunnion bosses
+        b.box("iron", s * 0.62 - 0.08, s * 0.62 + 0.08, -0.12, 0.12, 1.13, 1.37) if not tipped else None
+    return b.finish("smelter_potcar" + ("_tipped" if tipped else ""))
+
+
+def build_dump(o):
+    """A flat top (an irregular lobe, longest along Y) and sides at ~34 degrees down to -sink, with tongues of
+    poured slag down the +Y face."""
+    random.seed(7)
+    b = kit.Builder()
+    bm = b.bm("slag")
+    n = 48
+    ry, rx = 13.0, 8.0
+    top, bot = [], []
+    drop = o.sink
+    run = drop / math.tan(math.radians(34))
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        wob = 1.0 + 0.08 * math.sin(3 * t + 0.7) + 0.05 * math.sin(7 * t) + random.uniform(-0.03, 0.03)
+        x, y = rx * math.cos(t) * wob, ry * math.sin(t) * wob
+        if y > 0:                                             # the tipping end bulges out
+            y *= 1.0 + 0.25 * (y / ry) ** 2
+        top.append(bm.verts.new((x, y, random.uniform(-0.25, 0.1))))
+        nx, ny = math.cos(t) / rx, math.sin(t) / ry
+        L = math.hypot(nx, ny)
+        tongue = 1.0 + (0.35 * max(0.0, math.sin(5 * t)) if math.sin(t) > 0.3 else 0.0)
+        r = run * tongue
+        bot.append(bm.verts.new((x + nx / L * r, y + ny / L * r, -drop)))
+    bm.faces.new(top)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new([top[i], bot[i], bot[j], top[j]])
+    bm.faces.new(list(reversed(bot)))
+    return b.finish("smelter_dump")
+
+
+def build_copperhouse(o):
+    b = kit.Builder()
+    L, hy, hx, E, sink = 24.0, 12.0, 3.75, 5.2, o.sink
+    tan = math.tan(math.radians(20))
+    # the shed: corrugated iron on a footing, gable roof
+    b.box("flue_stone", -hx - 0.1, hx + 0.1, -hy - 0.1, hy + 0.1, -sink, 0.05)
+    for s in (-1, 1):
+        x0, x1 = sorted((s * hx, s * (hx - 0.12)))
+        b.box("rust_iron", x0, x1, -hy, hy, 0.05, E)
+    for ey, d in ((-hy, 1), (hy, -1)):
+        ya, yb = sorted((ey, ey + d * 0.12))
+        b.box("rust_iron", -hx + 0.12, hx - 0.12, ya, yb, 0.05, E)
+        b.prism("rust_iron", [(-hx, E), (hx, E), (0, E + hx * tan - 0.03)], (0, ya, 0), (0, yb, 0))
+    ridge = E + hx * tan
+    for s in (-1, 1):
+        x0 = s * (hx + 0.45)
+        prof = [(x0, E - 0.45 * tan), (0, ridge + 0.02), (0, ridge + 0.12), (x0, E - 0.45 * tan + 0.1)]
+        if s > 0:
+            prof = prof[::-1]
+        b.prism("roof", prof, (0, -hy - 0.4, 0), (0, hy + 0.4, 0))
+    # sliding doors on the dock side (+X), a small door on the back
+    for y in (-6.0, 0.0, 6.0):
+        b.box("door", hx - 0.02, hx + 0.08, y - 1.5, y + 1.5, 0.05, 3.2)
+        b.box("iron", hx + 0.02, hx + 0.12, y - 2.4, y + 2.4, 3.25, 3.35)   # door rail
+    b.box("door", -hx - 0.08, -hx + 0.02, -1.0, 1.0, 0.05, 2.4)
+    for y in (-9.0, -3.0, 3.0, 9.0):
+        b.box("window_dark", hx - 0.01, hx + 0.03, y - 0.5, y + 0.5, 3.6, 4.4)
+    # the dock: car-floor height is the origin; 2.5 m wide along +X; posts down to -sink
+    dx0, dx1 = hx, hx + 2.5
+    b.box("deck", dx0, dx1, -hy - 3.0, hy + 3.0, -0.22, 0.0)
+    b.box("timber", dx1 - 0.02, dx1 + 0.12, -hy - 3.0, hy + 3.0, -0.6, 0.0)           # nosing / fascia
+    for i in range(11):
+        y = -hy - 3.0 + i * (L + 6.0) / 10
+        for x in (dx0 + 0.3, dx1 - 0.15):
+            b.box("timber", x - 0.13, x + 0.13, y - 0.13, y + 0.13, -sink, -0.22)
+    # steps down from the dock's ends
+    for ey, d in ((-hy - 3.0, -1), (hy + 3.0, 1)):
+        for k in range(5):
+            z = -0.2 * (k + 1)
+            ya, yb = sorted((ey + d * 0.3 * k, ey + d * 0.3 * (k + 1)))
+            b.box("deck", dx0 + 0.3, dx1 - 0.3, ya, yb, z - 0.05, z)
+    # a few copper pigs stacked on the dock
+    for j, y in enumerate((-hy - 1.8, hy + 1.6)):
+        for k in range(4):
+            b.box("copper", dx0 + 0.5, dx0 + 1.4, y - 0.6 + 0.0, y + 0.6, 0.12 * k, 0.12 * k + 0.11)
+    return b.finish("smelter_copperhouse")
+
+
+def main():
+    o = args()
+    kit.reset_scene()
+    k = o.kind
+    objs = (build_track(o) if k == "track" else build_pot(o, False) if k == "potcar" else build_pot(o, True)
+            if k == "pottipped" else build_dump(o) if k == "dump" else build_copperhouse(o))
+    print(f"YARD kind={k}")
+    if o.fbx:
+        os.makedirs(os.path.dirname(os.path.abspath(o.fbx)), exist_ok=True)
+        kit.export_fbx(o.fbx, objs)
+    if o.render:
+        d = {"track": 8, "potcar": 7, "pottipped": 7, "dump": 70, "copperhouse": 35}[k]
+        kit.preview(o.render, target=(0, 0, 0.8 if d < 10 else 1), dist=d, azimuth=-50, elevation=25)
+
+
+main()

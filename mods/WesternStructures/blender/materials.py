@@ -42,6 +42,11 @@ MATERIALS = {
     "flue_stone": dict(colour=(0.36, 0.33, 0.30), rough=0.9, metal=0.0, wear=0.4),
     # smelter works: small-pane industrial windows read as dark panels; rusty corrugated iron walls
     "window_dark": dict(colour=(0.025, 0.027, 0.03), rough=0.25, metal=0.2, wear=0.0),
+    # smelter yard: dark glassy slag, the cinder bed of the slag line, slag pots, copper pigs
+    "slag": dict(colour=(0.022, 0.019, 0.018), rough=0.35, metal=0.15, wear=0.0),
+    "cinders": dict(colour=(0.06, 0.055, 0.05), rough=0.95, metal=0.0, wear=0.0),
+    "pot_iron": dict(colour=(0.07, 0.045, 0.035), rough=0.7, metal=0.5, wear=0.2),
+    "copper": dict(colour=(0.45, 0.17, 0.08), rough=0.45, metal=0.85, wear=0.1),
     "rust_iron": dict(src="worn_corrugated_iron", tint=(0.42, 0.30, 0.24), chroma=0.4, tile=1.8, metal=0.4, wear=0.3),
 }
 
