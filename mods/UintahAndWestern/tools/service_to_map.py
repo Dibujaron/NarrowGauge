@@ -16,7 +16,9 @@ Industries (the spec's "industries": {"<id>": {"name", "area"}}): an object with
 "half": m, other IndustryUnloader fields} gets a span of +-half m along its track around its own point (the car stands
 under the structure) and an IndustryUnloader there in its source industry, as the base map's engine service industries
 (Bryson, Dillsboro: carUnloadRate 10,000,000, no consumption, no orders; the player buys coal or diesel fuel at the
-Wellington interchange and waybills the car to the unloader). "site": "<industry id>" adds a milestone's delivery site,
+Wellington interchange and waybills the car to the unloader). "on": "<segment prefix>" in "unload" puts the span on another
+track beside the structure (a coal track or passing siding, so the hopper doesn't stand on the main), at the points
+nearest the structure's own +-half m. "site": "<industry id>" adds a milestone's delivery site,
 a ProgressionIndustryComponent over +-12 m (src/Progression.cs names it as <industry id>.site). Industries named in the
 spec, or earlier uw-svc- ones, are replaced in their areas.
 
@@ -136,10 +138,11 @@ for item in spec['objects']:
     if item.get('unload'):
         src = item.get('source')
         if src not in inds: problems.append(f'{oid}: "unload" needs a "source" listed in the spec\'s industries'); continue
-        u = dict(item['unload']); half = u.pop('half', 10.0); locs = []
+        u = dict(item['unload']); half = u.pop('half', 10.0); on = u.pop('on', None); locs = []
         for dm in (-half, half):
-            ex, ez, _ = item_point(item, dm); b = snap(ex, ez, pref)
-            if b[0] > 2.0: problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
+            ex, ez, _ = item_point(item, dm); b = snap(ex, ez, on or pref)
+            if b is None: problems.append(f'{oid}: no {on or pref}* track in the map'); break
+            if b[0] > (12.0 if on else 2.0): problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
             P2, d2 = curve(b[1]); locs.append(f'{b[1]}|a|{d2[b[2]]:.3f}')
         else:
             ind = inds[src]; sp = oid.replace('uw-svc-', '')
