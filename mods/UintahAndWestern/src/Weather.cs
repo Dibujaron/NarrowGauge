@@ -24,12 +24,18 @@ namespace UintahAndWestern
         // noise -> preset id. The base game's: 0.125 clear, 0.325 cloudy1, 0.5 cloudy2, 0.7 overcast1, 0.9 rain.
         private static readonly (float noise, int id)[] Anchors =
         {
-            (0.40f, 0),   // clear up to here
-            (0.62f, 1),   // cloudy1
-            (0.76f, 2),   // cloudy2: afternoon build-up
-            (0.88f, 7),   // overcast1
-            (0.95f, 12),  // rain-storm: a thunderstorm cell
+            (0.45f, 0),   // clear up to here
+            (0.70f, 1),   // cloudy1
+            (0.85f, 2),   // cloudy2: afternoon build-up
+            (0.94f, 7),   // overcast1
+            (0.995f, 12), // rain-storm: a thunderstorm cell
         };
+
+        // The pressure field stretches the noise by up to 1 + this: below mid pressure noise * stretch, so low pressure
+        // pushes it up to 1.0 (the storm anchor) over a large share of the map. The base game's 0.5 gave storms ~17% of
+        // the time with the first anchors (2026-12-13, author: thunderstorming in game; simulated with the game's noise
+        // and pressure curve). 0.1 with the anchors above: ~60% clear, ~24% cloudy1, ~8% cloudy2, ~3% overcast, ~5% storm.
+        private const float PressureAmplitude = 0.1f;
 
         private static WeatherProfile _original, _desert;
         private static readonly AccessTools.FieldRef<WeatherSystem, WeatherProfile> ProfileRef =
@@ -56,6 +62,7 @@ namespace UintahAndWestern
                 var anchors = new WeatherAnchor[Anchors.Length];
                 for (int i = 0; i < Anchors.Length; i++) anchors[i] = new WeatherAnchor { noise = Anchors[i].noise, weatherId = Anchors[i].id };
                 _desert.severityAnchors = anchors;
+                _desert.pressureAmplitude = PressureAmplitude;   // fewer pressure-driven storms
                 _desert.windDirectionDegrees = 240f;          // prevailing west-south-westerly, as the base game's SW
                 ProfileRef(system) = _desert;
                 Loader.Log("Weather: high-desert profile (no fog, mostly clear, storms at the top end)");

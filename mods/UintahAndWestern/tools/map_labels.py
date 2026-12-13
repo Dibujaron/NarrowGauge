@@ -17,7 +17,8 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
-STYLES = {'town': {'size': 14, 'color': '#FFFFFF'}, 'feature': {'size': 11, 'color': '#E8D9B0'}, 'siding': {'size': 7, 'color': '#C8C8C8'}}
+STYLES = {'town': {'size': 14, 'color': '#FFFFFF'}, 'feature': {'size': 12, 'color': '#E8D9B0'}, 'siding': {'size': 11, 'color': '#C8C8C8'}}
+# sizes: towns 14 (author 2026-12-13: "towns are pretty good"); sidings 7 -> 11 and features 11 -> 12 ("sidings are too little")
 FEATURES = [  # (text, line, km, off)
     ('Soldier Creek', 'ml', 25.0, 700), ('Nine Mile Canyon', 'ml', 53.0, 900), ('Gate Canyon', 'ml', 78.5, 700),
     ('Asphalt Ridge', 'vs', 50.0, 900), ('Uinta Front', 'vu', 30.0, 1500),
