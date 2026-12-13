@@ -254,26 +254,50 @@ if want('th'):
         lots(S, rng, 'center', sid, sc - 20, 5, lot=34.0, direction=-1)
     lots(S, rng, 'main', side_a, 200.0, 3, lot=34.0)
 
-# Bridgeland: a farm station on the Duchesne bottoms, rv km 15.7. Depot, store, a few houses, the section house.
-if want('bl'):
-    c = np.array([-17528.8, -2719.4]); S = place('bl', 'Bridgeland', box_around(c, 400)); F = Frame(S, c, 'rv')
-    rng = random.Random(1907)
-    sp = spot(S, F, (-60, 60), (-14, -14), want=None, clear=4.0, size=16)
-    sd = -1 if sp else 1
-    if not sp: sp = spot(S, F, (-60, 60), (14, 14), want=None, clear=4.0, size=16)
+# The smaller branch towns: a farm or mill station each. Depot on the side with room near the station point, a road
+# along the track, the store and post office and the school on it, a few house lots, the section house. Bridgeland on
+# the Duchesne bottoms (rv km 15.7); Tabiona and Hanna up the river (second stage); Upalco, Altamont and Mountain Home
+# on the Lake Fork (Mountain Home Branch, first stage). Hanna's and Mountain Home's sawmills are item 3, not here.
+def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, road=(-160, 160), first=-1):
+    c = np.asarray(c, float); S = place(code, name, box_around(c, 400)); F = Frame(S, c, line)
+    rng = random.Random(seed)
+    sd, sp = first, spot(S, F, (-60, 60), (first * 14, first * 14), want=None, clear=4.0, size=16)
+    if not sp: sd, sp = -first, spot(S, F, (-60, 60), (-first * 14, -first * 14), want=None, clear=4.0, size=16)
     s_d = sp[0] if sp else 0.0
-    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', 'Bridgeland depot')
-    S.street('road', 'Bridgeland road', frame_lines(F, 'road', s_d - 160, s_d + 160, sd * 40.0), 7.0, ends=(6.0, 6.0))
+    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', f'{name} depot')
+    S.street('road', f'{name} road', frame_lines(F, 'road', s_d + road[0], s_d + road[1], sd * 40.0), 7.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 40.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
-    side_out = ('R' if sd > 0 else 'L')
+    side_out = 'R' if sd > 0 else 'L'
     kb = lambda sf: ks(S, F, 'road', sf)
-    s = row_g(S, 'road', side_out, kb(s_d - 30), [{'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Bridgeland store and post office', 'setback': 9.0}, 8.0,
-                                                  {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Bridgeland school', 'setback': 13.0}], 0.0)
-    lots(S, rng, 'road', side_out, s + 8, 3, lot=34.0)
-    lots(S, rng, 'road', side_out, kb(s_d - 60), 2, lot=34.0, direction=-1)
+    items = [{'id': N_ + store, 'label': f'{name} store and post office', 'setback': 9.0}]
+    if school: items += [8.0, {'id': N_ + 'wp-y-carcross-church-2', 'label': f'{name} school', 'setback': 13.0}]
+    s = row_g(S, 'road', side_out, kb(s_d - 30), items, 0.0)
+    lots(S, rng, 'road', side_out, s + 8, lots_n[0], lot=34.0)
+    lots(S, rng, 'road', side_out, kb(s_d - 60), lots_n[1], lot=34.0, direction=-1)
     n = F.toward_track(sd, s_d + 50)
     place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 50, sd * 16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(s_d + 66, sd * 13), n, label='Tool house', folder='Railroad', rng=rng)
+    return S, F
+
+if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, 'wp-y-carcross-general-store-red')
+if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'wp-y-carcross-general-store', (4, 3))
+if want('hn'): small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'wp-y-carcross-general-store-red', (2, 2), road=(-120, 120))   # 300 m short of the line's end
+if want('up'): small_town('up', 'Upalco', (-13276, 9291), 'mh', 1911, 'wp-y-carcross-general-store-red', (3, 2), first=1, road=(-200, 30))   # stops short of the creek east of the depot
+if want('al'): small_town('al', 'Altamont', (-19052, 18333), 'mh', 1912, 'wp-y-carcross-general-store', (4, 3))
+if want('mth'): small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'wp-y-carcross-general-store-red', (3, 2))
+
+# Moon Lake: the dam builders' camp at the end of the Mountain Home Branch (second stage), by the dam's west end
+# where the track stops: a bunkhouse, the cook house, the engineer's office, a few cabins and a powder house.
+if want('ml'):
+    c = np.array([-36533.5, 40762.9]); S = place('ml', 'Moon Lake dam camp', box_around(c, 350)); F = Frame(S, c, 'mu')
+    rng = random.Random(1935)
+    for k, (ident, label) in enumerate([(N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (N_ + 'wp-y-section-house', 'Cook house'),
+                                        ('rr/utility-shed', "Engineer's office"), ('rr/rural-house-01', 'Cabin'), ('rr/rural-house-01', 'Cabin'),
+                                        ('rr/1860s-farm-house', 'Cabin'), ('rr/utility-shed', 'Powder house')]):
+        for side in (1, -1):
+            sp = spot(S, F, (-160 + 22 * k - 20, -160 + 22 * k + 20), (side * 16, side * 60), clear=5.0, size=12, step=4.0)
+            if sp and place_free(S, ident, F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label=label, folder='Camp',
+                                 rng=rng, clear=5.0, max_relief=3.5): break
 
 if want('gli'):                                          # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
     beside_house('gli', 'Gilsonite Draw Mine', 'gilsonite-house', 'ml', [
