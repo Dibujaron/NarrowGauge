@@ -33,7 +33,7 @@
     {"id": "uw-svc-dry-fork-water", "builtin": "water-tower", "line": "vu", "km": 12.45},
     {"id": "uw-svc-gompers-water", "builtin": "water-tower", "line": "vu", "km": 29.05},
     {"id": "uw-svc-taylor-mountain-water", "builtin": "water-tower", "line": "vu", "km": 47.95},
-    {"id": "uw-svc-grasshopper-water", "builtin": "water-tower", "line": "vu", "km": 58.65},
+    {"id": "uw-svc-grasshopper-water", "builtin": "water-tower", "line": "vu", "km": 58.60},
     {"id": "uw-svc-dyer-water", "builtin": "water-tower", "plan": "lore/dyer/plan.json", "track": "Dyer main (tail)", "m": 60}
   ]
 }
