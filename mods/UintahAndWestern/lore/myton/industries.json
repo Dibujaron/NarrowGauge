@@ -8,8 +8,8 @@
       "at": "Flour mill and elevator",
       "usesContract": true,
       "spans": {
-        "supplies": ["Industry spur and yard lead (flour mill, stockyard)", 250, 275],
-        "grain": ["Industry spur and yard lead (flour mill, stockyard)", 280, 318]
+        "supplies": ["Elevator track (flour mill and elevator; double-ended)", 55, 80],
+        "grain": ["Elevator track (flour mill and elevator; double-ended)", 85, 123]
       },
       "components": {
         "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill (farm supplies)", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},

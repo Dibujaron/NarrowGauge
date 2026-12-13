@@ -189,6 +189,11 @@ features.append(('Car shop (2 tracks)', *beside(cs, cs.length() - 28, 2.5)[:2], 
 mw = [t for t in tracks if t.name.startswith('MoW track 2')][0]
 features.append(('MoW tracks (2 x 5 cars)', *mw.end, 0, 0, 0))
 
+# Elevator track (author, 2026-12-13: the mill on the spur blocked the stockyard beyond it): double-ended, 4.5 m south of
+# the spur (the mill's side) through the mill section, so cars at the mill stand clear of the spur and the stock pens
+# past it. Last in the plan so the ids of everything before it stay put (the spur's own split aside).
+T(ladder_track(IS, 195.0, 368.0, -4.5, R=120, frog=9.5, name='Elevator track (flour mill and elevator; double-ended)', kind='spur'))
+
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],

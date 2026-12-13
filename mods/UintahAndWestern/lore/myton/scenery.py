@@ -86,10 +86,11 @@ put(N_ + 'wp-y-carcross-maintenance-shed', p + away(241.0) * 10.5, (brg(*away(24
 
 # ---- industry spur: flour mill and elevator, stock pens -----------------------------------------------------------
 SP = Line('Industry spur and yard lead (flour mill, stockyard)')
-s_mill = 279.0                                   # spout (local z -17) at 296 in the grain span, dock (z 7..22) at 257-272
-p, u, r = SP.frame(s_mill)
+EV = Line('Elevator track (flour mill and elevator; double-ended)')   # the mill's own track, south of the spur (2026-12-13)
+s_mill = 84.0                                    # spout (local z -17) at 101 in the grain span, dock (z 7..22) at 62-77
+p, u, r = EV.frame(s_mill)
 yaw_m = (brg(*u) + 180.0) % 360                  # local +z toward decreasing s; local +x (the buildings) to the right of -u
-put(WS + 'flourmill', p, yaw_m, 'Myton Flour Mill & Elevator', y=rail(p), own=[SP.name], clear=1.5)
+put(WS + 'flourmill', p, yaw_m, 'Myton Flour Mill & Elevator', y=rail(p), own=[EV.name, SP.name], clear=1.5)
 mill_side = rot(1.0, 0.0, yaw_m)                 # where the buildings stand (should be south, toward Mill Street)
 s_sy = SP.proj(np.array([FEAT['Stockyard']['x'], FEAT['Stockyard']['z']]))
 p, u, r = SP.frame(s_sy)
