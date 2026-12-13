@@ -1,0 +1,53 @@
+{
+  "site": "mh",
+  "area": "uw-tp-mountain-home",
+  "prefix": "S-sd-mountain-home-mill-",
+  "_doc": "The Mountain Home Lumber Co. sawmill (punchlist item 3, the mill end; the logging branches into the timber aren't laid yet, so it saws its own logs for now: lumber out, supplies in, no rr/logs unloader until there are log spurs), on its house track (tools/siding_to_map.py, see 'prefix'), written by tools/industry_to_map.py. Track and industry come with the branch stage (BranchHouseTracks in src/Progression.cs). Rate: two boxcars a day at T5 (about half a base-game mill), lore/progression.md.",
+  "industries": {
+    "uw-mountain-home-mill": {
+      "name": "Mountain Home Lumber Co.",
+      "at": [
+        -27040.0,
+        22846.0
+      ],
+      "usesContract": true,
+      "spans": {
+        "mill": [
+          "rail:rail-sd-mountain-home-mill-00",
+          50,
+          200
+        ]
+      },
+      "components": {
+        "lumber": {
+          "kind": "IndustryLoader",
+          "name": "Mountain Home Lumber Co. (lumber)",
+          "carLoadRate": 728000.0,
+          "orderAwayLoaded": true,
+          "loadId": "rr/lumber-dimensional",
+          "productionRate": 182000.0,
+          "maxStorage": 546000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "mill"
+          ],
+          "carTypeFilter": "XM*,FM*"
+        },
+        "supplies": {
+          "kind": "IndustryUnloader",
+          "name": "Mountain Home Lumber Co. (supplies)",
+          "loadId": "rr/boxcar-generic",
+          "carUnloadRate": 364000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "mill"
+          ],
+          "carTypeFilter": "XM*"
+        }
+      }
+    }
+  }
+}

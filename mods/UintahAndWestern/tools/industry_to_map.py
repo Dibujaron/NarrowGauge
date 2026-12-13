@@ -23,7 +23,7 @@ import argparse, json, math, os, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal', 'sm': 'lore/wellington/smelter', 'nm': 'lore/ninemile', 'cm': 'lore/coalmine', 'gl': 'lore/gilsonite', 'ro': 'lore/roosevelt', 'fd': 'lore/fortduchesne', 'mm': 'lore/minniemaud', 'gf': 'lore/grasshopper', 'wd': 'lore/wellsdraw', 'th': 'lore/theodore'}
+SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal', 'sm': 'lore/wellington/smelter', 'nm': 'lore/ninemile', 'cm': 'lore/coalmine', 'gl': 'lore/gilsonite', 'ro': 'lore/roosevelt', 'fd': 'lore/fortduchesne', 'mm': 'lore/minniemaud', 'gf': 'lore/grasshopper', 'wd': 'lore/wellsdraw', 'th': 'lore/theodore', 'ha': 'lore/sawmills/hanna', 'mh': 'lore/sawmills/mountainhome'}
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITE_DIRS))
 ap.add_argument('--write', action='store_true')

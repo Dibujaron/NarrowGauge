@@ -70,6 +70,8 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | | `rr/hides` out | none | | **45,500** | 0.6 | 0.5 |
 | **Wells Draw Shearing Pens** (Gate plateau) | `dibujaron/uw-wool` out | none | | **91,000** (floor) | 1.1 | 1 |
 | | `dibujaron/uw-livestock` out (sheep) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Hanna Lumber Co.**, **Mountain Home Lumber Co.** (each, with its branch stage) | `rr/lumber-dimensional` out | a base-game sawmill, halved | | **182,000** | 2.3 | 2 |
+| | `rr/boxcar-generic` in (supplies) | | | **91,000** (floor) | 1.1 | 1 |
 | **Fort Duchesne Quartermaster** (post and agency) | `rr/boxcar-generic` in (stores) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in (forage) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/coal` in | Myton lumber and coal, scaled down | | **100,000** | 1 hopper | 0.9 |
@@ -184,4 +186,4 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [x] Move the stockyard from Myton to Minnie Maud? Yes (2026-12-13): the Minnie Maud stock pens, with the Minnie Maud Siding milestone; plus the Wells Draw shearing pens. Myton keeps none.
-- [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13): Wellington transload dock, Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.
+- [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13): Wellington transload dock, the log loaders (once the logging branches exist), the plateau tie camp. Theodore and the sawmills set 2026-12-13 (Theodore's mill at the floor, as Vernal's farm supply).

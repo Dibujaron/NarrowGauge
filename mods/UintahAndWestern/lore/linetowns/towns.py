@@ -258,8 +258,8 @@ if want('th'):
 # along the track, the store and post office and the school on it, a few house lots, the section house. Bridgeland on
 # the Duchesne bottoms (rv km 15.7); Tabiona and Hanna up the river (second stage); Upalco, Altamont and Mountain Home
 # on the Lake Fork (Mountain Home Branch, first stage). Hanna's and Mountain Home's sawmills are item 3, not here.
-def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, road=(-160, 160), first=-1):
-    c = np.asarray(c, float); S = place(code, name, box_around(c, 400)); F = Frame(S, c, line)
+def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, road=(-160, 160), first=-1, radius=400):
+    c = np.asarray(c, float); S = place(code, name, box_around(c, radius)); F = Frame(S, c, line)
     rng = random.Random(seed)
     sd, sp = first, spot(S, F, (-60, 60), (first * 14, first * 14), want=None, clear=4.0, size=16)
     if not sp: sd, sp = -first, spot(S, F, (-60, 60), (-first * 14, -first * 14), want=None, clear=4.0, size=16)
@@ -279,12 +279,30 @@ def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, roa
     place_free(S, 'rr/utility-shed', F.P(s_d + 66, sd * 13), n, label='Tool house', folder='Railroad', rng=rng)
     return S, F
 
+def mill_buildings(S, F, rail, name, seed):
+    """A sawmill beside its house track (lore/sawmills): mill shed, lumber sheds, burner stand-in, office; in the
+    town's own scene, so it shows with the town when the stage is built."""
+    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
+    sd = 1 if local(F, *r[len(r) // 2])[1] >= 0 else -1; rng = random.Random(seed)
+    for m, back, ident, label in ((90, 14, N_ + 'wp-y-carcross-maintenance-shed', f'{name} mill'), (140, 12, 'rr/coal-dealer-shed', 'Lumber shed'),
+                                  (175, 12, 'rr/coal-dealer-shed', 'Lumber shed'), (60, 40, 'rr/utility-shed', 'Mill office'),
+                                  (115, 45, N_ + 'wp-y-carcross-shed', 'Planing shed')):
+        x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s_, o = local(F, x, z)
+        place_free(S, ident, F.P(s_, o + sd * back), F.toward_track(sd, s_), label=label, folder='Sawmill', rng=rng, clear=4.0, max_relief=3.5)
+
 if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, 'wp-y-carcross-general-store-red')
 if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'wp-y-carcross-general-store', (4, 3))
-if want('hn'): small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'wp-y-carcross-general-store-red', (2, 2), road=(-120, 120))   # 300 m short of the line's end
+if want('hn'):
+    S, F = small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'wp-y-carcross-general-store-red', (2, 2), road=(-120, 120), radius=950)   # 300 m short of the line's end
+    F = Frame(S, np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-hanna-mill-00.npy'))[125, :2], 'rv')
+    mill_buildings(S, F, 'hanna-mill', 'Hanna Lumber Co.', 1911)
 if want('up'): small_town('up', 'Upalco', (-13276, 9291), 'mh', 1911, 'wp-y-carcross-general-store-red', (3, 2), first=1, road=(-200, 30))   # stops short of the creek east of the depot
 if want('al'): small_town('al', 'Altamont', (-19052, 18333), 'mh', 1912, 'wp-y-carcross-general-store', (4, 3))
-if want('mth'): small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'wp-y-carcross-general-store-red', (3, 2))
+if want('mth'):
+    S, F = small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'wp-y-carcross-general-store-red', (3, 2), radius=950)
+    F = Frame(S, np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-mountain-home-mill-00.npy'))[125, :2], 'mh')
+    mill_buildings(S, F, 'mountain-home-mill', 'Mountain Home Lumber Co.', 1914)
 
 # Moon Lake: the dam builders' camp at the end of the Mountain Home Branch (second stage), by the dam's west end
 # where the track stops: a bunkhouse, the cook house, the engineer's office, a few cabins and a powder house.
