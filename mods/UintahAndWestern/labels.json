@@ -32,7 +32,7 @@
   },
   {
    "text": "Soldier Summit",
-   "style": "feature",
+   "style": "siding",
    "x": -42139.9,
    "y": 2269.6,
    "z": -50317.7
@@ -60,7 +60,7 @@
   },
   {
    "text": "Gate Summit",
-   "style": "feature",
+   "style": "siding",
    "x": -13561.5,
    "y": 2189.9,
    "z": -35066.1
@@ -171,6 +171,13 @@
    "z": -44852.4
   },
   {
+   "text": "Gate Canyon",
+   "style": "siding",
+   "x": -16132.0,
+   "y": 1974.8,
+   "z": -38781.2
+  },
+  {
    "text": "Fivemile Canyon",
    "style": "siding",
    "x": -11081.8,
@@ -225,55 +232,6 @@
    "x": 39582.5,
    "y": 2661.3,
    "z": 55413.0
-  },
-  {
-   "text": "Soldier Creek",
-   "style": "feature",
-   "x": -46737.8,
-   "y": 1988.8,
-   "z": -58387.4
-  },
-  {
-   "text": "Nine Mile Canyon",
-   "style": "feature",
-   "x": -30207.1,
-   "y": 1962.5,
-   "z": -46701.0
-  },
-  {
-   "text": "Gate Canyon",
-   "style": "feature",
-   "x": -16653.2,
-   "y": 1994.2,
-   "z": -38156.3
-  },
-  {
-   "text": "Asphalt Ridge",
-   "style": "feature",
-   "x": 37831.9,
-   "y": 1502.9,
-   "z": 12343.4
-  },
-  {
-   "text": "Uinta Front",
-   "style": "feature",
-   "x": 44247.3,
-   "y": 2130.3,
-   "z": 47271.3
-  },
-  {
-   "text": "Duchesne River",
-   "style": "feature",
-   "x": -12133.0,
-   "y": 1622.7,
-   "z": -1984.1
-  },
-  {
-   "text": "Lake Fork",
-   "style": "feature",
-   "x": -12698.4,
-   "y": 1745.7,
-   "z": 9725.1
   }
  ]
 }

@@ -1,11 +1,12 @@
 """Write labels.json (mod folder): the place names src/MapLabels.cs puts on the in-game map.
 
-- Towns and summits: the uw-tp-* areas in Data/Map.json (tools/places_to_map.py), at their positions. Summits get the
-  feature style.
+- Towns and summits: the uw-tp-* areas in Data/Map.json (tools/places_to_map.py), at their positions. Summits are
+  sidings, so they get the siding style.
 - Sidings: each milestone siding's track (S-sd-<name>-*, tools/siding_to_map.py) at its middle, named from
   src/Progression.cs's Sidings table without " Siding". Skipped where a town of that name is within 2 km (Harper,
-  Vernal...), and extensions (-x), and where a feature has the same name (Gate Canyon).
-- Features (canyons, ridges): FEATURES below, by line and km, set off the line by `off` metres (+ right of increasing km).
+  Vernal...), and extensions (-x).
+- No point-of-interest labels (canyons, ridges, rivers; author, 2026-12-13): the towns and sidings tell the story. FEATURES
+  below is empty; an entry (text, line, km, off) would put a feature-style label `off` m right of the line at that km.
 
 Styles (size in canvas units, colour) are written here too; the map scales a label by 0.8 at the closest zoom to 32 at
 the widest, so a size of 14 is about 450 m tall when zoomed right out.
@@ -19,11 +20,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
 STYLES = {'town': {'size': 14, 'color': '#FFFFFF'}, 'feature': {'size': 12, 'color': '#E8D9B0'}, 'siding': {'size': 11, 'color': '#C8C8C8'}}
 # sizes: towns 14 (author 2026-12-13: "towns are pretty good"); sidings 7 -> 11 and features 11 -> 12 ("sidings are too little")
-FEATURES = [  # (text, line, km, off)
-    ('Soldier Creek', 'ml', 25.0, 700), ('Nine Mile Canyon', 'ml', 53.0, 900), ('Gate Canyon', 'ml', 78.5, 700),
-    ('Asphalt Ridge', 'vs', 50.0, 900), ('Uinta Front', 'vu', 30.0, 1500),
-    ('Duchesne River', 'rv', 10.0, 700), ('Lake Fork', 'mh', 15.0, 700),
-]
+FEATURES = []  # (text, line, km, off); was Soldier Creek, Nine Mile Canyon, Gate Canyon, Asphalt Ridge, Uinta Front,
+               # Duchesne River, Lake Fork (dropped 2026-12-13: Gate Summit, a siding, read as a feature)
 SUMMIT = re.compile(r'summit', re.I)
 
 labels = []
@@ -31,7 +29,7 @@ towns = {}
 for k, a in M['ops']['areas'].items():
     if not k.startswith('uw-tp-'): continue
     x, y, z = a['position']; towns[a['name']] = (x, z)
-    labels.append({'text': a['name'], 'style': 'feature' if SUMMIT.search(a['name']) else 'town', 'x': round(x, 1), 'y': round(y, 1), 'z': round(z, 1)})
+    labels.append({'text': a['name'], 'style': 'siding' if SUMMIT.search(a['name']) else 'town', 'x': round(x, 1), 'y': round(y, 1), 'z': round(z, 1)})
 
 src = open(os.path.join(ROOT, 'src', 'Progression.cs'), encoding='utf-8').read()
 titles = dict(re.findall(r'\("([a-z0-9-]+)", "([^"]+)", "', src))
