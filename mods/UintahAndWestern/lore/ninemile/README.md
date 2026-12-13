@@ -18,7 +18,7 @@ Game km 56.2-56.7, left of the main (west, facing up-km), across from the Sheep 
 
 `plan.json`'s `pit` → `tools/pit_dig.py --plan lore/ninemile/plan.json --write`, into the pre-carve tiles (then yard_to_map and roadbed; `tools/build_world_terrain.py` does it on a rebuild). Author, 2026-12-12: "a big pit in the terrain ... it looks cool at Dillsboro"; 2026-12-13: bigger, into the canyon behind, tiers as if dug unevenly at different times, and equipment.
 
-- **Track bench**: level, 3.8 m over the switch's rail, out to 14 m from the tracks; its faces in 4 m lifts. At 0.8 m it sat in a 3-6 m trench below the apron (author, 2026-12-13: "depressed ... for no clear reason"); now it is cut 1-3 m on the pit side and filled toward the main. The tiers and ramps are set from it, so they rose with it.
+- **Track bench**: level, 3.8 m over the switch's rail, out to 14 m from the tracks; its faces in 4 m lifts. At 0.8 m it sat in a 3-6 m trench below the apron (author, 2026-12-13: "depressed ... for no clear reason"); now it is cut 1-3 m on the pit side and filled toward the main. The tiers and ramps are set from it, so they rose with it. The strip between track 4 and the ramp road (2-4 m of apron, too low for the 4 m lifts, so it came out jagged) is levelled into the bench, with one face down to the ramp.
 - **Old hole**, the first worked: 8 m below the bench, ~0.8 ha in the canyon mouth's apron beside the fan; faces in 6 m lifts with 4 m ledges.
 - **Middle tier**, 3 m below the bench, on the apron north-west of the hole, 4 m lifts with wide ledges.
 - **Upper tier**, the newest, 14 m above the bench, cut into the Sheep Canyon floor itself, where the faces are tallest (7 m lifts).

@@ -104,6 +104,7 @@ MID, UPPER = BENCH - 3.0, BENCH + 14.0
 hole_line = [beside(lead, 285, -92)[:2], beside(lead, 345, -100)[:2], beside(lead, 370, -135)[:2]]   # the canyon mouth's apron
 mid_line = [beside(lead, 380, -165)[:2], beside(lead, 420, -190)[:2], beside(lead, 450, -215)[:2]]   # apron, 19-26 m over the bench
 up_line = [beside(lead, 478, -236)[:2], beside(lead, 512, -246)[:2]]    # the canyon floor, 32-49 m (floor 12 m up)
+yard_line = [beside(lead, 290, -38)[:2], beside(lead, 330, -38)[:2], beside(lead, 362, -34)[:2]]
 ramp_pts = [(*beside(lead, 378, -27)[:2], BENCH), (*beside(lead, 360, -42)[:2], BENCH), (*beside(lead, 290, -60)[:2], HOLE)]   # from the bench
 # floor beside track 4 (level ~23 m, so the road runs onto the bench rather than stopping at its edge), then down the
 # hole's east wall, ~75 m, 11%
@@ -111,6 +112,9 @@ ramp2 = [(*beside(lead, 350, -125)[:2], HOLE), (*beside(lead, 392, -160)[:2], MI
 ramp3 = [(*beside(lead, 440, -205)[:2], MID), (*beside(lead, 488, -238)[:2], UPPER)]    # middle up to the upper tier, ~60 m
 pit = {'face': 1.5, 'top': 22.0, 'parts': [
     {'kind': 'floor', 'name': 'track bench', 'h': round(BENCH, 2), 'radius': 14.0, 'depth': 12.0, 'steps': {'h': 4.0, 'w': 3.0}, 'lines': [_xz(L_) for L_ in bench_lines]},
+    # the strip between track 4 and the ramp road, levelled into the bench (author, 2026-12-13: left standing 2-4 m, it
+    # came out jagged, too low for the bench's 4 m lifts); one plain face from it down to the ramp
+    {'kind': 'floor', 'name': 'bench by the ramp road', 'h': round(BENCH, 2), 'radius': 11.0, 'depth': 12.0, 'lines': [_xz(yard_line)]},
     {'kind': 'floor', 'name': 'old hole', 'h': round(HOLE, 2), 'radius': 30.0, 'depth': 26.0, 'lines': [_xz(hole_line)], 'steps': {'h': 6.0, 'w': 4.0}},
     {'kind': 'floor', 'name': 'middle tier', 'h': round(MID, 2), 'radius': 26.0, 'depth': 24.0, 'lines': [_xz(mid_line)], 'steps': {'h': 4.0, 'w': 5.0}},
     {'kind': 'floor', 'name': 'upper tier', 'h': round(UPPER, 2), 'radius': 20.0, 'depth': 22.0, 'lines': [_xz(up_line)], 'steps': {'h': 7.0, 'w': 3.5}},
