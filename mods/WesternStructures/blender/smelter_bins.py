@@ -109,8 +109,15 @@ def build_bins(o):
     dx0, dx1 = hx + 0.3, hx + 5.3
     bridges = [float(v) for v in o.bridges.split(",")] if o.bridges else []
     b.box("deck", dx0, dx1, -hy - 1, hy + 1, -0.25, 0.0)
+    TT_R = 1.3                                                             # deck turntables (below): the rails break at each
     for x in (dx0 + 2.2, dx0 + 2.81):
-        b.box("iron", x - 0.035, x + 0.035, -hy - 1, hy + 1, 0.0, 0.12)
+        ya_ = -hy - 1
+        for d in sorted(bridges) + [None]:
+            yb_ = (d - TT_R - 0.02) if d is not None else hy + 1
+            b.box("iron", x - 0.035, x + 0.035, ya_, yb_, 0.0, 0.12)
+            if d is not None:
+                b.box("iron", x - 0.035, x + 0.035, d - TT_R + 0.02, d + TT_R - 0.02, 0.0, 0.12)   # the table's rails
+                ya_ = d + TT_R + 0.02
     nb = int(round(L / 4.0))
     for i in range(nb + 1):
         y = -hy - 1 + i * (L + 2) / nb
@@ -134,11 +141,12 @@ def build_bins(o):
     # a small turntable on the deck track at each bridge, and a stub of track from it to the deck edge
     tx = dx0 + 2.505
     for d in bridges:
-        b.cylinder("iron", tx, d, 0.0, 0.1, 1.3, seg=20)
-        b.cylinder("deck", tx, d, 0.1, 0.13, 1.22, seg=20)
+        # flush with the deck (author: the first ones stood proud, with a rim like a ring of rail): a thin iron joint
+        # round a planked table, its rails the deck track's own (above), full diameter; a stub out to the bridge
+        b.cylinder("iron", tx, d, -0.05, 0.004, TT_R, seg=28)
+        b.cylinder("deck", tx, d, -0.05, 0.008, TT_R - 0.04, seg=28)
         for yy in (d - 0.305, d + 0.305):
-            b.box("iron", tx + 1.25, dx1 + 0.02, yy - 0.035, yy + 0.035, 0.0, 0.12)
-            b.box("iron", tx - 1.0, tx + 1.0, yy - 0.035, yy + 0.035, 0.13, 0.22)      # the table's own rails, lined up
+            b.box("iron", tx + TT_R + 0.02, dx1 + 0.02, yy - 0.035, yy + 0.035, 0.0, 0.12)
     # a ladder-stair from the deck to the bin tops at the -Y end
     for i in range(14):
         z = i * H / 14

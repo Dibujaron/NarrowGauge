@@ -207,9 +207,20 @@ def build(o):
             y0, y1 = max(-hy, y - 0.18), min(hy, y + 0.18)
             b.box("timber", hx + lw - 0.35, hx + lw, y0, y1, -sink, lo)
             b.box("timber", hx, hx + lw, y0, y1, lo - 0.45, lo - 0.1)                      # tie beam
+        def zr(x_): return lh - (lh - lo) * (x_ - hx) / lw                                 # the shed roof's underside
+        dx_a, dx_b, dh = hx + 2.2, hx + 4.8, 3.6        # the slag line's doorway (2 ft track 3.5 m out from the wall)
         for ey in (-hy, hy):                                                               # iron end screens
             y0, y1 = sorted((ey, ey + (0.05 if ey < 0 else -0.05)))
-            b.prism("rust_iron", [(hx, -sink), (hx + lw, -sink), (hx + lw, lo), (hx, lh)], (0, y0, 0), (0, y1, 0))
+            if ey < 0:
+                b.prism("rust_iron", [(hx, -sink), (hx + lw, -sink), (hx + lw, lo), (hx, lh)], (0, y0, 0), (0, y1, 0))
+                continue
+            for poly in ([(hx, -sink), (dx_a, -sink), (dx_a, zr(dx_a)), (hx, lh)],
+                         [(dx_b, -sink), (hx + lw, -sink), (hx + lw, lo), (dx_b, zr(dx_b))],
+                         [(dx_a, dh), (dx_b, dh), (dx_b, zr(dx_b)), (dx_a, zr(dx_a))]):
+                b.prism("rust_iron", poly, (0, y0, 0), (0, y1, 0))
+            b.box("timber", dx_a - 0.15, dx_a, y0 - 0.05, y1 + 0.05, -0.3, dh)          # door frame
+            b.box("timber", dx_b, dx_b + 0.15, y0 - 0.05, y1 + 0.05, -0.3, dh)
+            b.box("timber", dx_a - 0.15, dx_b + 0.15, y0 - 0.05, y1 + 0.05, dh, dh + 0.15)
         # dark interior of the shed's back: the furnaces' tapping floor
         b.box("window_dark", hx + 0.01, hx + 0.05, -hy + 0.5, hy - 0.5, 0.0, 3.4)
         b.box("soot", hx - 0.02, hx + 0.02, -hy + 0.3, hy - 0.3, 3.4, lh - 0.2)

@@ -29,6 +29,8 @@ def args():
     p.add_argument("--sink", type=float, default=12.0)
     p.add_argument("--end-shear", type=float, default=0.0,
                    help="cut the far end on a slant: its face moves dy = shear * x along the run (to meet a wall at an angle)")
+    p.add_argument("--start-shear", type=float, default=0.0,
+                   help="cut the low end on a slant too (dy = shear * x), to butt it against a wall")
     p.add_argument("--render")
     p.add_argument("--fbx")
     return p.parse_args(argv)
@@ -52,8 +54,11 @@ def build(o):
         b.prism("timber", [(s * hw - 0.15, -0.9), (s * hw + 0.05, -0.9), (s * hw + 0.05, -0.3), (s * hw - 0.15, -0.3)],
                 (0, 0, 0), (0, L, R))
     nb = max(1, int(math.ceil(L / 6.0)))
+    y_first = abs(o.start_shear) * (hw + 0.4) + 0.3 if o.start_shear else 0.0   # no bent where a slanted end leaves the deck short
     for i in range(nb + 1):
         y = min(L - 0.25, max(0.25, i * L / nb))
+        if y < y_first:
+            continue
         zt = z(y) - 0.9
         b.box("timber", -hw - 0.4, hw + 0.4, y - 0.18, y + 0.18, zt - 0.3, zt)     # cap
         for s in (-1, 1):
@@ -95,6 +100,13 @@ def build(o):
             for i in range(int(L / 2) + 1):
                 y = min(L - 0.06, i * 2.0)
                 b.box("timber", x - 0.05, x + 0.05, y - 0.05, y + 0.05, z(y), z(y) + 1.05)
+    if o.start_shear:
+        for bm in b.parts.values():
+            for v in bm.verts:
+                if v.co.y <= 0.001:
+                    dy = v.co.x * o.start_shear
+                    v.co.y += dy
+                    v.co.z += dy * R / L
     if o.end_shear:
         for bm in b.parts.values():
             for v in bm.verts:

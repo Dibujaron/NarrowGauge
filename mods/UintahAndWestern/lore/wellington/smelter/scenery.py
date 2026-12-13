@@ -49,7 +49,7 @@ def put(model, u, v, yaw, label, y, clear=4.0, group='works', **kw):
 # which points to yaw + 270: yaw = BV + 90 = BU + 180. Their Blender +Y end (local -Z) then points down the ore track
 # (+u, toward the bumper); Blender y = d sits at u = centre + d.
 FU, FV = 55.0, 92.0
-put('furnace', FU, FV, BU + 180, 'Blast-furnace building', 1658.0)
+put('furnace', FU, FV, BU + 180, 'Blast-furnace building', 1658.0, clear=-1.0)            # the 2 ft slag line runs through its tapping shed
 put('converter', 120.0, 91.0, BU + 180, 'Converter shed', 1657.8)
 put('roaster', 72.0, 28.0, BU + 180, 'Roaster house', None)
 BIU, BIV = 55.0, 50.0
@@ -71,59 +71,37 @@ put('hopper', HU, HV, BV - 90.0, 'Track-hopper house', rail, clear=-1.0)
 # conveyor gallery: the belt leaves the pits underground and the gallery rises out of the ground 5 m off the house's
 # downhill wall, up to the bins' conveyor-house door at their Blender +Y end (u = BIU + 35), floor 9.2 above the deck.
 # Its top end is cut on a slant to lie flat on that wall (which runs along V).
-g0 = W(HU - 2.0, HV + 4.5 + 5.0); g1 = W(BIU + 35.0, BIV)
-gy0 = S.ground.h(*g0) - 0.8; gy1 = FEED + 9.2
+# Revised (author, 2026-12-13: "the conveyor ... is now disconnected from the unloading hut"): the gallery leaves the
+# house's downhill wall at the house's floor (rail) level, its low end cut on a slant to lie flat on that wall (along U).
+g0 = W(HU - 2.0, HV + 5.0); g1 = W(BIU + 35.0, BIV)
+gy0 = rail; gy1 = FEED + 9.2
 GL = float(np.hypot(*(g1 - g0))); GR = gy1 - gy0
 GH = brg(*(g1 - g0))
 G_SHEAR = 1.0 / math.tan(math.radians(BV - GH))                            # dy = shear * x (Blender frame) at the top end
+G_SHEAR0 = 1.0 / math.tan(math.radians(BU - GH))                           # and at the low end, on the house wall (along U)
 gp = S.prop(WS + 'gallery', float(g0[0]), float(g0[1]), (GH + 180.0) % 360, label='Conveyor gallery', folder=F_,
-            clear=2.5, y=gy0, pad=False)
+            clear=1.0, y=gy0, pad=False)                                  # its bounding box's slanted-end corner reaches into the house; the gallery stops at the wall, 5 m off the track
 gp['group'] = 'works'
 
-# ---- the slag line, the slag dump and the copper house (author, 2026-12-13) ---------------------------------------------
-# Slag is the plant's waste: tapped into pots under the furnace building's shed, it goes out on a little 2 ft line (scenery
-# models, not game track) past the converter shed and up onto the dump on the open terrace south-east of it, where a pot
-# is tipped over the edge. The copper (blister copper pigs from the converters) goes out by rail: the copper house stands
-# on a dock at car-floor height on the Rio Grande plant track (plan.py, 'Smelter plant track').
+# ---- the slag dump and the copper house (author, 2026-12-13) ---------------------------------------------------------
+# Slag is the plant's waste: tapped into pots under the furnace building's shed, it goes out on the smelter's own 2 ft
+# line, real game track (plan.py, 'Smelter slag line, 2 ft'; author: "use real 2ft track"; no cars on it until there is
+# 2 ft equipment), past the converter shed and up onto the slag dump on the terrace south-east of it, on its own fill.
+# The dump's top is the line's roadbed (roadbed.py: 0.5 m under the rail); the line ends on it, the tipping end beyond.
+# The copper (blister copper pigs from the converters) goes out by rail: the copper house stands on a dock at car-floor
+# height on the Rio Grande plant track (plan.py, 'Smelter plant track').
 def frame_uv(p): q = np.array(p) - A0; return float(q @ U), float(q @ V)
-SL_Y0, SL_Y1, SL_U0, SL_U1 = 1658.0, 1660.0, 100.0, 158.0                 # level in the shed; climb onto the dump
-DUMP_U, DUMP_V = 170.0, 78.0
-ctrl = [(20.0, 105.5), (100.0, 105.5), (138.0, 105.5), (150.0, 98.0), (157.0, 86.0), (165.0, 83.0), (183.0, 83.0)]
-def _chaikin(P, k=4):
-    P = np.array(P, float)
-    for _ in range(k):
-        Q = [P[0]]
-        for a_, b_ in zip(P[:-1], P[1:]): Q += [0.75 * a_ + 0.25 * b_, 0.25 * a_ + 0.75 * b_]
-        Q.append(P[-1]); P = np.array(Q)
-    return P
-_P = _chaikin(ctrl); _d = np.r_[0, np.cumsum(np.hypot(*np.diff(_P, axis=0).T))]
-_q = np.arange(0.0, _d[-1] - 6.0 + 1e-6, 6.0)
-SLU = np.interp(_q, _d, _P[:, 0]); SLV = np.interp(_q, _d, _P[:, 1])
-def sl_y(u_): return float(np.interp(u_, [SL_U0, SL_U1], [SL_Y0, SL_Y1]))
-for i in range(len(_q)):
-    a_ = W(SLU[i], SLV[i]); u1 = np.interp(_q[i] + 6.0, _d, _P[:, 0]); v1 = np.interp(_q[i] + 6.0, _d, _P[:, 1]); b_ = W(u1, v1)
-    y0, y1 = sl_y(SLU[i]), sl_y(u1)
-    q = S.prop(WS + 'yard-track', float(a_[0]), float(a_[1]), (brg(*(b_ - a_)) + 180.0) % 360, label=f'Slag line {i + 1}',
-               folder=F_, clear=1.0, y=y0, pad=False, pitch=math.degrees(math.atan2(y1 - y0, 6.0)))
-    q['group'] = 'works'
-SL_N = len(_q)
-def on_line(s_):
-    u_, v_ = np.interp(s_, _d, _P[:, 0]), np.interp(s_, _d, _P[:, 1]); u2, v2 = np.interp(s_ + 1, _d, _P[:, 0]), np.interp(s_ + 1, _d, _P[:, 1])
-    return W(u_, v_), brg(*(W(u2, v2) - W(u_, v_))), sl_y(u_)
-for k_, s_ in enumerate((12.0, 28.0, 44.0, 60.0)):                        # pots at the tapping spots in the shed
-    p_, b_, y_ = on_line(s_)
-    put('yard-potcar', 0, 0, 0, f'Slag pot {k_ + 1}', y_); S.props[-1].update(x=float(p_[0]), z=float(p_[1]), yaw=b_ % 360)
-p_, b_, y_ = on_line(_q[-1] - 3.0)                                         # out on the dump: one waiting, one tipped
-put('yard-potcar', 0, 0, 0, 'Slag pot on the dump', y_); S.props[-1].update(x=float(p_[0]), z=float(p_[1]), yaw=b_ % 360)
-p_, b_, y_ = on_line(_q[-1] + 3.0)
-put('yard-pottipped', 0, 0, 0, 'Slag pot tipping', y_); S.props[-1].update(x=float(p_[0]), z=float(p_[1]), yaw=(BV + 90.0) % 360)
-put('yard-dump', DUMP_U, DUMP_V, BU + 180.0, 'Slag dump', SL_Y1 - 0.02)
-for q in S.props[-SL_N - 7:]:                                              # the moved props' footprints
-    if q['id'].endswith(('potcar', 'pottipped')):
-        c_ = q['id']; lo_, hi_ = q['lo'], q['hi']
-        q['poly'] = np.array([rot(a_, b2, q['yaw']) for a_, b2 in ((lo_[0], lo_[1]), (hi_[0], lo_[1]), (hi_[0], hi_[1]), (lo_[0], hi_[1]))]) + [q['x'], q['z']]
-# copper house: on the plant track, between the furnace building's south-east end and the converter shed
 _pl = json.load(open(os.path.join(HERE, 'plan.json')))
+_sl = [t for t in _pl['tracks'] if t['name'] == 'Smelter slag line, 2 ft'][0]
+_slp = np.array(_sl['points']); _sle = _slp[-1]; _slb = _sl['verts'][-1][2]
+_sld = np.array([math.sin(math.radians(_slb)), math.cos(math.radians(_slb))])
+DUMP_C = _sle - 7.0 * _sld                                                   # the line ends 7 m past the dump's middle, ~4 m short of the edge
+put('yard-dump', 0, 0, 0, 'Slag dump', _sl['profile'][-1][1] - 0.5, clear=-1.0)
+S.props[-1].update(x=float(DUMP_C[0]), z=float(DUMP_C[1]), yaw=(_slb + 180.0) % 360)   # tipping end (local -Z) ahead
+_q = S.props[-1]; _lo, _hi = _q['lo'], _q['hi']
+_q['poly'] = np.array([rot(a_, b2, _q['yaw']) for a_, b2 in ((_lo[0], _lo[1]), (_hi[0], _lo[1]), (_hi[0], _hi[1]), (_lo[0], _hi[1]))]) + [_q['x'], _q['z']]
+
+# copper house: on the plant track, between the furnace building's south-east end and the converter shed
 _pt = np.array([t for t in _pl['tracks'] if t['name'] == 'Smelter plant track'][0]['points'])
 _ptuv = np.array([frame_uv(p) for p in _pt]); _o = np.argsort(_ptuv[:, 0])
 CH_U = 108.0
@@ -161,10 +139,10 @@ st['group'] = 'works'
 # ---- check, draw, write ---------------------------------------------------------------------------------------------
 probs = S.check()
 print(f'frame: ore track bearing {BU:.1f}, down the step {BV:.1f}')
-print(f'bumper at u {U_BUMP:.1f}; bridges {BR_L:.2f} m; gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f}, end shear {G_SHEAR:.3f}; flue {N_SEG} x {SEG:.2f} m, '
+print(f'bumper at u {U_BUMP:.1f}; bridges {BR_L:.2f} m; gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f}, end shear {G_SHEAR:.3f}, start shear {G_SHEAR0:.3f}; flue {N_SEG} x {SEG:.2f} m, '
       f'floor {yy[0]:.2f} -> {yy[-1]:.2f}; stack on {ys:.2f}')
 for p in S.props:
-    if p['id'].endswith(('flue-12', 'bridge-20', 'yard-track', 'potcar', 'pottipped')): continue
+    if p['id'].endswith(('flue-12', 'bridge-20')): continue
     print(f"  {p['label']:24s} ({p['x']:.1f}, {p['z']:.1f}) yaw {p['yaw']:.1f} y {p['y']:.2f}  ground {S.ground.hs(p['poly']).round(1)}")
 for n in S.notes: print('  note:', n)
 print(f'{len(probs)} problems' + ''.join('\n  ' + p for p in probs))

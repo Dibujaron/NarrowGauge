@@ -165,6 +165,24 @@ _gp = np.array(G.profile, dtype=float)
 PT.profile = [[float(d_), float(np.interp(_s_on_G(*_PA[i]), _gp[:, 0], _gp[:, 1]))] for i, d_ in enumerate(_Pd) if i % 4 == 0 or i == len(_Pd) - 1]
 PT_GAP = [float(np.min(np.hypot(_GA2[:, 0] - x_, _GA2[:, 1] - z_))) for x_, z_ in _PA[int(len(_PA) * 0.25):]]
 
+# ---- the slag line (author, 2026-12-13: "a little 2ft line to the slag pits"; then "use real 2ft track") ---------------
+# Real 2 ft game track, standing alone (no switch to anything; the smelter's own dinky works it): from a bumper inside the
+# furnace building's tapping shed (doorway in the shed's south-east end screen) along the shed, past the converter shed's
+# downhill side, round onto the slag dump on the terrace south-east of it, rising on its own fill (roadbed.py) to the
+# dump's top. Frame of smelter/scenery.py: u along the ore trestle, v square to it toward the Rio Grande.
+_A0, _B0 = np.array([-57985.1, -72026.7]), np.array([-57900.0, -72170.0])
+_U = (_B0 - _A0) / np.linalg.norm(_B0 - _A0); _V = np.array([math.sin(math.radians(239.3)), math.cos(math.radians(239.3))])
+def W_(u_, v_): return tuple(_A0 + u_ * _U + v_ * _V)
+SL_V, SL_U0, SL_U1, SL_R, SL_TURN, SL_RUN = 105.5, 22.0, 141.0, 45.0, 50.0, 14.0
+SL_Y0, SL_Y1, SL_RISE_U = 1658.3, 1659.8, 100.0           # rail in the shed (its floor 1658.0); on the dump; the climb starts
+B_U = brg(_A0, _B0)
+SLG = T(Path(*W_(SL_U0, SL_V), B_U, 'Smelter slag line, 2 ft', '2ft'))
+SLG.straight(SL_U1 - SL_U0); SLG.curve(SL_R, -SL_TURN); SLG.straight(SL_RUN)
+_SA = SLG.array(); _Sd = np.r_[0, np.cumsum(np.hypot(*np.diff(_SA, axis=0).T))]
+_dump_edge = (SL_U1 - SL_U0) + SL_R * math.radians(SL_TURN) * 0.5    # level on the dump from half way round the curve
+SLG.profile = [[0.0, SL_Y0], [SL_RISE_U - SL_U0, SL_Y0], [_dump_edge, SL_Y1], [float(_Sd[-1]), SL_Y1]]
+SL_DUMP = dict(x=float(_SA[-1][0]), z=float(_SA[-1][1]), bearing=SLG.b, y=SL_Y1)
+
 # ---- features ------------------------------------------------------------------------------------------------------------
 x, z, b = point_on(L, (s_tr - 60 + s_end) / 2)
 u = np.array([math.sin(math.radians(b)), math.cos(math.radians(b))]); n = np.array([u[1], -u[0]])     # n: right of travel (SW, toward the Rio Grande)
@@ -189,6 +207,7 @@ for p_ in tracks:
         y = np.array([np.interp(RA0 + s, ps, py) for s in q])
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) + 0.6 - yy for s, yy in zip(q, y)]
     print(f'{p_.name:32s} {d[-1]:6.0f} m  ground-node (+ cut, - fill): ' + ' '.join(f'{h:5.1f}' for h in g))
+print(f'slag line {SLG.length():.0f} m, end ({SL_DUMP["x"]:.1f}, {SL_DUMP["z"]:.1f}) heading {SL_DUMP["bearing"]:.1f}')
 print(f'plant track {PT.length():.0f} m off the siding at {PT_S0:.0f} m; centres to the siding {min(PT_GAP):.2f}-{max(PT_GAP):.2f} m')
 print(f'siding {G.length():.0f} m, middle: straight {_s0:.0f} m, R {_Rm:.0f}, straight {_s2:.0f} m; least centre distance to the main (beyond the turnouts) {SG_CLEAR:.1f} m')
 print(f'lead {s_end:.0f} m: bench straight {S0:.0f}-{S1:.0f} ({S1 - S0:.0f} m), trestle {s_tr:.0f}-{s_end:.0f} '
@@ -198,7 +217,7 @@ json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), 
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None,
                 **({'profile': [[round(s, 2), round(y, 3)] for s, y in (profile if p is L else getattr(p, 'profile', []))]} if p is L or getattr(p, 'profile', None) else {})} for p in tracks],
            'turntables': [],
-           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)], 'planttrack': [0.0, round(PT.length(), 1)]},
+           'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)], 'planttrack': [0.0, round(PT.length(), 1)], 'slagline': [0.0, round(SLG.length(), 1)]},
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': round(f[5], 1)} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track')

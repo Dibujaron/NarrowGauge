@@ -205,6 +205,14 @@ def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(14
 
 def export_fbx(path, objs):
     bpy.ops.object.select_all(action="DESELECT")
+    if len(objs) == 1:
+        # A one-object FBX becomes the prefab's root in Unity, carrying the Z-up fix-up rotation, and the game
+        # overwrites the root's rotation when it places the prop: the model stands on end (the first slag dump).
+        # An empty parent makes the hierarchy match the multi-object models.
+        root = bpy.data.objects.new(objs[0].name + "_root", None)
+        bpy.context.scene.collection.objects.link(root)
+        objs[0].parent = root
+        objs = [root] + list(objs)
     for o in objs:
         o.select_set(True)
     bpy.ops.export_scene.fbx(

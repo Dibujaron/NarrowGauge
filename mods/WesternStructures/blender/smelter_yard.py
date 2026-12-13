@@ -116,7 +116,7 @@ def build_dump(o):
     b = kit.Builder()
     bm = b.bm("slag")
     n = 48
-    ry, rx = 13.0, 8.0
+    ry, rx = 9.0, 7.0
     top, bot = [], []
     drop = o.sink
     run = drop / math.tan(math.radians(34))
