@@ -11,6 +11,11 @@ potcar:      a slag-pot car: a cast-iron bowl in a trunnion cradle on a small fo
 pottipped:   the same car with its bowl tipped over on the trunnions to pour (Blender +X side), at the dump's edge.
 dump:        the slag dump: a flat-topped heap of dark glassy slag, its top at the origin (where the line runs out on
              it), its sides at the angle of repose down to --sink. Long axis along Y, the tipping face at +Y.
+bank:        the slag bank's skin (2026-12-13): a sheet over the bank that tools/pit_dig.py built into the ground (a
+             "heap" part), --lift m over the live, carved ground (U&W tools/bank_heights.py writes --heights), tapering
+             to 0.12 m at the toe, tucked just under the ground round its edge.
+             Cindery crust on the flat top, dull slag on the faces. Built in world metres about --origin x,z,y: place
+             it there at yaw 180 (Blender +X, +Y then fall on world +x, +z; the FBX export mirrors X).
 copperhouse: the copper house: a corrugated-iron shed, 24 x 7.5 m, on a timber loading dock at car-floor height along
              a standard-gauge track (+X side, the track's centre at x = 6.0 + 1.75). Origin at the dock's floor level,
              mid-length on the shed's centreline; the walls and dock posts run --sink below.
@@ -31,7 +36,10 @@ G2 = 0.61       # 2 ft gauge, rail centres
 def args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
-    p.add_argument("--kind", default="track", choices=["track", "potcar", "pottipped", "dump", "copperhouse"])
+    p.add_argument("--kind", default="track", choices=["track", "potcar", "pottipped", "dump", "bank", "copperhouse"])
+    p.add_argument("--heights", help="bank: pit_dig.py --out npz")
+    p.add_argument("--origin", help="bank: x,z,y world origin of the model")
+    p.add_argument("--lift", type=float, default=0.25)
     p.add_argument("--length", type=float, default=6.0)
     p.add_argument("--sink", type=float, default=6.0)
     p.add_argument("--render")
@@ -167,6 +175,49 @@ def build_dump(o):
     return objs
 
 
+def build_bank(o):
+    import numpy as np
+    D = np.load(o.heights); H, H0, gx, gz, R = D["H"], D["H0"], D["gx"], D["gz"], D["raised"]
+    ox, oz, oy = (float(v) for v in o.origin.split(","))
+    def grow(m):                                          # one-cell dilation (Blender's Python has no scipy)
+        g = m.copy(); g[1:] |= m[:-1]; g[:-1] |= m[1:]; g[:, 1:] |= m[:, :-1]; g[:, :-1] |= m[:, 1:]; return g
+    region = grow(R)
+    rows, cols = np.nonzero(grow(region))
+    r0, r1, c0, c1 = rows.min(), rows.max() + 1, cols.min(), cols.max() + 1
+    H, H0, R, region = H[r0:r1, c0:c1], H0[r0:r1, c0:c1], R[r0:r1, c0:c1], region[r0:r1, c0:c1]
+    gx, gz = gx[c0:c1], gz[r0:r1]
+    rng = np.random.default_rng(3)
+    # over the bank: --lift, tapering to 0.12 m at the toe; round the edge: just under the ground (a deeper tuck showed a
+    # 1 m sawtooth where the edge cells dive through the ground)
+    lift = np.clip(0.12 + 0.25 * (H - H0), 0.12, o.lift)
+    Z = np.where(R, H + lift + rng.uniform(-0.02, 0.02, H.shape), H - 0.12)
+    sy, sx = np.gradient(H, gz[1] - gz[0], gx[1] - gx[0]); flat = np.hypot(sx, sy) < 0.12
+    b = kit.Builder()
+    top_bm, side_bm = b.bm("slag_crust"), b.bm("slag")
+    vid = {}
+    def v(bm, i, j):
+        k = (id(bm), i, j)
+        if k not in vid: vid[k] = bm.verts.new((float(gx[j] - ox), float(gz[i] - oz), float(Z[i, j] - oy)))
+        return vid[k]
+    n_top = n_side = 0
+    for i in range(H.shape[0] - 1):
+        for j in range(H.shape[1] - 1):
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]       # counter-clockwise seen from above (x east, y north)
+            if not all(region[a_] for a_ in q) or not any(R[a_] for a_ in q): continue
+            top = all(R[a_] and flat[a_] for a_ in q)
+            bm = top_bm if top else side_bm
+            bm.faces.new([v(bm, *a_) for a_ in q])
+            if top: n_top += 1
+            else: n_side += 1
+    print(f"BANK {n_top} top and {n_side} face cells, {gx[-1] - gx[0]:.0f} x {gz[-1] - gz[0]:.0f} m")
+    objs = b.finish("smelter_bank")
+    for ob in objs:
+        if sum(p_.normal.z for p_ in ob.data.polygons) < 0: ob.data.flip_normals()   # an open sheet: face up
+        for poly in ob.data.polygons:
+            poly.use_smooth = True
+    return objs
+
+
 def build_copperhouse(o):
     b = kit.Builder()
     L, hy, hx, E, sink = 24.0, 12.0, 3.75, 5.2, o.sink
@@ -220,13 +271,13 @@ def main():
     kit.reset_scene()
     k = o.kind
     objs = (build_track(o) if k == "track" else build_pot(o, False) if k == "potcar" else build_pot(o, True)
-            if k == "pottipped" else build_dump(o) if k == "dump" else build_copperhouse(o))
+            if k == "pottipped" else build_dump(o) if k == "dump" else build_bank(o) if k == "bank" else build_copperhouse(o))
     print(f"YARD kind={k}")
     if o.fbx:
         os.makedirs(os.path.dirname(os.path.abspath(o.fbx)), exist_ok=True)
         kit.export_fbx(o.fbx, objs)
     if o.render:
-        d = {"track": 8, "potcar": 7, "pottipped": 7, "dump": 70, "copperhouse": 35}[k]
+        d = {"track": 8, "potcar": 7, "pottipped": 7, "dump": 70, "bank": 300, "copperhouse": 35}[k]
         kit.preview(o.render, target=(0, 0, 0.8 if d < 10 else 1), dist=d, azimuth=-50, elevation=25)
 
 

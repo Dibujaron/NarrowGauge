@@ -232,7 +232,7 @@
       "identifier": "dibujaron/ws-smelter-furnace",
       "metadata": {
         "name": "Smelter Blast-Furnace Building",
-        "description": "Brick blast-furnace building, 75 x 20 m, 12 m to the eaves, louvred monitor along the ridge, five furnace downtakes through the roof. Open tapping shed (7 m) along -X; feed-floor doors 8 m up on the +X wall where charge-car bridges come in. Origin at floor level at the centre of the footprint; the dust flue butts either end. Walls run 6 m below the floor for sloping ground.",
+        "description": "Brick blast-furnace building, 75 x 20 m, 12 m to the eaves, louvred monitor along the ridge, five furnace downtakes through the roof. Open tapping shed (7 m) along -X, a doorway for a 2 ft slag line (3.5 m out from the wall) in its +Z end screen; feed-floor doors 8 m up on the +X wall where charge-car bridges come in. Origin at floor level at the centre of the footprint; the dust flue butts either end. Walls run 6 m below the floor for sloping ground.",
         "tags": [
           "western",
           "industry",
@@ -536,26 +536,6 @@
       }
     },
     {
-      "identifier": "dibujaron/ws-smelter-yard-dump",
-      "metadata": {
-        "name": "Smelter Slag Dump",
-        "description": "A flat-topped heap of dark glassy slag, about 14 x 20 m on top, its sides at the angle of repose 3 m down; the tipping end at -Z. Origin at the middle of the top, which is the slag line's roadbed (the 2 ft track runs out on it).",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "slag",
-          "dump"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-yard-dump",
-        "cullingRadius": 30
-      }
-    },
-    {
       "identifier": "dibujaron/ws-smelter-yard-copperhouse",
       "metadata": {
         "name": "Smelter Copper House and Dock",
@@ -574,6 +554,108 @@
         "kind": "Prop",
         "modelIdentifier": "./smelter-yard-copperhouse",
         "cullingRadius": 25
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-bank",
+      "metadata": {
+        "name": "Smelter Slag Bank (Mount Royal)",
+        "description": "The skin of the Mount Royal smelter's slag bank at Wellington on the U&W map: dull dark slag on the faces, a cindery crust on the flat top, 0.25 m over the bank the map builds into its terrain, tucked under the ground at the edge. Made for that one site, in world metres about (-58200, -71960, 1658): place it there at yaw 180.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "slag",
+          "dump"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-bank",
+        "cullingRadius": 160
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-office",
+      "metadata": {
+        "name": "Smelter Office",
+        "description": "Two-storey frame office, 7.5 x 12 m, clapboard under a shingled gable roof, a porch with steps along its front (-X), a brick chimney. Origin at ground level in the middle of the body; floor 0.6 m up; stone footing 1.5 m below.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "office",
+          "wood"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-office",
+        "cullingRadius": 30
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-blower",
+      "metadata": {
+        "name": "Smelter Blower and Power House",
+        "description": "Brick engine house for the furnaces' blowing engines and the dynamo, 10 x 20 m, iron gable roof with a louvred ventilator, tall windows down its front (-X); a boiler-room lean-to along its back (+X) with a 30 m iron stack at its +Z end; wide door in the -Z end. Origin at ground level in the middle of the engine room; footing 1.5 m below.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "brick",
+          "engine house"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-blower",
+        "cullingRadius": 45
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-dinkyshed",
+      "metadata": {
+        "name": "Two-Foot Engine Shed, 1 Stall",
+        "description": "Board-and-batten one-stall shed for a 2 ft gauge dinky, 3.8 x 12 m, corrugated roof, one small smoke jack. Origin at rail head on the centreline at the door face; the track runs into the building along -Z (door at Z = 0).",
+        "tags": [
+          "western",
+          "railway",
+          "enginehouse",
+          "wood",
+          "2ft"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-dinkyshed",
+        "cullingRadius": 25,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              4.8,
+              13.0
+            ],
+            "order": 1,
+            "falloff": 1.5,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                -6.0
+              ]
+            }
+          }
+        }
       }
     }
   ]

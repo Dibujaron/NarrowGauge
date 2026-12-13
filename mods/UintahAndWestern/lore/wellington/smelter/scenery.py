@@ -13,7 +13,9 @@ at ~1654.5. The works use the step as terraced smelters did (author, 2026-12-13:
 - three charge-car bridges across the step to the blast-furnace building's feed floor, 8 m above its floor on the
   lower terrace; the tapping shed faces the Rio Grande;
 - the converter shed beside it on the terrace, the roaster house on the bench;
-- the flue climbs from the furnace building's north end up the step to the stack.
+- the flue climbs from the furnace building's north end up the step to the stack;
+- the 2 ft slag line out of the tapping shed to the slag bank north-west of the works, its dinky's shed on a spur;
+- the blower and power house on the flat north-west of the furnace building, the office at the end of the street.
 (The RTM copper concentrate mill that stood here first went to Dyer as the concentrator.)
 Everything is laid out in a frame along the ore track: u metres from its curve's end toward the bumper, v metres
 square to it toward the Rio Grande.
@@ -96,23 +98,35 @@ gp = S.prop(WS + 'gallery', float(g0[0]), float(g0[1]), (GH + 180.0) % 360, labe
             clear=1.0, y=gy0, pad=False)
 gp['group'] = 'works'
 
-# ---- the slag dump and the copper house (author, 2026-12-13) ---------------------------------------------------------
+# ---- the slag bank, the dinky's shed and the copper house (author, 2026-12-13) ------------------------------------------
 # Slag is the plant's waste: tapped into pots under the furnace building's shed, it goes out on the smelter's own 2 ft
-# line, real game track (plan.py, 'Smelter slag line, 2 ft'; author: "use real 2ft track"; no cars on it until there is
-# 2 ft equipment), past the converter shed and up onto the slag dump on the terrace south-east of it, on its own fill.
-# The dump's top is the line's roadbed (roadbed.py: 0.5 m under the rail); the line ends on it, the tipping end beyond.
+# line, real game track (plan.py, 'Smelter slag line, 2 ft'; no cars on it until there is 2 ft equipment), out of the
+# shed's north-west end and up an incline onto the slag bank in the strip between the bluff and the Rio Grande, where
+# it fans into tipping tracks. The bank is ground (tools/pit_dig.py, plan.json "pit"); its slag skin is one model made
+# for this site, in world metres about BANK_O (Western Structures smelter_yard.py --kind bank), at yaw 180.
 # The copper (blister copper pigs from the converters) goes out by rail: the copper house stands on a dock at car-floor
 # height on the Rio Grande plant track (plan.py, 'Smelter plant track').
 def frame_uv(p): q = np.array(p) - A0; return float(q @ U), float(q @ V)
 _pl = json.load(open(os.path.join(HERE, 'plan.json')))
-_sl = [t for t in _pl['tracks'] if t['name'] == 'Smelter slag line, 2 ft'][0]
-_slp = np.array(_sl['points']); _sle = _slp[-1]; _slb = _sl['verts'][-1][2]
-_sld = np.array([math.sin(math.radians(_slb)), math.cos(math.radians(_slb))])
-DUMP_C = _sle - 7.0 * _sld                                                   # the line ends 7 m past the dump's middle, ~4 m short of the edge
-put('yard-dump', 0, 0, 0, 'Slag dump', _sl['profile'][-1][1] - 0.5, clear=-1.0)
-S.props[-1].update(x=float(DUMP_C[0]), z=float(DUMP_C[1]), yaw=(_slb + 180.0) % 360)   # tipping end (local -Z) ahead
-_q = S.props[-1]; _lo, _hi = _q['lo'], _q['hi']
-_q['poly'] = np.array([rot(a_, b2, _q['yaw']) for a_, b2 in ((_lo[0], _lo[1]), (_hi[0], _lo[1]), (_hi[0], _hi[1]), (_lo[0], _hi[1]))]) + [_q['x'], _q['z']]
+def _box(q):                                                                 # a prop's footprint after moving it by hand
+    lo_, hi_ = q['lo'], q['hi']
+    q['poly'] = np.array([rot(a_, b2, q['yaw']) for a_, b2 in ((lo_[0], lo_[1]), (hi_[0], lo_[1]), (hi_[0], hi_[1]), (lo_[0], hi_[1]))]) + [q['x'], q['z']]
+BANK_O = (-58200.0, -71960.0, 1658.0)
+put('bank', 0, 0, 0, 'Slag bank', BANK_O[2], clear=-1.0)
+S.props[-1].update(x=BANK_O[0], z=BANK_O[1], yaw=180.0); _box(S.props[-1])
+# the dinky's shed at the end of its spur: door face 12.6 m short of the spur's end (bumper inside), track in along -Z
+_se = [t for t in _pl['tracks'] if t['name'] == 'Smelter slag line, engine shed spur'][0]
+_sep = np.array(_se['points']); _seb = _se['verts'][-1][2]; _sed = np.array([math.sin(math.radians(_seb)), math.cos(math.radians(_seb))])
+_door = _sep[-1] - 12.6 * _sed
+put('dinkyshed', 0, 0, 0, 'Slag line engine shed (2 ft)', _se['profile'][-1][1], clear=-1.0)
+S.props[-1].update(x=float(_door[0]), z=float(_door[1]), yaw=(_seb + 180.0) % 360); _box(S.props[-1])
+# the blower and power house: on the flat north-west of the furnace building, beyond the slag line (its blast main runs
+# to the furnaces' tuyeres); long side along the works, windows (-X) toward the slag line, boilers toward the Rio Grande
+put('blower', 2.0, 128.0, BU, 'Blower and power house', 1658.3, clear=2.0)   # yaw BU: windows (-X) uphill
+# the office: where the smelter street from the town ends, its porch (-X) facing down the street
+OF = np.array([-57952.0, -72214.0])
+of = S.prop(WS + 'office', float(OF[0]), float(OF[1]), 210.0, label='Smelter office', folder=F_, clear=2.0, pad=False)
+of['group'] = 'works'
 
 # copper house: on the plant track, between the furnace building's south-east end and the converter shed
 _pt = np.array([t for t in _pl['tracks'] if t['name'] == 'Smelter plant track'][0]['points'])

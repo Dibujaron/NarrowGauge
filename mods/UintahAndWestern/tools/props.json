@@ -1258,20 +1258,6 @@
    "foundation": false,
    "note": "stacked lumber on dunnage, 3 x 6 m (bounds from the bundle, 2026-12-13)"
   },
-  "dibujaron/ws-smelter-yard-dump": {
-   "front": "-z",
-   "min": [
-    -13.4,
-    -18.3
-   ],
-   "max": [
-    13.4,
-    16.0
-   ],
-   "height": 0.1,
-   "foundation": false,
-   "note": "slag dump: top at the origin (the slag line's roadbed), sides 3 m down; tipping end -Z"
-  },
   "dibujaron/ws-smelter-yard-copperhouse": {
    "front": "-x",
    "min": [
@@ -1285,6 +1271,62 @@
    "height": 6.7,
    "foundation": false,
    "note": "copper house on a dock: origin at the dock floor (car-floor height); the dock and its track on -X, track centre at x -7.9"
+  },
+  "dibujaron/ws-smelter-bank": {
+   "front": "-z",
+   "min": [
+    -102.4,
+    -135.8
+   ],
+   "max": [
+    106.7,
+    93.8
+   ],
+   "height": 7.3,
+   "foundation": false,
+   "note": "the Mount Royal slag bank's skin, in world metres about (-58200, -71960, 1658) at yaw 180; one site only (the bank is in the terrain: tools/pit_dig.py heap)"
+  },
+  "dibujaron/ws-smelter-office": {
+   "front": "-x",
+   "min": [
+    -6.85,
+    -6.45
+   ],
+   "max": [
+    4.2,
+    6.45
+   ],
+   "height": 10.4,
+   "foundation": false,
+   "note": "smelter office: porch and steps on -X; floor 0.6 m up, footing 1.5 m below"
+  },
+  "dibujaron/ws-smelter-blower": {
+   "front": "-x",
+   "min": [
+    -5.5,
+    -10.5
+   ],
+   "max": [
+    11.4,
+    13.5
+   ],
+   "height": 30.0,
+   "foundation": false,
+   "note": "blower and power house: tall windows on -X, boiler lean-to on +X, its 30 m stack at +Z; door in the -Z end"
+  },
+  "dibujaron/ws-smelter-dinkyshed": {
+   "front": "+z",
+   "min": [
+    -2.4,
+    -12.42
+   ],
+   "max": [
+    2.4,
+    1.2
+   ],
+   "height": 6.6,
+   "foundation": true,
+   "note": "2 ft one-stall engine shed: origin at rail head on the centreline at the door face; the track runs in along -Z"
   }
  }
 }

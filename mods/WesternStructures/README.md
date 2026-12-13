@@ -6,17 +6,18 @@
 |---|---|
 | `blender/kit.py` | Geometry helpers, world-metre box UVs, preview render, FBX export |
 | `blender/materials.py` | Materials: source texture, tint, tile, metallic, wear, texture size |
-| `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others; also the shops (`--jacks 0` for a car shop, `--shift` to set the tracks off-centre). Myton: back shop `--stalls 1 --side-clear 5.5 --length 32 --eave 8 --shift -2`, car shop `--stalls 2 --centres 5 --side-clear 3 --length 40 --eave 6.5 --jacks 0` |
+| `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others; also the shops (`--jacks 0` for a car shop, `--shift` to set the tracks off-centre). Myton: back shop `--stalls 1 --side-clear 5.5 --length 32 --eave 8 --shift -2`, car shop `--stalls 2 --centres 5 --side-clear 3 --length 40 --eave 6.5 --jacks 0`. Mount Royal smelter's 2 ft dinky shed (`smelter-dinkyshed`): `--stalls 1 --side-clear 1.9 --length 12 --eave 4.2 --door-w 2.4 --door-h 3.4 --jack-scale 0.6` (a house under 20 m gets one smoke jack) |
 | `blender/depot.py` | Victorian union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each side, waiting wing, clock tower and porch on the street end. `--view platform\|street\|air` or `--cam=tx,ty,tz,dist,az,el` for previews |
 | `blender/depot_hq.py` | Headquarters depot (Myton): baggage wing, two-storey office block with a two-storey dispatcher's bay and cross gable on the track side, entrance porch on the street side, waiting wing, cupola. Reuses `depot.py`'s helpers |
 | `blender/roundhouse.py` | Frame roundhouse: radial stalls on a turntable (`--stalls`, `--spacing` degrees, `--r-in`, `--r-out`), shed roof, smoke jacks. Origin at the turntable centre |
 | `blender/flourmill.py` | Flour mill complex beside a spur: roller mill, country elevator with spout and driveway shed, warehouse with dock, boiler house and stack. Origin on the track at rail head; `--mirror` swaps the ends |
 | `blender/station_platform.py` | Timber platform segment: plank deck, heavy nosing and fascia on both track edges. `--width`, `--length` (not `platform.py`: that name shadows Python's own module) |
 | `blender/smelter_stack.py`, `smelter_flue.py` | Smelter stack (80 m, brick on a stone-trimmed pedestal) and dust flue segment (12 m, pitched to the ground in the map) |
-| `blender/smelter_works.py` | Smelter works buildings: `--kind furnace` (brick, monitor, tapping shed, feed-floor doors), `roaster`, `converter` |
+| `blender/smelter_works.py` | Smelter works buildings: `--kind furnace` (brick, monitor, tapping shed with the slag line's doorway, feed-floor doors), `roaster`, `converter` |
+| `blender/smelter_office.py` | Smelter office and blower house: `--kind office` (two-storey frame, porch), `blower` (brick engine house, boiler lean-to, 30 m iron stack) |
 | `blender/smelter_bins.py` | `--kind bins` (timber ore bins, conveyor house, charge-car deck) or `hopper` (track-hopper house) |
 | `blender/smelter_trestle.py` | `--kind bridge` (charge-car bridge) or `gallery` (covered conveyor), `--length`, `--rise` |
-| `blender/smelter_yard.py` | Smelter yard: `--kind dump` (slag heap; the real 2 ft slag line runs out on it), `copperhouse` (shed on a car-floor dock). `track`, `potcar`, `pottipped` were scenery stand-ins, no longer in the pack (author: real 2 ft track; cars when there is 2 ft equipment) |
+| `blender/smelter_yard.py` | Smelter yard: `--kind bank` (the Mount Royal slag bank's skin, from U&W `tools/bank_heights.py`: `--heights bank.npz --origin=-58200,-71960,1658`), `copperhouse` (shed on a car-floor dock). `dump` (the first, small slag heap), `track`, `potcar`, `pottipped` are no longer in the pack |
 | `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
 | `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
 | `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |

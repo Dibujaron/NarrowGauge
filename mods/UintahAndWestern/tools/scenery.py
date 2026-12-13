@@ -261,9 +261,11 @@ class Scene:
         return s
 
     # trees ------------------------------------------------------------------------------------------------------
-    def trees(self, pts, width=3.0, label='Trees', folder='Trees', clear=5.0, biome=50):
+    def trees(self, pts, width=3.0, label='Trees', folder='Trees', clear=5.0, biome=50, order=None, falloff=1.0):
         """A band of land cover Trees (poplars) along a polyline (x, z), width m wide: a row of street trees, or the
-        edge of a park. Written as one RectangleMask per polyline leg (biomeClass 50, no flattening)."""
+        edge of a park. Written as one RectangleMask per polyline leg (biomeClass 50, no flattening). order: the mask's
+        stamp priority, if not the default (a road stamps Dirt at 3, so a band meant to show under a street needs 4).
+        falloff: the mask's soft edge (m); 1 m drew a hard line along a street (2026-12-13)."""
         P = np.array(pts, float)
         for a, b in zip(P[:-1], P[1:]):
             L = float(np.hypot(*(b - a)))
@@ -271,7 +273,7 @@ class Scene:
             yaw = brg(*(b - a)); u = (b - a) / L; n = np.array([u[1], -u[0]]) * width / 2
             poly = np.array([a - n, b - n, b + n, a + n])
             self.trees_.append(dict(a=a, b=b, L=L, yaw=yaw, width=width, label=label, folder=folder, clear=clear, poly=poly,
-                                   biome=biome))
+                                   biome=biome, order=order, falloff=falloff))
 
     def street_trees(self, key, side, s0, s1, off=None, width=2.5, label='Street trees', biome=50):
         """Trees along one side of a street from s0 to s1, off m out from the centreline (default: 1.5 m beyond the
@@ -411,7 +413,7 @@ class Scene:
             if d.min() < t['clear']:
                 P.append(f"{t['label']} at ({t['a'][0]:.0f}, {t['a'][1]:.0f}): {d.min():.1f} m from track (wants {t['clear']})")
             dd, jj = stree.query(E); gap = dd - SPa[jj, 2]
-            if gap.min() < 0.3:
+            if t.get('order') is None and gap.min() < 0.3:          # a band with its own order is ground under a street
                 P.append(f"{t['label']} at ({t['a'][0]:.0f}, {t['a'][1]:.0f}): in street {SPk[jj[np.argmin(gap)]]} ({gap.min():.1f} m)")
             for q in self.props:
                 if np.hypot(*(np.mean(t['poly'], axis=0) - [q['x'], q['z']])) > t['L'] / 2 + 40: continue
@@ -447,7 +449,7 @@ class Scene:
         for j, t in enumerate(self.trees_):
             m = (t['a'] + t['b']) / 2
             objs[f'{self.prefix}-tr-{j:03d}'] = {'kind': 'RectangleMask', 'sizeX': round(t['width'], 2), 'sizeZ': round(t['L'], 2),
-                                                'order': 0 if t.get('fill') else 2 if t['biome'] == 50 else 1, 'radius': 0.5, 'falloff': 1.0, 'flattenHeightmap': False,
+                                                'order': t['order'] if t.get('order') is not None else 0 if t.get('fill') else 2 if t['biome'] == 50 else 1, 'radius': 0.5, 'falloff': t.get('falloff', 1.0), 'flattenHeightmap': False,
                                                 'biomeClass': t['biome'],
                                                 'position': [round(m[0], 3), round(self.ground.h(*m), 3), round(m[1], 3)],
                                                 'rotation': [0.0, round(t['yaw'], 3), 0.0], 'scale': [1.0, 1.0, 1.0],

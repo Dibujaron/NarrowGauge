@@ -253648,11 +253648,11 @@
     },
     "we-town-tr-487": {
       "kind": "RectangleMask",
-      "sizeX": 12.0,
+      "sizeX": 16.0,
       "sizeZ": 146.0,
       "order": 4,
       "radius": 0.5,
-      "falloff": 1.0,
+      "falloff": 3.0,
       "flattenHeightmap": false,
       "biomeClass": 80,
       "position": [

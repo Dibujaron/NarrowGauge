@@ -166,22 +166,48 @@ PT.profile = [[float(d_), float(np.interp(_s_on_G(*_PA[i]), _gp[:, 0], _gp[:, 1]
 PT_GAP = [float(np.min(np.hypot(_GA2[:, 0] - x_, _GA2[:, 1] - z_))) for x_, z_ in _PA[int(len(_PA) * 0.25):]]
 
 # ---- the slag line (author, 2026-12-13: "a little 2ft line to the slag pits"; then "use real 2ft track") ---------------
-# Real 2 ft game track, standing alone (no switch to anything; the smelter's own dinky works it): from a bumper inside the
-# furnace building's tapping shed (doorway in the shed's south-east end screen) along the shed, past the converter shed's
-# downhill side, round onto the slag dump on the terrace south-east of it, rising on its own fill (roadbed.py) to the
-# dump's top. Frame of smelter/scenery.py: u along the ore trestle, v square to it toward the Rio Grande.
+# Real 2 ft game track, standing alone (no switch to anything; the smelter's own dinky works it). Second layout (author,
+# 2026-12-13: the dump was too small, too close to the Rio Grande, "extend the 2ft the other way instead, into the empty
+# desert"; with an engine house "the slag end of the line should probably have a couple little spurs"): from a bumper at
+# the south-east end of the furnace building's tapping shed, along the shed and out of its north-west end screen; a spur
+# to the dinky's one-stall shed on the bluff side; then up an incline onto the slag bank in the empty strip between the
+# bluff toe and the Rio Grande, north-west of the plant. The bank is old slag: the incline runs on it, as on a real dump,
+# which grew outward from the plant. On top the line fans into three tipping tracks, each ending at the bank's edge.
+# The bank itself is ground (tools/pit_dig.py "heap" part, from plan.json "pit"), with a slag skin over it (WS model).
+# Frame of smelter/scenery.py: u along the ore trestle, v square to it toward the Rio Grande.
 _A0, _B0 = np.array([-57985.1, -72026.7]), np.array([-57900.0, -72170.0])
 _U = (_B0 - _A0) / np.linalg.norm(_B0 - _A0); _V = np.array([math.sin(math.radians(239.3)), math.cos(math.radians(239.3))])
 def W_(u_, v_): return tuple(_A0 + u_ * _U + v_ * _V)
-SL_V, SL_U0, SL_U1, SL_R, SL_TURN, SL_RUN = 105.5, 22.0, 141.0, 45.0, 50.0, 14.0
-SL_Y0, SL_Y1, SL_RISE_U = 1658.3, 1659.8, 100.0           # rail in the shed (its floor 1658.0); on the dump; the climb starts
 B_U = brg(_A0, _B0)
-SLG = T(Path(*W_(SL_U0, SL_V), B_U, 'Smelter slag line, 2 ft', '2ft'))
-SLG.straight(SL_U1 - SL_U0); SLG.curve(SL_R, -SL_TURN); SLG.straight(SL_RUN)
-_SA = SLG.array(); _Sd = np.r_[0, np.cumsum(np.hypot(*np.diff(_SA, axis=0).T))]
-_dump_edge = (SL_U1 - SL_U0) + SL_R * math.radians(SL_TURN) * 0.5    # level on the dump from half way round the curve
-SLG.profile = [[0.0, SL_Y0], [SL_RISE_U - SL_U0, SL_Y0], [_dump_edge, SL_Y1], [float(_Sd[-1]), SL_Y1]]
-SL_DUMP = dict(x=float(_SA[-1][0]), z=float(_SA[-1][1]), bearing=SLG.b, y=SL_Y1)
+SL_V, SL_UB = 105.5, 86.0                                  # along the tapping shed (furnace u 17-93); the bumper near its SE end
+SL_Y0 = 1658.3                                             # rail in the shed (its floor 1658.0) and on the level
+SL_SW, SL_CLIMB, SL_TOP = 80.0, 92.0, 7.0                  # engine-shed switch, the incline's foot (m along), its rise (m)
+SL_GRADE = 0.035                                           # the incline (author: drama over realism; a dinky and two pots)
+SL_TURN, SL_R, SL_MID, SL_BACK = -28.0, 70.0, 70.0, 16.0   # onto the middle of the strip (left, away from the bluff), then along it (the Rio Grande's line)
+SLG = T(Path(*W_(SL_UB, SL_V), (B_U + 180) % 360, 'Smelter slag line, 2 ft', '2ft'))
+SLG.straight(SL_CLIMB + 10 - 0.0); SLG.curve(SL_R, SL_TURN); SLG.straight(SL_MID); SLG.curve(SL_R, SL_BACK)
+_s_top = SL_CLIMB + SL_TOP / SL_GRADE
+SLG.straight(_s_top + 70.0 - SLG.length())
+SL_YT = SL_Y0 + SL_TOP
+SLG.profile = [[0.0, SL_Y0], [SL_CLIMB, SL_Y0], [_s_top, SL_YT], [SLG.length(), SL_YT]]
+# the dinky's shed: a spur to the bluff side (right of the line, outbound; the line curves left beyond), cut into the toe, level
+SLE = T(turnout_to_offset(SLG, SL_SW, 7.0, 18.0, R=40.0, frog=14.0, name='Smelter slag line, engine shed spur', kind='2ft'))
+SLE.profile = [[0.0, SL_Y0], [SLE.length(), SL_Y0]]
+# tipping tracks on the bank's top: one each side of the line, all level
+# tipping tracks on the bank's top, fanning to the bluff side (the Rio Grande is on the other): 1 off the line, 2 off 1
+SLT1 = T(turnout_to_offset(SLG, _s_top + 10.0, 10.0, 40.0, R=40.0, frog=14.0, name='Smelter slag line, tipping track 1', kind='2ft'))
+SLT2 = T(turnout_to_offset(SLT1, SLT1.length() - 41.0, 10.0, 18.0, R=40.0, frog=14.0, name='Smelter slag line, tipping track 2', kind='2ft'))
+for _t in (SLT1, SLT2): _t.profile = [[0.0, SL_YT], [_t.length(), SL_YT]]
+SL_TRACKS = [SLG, SLE, SLT1, SLT2]
+for _t in SL_TRACKS: _t.ballast = 'none'                   # ties in the slag and cinders (author: no ballast up on the dump)
+# the bank (tools/pit_dig.py "heap"): level between the top tracks (hull) and SL_HALF m beyond them and the incline, slag faces at the angle of
+# repose (~35 deg, 0.7 rise per m); its surface 0.5 m under the rail, where roadbed.py puts the formation
+SL_HALF, SL_FACE = 3.0, 0.7
+def _heap_line(p_, prof):
+    A_ = p_.array(); d_ = np.r_[0, np.cumsum(np.hypot(*np.diff(A_, axis=0).T))]; pr = np.array(prof)
+    return [[round(float(x_), 2), round(float(z_), 2), round(float(np.interp(s_, pr[:, 0], pr[:, 1])) - 0.5, 3)] for (x_, z_), s_ in zip(A_, d_) if s_ >= SL_CLIMB - 20 or p_ is not SLG]
+HEAP = {'kind': 'heap', 'name': 'Slag bank', 'half': SL_HALF, 'hull': True, 'face': SL_FACE, 'noise': 0.6, 'seed': 7,
+        'lines': [_heap_line(SLG, SLG.profile)] + [_heap_line(t_, t_.profile) for t_ in (SLT1, SLT2)]}
 
 # ---- features ------------------------------------------------------------------------------------------------------------
 x, z, b = point_on(L, (s_tr - 60 + s_end) / 2)
@@ -207,7 +233,7 @@ for p_ in tracks:
         y = np.array([np.interp(RA0 + s, ps, py) for s in q])
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) + 0.6 - yy for s, yy in zip(q, y)]
     print(f'{p_.name:32s} {d[-1]:6.0f} m  ground-node (+ cut, - fill): ' + ' '.join(f'{h:5.1f}' for h in g))
-print(f'slag line {SLG.length():.0f} m, end ({SL_DUMP["x"]:.1f}, {SL_DUMP["z"]:.1f}) heading {SL_DUMP["bearing"]:.1f}')
+print(f'slag line {SLG.length():.0f} m (incline {SL_CLIMB:.0f}-{_s_top:.0f} m at {SL_GRADE*100:.1f}%, top {SL_YT:.1f}); ' + ', '.join(f'{t_.name.split(", ")[-1]} {t_.length():.0f} m' for t_ in SL_TRACKS[1:]))
 print(f'plant track {PT.length():.0f} m off the siding at {PT_S0:.0f} m; centres to the siding {min(PT_GAP):.2f}-{max(PT_GAP):.2f} m')
 print(f'siding {G.length():.0f} m, middle: straight {_s0:.0f} m, R {_Rm:.0f}, straight {_s2:.0f} m; least centre distance to the main (beyond the turnouts) {SG_CLEAR:.1f} m')
 print(f'lead {s_end:.0f} m: bench straight {S0:.0f}-{S1:.0f} ({S1 - S0:.0f} m), trestle {s_tr:.0f}-{s_end:.0f} '
@@ -215,9 +241,11 @@ print(f'lead {s_end:.0f} m: bench straight {S0:.0f}-{S1:.0f} ({S1 - S0:.0f} m), 
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None,
+                **({'ballast': p.ballast} if getattr(p, 'ballast', None) else {}),
                 **({'profile': [[round(s, 2), round(y, 3)] for s, y in (profile if p is L else getattr(p, 'profile', []))]} if p is L or getattr(p, 'profile', None) else {})} for p in tracks],
            'turntables': [],
            'spans': {'trestle': [round(s_tr - 60, 1), round(s_end, 1)], 'runaround': [round(RA0, 1), round(RA1, 1)], 'siding': [0.0, round(G.length(), 1)], 'planttrack': [0.0, round(PT.length(), 1)], 'slagline': [0.0, round(SLG.length(), 1)]},
+           'pit': {'face': SL_FACE, 'top': 20, 'parts': [HEAP]},
            'features': [{'name': f[0], 'x': round(float(f[1]), 1), 'z': round(float(f[2]), 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': round(f[5], 1)} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track')

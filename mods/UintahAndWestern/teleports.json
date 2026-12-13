@@ -1,0 +1,7 @@
+{
+  "_comment": "Unloaders whose emptied cars move on through the building (src/TeleportThrough.cs). Key: industry.component; \"to\": a span of the same industry, filled from its lower end; \"period\": game seconds between moves. Read when changed; no restart needed.",
+  "uw-wellington-smelter.ore": {
+    "to": "tail",
+    "period": 90
+  }
+}

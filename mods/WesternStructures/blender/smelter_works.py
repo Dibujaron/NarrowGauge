@@ -208,10 +208,12 @@ def build(o):
             b.box("timber", hx + lw - 0.35, hx + lw, y0, y1, -sink, lo)
             b.box("timber", hx, hx + lw, y0, y1, lo - 0.45, lo - 0.1)                      # tie beam
         def zr(x_): return lh - (lh - lo) * (x_ - hx) / lw                                 # the shed roof's underside
-        dx_a, dx_b, dh = hx + 2.2, hx + 4.8, 3.6        # the slag line's doorway (2 ft track 3.5 m out from the wall)
+        # the slag line's doorway (2 ft track 3.5 m out from the wall), in the -Y end screen (north-west on the map: the
+        # line runs out to the slag bank that way; its bumper is inside the +Y end, author 2026-12-13)
+        dx_a, dx_b, dh = hx + 2.2, hx + 4.8, 3.6
         for ey in (-hy, hy):                                                               # iron end screens
             y0, y1 = sorted((ey, ey + (0.05 if ey < 0 else -0.05)))
-            if ey < 0:
+            if ey > 0:
                 b.prism("rust_iron", [(hx, -sink), (hx + lw, -sink), (hx + lw, lo), (hx, lh)], (0, y0, 0), (0, y1, 0))
                 continue
             for poly in ([(hx, -sink), (dx_a, -sink), (dx_a, zr(dx_a)), (hx, lh)],

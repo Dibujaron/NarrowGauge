@@ -32,6 +32,7 @@ def args():
     p.add_argument("--door-h", type=float, default=5.6)
     p.add_argument("--shift", type=float, default=0.0)  # move the tracks (doors) across the building, m; origin stays on the building centreline
     p.add_argument("--jacks", type=int, default=1)  # smoke jacks over each stall (0 for a car shop)
+    p.add_argument("--jack-scale", type=float, default=1.0)  # their size (0.6 for a 2 ft dinky's shed)
     p.add_argument("--render")
     p.add_argument("--fbx")
     return p.parse_args(argv)
@@ -183,13 +184,15 @@ def build(o):
             b.prism("trim", [(-0.03, -0.28), (0.03, -0.28), (0.03, 0.025), (-0.03, 0.025)], a, e)
 
     # smoke jacks over each stall
+    # (a short house, under 20 m, gets one, over where the engine's stack stands)
+    k = o.jack_scale
     for x in (xs if o.jacks else []):
-        for y in (6.0, L - 9.0):
+        for y in ((6.0, L - 9.0) if L >= 20 else (L * 0.6,)):
             z = ridge - abs(x) * o.pitch
-            b.box("siding", x - 0.7, x + 0.7, y - 0.7, y + 0.7, z - 0.4, z + 0.9)
-            b.cylinder("iron", x, y, z + 0.9, ridge + 2.2, 0.32)
-            b.cylinder("iron", x, y, ridge + 2.3, ridge + 2.42, 0.55)
-            b.cylinder("iron", x, y, ridge + 2.2, ridge + 2.3, 0.08, seg=6)
+            b.box("siding", x - 0.7 * k, x + 0.7 * k, y - 0.7 * k, y + 0.7 * k, z - 0.4, z + 0.9 * k)
+            b.cylinder("iron", x, y, z + 0.9 * k, ridge + 2.2 * k, 0.32 * k)
+            b.cylinder("iron", x, y, ridge + 2.3 * k, ridge + 2.42 * k, 0.55 * k)
+            b.cylinder("iron", x, y, ridge + 2.2 * k, ridge + 2.3 * k, 0.08 * k, seg=6)
 
     # doors: two leaves per opening, swung open outward (~100 deg)
     ang = math.radians(100)

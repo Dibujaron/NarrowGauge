@@ -19,7 +19,8 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
 - Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
   why). Replaces only this site's yard track; keeps everything else in Map.json.
 - Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard", kind '2ft' as "2ft" with ties 0.85 m apart (tieSpacingSegments). Ballast: yard, passing, engine and spur tracks
-  get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README).
+  get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README). A plan
+  track's own "ballast" (e.g. "none": the smelter's slag line, laid on slag) overrides that.
 - Rail for tools/roadbed.py: one lore/terrain-survey/rail-yd-<site>-<n>.npy per track (x, z, node-frame height, flag;
   1 m), with --write. roadbed.py carves every rail-*.npy.
 
@@ -118,7 +119,7 @@ for t in plan['tracks']:
         for j in range(1, n):
             f = j / n; W.append((W[-1][0] + (v[0] - W[-1][0]) * (1 / (n - j + 1)), W[-1][1] + (v[1] - W[-1][1]) * (1 / (n - j + 1)), v[2]))
         W.append(v)
-    tracks.append(dict(name=t['name'], kind=t['kind'], V=W, profile=t.get('profile')))
+    tracks.append(dict(name=t['name'], kind=t['kind'], V=W, profile=t.get('profile'), ballast=t.get('ballast')))
 names = [t['name'] for t in tracks]
 assert S['main'] in names, S['main']
 
@@ -637,6 +638,7 @@ for j, (ka, kb, ti) in enumerate(segs):
     if kind == 'sg': NGs[sid] = 'standard'
     if kind == '2ft': NGs[sid] = '2ft'; NGt[sid] = TIE_2FT
     if kind in ('yard', 'pass', 'engine', 'spur') or kind == 'sg': NGb[sid] = 'full'
+    if tracks[ti].get('ballast'): NGb[sid] = tracks[ti]['ballast']
     C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]])) + 1))
     rails.setdefault(ti, []).append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if br else 0.0)])
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)

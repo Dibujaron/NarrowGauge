@@ -44,7 +44,7 @@ MATERIALS = {
     "window_dark": dict(colour=(0.025, 0.027, 0.03), rough=0.25, metal=0.2, wear=0.0),
     # smelter yard: dark glassy slag, the cinder bed of the slag line, slag pots, copper pigs
     "slag": dict(colour=(0.032, 0.027, 0.024), rough=0.88, metal=0.0, wear=0.0),          # matte: tipped slag weathers dull
-    "slag_crust": dict(colour=(0.075, 0.062, 0.052), rough=0.95, metal=0.0, wear=0.0),    # the dump's trodden, cindery top
+    "slag_crust": dict(colour=(0.046, 0.04, 0.035), rough=0.95, metal=0.0, wear=0.0),     # the dump's trodden, cindery top: close to the slag (cell-wise boundary on the bank)
     "cinders": dict(colour=(0.06, 0.055, 0.05), rough=0.95, metal=0.0, wear=0.0),
     "pot_iron": dict(colour=(0.07, 0.045, 0.035), rough=0.7, metal=0.5, wear=0.2),
     "copper": dict(colour=(0.45, 0.17, 0.08), rough=0.45, metal=0.85, wear=0.1),
