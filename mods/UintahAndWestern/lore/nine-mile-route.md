@@ -21,7 +21,7 @@ It is **two climbs, not one**:
 | **Nine Mile Canyon** | 32–65 | 2,275 → 1,760 m | 33 km down the canyon at 1.6% average, past Minnie Maud Creek and Argyle Canyon. Fremont rock art and the Harper stage-station ghost town. The scenic heart of the line. |
 | Foot of Gate Canyon | 65 | 1,760 m | Junction of Gate Canyon and Nine Mile. Natural site for a canyon-bottom station and helper base. |
 | **Gate Canyon climb** | 65–77 | to **2,177 m** | 417 m in 12 km, 3.4% average, with a **7.6% pitch at the canyon mouth** that needs a loop, horseshoe or switchback. **Helper district 2.** |
-| Gate Canyon summit | 77 | 2,177 m | |
+| Gate Summit | 77 | 2,177 m | |
 | **Wells Draw descent** | 77–112 | 2,177 → 1,600 m | 35 km at 1.6% average, opening out onto the basin. |
 | Basin run to Myton | 100–117 | 1,745 → 1,550 m | **The long straight desert run**, down Wells Draw and across Pleasant Valley. |
 | Myton ("the Bridge") | 117 | 1,550 m | Hub on the Duchesne River. Branches fan out up the Duchesne (Theodore, Hanna), the Lake Fork (Mountain Home) and east through Roosevelt and Fort Duchesne toward the Uintas. |
@@ -41,7 +41,7 @@ That is a good operating shape, and it gives the two helper districts a reason t
 | Free route, 4% max | 117 km | The historic road (above). |
 | Free route, **3% max** | 125 km | Same corridor, 7 km longer from extra development. Ten heavy-work spots instead of five, mostly in upper Soldier Creek and Gate Canyon. **3% is possible but costs the builders a lot more.** See "3% vs 4% up close" below. |
 | Historic road via waypoints, 4% | 117 km | Identical to the free route. |
-| To **Duchesne** instead of Myton, 4% | 127 km | Same line to the Gate Canyon summit, then west across the basin. Duchesne works as the hub or as the first branch. |
+| To **Duchesne** instead of Myton, 4% | 127 km | Same line to Gate Summit, then west across the basin. Duchesne works as the hub or as the first branch. |
 
 ### 3% vs 4% up close
 
@@ -82,7 +82,7 @@ Sections E–H were relocated the same day (below); A–D are unchanged.
 - **Only about 17 km of the 117 km is steeper than 3%.** That is mainly upper Soldier Creek (km 21–27) and the Gate Canyon climb (km 61–76). More than half the line is at 2% or less.
 - **Soldier Creek reads like a real railroad.** The line follows the canyon up, with a horseshoe at km 18–19 to gain height, and runs at 4% only in the narrow upper canyon. Earthwork is modest.
 - **Gate Canyon is the line's one heavy piece of work**: about 3 of its 5 million m³, and most of its trestles. See below.
-- **Adverse humps** left to look at: about 15 m just before the Soldier Creek summit (km 27–28), and two of 16 m and 26 m just past the Gate Canyon summit (km 81–83).
+- **Adverse humps** left to look at: about 15 m just before the Soldier Creek summit (km 27–28), and two of 16 m and 26 m just past Gate Summit (km 81–83).
 - Station kilometres in the table below are still from the old sketch past km 61; the Gate Canyon stations are re-placed by hand there.
 
 ### Gate Canyon: why here, and how the climb was laid out
@@ -131,7 +131,7 @@ Sidings don't need level ground, though. A passing track can sit on the grade if
 | 60 | 1,805 m | Currant Canyon | Passing siding | |
 | 61.2 | 1,763 m | **Dutch** (foot of Gate Canyon, mouth of the side canyon) | Canyon-bottom station and **helper base**: wye, water, engine house. Not a junction, so not "Gate Canyon Jct" | *Dutch* |
 | ~64 | 1,855 m | **The horseshoe** (head of the side canyon) | Meet point on the climb if a siding fits: trains in view of each other across the canyon, and of the track 113 m below. Sidings on the new climb are still to be scanned (`sidings2.py`) | *Bull Creek* |
-| 76.2 | 2,174 m | **Gate Canyon summit** | Summit: helpers cut off, wye | |
+| 76.2 | 2,174 m | **Gate Summit** | Summit: helpers cut off, wye | |
 | 84 | 2,110 m | Fivemile Canyon | Passing siding | |
 | 88.5 | 2,030 m | Horner Knoll | Siding | |
 | 101 | 1,740 m | **Gilsonite** (at Gilsonite Draw, *real name*) | Station; the desert straight begins | |
@@ -164,7 +164,7 @@ Recorded 2026-12-08, all as options, none chosen yet. The author's view: the mai
 - **A big cattle outfit's ranch headquarters**, with its own stock pen and chute. Preston Nutter ran cattle in this country **(real; where his headquarters was is not checked)**.
 - **The Nine Mile gravel pit** and its camp (above).
 
-*Gate Canyon summit and Wells Draw (km 76–112), the emptiest stretch*
+*Gate Summit and Wells Draw (km 76–112), the emptiest stretch*
 - **Sheep shearing pens and a wool siding** on the plateau. Sheep were big in the basin's economy, and wool is already one of the road's loads ([premise](premise.md)).
 - **A section house and water stop near km 90**, with a windmill and pumphouse in the open country.
 - **Gilsonite as a real small mine** rather than only a name: the premise's gilsonite stretch goal, brought onto the main line.

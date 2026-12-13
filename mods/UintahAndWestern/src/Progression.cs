@@ -73,7 +73,7 @@ namespace UintahAndWestern
             ("harper", "Harper Siding", "Nine Mile Subdivision, km 61: a passing siding at Harper, the old stage stop."),
             ("dutch-x", "Dutch Siding Extension", "Nine Mile Subdivision, km 69: lengthen the siding at Dutch, at the foot of Gate Canyon, toward Myton. The old turnout stays as a crossover."),
             ("upper-gate", "Gate Canyon Siding", "Nine Mile Subdivision, km 78: a passing siding halfway up the Gate Canyon climb."),
-            ("fivemile", "Fivemile Canyon Siding", "Nine Mile Subdivision, km 94: a passing siding on the way down from Gate Canyon summit."),
+            ("fivemile", "Fivemile Canyon Siding", "Nine Mile Subdivision, km 94: a passing siding on the way down from Gate Summit."),
             ("gilsonite", "Gilsonite Siding", "Nine Mile Subdivision, km 110: a passing siding at Gilsonite, where the desert straight begins."),
             ("myton-bench", "Myton Bench Siding", "Nine Mile Subdivision, km 121: a passing siding on the bench above Myton."),
             ("roosevelt", "Roosevelt Siding", "Vernal Subdivision, km 13: a passing siding at Roosevelt."),

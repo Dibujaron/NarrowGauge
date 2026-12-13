@@ -13,12 +13,12 @@ MAIN = [(0, 1650, "Wellington", 'T'), (4, 1680, 'Coal Creek flats', 'P'), (8, 17
         (38, 2105, 'Minnie Maud', 'S'), (40, 2080, 'Big Sulphur Cyn', 'P'), (43.5, 2020, 'Cow Canyon', 's'),
         (48, 1940, 'Sheep Canyon', 'P'), (54, 1860, 'Harper', 'S'), (55.3, 1850, 'Harmon Canyon', 's'),
         (57.5, 1825, 'Trail Canyon', 's'), (60, 1805, 'Currant Canyon', 'P'), (64.3, 1765, 'Dutch', 'S'),
-        (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Canyon summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
+        (71.5, 2005, 'The hairpin', 'P'), (77, 2177, 'Gate Summit', 'X'), (84, 2110, 'Fivemile Canyon', 'P'),
         (88.5, 2030, 'Horner Knoll', 's'), (101, 1740, 'Gilsonite', 'S'), (103, 1715, '', 'P'),
         (109, 1610, 'South Myton Bench', 's'), (113, 1615, '', 'P'), (117, 1550, "Myton", 'T')]
 NOTES = {"Wellington": 'D&RGW interchange, smelter,\nEwing Loco Works', 'Foot of Soldier Cr.': 'helpers on, wye, water',
          'Soldier Cr. summit': 'helpers off, wye', 'Dutch': 'helper base,\nengine house, wye',
-         'Gate Canyon summit': 'helpers off, wye', "Myton": 'yard, shops,\nengine terminal'}
+         'Gate Summit': 'helpers off, wye', "Myton": 'yard, shops,\nengine terminal'}
 NOTE_DX = {"Myton": -3, 'Foot of Soldier Cr.': 4, "Wellington": -1}
 BRANCH_NOTES = {'Vernal': 'second hub: ore yard,\nengine terminal, helpers\nfor the Uinta front'}
 BRANCHES = [  # (name, length km, [(km, name, kind)], row y, style)
