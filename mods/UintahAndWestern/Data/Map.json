@@ -678002,6 +678002,66 @@
         "extendStart": false,
         "extendEnd": false
       }
+    },
+    "dy-mill": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-mill",
+      "position": [
+        41742.234,
+        2978.385,
+        60555.939
+      ],
+      "rotation": [
+        0.0,
+        347.251,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-supply-house": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-supply",
+      "position": [
+        41753.776,
+        2978.949,
+        60484.615
+      ],
+      "rotation": [
+        0.0,
+        347.276,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-portal": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-portal",
+      "position": [
+        41702.3,
+        2986.689,
+        60616.7
+      ],
+      "rotation": [
+        0.0,
+        257.276,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
     }
   },
   "narrowGauge": {
@@ -681487,6 +681547,9 @@
     "Fwe-town-trees": {
       "name": "Trees",
       "parent": "Fwe-town"
+    },
+    "Fdy": {
+      "name": "Dyer (Mount Royal Copper)"
     }
   }
 }

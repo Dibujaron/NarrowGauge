@@ -86,6 +86,13 @@ namespace UintahAndWestern
             ("taylor-mountain", "Taylor Mountain Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding at the top of the Uinta front, on the Taylor Mountain plateau."),
             ("grasshopper", "Grasshopper Flat Siding", "Vernal Subdivision, Vernal + 58 km: a passing siding at Grasshopper Flat, in the pines on the plateau below Dyer."),
         };
+        // Industries on a milestone siding's track: a "<siding>-works" feature, unlocked when the siding is complete,
+        // carries them (as IndustrySpurs' works), so they stay out of the Company window until then.
+        private static readonly Dictionary<string, string[]> SidingIndustries = new Dictionary<string, string[]>
+        {
+            { "minnie-maud", new[] { "uw-minnie-maud-pens" } },   // Minnie Maud stock pens (lt-mm-017 beside the siding)
+        };
+
         private const int SidingCost = 250; // the base game's storage tracks, wyes and spur extensions
 
         // Industry spurs as milestones: every segment whose id starts with the prefix (a yard_to_map site, S-yd-<site>-*)
@@ -214,7 +221,12 @@ namespace UintahAndWestern
                 Feature("uw-tabiona-2", "Tabiona Branch: Theodore - Hanna", new[] { "uw-tabiona-2" });
                 Feature("uw-mtnhome-1", "Mountain Home Branch: Lake Fork Jct - Mountain Home", new[] { "uw-mtnhome-1" });
                 Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Moon Lake", new[] { "uw-mtnhome-2" });
-                foreach (var sd in Sidings) Feature("uw-sd-" + sd.name, sd.title, new[] { "uw-sd-" + sd.name });
+                foreach (var sd in Sidings)
+                {
+                    Feature("uw-sd-" + sd.name, sd.title, new[] { "uw-sd-" + sd.name });
+                    if (SidingIndustries.TryGetValue(sd.name, out var inds))
+                        Feature("uw-sd-" + sd.name + "-works", sd.title + " (industries)", Array.Empty<string>()).includeIndustryIds = inds;
+                }
                 foreach (var sp in IndustrySpurs)
                 {
                     Feature(sp.id, sp.title, new[] { sp.id });
@@ -298,7 +310,13 @@ namespace UintahAndWestern
 
                 // Sidings and siding extensions (lore/progression.md, "Short sidings first"), in any order the player likes.
                 foreach (var sd in Sidings)
-                    TrackMilestone(go.transform, "uw-sd-" + sd.name, sd.title, sd.description, SidingCost, "uw-sd-" + sd.name, null);
+                {
+                    var m = TrackMilestone(go.transform, "uw-sd-" + sd.name, sd.title, sd.description, SidingCost, "uw-sd-" + sd.name, null);
+                    if (!SidingIndustries.ContainsKey(sd.name)) continue;
+                    var works = FindFeature("uw-sd-" + sd.name + "-works");
+                    if (works != null) m.enableFeaturesOnComplete.Add(works);
+                    else Loader.LogError($"Milestone uw-sd-{sd.name}: its works feature not found");
+                }
 
                 // Industry spurs: MoW crews build the track; the industry and its buildings come with the works feature on completion.
                 foreach (var sp in IndustrySpurs)

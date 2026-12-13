@@ -24,8 +24,17 @@ The top of the Vernal Subdivision: Mount Royal Copper's mine and concentrator, a
 - A new game starts the mine on a **tier 1 contract** (`src/Progression.cs`, StartContracts): about 4 cars a day.
 - Ore goes to the smelter at Wellington ([`../wellington/README.md`](../wellington/README.md#the-smelter-on-the-bluff-2026-12-12)); mining supplies still come through the interchange.
 
+## Scenery (2026-12-13)
+
+`scenery.py` → Map.json objects `dy-*` (folder Fdy); models from Western Structures (`blender/dyer.py`). Not yet seen in game. The camp ("Camp Misery") is the line towns' (`lore/linetowns`, `lt-dy-*`).
+
+- **Concentrator** (`ws-dyer-mill`), at s 160 of the ore track, inside the bins' span: a gravity mill stepping up the hill from timber loading bins over the ore track (a chute per pocket, lips 4.75 m above the rail and 0.85 m off centre) through four shed-roofed tiers to the crusher head house, with an aerial-tram terminal on top (the rope to the mine goes off up the mountain) and a boiler stack. Tier floors were fitted to the ground here; each tier's front lands within 0.3 m of it. About 70 m up the hill and 38 m high.
+- **Supply house** (`ws-dyer-supply`), mid-span on the supplies track: two storeys against the cut, a dock at car-floor height, the upper floor level with the hill behind.
+- **Mine portal** (`ws-dyer-portal`), at the plan's portal spot, 8 m above the tracks north-west of the ore track's end: a stone collar facing downhill, a mine-car trestle out to an ore house.
+- No terrain edits: the walls and footings run 7 m below the floors and the slope buries them.
+
 ## Open
 
-- Scenery: concentrator, ore bins over the track, supply house, tram terminal, the camp. Placeholders: `features` in `plan.json`.
+- Check in game: the bins clear a loaded hopper on the ore track, nothing floats or pokes through the hill, the portal's headwall reads on the slope.
 - Not yet seen in game: the track, the carve, the spans, the starting contract.
 - Water for engines at the top of the climb (punchlist item 14).

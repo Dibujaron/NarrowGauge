@@ -1,681 +1,743 @@
 {
-  "objects": [
-    {
-      "identifier": "dibujaron/ws-enginehouse-2",
-      "metadata": {
-        "name": "Frame Enginehouse, 2 Stalls",
-        "description": "Board-and-batten enginehouse, 10 x 26 m, corrugated roof. Origin at rail head on the centreline at the door face; tracks at X = -2.25 and +2.25, running into the building along -Z (doors at Z = 0).",
-        "tags": [
-          "western",
-          "railway",
-          "enginehouse",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./enginehouse-2",
-        "cullingRadius": 40,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              11.0,
-              27.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                -13.0
-              ]
-            }
-          }
-        }
+ "objects": [
+  {
+   "identifier": "dibujaron/ws-enginehouse-2",
+   "metadata": {
+    "name": "Frame Enginehouse, 2 Stalls",
+    "description": "Board-and-batten enginehouse, 10 x 26 m, corrugated roof. Origin at rail head on the centreline at the door face; tracks at X = -2.25 and +2.25, running into the building along -Z (doors at Z = 0).",
+    "tags": [
+     "western",
+     "railway",
+     "enginehouse",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./enginehouse-2",
+    "cullingRadius": 40,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       11.0,
+       27.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -13.0
+       ]
       }
-    },
-    {
-      "identifier": "dibujaron/ws-depot-union",
-      "metadata": {
-        "name": "Victorian Union Depot with Clock Tower",
-        "description": "Frame union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each platform, waiting-room wing, clock tower and porch on the street end. Body 8 x 31 m; 38 m long with tower and porch. Origin at ground level on the long axis at the middle of the body; floor 0.3 m up; the tower end is toward -Z. Awnings reach 6.6 m either side of the axis: keep track centrelines at least 8.5 m from it.",
-        "tags": [
-          "western",
-          "railway",
-          "depot",
-          "station",
-          "victorian",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./depot-union",
-        "cullingRadius": 60,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              9.0,
-              40.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                -3.5
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-platform-island-20",
-      "metadata": {
-        "name": "Timber Island Platform, 20 m",
-        "description": "Plank station platform between two tracks, 15.8 x 20 m, deck 0.3 m up (the union depot's floor). For tracks 19 m apart, as at the union depot (each track 9.5 m from its axis). Segments butt end to end; origin at ground level in the middle.",
-        "tags": [
-          "western",
-          "railway",
-          "platform",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./platform-island-20",
-        "cullingRadius": 30,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              15.8,
-              20.0
-            ],
-            "order": 1,
-            "falloff": 1.0,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-platform-5-20",
-      "metadata": {
-        "name": "Timber Platform, 5 x 20 m",
-        "description": "Plank station platform, 5 x 20 m, deck 0.3 m up, timber edges on both long sides. Segments butt end to end; origin at ground level in the middle.",
-        "tags": [
-          "western",
-          "railway",
-          "platform",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./platform-5-20",
-        "cullingRadius": 30,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              5.0,
-              20.0
-            ],
-            "order": 1,
-            "falloff": 1.0,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-stack-80",
-      "metadata": {
-        "name": "Smelter Stack, 80 m",
-        "description": "Tapered round brick smelter stack on a 9 m square pedestal (10 m tall, stone courses), corbelled cap, soot-blackened top; 80 m from the ground to the lip. Origin at ground level at the stack's centre; the dust flue comes in on the -Z face (a stone-framed inlet 4.2 m wide). The pedestal runs 4 m below the origin for sloping ground.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "stack",
-          "brick"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-stack-80",
-        "cullingRadius": 120,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              10.0,
-              10.0
-            ],
-            "order": 1,
-            "falloff": 2.0,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-flue-12",
-      "metadata": {
-        "name": "Smelter Dust Flue, 12 m",
-        "description": "Brick dust flue segment: 4.2 m wide, walls 3 m, arched brick roof, buttresses every 3 m. Origin at ground level on the centreline at one end; the segment runs 12 m along -Z. Segments butt end to end and may be pitched to the slope; the walls run 2 m below the origin.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "flue",
-          "brick"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-flue-12",
-        "cullingRadius": 20
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-furnace",
-      "metadata": {
-        "name": "Smelter Blast-Furnace Building",
-        "description": "Brick blast-furnace building, 75 x 20 m, 12 m to the eaves, louvred monitor along the ridge, five furnace downtakes through the roof. Open tapping shed (7 m) along -X, a doorway for a 2 ft slag line (3.5 m out from the wall) in its +Z end screen; feed-floor doors 8 m up on the +X wall where charge-car bridges come in. Origin at floor level at the centre of the footprint; the dust flue butts either end. Walls run 6 m below the floor for sloping ground.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "brick",
-          "furnace"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-furnace",
-        "cullingRadius": 50
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-roaster",
-      "metadata": {
-        "name": "Smelter Roaster House",
-        "description": "Brick roaster house, 28 x 22 m, 13 m to the eaves, two iron stacks to 28 m. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "brick",
-          "roaster"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-roaster",
-        "cullingRadius": 30
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-converter",
-      "metadata": {
-        "name": "Smelter Converter Shed",
-        "description": "Tall corrugated-iron converter shed, 40 x 18 m, 16 m to the eaves, louvred monitor, big doors in both ends. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "iron",
-          "converter"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-converter",
-        "cullingRadius": 30
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-bins",
-      "metadata": {
-        "name": "Smelter Ore Bins",
-        "description": "Row of timber ore-bedding bins, 70 x 10 m and 9 m tall, conveyor house along the top (entered at the -Z end), gates over a charge-car deck on bents along -X, with a turntable at each of three bridges (Z = +22, 0, -22). Origin at the deck's level on the bins' centreline, mid-length; body and bents run 10 m below.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "timber",
-          "bins"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-bins",
-        "cullingRadius": 45
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-hopper",
-      "metadata": {
-        "name": "Smelter Track-Hopper House",
-        "description": "Board-and-batten house over the end of an ore track, 20 x 9 m: the track runs in through the open -Z end to its bumper inside; hoppers are shoved in, dump into the pits and are pulled back out. Origin at the rail head on the track's centreline, mid-length.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "timber",
-          "ore"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-hopper",
-        "cullingRadius": 18
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-bridge-20",
-      "metadata": {
-        "name": "Smelter Charge-Car Bridge, 20.5 m",
-        "description": "Level timber bridge for charge cars, 4 m deck with a 2 ft track and rails, on braced bents whose legs run 12 m below the deck. Origin at deck level on the centreline at one end; runs 20.5 m along -Z.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "timber",
-          "bridge"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-bridge-20",
-        "cullingRadius": 26
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-gallery",
-      "metadata": {
-        "name": "Smelter Conveyor Gallery, Mount Royal",
-        "description": "Covered conveyor gallery of corrugated iron on timber bents, made for the Mount Royal smelter: it rises out of the ground (closed low end) to the ore bins' conveyor house, its top end cut on a slant to meet that wall. Origin at deck level on the centreline at the low end; runs along -Z. Legs run 12 m below the low end.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "timber",
-          "conveyor"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-gallery",
-        "cullingRadius": 85
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-depot-hq",
-      "metadata": {
-        "name": "Headquarters Depot, Two Storeys",
-        "description": "Frame Victorian depot for a division headquarters: baggage and express wing, two-storey office block (station below, general offices upstairs) with a two-storey dispatcher's bay under a cross gable on the track side, entrance porch on the street side, waiting-room wing, louvred cupola on the ridge. Body 9 x 32 m. Origin at ground level on the long axis at the middle; floor 0.3 m up. Track side is -X: the awning reaches x = -7.1; the street porch reaches x = +7.65. Body along Z (baggage end toward +Z).",
-        "tags": [
-          "western",
-          "railway",
-          "depot",
-          "station",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./depot-hq",
-        "cullingRadius": 60,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              10.0,
-              33.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                0.0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-roundhouse-3",
-      "metadata": {
-        "name": "Frame Roundhouse, 3 Stalls",
-        "description": "Board-and-batten roundhouse, three radial stalls 20 degrees apart, corrugated shed roof falling from the doors to the back wall, smoke jacks. Origin at the turntable's centre at rail head; the middle stall runs along -Z, the others 20 degrees either side. Front (door) wall 18.5 m from the centre, back wall 41.5 m. Doors open toward the turntable. Walls reach 0.8 m below rail head.",
-        "tags": [
-          "western",
-          "railway",
-          "roundhouse",
-          "enginehouse",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./roundhouse-3",
-        "cullingRadius": 100
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-flourmill",
-      "metadata": {
-        "name": "Country Flour Mill and Elevator",
-        "description": "Frame roller flour mill (four storeys, roof monitor), wooden country elevator with its spout over the track and a driveway shed on the wagon side, board-and-batten warehouse with a car-floor dock and dock roof, brick boiler house and stack. Origin on the spur's centreline at rail head; the track runs along Z, the buildings stand on +X (walls from x = 4.5; dock edge at x = 1.65, 0.9 m above the rail). Elevator and spout toward -Z (spout at z = -17), warehouse and dock toward +Z (z 7 to 22). Foundations reach 1.6 m below the rail.",
-        "tags": [
-          "western",
-          "industry",
-          "mill",
-          "elevator",
-          "grain",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./flourmill",
-        "cullingRadius": 110
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-backshop-1",
-      "metadata": {
-        "name": "Frame Back Shop, 1 Track",
-        "description": "Board-and-batten locomotive back shop, 11 x 32 m, 8 m eaves, one stub track off-centre (the machine bay on the other side), corrugated roof, smoke jacks. Origin at rail head on the building's centreline at the door face; the track is at x = +2.0 and runs into the building along -Z.",
-        "tags": [
-          "western",
-          "railway",
-          "shop",
-          "enginehouse",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./backshop-1",
-        "cullingRadius": 50,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              12.0,
-              33.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                -16.0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-carshop-2",
-      "metadata": {
-        "name": "Frame Car Shop, 2 Tracks",
-        "description": "Board-and-batten car repair shop, 11 x 40 m, two stub tracks 5 m apart (x = -2.5 and +2.5), corrugated roof, no smoke jacks. Origin at rail head on the centreline at the door face; the tracks run into the building along -Z.",
-        "tags": [
-          "western",
-          "railway",
-          "shop",
-          "car shop",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./carshop-2",
-        "cullingRadius": 60,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              12.0,
-              41.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                -20.0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-yard-copperhouse",
-      "metadata": {
-        "name": "Smelter Copper House and Dock",
-        "description": "Corrugated-iron copper house, 24 x 7.5 m, on a timber loading dock at car-floor height along a standard-gauge track on its -X side; copper pigs stacked at the dock's ends. Origin at the dock floor, mid-length on the house's centreline; walls and posts run 6 m below.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "iron",
-          "dock",
-          "copper"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-yard-copperhouse",
-        "cullingRadius": 25
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-bank",
-      "metadata": {
-        "name": "Smelter Slag Bank (Mount Royal)",
-        "description": "The skin of the Mount Royal smelter's slag bank at Wellington on the U&W map: dull dark slag on the faces, a cindery crust on the flat top, 0.25 m over the bank the map builds into its terrain, tucked under the ground at the edge. Made for that one site, in world metres about (-58200, -71960, 1658): place it there at yaw 180.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "slag",
-          "dump"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-bank",
-        "cullingRadius": 160
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-office",
-      "metadata": {
-        "name": "Smelter Office",
-        "description": "Two-storey frame office, 7.5 x 12 m, clapboard under a shingled gable roof, a porch with steps along its front (-X), a brick chimney. Origin at ground level in the middle of the body; floor 0.6 m up; stone footing 1.5 m below.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "office",
-          "wood"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-office",
-        "cullingRadius": 30
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-blower",
-      "metadata": {
-        "name": "Smelter Blower and Power House",
-        "description": "Brick engine house for the furnaces' blowing engines and the dynamo, 10 x 20 m, iron gable roof with a louvred ventilator, tall windows down its front (-X); a boiler-room lean-to along its back (+X) with a 30 m iron stack at its +Z end; wide door in the -Z end. Origin at ground level in the middle of the engine room; footing 1.5 m below.",
-        "tags": [
-          "western",
-          "industry",
-          "smelter",
-          "brick",
-          "engine house"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-blower",
-        "cullingRadius": 45
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-smelter-dinkyshed",
-      "metadata": {
-        "name": "Two-Foot Engine Shed, 1 Stall",
-        "description": "Board-and-batten one-stall shed for a 2 ft gauge dinky, 3.8 x 12 m, corrugated roof, one small smoke jack. Origin at rail head on the centreline at the door face; the track runs into the building along -Z (door at Z = 0).",
-        "tags": [
-          "western",
-          "railway",
-          "enginehouse",
-          "wood",
-          "2ft"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./smelter-dinkyshed",
-        "cullingRadius": 25,
-        "components": {
-          "foundation": {
-            "kind": "RectangleMapMask",
-            "name": "Foundation",
-            "size": [
-              4.8,
-              13.0
-            ],
-            "order": 1,
-            "falloff": 1.5,
-            "enableObjectMask": true,
-            "enableSetHeight": true,
-            "enableCutTrees": true,
-            "transform": {
-              "position": [
-                0,
-                -0.05,
-                -6.0
-              ]
-            }
-          }
-        }
-      }
-    },
-    {
-      "identifier": "dibujaron/ws-road-bridge-14",
-      "metadata": {
-        "name": "Timber Road Bridge, 14 m",
-        "description": "County wagon-road bridge over a creek: 6 m plank deck on seven stringers with running planks, wheel guards and a post-and-rail, on pile bents at both banks and mid-span, plank bulkheads and wings behind the end bents. Origin at the deck's top surface on the centreline, mid-span; runs 14 m along Z. Piles run 6 m below the deck.",
-        "tags": [
-          "western",
-          "road",
-          "timber",
-          "bridge"
-        ],
-        "credits": "dibujaron; textures Poly Haven (CC0)"
-      },
-      "definition": {
-        "kind": "Prop",
-        "modelIdentifier": "./road-bridge-14",
-        "cullingRadius": 20
-      }
+     }
     }
-  ]
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-depot-union",
+   "metadata": {
+    "name": "Victorian Union Depot with Clock Tower",
+    "description": "Frame union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each platform, waiting-room wing, clock tower and porch on the street end. Body 8 x 31 m; 38 m long with tower and porch. Origin at ground level on the long axis at the middle of the body; floor 0.3 m up; the tower end is toward -Z. Awnings reach 6.6 m either side of the axis: keep track centrelines at least 8.5 m from it.",
+    "tags": [
+     "western",
+     "railway",
+     "depot",
+     "station",
+     "victorian",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./depot-union",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       9.0,
+       40.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -3.5
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-platform-island-20",
+   "metadata": {
+    "name": "Timber Island Platform, 20 m",
+    "description": "Plank station platform between two tracks, 15.8 x 20 m, deck 0.3 m up (the union depot's floor). For tracks 19 m apart, as at the union depot (each track 9.5 m from its axis). Segments butt end to end; origin at ground level in the middle.",
+    "tags": [
+     "western",
+     "railway",
+     "platform",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./platform-island-20",
+    "cullingRadius": 30,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       15.8,
+       20.0
+      ],
+      "order": 1,
+      "falloff": 1.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-platform-5-20",
+   "metadata": {
+    "name": "Timber Platform, 5 x 20 m",
+    "description": "Plank station platform, 5 x 20 m, deck 0.3 m up, timber edges on both long sides. Segments butt end to end; origin at ground level in the middle.",
+    "tags": [
+     "western",
+     "railway",
+     "platform",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./platform-5-20",
+    "cullingRadius": 30,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       5.0,
+       20.0
+      ],
+      "order": 1,
+      "falloff": 1.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-stack-80",
+   "metadata": {
+    "name": "Smelter Stack, 80 m",
+    "description": "Tapered round brick smelter stack on a 9 m square pedestal (10 m tall, stone courses), corbelled cap, soot-blackened top; 80 m from the ground to the lip. Origin at ground level at the stack's centre; the dust flue comes in on the -Z face (a stone-framed inlet 4.2 m wide). The pedestal runs 4 m below the origin for sloping ground.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "stack",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-stack-80",
+    "cullingRadius": 120,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       10.0,
+       10.0
+      ],
+      "order": 1,
+      "falloff": 2.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-flue-12",
+   "metadata": {
+    "name": "Smelter Dust Flue, 12 m",
+    "description": "Brick dust flue segment: 4.2 m wide, walls 3 m, arched brick roof, buttresses every 3 m. Origin at ground level on the centreline at one end; the segment runs 12 m along -Z. Segments butt end to end and may be pitched to the slope; the walls run 2 m below the origin.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "flue",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-flue-12",
+    "cullingRadius": 20
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-furnace",
+   "metadata": {
+    "name": "Smelter Blast-Furnace Building",
+    "description": "Brick blast-furnace building, 75 x 20 m, 12 m to the eaves, louvred monitor along the ridge, five furnace downtakes through the roof. Open tapping shed (7 m) along -X, a doorway for a 2 ft slag line (3.5 m out from the wall) in its +Z end screen; feed-floor doors 8 m up on the +X wall where charge-car bridges come in. Origin at floor level at the centre of the footprint; the dust flue butts either end. Walls run 6 m below the floor for sloping ground.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "brick",
+     "furnace"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-furnace",
+    "cullingRadius": 50
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-roaster",
+   "metadata": {
+    "name": "Smelter Roaster House",
+    "description": "Brick roaster house, 28 x 22 m, 13 m to the eaves, two iron stacks to 28 m. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "brick",
+     "roaster"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-roaster",
+    "cullingRadius": 30
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-converter",
+   "metadata": {
+    "name": "Smelter Converter Shed",
+    "description": "Tall corrugated-iron converter shed, 40 x 18 m, 16 m to the eaves, louvred monitor, big doors in both ends. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "iron",
+     "converter"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-converter",
+    "cullingRadius": 30
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-bins",
+   "metadata": {
+    "name": "Smelter Ore Bins",
+    "description": "Row of timber ore-bedding bins, 70 x 10 m and 9 m tall, conveyor house along the top (entered at the -Z end), gates over a charge-car deck on bents along -X, with a turntable at each of three bridges (Z = +22, 0, -22). Origin at the deck's level on the bins' centreline, mid-length; body and bents run 10 m below.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "timber",
+     "bins"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-bins",
+    "cullingRadius": 45
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-hopper",
+   "metadata": {
+    "name": "Smelter Track-Hopper House",
+    "description": "Board-and-batten house over the end of an ore track, 20 x 9 m: the track runs in through the open -Z end to its bumper inside; hoppers are shoved in, dump into the pits and are pulled back out. Origin at the rail head on the track's centreline, mid-length.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "timber",
+     "ore"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-hopper",
+    "cullingRadius": 18
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-bridge-20",
+   "metadata": {
+    "name": "Smelter Charge-Car Bridge, 20.5 m",
+    "description": "Level timber bridge for charge cars, 4 m deck with a 2 ft track and rails, on braced bents whose legs run 12 m below the deck. Origin at deck level on the centreline at one end; runs 20.5 m along -Z.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-bridge-20",
+    "cullingRadius": 26
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-gallery",
+   "metadata": {
+    "name": "Smelter Conveyor Gallery, Mount Royal",
+    "description": "Covered conveyor gallery of corrugated iron on timber bents, made for the Mount Royal smelter: it rises out of the ground (closed low end) to the ore bins' conveyor house, its top end cut on a slant to meet that wall. Origin at deck level on the centreline at the low end; runs along -Z. Legs run 12 m below the low end.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "timber",
+     "conveyor"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-gallery",
+    "cullingRadius": 85
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-depot-hq",
+   "metadata": {
+    "name": "Headquarters Depot, Two Storeys",
+    "description": "Frame Victorian depot for a division headquarters: baggage and express wing, two-storey office block (station below, general offices upstairs) with a two-storey dispatcher's bay under a cross gable on the track side, entrance porch on the street side, waiting-room wing, louvred cupola on the ridge. Body 9 x 32 m. Origin at ground level on the long axis at the middle; floor 0.3 m up. Track side is -X: the awning reaches x = -7.1; the street porch reaches x = +7.65. Body along Z (baggage end toward +Z).",
+    "tags": [
+     "western",
+     "railway",
+     "depot",
+     "station",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./depot-hq",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       10.0,
+       33.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-roundhouse-3",
+   "metadata": {
+    "name": "Frame Roundhouse, 3 Stalls",
+    "description": "Board-and-batten roundhouse, three radial stalls 20 degrees apart, corrugated shed roof falling from the doors to the back wall, smoke jacks. Origin at the turntable's centre at rail head; the middle stall runs along -Z, the others 20 degrees either side. Front (door) wall 18.5 m from the centre, back wall 41.5 m. Doors open toward the turntable. Walls reach 0.8 m below rail head.",
+    "tags": [
+     "western",
+     "railway",
+     "roundhouse",
+     "enginehouse",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./roundhouse-3",
+    "cullingRadius": 100
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-flourmill",
+   "metadata": {
+    "name": "Country Flour Mill and Elevator",
+    "description": "Frame roller flour mill (four storeys, roof monitor), wooden country elevator with its spout over the track and a driveway shed on the wagon side, board-and-batten warehouse with a car-floor dock and dock roof, brick boiler house and stack. Origin on the spur's centreline at rail head; the track runs along Z, the buildings stand on +X (walls from x = 4.5; dock edge at x = 1.65, 0.9 m above the rail). Elevator and spout toward -Z (spout at z = -17), warehouse and dock toward +Z (z 7 to 22). Foundations reach 1.6 m below the rail.",
+    "tags": [
+     "western",
+     "industry",
+     "mill",
+     "elevator",
+     "grain",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./flourmill",
+    "cullingRadius": 110
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-backshop-1",
+   "metadata": {
+    "name": "Frame Back Shop, 1 Track",
+    "description": "Board-and-batten locomotive back shop, 11 x 32 m, 8 m eaves, one stub track off-centre (the machine bay on the other side), corrugated roof, smoke jacks. Origin at rail head on the building's centreline at the door face; the track is at x = +2.0 and runs into the building along -Z.",
+    "tags": [
+     "western",
+     "railway",
+     "shop",
+     "enginehouse",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./backshop-1",
+    "cullingRadius": 50,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       12.0,
+       33.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -16.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-carshop-2",
+   "metadata": {
+    "name": "Frame Car Shop, 2 Tracks",
+    "description": "Board-and-batten car repair shop, 11 x 40 m, two stub tracks 5 m apart (x = -2.5 and +2.5), corrugated roof, no smoke jacks. Origin at rail head on the centreline at the door face; the tracks run into the building along -Z.",
+    "tags": [
+     "western",
+     "railway",
+     "shop",
+     "car shop",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./carshop-2",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       12.0,
+       41.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -20.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-yard-copperhouse",
+   "metadata": {
+    "name": "Smelter Copper House and Dock",
+    "description": "Corrugated-iron copper house, 24 x 7.5 m, on a timber loading dock at car-floor height along a standard-gauge track on its -X side; copper pigs stacked at the dock's ends. Origin at the dock floor, mid-length on the house's centreline; walls and posts run 6 m below.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "iron",
+     "dock",
+     "copper"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-yard-copperhouse",
+    "cullingRadius": 25
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-bank",
+   "metadata": {
+    "name": "Smelter Slag Bank (Mount Royal)",
+    "description": "The skin of the Mount Royal smelter's slag bank at Wellington on the U&W map: dull dark slag on the faces, a cindery crust on the flat top, 0.25 m over the bank the map builds into its terrain, tucked under the ground at the edge. Made for that one site, in world metres about (-58200, -71960, 1658): place it there at yaw 180.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "slag",
+     "dump"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-bank",
+    "cullingRadius": 160
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-office",
+   "metadata": {
+    "name": "Smelter Office",
+    "description": "Two-storey frame office, 7.5 x 12 m, clapboard under a shingled gable roof, a porch with steps along its front (-X), a brick chimney. Origin at ground level in the middle of the body; floor 0.6 m up; stone footing 1.5 m below.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "office",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-office",
+    "cullingRadius": 30
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-blower",
+   "metadata": {
+    "name": "Smelter Blower and Power House",
+    "description": "Brick engine house for the furnaces' blowing engines and the dynamo, 10 x 20 m, iron gable roof with a louvred ventilator, tall windows down its front (-X); a boiler-room lean-to along its back (+X) with a 30 m iron stack at its +Z end; wide door in the -Z end. Origin at ground level in the middle of the engine room; footing 1.5 m below.",
+    "tags": [
+     "western",
+     "industry",
+     "smelter",
+     "brick",
+     "engine house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-blower",
+    "cullingRadius": 45
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-smelter-dinkyshed",
+   "metadata": {
+    "name": "Two-Foot Engine Shed, 1 Stall",
+    "description": "Board-and-batten one-stall shed for a 2 ft gauge dinky, 3.8 x 12 m, corrugated roof, one small smoke jack. Origin at rail head on the centreline at the door face; the track runs into the building along -Z (door at Z = 0).",
+    "tags": [
+     "western",
+     "railway",
+     "enginehouse",
+     "wood",
+     "2ft"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./smelter-dinkyshed",
+    "cullingRadius": 25,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       4.8,
+       13.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -6.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-road-bridge-14",
+   "metadata": {
+    "name": "Timber Road Bridge, 14 m",
+    "description": "County wagon-road bridge over a creek: 6 m plank deck on seven stringers with running planks, wheel guards and a post-and-rail, on pile bents at both banks and mid-span, plank bulkheads and wings behind the end bents. Origin at the deck's top surface on the centreline, mid-span; runs 14 m along Z. Piles run 6 m below the deck.",
+    "tags": [
+     "western",
+     "road",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./road-bridge-14",
+    "cullingRadius": 20
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-dyer-mill",
+   "metadata": {
+    "name": "Hillside Gravity Concentrator",
+    "description": "Copper concentrator stepping down a hillside: loading bins over a track with a chute per pocket, four shed-roofed mill tiers, a crusher head house, an aerial-tram terminal and a boiler stack. Origin at the track's rail head on its centreline, mid-length (30 m along the track, Z); the mill climbs toward -X, about 70 m and 30 m up. Walls run 7 m below each floor, to be buried by the slope.",
+    "tags": [
+     "western",
+     "industry",
+     "mine",
+     "mill",
+     "concentrator",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./dyer-mill",
+    "cullingRadius": 90
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-dyer-supply",
+   "metadata": {
+    "name": "Hillside Supply House",
+    "description": "Two-storey frame supply house against a cut, 7 x 18 m: a dock at car-floor height on the track side (+X) with two doors and a canopy, the upper floor's door on the hill side. Origin at rail head on its track's centreline, mid-length; the house stands 2.4-9.4 m off toward -X; footing 7 m deep.",
+    "tags": [
+     "western",
+     "industry",
+     "mine",
+     "warehouse",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./dyer-supply",
+    "cullingRadius": 35
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-dyer-portal",
+   "metadata": {
+    "name": "Mine Portal and Ore House",
+    "description": "Timbered adit portal in a stone collar, a mine-car track on a short trestle out to a small frame ore house. Origin at the portal floor on its centreline; the adit runs into the hill toward +Z, the ore house stands 8-16 m out toward -Z.",
+    "tags": [
+     "western",
+     "industry",
+     "mine",
+     "portal",
+     "wood",
+     "stone"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./dyer-portal",
+    "cullingRadius": 35
+   }
+  }
+ ]
 }
