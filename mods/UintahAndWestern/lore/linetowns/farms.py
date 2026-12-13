@@ -40,6 +40,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true');
 a = ap.parse_args()
 M = load_map()
 GRASS, CROPS, DIRT, BUILT, TREES = 30, 70, 22, 80, 50
+ALFALFA, GRAIN = 71, 72                              # Crops variants: own ground layers in desert.json cropGround
 QQ = 402.336                                                    # a quarter-quarter section (1/4 mile), m
 CELL = 10.0
 
@@ -48,7 +49,7 @@ DISTRICTS = {
     'ro': ('Roosevelt farms', (2500, 8000, 10500, 14000), [(5700, 11380, 6480, 11980)], (6200.0, 11650.0)),
     'fd': ('Uinta bottoms', (13500, 7500, 22000, 12500), [(17000, 9850, 17720, 10520)], (17580.0, 10440.0)),
     'my': ('Myton bench', (-4500, -4500, 4500, 4500), [(-900, -700, 700, 700), (-480, -1000, -40, -690)], (-125.0, 18.5)),   # town; engine terminal and south ladder (Myton session, 2026-12-13)
-    'av': ('Ashley Valley', (37500, 21000, 48500, 34500), [(44300, 28300, 46000, 29760)], (45265.0, 29022.0)),   # Vernal (lore/vernal/town)
+    'av': ('Ashley Valley', (37500, 21000, 48500, 34500), [(44700, 28780, 45480, 29580)], (44981.5, 29095.0)),   # Vernal (lore/vernal/town, re-laid on the reroute)
 }
 
 T = Scene('lt-farm-probe', (0, 0, 1, 1), M=M).ground.T     # the live tiles (rrterrain.Terrain)
@@ -141,7 +142,7 @@ def run(code):
             m = (X >= X0) & (X < X0 + QQ) & (Z >= Z0) & (Z < Z0 + QQ)
             if m.sum() == 0: continue
             if land[m].mean() >= 0.45: blocks.append((X0, Z0))
-    CROP = [(GRASS, 'Alfalfa', 0.38), (CROPS, 'Small grain', 0.32), (GRASS, 'Pasture', 0.12), (DIRT, 'Plowed', 0.18)]
+    CROP = [(ALFALFA, 'Alfalfa', 0.38), (GRAIN, 'Small grain', 0.32), (GRASS, 'Pasture', 0.12), (DIRT, 'Plowed', 0.18)]
     def pick():
         r = rng.random(); acc = 0
         for b_, nm, p in CROP:
@@ -269,6 +270,11 @@ if a.write:
     mp = os.path.join(ROOT, 'Data', 'Map.json'); Mw = json.load(open(mp, encoding='utf-8'))
     O = Mw['objects']; Fo = Mw.setdefault('folders', {}); n = 0
     for code, (S, _) in SCENES.items():
+        def _on(t):
+            try: S.ground.h(*((t['a'] + t['b']) / 2)); return True
+            except FileNotFoundError: return False
+        n0 = len(S.trees_); S.trees_ = [t for t in S.trees_ if _on(t)]      # a long windbreak whose middle falls off the tiles
+        if len(S.trees_) < n0: print(f'   {n0 - len(S.trees_)} masks dropped: their middle is off the terrain tiles')
         objs, folders = S.objects(); pre = S.prefix + '-'
         O = dict([(k, v) for k, v in O.items() if not k.startswith(pre)] + list(objs.items())); n += len(objs)
         for k in [k for k in Fo if k == f'F{S.prefix}' or k.startswith(f'F{S.prefix}-')]: del Fo[k]

@@ -11,7 +11,7 @@
               "span": {"plan": "lore/myton/plan.json", "track": "Station track (passenger train)", "from": 65, "to": 150}},
     "roosevelt": {"code": "RO", "name": "Roosevelt", "area": "uw-tp-roosevelt", "population": 25, "span": {"line": "vs", "half": 70}},
     "fort-duchesne": {"code": "FD", "name": "Fort Duchesne", "area": "uw-tp-fort-duchesne", "population": 20, "span": {"line": "vs", "half": 70}},
-    "vernal": {"code": "VE", "name": "Vernal", "area": "uw-tp-vernal", "population": 50, "span": {"line": "vs", "km": 70.6, "half": 70}},
+    "vernal": {"code": "VE", "name": "Vernal", "area": "uw-tp-vernal", "population": 50, "span": {"line": "vs", "half": 35}},
     "dyer": {"code": "DY", "name": "Dyer", "area": "uw-tp-dyer", "population": 15, "span": {"plan": "lore/dyer/plan.json", "track": "Dyer main (tail)", "from": 15, "to": 95}}
   },
   "lines": {

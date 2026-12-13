@@ -36,6 +36,9 @@ namespace UintahAndWestern
             public Dictionary<int, Color> Tints = new Dictionary<int, Color>();
             public List<DetailRule> Trees;          // null = no trees on our map; rules as for ground cover ("scale" = height, "width" = width)
             public List<DetailRule> Details;        // null = keep all ground cover unchanged
+            public List<DetailRule> Computed;       // computed layers by name: "band" only (e.g. crop_field)
+            public List<(int code, int slice, int donor)> Crops = new List<(int, int, int)>();   // crop ground layers
+            public Dictionary<int, Color> TintMul = new Dictionary<int, Color>();               // multiplies the stock tint
             public bool StockVegetation;            // "vegetation": "stock" turns off all vegetation changes
         }
 
@@ -83,6 +86,12 @@ namespace UintahAndWestern
                 foreach (var p in tints.Properties()) c.Tints[int.Parse(p.Name)] = ToColor(p.Value);
             c.Trees = o["trees"] is JArray ts ? ParseRules(ts) : null;
             if (o["details"] is JArray ds) c.Details = ParseRules(ds);
+            if (o["computed"] is JArray cs) c.Computed = ParseRules(cs);
+            if (o["cropGround"] is JArray cg)
+                foreach (var k in cg.OfType<JObject>())
+                    c.Crops.Add(((int?)k["code"] ?? 70, (int?)k["slice"] ?? -1, (int?)k["donor"] ?? -1));
+            if (o["tintMul"] is JObject tm)
+                foreach (var p in tm.Properties()) c.TintMul[int.Parse(p.Name)] = ToColor(p.Value);
             c.StockVegetation = string.Equals((string)o["vegetation"], "stock", StringComparison.OrdinalIgnoreCase);
             return c;
         }
@@ -115,7 +124,8 @@ namespace UintahAndWestern
             if (source == null || source.shader == null || source.shader.name != "Railroader Terrain") return source;
             Config cfg = Settings;
             string slices = string.Join(",", cfg.SliceMap);
-            string tints = string.Join(";", cfg.Tints.OrderBy(k => k.Key).Select(k => $"{k.Key}={k.Value}"));
+            string tints = string.Join(";", cfg.Tints.OrderBy(k => k.Key).Select(k => $"{k.Key}={k.Value}"))
+                + "|" + string.Join(";", cfg.TintMul.OrderBy(k => k.Key).Select(k => $"{k.Key}*{k.Value}"));
             if (source == _source && slices == _builtSlices && tints == _builtTints) return _failed ? source : _desert;
             try
             {
@@ -156,6 +166,8 @@ namespace UintahAndWestern
             return dst;
         }
 
+        private static bool _stockTintsLogged;
+
         private static Texture2D BuildProps(Texture2D src, Color[] px, Config cfg)
         {
             int w = src.width, h = src.height;
@@ -163,6 +175,17 @@ namespace UintahAndWestern
             for (int y = 0; y < h; y++)
                 for (int s = 0; s < cfg.SliceMap.Length && s < w; s++)
                     outPx[y * w + s] = px[y * w + cfg.SliceMap[s]];
+            if (!_stockTintsLogged)
+            {
+                _stockTintsLogged = true;
+                Loader.Log("Stock ground tints (row 1): " + string.Join("; ", Enumerable.Range(0, Math.Min(8, w)).Select(i => $"{i}={px[w + i]}")));
+            }
+            foreach (var kv in cfg.TintMul)
+                if (kv.Key >= 0 && kv.Key < w)
+                {
+                    Color c = outPx[w + kv.Key];      // the remapped stock tint, scaled
+                    outPx[w + kv.Key] = new Color(c.r * kv.Value.r, c.g * kv.Value.g, c.b * kv.Value.b, c.a);
+                }
             foreach (var kv in cfg.Tints)
                 if (kv.Key >= 0 && kv.Key < w)
                 {
@@ -237,9 +260,11 @@ namespace UintahAndWestern
     [HarmonyPatch(typeof(MapManager), "PrepareTerrain")]
     internal static class DesertTerrainPatch
     {
-        private static void Prefix(ref Material material)
+        private static void Prefix(MapManager __instance, ref Material material)
         {
             if (Desert.Active) material = Desert.For(material);
+            DesertVegetationPatch.RebandComputed(__instance.profile);
+            CropGround.Apply(__instance);
         }
     }
 
@@ -271,6 +296,33 @@ namespace UintahAndWestern
         // original is restored on other maps. Graphs compile per tile after this hook
         // (TerrainBuilder.AddTrees), so the change takes effect on the next tile build.
         private static readonly Dictionary<SubgraphNode, float> _bandOriginals = new Dictionary<SubgraphNode, float>();
+
+        /// <summary>
+        /// Computed layers (crop_field, shrub_zone...) are evaluated per tile before the vegetation
+        /// hook runs, so this is applied at terrain setup as well. crop_field carries an Altitude
+        /// Band of 3 (lowland) and is zero at our altitude, which kept every crop plant off the fields.
+        /// </summary>
+        internal static void RebandComputed(MapProfile profile)
+        {
+            try
+            {
+                if (profile == null) return;
+                var cfg = Desert.Settings;
+                bool active = Desert.Active && !cfg.StockVegetation;
+                int n = 0;
+                foreach (var c in profile.computedLayers)
+                {
+                    var rule = active && cfg.Computed != null
+                        ? cfg.Computed.FirstOrDefault(r => r.Match != null && string.Equals(r.Match, c.name, StringComparison.OrdinalIgnoreCase))
+                        : null;
+                    n += Reband(c.graph, rule?.Band);
+                }
+                if (n > 0 && !_computedLogged) { _computedLogged = true; Loader.Log($"Altitude band overridden on {n} computed layer graph(s)"); }
+            }
+            catch (Exception ex) { Loader.LogError("Computed layer band failed. " + ex.Message); }
+        }
+
+        private static bool _computedLogged;
 
         private static int Reband(DensityGraph g, int? band)
         {
@@ -322,6 +374,7 @@ namespace UintahAndWestern
                     __instance.details[i].biomeMask = keep ? _detailMasks[i] : 0u;
                     if (keep) keptDetails++;
                 }
+                RebandComputed(__instance);
                 int rebanded = 0;
                 for (int i = 0; i < __instance.trees.Count; i++)
                     rebanded += Reband(__instance.trees[i].densityGraph, active && cfg.Trees != null ? Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees)?.Band : null);
@@ -336,6 +389,9 @@ namespace UintahAndWestern
                         Loader.Log($"  tree {(t.prefab ? t.prefab.name : "null")}: {Inputs(t.densityGraph)}");
                     foreach (var d in __instance.details)
                         Loader.Log($"  detail {(d.prefab ? d.prefab.name : "null")} density={d.density} maxPerCell={d.maxPerCell}: {Inputs(d.densityGraph)}");
+                    foreach (var c in __instance.computedLayers)
+                        Loader.Log($"  computed {c.name} ({c.resolution}): {Inputs(c.graph)}");
+                    Loader.Log($"  splat: {Inputs(__instance.splatGraph)}");
                 }
             }
             catch (Exception ex)
@@ -373,6 +429,122 @@ namespace UintahAndWestern
             catch (Exception ex)
             {
                 Loader.LogError("Vegetation size/tint failed. " + ex.Message);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Crops land cover gets a ground layer of its own. The game's splat graph (8 layer weights,
+    /// one program per layer) never samples Crops, so fields paint like any grass and our sage
+    /// tint makes them read as sagebrush from a distance. On our map the graph is rewired:
+    /// layer `slice` = Crops weight; the layer's own painting moves to `donor` (Max), and every
+    /// other layer is scaled by (1 - Crops). desert.json then gives `slice` a green texture and
+    /// tint. Restored on other maps. Layers 4 and 5 show the same dirt on our map, so 5 is free.
+    /// </summary>
+    internal static class CropGround
+    {
+        private static DensityGraph _graph;
+        private static List<DensityNode> _origNodes;
+        private static List<DensityEdge> _origEdges;
+        private static string _applied = "";
+        private static bool _described;
+
+        internal static void Apply(MapManager mm)
+        {
+            try
+            {
+                var g = mm?.profile?.splatGraph;
+                if (g == null) return;
+                var cfg = Desert.Settings;
+                var crops = cfg.Crops.Where(k => k.slice >= 0 && k.slice < 8).ToList();
+                bool on = Desert.Active && !cfg.StockVegetation && crops.Count > 0;
+                string want = on ? string.Join(";", crops.Select(k => $"{k.code}:{k.slice}<{k.donor}")) : "";
+                if (g == _graph && want == _applied) return;
+
+                if (_graph != null) { _graph.nodes = new List<DensityNode>(_origNodes); _graph.edges = new List<DensityEdge>(_origEdges); }
+                if (g != _graph) { _origNodes = new List<DensityNode>(g.nodes); _origEdges = new List<DensityEdge>(g.edges); _graph = g; }
+                if (!_described && Desert.Active) { _described = true; Describe(g); }
+
+                if (on) Rewire(g, crops);
+                _applied = want;
+                var tb = Traverse.Create(mm).Property("TerrainBuilder").GetValue();
+                tb?.GetType().GetMethod("ClearGraphCaches")?.Invoke(tb, null);
+                Loader.Log(on ? "Crop ground: " + string.Join("; ", crops.Select(k => $"layer {k.slice} = biome {k.code}, its own painting moved to layer {k.donor}"))
+                              : "Crop ground: stock splat graph");
+            }
+            catch (Exception ex) { Loader.LogError("Crop ground failed; stock ground. " + ex); }
+        }
+
+        private static void Rewire(DensityGraph g, List<(int code, int slice, int donor)> crops)
+        {
+            var output = g.FindSplatOutputNode();
+            if (output == null) throw new InvalidOperationException("no splat output");
+            var src = new (string node, int port, float def)[8];
+            for (int i = 0; i < 8; i++)
+            {
+                var e = g.FindEdgeToInput(output.id, i);
+                src[i] = e != null ? (e.outputNodeId, e.outputPortIndex, 0f) : (null, 0, output.GetInputDefault(i));
+            }
+            void Feed((string node, int port, float def) s, DensityNode n, int port)
+            {
+                if (s.node != null) g.Connect(s.node, s.port, n.id, port); else n.SetInputDefault(port, s.def);
+            }
+            // any crop: the max of the crop weights; every other layer gives way under it
+            DensityNode any = null;
+            var slices = new HashSet<int>();
+            foreach (var k in crops)
+            {
+                var w = g.AddNode<SampleBiomeWeightNode>(); w.code = k.code;
+                g.Connect(w.id, 0, output.id, k.slice);
+                slices.Add(k.slice);
+                if (any == null) any = w;
+                else { var m = g.AddNode<MaxNode>(); g.Connect(any.id, 0, m.id, 0); g.Connect(w.id, 0, m.id, 1); any = m; }
+            }
+            var inv = g.AddNode<InvertNode>(); g.Connect(any.id, 0, inv.id, 0);
+            for (int i = 0; i < 8; i++)
+            {
+                if (slices.Contains(i)) continue;
+                var given = crops.Where(k => k.donor == i).Select(k => src[k.slice]).ToList();
+                DensityNode value = null;
+                foreach (var gs in given)
+                {
+                    var max = g.AddNode<MaxNode>();
+                    if (value == null) Feed(src[i], max, 0); else g.Connect(value.id, 0, max.id, 0);
+                    Feed(gs, max, 1);
+                    value = max;
+                }
+                if (value == null && src[i].node == null && src[i].def == 0f) continue;
+                var mul = g.AddNode<MultiplyNode>();
+                if (value != null) g.Connect(value.id, 0, mul.id, 0); else Feed(src[i], mul, 0);
+                g.Connect(inv.id, 0, mul.id, 1);
+                g.Connect(mul.id, 0, output.id, i);
+            }
+        }
+
+        /// <summary>Logs each splat layer's expression once (diagnostic).</summary>
+        private static void Describe(DensityGraph g)
+        {
+            var output = g.FindSplatOutputNode();
+            if (output == null) return;
+            string Expr(string id, int depth)
+            {
+                var n = g.FindNode(id);
+                if (n == null) return "?";
+                string title = n is SubgraphNode sg && sg.arguments.Count > 0
+                    ? $"{n.Title}({string.Join(" ", sg.arguments.Select(a => $"{a.name}={a.value}"))})" : n.Title;
+                if (n.InputCount == 0 || depth > 12) return title;
+                var parts = new List<string>();
+                for (int i = 0; i < n.InputCount; i++)
+                {
+                    var e = g.FindEdgeToInput(n.id, i);
+                    parts.Add(e != null ? Expr(e.outputNodeId, depth + 1) : n.GetInputDefault(i).ToString("0.###"));
+                }
+                return $"{title}({string.Join(", ", parts)})";
+            }
+            for (int i = 0; i < 8; i++)
+            {
+                var e = g.FindEdgeToInput(output.id, i);
+                Loader.Log($"  splat layer {i} {output.GetInputName(i)}: {(e != null ? Expr(e.outputNodeId, 0) : output.GetInputDefault(i).ToString("0.###"))}");
             }
         }
     }

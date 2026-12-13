@@ -39,7 +39,7 @@ TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),
          ('Soldier Summit', 'main', None, 38.23), ('Minnie Maud', 'main', None, 44.50), ('Harper', 'main', None, 61.15),
          ('Dutch', 'main', None, 69.17), ('Gate Summit', 'main', None, 87.65), ('Gilsonite', 'main', None, 109.34),
          ('Theodore', 'river', -28954, -3456), ('Tabiona', 'river', -55022, 17782), ('Hanna', 'river', -59697, 23302),
-         ('Roosevelt', 'vernal-lo', 6198, 11668), ('Fort Duchesne', 'vernal-lo', 17586, 10402), ('Vernal', 'vernal-lo', 45241, 29013),
+         ('Roosevelt', 'vernal-lo', 6198, 11668), ('Fort Duchesne', 'vernal-lo', 17586, 10402), ('Vernal', 'vernal-lo', 44967, 29033),
          ('Dyer', 'vernal-hi', 41953, 60129),
          ('Upalco', 'mtnhome-lo', -13276, 9291), ('Altamont', 'mtnhome-lo', -19052, 18333), ('Mountain Home', 'mtnhome-lo', -27728, 22747),
          ('Moon Lake', 'mtnhome-hi', -36546, 40771)]
