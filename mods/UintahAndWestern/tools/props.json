@@ -1080,15 +1080,211 @@
    "front": "-z",
    "min": [
     -2.3,
-    -75.25
+    -77.65
    ],
    "max": [
     2.3,
-    0.77
+    3.67
    ],
-   "height": 13.2,
+   "height": 10.5,
    "foundation": false,
    "note": "conveyor gallery made for this site: closed low end set in the ground at the origin, runs ~74 m along -Z rising 9.4 m; top end cut on a slant to meet the bins wall; legs 12 m below"
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-station": {
+   "front": "+x",
+   "min": [
+    -9.3,
+    -15.24
+   ],
+   "max": [
+    11.75,
+    15.27
+   ],
+   "height": 10.2,
+   "foundation": false,
+   "note": "WP&Y Carcross depot: building x -9.3..4.5 (low lean-to on -x), its platform a flat plane on +x out to 11.75 at y 0, the track side (plan and end views from the bundle, 2026-12-13)"
+  },
+  "rtm.mow.nick-building-pack/wp-y-whiteshore-station-1": {
+   "front": "+x",
+   "min": [
+    -6.1,
+    -30.48
+   ],
+   "max": [
+    10.55,
+    30.47
+   ],
+   "height": 10.31,
+   "foundation": false,
+   "note": "WP&Y Whiteshore depot: building x -4.5..4.5, z -16..16; its platform plane on +x out to 10.55 and z +-30.5 (bundle views, 2026-12-13)"
+  },
+  "rtm.mow.nick-building-pack/wp-y-summit-station": {
+   "front": "+x",
+   "min": [
+    -4.88,
+    -9.14
+   ],
+   "max": [
+    2.12,
+    9.14
+   ],
+   "height": 7.44,
+   "foundation": false,
+   "note": "WP&Y Summit depot, a small frame station: bay and porch on +x, the track side (bundle views, 2026-12-13)"
+  },
+  "rtm.mow.nick-building-pack/stockyard-pens": {
+   "front": "+x",
+   "min": [
+    -32.44,
+    -71.47
+   ],
+   "max": [
+    13.44,
+    -21.93
+   ],
+   "height": 3.76,
+   "foundation": false,
+   "note": "a grid of plank pens, 46 x 50 m, origin well off the pens (a piece of a stockyard set); no chute (bundle, 2026-12-13)"
+  },
+  "dibujaron/ws-depot-hq": {
+   "front": "+x",
+   "min": [
+    -7.19,
+    -16.51
+   ],
+   "max": [
+    7.65,
+    16.51
+   ],
+   "height": 17.28,
+   "foundation": true,
+   "note": "track side (awning, dispatcher's bay) is -X, street porch +X; baggage end +Z; origin at ground level, floor 0.3 up (bounds from the build log, 2026-12-13)"
+  },
+  "dibujaron/ws-roundhouse-3": {
+   "front": "+z",
+   "min": [
+    -21.37,
+    -41.44
+   ],
+   "max": [
+    21.37,
+    -14.57
+   ],
+   "height": 10.24,
+   "foundation": true,
+   "note": "origin at the turntable centre at rail head; middle stall along -Z, the others 20 deg either side; the box is the wedge's bounding box"
+  },
+  "dibujaron/ws-flourmill": {
+   "front": "-x",
+   "min": [
+    0.08,
+    -23.0
+   ],
+   "max": [
+    27.5,
+    23.2
+   ],
+   "height": 28.04,
+   "foundation": true,
+   "note": "origin on the spur centreline at rail head; buildings on +X, dock edge x 1.65, spout over the track at z -17 (built --mirror), warehouse dock z 7..22"
+  },
+  "dibujaron/ws-backshop-1": {
+   "front": "+z",
+   "min": [
+    -6.0,
+    -32.42
+   ],
+   "max": [
+    6.0,
+    1.89
+   ],
+   "height": 13.17,
+   "foundation": true,
+   "note": "11 x 32 m; its track is off-centre, at local x +2.0 (machine bay on -x); origin on the building centreline at rail head at the door face; into the building along -Z"
+  },
+  "dibujaron/ws-carshop-2": {
+   "front": "+z",
+   "min": [
+    -6.0,
+    -40.42
+   ],
+   "max": [
+    6.0,
+    1.89
+   ],
+   "height": 10.14,
+   "foundation": true,
+   "note": "11 x 40 m; tracks at x -2.5 and +2.5; origin at rail head at the door face; into the building along -Z"
+  },
+  "rtm.mow.nick-building-pack/stockyard-2": {
+   "front": "+z",
+   "min": [
+    -20.18,
+    -13.76
+   ],
+   "max": [
+    20.19,
+    13.76
+   ],
+   "height": 3.76,
+   "foundation": false,
+   "note": "stock pens, fences only (bounds from the bundle, 2026-12-13)"
+  },
+  "rtm.mow.nick-building-pack/wp-y-carcross-coal-bin": {
+   "front": "-z",
+   "min": [
+    -1.88,
+    -1.93
+   ],
+   "max": [
+    1.88,
+    1.93
+   ],
+   "height": 2.56,
+   "foundation": false,
+   "note": "small open coal bin (bounds from the bundle, 2026-12-13; front not checked)"
+  },
+  "rtm.mow.aggregate-lumber-pack/lumber-planks": {
+   "front": "+x",
+   "min": [
+    -1.46,
+    -3.04
+   ],
+   "max": [
+    1.43,
+    3.06
+   ],
+   "height": 3.93,
+   "foundation": false,
+   "note": "stacked lumber on dunnage, 3 x 6 m (bounds from the bundle, 2026-12-13)"
+  },
+  "dibujaron/ws-smelter-yard-dump": {
+   "front": "-z",
+   "min": [
+    -12.5,
+    -15.5
+   ],
+   "max": [
+    12.5,
+    14.5
+   ],
+   "height": 0.1,
+   "foundation": false,
+   "note": "slag dump: top at the origin (the slag line's roadbed), sides 3 m down; tipping end -Z"
+  },
+  "dibujaron/ws-smelter-yard-copperhouse": {
+   "front": "-x",
+   "min": [
+    -6.37,
+    -16.5
+   ],
+   "max": [
+    4.2,
+    16.5
+   ],
+   "height": 6.7,
+   "foundation": false,
+   "note": "copper house on a dock: origin at the dock floor (car-floor height); the dock and its track on -X, track centre at x -7.9"
   }
  }
 }

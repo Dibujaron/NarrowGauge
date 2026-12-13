@@ -1,0 +1,365 @@
+"""The line towns and lineside camps: depots, section houses, stores, houses, ranches, stock pens, hay meadows.
+usage (from the mod folder): python lore/linetowns/towns.py [--only mm,ha,...] [--write]
+Checks each layout against the track and creeks, draws lore/linetowns/<code>.jpg, and with --write puts them into
+Data/Map.json in one write, as objects 'lt-<code>-*' (one editor folder per place). Only those keys are replaced.
+
+Places (author, 2026-12-13: "populate the lineside towns and scenery objects, not Myton or Wellington"):
+- Nine Mile Subdivision: Minnie Maud (ranch station, stock pens), Harper (the old stage stop: inn, stage barn, store),
+  Dutch (canyon-bottom helper point at the foot of Gate Canyon), Gilsonite (station and section house on the desert).
+- Vernal Subdivision: Roosevelt (the 1905 farm town, on its grid), Fort Duchesne (the agency and the old army post).
+- Camps at the water stops without a town (two summits, the foot of Soldier Creek, the Vernal Subdivision's tanks):
+  a section house and a tool house each, the summits a snow crew's bunkhouse too.
+Vernal (lore/vernal/town/) and the farmland (farms.py) have their own scripts.
+
+Buildings: RTM's WP&Y set (depots, section houses, store, hotel), base-game houses and barns, Terrah's false fronts.
+Depots face the outermost track on their side (WP&Y depots have the track side on +x).
+"""
+import sys, os, json, math, argparse, random, zlib
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from common import *
+
+ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true'); ap.add_argument('--only', default='')
+a = ap.parse_args()
+M = load_map()
+ONLY = set(a.only.split(',')) if a.only else None
+SV = {k[len('uw-svc-'):]: np.array(o['position']) for k, o in M['objects'].items() if k.startswith('uw-svc-')}
+
+def outer_off(S, F, s, side, reach=16.0):
+    """Offset (m, positive) of the farthest track within `reach` of the main on one side at s."""
+    best = 0.0
+    for off in np.arange(1.0, reach, 0.5):
+        if S.track.dist([F.P(s, side * off)])[0][0] < 0.6: best = off
+    return best
+
+DEPOT_GAP = {N_ + 'wp-y-summit-station': 3.4, N_ + 'wp-y-carcross-station': 1.9, N_ + 'wp-y-whiteshore-station-1': 1.9}
+def depot(S, F, s, side, ident, label):
+    off = outer_off(S, F, s, side) + DEPOT_GAP[ident]
+    C = F.P(s, side * off); n = F.toward_track(side, s)
+    # level at the platform: about the rails' height (node height is the railhead)
+    p = S.facing(ident, C, n, label=label, folder='Depot', clear=1.2 if DEPOT_GAP[ident] < 3 else 2.4, y=F.rail(s) + 0.05)
+    p['street_ok'] = True
+    return p, off
+
+def frame_lines(F, key, s0, s1, off, step=25.0):
+    """Polyline points parallel to the main, off metres to its right, from s0 to s1."""
+    ss = np.r_[np.arange(s0, s1, step), s1] if s1 > s0 else np.r_[np.arange(s0, s1, -step), s1]
+    return [tuple(F.P(s, off)) for s in ss]
+
+def local(F, x, z):
+    """(s, off) of a world point in the frame."""
+    d = np.hypot(*(F.xz - (x, z)).T); i = int(np.argmin(d))
+    return float(F.ss[i]), float(np.dot((x - F.xz[i, 0], z - F.xz[i, 1]), F.right(F.ss[i])))
+
+def meadow(S, F, s_rng, off_rng, biome=30, label='Hay meadow', margin=6.0):
+    """Land cover over the frame window, clear of track, streets, props and creek beds (fill in 6 m cells)."""
+    corners = [F.P(s, o) for s in s_rng for o in off_rng] + [F.P(sum(s_rng) / 2, o) for o in off_rng]
+    xs, zs = zip(*corners); box = (min(xs) - 10, min(zs) - 10, max(xs) + 10, max(zs) + 10)
+    SP = [(*S.at(k, v)[0], st['width'] / 2) for k, st in S.streets.items() for v in np.arange(0, st['s'][-1], 2.0)]
+    SP = np.array(SP) if SP else np.zeros((0, 3))
+    from matplotlib.path import Path
+    polys = [Path(q['poly']) for q in S.props]
+    def ok(x, z):
+        s, o = local(F, x, z)
+        if not (s_rng[0] <= s <= s_rng[1] and min(off_rng) <= o <= max(off_rng)): return False
+        if S.track.dist([(x, z)])[0][0] < margin + 2: return False
+        if S.creek_gap([(x, z)])[0] < 2.0: return False
+        if len(SP) and (np.hypot(SP[:, 0] - x, SP[:, 1] - z) - SP[:, 2]).min() < 2.0: return False
+        return not any(pth.contains_point((x, z), radius=-4.0) or pth.contains_point((x, z), radius=4.0) for pth in polys)
+    return S.fill(box, ok, cell=6.0, biome=biome, label=label, folder='Meadows')
+
+def ks(S, F, key, s_frame):
+    """Street distance along `key` abreast of frame distance s_frame on the main."""
+    return s_near(S, key, F.P(s_frame))
+
+SCENES = {}
+def place(code, name, box):
+    S = Scene(f'lt-{code}', box, M=M); S.prefix_name = name; SCENES[code] = S; return S
+
+def want(code): return ONLY is None or code in ONLY
+
+def frame_at(S, key, toward):
+    c, y, line = station(M, key); return Frame(S, c, line, toward=toward), c
+
+def box_around(c, r): return (c[0] - r, c[1] - r, c[0] + r, c[1] + r)
+
+
+# ===================================================================================================================
+# Minnie Maud: ranch country at the forks of Minnie Maud and Nine Mile creeks. Depot on the south (valley) side east
+# of Minnie Maud Creek, the Nine Mile Road along the flat between the track and Nine Mile Creek, a store and post
+# office, the school, a few houses, ranches up and down the canyon, and the stock pens beside the siding.
+if want('mm'):
+    c, _, _ = station(M, 'minnie-maud'); S = place('mm', 'Minnie Maud', box_around(c, 450)); F = Frame(S, c, 'ml', toward=82)
+    rng = random.Random(3801)
+    dp, doff = depot(S, F, 45, +1, N_ + 'wp-y-summit-station', 'Minnie Maud depot')
+    S.street('road', 'Nine Mile Road', frame_lines(F, 'road', 8, 360, 40.0), 8.0, ends=(6.0, 6.0))
+    S.street('lane', 'Depot lane', [tuple(F.P(45, doff + 8.5)), tuple(F.P(45, 36.0))], 6.0, ends=(1.0, 0.0))
+    k = lambda sf: ks(S, F, 'road', sf)
+    lots(S, rng, 'road', 'R', k(14), 1, lot=34.0)
+    s = row_g(S, 'road', 'R', k(52), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Minnie Maud store and post office', 'setback': 9.0}, 6.0,
+                                      {'id': N_ + 'wp-y-carcross-church-1', 'label': 'Minnie Maud school', 'setback': 12.0}], 0.0)
+    lots(S, rng, 'road', 'R', s + 6, 4, lot=34.0)
+    lots(S, rng, 'road', 'L', k(110), 3, lot=34.0, back=False, setback=(9.0, 11.0))
+    n = F.toward_track(1, 85)                              # section house and tool house by the depot, facing the track
+    place_free(S, N_ + 'wp-y-section-house', F.P(85, 16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(70, 14), n, label='Tool house', folder='Railroad', rng=rng)
+    so = outer_off(S, F, 270, -1, 20)                      # stock pens north of the siding, a lane to them across the tracks
+    place_free(S, N_ + 'stockyard-pens', F.P(272, -(so + 9)), F.toward_track(-1, 272), label='Minnie Maud stock pens', folder='Stock pens',
+               rng=rng, clear=6.0, max_relief=4.0)
+    S.street('stock', 'Stock pen lane', [tuple(F.P(222, 36.0)), tuple(F.P(222, -so - 14)), tuple(F.P(236, -so - 30))], 6.0, ends=(0.0, 3.0))
+    ranch(S, F.P(-175, -62), F.toward_track(-1, -175), rng, label='Olsen ranch')        # up Minnie Maud Creek, on the bench
+    ranch(S, F.P(330, 66), F.toward_track(1, 330), rng, label='Lower ranch')            # down the canyon, facing the road
+    meadow(S, F, (110, 400), (52, 95))
+    meadow(S, F, (-330, -95), (-28, -110))
+
+
+# ===================================================================================================================
+# Harper: the old stage stop at the mouth of Argyle Canyon (real: Lee Station, an inn and a big barn for the stage
+# teams, a school and a post office). In our world the railroad keeps it alive: the stage barn is the freight house,
+# the inn feeds train crews and the canyon ranches. The track runs along the foot of the cliff on a bench above the
+# valley floor; the town is on the floor below, along the Nine Mile Road; a ramp climbs to the depot.
+if want('ha'):
+    c, _, _ = station(M, 'harper'); S = place('ha', 'Harper', box_around(c, 450)); F = Frame(S, c, 'ml', toward=137)
+    rng = random.Random(1886)
+    dp, doff = depot(S, F, 75, +1, N_ + 'wp-y-summit-station', 'Harper depot')
+    S.street('road', 'Nine Mile Road', frame_lines(F, 'road', -235, 330, 44.0), 8.0, ends=(6.0, 6.0))
+    S.street('ramp', 'Depot road', [tuple(F.P(10, 40.0)), tuple(F.P(45, 30.0)), tuple(F.P(75, doff + 9.5))], 6.0, ends=(0.0, 1.0))
+    k = lambda sf: ks(S, F, 'road', sf)
+    s = row_g(S, 'road', 'R', k(-40), [{'id': 'rr/barn', 'label': 'Old stage barn', 'setback': 12.0}, 8.0,
+                                       {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Harper Inn', 'setback': 10.0}, 6.0,
+                                       {'id': N_ + 'wp-y-carcross-general-store-red', 'label': "Lee's store and post office", 'setback': 9.0}, 4.0,
+                                       {'id': N_ + 'blacksmith-shop-2', 'label': 'Blacksmith', 'setback': 9.0}, 8.0,
+                                       {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Harper school', 'setback': 14.0}], 0.0)
+    lots(S, rng, 'road', 'R', s + 8, 4, lot=32.0)
+    lots(S, rng, 'road', 'R', k(-150), 3, lot=34.0)
+    # the freight house (the stage company's second barn) and the section house, between the road and the bench by the ramp
+    row_g(S, 'road', 'L', k(105), [{'id': N_ + 'wp-y-carcross-maintenance-shed', 'label': 'Freight house (the old stage barn)', 'setback': 7.0}, 10.0,
+                                   {'id': N_ + 'wp-y-section-house', 'label': 'Section house', 'setback': 7.5}], 0.0)
+    ranch(S, F.P(250, 95), F.toward_track(1, 250), rng, label='Taylor ranch', barns=2)
+    meadow(S, F, (-230, 330), (62, 150))
+
+
+# ===================================================================================================================
+# Dutch: the canyon-bottom station at the foot of Gate Canyon, where trains double the hill; the helper point's crew
+# lives here. Depot on the flat (northeast) side, the siding against the hill opposite; the coal chute and tank are
+# up the line. Crew bunkhouse, section house, a store and a saloon on the road, a few houses, meadows to the creek.
+if want('du'):
+    c, _, _ = station(M, 'dutch'); S = place('du', 'Dutch', box_around(c, 450)); F = Frame(S, c, 'ml', toward=136)
+    rng = random.Random(1761)
+    dp, doff = depot(S, F, 0, -1, N_ + 'wp-y-summit-station', 'Dutch depot')
+    S.street('road', 'Nine Mile Road', frame_lines(F, 'road', -320, 250, -46.0), 8.0, ends=(6.0, 6.0))
+    S.street('lane', 'Depot lane', [tuple(F.P(-10, -46.0)), tuple(F.P(-10, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
+    k = lambda sf: ks(S, F, 'road', sf)
+    n = F.toward_track(-1, -120)
+    place_free(S, N_ + 'wp-y-cowley-section-house', F.P(-135, -15), n, label='Crew bunkhouse', folder='Railroad', rng=rng)
+    place_free(S, N_ + 'wp-y-section-house', F.P(-95, -15), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(-70, -13), n, label='Tool house', folder='Railroad', rng=rng)
+    s = row_g(S, 'road', 'L', k(-60), [store_ff('Dutch store', v=2), 3.0, store_ff('Saloon', v=3, floor='mow21-terrah-first-floor-offset-door'), 6.0,
+                                       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0)
+    lots(S, rng, 'road', 'L', s + 8, 3, lot=32.0)
+    lots(S, rng, 'road', 'L', k(-250), 4, lot=34.0)
+    lots(S, rng, 'road', 'R', k(40), 4, lot=32.0, back=False, setback=(9.0, 11.0))
+    meadow(S, F, (-320, 250), (-62, -140))
+
+
+# ===================================================================================================================
+# Gilsonite: a station and section house at the head of the desert straight, named for the draw. A couple of houses,
+# the agent's and the foreman's, and a road to the stage road.
+if want('gl'):
+    c, _, _ = station(M, 'gilsonite'); S = place('gl', 'Gilsonite', box_around(c, 400)); F = Frame(S, c, 'ml', toward=350)
+    rng = random.Random(1888)
+    sp = spot(S, F, (-110, -20), (-14, -14), want=None, clear=4.0, size=16)
+    s_d = sp[0] if sp else -60.0
+    dp, doff = depot(S, F, s_d, -1, N_ + 'wp-y-summit-station', 'Gilsonite depot')
+    S.street('road', 'Gilsonite road', frame_lines(F, 'road', s_d - 120, s_d + 120, -38.0), 7.0, ends=(8.0, 8.0))
+    S.street('lane', 'Depot lane', [tuple(F.P(s_d, -38.0)), tuple(F.P(s_d, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
+    n = F.toward_track(-1, s_d)
+    place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 40, -16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(s_d + 58, -13), n, label='Tool house', folder='Railroad', rng=rng)
+    place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s_d - 22, -12), n, folder='Railroad', rng=rng)
+    lots(S, rng, 'road', 'L', ks(S, F, 'road', s_d + 30), 2, lot=36.0, max_relief=3.0)
+
+
+# ===================================================================================================================
+# Roosevelt: the farm town of the 1905 opening, on a cardinal grid (Mormon-size blocks, Main Street east-west). The
+# railroad came through on the diagonal, so its station grounds cut the grid; the depot faces Main Street's crossing.
+# Business blocks on Main west of the tracks, the houses' grid around them, a school, the ward meetinghouse, a livery.
+if want('ro'):
+    c, _, _ = station(M, 'roosevelt'); S = place('ro', 'Roosevelt', box_around(c, 520)); F = Frame(S, c, 'vs', toward=24)
+    rng = random.Random(1905)
+    ZM = c[1] - 40.0                                       # Main Street: 40 m south of the station's middle
+    XC = c[0] - 190.0                                      # Center Street, west of the tracks
+    BLK = 132.0
+    def xing(z):                                           # the track's x at a z (the main, near town)
+        i = int(np.argmin(abs(F.xz[:, 1] - z))); return float(F.xz[i, 0])
+    S.street('main', 'Main Street', [(XC - 2 * BLK, ZM), (XC + 3 * BLK, ZM)], 12.0, ends=(4.0, 4.0))
+    for k, nm, dz in (('100n', '100 North', BLK), ('200n', '200 North', 2 * BLK), ('100s', '100 South', -BLK)):
+        x1 = xing(ZM + dz) - 14 if dz > 0 else XC + 2 * BLK
+        S.street(k, nm, [(XC - 2 * BLK, ZM + dz), (x1, ZM + dz)], 8.0, ends=(3.0, 3.0))
+    for k, nm, dx in (('100w', '100 West', -BLK), ('center', 'Center Street', 0.0)):
+        S.street(k, nm, [(XC + dx, ZM - BLK - 40), (XC + dx, ZM + 2 * BLK)], 8.0, ends=(3.0, 3.0))
+    # 100 East: north of Main on its grid line; from 100 South to Main the railroad came down the line of the street, so
+    # the rails run in it (street running, author 2026-12-13: "where tracks conflict with real town streets, street
+    # running is always a cool solution"): the street follows the main, its surface held at the rails' height
+    S.street('100e', '100 East', [(XC + BLK, ZM + 14), (XC + BLK, ZM + 2 * BLK)], 8.0, ends=(0.0, 3.0))
+    run = F.xz[(F.xz[:, 1] > ZM - BLK - 30) & (F.xz[:, 1] < ZM)][::5]
+    run = run[np.argsort(run[:, 1])]
+    S.street('100e-s', '100 East', [tuple(q) for q in run] + [(F.xz[np.argmin(abs(F.xz[:, 1] - ZM)), 0], ZM)], 10.0, ends=(3.0, 0.0), running=True)
+    # depot: west of the main, north of the Main Street crossing, facing the track
+    s_m = local(F, xing(ZM), ZM)[0]
+    dp, doff = depot(S, F, s_m + 75, -1, N_ + 'wp-y-whiteshore-station-1', 'Roosevelt depot')
+    S.street('depot', 'Depot Street', [tuple(F.P(s_m + 35, -30.0)), tuple(F.P(s_m + 120, -30.0)), (XC + BLK, F.P(s_m + 120, -30.0)[1])], 8.0)
+    def sx(key, x): return S.s_of(key, x=x)
+    def sz(key, z): return S.s_of(key, z=z)
+    row_g(S, 'main', 'L', sx('main', XC + 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-red', 'label': 'Roosevelt State Bank'},
+          T_ + 'terrah-1-story-urban-shop-green', 1.0, store_ff('Drug store', v=2), 0.4, store_ff('Hardware', v=1), 2.0,
+          {'id': N_ + 'wp-y-carcross-general-store', 'label': 'Roosevelt Mercantile'}, 3.0, store_ff('Saloon', v=3, floor='mow21-terrah-first-floor-offset-door'),
+          3.0, {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Roosevelt Hotel'}], 9.0)
+    row_g(S, 'main', 'R', sx('main', XC + 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-blue', 'label': 'Cafe'}, 1.0,
+          store_ff('Meat market', v=2), 0.4, store_ff('Barber', v=1, floor='mow21-terrah-first-floor-offset-door'), 3.0,
+          {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office'}, 3.0, store_ff('Land office', v=3), 4.0,
+          {'id': 'rr/frontier-store-front-01', 'label': 'Furniture and undertaking'}], 9.0)
+    row_g(S, 'main', 'L', sx('main', XC - 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-blue', 'label': 'Uintah Basin Co-op'}, 2.0,
+          store_ff('Millinery', v=2), 3.0, {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0, direction=-1)
+    row_g(S, 'main', 'R', sx('main', XC - 5.5), [{'id': 'rr/barn', 'label': 'Livery stable', 'setback': 11.0}, 4.0,
+          {'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith'}, 3.0, store_ff('Harness shop', v=1)], 9.0, direction=-1)
+    row_g(S, '100n', 'L', sx('100n', XC + BLK / 2 - 20), [{'id': T_ + 'mow21-terrah-church', 'label': 'Roosevelt Ward meetinghouse', 'setback': 18.0}], 0.0)
+    row_g(S, '200n', 'L', sx('200n', XC - BLK + 10), [{'id': 'rr/school-01', 'label': 'Roosevelt school', 'setback': 18.0}], 0.0)
+    for key, side, x0, x1 in (('100n', 'L', XC - 2 * BLK + 6, XC - 6), ('100n', 'R', XC - 2 * BLK + 6, XC - 6), ('100n', 'R', XC + 6, XC + BLK - 6),
+                              ('200n', 'R', XC - 2 * BLK + 6, XC - 6), ('200n', 'R', XC + 6, XC + BLK - 6), ('200n', 'L', XC - BLK + 6, XC + BLK - 6),
+                              ('100s', 'L', XC - 2 * BLK + 6, XC - 6), ('100s', 'L', XC + 6, XC + BLK - 6), ('100s', 'R', XC + 6, XC + 2 * BLK - 6)):
+        nlot = max(1, int((x1 - x0) // 32)); lots(S, rng, key, side, sx(key, x0), nlot, lot=(x1 - x0) / nlot)
+    for key, side, z0, z1 in (('100w', 'L', ZM + 22, ZM + BLK - 6), ('100w', 'R', ZM + 22, ZM + BLK - 6), ('100e', 'L', ZM + 22, ZM + BLK - 6),
+                              ('100w', 'L', ZM - 22, ZM - BLK + 6), ('center', 'R', ZM + BLK + 6, ZM + 2 * BLK - 6)):
+        d_ = 1 if z1 > z0 else -1; nlot = max(1, int(abs(z1 - z0) // 32)); lots(S, rng, key, side, sz(key, z0), nlot, lot=abs(z1 - z0) / nlot, direction=d_)
+    # east of the tracks: the elevator men's and section men's houses, the section house
+    n = F.toward_track(1, s_m + 60)
+    place_free(S, N_ + 'wp-y-section-house', F.P(s_m + 60, 22), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(s_m + 80, 20), n, label='Tool house', folder='Railroad', rng=rng)
+    for key in ('main', '100n', '100w', 'center', '100e', '200n'):
+        for side in ('L', 'R'): S.street_trees(key, side, 0.0, S.streets[key]['s'][-1])
+    # green yards on the house blocks (irrigated lots), not on Main Street's business frontage or the station grounds
+    def yard(x, z):
+        if not (XC - 2 * BLK - 25 < x < XC + BLK + 30 and ZM - BLK - 40 < z < ZM + 2 * BLK + 40): return False
+        if abs(z - ZM) < 32 and XC - BLK < x < XC + BLK: return False
+        if S.track.dist([(x, z)])[0][0] < 12: return False
+        for st in S.streets.values():
+            Q = st['P']
+            for a_, b_ in zip(Q[:-1], Q[1:]):
+                v = b_ - a_; t_ = np.clip(np.dot((x - a_[0], z - a_[1]), v) / max(np.dot(v, v), 1e-9), 0, 1)
+                if np.hypot(*((x, z) - (a_ + t_ * v))) < st['width'] / 2 + 2.5: return False
+        return True
+    S.fill((XC - 2 * BLK - 25, ZM - BLK - 40, XC + BLK + 30, ZM + 2 * BLK + 40), yard, cell=6.0, label='Yards')
+
+
+# ===================================================================================================================
+# Fort Duchesne: the Uintah agency and the army post (to 1912). Depot south of the main; a road south-west to the
+# post: officers' row and barracks round a parade ground ringed with poplars, the agency office, a trading post.
+if want('fd'):
+    c, _, _ = station(M, 'fort-duchesne'); S = place('fd', 'Fort Duchesne', (c[0] - 650, c[1] - 650, c[0] + 350, c[1] + 300))
+    F = Frame(S, c, 'vs', toward=83); rng = random.Random(1886)
+    dp, doff = depot(S, F, 0, +1, N_ + 'wp-y-summit-station', 'Fort Duchesne depot')
+    PG = np.array([c[0] - 420.0, c[1] - 430.0])            # the parade ground's middle (the real post lies about here)
+    S.street('road', 'Agency Road', [tuple(F.P(-30, doff + 10)), tuple(F.P(-60, 40.0)), (PG[0] + 140, PG[1] + 130), (PG[0] + 75, PG[1] + 75)], 8.0, ends=(1.0, 0.0))
+    S.street('pn', 'Officers Row', [(PG[0] - 80, PG[1] + 75), (PG[0] + 75, PG[1] + 75)], 8.0, ends=(3.0, 0.0))
+    S.street('pe', 'Post road east', [(PG[0] + 75, PG[1] + 75), (PG[0] + 75, PG[1] - 80)], 8.0, ends=(0.0, 3.0))
+    S.street('ps', 'Barracks Row', [(PG[0] + 75, PG[1] - 80), (PG[0] - 80, PG[1] - 80)], 8.0, ends=(0.0, 3.0))
+    row_g(S, 'pn', 'L', 12.0, [{'id': N_ + 'cass-company-house', 'label': "Commanding officer's quarters"}, 10.0, N_ + 'cass-company-house-green-trim', 10.0,
+                            N_ + 'cass-company-house-red-trim', 10.0, N_ + 'cass-company-house'], 12.0)
+    row_g(S, 'ps', 'L', 15.0, [{'id': N_ + 'wp-y-cowley-section-house', 'label': 'Barracks'}, 8.0, {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Barracks'},
+                            8.0, {'id': 'rr/freight-house-general', 'label': 'Quartermaster and commissary', 'setback': 10.0}], 10.0)
+    row_g(S, 'pe', 'L', 30.0, [{'id': 'rr/telegraph-office', 'label': 'Agency office'}, 12.0, {'id': N_ + 'wp-y-carcross-church-1', 'label': 'Agency school'}], 10.0)
+    row_g(S, 'road', 'R', 140.0, [{'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Uintah trading post', 'setback': 9.0}, 10.0,
+                               {'id': 'rr/barn', 'label': 'Agency stables', 'setback': 12.0}], 0.0)
+    ring = [(PG[0] - 62, PG[1] - 62), (PG[0] + 62, PG[1] - 62), (PG[0] + 62, PG[1] + 62), (PG[0] - 62, PG[1] + 62), (PG[0] - 62, PG[1] - 52)]
+    S.trees(ring, 4.0, 'Parade ground poplars', folder='Post', clear=6.0)
+    S.trees([(PG[0], PG[1] - 55), (PG[0], PG[1] + 55)], 104.0, 'Parade ground', folder='Post', clear=4.0, biome=30)
+    n = F.toward_track(1, 50)
+    place_free(S, N_ + 'wp-y-section-house', F.P(55, 15), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(73, 13), n, label='Tool house', folder='Railroad', rng=rng)
+
+
+# ===================================================================================================================
+# Dyer: Mount Royal Copper's camp ("Camp Misery") below the mine, on a ~33% side hill at the top of the Vernal Sub.
+# The concentrator, ore bins, supply house and tram terminal are industry buildings for Western Structures (open,
+# lore/dyer/README.md); this is the camp: company boarding house and bunkhouses, the company store and office, the
+# superintendent's house, the depot's section house, cabins scattered where a bench can be dug. Steep ground: up to
+# 3.5 m of relief under a building is allowed (they stand on cribbed fronts).
+if want('dy'):
+    c = np.array([41853.3, 60264.6]); S = place('dy', 'Dyer', box_around(c, 380))
+    F = Frame(S, np.array([41925.0, 60150.0]), 'vu', toward=-35.8, half=600); rng = random.Random(1904)
+    camp = [(N_ + 'wp-y-cowley-section-house', 'Company boarding house'), (N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
+            (N_ + 'wp-y-carcross-general-store-red', 'Mount Royal company store'), ('rr/telegraph-office', 'Mine office'),
+            (N_ + 'cass-company-house-green-trim', "Superintendent's house"), (N_ + 'wp-y-section-house', 'Section house'),
+            ('rr/utility-shed', 'Powder house'), (N_ + 'wp-y-carcross-coal-bin', 'Coal bin')]
+    for k, (ident, label) in enumerate(camp):
+        for side in (1, -1):                               # the downhill side first (runaround's side), then above
+            sp = spot(S, F, (-60 + 30 * k - 40, -60 + 30 * k + 40), (side * 16, side * 40), clear=6.0, size=12, step=4.0)
+            if sp and place_free(S, ident, F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label=label, folder='Camp',
+                                 rng=rng, clear=6.0, max_relief=3.5): break
+    for k in range(8):                                     # miners' cabins
+        sp = spot(S, F, (-200 + 50 * k, -150 + 50 * k), (-70, -25) if k % 2 else (25, 70), clear=4.0, size=8, step=4.0)
+        if sp: place_free(S, rng.choice(['rr/rural-house-01', 'rr/1860s-farm-house', 'rr/utility-shed']), F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label="Miner's cabin",
+                          folder='Camp', rng=rng, clear=4.0, max_relief=3.5)
+
+
+# ===================================================================================================================
+# Camps at the water stops without a town: a section house and a tool house beside the tank, facing the track; at
+# the summits a bunkhouse for the snow crew too. Placed on the best level ground within 120 m of the tank.
+CAMPS = {'sc-foot': ('Foot of Soldier Creek', False), 'sc-summit': ('Soldier Summit', True), 'gc-summit': ('Gate Summit', True),
+         'asphalt': ('Asphalt Ridge', False), 'ashley': ('Ashley', False), 'dry-fork': ('Dry Fork', False), 'gompers': ('Gompers Canyon', False),
+         'taylor-mountain': ('Taylor Mountain', True), 'grasshopper': ('Grasshopper Flat', False)}
+for code, (name, summit) in CAMPS.items():
+    if not want('c-' + code) and not want('camps'): continue
+    t = SV[f'{code}-water'][[0, 2]]
+    S = place('c-' + code, f'{name} section camp', box_around(t, 300)); line = line_of(M, t); F = Frame(S, t, line)
+    rng = random.Random(zlib.crc32(code.encode()))
+    side = 1 if local(F, *t)[1] >= 0 else -1                # the tank's side
+    best = None
+    for sd in (side, -side):
+        sp = spot(S, F, (-110, 110), (sd * 20, sd * 20), want=F.rail(0) - 0.5, clear=6.0, size=14, step=6.0)
+        if sp:
+            q = [S.ground.h(*F.P(sp[0] + da, sp[1] + db)) for da in (-8, 0, 8) for db in (-8, 0, 8)]
+            cost = np.ptp(q) + 0.3 * abs(np.median(q) - F.rail(sp[0])) + (0 if sd == side else 1.0)
+            if best is None or cost < best[0]: best = (cost, sp)
+    if not best: print(f'{name}: no level ground for a camp'); continue
+    s0, o0 = best[1]; sd = int(np.sign(o0)); n = F.toward_track(sd, s0)
+    place_free(S, N_ + 'wp-y-section-house', F.P(s0, o0 + sd * 2), n, label='Section house', folder='Railroad', rng=rng, clear=7.0)
+    place_free(S, 'rr/utility-shed', F.P(s0 + 16, o0), n, label='Tool house', folder='Railroad', rng=rng, clear=6.0)
+    if summit:
+        place_free(S, N_ + 'wp-y-cowley-section-house', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
+    place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
+
+
+# ===================================================================================================================
+bad = 0
+for code, S in SCENES.items():
+    S.props = [p for p in S.props if p is not None]
+    probs = S.check()
+    print(f"== {S.prefix_name} (lt-{code}): {len(S.streets)} streets, {len(S.props)} props, {len(S.trees_)} land-cover bands")
+    for k, st in S.streets.items():
+        if st['crossings']: print(f"   {st['name']}: level crossings at " + ', '.join(f'{(x + y) / 2:.0f} m' for x, y, _ in st['crossings']))
+    for nn in S.notes: print('   note:', nn)
+    for p in probs: print('   PROBLEM:', p)
+    bad += len(probs)
+    xs = [p['x'] for p in S.props] + [q[0] for st in S.streets.values() for q in st['P']]
+    zs = [p['z'] for p in S.props] + [q[1] for st in S.streets.values() for q in st['P']]
+    if xs:
+        cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2; r = max(max(xs) - min(xs), max(zs) - min(zs)) / 2 + 60
+        draw(S, os.path.join(HERE, f'{code}.jpg'), f'{S.prefix_name}: red Western Structures, blue RTM, green base game; tan dirt roads; '
+             'light green meadow, dark green poplars', box=(cx - r, cz - r, cx + r, cz + r))
+print(f'{bad} problems')
+
+if a.write:
+    if bad: sys.exit('not written: fix the problems first')
+    mp = os.path.join(ROOT, 'Data', 'Map.json'); Mw = json.load(open(mp, encoding='utf-8'))      # fresh: other sessions write it too
+    O = Mw['objects']; Fo = Mw.setdefault('folders', {}); n = 0
+    for code, S in SCENES.items():
+        objs, folders = S.objects(); pre = S.prefix + '-'
+        keep = [(k, v) for k, v in O.items() if not k.startswith(pre)]
+        O = dict(keep + list(objs.items())); n += len(objs)
+        for k in [k for k in Fo if k == f'F{S.prefix}' or k.startswith(f'F{S.prefix}-')]: del Fo[k]
+        Fo.update(folders)
+    Mw['objects'] = O
+    tmp = mp + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    print(f'{mp}: wrote {n} objects for {len(SCENES)} places')
