@@ -107,6 +107,9 @@ namespace UintahAndWestern
         private static readonly (string stage, string[] prefixes)[] BranchTowns =
         {
             ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-" }),     // Theodore, Bridgeland
+            ("uw-tabiona-2", new[] { "lt-tbn-", "lt-hn-" }),   // Tabiona, Hanna (not lt-tb-: farms are lt-farm-tb-)
+            ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-" }),   // Upalco, Altamont, Mountain Home
+            ("uw-mtnhome-2", new[] { "lt-ml-" }),               // the Moon Lake dam camp
         };
         private static IEnumerable<string> WorksStages =>
             BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Distinct();
