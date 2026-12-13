@@ -679496,6 +679496,273 @@
         1.0
       ],
       "folder": "Flt-wd-shearing pens"
+    },
+    "lt-gli-000-sacking-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        -7574.158,
+        1850.459,
+        -18841.03
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-001-hoist-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -7542.856,
+        1847.615,
+        -18867.647
+      ],
+      "rotation": [
+        0.0,
+        169.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-001-hoist-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7542.887,
+        1847.565,
+        -18867.76
+      ],
+      "rotation": [
+        0.0,
+        169.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-002-mine-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -7551.329,
+        1850.188,
+        -18816.591
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-002-mine-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7550.999,
+        1850.138,
+        -18818.417
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-003-mine-office": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -7564.439,
+        1853.189,
+        -18795.44
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-roi-000-roosevelt-freight-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        6419.463,
+        1547.921,
+        11935.892
+      ],
+      "rotation": [
+        0.0,
+        235.373,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-roi-roosevelt freight and wool"
+    },
+    "lt-roi-001-uinta-basin-wool-&-hide-warehous": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        6468.557,
+        1548.771,
+        11957.183
+      ],
+      "rotation": [
+        0.0,
+        342.111,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-roi-roosevelt freight and wool"
+    },
+    "lt-roi-001-uinta-basin-wool-&-hide-warehous-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        6468.431,
+        1548.721,
+        11957.574
+      ],
+      "rotation": [
+        0.0,
+        342.111,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-roi-roosevelt freight and wool"
+    },
+    "lt-roi-002-hide-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        6487.877,
+        1548.698,
+        11949.535
+      ],
+      "rotation": [
+        0.0,
+        166.662,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-roi-roosevelt freight and wool"
+    },
+    "lt-fdi-000-quartermaster-storehouse": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        17182.236,
+        1523.655,
+        10393.999
+      ],
+      "rotation": [
+        0.0,
+        288.182,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-fdi-fort duchesne quartermaster"
+    },
+    "lt-fdi-001-quartermaster-coal-shed": {
+      "kind": "Prop",
+      "identifier": "rr/coal-dealer-shed",
+      "position": [
+        17243.339,
+        1523.138,
+        10385.904
+      ],
+      "rotation": [
+        0.0,
+        183.804,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-fdi-fort duchesne quartermaster"
     }
   },
   "narrowGauge": {
@@ -683468,6 +683735,27 @@
     "Flt-wd-shearing pens": {
       "name": "Shearing pens",
       "parent": "Flt-wd"
+    },
+    "Flt-gli": {
+      "name": "Gilsonite Draw Mine"
+    },
+    "Flt-gli-gilsonite draw mine": {
+      "name": "Gilsonite Draw Mine",
+      "parent": "Flt-gli"
+    },
+    "Flt-roi": {
+      "name": "Roosevelt freight and wool"
+    },
+    "Flt-roi-roosevelt freight and wool": {
+      "name": "Roosevelt freight and wool",
+      "parent": "Flt-roi"
+    },
+    "Flt-fdi": {
+      "name": "Fort Duchesne Quartermaster"
+    },
+    "Flt-fdi-fort duchesne quartermaster": {
+      "name": "Fort Duchesne Quartermaster",
+      "parent": "Flt-fdi"
     }
   }
 }

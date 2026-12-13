@@ -201,6 +201,37 @@ if want('wd'):
 
 
 # ===================================================================================================================
+# Buildings for the industries on the 2026-12-13 house tracks (siding_to_map.py; lore/<place>/industries.json), as
+# scenes of their own (lt-gli, lt-roi, lt-fdi), so the towns' own lots stay as they were. Each building stands beside
+# the house track on the side away from the main, at metres along the track's rail file (its industry's span).
+def beside_house(code, name, rail, line, items, seed):
+    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
+    c = r[len(r) // 2]; S = place(code, name, box_around(c, 350)); F = Frame(S, c, line)
+    rng = random.Random(seed)
+    sd = 1 if local(F, *c)[1] >= 0 else -1
+    for m, back, ident, label in items:                    # m: metres along the house track; back: metres out from it
+        x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
+        place_free(S, ident, F.P(s, o + sd * back), F.toward_track(sd, s), label=label, folder=name, rng=rng, clear=4.0, max_relief=3.5)
+
+if want('gli'):                                            # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
+    beside_house('gli', 'Gilsonite Draw Mine', 'gilsonite-house', 'ml', [
+        (100, 10, 'rr/freight-house-general', 'Sacking house'),
+        (75, 38, N_ + 'wp-y-carcross-maintenance-shed', 'Hoist house'),
+        (125, 40, N_ + 'wp-y-carcross-shed', 'Mine shed'),
+        (150, 30, 'rr/utility-shed', 'Mine office')], 1903)
+if want('roi'):                                            # Roosevelt: freight house and the wool warehouse east of the main
+    beside_house('roi', 'Roosevelt freight and wool', 'roosevelt-house', 'vs', [
+        (100, 12, 'rr/freight-house-general', 'Roosevelt freight house'),
+        (172, 12, 'rr/barn', 'Uinta Basin Wool & Hide warehouse'),
+        (190, 30, 'rr/utility-shed', 'Hide shed')], 1906)
+if want('fdi'):                                            # Fort Duchesne: the quartermaster's storehouse and coal shed
+    beside_house('fdi', 'Fort Duchesne Quartermaster', 'fort-duchesne-house', 'vs', [
+        (100, 10, 'rr/freight-house-general', 'Quartermaster storehouse'),
+        (165, 10, 'rr/coal-dealer-shed', 'Quartermaster coal shed')], 1886)
+
+
+# ===================================================================================================================
 # Roosevelt: the farm town of the 1905 opening, on a cardinal grid (Mormon-size blocks, Main Street east-west). The
 # railroad came through on the diagonal, so its station grounds cut the grid; the depot faces Main Street's crossing.
 # Business blocks on Main west of the tracks, the houses' grid around them, a school, the ward meetinghouse, a livery.
