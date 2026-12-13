@@ -8,6 +8,13 @@ pit_dig's _pit-base snapshots; raised: the bank, i.e. where the live ground stan
 
 usage: python tools/bank_heights.py --plan lore/wellington/smelter/plan.json --out bank.npz
 Run it after pit_dig.py --write and roadbed.py; rebuild the skin model from it whenever either changes.
+
+T: near the bank's 2 ft track (Data/Map.json narrowGauge "2ft" segments), the skin's floor (NaN elsewhere). The game
+draws its own roadbed under track (Track/RoadbedBuilder: the ground at 0.217 m under the rail head within 1-1.5 m,
+blended back over 20 m), up to 0.28 m over these tiles (carved 0.5 m under the rail), and it showed through the skin as
+a tan strip under the ties (author, 2026-12-13, screenshot). The floor follows that roadbed plus --cover: flat at the
+rail less 0.217 within --tie-half, smoothstep back to the ground over 20 m, only where the ground lies within 1 m
+under that bed (the bank's top and the incline, not its faces).
 """
 import argparse, json, math, os, sys
 import numpy as np
@@ -21,6 +28,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--plan', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--margin', type=float, default=40.0, help='m round the heap lines to take')
+ap.add_argument('--cover', type=float, default=0.04, help='m of skin over the game roadbed near 2 ft track')
+ap.add_argument('--tie-half', type=float, default=1.5, help='m each side of the 2 ft centre line where the bed is flat')
 a = ap.parse_args()
 P = json.load(open(os.path.join(ROOT, a.plan) if not os.path.isabs(a.plan) else a.plan))
 heaps = [q for q in P['pit']['parts'] if q['kind'] == 'heap']
@@ -45,5 +54,24 @@ from scipy.spatial import cKDTree
 d, _ = cKDTree(pts).query(np.c_[X.ravel(), Z.ravel()]); d = d.reshape(H.shape)
 up = (H - H0 > 0.05) & (d < a.margin)
 lab, _ = ndimage.label(up); keep = np.unique(lab[up & (d < 3.0)]); raised = np.isin(lab, keep[keep > 0])
-np.savez_compressed(a.out, H=H, H0=H0, gx=gx, gz=gz, raised=raised)
+# the 2 ft track over the bank: sample each segment (straight between its nodes) every 0.25 m with its rail height
+M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))
+N, S = M['graph']['nodes'], M['graph']['segments']
+tp_ = []
+for sid, gauge in M['narrowGauge']['segments'].items():
+    if gauge != '2ft' or sid not in S: continue
+    pa, pb = (np.array(N[S[sid][k]]['position'], float) for k in ('a', 'b'))
+    k = max(2, int(np.hypot(*(pb - pa)[[0, 2]]) / 0.25) + 1)
+    tp_.append(pa + (pb - pa) * np.linspace(0, 1, k)[:, None])
+T = np.full(H.shape, np.nan)
+if tp_:
+    TP = np.vstack(tp_); dt, it = cKDTree(TP[:, [0, 2]]).query(np.c_[X.ravel(), Z.ravel()])
+    dt, it = dt.reshape(H.shape), it.reshape(H.shape)
+    bed = TP[it, 1] - 0.217                                   # the game's roadbed level at the nearest track point
+    sx_ = np.clip((dt - a.tie_half) / 20.0, 0, 1); w = 1 - sx_ * sx_ * (3 - 2 * sx_)
+    F = H + (bed - H) * w + a.cover * (w > 0)
+    on = (w > 0) & (bed - H > -0.3) & (bed - H < 1.0) & ndimage.binary_dilation(raised, iterations=2)
+    T[on] = F[on]
+np.savez_compressed(a.out, H=H, H0=H0, gx=gx, gz=gz, raised=raised, T=T)
+print(f'2 ft track over the bank: {np.isfinite(T).sum()} cells, skin raised by up to {np.nanmax(T - H) if np.isfinite(T).any() else 0:.2f} m over the ground')
 print(f'bank: {raised.sum()} cells ({raised.sum() * c * c / 1e4:.2f} ha), up to {np.max(np.where(raised, H - H0, 0)):.1f} m; wrote {a.out}')

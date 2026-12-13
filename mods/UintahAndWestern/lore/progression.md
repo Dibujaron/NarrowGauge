@@ -99,7 +99,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 | Water stops | **Working** (author, 2026-12-08): it is a working railroad, if barely. The old tanks are worn but hold water | Not a milestone; more tanks only if a new siding or helper station needs one |
 | Soldier Creek coal mine | Not built | A milestone, "Tavaputs No. 2 Mine" ($750; [`coalmine/`](coalmine/README.md)): a gravity tipple at the km 29 horseshoe, close to the main where the seam crosses it (author, 2026-12-12; was 1–3 km): tipple track, loads track and supplies track (layout v2, 2026-12-13). Then basin coal can come from the road's own mine instead of over the Wellington dock ([route](nine-mile-route.md#more-along-the-line-options)) |
 | Helpers | **None.** Every train is what one engine can lift | Helper stations (foot of Soldier Creek, Dutch, the summits) are milestones like the sidings |
-| Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; mine at its first contract tier | Sidings, the plateau water stops |
+| Vernal Subdivision, Myton – Vernal – Dyer | **Open** (author, 2026-12-07): to Vernal since ~1897–1900, on to Dyer just finished; no contracts signed: the player signs each when ready, at any tier their reputation allows (author, 2026-12-13: "don't start with any contract at all") | Sidings, the plateau water stops |
 | River Branch | Not built | After "1905": to Theodore first, then on to Tabiona and Hanna (Hanna sawmill) |
 | Mountain Home Branch to Mountain Home and Moon Lake | Not built | After "1905": the homestead boom wants lumber. Mountain Home sawmill opens with it |
 | Grade relocations | Not built | Late milestones, if the final line has any (the lore's 1920s bypasses; ruling grade 3% or 4% not yet settled, 2026-12-08) |
@@ -108,7 +108,7 @@ So a natural start is **about 1903**. As in Railroader generally, there is no st
 
 The road doesn't start with helpers. A thin, run-down road might not keep any, and the old management certainly didn't. The main line starts with **only the sidings it needs to run at all**: short ones at the foot and top of each climb, so a train can double the hill (author, 2026-12-09). The player decides which of the rest to build. (A 2026-12-08 draft had no sidings at all; an earlier one opened with full helper bases.)
 
-This works because the start is light: Dyer at T1 is about 4 cars a day (above), and the rest of the traffic is at its first tier too. One engine with a short train, and one train at a time on each district, needs no meets and no helper. Each siding milestone then fixes a real problem, and the order is up to the player:
+This works because the start is light, if the player starts light: Dyer at T1 is about 4 cars a day (above). One engine with a short train, and one train at a time on each district, needs no meets and no helper. Each siding milestone then fixes a real problem, and the order is up to the player:
 
 - a **meet siding** lets two trains run on a district at once;
 - **doubling** works from the start, on the short sidings at the foot and the top: take half up, set it out, go back for the rest. Without a siding at the top the first half would have nowhere to wait clear of the main, and the engine couldn't get round it;

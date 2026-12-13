@@ -191,6 +191,8 @@ def build_bank(o):
     # 1 m sawtooth where the edge cells dive through the ground)
     lift = np.clip(0.12 + 0.25 * (H - H0), 0.12, o.lift)
     Z = np.where(R, H + lift + rng.uniform(-0.02, 0.02, H.shape), H - 0.12)
+    if "T" in D.files:                                    # under the 2 ft track: up to just below the tie tops
+        T = D["T"][r0:r1, c0:c1]; Z = np.where(np.isfinite(T) & R, np.fmax(Z, T), Z)
     sy, sx = np.gradient(H, gz[1] - gz[0], gx[1] - gx[0]); flat = np.hypot(sx, sy) < 0.12
     b = kit.Builder()
     top_bm, side_bm = b.bm("slag_crust"), b.bm("slag")
