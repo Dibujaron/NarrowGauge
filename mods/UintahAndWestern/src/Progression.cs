@@ -97,7 +97,7 @@ namespace UintahAndWestern
         {
             // lore/coalmine: the road's own coal mine at the km 29 horseshoe. Priced as the base game's Rock Products spur.
             // Objects: lore/coalmine/scenery.py.
-            ("uw-coal-mine", "S-yd-cm-", new[] { "uw-soldier-mine" }, new[] { "cm-tipple", "cm-mine-head", "cm-supply-house", "cm-office", "cm-powder-house" }, "Soldier Creek Mine",
+            ("uw-coal-mine", "S-yd-cm-", new[] { "uw-soldier-mine" }, new[] { "cm-tipple", "cm-mine-head", "cm-supply-house", "cm-office", "cm-powder-house" }, "Tavaputs No. 2 Mine",
                 "Nine Mile Subdivision, km 29: open the road's own coal mine where the seams cross the line at the Soldier Creek horseshoe. A short spur up the draw to a two-track tipple. Coal for the basin, loaded on the narrow gauge.",
                 750),
         };

@@ -1,4 +1,4 @@
-"""Soldier Creek coal mine scenery: the base game's Robinson Gap tipple and mine head, a supply house, a mine office and a
+"""Tavaputs No. 2 (the Soldier Creek coal mine) scenery: the base game's Robinson Gap tipple and mine head, a supply house, a mine office and a
 powder house.
 usage (from the mod folder): python lore/coalmine/scenery.py [--write]
 Writes Map.json objects cm-* (folder Fcm) and replaces only those. src/Progression.cs keeps them hidden until the mine
@@ -75,6 +75,6 @@ if '--write' in sys.argv:
     M = json.load(open(mp, encoding='utf-8'))             # fresh, just before writing (other sessions write it too)
     M['objects'] = {k: v for k, v in M['objects'].items() if not k.startswith(PREFIX)}
     M['objects'].update(dict(objs))
-    M.setdefault('folders', {})[FOLDER] = {'name': 'Soldier Creek Mine'}
+    M.setdefault('folders', {})[FOLDER] = {'name': 'Tavaputs No. 2'}
     tmp = mp + '.tmp'; json.dump(M, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
     print(f'{mp}: wrote {len(objs)} objects')

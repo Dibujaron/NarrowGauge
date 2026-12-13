@@ -1,4 +1,6 @@
-# Soldier Creek coal mine
+# Tavaputs No. 2 (the Soldier Creek coal mine)
+
+**Name** (author, 2026-12-13; was "Soldier Creek Mine"): **Tavaputs No. 2**, for the plateau the main line climbs and the coal under it, a real name of the Uintah Utes as well ([`naming.md`](../naming.md)). The place, not the owner: the mine is worked by the **Tavaputs Fuel Co.**, the U&W's coal subsidiary (railroads of the time mined through a fuel company, as the Rio Grande did through Utah Fuel, and the 1906 Hepburn Act's commodities clause made that the rule). **No. 1** was the construction contractors' drift up the same draw in 1889, opened to coal the work engines and abandoned with bad roof and water when the line was done; it is not on the map (an option: a caved portal and spoil pile up the draw).
 
 The road's own coal mine, in lower Soldier Creek canyon where the line meets the Book Cliffs. Its coal goes north into the basin on the narrow gauge (towns, the Dyer mine, the road's engines), never back onto the Rio Grande ([route](../nine-mile-route.md#more-along-the-line-options)). A milestone: not there at the start ([progression](../progression.md#starting-state-proposal)). Punchlist item 4.
 
@@ -26,15 +28,15 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 
 ## Industry
 
-`industries.json` → `tools/industry_to_map.py --site cm`, in its own area `uw-soldier-mine` ("Soldier Creek Mine").
+`industries.json` → `tools/industry_to_map.py --site cm`, in its own area `uw-soldier-mine` ("Tavaputs No. 2").
 
-`uw-soldier-mine`, **Soldier Creek Mine**, under contract:
+`uw-soldier-mine`, **Tavaputs No. 2** (industry "Tavaputs Fuel Co."), under contract:
 - **Tipple**: an `IndustryLoader` for `rr/coal` into hoppers (`HM*`, `HT*`) on track 1 from 246 m (just below the tipple) to 331 m (85 m, about 8 hoppers): empties ordered there, loads ordered away. **400,000 lb/day at T5** (first cut): about 4 of the 100k 2-bay hoppers a day, half a car a day at T1. Three times Myton Lumber & Coal's 133,000, so there is coal left for the coaling towers once they stop being infinite (punchlist item 14). The loads track has no span: loads wait there for the road.
 - **Supply house**: an `IndustryUnloader` for `rr/mining-supplies` in boxcars (`XM`) on the supplies track (48–61 m, one car), 40,000 lb/day used (first cut), loads ordered in and empties sent away, as at Dyer.
 
 ## Scenery
 
-`scenery.py` → Map.json objects `cm-*` (folder "Soldier Creek Mine"), all base game, hidden until the mine is built:
+`scenery.py` → Map.json objects `cm-*` (folder "Tavaputs No. 2"), all base game, hidden until the mine is built:
 
 - **Tipple**: `rr/robinson-mine` (Robinson Gap Coal Mine Tipple) on track 1's curve at 258 m, at the track's height, as the base map seats it at its Alarka Jct coal loader. The building stands on the inside of the curve (north), against the draw's north side.
 - **Mine head** (portal): `rr/robinson-mine-head` on its pad at the rails' level, its near face 6 m past the end of track 1.
@@ -44,7 +46,7 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 
 ## Milestone
 
-`src/Progression.cs`, `IndustrySpurs`: **"Soldier Creek Mine"**, $750 (the base game's Rock Products spur). Two map features:
+`src/Progression.cs`, `IndustrySpurs`: **"Tavaputs No. 2 Mine"**, $750 (the base game's Rock Products spur). Two map features:
 
 - `uw-coal-mine`, unlocked when the milestone is bought: track group `uw-coal-mine` (every `S-yd-cm-*` segment, the switch on the main included), hidden until then, then built by MoW crews like the sidings.
 - `uw-coal-mine-works`, unlocked when it **completes**: the industry (`includeIndustryIds`) and the scenery (`mapObjectsEnableOnUnlock`). A feature not unlocked disables its industries at load (`MapFeatureEnablePolicy`, initial pass), so the mine isn't in the Company window and orders nothing, and its buildings are hidden. `MapFeatureManager.Awake` indexes map objects by feature before our features exist, so `EnsureFeatures` adds ours to that index (otherwise an object no feature lists is always shown).

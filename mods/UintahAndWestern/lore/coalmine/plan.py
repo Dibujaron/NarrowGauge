@@ -1,4 +1,4 @@
-"""Soldier Creek coal mine track plan: the road's own coal mine, at the horseshoe in lower Soldier Creek canyon.
+"""Tavaputs No. 2 (the Soldier Creek coal mine) track plan: the road's own coal mine, at the horseshoe in lower Soldier Creek canyon.
 usage (from the mod folder): python lore/coalmine/plan.py
 Writes lore/coalmine/plan.json (tracks for tools/yard_to_map.py --site cm) and prints the ground along each track.
 
