@@ -35,6 +35,7 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
 - [ ] **Tavaputs No. 2, the Soldier Creek coal mine** (item 4): spur hidden at the start, the milestone, the industry and buildings appearing on completion, cars loading at the tipple, empties dropped through it on the 2.5%, the supply house's boxcars, the main-line switch (0.6 cm at the frog in 3D).
 - [ ] **Engine service** (item 14): water towers and coaling towers take water and coal; one tower's side checked.
 - [ ] **Stations** (item 15): a depot with no components accepted; passengers at the ten stations.
+- [ ] **Wellington creek, manual review** (author, 2026-12-13: "I'll get to it"): creek-006 (`creek-f7c53a9e23`) through east Wellington, 100 North to past 400 East. The tiles have no channel there (ground 1648.2–1649.2 m, the spline held flat at 1647.09 m), so the bed is only what the river builtin cuts at load, and the bridge streets now carry 1 m butt caps to keep their roadbed out of it (item 8). Look at it in game: is there water, a channel and banks under both bridges, and does the flat 1647.09 m reach read as a creek? Fix by hand if not.
 - [ ] **Wellington road bridges** (item 8): replaced 2026-12-13 by `ws-road-bridge-14`. Check: deck flush with the street at both ends, the bents and bulkheads read from the creek, nothing floating. Also water and a channel under both.
 - [ ] **Weather** (Climate): `/weather forecast` over a day or two.
 - [ ] **Map labels** (Map): shown, the right way up, sensible size at both zoom ends, moving with the map.
