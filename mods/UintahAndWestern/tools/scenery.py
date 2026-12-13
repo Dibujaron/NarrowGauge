@@ -273,7 +273,7 @@ class Scene:
             self.trees_.append(dict(a=a, b=b, L=L, yaw=yaw, width=width, label=label, folder=folder, clear=clear, poly=poly,
                                    biome=biome))
 
-    def street_trees(self, key, side, s0, s1, off=None, width=2.5, label='Street trees'):
+    def street_trees(self, key, side, s0, s1, off=None, width=2.5, label='Street trees', biome=50):
         """Trees along one side of a street from s0 to s1, off m out from the centreline (default: 1.5 m beyond the
         edge). Breaks the row wherever it would come within 3 m of another street, 6 m of track or 1 m of a prop,
         so place the props first."""
@@ -309,7 +309,7 @@ class Scene:
                 turn = abs((math.degrees(math.atan2(d2[0], d2[1]) - math.atan2(d1[0], d1[1])) + 180) % 360 - 180)
                 if np.hypot(*d1) >= 25 or turn > 3: keepi.append(i)
             keepi.append(len(q) - 1)
-            self.trees(q[keepi], width, label)
+            self.trees(q[keepi], width, label, biome=biome)
 
     def fill(self, box, ok, cell=4.0, biome=30, label='Yards', folder='Yards'):
         """Land cover over every cell of box (x0, z0, x1, z1) where ok(x, z) holds, as few rectangles as it can:
@@ -379,6 +379,7 @@ class Scene:
         for k, st in self.streets.items():
             for v in np.arange(0, st['s'][-1], 1.0):
                 p, _ = self.at(k, v); SP.append((p[0], p[1], st['width'] / 2, k))
+        if not SP: SP = [(1e9, 1e9, 0.0, '-')]                      # a scene without streets: one far-off dummy sample
         SPa = np.array([q[:3] for q in SP]); SPk = [q[3] for q in SP]; stree = cKDTree(SPa[:, :2])
         for i, p in enumerate(self.props):
             E = edge_pts(p['poly'])

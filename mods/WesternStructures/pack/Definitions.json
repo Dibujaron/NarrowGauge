@@ -165,6 +165,208 @@
           }
         }
       }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-stack-80",
+      "metadata": {
+        "name": "Smelter Stack, 80 m",
+        "description": "Tapered round brick smelter stack on a 9 m square pedestal (10 m tall, stone courses), corbelled cap, soot-blackened top; 80 m from the ground to the lip. Origin at ground level at the stack's centre; the dust flue comes in on the -Z face (a stone-framed inlet 4.2 m wide). The pedestal runs 4 m below the origin for sloping ground.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "stack",
+          "brick"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-stack-80",
+        "cullingRadius": 120,
+        "components": {
+          "foundation": {
+            "kind": "RectangleMapMask",
+            "name": "Foundation",
+            "size": [
+              10.0,
+              10.0
+            ],
+            "order": 1,
+            "falloff": 2.0,
+            "enableObjectMask": true,
+            "enableSetHeight": true,
+            "enableCutTrees": true,
+            "transform": {
+              "position": [
+                0,
+                -0.05,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-flue-12",
+      "metadata": {
+        "name": "Smelter Dust Flue, 12 m",
+        "description": "Brick dust flue segment: 4.2 m wide, walls 3 m, arched brick roof, buttresses every 3 m. Origin at ground level on the centreline at one end; the segment runs 12 m along -Z. Segments butt end to end and may be pitched to the slope; the walls run 2 m below the origin.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "flue",
+          "brick"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-flue-12",
+        "cullingRadius": 20
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-furnace",
+      "metadata": {
+        "name": "Smelter Blast-Furnace Building",
+        "description": "Brick blast-furnace building, 75 x 20 m, 12 m to the eaves, louvred monitor along the ridge, five furnace downtakes through the roof. Open tapping shed (7 m) along -X; feed-floor doors 8 m up on the +X wall where charge-car bridges come in. Origin at floor level at the centre of the footprint; the dust flue butts either end. Walls run 6 m below the floor for sloping ground.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "brick",
+          "furnace"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-furnace",
+        "cullingRadius": 50
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-roaster",
+      "metadata": {
+        "name": "Smelter Roaster House",
+        "description": "Brick roaster house, 28 x 22 m, 13 m to the eaves, two iron stacks to 28 m. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "brick",
+          "roaster"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-roaster",
+        "cullingRadius": 30
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-converter",
+      "metadata": {
+        "name": "Smelter Converter Shed",
+        "description": "Tall corrugated-iron converter shed, 40 x 18 m, 16 m to the eaves, louvred monitor, big doors in both ends. Origin at floor level at the centre of the footprint; walls run 6 m below the floor.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "iron",
+          "converter"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-converter",
+        "cullingRadius": 30
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-bins",
+      "metadata": {
+        "name": "Smelter Ore Bins",
+        "description": "Row of timber ore-bedding bins, 70 x 10 m and 9 m tall, conveyor house along the top (entered at the -Z end), gates over a charge-car deck on bents along -X. Origin at the deck's level on the bins' centreline, mid-length; body and bents run 10 m below.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "timber",
+          "bins"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-bins",
+        "cullingRadius": 45
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-hopper",
+      "metadata": {
+        "name": "Smelter Track-Hopper House",
+        "description": "Board-and-batten house over the end of an ore track, 20 x 9 m: hoppers dump into the pits below; the conveyor's foot is under a lean-to on +X. Origin at the rail head on the track's centreline, mid-length; the track runs along Z through open ends.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "timber",
+          "ore"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-hopper",
+        "cullingRadius": 18
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-bridge-20",
+      "metadata": {
+        "name": "Smelter Charge-Car Bridge, 20.5 m",
+        "description": "Level timber bridge for charge cars, 4 m deck with a 2 ft track and rails, on braced bents whose legs run 12 m below the deck. Origin at deck level on the centreline at one end; runs 20.5 m along -Z.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "timber",
+          "bridge"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-bridge-20",
+        "cullingRadius": 15
+      }
+    },
+    {
+      "identifier": "dibujaron/ws-smelter-gallery",
+      "metadata": {
+        "name": "Smelter Conveyor Gallery, Mount Royal",
+        "description": "Covered conveyor gallery of corrugated iron on timber bents, made for the Mount Royal smelter: 73.1 m long, rising 6.1 m. Origin at deck level on the centreline at the low end; runs along -Z. Legs run 12 m below the low end.",
+        "tags": [
+          "western",
+          "industry",
+          "smelter",
+          "timber",
+          "conveyor"
+        ],
+        "credits": "dibujaron; textures Poly Haven (CC0)"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "./smelter-gallery",
+        "cullingRadius": 45
+      }
     }
   ]
 }

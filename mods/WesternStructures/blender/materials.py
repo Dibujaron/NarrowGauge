@@ -36,6 +36,13 @@ MATERIALS = {
     "timber": dict(src="weathered_planks", tint=(0.36, 0.31, 0.26), chroma=0.2, tile=2.4, metal=0.0, wear=0.3, size=512),
     "brick": dict(src="red_brick", tint=None, tile=1.5, metal=0.0, wear=0.3, size=512),
     "iron": dict(colour=(0.018, 0.017, 0.016), rough=0.55, metal=0.7, wear=0.0),
+    # --- smelter: common brick weathered by smelter smoke, soot-blackened toward the stack top ---
+    "stack_brick": dict(src="red_brick", tint=(0.50, 0.33, 0.25), chroma=0.5, tile=1.5, metal=0.0, wear=0.35, size=512),
+    "soot": dict(src="red_brick", tint=(0.17, 0.14, 0.13), chroma=0.25, tile=1.5, metal=0.0, wear=0.5, size=512),
+    "flue_stone": dict(colour=(0.36, 0.33, 0.30), rough=0.9, metal=0.0, wear=0.4),
+    # smelter works: small-pane industrial windows read as dark panels; rusty corrugated iron walls
+    "window_dark": dict(colour=(0.025, 0.027, 0.03), rough=0.25, metal=0.2, wear=0.0),
+    "rust_iron": dict(src="worn_corrugated_iron", tint=(0.42, 0.30, 0.24), chroma=0.4, tile=1.8, metal=0.4, wear=0.3),
 }
 
 

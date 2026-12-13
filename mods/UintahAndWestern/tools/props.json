@@ -949,6 +949,146 @@
    "foundation": false,
    "note": "timber pile bridge: 14 m long (local z), 5.2 m deck, deck top about 1.13 m above the origin, piles to -3 m (bounds from the bundle, 2026-12-11)",
    "height": 4.13
+  },
+  "rtm.mow.nick-building-pack/copper-concentrate-mill": {
+   "front": "+x",
+   "min": [
+    -50.64,
+    -37.62
+   ],
+   "max": [
+    50.64,
+    37.62
+   ],
+   "height": 53.61,
+   "foundation": false,
+   "note": "hillside mill: flat base at y 0, roofs step down from the 54 m tower block at -X to a 10-25 m wing across +X (x 15..50, z -38..38); the -X half is a 12-17 m wide spine. Sink the -X end into a slope. Bounds from the bundle, 2026-12-13"
+  },
+  "dibujaron/ws-smelter-stack-80": {
+   "front": "-z",
+   "min": [
+    -4.85,
+    -4.85
+   ],
+   "max": [
+    4.85,
+    4.85
+   ],
+   "height": 80.0,
+   "foundation": true,
+   "note": "flue inlet on the -Z face"
+  },
+  "dibujaron/ws-smelter-flue-12": {
+   "front": "-z",
+   "min": [
+    -2.55,
+    -12.0
+   ],
+   "max": [
+    2.55,
+    0.0
+   ],
+   "height": 4.0,
+   "foundation": false,
+   "note": "segment runs from the origin along -Z; pitch to the slope"
+  },
+  "dibujaron/ws-smelter-furnace": {
+   "front": "-x",
+   "min": [
+    -17.4,
+    -38.0
+   ],
+   "max": [
+    11.2,
+    38.0
+   ],
+   "height": 20.3,
+   "foundation": false,
+   "note": "blast-furnace building: floor at y 0, walls 6 m below; open tapping shed on -X, feed-floor doors 8 m up on +X (FBX export mirrors Blender X)"
+  },
+  "dibujaron/ws-smelter-roaster": {
+   "front": "-x",
+   "min": [
+    -11.5,
+    -14.5
+   ],
+   "max": [
+    11.5,
+    14.5
+   ],
+   "height": 28.0,
+   "foundation": false,
+   "note": "roaster house, two iron stacks to 28 m; walls 6 m below the floor"
+  },
+  "dibujaron/ws-smelter-converter": {
+   "front": "-x",
+   "min": [
+    -9.5,
+    -20.5
+   ],
+   "max": [
+    9.5,
+    20.5
+   ],
+   "height": 22.3,
+   "foundation": false,
+   "note": "converter shed, corrugated iron; walls 6 m below the floor"
+  },
+  "dibujaron/ws-smelter-bins": {
+   "front": "-x",
+   "min": [
+    -10.5,
+    -36.2
+   ],
+   "max": [
+    5.5,
+    36.2
+   ],
+   "height": 13.6,
+   "foundation": false,
+   "note": "ore bins: origin at the charge-deck level; gates and deck on -X, body and bents 10 m below; conveyor house door at the -Z end"
+  },
+  "dibujaron/ws-smelter-hopper": {
+   "front": "+x",
+   "min": [
+    -5.0,
+    -10.5
+   ],
+   "max": [
+    7.7,
+    10.5
+   ],
+   "height": 9.4,
+   "foundation": false,
+   "note": "track-hopper house over the track (origin at rail head on the centreline); gallery foot under the lean-to on +X"
+  },
+  "dibujaron/ws-smelter-bridge-20": {
+   "front": "-z",
+   "min": [
+    -2.4,
+    -20.54
+   ],
+   "max": [
+    2.4,
+    0.05
+   ],
+   "height": 1.2,
+   "foundation": false,
+   "note": "charge-car bridge, deck at the origin running 20.5 m along -Z; legs 12 m below"
+  },
+  "dibujaron/ws-smelter-gallery": {
+   "front": "-z",
+   "min": [
+    -2.3,
+    -73.2
+   ],
+   "max": [
+    2.3,
+    0.59
+   ],
+   "height": 9.9,
+   "foundation": false,
+   "note": "conveyor gallery made for this site: low end at the origin, runs 73.1 m along -Z rising 6.1 m; legs 12 m below"
   }
  }
 }

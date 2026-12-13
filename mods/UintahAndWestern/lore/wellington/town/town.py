@@ -322,6 +322,10 @@ n_yards = S.fill((X200W - 150, -72460, X400E + 45, Z300N + 45), yard, cell=4.0, 
 for key in ('100n', '100n-e', '200n', '300n', '100e', '200e', '300e', '400e', '400e-n', '100w', '200w', '100nw', 'main', 'wye'):
     L_ = S.streets[key]['s'][-1]
     for side in ('L', 'R'): S.street_trees(key, side, 0.0, L_)
+# Smelter Road: out on the bare flat a dirt street is the same colour as the ground (Dirt and Bare draw one slot), so
+# brush along both ditches (land cover Shrub: sage ground and bushes) shows where it runs (2026-12-13)
+for side in ('L', 'R'):
+    S.street_trees('smelter', side, 0.0, S.streets['smelter']['s'][-1], width=3.0, label='Smelter Road brush', biome=40)
 
 # ---- check, draw, write -------------------------------------------------------------------------------------------
 probs = S.check()

@@ -9,6 +9,10 @@
 | `blender/enginehouse.py` | Frame enginehouse: `--stalls`, `--length` and others |
 | `blender/depot.py` | Victorian union depot for an island between two tracks: freight wing, two-storey centre block with an operator's bay on each side, waiting wing, clock tower and porch on the street end. `--view platform\|street\|air` or `--cam=tx,ty,tz,dist,az,el` for previews |
 | `blender/station_platform.py` | Timber platform segment: plank deck, heavy nosing and fascia on both track edges. `--width`, `--length` (not `platform.py`: that name shadows Python's own module) |
+| `blender/smelter_stack.py`, `smelter_flue.py` | Smelter stack (80 m, brick on a stone-trimmed pedestal) and dust flue segment (12 m, pitched to the ground in the map) |
+| `blender/smelter_works.py` | Smelter works buildings: `--kind furnace` (brick, monitor, tapping shed, feed-floor doors), `roaster`, `converter` |
+| `blender/smelter_bins.py` | `--kind bins` (timber ore bins, conveyor house, charge-car deck) or `hopper` (track-hopper house) |
+| `blender/smelter_trestle.py` | `--kind bridge` (charge-car bridge) or `gallery` (covered conveyor), `--length`, `--rise` |
 | `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
 | `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
 | `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |
@@ -30,6 +34,7 @@ tools/build.sh
 ## Conventions
 
 - 1 Blender unit = 1 m. Origin at rail head on the building's centreline at the door face. In Unity the building runs along **-Z** from the doors.
+- The FBX export **mirrors X**: Blender +Y is Unity -Z, and Blender +X is Unity **-X** (checked from the prefab bounds, 2026-12-13). Write props.json bounds from the build log's prefab bounds.
 - Avoid coplanar faces (trim flush with the roof and the like): they z-fight in game. Offset by 5–35 mm.
 - Wear (the shader's brown grime) is set per material; the shader default of 1.0 is far too dirty.
 
@@ -38,4 +43,4 @@ tools/build.sh
 - [ ] Enginehouse interior: rafters and trusses (author, 2026-12-09: "if we're gonna productionize this", not urgent)
 - [ ] LODs and colliders (none yet)
 - [ ] Depot: a station name board; see it and the platforms in game
-- [ ] Ewing works, smelter stacks / ore trestle / slag, false-front towns: see `lore/buildings.md`
+- [ ] Ewing works, smelter slag dump and office, false-front towns: see `lore/buildings.md`
