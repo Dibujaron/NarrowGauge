@@ -8,7 +8,8 @@ Both are timber decks on vertical bents every ~6 m whose legs run --sink below t
 ground can take any shape under them. Origin on the centreline at the deck's level at the low (start) end;
 the deck runs --length along Y (Unity -Z), rising --rise to the far end.
 bridge:  4 m deck with a 2 ft charge-car track and rails, level by default.
-gallery: a 3.2 m wide, 3 m high covered conveyor house of corrugated iron on the deck, small windows.
+gallery: a 3.2 m wide, 3 m high covered conveyor house of corrugated iron on the deck, small windows; closed at
+         the low end, which is set into the ground (the belt comes up from a tunnel).
 """
 import argparse
 import math
@@ -26,6 +27,8 @@ def args():
     p.add_argument("--length", type=float, default=15.0)
     p.add_argument("--rise", type=float, default=0.0)
     p.add_argument("--sink", type=float, default=12.0)
+    p.add_argument("--end-shear", type=float, default=0.0,
+                   help="cut the far end on a slant: its face moves dy = shear * x along the run (to meet a wall at an angle)")
     p.add_argument("--render")
     p.add_argument("--fbx")
     return p.parse_args(argv)
@@ -74,6 +77,9 @@ def build(o):
             if s > 0:
                 prof = prof[::-1]
             b.prism("roof", prof, (0, -0.3, -0.3 * R / L), (0, L + 0.3, R + 0.3 * R / L))
+        # the low end is closed: it rises out of the ground there (the belt comes up from the track hopper's pits)
+        b.box("rust_iron", -gw - 0.04, gw + 0.04, -0.04, 0.04, -0.3, H)
+        b.prism("rust_iron", [(-gw - 0.04, H), (gw + 0.04, H), (0, H + gw * tan)], (0, -0.04, 0), (0, 0.04, 0))
         nw = max(1, int(L / 6))
         for i in range(nw):
             y = (i + 0.5) * L / nw
@@ -89,6 +95,13 @@ def build(o):
             for i in range(int(L / 2) + 1):
                 y = min(L - 0.06, i * 2.0)
                 b.box("timber", x - 0.05, x + 0.05, y - 0.05, y + 0.05, z(y), z(y) + 1.05)
+    if o.end_shear:
+        for bm in b.parts.values():
+            for v in bm.verts:
+                if v.co.y >= L - 0.001:
+                    dy = v.co.x * o.end_shear
+                    v.co.y += dy
+                    v.co.z += dy * R / L
     return b.finish(f"smelter_{o.kind}")
 
 

@@ -1049,18 +1049,18 @@
    "note": "ore bins: origin at the charge-deck level; gates and deck on -X, body and bents 10 m below; conveyor house door at the -Z end"
   },
   "dibujaron/ws-smelter-hopper": {
-   "front": "+x",
+   "front": "-z",
    "min": [
     -5.0,
     -10.5
    ],
    "max": [
-    7.7,
+    5.0,
     10.5
    ],
    "height": 9.4,
    "foundation": false,
-   "note": "track-hopper house over the track (origin at rail head on the centreline); gallery foot under the lean-to on +X"
+   "note": "track-hopper house over a stub track (origin at rail head on the centreline): open -Z end, closed +Z end past the bumper"
   },
   "dibujaron/ws-smelter-bridge-20": {
    "front": "-z",
@@ -1080,15 +1080,15 @@
    "front": "-z",
    "min": [
     -2.3,
-    -73.2
+    -75.25
    ],
    "max": [
     2.3,
-    0.59
+    0.77
    ],
-   "height": 9.9,
+   "height": 13.2,
    "foundation": false,
-   "note": "conveyor gallery made for this site: low end at the origin, runs 73.1 m along -Z rising 6.1 m; legs 12 m below"
+   "note": "conveyor gallery made for this site: closed low end set in the ground at the origin, runs ~74 m along -Z rising 9.4 m; top end cut on a slant to meet the bins wall; legs 12 m below"
   }
  }
 }

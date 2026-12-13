@@ -447167,9 +447167,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-smelter-hopper",
       "position": [
-        -57909.782,
+        -57908.959,
         1668.5,
-        -72162.243
+        -72163.628
       ],
       "rotation": [
         0.0,
@@ -447187,13 +447187,13 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-smelter-gallery",
       "position": [
-        -57916.728,
-        1669.1,
-        -72162.298
+        -57918.149,
+        1665.816,
+        -72166.76
       ],
       "rotation": [
         0.0,
-        116.551,
+        120.136,
         0.0
       ],
       "scale": [

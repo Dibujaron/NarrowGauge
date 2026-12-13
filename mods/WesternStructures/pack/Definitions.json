@@ -292,7 +292,7 @@
       "identifier": "dibujaron/ws-smelter-bins",
       "metadata": {
         "name": "Smelter Ore Bins",
-        "description": "Row of timber ore-bedding bins, 70 x 10 m and 9 m tall, conveyor house along the top (entered at the -Z end), gates over a charge-car deck on bents along -X. Origin at the deck's level on the bins' centreline, mid-length; body and bents run 10 m below.",
+        "description": "Row of timber ore-bedding bins, 70 x 10 m and 9 m tall, conveyor house along the top (entered at the -Z end), gates over a charge-car deck on bents along -X, with a turntable at each of three bridges (Z = +22, 0, -22). Origin at the deck's level on the bins' centreline, mid-length; body and bents run 10 m below.",
         "tags": [
           "western",
           "industry",
@@ -312,7 +312,7 @@
       "identifier": "dibujaron/ws-smelter-hopper",
       "metadata": {
         "name": "Smelter Track-Hopper House",
-        "description": "Board-and-batten house over the end of an ore track, 20 x 9 m: hoppers dump into the pits below; the conveyor's foot is under a lean-to on +X. Origin at the rail head on the track's centreline, mid-length; the track runs along Z through open ends.",
+        "description": "Board-and-batten house over the end of an ore track, 20 x 9 m: the track runs in through the open -Z end to its bumper inside; hoppers are shoved in, dump into the pits and are pulled back out. Origin at the rail head on the track's centreline, mid-length.",
         "tags": [
           "western",
           "industry",
@@ -345,14 +345,14 @@
       "definition": {
         "kind": "Prop",
         "modelIdentifier": "./smelter-bridge-20",
-        "cullingRadius": 15
+        "cullingRadius": 26
       }
     },
     {
       "identifier": "dibujaron/ws-smelter-gallery",
       "metadata": {
         "name": "Smelter Conveyor Gallery, Mount Royal",
-        "description": "Covered conveyor gallery of corrugated iron on timber bents, made for the Mount Royal smelter: 73.1 m long, rising 6.1 m. Origin at deck level on the centreline at the low end; runs along -Z. Legs run 12 m below the low end.",
+        "description": "Covered conveyor gallery of corrugated iron on timber bents, made for the Mount Royal smelter: it rises out of the ground (closed low end) to the ore bins' conveyor house, its top end cut on a slant to meet that wall. Origin at deck level on the centreline at the low end; runs along -Z. Legs run 12 m below the low end.",
         "tags": [
           "western",
           "industry",
@@ -365,7 +365,7 @@
       "definition": {
         "kind": "Prop",
         "modelIdentifier": "./smelter-gallery",
-        "cullingRadius": 45
+        "cullingRadius": 85
       }
     }
   ]

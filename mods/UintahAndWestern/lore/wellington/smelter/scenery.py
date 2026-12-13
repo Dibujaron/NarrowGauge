@@ -59,17 +59,24 @@ v0, v1 = BIV + 10.3, FV - 10.0 - 1.2
 BR_L = round(v1 - v0, 2)
 for i, d in enumerate((-22.0, 0.0, 22.0)):                                 # the furnace's feed doors (Blender y)
     put('bridge-20', FU + d, v0, BV + 180.0, f'Feed-floor bridge {i + 1}', FEED)
-# track hopper: over the last 20 m of the ore track; its lean-to (Blender -X = local +X, yaw + 90) toward the Rio Grande
-HU, HV = 155.0, 4.45                                                         # the track sits ~4.5 m off the frame line here
+# track hopper: over the end of the ore track, its closed end 2.5 m past the bumper and the open end (Blender +Y =
+# local -Z, bearing yaw + 180) facing the incoming track. Hoppers are shoved in, dumped and pulled back out.
+TP = S.track.P[:, [0, 2]] - A0
+near = (np.abs(TP @ V - 5.0) < 4.0) & (TP @ U > 100.0) & (TP @ U < 220.0) & np.array(['-sm-' in k for k in S.track.sid])
+U_BUMP = float((TP @ U)[near].max())
+HU, HV = U_BUMP + 2.5 - 10.0, 4.45                                          # the track sits ~4.5 m off the frame line here
 hp = W(HU, HV)
 rail = float(S.track.dist(hp)[1][0][1])                                    # the rail's height there
 put('hopper', HU, HV, BV - 90.0, 'Track-hopper house', rail, clear=-1.0)
-# conveyor gallery: from the hopper's lean-to (Blender x -6, y +3.5; Blender +Y is local -Z, bearing BU + 180 = -u)
-# to the bins' conveyor-house door at their Blender +Y end (u = BIU + 35), floor 9.2 above the deck
-g0 = W(HU - 3.5, HV + 6.0); g1 = W(BIU + 35.0, BIV)
-gy0 = (rail if rail else S.ground.h(*g0)) + 0.6; gy1 = FEED + 9.2
+# conveyor gallery: the belt leaves the pits underground and the gallery rises out of the ground 5 m off the house's
+# downhill wall, up to the bins' conveyor-house door at their Blender +Y end (u = BIU + 35), floor 9.2 above the deck.
+# Its top end is cut on a slant to lie flat on that wall (which runs along V).
+g0 = W(HU - 2.0, HV + 4.5 + 5.0); g1 = W(BIU + 35.0, BIV)
+gy0 = S.ground.h(*g0) - 0.8; gy1 = FEED + 9.2
 GL = float(np.hypot(*(g1 - g0))); GR = gy1 - gy0
-gp = S.prop(WS + 'gallery', float(g0[0]), float(g0[1]), (brg(*(g1 - g0)) + 180.0) % 360, label='Conveyor gallery', folder=F_,
+GH = brg(*(g1 - g0))
+G_SHEAR = 1.0 / math.tan(math.radians(BV - GH))                            # dy = shear * x (Blender frame) at the top end
+gp = S.prop(WS + 'gallery', float(g0[0]), float(g0[1]), (GH + 180.0) % 360, label='Conveyor gallery', folder=F_,
             clear=2.5, y=gy0, pad=False)
 gp['group'] = 'works'
 
@@ -97,7 +104,7 @@ st['group'] = 'works'
 # ---- check, draw, write ---------------------------------------------------------------------------------------------
 probs = S.check()
 print(f'frame: ore track bearing {BU:.1f}, down the step {BV:.1f}')
-print(f'bridges {BR_L:.2f} m; gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f} (rail {rail}); flue {N_SEG} x {SEG:.2f} m, '
+print(f'bumper at u {U_BUMP:.1f}; bridges {BR_L:.2f} m; gallery {GL:.2f} m rising {GR:.2f} m from {gy0:.2f}, end shear {G_SHEAR:.3f}; flue {N_SEG} x {SEG:.2f} m, '
       f'floor {yy[0]:.2f} -> {yy[-1]:.2f}; stack on {ys:.2f}')
 for p in S.props:
     if p['id'].endswith(('flue-12', 'bridge-20')): continue
