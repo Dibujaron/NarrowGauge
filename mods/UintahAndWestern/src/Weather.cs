@@ -15,27 +15,37 @@ namespace UintahAndWestern
     /// (TimeWeather.WeatherIdLookup): 0 clear, 1-3 cloudy, 7-8 overcast, 4 fog, 5 rain, 9-12 rain light/medium/spray/storm.
     /// There are no seasons and no snow preset (snow is only an Enviro blend value), so winter snow is out of reach.
     ///
-    /// So on U&amp;W the WeatherSystem gets a copy of its profile with: no fog; the anchors moved up the noise range, so
-    /// clear and light cloud cover most of it; and rain only as the storm preset at the top end: short, local storms
-    /// drifting through rather than days of drizzle. The original profile comes back on any other map.
+    /// So on U&amp;W the WeatherSystem gets a copy of its profile with: no fog; anchors fitted to the basin's record
+    /// (mostly clear or partly cloudy, a few per cent wet: light rain, then a thunderstorm preset at the very top); and
+    /// a weak pressure stretch, so storms stay rare. The original profile comes back on any other map.
     /// </summary>
     internal static class UwWeather
     {
         // noise -> preset id. The base game's: 0.125 clear, 0.325 cloudy1, 0.5 cloudy2, 0.7 overcast1, 0.9 rain.
+        //
+        // Fitted (2026-12-13) to the Uinta Basin's record, year round since the game has no seasons. Sources: WeatherSpark,
+        // Vernal Regional Airport (clear, mostly clear or partly cloudy 76% of the time in September, the clearest month;
+        // overcast or mostly cloudy 49% in February, the cloudiest; wet days (0.04 in or more) 2.2-4.8 a month; rain the
+        // usual precipitation 9.4 months of the year). Roosevelt: about 7.5 in a year, cold semi-arid (BSk). Thunderstorms:
+        // the July-September monsoon, short afternoon cells; Salt Lake City has about 35 thunderstorm days a year.
+        // Target, a year's average: about two thirds clear or partly cloudy, a third mostly cloudy or overcast, a few per
+        // cent wet, split between light rain and storms. Simulated with the game's noise, pressure curve and these
+        // anchors: clear 36%, cloudy1 27%, cloudy2 19%, overcast 11%, light rain 4%, storm 3%.
+        // Not modelled: the basin's winter inversions (days to weeks of low cloud and ice fog); fog is off (author).
         private static readonly (float noise, int id)[] Anchors =
         {
-            (0.45f, 0),   // clear up to here
-            (0.70f, 1),   // cloudy1
-            (0.85f, 2),   // cloudy2: afternoon build-up
-            (0.94f, 7),   // overcast1
-            (0.995f, 12), // rain-storm: a thunderstorm cell
+            (0.27f, 0),   // clear
+            (0.52f, 1),   // cloudy1: partly cloudy
+            (0.67f, 2),   // cloudy2: mostly cloudy, afternoon build-up
+            (0.82f, 7),   // overcast1
+            (0.975f, 9),  // light rain
+            (1.0f, 12),   // rain-storm: a thunderstorm cell, only where the noise saturates
         };
 
-        // The pressure field stretches the noise by up to 1 + this: below mid pressure noise * stretch, so low pressure
-        // pushes it up to 1.0 (the storm anchor) over a large share of the map. The base game's 0.5 gave storms ~17% of
-        // the time with the first anchors (2026-12-13, author: thunderstorming in game; simulated with the game's noise
-        // and pressure curve). 0.1 with the anchors above: ~60% clear, ~24% cloudy1, ~8% cloudy2, ~3% overcast, ~5% storm.
-        private const float PressureAmplitude = 0.1f;
+        // The pressure field stretches the noise by up to 1 + this: below mid pressure noise * stretch, which pushes it to
+        // 1.0 (the storm anchor) over a large share of the map. The base game's 0.5 gave storms ~17% of the time with our
+        // first anchors (author, 2026-12-13: thunderstorming in game). At 0.05 the noise saturates ~3% of the time.
+        private const float PressureAmplitude = 0.05f;
 
         private static WeatherProfile _original, _desert;
         private static readonly AccessTools.FieldRef<WeatherSystem, WeatherProfile> ProfileRef =
