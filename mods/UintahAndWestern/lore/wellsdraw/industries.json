@@ -1,0 +1,63 @@
+{
+  "site": "wd",
+  "area": "uw-wells-draw",
+  "prefix": "S-sd-wells-draw-",
+  "areaDef": {
+    "name": "Wells Draw",
+    "at": [
+      -7712.4,
+      -25470.7
+    ],
+    "radius": 250.0,
+    "tagColor": "d8c8a0ff",
+    "order": 118
+  },
+  "_doc": "Sheep shearing pens and a wool siding on the Gate plateau, in Wells Draw (lore/nine-mile-route.md, the emptiest stretch: km 76-112), on a house track open from the start (tools/siding_to_map.py --name wells-draw --km 101.68 101.93 --side right: the flattest 250 m between Fivemile and Gilsonite, -1.2%), written by tools/industry_to_map.py --site wd; buildings from lore/linetowns/towns.py --only wd. Wool (our load dibujaron/uw-wool) and sheep (dibujaron/uw-livestock) out by boxcar. Rates: lore/progression.md, First cut.",
+  "industries": {
+    "uw-wells-draw-pens": {
+      "name": "Wells Draw Shearing Pens",
+      "at": [
+        -7717.5,
+        -25470.0
+      ],
+      "usesContract": true,
+      "spans": {
+        "pens": [
+          "rail:rail-sd-wells-draw-00",
+          50,
+          200
+        ]
+      },
+      "components": {
+        "wool": {
+          "kind": "IndustryLoader",
+          "name": "Wells Draw Shearing Pens (wool)",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "dibujaron/uw-wool",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "pens"
+          ],
+          "carTypeFilter": "XM*"
+        },
+        "sheep": {
+          "kind": "IndustryLoader",
+          "name": "Wells Draw Shearing Pens (sheep)",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "dibujaron/uw-livestock",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "pens"
+          ],
+          "carTypeFilter": "XM*"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "site": "th",
+  "area": "uw-tp-theodore",
+  "prefix": "S-sd-theodore-house-",
+  "_doc": "Theodore's industries (the county seat, the real Duchesne) on a house track beside the Tabiona Branch (tools/siding_to_map.py --name theodore-house --line rv --km 27.8 28.05: left of the branch, +0.4%, inside the first stage, which ends at rv 28,439), written by tools/industry_to_map.py --site th. Track and industries come with the branch's first stage (src/Progression.cs must put S-sd-theodore-house-* in uw-tabiona-1 and the industries in its feature). Rates: lore/progression.md, First cut (the floor).",
+  "industries": {
+    "uw-theodore-freight": {
+      "name": "Theodore Freight House",
+      "at": [
+        -28838.1,
+        -3522.6
+      ],
+      "usesContract": false,
+      "spans": {
+        "fr1": [
+          "rail:rail-sd-theodore-house-00",
+          50,
+          115
+        ]
+      },
+      "components": {
+        "fr1": {
+          "kind": "TeamTrack",
+          "name": "Theodore Freight House & Team Track",
+          "idealCars": 2.0,
+          "profileEntries": [
+            {
+              "tag": "a",
+              "export": false,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 0.75,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "b",
+              "export": true,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 1.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "c",
+              "export": false,
+              "loadId": "rr/building-supplies",
+              "loadingTime": 2.0,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "d",
+              "export": false,
+              "loadId": "rr/lumber-dimensional",
+              "loadingTime": 0.5,
+              "carTypeFilter": "XM"
+            }
+          ],
+          "trackSpans": [
+            "fr1"
+          ],
+          "carTypeFilter": "XM*,FM*"
+        }
+      }
+    },
+    "uw-theodore-mill": {
+      "name": "Duchesne Valley Mill & Elevator",
+      "at": [
+        -28912.5,
+        -3488.2
+      ],
+      "usesContract": true,
+      "spans": {
+        "mill": [
+          "rail:rail-sd-theodore-house-00",
+          130,
+          200
+        ]
+      },
+      "components": {
+        "grain": {
+          "kind": "IndustryLoader",
+          "name": "Duchesne Valley Mill & Elevator (grain)",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "rr/grain",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "mill"
+          ],
+          "carTypeFilter": "HMR*,XM*"
+        },
+        "supplies": {
+          "kind": "IndustryUnloader",
+          "name": "Duchesne Valley Mill & Elevator (farm supplies)",
+          "loadId": "rr/farming-supplies",
+          "carUnloadRate": 364000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "mill"
+          ],
+          "carTypeFilter": "XM*"
+        }
+      }
+    }
+  }
+}

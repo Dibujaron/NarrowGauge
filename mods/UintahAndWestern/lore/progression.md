@@ -68,6 +68,8 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | | `rr/mining-supplies` in | Tavaputs No. 2's supply house | | **40,000** | 1 boxcar every 2 days | |
 | **Uinta Basin Wool & Hide** (Roosevelt) | `dibujaron/uw-wool` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/hides` out | none | | **45,500** | 0.6 | 0.5 |
+| **Wells Draw Shearing Pens** (Gate plateau) | `dibujaron/uw-wool` out | none | | **91,000** (floor) | 1.1 | 1 |
+| | `dibujaron/uw-livestock` out (sheep) | none | | **91,000** (floor) | 1.1 | 1 |
 | **Fort Duchesne Quartermaster** (post and agency) | `rr/boxcar-generic` in (stores) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in (forage) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/coal` in | Myton lumber and coal, scaled down | | **100,000** | 1 hopper | 0.9 |
@@ -181,5 +183,5 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [ ] Building milestones in our C# plugin: test whether a `Progression` with `Milestone`s and `MapFeature`s can be built at load time for a custom map. Also test whether a `MapFeature` can *disable* a track group (for siding extensions).
 - [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
-- [ ] Move the stockyard from Myton to Minnie Maud?
+- [x] Move the stockyard from Myton to Minnie Maud? Yes (2026-12-13): the Minnie Maud stock pens, with the Minnie Maud Siding milestone; plus the Wells Draw shearing pens. Myton keeps none.
 - [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13): Wellington transload dock, Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.

@@ -127381,6 +127381,690 @@
           320.796,
           0.0
         ]
+      },
+      "N-sd-gilsonite-house-8705-000": {
+        "position": [
+          -7576.165,
+          1854.743,
+          -18926.485
+        ],
+        "rotation": [
+          1.371,
+          0.871,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-b0ca-001": {
+        "position": [
+          -7578.063,
+          1854.327,
+          -18903.324
+        ],
+        "rotation": [
+          0.511,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-1721-002": {
+        "position": [
+          -7581.886,
+          1854.325,
+          -18882.17
+        ],
+        "rotation": [
+          -0.429,
+          349.757,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-719e-003": {
+        "position": [
+          -7585.708,
+          1854.588,
+          -18861.016
+        ],
+        "rotation": [
+          -0.858,
+          349.757,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-3402-004": {
+        "position": [
+          -7589.531,
+          1854.932,
+          -18839.861
+        ],
+        "rotation": [
+          -1.098,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-1a2e-005": {
+        "position": [
+          -7593.353,
+          1855.394,
+          -18818.707
+        ],
+        "rotation": [
+          -1.266,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-7a27-006": {
+        "position": [
+          -7597.175,
+          1855.819,
+          -18797.552
+        ],
+        "rotation": [
+          -1.062,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-0a3b-007": {
+        "position": [
+          -7603.502,
+          1856.266,
+          -18775.192
+        ],
+        "rotation": [
+          -0.989,
+          338.644,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-869c-000": {
+        "position": [
+          6341.304,
+          1552.036,
+          11893.584
+        ],
+        "rotation": [
+          0.966,
+          48.734,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-aa44-001": {
+        "position": [
+          6357.78,
+          1551.648,
+          11909.509
+        ],
+        "rotation": [
+          0.951,
+          43.004,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-7c1e-002": {
+        "position": [
+          6373.747,
+          1551.27,
+          11925.281
+        ],
+        "rotation": [
+          0.946,
+          47.86,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-7d0e-003": {
+        "position": [
+          6391.084,
+          1550.898,
+          11939.42
+        ],
+        "rotation": [
+          0.916,
+          53.602,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-c8b6-004": {
+        "position": [
+          6409.67,
+          1550.539,
+          11952.014
+        ],
+        "rotation": [
+          0.894,
+          58.361,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-6db2-005": {
+        "position": [
+          6429.285,
+          1550.191,
+          11962.8
+        ],
+        "rotation": [
+          0.845,
+          63.924,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-88b6-006": {
+        "position": [
+          6449.847,
+          1549.868,
+          11971.774
+        ],
+        "rotation": [
+          0.78,
+          68.89,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-30a5-007": {
+        "position": [
+          6471.086,
+          1549.569,
+          11978.847
+        ],
+        "rotation": [
+          0.718,
+          74.439,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-43e4-008": {
+        "position": [
+          6492.951,
+          1549.294,
+          11983.911
+        ],
+        "rotation": [
+          0.66,
+          79.291,
+          0.0
+        ]
+      },
+      "N-sd-roosevelt-house-094d-009": {
+        "position": [
+          6515.216,
+          1549.041,
+          11989.309
+        ],
+        "rotation": [
+          0.603,
+          73.62,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-8591-000": {
+        "position": [
+          17113.859,
+          1525.72,
+          10446.387
+        ],
+        "rotation": [
+          0.476,
+          136.456,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-0328-001": {
+        "position": [
+          17132.387,
+          1525.539,
+          10431.861
+        ],
+        "rotation": [
+          0.422,
+          119.961,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-a349-002": {
+        "position": [
+          17152.652,
+          1525.384,
+          10421.247
+        ],
+        "rotation": [
+          0.365,
+          115.103,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-6103-003": {
+        "position": [
+          17173.866,
+          1525.25,
+          10412.552
+        ],
+        "rotation": [
+          0.324,
+          109.584,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-9661-004": {
+        "position": [
+          17195.705,
+          1525.125,
+          10405.768
+        ],
+        "rotation": [
+          0.312,
+          104.839,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-a017-005": {
+        "position": [
+          17218.129,
+          1525.011,
+          10400.978
+        ],
+        "rotation": [
+          0.257,
+          99.274,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-f710-006": {
+        "position": [
+          17240.837,
+          1524.927,
+          10398.248
+        ],
+        "rotation": [
+          0.176,
+          94.485,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-5b4e-007": {
+        "position": [
+          17263.731,
+          1524.871,
+          10397.492
+        ],
+        "rotation": [
+          0.115,
+          89.224,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-bf81-008": {
+        "position": [
+          17286.605,
+          1524.834,
+          10398.929
+        ],
+        "rotation": [
+          0.078,
+          83.815,
+          0.0
+        ]
+      },
+      "N-sd-fort-duchesne-house-61b7-009": {
+        "position": [
+          17309.355,
+          1524.815,
+          10403.961
+        ],
+        "rotation": [
+          0.013,
+          71.868,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-8738-000": {
+        "position": [
+          39465.428,
+          2656.137,
+          55647.361
+        ],
+        "rotation": [
+          0.99,
+          327.287,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-962d-001": {
+        "position": [
+          39455.619,
+          2655.738,
+          55668.753
+        ],
+        "rotation": [
+          0.98,
+          343.508,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-32a7-002": {
+        "position": [
+          39449.953,
+          2655.338,
+          55691.878
+        ],
+        "rotation": [
+          0.976,
+          348.363,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-4a7b-003": {
+        "position": [
+          39445.226,
+          2654.936,
+          55714.831
+        ],
+        "rotation": [
+          0.995,
+          348.364,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-7648-004": {
+        "position": [
+          39440.499,
+          2654.527,
+          55737.785
+        ],
+        "rotation": [
+          0.998,
+          348.363,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-ef4a-005": {
+        "position": [
+          39435.772,
+          2654.124,
+          55760.74
+        ],
+        "rotation": [
+          0.972,
+          348.366,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-306c-006": {
+        "position": [
+          39430.956,
+          2653.73,
+          55783.531
+        ],
+        "rotation": [
+          0.952,
+          346.584,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-06fe-007": {
+        "position": [
+          39424.518,
+          2653.342,
+          55805.618
+        ],
+        "rotation": [
+          0.945,
+          341.23,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-5bdb-008": {
+        "position": [
+          39418.277,
+          2652.965,
+          55827.666
+        ],
+        "rotation": [
+          0.938,
+          346.947,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-9301-000": {
+        "position": [
+          -7748.098,
+          1997.267,
+          -25570.836
+        ],
+        "rotation": [
+          -0.168,
+          23.651,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-9739-001": {
+        "position": [
+          -7740.881,
+          1997.316,
+          -25548.747
+        ],
+        "rotation": [
+          -0.138,
+          12.537,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-2a22-002": {
+        "position": [
+          -7736.17,
+          1997.286,
+          -25527.208
+        ],
+        "rotation": [
+          0.452,
+          11.158,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-368c-003": {
+        "position": [
+          -7733.012,
+          1997.036,
+          -25505.026
+        ],
+        "rotation": [
+          0.738,
+          5.116,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-3c42-004": {
+        "position": [
+          -7732.047,
+          1996.75,
+          -25482.684
+        ],
+        "rotation": [
+          0.806,
+          359.643,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-ef93-005": {
+        "position": [
+          -7733.115,
+          1996.421,
+          -25460.514
+        ],
+        "rotation": [
+          0.92,
+          356.344,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-2866-006": {
+        "position": [
+          -7734.514,
+          1996.029,
+          -25438.617
+        ],
+        "rotation": [
+          1.105,
+          356.343,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-ea68-007": {
+        "position": [
+          -7735.913,
+          1995.588,
+          -25416.721
+        ],
+        "rotation": [
+          1.179,
+          356.343,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-3943-008": {
+        "position": [
+          -7737.313,
+          1995.14,
+          -25394.824
+        ],
+        "rotation": [
+          1.157,
+          356.343,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-8233-009": {
+        "position": [
+          -7741.033,
+          1994.67,
+          -25371.886
+        ],
+        "rotation": [
+          1.167,
+          345.231,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-eb3e-000": {
+        "position": [
+          -28776.49,
+          1681.701,
+          -3532.099
+        ],
+        "rotation": [
+          -0.334,
+          283.697,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-afe4-001": {
+        "position": [
+          -28798.428,
+          1681.831,
+          -3524.437
+        ],
+        "rotation": [
+          -0.311,
+          294.809,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-f1eb-002": {
+        "position": [
+          -28818.85,
+          1681.952,
+          -3514.997
+        ],
+        "rotation": [
+          -0.301,
+          294.808,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-cdd7-003": {
+        "position": [
+          -28839.272,
+          1682.062,
+          -3505.558
+        ],
+        "rotation": [
+          -0.255,
+          294.808,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-7077-004": {
+        "position": [
+          -28859.693,
+          1682.15,
+          -3496.118
+        ],
+        "rotation": [
+          -0.192,
+          294.809,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-9a58-005": {
+        "position": [
+          -28880.115,
+          1682.216,
+          -3486.678
+        ],
+        "rotation": [
+          -0.155,
+          294.809,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-9df5-006": {
+        "position": [
+          -28900.537,
+          1682.274,
+          -3477.238
+        ],
+        "rotation": [
+          -0.123,
+          294.809,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-f528-007": {
+        "position": [
+          -28920.958,
+          1682.318,
+          -3467.797
+        ],
+        "rotation": [
+          -0.121,
+          294.81,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-cbaf-008": {
+        "position": [
+          -28941.379,
+          1682.384,
+          -3458.357
+        ],
+        "rotation": [
+          -0.21,
+          294.809,
+          0.0
+        ]
+      },
+      "N-sd-theodore-house-9e82-009": {
+        "position": [
+          -28961.43,
+          1682.478,
+          -3446.611
+        ],
+        "rotation": [
+          -0.272,
+          305.92,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -169822,6 +170506,258 @@
       "S-yd-sm-0697-0099": {
         "a": "N-yd-sm-e978-0002",
         "b": "N-yd-sm-e437-0000"
+      },
+      "S-sd-gilsonite-house-c7f0-000": {
+        "a": "N-ml-d2d0-109376",
+        "b": "N-sd-gilsonite-house-8705-000"
+      },
+      "S-sd-gilsonite-house-ca44-001": {
+        "a": "N-sd-gilsonite-house-8705-000",
+        "b": "N-sd-gilsonite-house-b0ca-001"
+      },
+      "S-sd-gilsonite-house-cf22-002": {
+        "a": "N-sd-gilsonite-house-b0ca-001",
+        "b": "N-sd-gilsonite-house-1721-002"
+      },
+      "S-sd-gilsonite-house-06d7-003": {
+        "a": "N-sd-gilsonite-house-1721-002",
+        "b": "N-sd-gilsonite-house-719e-003"
+      },
+      "S-sd-gilsonite-house-cf2e-004": {
+        "a": "N-sd-gilsonite-house-719e-003",
+        "b": "N-sd-gilsonite-house-3402-004"
+      },
+      "S-sd-gilsonite-house-a517-005": {
+        "a": "N-sd-gilsonite-house-3402-004",
+        "b": "N-sd-gilsonite-house-1a2e-005"
+      },
+      "S-sd-gilsonite-house-c4c9-006": {
+        "a": "N-sd-gilsonite-house-1a2e-005",
+        "b": "N-sd-gilsonite-house-7a27-006"
+      },
+      "S-sd-gilsonite-house-a996-007": {
+        "a": "N-sd-gilsonite-house-7a27-006",
+        "b": "N-sd-gilsonite-house-0a3b-007"
+      },
+      "S-sd-gilsonite-house-8d6a-008": {
+        "a": "N-sd-gilsonite-house-0a3b-007",
+        "b": "N-ml-a643-109576"
+      },
+      "S-sd-roosevelt-house-8f7e-000": {
+        "a": "N-vs-f93e-012950",
+        "b": "N-sd-roosevelt-house-869c-000"
+      },
+      "S-sd-roosevelt-house-209c-001": {
+        "a": "N-sd-roosevelt-house-869c-000",
+        "b": "N-sd-roosevelt-house-aa44-001"
+      },
+      "S-sd-roosevelt-house-5607-002": {
+        "a": "N-sd-roosevelt-house-aa44-001",
+        "b": "N-sd-roosevelt-house-7c1e-002"
+      },
+      "S-sd-roosevelt-house-e740-003": {
+        "a": "N-sd-roosevelt-house-7c1e-002",
+        "b": "N-sd-roosevelt-house-7d0e-003"
+      },
+      "S-sd-roosevelt-house-e998-004": {
+        "a": "N-sd-roosevelt-house-7d0e-003",
+        "b": "N-sd-roosevelt-house-c8b6-004"
+      },
+      "S-sd-roosevelt-house-8c54-005": {
+        "a": "N-sd-roosevelt-house-c8b6-004",
+        "b": "N-sd-roosevelt-house-6db2-005"
+      },
+      "S-sd-roosevelt-house-06aa-006": {
+        "a": "N-sd-roosevelt-house-6db2-005",
+        "b": "N-sd-roosevelt-house-88b6-006"
+      },
+      "S-sd-roosevelt-house-30f6-007": {
+        "a": "N-sd-roosevelt-house-88b6-006",
+        "b": "N-sd-roosevelt-house-30a5-007"
+      },
+      "S-sd-roosevelt-house-fdc8-008": {
+        "a": "N-sd-roosevelt-house-30a5-007",
+        "b": "N-sd-roosevelt-house-43e4-008"
+      },
+      "S-sd-roosevelt-house-a490-009": {
+        "a": "N-sd-roosevelt-house-43e4-008",
+        "b": "N-sd-roosevelt-house-094d-009"
+      },
+      "S-sd-roosevelt-house-4d9e-010": {
+        "a": "N-sd-roosevelt-house-094d-009",
+        "b": "N-vs-472e-013202"
+      },
+      "S-sd-fort-duchesne-house-ccaa-000": {
+        "a": "N-vs-366e-026350",
+        "b": "N-sd-fort-duchesne-house-8591-000"
+      },
+      "S-sd-fort-duchesne-house-accf-001": {
+        "a": "N-sd-fort-duchesne-house-8591-000",
+        "b": "N-sd-fort-duchesne-house-0328-001"
+      },
+      "S-sd-fort-duchesne-house-34cb-002": {
+        "a": "N-sd-fort-duchesne-house-0328-001",
+        "b": "N-sd-fort-duchesne-house-a349-002"
+      },
+      "S-sd-fort-duchesne-house-9403-003": {
+        "a": "N-sd-fort-duchesne-house-a349-002",
+        "b": "N-sd-fort-duchesne-house-6103-003"
+      },
+      "S-sd-fort-duchesne-house-c156-004": {
+        "a": "N-sd-fort-duchesne-house-6103-003",
+        "b": "N-sd-fort-duchesne-house-9661-004"
+      },
+      "S-sd-fort-duchesne-house-7d9e-005": {
+        "a": "N-sd-fort-duchesne-house-9661-004",
+        "b": "N-sd-fort-duchesne-house-a017-005"
+      },
+      "S-sd-fort-duchesne-house-9e80-006": {
+        "a": "N-sd-fort-duchesne-house-a017-005",
+        "b": "N-sd-fort-duchesne-house-f710-006"
+      },
+      "S-sd-fort-duchesne-house-b715-007": {
+        "a": "N-sd-fort-duchesne-house-f710-006",
+        "b": "N-sd-fort-duchesne-house-5b4e-007"
+      },
+      "S-sd-fort-duchesne-house-b255-008": {
+        "a": "N-sd-fort-duchesne-house-5b4e-007",
+        "b": "N-sd-fort-duchesne-house-bf81-008"
+      },
+      "S-sd-fort-duchesne-house-9fdc-009": {
+        "a": "N-sd-fort-duchesne-house-bf81-008",
+        "b": "N-sd-fort-duchesne-house-61b7-009"
+      },
+      "S-sd-fort-duchesne-house-3c2a-010": {
+        "a": "N-sd-fort-duchesne-house-61b7-009",
+        "b": "N-vs-3baf-026600"
+      },
+      "S-sd-gf-tiecamp-4609-000": {
+        "a": "N-vu-d1c2-058667",
+        "b": "N-sd-gf-tiecamp-8738-000"
+      },
+      "S-sd-gf-tiecamp-064d-001": {
+        "a": "N-sd-gf-tiecamp-8738-000",
+        "b": "N-sd-gf-tiecamp-962d-001"
+      },
+      "S-sd-gf-tiecamp-4a87-002": {
+        "a": "N-sd-gf-tiecamp-962d-001",
+        "b": "N-sd-gf-tiecamp-32a7-002"
+      },
+      "S-sd-gf-tiecamp-d269-003": {
+        "a": "N-sd-gf-tiecamp-32a7-002",
+        "b": "N-sd-gf-tiecamp-4a7b-003"
+      },
+      "S-sd-gf-tiecamp-2945-004": {
+        "a": "N-sd-gf-tiecamp-4a7b-003",
+        "b": "N-sd-gf-tiecamp-7648-004"
+      },
+      "S-sd-gf-tiecamp-157c-005": {
+        "a": "N-sd-gf-tiecamp-7648-004",
+        "b": "N-sd-gf-tiecamp-ef4a-005"
+      },
+      "S-sd-gf-tiecamp-a3b6-006": {
+        "a": "N-sd-gf-tiecamp-ef4a-005",
+        "b": "N-sd-gf-tiecamp-306c-006"
+      },
+      "S-sd-gf-tiecamp-b638-007": {
+        "a": "N-sd-gf-tiecamp-306c-006",
+        "b": "N-sd-gf-tiecamp-06fe-007"
+      },
+      "S-sd-gf-tiecamp-5cd7-008": {
+        "a": "N-sd-gf-tiecamp-06fe-007",
+        "b": "N-sd-gf-tiecamp-5bdb-008"
+      },
+      "S-sd-gf-tiecamp-3647-009": {
+        "a": "N-sd-gf-tiecamp-5bdb-008",
+        "b": "N-vu-53c3-058900"
+      },
+      "S-sd-wells-draw-89d6-000": {
+        "a": "N-ml-577f-101680",
+        "b": "N-sd-wells-draw-9301-000"
+      },
+      "S-sd-wells-draw-412d-001": {
+        "a": "N-sd-wells-draw-9301-000",
+        "b": "N-sd-wells-draw-9739-001"
+      },
+      "S-sd-wells-draw-b8ee-002": {
+        "a": "N-sd-wells-draw-9739-001",
+        "b": "N-sd-wells-draw-2a22-002"
+      },
+      "S-sd-wells-draw-2e45-003": {
+        "a": "N-sd-wells-draw-2a22-002",
+        "b": "N-sd-wells-draw-368c-003"
+      },
+      "S-sd-wells-draw-0a0d-004": {
+        "a": "N-sd-wells-draw-368c-003",
+        "b": "N-sd-wells-draw-3c42-004"
+      },
+      "S-sd-wells-draw-5f50-005": {
+        "a": "N-sd-wells-draw-3c42-004",
+        "b": "N-sd-wells-draw-ef93-005"
+      },
+      "S-sd-wells-draw-224f-006": {
+        "a": "N-sd-wells-draw-ef93-005",
+        "b": "N-sd-wells-draw-2866-006"
+      },
+      "S-sd-wells-draw-190a-007": {
+        "a": "N-sd-wells-draw-2866-006",
+        "b": "N-sd-wells-draw-ea68-007"
+      },
+      "S-sd-wells-draw-1c45-008": {
+        "a": "N-sd-wells-draw-ea68-007",
+        "b": "N-sd-wells-draw-3943-008"
+      },
+      "S-sd-wells-draw-dff0-009": {
+        "a": "N-sd-wells-draw-3943-008",
+        "b": "N-sd-wells-draw-8233-009"
+      },
+      "S-sd-wells-draw-e587-010": {
+        "a": "N-sd-wells-draw-8233-009",
+        "b": "N-ml-2273-101926"
+      },
+      "S-sd-theodore-house-7516-000": {
+        "a": "N-rv-f4eb-027800",
+        "b": "N-sd-theodore-house-eb3e-000"
+      },
+      "S-sd-theodore-house-19ea-001": {
+        "a": "N-sd-theodore-house-eb3e-000",
+        "b": "N-sd-theodore-house-afe4-001"
+      },
+      "S-sd-theodore-house-cf79-002": {
+        "a": "N-sd-theodore-house-afe4-001",
+        "b": "N-sd-theodore-house-f1eb-002"
+      },
+      "S-sd-theodore-house-8698-003": {
+        "a": "N-sd-theodore-house-f1eb-002",
+        "b": "N-sd-theodore-house-cdd7-003"
+      },
+      "S-sd-theodore-house-850c-004": {
+        "a": "N-sd-theodore-house-cdd7-003",
+        "b": "N-sd-theodore-house-7077-004"
+      },
+      "S-sd-theodore-house-fc01-005": {
+        "a": "N-sd-theodore-house-7077-004",
+        "b": "N-sd-theodore-house-9a58-005"
+      },
+      "S-sd-theodore-house-7947-006": {
+        "a": "N-sd-theodore-house-9a58-005",
+        "b": "N-sd-theodore-house-9df5-006"
+      },
+      "S-sd-theodore-house-00f5-007": {
+        "a": "N-sd-theodore-house-9df5-006",
+        "b": "N-sd-theodore-house-f528-007"
+      },
+      "S-sd-theodore-house-7b80-008": {
+        "a": "N-sd-theodore-house-f528-007",
+        "b": "N-sd-theodore-house-cbaf-008"
+      },
+      "S-sd-theodore-house-4b02-009": {
+        "a": "N-sd-theodore-house-cbaf-008",
+        "b": "N-sd-theodore-house-9e82-009"
+      },
+      "S-sd-theodore-house-b37d-010": {
+        "a": "N-sd-theodore-house-9e82-009",
+        "b": "N-rv-4f8d-028050"
       }
     },
     "turntables": {
@@ -675686,750 +676622,6 @@
       ],
       "folder": "Flt-farm-av-trees"
     },
-    "uw-svc-wellington-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-yd-we-c534-0376|a|34.893",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -56869.273,
-        1647.391,
-        -72608.794
-      ],
-      "rotation": [
-        0.0,
-        19.33,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-wellington-engine"
-      }
-    },
-    "uw-svc-wellington-diesel": {
-      "kind": "Builtin",
-      "builtinId": "diesel-fueling-stand",
-      "anchor": {
-        "location": "S-yd-we-494a-0378|a|10.507",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -56802.706,
-        1646.715,
-        -72631.875
-      ],
-      "rotation": [
-        0.0,
-        19.095,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-wellington-diesel"
-      }
-    },
-    "uw-svc-wellington-water": {
-      "kind": "Builtin",
-      "builtinId": "water-column",
-      "anchor": {
-        "location": "S-yd-we-1c98-0377|a|22.177",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -56835.777,
-        1647.059,
-        -72620.426
-      ],
-      "rotation": [
-        0.0,
-        19.097,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-sc-foot-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-4766-015376|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -51732.307,
-        1817.81,
-        -59407.773
-      ],
-      "rotation": [
-        0.0,
-        85.41,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-sc-summit-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-9844-037476|a|23.770",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -42731.678,
-        2251.908,
-        -50693.131
-      ],
-      "rotation": [
-        0.0,
-        357.531,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-minnie-maud-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-45af-044926|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -37538.747,
-        2102.427,
-        -46492.262
-      ],
-      "rotation": [
-        0.0,
-        353.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-harper-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-12bb-061332|a|17.869",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -24206.714,
-        1857.613,
-        -43803.46
-      ],
-      "rotation": [
-        0.0,
-        43.849,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dutch-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-3060-068925|a|25.305",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -18194.249,
-        1784.267,
-        -42593.073
-      ],
-      "rotation": [
-        0.0,
-        45.52,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dutch-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-ml-d5c0-068673|a|27.063",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -18387.874,
-        1785.496,
-        -42435.708
-      ],
-      "rotation": [
-        0.0,
-        36.475,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-dutch-engine"
-      }
-    },
-    "uw-svc-gc-summit-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-0958-087226|a|24.192",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -13634.25,
-        2183.038,
-        -35447.095
-      ],
-      "rotation": [
-        0.0,
-        95.242,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-gilsonite-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-8e28-109976|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -7685.177,
-        1848.272,
-        -18335.824
-      ],
-      "rotation": [
-        0.0,
-        259.757,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-myton-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-yd-my-9443-0358|a|12.382",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -286.273,
-        1553.039,
-        -665.782
-      ],
-      "rotation": [
-        0.0,
-        110.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-myton-engine"
-      }
-    },
-    "uw-svc-myton-diesel": {
-      "kind": "Builtin",
-      "builtinId": "diesel-fueling-stand",
-      "anchor": {
-        "location": "S-yd-my-9443-0358|a|29.952",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -280.091,
-        1552.959,
-        -649.336
-      ],
-      "rotation": [
-        0.0,
-        110.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-myton-diesel"
-      }
-    },
-    "uw-svc-myton-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-yd-my-9443-0358|a|42.324",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -275.734,
-        1552.897,
-        -637.746
-      ],
-      "rotation": [
-        0.0,
-        110.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-fort-duchesne-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-680a-027600|a|49.990",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        18371.033,
-        1521.25,
-        10448.396
-      ],
-      "rotation": [
-        0.0,
-        175.5,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-asphalt-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-d1d9-042000|a|49.992",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        32402.888,
-        1581.8,
-        10628.441
-      ],
-      "rotation": [
-        0.0,
-        177.808,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-ashley-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-8f5e-057003|a|46.777",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        40066.797,
-        1628.907,
-        18979.052
-      ],
-      "rotation": [
-        0.0,
-        122.208,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-vernal-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-0628-070794|a|56.369",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44741.175,
-        1632.947,
-        28690.536
-      ],
-      "rotation": [
-        0.0,
-        133.659,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-vernal-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-vs-e875-070100|a|49.991",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44193.824,
-        1635.471,
-        28255.47
-      ],
-      "rotation": [
-        0.0,
-        322.624,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service",
-      "params": {
-        "supply": "industry",
-        "sourceIndustryId": "uw-svc-vernal-engine"
-      }
-    },
-    "uw-svc-dry-fork-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-44c1-012400|a|49.996",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        46113.286,
-        1726.268,
-        39877.446
-      ],
-      "rotation": [
-        0.0,
-        316.733,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-gompers-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-8cc3-029000|a|50.018",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44289.212,
-        2101.031,
-        46542.697
-      ],
-      "rotation": [
-        0.0,
-        327.944,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-taylor-mountain-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-7a38-047900|a|50.019",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        40789.207,
-        2569.043,
-        48553.872
-      ],
-      "rotation": [
-        0.0,
-        243.708,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-grasshopper-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-e9c1-058600|a|49.999",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        39484.788,
-        2656.847,
-        55612.116
-      ],
-      "rotation": [
-        0.0,
-        62.914,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dyer-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-yd-dy-5333-0001|a|20.330",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        41923.187,
-        2982.106,
-        60151.875
-      ],
-      "rotation": [
-        0.0,
-        217.24,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
     "bcreek-c575d6c694-0": {
       "kind": "Builtin",
       "builtinId": "river",
@@ -678062,6 +678254,1248 @@
         1.0
       ],
       "folder": "Fdy"
+    },
+    "uw-svc-wellington-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-yd-we-c534-0376|a|34.893",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56869.273,
+        1647.391,
+        -72608.794
+      ],
+      "rotation": [
+        0.0,
+        19.33,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-wellington-engine"
+      }
+    },
+    "uw-svc-wellington-diesel": {
+      "kind": "Builtin",
+      "builtinId": "diesel-fueling-stand",
+      "anchor": {
+        "location": "S-yd-we-494a-0378|a|10.507",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56802.706,
+        1646.715,
+        -72631.875
+      ],
+      "rotation": [
+        0.0,
+        19.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-wellington-diesel"
+      }
+    },
+    "uw-svc-wellington-water": {
+      "kind": "Builtin",
+      "builtinId": "water-column",
+      "anchor": {
+        "location": "S-yd-we-1c98-0377|a|22.177",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56835.777,
+        1647.059,
+        -72620.426
+      ],
+      "rotation": [
+        0.0,
+        19.097,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-sc-foot-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-4766-015376|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -51732.307,
+        1817.81,
+        -59407.773
+      ],
+      "rotation": [
+        0.0,
+        85.41,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-sc-summit-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-9844-037476|a|23.770",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -42731.678,
+        2251.908,
+        -50693.131
+      ],
+      "rotation": [
+        0.0,
+        357.531,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-minnie-maud-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-45af-044926|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -37538.747,
+        2102.427,
+        -46492.262
+      ],
+      "rotation": [
+        0.0,
+        353.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-harper-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-12bb-061332|a|17.869",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -24206.714,
+        1857.613,
+        -43803.46
+      ],
+      "rotation": [
+        0.0,
+        43.849,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dutch-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-3060-068925|a|25.305",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -18194.249,
+        1784.267,
+        -42593.073
+      ],
+      "rotation": [
+        0.0,
+        45.52,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dutch-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-ml-d5c0-068673|a|27.063",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -18387.874,
+        1785.496,
+        -42435.708
+      ],
+      "rotation": [
+        0.0,
+        36.475,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-dutch-engine"
+      }
+    },
+    "uw-svc-gc-summit-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-0958-087226|a|24.192",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -13634.25,
+        2183.038,
+        -35447.095
+      ],
+      "rotation": [
+        0.0,
+        95.242,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-gilsonite-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-8e28-109976|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -7685.177,
+        1848.272,
+        -18335.824
+      ],
+      "rotation": [
+        0.0,
+        259.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-myton-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|12.382",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -286.273,
+        1553.039,
+        -665.782
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-myton-engine"
+      }
+    },
+    "uw-svc-myton-diesel": {
+      "kind": "Builtin",
+      "builtinId": "diesel-fueling-stand",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|29.952",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -280.091,
+        1552.959,
+        -649.336
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-myton-diesel"
+      }
+    },
+    "uw-svc-myton-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|42.324",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -275.734,
+        1552.897,
+        -637.746
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-fort-duchesne-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-680a-027600|a|49.990",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        18371.033,
+        1521.25,
+        10448.396
+      ],
+      "rotation": [
+        0.0,
+        175.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-asphalt-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-d1d9-042000|a|49.992",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        32402.888,
+        1581.8,
+        10628.441
+      ],
+      "rotation": [
+        0.0,
+        177.808,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-ashley-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-8f5e-057003|a|46.777",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        40066.797,
+        1628.907,
+        18979.052
+      ],
+      "rotation": [
+        0.0,
+        122.208,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-vernal-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-0628-070794|a|56.369",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44741.175,
+        1632.947,
+        28690.536
+      ],
+      "rotation": [
+        0.0,
+        133.659,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-vernal-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-vs-e875-070100|a|49.991",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44193.824,
+        1635.471,
+        28255.47
+      ],
+      "rotation": [
+        0.0,
+        322.624,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-vernal-engine"
+      }
+    },
+    "uw-svc-dry-fork-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-44c1-012400|a|49.996",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        46113.286,
+        1726.268,
+        39877.446
+      ],
+      "rotation": [
+        0.0,
+        316.733,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-gompers-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-8cc3-029000|a|50.018",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44289.212,
+        2101.031,
+        46542.697
+      ],
+      "rotation": [
+        0.0,
+        327.944,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-taylor-mountain-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-7a38-047900|a|50.019",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        40789.207,
+        2569.043,
+        48553.872
+      ],
+      "rotation": [
+        0.0,
+        243.708,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-grasshopper-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-cfbd-058550|a|50.000",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        39507.555,
+        2657.798,
+        55567.6
+      ],
+      "rotation": [
+        0.0,
+        62.914,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dyer-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-yd-dy-5333-0001|a|20.330",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        41923.187,
+        2982.106,
+        60151.875
+      ],
+      "rotation": [
+        0.0,
+        217.24,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "lt-wd-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -7669.131,
+        1989.299,
+        -25624.421
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              358.696,
+              7.375,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              1.361,
+              0.213,
+              10.512
+            ],
+            "rotation": [
+              359.529,
+              9.938,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p002": {
+            "position": [
+              4.479,
+              0.419,
+              24.57
+            ],
+            "rotation": [
+              358.202,
+              12.508,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p003": {
+            "position": [
+              6.439,
+              0.839,
+              33.405
+            ],
+            "rotation": [
+              356.15,
+              12.523,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p004": {
+            "position": [
+              9.902,
+              2.63,
+              48.975
+            ],
+            "rotation": [
+              352.294,
+              12.538,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p005": {
+            "position": [
+              11.866,
+              3.838,
+              57.809
+            ],
+            "rotation": [
+              352.924,
+              12.252,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p006": {
+            "position": [
+              15.173,
+              5.313,
+              73.413
+            ],
+            "rotation": [
+              356.75,
+              11.967,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p007": {
+            "position": [
+              17.844,
+              5.689,
+              86.013
+            ],
+            "rotation": [
+              359.487,
+              9.348,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p008": {
+            "position": [
+              19.264,
+              5.686,
+              98.049
+            ],
+            "rotation": [
+              0.644,
+              6.727,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p009": {
+            "position": [
+              21.979,
+              5.022,
+              121.07
+            ],
+            "rotation": [
+              3.132,
+              3.505,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p010": {
+            "position": [
+              21.988,
+              4.92,
+              122.89
+            ],
+            "rotation": [
+              3.306,
+              1.55,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p011": {
+            "position": [
+              22.113,
+              3.198,
+              147.889
+            ],
+            "rotation": [
+              3.639,
+              0.287,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p012": {
+            "position": [
+              22.155,
+              2.728,
+              156.269
+            ],
+            "rotation": [
+              2.401,
+              358.344,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p013": {
+            "position": [
+              21.11,
+              2.669,
+              172.856
+            ],
+            "rotation": [
+              357.704,
+              356.395,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p014": {
+            "position": [
+              20.516,
+              3.384,
+              182.288
+            ],
+            "rotation": [
+              353.693,
+              356.369,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p015": {
+            "position": [
+              19.524,
+              5.109,
+              197.806
+            ],
+            "rotation": [
+              354.786,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p016": {
+            "position": [
+              18.922,
+              5.712,
+              207.237
+            ],
+            "rotation": [
+              359.06,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p017": {
+            "position": [
+              17.93,
+              4.3,
+              222.755
+            ],
+            "rotation": [
+              9.065,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p018": {
+            "position": [
+              17.327,
+              2.647,
+              232.186
+            ],
+            "rotation": [
+              10.68,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p019": {
+            "position": [
+              16.335,
+              -0.125,
+              247.704
+            ],
+            "rotation": [
+              8.357,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p020": {
+            "position": [
+              15.733,
+              -1.367,
+              257.135
+            ],
+            "rotation": [
+              7.125,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p021": {
+            "position": [
+              14.741,
+              -2.983,
+              272.653
+            ],
+            "rotation": [
+              4.399,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p022": {
+            "position": [
+              14.138,
+              -3.559,
+              282.084
+            ],
+            "rotation": [
+              2.674,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p023": {
+            "position": [
+              13.181,
+              -3.948,
+              297.053
+            ],
+            "rotation": [
+              0.944,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-wd-streets"
+    },
+    "lt-wd-000-wells-draw-shearing-pens": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/stockyard-pens",
+      "position": [
+        -7697.186,
+        1997.507,
+        -25551.741
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-000-wells-draw-shearing-pens-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 46.88,
+      "sizeZ": 50.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7690.128,
+        1997.457,
+        -25504.61
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-001-shearing-shed": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -7711.451,
+        1995.856,
+        -25446.248
+      ],
+      "rotation": [
+        0.0,
+        267.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-001-shearing-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7711.86,
+        1995.806,
+        -25446.269
+      ],
+      "rotation": [
+        0.0,
+        267.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-002-wool-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        -7723.647,
+        1991.257,
+        -25390.454
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-003-herders-house": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -7626.576,
+        1990.679,
+        -25440.789
+      ],
+      "rotation": [
+        0.0,
+        357.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-004-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -7628.342,
+        1992.83,
+        -25420.832
+      ],
+      "rotation": [
+        0.0,
+        87.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
     }
   },
   "narrowGauge": {
@@ -679556,6 +680990,37 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-minnie-maud-pens": {
+            "name": "Minnie Maud Stock Pens",
+            "position": [
+              -37720.0,
+              2103.8,
+              -46490.0
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "pens": [
+                "S-sd-minnie-maud-5818-003|a|6.083",
+                "S-sd-minnie-maud-38ec-008|b|18.981"
+              ]
+            },
+            "components": {
+              "livestock": {
+                "kind": "IndustryLoader",
+                "name": "Minnie Maud Stock Pens",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "dibujaron/uw-livestock",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "pens"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
           }
         },
         "order": 103
@@ -679671,6 +681136,51 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-gilsonite-mine": {
+            "name": "Gilsonite Draw Mine",
+            "position": [
+              -7602.5,
+              1854.75,
+              -18852.6
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "load": [
+                "S-sd-gilsonite-house-cf22-002|a|3.362",
+                "S-sd-gilsonite-house-c4c9-006|b|3.912"
+              ]
+            },
+            "components": {
+              "gilsonite": {
+                "kind": "IndustryLoader",
+                "name": "Gilsonite Draw Mine (sacking house)",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "dibujaron/uw-gilsonite",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "load"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "supplies": {
+                "kind": "IndustryUnloader",
+                "name": "Gilsonite Draw Mine (supplies)",
+                "loadId": "rr/mining-supplies",
+                "carUnloadRate": 160000.0,
+                "storageConsumptionRate": 40000.0,
+                "maxStorage": 120000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "load"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
           }
         },
         "order": 107
@@ -679684,7 +681194,109 @@
           1682.3,
           -3448.78
         ],
-        "industries": {},
+        "industries": {
+          "uw-theodore-freight": {
+            "name": "Theodore Freight House",
+            "position": [
+              -28838.1,
+              1682.06,
+              -3522.6
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "fr1": [
+                "S-sd-theodore-house-cf79-002|a|3.518",
+                "S-sd-theodore-house-fc01-005|b|21.606"
+              ]
+            },
+            "components": {
+              "fr1": {
+                "kind": "TeamTrack",
+                "name": "Theodore Freight House & Team Track",
+                "idealCars": 2.0,
+                "profileEntries": [
+                  {
+                    "tag": "a",
+                    "export": false,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 0.75,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "b",
+                    "export": true,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 1.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "c",
+                    "export": false,
+                    "loadId": "rr/building-supplies",
+                    "loadingTime": 2.0,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "d",
+                    "export": false,
+                    "loadId": "rr/lumber-dimensional",
+                    "loadingTime": 0.5,
+                    "carTypeFilter": "XM"
+                  }
+                ],
+                "trackSpans": [
+                  "fr1"
+                ],
+                "carTypeFilter": "XM*,FM*"
+              }
+            }
+          },
+          "uw-theodore-mill": {
+            "name": "Duchesne Valley Mill & Elevator",
+            "position": [
+              -28912.5,
+              1682.27,
+              -3488.2
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "mill": [
+                "S-sd-theodore-house-fc01-005|a|15.851",
+                "S-sd-theodore-house-7b80-008|b|4.092"
+              ]
+            },
+            "components": {
+              "grain": {
+                "kind": "IndustryLoader",
+                "name": "Duchesne Valley Mill & Elevator (grain)",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "rr/grain",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "mill"
+                ],
+                "carTypeFilter": "HMR*,XM*"
+              },
+              "supplies": {
+                "kind": "IndustryUnloader",
+                "name": "Duchesne Valley Mill & Elevator (farm supplies)",
+                "loadId": "rr/farming-supplies",
+                "carUnloadRate": 364000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "mill"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
+          }
+        },
         "order": 108
       },
       "uw-tp-tabiona": {
@@ -679731,6 +681343,114 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-roosevelt-freight": {
+            "name": "Roosevelt Freight House",
+            "position": [
+              6375.3,
+              1550.9,
+              11946.2
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "fr1": [
+                "S-sd-roosevelt-house-5607-002|a|3.767",
+                "S-sd-roosevelt-house-8c54-005|b|20.915"
+              ]
+            },
+            "components": {
+              "fr1": {
+                "kind": "TeamTrack",
+                "name": "Roosevelt Freight House & Team Track",
+                "idealCars": 2.0,
+                "profileEntries": [
+                  {
+                    "tag": "a",
+                    "export": false,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 0.75,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "b",
+                    "export": true,
+                    "loadId": "rr/boxcar-generic",
+                    "loadingTime": 1.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "c",
+                    "export": false,
+                    "loadId": "rr/building-supplies",
+                    "loadingTime": 2.0,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "d",
+                    "export": false,
+                    "loadId": "rr/lumber-dimensional",
+                    "loadingTime": 0.5,
+                    "carTypeFilter": "XM"
+                  },
+                  {
+                    "tag": "e",
+                    "export": false,
+                    "loadId": "rr/farming-machinery",
+                    "loadingTime": 1.0,
+                    "carTypeFilter": "FM"
+                  }
+                ],
+                "trackSpans": [
+                  "fr1"
+                ],
+                "carTypeFilter": "XM*,FM*"
+              }
+            }
+          },
+          "uw-roosevelt-wool": {
+            "name": "Uinta Basin Wool & Hide",
+            "position": [
+              6451.6,
+              1549.87,
+              11988.4
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "wool": [
+                "S-sd-roosevelt-house-8c54-005|a|16.647",
+                "S-sd-roosevelt-house-fdc8-008|b|3.192"
+              ]
+            },
+            "components": {
+              "wool": {
+                "kind": "IndustryLoader",
+                "name": "Uinta Basin Wool & Hide (wool)",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "dibujaron/uw-wool",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "wool"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "hides": {
+                "kind": "IndustryLoader",
+                "name": "Uinta Basin Wool & Hide (hides)",
+                "carLoadRate": 182000.0,
+                "orderAwayLoaded": true,
+                "loadId": "rr/hides",
+                "productionRate": 45500.0,
+                "maxStorage": 136500.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "wool"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
           }
         },
         "order": 111
@@ -679755,6 +681475,65 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-fort-duchesne-qm": {
+            "name": "Fort Duchesne Quartermaster",
+            "position": [
+              17208.1,
+              1525.12,
+              10418.2
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "qm": [
+                "S-sd-fort-duchesne-house-34cb-002|a|2.956",
+                "S-sd-fort-duchesne-house-b255-008|b|7.283"
+              ]
+            },
+            "components": {
+              "stores": {
+                "kind": "IndustryUnloader",
+                "name": "Fort Duchesne Quartermaster (stores)",
+                "loadId": "rr/boxcar-generic",
+                "carUnloadRate": 364000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "qm"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "forage": {
+                "kind": "IndustryUnloader",
+                "name": "Fort Duchesne Quartermaster (forage)",
+                "loadId": "rr/farming-supplies",
+                "carUnloadRate": 364000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "qm"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "coal": {
+                "kind": "IndustryUnloader",
+                "name": "Fort Duchesne Quartermaster (coal)",
+                "loadId": "rr/coal",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 100000.0,
+                "maxStorage": 300000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "qm"
+                ],
+                "carTypeFilter": "HM*,HT*"
+              }
+            }
           }
         },
         "order": 112
@@ -680223,6 +682002,134 @@
           }
         },
         "order": 199
+      },
+      "uw-grasshopper-tiecamp": {
+        "name": "Grasshopper Flat Tie Camp",
+        "radius": 180.0,
+        "tagColor": "6b8e5aff",
+        "position": [
+          39445.0,
+          2654.527,
+          55740.0
+        ],
+        "industries": {
+          "uw-grasshopper-tiecamp": {
+            "name": "Grasshopper Flat Tie Camp",
+            "position": [
+              39445.0,
+              2654.53,
+              55740.0
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "ties": [
+                "S-sd-gf-tiecamp-064d-001|a|21.761",
+                "S-sd-gf-tiecamp-157c-005|b|16.222"
+              ],
+              "lumber": [
+                "S-sd-gf-tiecamp-157c-005|a|17.397",
+                "S-sd-gf-tiecamp-5cd7-008|b|22.315"
+              ]
+            },
+            "components": {
+              "ties": {
+                "kind": "IndustryLoader",
+                "name": "Grasshopper Flat Tie Camp (ties)",
+                "loadId": "rr/ties",
+                "carLoadRate": 400000.0,
+                "productionRate": 160000.0,
+                "maxStorage": 320000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "ties"
+                ]
+              },
+              "ties-company": {
+                "kind": "IndustrySeller",
+                "name": "Grasshopper Flat Tie Camp (company ties)",
+                "loadId": "rr/ties",
+                "carLoadRate": 400000.0,
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "ties"
+                ]
+              },
+              "lumber": {
+                "kind": "IndustryLoader",
+                "name": "Grasshopper Flat Tie Camp (lumber)",
+                "loadId": "rr/lumber-dimensional",
+                "carLoadRate": 200000.0,
+                "productionRate": 91000.0,
+                "maxStorage": 182000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "lumber"
+                ]
+              }
+            }
+          }
+        },
+        "order": 160
+      },
+      "uw-wells-draw": {
+        "name": "Wells Draw",
+        "radius": 250.0,
+        "tagColor": "d8c8a0ff",
+        "position": [
+          -7712.4,
+          1996.75,
+          -25470.7
+        ],
+        "industries": {
+          "uw-wells-draw-pens": {
+            "name": "Wells Draw Shearing Pens",
+            "position": [
+              -7717.5,
+              1996.42,
+              -25470.0
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "pens": [
+                "S-sd-wells-draw-b8ee-002|a|3.448",
+                "S-sd-wells-draw-1c45-008|b|1.446"
+              ]
+            },
+            "components": {
+              "wool": {
+                "kind": "IndustryLoader",
+                "name": "Wells Draw Shearing Pens (wool)",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "dibujaron/uw-wool",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "pens"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "sheep": {
+                "kind": "IndustryLoader",
+                "name": "Wells Draw Shearing Pens (sheep)",
+                "carLoadRate": 364000.0,
+                "orderAwayLoaded": true,
+                "loadId": "dibujaron/uw-livestock",
+                "productionRate": 91000.0,
+                "maxStorage": 273000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "pens"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
+          }
+        },
+        "order": 118
       }
     },
     "stations": {
@@ -681550,6 +683457,17 @@
     },
     "Fdy": {
       "name": "Dyer (Mount Royal Copper)"
+    },
+    "Flt-wd": {
+      "name": "Wells Draw"
+    },
+    "Flt-wd-streets": {
+      "name": "Streets",
+      "parent": "Flt-wd"
+    },
+    "Flt-wd-shearing pens": {
+      "name": "Shearing pens",
+      "parent": "Flt-wd"
     }
   }
 }

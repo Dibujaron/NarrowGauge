@@ -6,6 +6,7 @@ Data/Map.json in one write, as objects 'lt-<code>-*' (one editor folder per plac
 Places (author, 2026-12-13: "populate the lineside towns and scenery objects, not Myton or Wellington"):
 - Nine Mile Subdivision: Minnie Maud (ranch station, stock pens), Harper (the old stage stop: inn, stage barn, store),
   Dutch (canyon-bottom helper point at the foot of Gate Canyon), Gilsonite (station and section house on the desert).
+  Wells Draw (sheep shearing pens and a wool house on the Gate plateau, no station).
 - Vernal Subdivision: Roosevelt (the 1905 farm town, on its grid), Fort Duchesne (the agency and the old army post).
 - Camps at the water stops without a town (two summits, the foot of Soldier Creek, the Vernal Subdivision's tanks):
   a section house and a tool house each, the summits a snow crew's bunkhouse too.
@@ -178,6 +179,25 @@ if want('gl'):
     place_free(S, 'rr/utility-shed', F.P(s_d + 58, -13), n, label='Tool house', folder='Railroad', rng=rng)
     place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s_d - 22, -12), n, folder='Railroad', rng=rng)
     lots(S, rng, 'road', 'L', ks(S, F, 'road', s_d + 30), 2, lot=36.0, max_relief=3.0)
+
+
+# ===================================================================================================================
+# Wells Draw: sheep shearing pens and a wool siding on the Gate plateau, the emptiest stretch (lore/nine-mile-route.md).
+# On the house track (siding_to_map.py --name wells-draw; industry lore/wellsdraw/industries.json): the pens and the
+# shearing shed beside the track, the wool house past the shed where the sacks are loaded, a herder's house and a
+# sheep wagon road back from the track. No station.
+if want('wd'):
+    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-wells-draw-00.npy'))[:, :2]
+    c = r[len(r) // 2]; S = place('wd', 'Wells Draw', box_around(c, 350)); F = Frame(S, c, 'ml')
+    rng = random.Random(1899)
+    sd = 1 if local(F, *c)[1] >= 0 else -1                 # the house track's side
+    so = outer_off(S, F, 0, sd, 20); n = F.toward_track(sd, 0)
+    place_free(S, N_ + 'stockyard-pens', F.P(-25, sd * (so + 30)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
+    place_free(S, 'rr/barn', F.P(25, sd * (so + 14)), n, label='Shearing shed', folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.5)
+    place_free(S, 'rr/freight-house-general', F.P(75, sd * (so + 10)), n, label='Wool house', folder='Shearing pens', rng=rng, clear=4.0, max_relief=4.5)
+    S.street('road', 'Wells Draw road', frame_lines(F, 'road', -150, 140, sd * (so + 85)), 6.0, ends=(6.0, 6.0))
+    place_free(S, 'rr/rural-house-01', F.P(25, sd * (so + 102)), n, label="Herder's house", folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.0)
+    place_free(S, 'rr/utility-shed', F.P(45, sd * (so + 104)), n, label='Shed', folder='Shearing pens', rng=rng, clear=4.0, max_relief=3.0)
 
 
 # ===================================================================================================================
