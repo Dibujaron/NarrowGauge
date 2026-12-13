@@ -126410,150 +126410,6 @@
           0.0
         ]
       },
-      "N-yd-cm-846c-0001": {
-        "position": [
-          -46733.021,
-          2056.048,
-          -55994.301
-        ],
-        "rotation": [
-          -0.117,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-339e-0002": {
-        "position": [
-          -46694.233,
-          2056.914,
-          -56018.719
-        ],
-        "rotation": [
-          -0.275,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-eaac-0003": {
-        "position": [
-          -46670.255,
-          2057.05,
-          -56033.813
-        ],
-        "rotation": [
-          -0.275,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-3d2b-0007": {
-        "position": [
-          -46616.659,
-          2057.354,
-          -56067.555
-        ],
-        "rotation": [
-          -0.275,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-8660-0009": {
-        "position": [
-          -46577.871,
-          2057.227,
-          -56091.973
-        ],
-        "rotation": [
-          0.079,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-443a-0012": {
-        "position": [
-          -46539.084,
-          2057.227,
-          -56116.391
-        ],
-        "rotation": [
-          -0.0,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-759a-0004": {
-        "position": [
-          -46654.372,
-          2057.145,
-          -56045.758
-        ],
-        "rotation": [
-          -0.271,
-          131.692,
-          0.0
-        ]
-      },
-      "N-yd-cm-6723-0005": {
-        "position": [
-          -46648.904,
-          2057.179,
-          -56050.629
-        ],
-        "rotation": [
-          -0.271,
-          131.692,
-          0.0
-        ]
-      },
-      "N-yd-cm-6c82-0006": {
-        "position": [
-          -46633.02,
-          2057.227,
-          -56062.573
-        ],
-        "rotation": [
-          -0.05,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-b05d-0008": {
-        "position": [
-          -46603.996,
-          2057.227,
-          -56080.845
-        ],
-        "rotation": [
-          -0.0,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-4d2e-0010": {
-        "position": [
-          -46574.972,
-          2057.227,
-          -56099.116
-        ],
-        "rotation": [
-          -0.0,
-          122.192,
-          0.0
-        ]
-      },
-      "N-yd-cm-3ce9-0011": {
-        "position": [
-          -46545.948,
-          2057.227,
-          -56117.388
-        ],
-        "rotation": [
-          -0.0,
-          122.192,
-          0.0
-        ]
-      },
       "N-yd-nm-4a42-0010": {
         "position": [
           -28127.612,
@@ -126983,6 +126839,258 @@
         "rotation": [
           -0.0,
           343.275,
+          0.0
+        ]
+      },
+      "N-yd-cm-846c-0001": {
+        "position": [
+          -46733.021,
+          2056.167,
+          -55994.301
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-339e-0002": {
+        "position": [
+          -46694.233,
+          2056.808,
+          -56018.719
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-6723-0005": {
+        "position": [
+          -46670.257,
+          2057.204,
+          -56033.816
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-443a-0012": {
+        "position": [
+          -46616.188,
+          2058.098,
+          -56067.851
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-8748-0015": {
+        "position": [
+          -46598.325,
+          2058.394,
+          -56079.101
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-b8de-0017": {
+        "position": [
+          -46577.166,
+          2058.743,
+          -56092.417
+        ],
+        "rotation": [
+          -0.802,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-d05e-0018": {
+        "position": [
+          -46551.776,
+          2059.232,
+          -56103.824
+        ],
+        "rotation": [
+          -1.206,
+          106.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-1959-0019": {
+        "position": [
+          -46524.226,
+          2059.915,
+          -56107.79
+        ],
+        "rotation": [
+          -1.419,
+          90.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-6b37-0020": {
+        "position": [
+          -46499.226,
+          2060.541,
+          -56107.874
+        ],
+        "rotation": [
+          -1.432,
+          90.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-eafd-0021": {
+        "position": [
+          -46474.226,
+          2061.166,
+          -56107.958
+        ],
+        "rotation": [
+          -1.432,
+          90.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-eaac-0003": {
+        "position": [
+          -46678.349,
+          2057.085,
+          -56030.664
+        ],
+        "rotation": [
+          -0.791,
+          131.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-759a-0004": {
+        "position": [
+          -46672.881,
+          2057.186,
+          -56035.534
+        ],
+        "rotation": [
+          -0.791,
+          131.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-6c82-0006": {
+        "position": [
+          -46656.997,
+          2057.43,
+          -56047.478
+        ],
+        "rotation": [
+          -0.78,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-8660-0009": {
+        "position": [
+          -46640.354,
+          2057.725,
+          -56057.956
+        ],
+        "rotation": [
+          -0.849,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-3ce9-0011": {
+        "position": [
+          -46622.716,
+          2058.015,
+          -56067.115
+        ],
+        "rotation": [
+          -0.791,
+          112.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-25c7-0013": {
+        "position": [
+          -46615.961,
+          2058.116,
+          -56069.939
+        ],
+        "rotation": [
+          -0.791,
+          112.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-3d2b-0007": {
+        "position": [
+          -46652.618,
+          2057.481,
+          -56042.973
+        ],
+        "rotation": [
+          -0.791,
+          112.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-b05d-0008": {
+        "position": [
+          -46645.863,
+          2057.582,
+          -56045.798
+        ],
+        "rotation": [
+          -0.791,
+          112.692,
+          0.0
+        ]
+      },
+      "N-yd-cm-4d2e-0010": {
+        "position": [
+          -46628.225,
+          2057.855,
+          -56054.957
+        ],
+        "rotation": [
+          -0.83,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-41d3-0014": {
+        "position": [
+          -46602.837,
+          2058.305,
+          -56070.94
+        ],
+        "rotation": [
+          -0.86,
+          122.192,
+          0.0
+        ]
+      },
+      "N-yd-cm-95a2-0016": {
+        "position": [
+          -46577.449,
+          2058.755,
+          -56086.922
+        ],
+        "rotation": [
+          -0.86,
+          122.192,
           0.0
         ]
       }
@@ -169096,54 +169204,6 @@
         "a": "N-yd-sm-015b-0014",
         "b": "N-yd-we-5575-0051"
       },
-      "S-yd-cm-4f02-0000": {
-        "a": "N-ml-fd31-029079",
-        "b": "N-yd-cm-846c-0001"
-      },
-      "S-yd-cm-9f4a-0001": {
-        "a": "N-yd-cm-846c-0001",
-        "b": "N-yd-cm-339e-0002"
-      },
-      "S-yd-cm-30bc-0002": {
-        "a": "N-yd-cm-339e-0002",
-        "b": "N-yd-cm-eaac-0003"
-      },
-      "S-yd-cm-46cc-0003": {
-        "a": "N-yd-cm-eaac-0003",
-        "b": "N-yd-cm-3d2b-0007"
-      },
-      "S-yd-cm-9a0d-0004": {
-        "a": "N-yd-cm-3d2b-0007",
-        "b": "N-yd-cm-8660-0009"
-      },
-      "S-yd-cm-c750-0005": {
-        "a": "N-yd-cm-8660-0009",
-        "b": "N-yd-cm-443a-0012"
-      },
-      "S-yd-cm-1591-0006": {
-        "a": "N-yd-cm-eaac-0003",
-        "b": "N-yd-cm-759a-0004"
-      },
-      "S-yd-cm-acef-0007": {
-        "a": "N-yd-cm-759a-0004",
-        "b": "N-yd-cm-6723-0005"
-      },
-      "S-yd-cm-113f-0008": {
-        "a": "N-yd-cm-6723-0005",
-        "b": "N-yd-cm-6c82-0006"
-      },
-      "S-yd-cm-1d11-0009": {
-        "a": "N-yd-cm-6c82-0006",
-        "b": "N-yd-cm-b05d-0008"
-      },
-      "S-yd-cm-04af-0010": {
-        "a": "N-yd-cm-b05d-0008",
-        "b": "N-yd-cm-4d2e-0010"
-      },
-      "S-yd-cm-3043-0011": {
-        "a": "N-yd-cm-4d2e-0010",
-        "b": "N-yd-cm-3ce9-0011"
-      },
       "S-yd-nm-c3ac-0000": {
         "a": "N-ml-f589-056176",
         "b": "N-yd-nm-4a42-0010"
@@ -169291,6 +169351,94 @@
       "S-yd-nm-abf9-0036": {
         "a": "N-yd-nm-2e92-0001",
         "b": "N-yd-nm-805d-0000"
+      },
+      "S-yd-cm-4f02-0000": {
+        "a": "N-ml-fd31-029079",
+        "b": "N-yd-cm-846c-0001"
+      },
+      "S-yd-cm-9f4a-0001": {
+        "a": "N-yd-cm-846c-0001",
+        "b": "N-yd-cm-339e-0002"
+      },
+      "S-yd-cm-30bc-0002": {
+        "a": "N-yd-cm-339e-0002",
+        "b": "N-yd-cm-6723-0005"
+      },
+      "S-yd-cm-46cc-0003": {
+        "a": "N-yd-cm-6723-0005",
+        "b": "N-yd-cm-443a-0012"
+      },
+      "S-yd-cm-9a0d-0004": {
+        "a": "N-yd-cm-443a-0012",
+        "b": "N-yd-cm-8748-0015"
+      },
+      "S-yd-cm-c750-0005": {
+        "a": "N-yd-cm-8748-0015",
+        "b": "N-yd-cm-b8de-0017"
+      },
+      "S-yd-cm-1591-0006": {
+        "a": "N-yd-cm-b8de-0017",
+        "b": "N-yd-cm-d05e-0018"
+      },
+      "S-yd-cm-acef-0007": {
+        "a": "N-yd-cm-d05e-0018",
+        "b": "N-yd-cm-1959-0019"
+      },
+      "S-yd-cm-113f-0008": {
+        "a": "N-yd-cm-1959-0019",
+        "b": "N-yd-cm-6b37-0020"
+      },
+      "S-yd-cm-1d11-0009": {
+        "a": "N-yd-cm-6b37-0020",
+        "b": "N-yd-cm-eafd-0021"
+      },
+      "S-yd-cm-04af-0010": {
+        "a": "N-yd-cm-339e-0002",
+        "b": "N-yd-cm-eaac-0003"
+      },
+      "S-yd-cm-3043-0011": {
+        "a": "N-yd-cm-eaac-0003",
+        "b": "N-yd-cm-759a-0004"
+      },
+      "S-yd-cm-fe5a-0012": {
+        "a": "N-yd-cm-759a-0004",
+        "b": "N-yd-cm-6c82-0006"
+      },
+      "S-yd-cm-8d16-0013": {
+        "a": "N-yd-cm-6c82-0006",
+        "b": "N-yd-cm-8660-0009"
+      },
+      "S-yd-cm-0589-0014": {
+        "a": "N-yd-cm-8660-0009",
+        "b": "N-yd-cm-3ce9-0011"
+      },
+      "S-yd-cm-92f5-0015": {
+        "a": "N-yd-cm-3ce9-0011",
+        "b": "N-yd-cm-25c7-0013"
+      },
+      "S-yd-cm-69f1-0016": {
+        "a": "N-yd-cm-25c7-0013",
+        "b": "N-yd-cm-8748-0015"
+      },
+      "S-yd-cm-0c66-0017": {
+        "a": "N-yd-cm-6723-0005",
+        "b": "N-yd-cm-3d2b-0007"
+      },
+      "S-yd-cm-77e5-0018": {
+        "a": "N-yd-cm-3d2b-0007",
+        "b": "N-yd-cm-b05d-0008"
+      },
+      "S-yd-cm-13f0-0019": {
+        "a": "N-yd-cm-b05d-0008",
+        "b": "N-yd-cm-4d2e-0010"
+      },
+      "S-yd-cm-e951-0020": {
+        "a": "N-yd-cm-4d2e-0010",
+        "b": "N-yd-cm-41d3-0014"
+      },
+      "S-yd-cm-0b15-0021": {
+        "a": "N-yd-cm-41d3-0014",
+        "b": "N-yd-cm-95a2-0016"
       }
     },
     "turntables": {
@@ -446179,86 +446327,6 @@
       ],
       "folder": "Fuw-service"
     },
-    "cm-tipple": {
-      "kind": "Prop",
-      "identifier": "rr/robinson-mine",
-      "position": [
-        -46577.172,
-        2057.227,
-        -56092.419
-      ],
-      "rotation": [
-        0.0,
-        302.192,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fcm"
-    },
-    "cm-mine-head": {
-      "kind": "Prop",
-      "identifier": "rr/robinson-mine-head",
-      "position": [
-        -46539.08,
-        2060.227,
-        -56116.39
-      ],
-      "rotation": [
-        0.0,
-        122.192,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fcm"
-    },
-    "cm-office": {
-      "kind": "Prop",
-      "identifier": "rr/coal-dealer-shed",
-      "position": [
-        -46674.461,
-        2057.227,
-        -56021.718
-      ],
-      "rotation": [
-        0.0,
-        32.192,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fcm"
-    },
-    "cm-powder-house": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -46563.94,
-        2070.369,
-        -56131.467
-      ],
-      "rotation": [
-        0.0,
-        212.192,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fcm"
-    },
     "nm-loading-bin": {
       "kind": "Prop",
       "identifier": "rr/stone-hopper",
@@ -446518,6 +446586,106 @@
         1.0
       ],
       "folder": "Fnm"
+    },
+    "cm-tipple": {
+      "kind": "Prop",
+      "identifier": "rr/robinson-mine",
+      "position": [
+        -46551.768,
+        2059.222,
+        -56103.795
+      ],
+      "rotation": [
+        0.0,
+        286.116,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fcm"
+    },
+    "cm-mine-head": {
+      "kind": "Prop",
+      "identifier": "rr/robinson-mine-head",
+      "position": [
+        -46458.63,
+        2060.57,
+        -56108.022
+      ],
+      "rotation": [
+        0.0,
+        90.229,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fcm"
+    },
+    "cm-supply-house": {
+      "kind": "Prop",
+      "identifier": "rr/engine-supply-house",
+      "position": [
+        -46597.101,
+        2058.34,
+        -56065.571
+      ],
+      "rotation": [
+        0.0,
+        302.163,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fcm"
+    },
+    "cm-office": {
+      "kind": "Prop",
+      "identifier": "rr/coal-dealer-shed",
+      "position": [
+        -46716.244,
+        2064.223,
+        -55994.227
+      ],
+      "rotation": [
+        0.0,
+        32.16,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fcm"
+    },
+    "cm-powder-house": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -46510.169,
+        2072.441,
+        -56131.836
+      ],
+      "rotation": [
+        0.0,
+        180.229,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fcm"
     }
   },
   "narrowGauge": {
@@ -447346,18 +447514,6 @@
       "S-yd-sm-523f-0065": "full",
       "S-yd-sm-f268-0066": "full",
       "S-yd-sm-80e0-0067": "full",
-      "S-yd-cm-4f02-0000": "full",
-      "S-yd-cm-9f4a-0001": "full",
-      "S-yd-cm-30bc-0002": "full",
-      "S-yd-cm-46cc-0003": "full",
-      "S-yd-cm-9a0d-0004": "full",
-      "S-yd-cm-c750-0005": "full",
-      "S-yd-cm-1591-0006": "full",
-      "S-yd-cm-acef-0007": "full",
-      "S-yd-cm-113f-0008": "full",
-      "S-yd-cm-1d11-0009": "full",
-      "S-yd-cm-04af-0010": "full",
-      "S-yd-cm-3043-0011": "full",
       "S-yd-nm-b375-0012": "full",
       "S-yd-nm-027f-0013": "full",
       "S-yd-nm-6cca-0014": "full",
@@ -447382,7 +447538,29 @@
       "S-yd-nm-b1d1-0033": "full",
       "S-yd-nm-5bc7-0034": "full",
       "S-yd-nm-493e-0035": "full",
-      "S-yd-nm-abf9-0036": "full"
+      "S-yd-nm-abf9-0036": "full",
+      "S-yd-cm-4f02-0000": "full",
+      "S-yd-cm-9f4a-0001": "full",
+      "S-yd-cm-30bc-0002": "full",
+      "S-yd-cm-46cc-0003": "full",
+      "S-yd-cm-9a0d-0004": "full",
+      "S-yd-cm-c750-0005": "full",
+      "S-yd-cm-1591-0006": "full",
+      "S-yd-cm-acef-0007": "full",
+      "S-yd-cm-113f-0008": "full",
+      "S-yd-cm-1d11-0009": "full",
+      "S-yd-cm-04af-0010": "full",
+      "S-yd-cm-3043-0011": "full",
+      "S-yd-cm-fe5a-0012": "full",
+      "S-yd-cm-8d16-0013": "full",
+      "S-yd-cm-0589-0014": "full",
+      "S-yd-cm-92f5-0015": "full",
+      "S-yd-cm-69f1-0016": "full",
+      "S-yd-cm-0c66-0017": "full",
+      "S-yd-cm-77e5-0018": "full",
+      "S-yd-cm-13f0-0019": "full",
+      "S-yd-cm-e951-0020": "full",
+      "S-yd-cm-0b15-0021": "full"
     },
     "tieSpacing": 0.55
   },
@@ -448232,36 +448410,49 @@
           "uw-soldier-mine": {
             "name": "Soldier Creek Mine",
             "position": [
-              -46578.4,
-              2057.73,
-              -56094.3
+              -46551.8,
+              2059.23,
+              -56103.8
             ],
             "usesContract": true,
             "trackSpans": {
-              "t1": [
-                "S-yd-cm-9a0d-0004|a|6.580",
-                "S-yd-cm-c750-0005|b|15.257"
+              "coal": [
+                "S-yd-cm-1591-0006|a|15.868",
+                "S-yd-cm-1d11-0009|b|4.868"
               ],
-              "t2": [
-                "S-yd-cm-1d11-0009|a|22.880",
-                "S-yd-cm-3043-0011|b|10.133"
+              "supplies": [
+                "S-yd-cm-e951-0020|a|2.758",
+                "S-yd-cm-0b15-0021|b|5.076"
               ]
             },
             "components": {
               "coal": {
                 "kind": "IndustryLoader",
                 "name": "Soldier Creek Mine (tipple)",
-                "carLoadRate": 800000.0,
-                "orderAwayLoaded": true,
                 "loadId": "rr/coal",
+                "carLoadRate": 800000.0,
                 "productionRate": 400000.0,
                 "maxStorage": 800000.0,
                 "orderEmpties": true,
+                "orderAwayLoaded": true,
                 "trackSpans": [
-                  "t1",
-                  "t2"
+                  "coal"
                 ],
                 "carTypeFilter": "HM*,HT*"
+              },
+              "sup": {
+                "kind": "IndustryUnloader",
+                "name": "Soldier Creek Mine (supply house)",
+                "loadId": "rr/mining-supplies",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 40000.0,
+                "maxStorage": 80000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "supplies"
+                ],
+                "carTypeFilter": "XM"
               }
             }
           }
