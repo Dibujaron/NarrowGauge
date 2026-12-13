@@ -99,6 +99,8 @@ namespace UintahAndWestern
         private static readonly (string name, string stage, string[] industries)[] BranchHouseTracks =
         {
             ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill" }),   // Theodore, rv km 27.8-28.05
+            ("hanna-mill", "uw-tabiona-2", new[] { "uw-hanna-mill" }),                    // sawmill near the end of the line
+            ("mountain-home-mill", "uw-mtnhome-1", new[] { "uw-mountain-home-mill" }),    // sawmill near Mountain Home
         };
 
         // Branch towns (props and streets, by map-object key prefix): hidden until their branch stage is complete, shown by
