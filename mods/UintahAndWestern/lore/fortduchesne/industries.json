@@ -1,0 +1,67 @@
+{
+  "site": "fd",
+  "area": "uw-tp-fort-duchesne",
+  "prefix": "S-sd-fort-duchesne-house-",
+  "_doc": "Fort Duchesne's industry on its house track (tools/siding_to_map.py --name fort-duchesne-house --line vs --km 26.35 26.6 --side right: double-ended, south of the main toward the post, west of the depot; the Fort Duchesne milestone siding is km 27.30-27.55), written by tools/industry_to_map.py --site fd. Not a milestone. The army post's quartermaster and the Uintah and Ouray agency draw stores and forage. Rates: lore/progression.md, First cut (the floor each).",
+  "industries": {
+    "uw-fort-duchesne-qm": {
+      "name": "Fort Duchesne Quartermaster",
+      "at": [
+        17208.1,
+        10418.2
+      ],
+      "usesContract": true,
+      "spans": {
+        "qm": [
+          "rail:rail-sd-fort-duchesne-house-00",
+          50,
+          200
+        ]
+      },
+      "components": {
+        "stores": {
+          "kind": "IndustryUnloader",
+          "name": "Fort Duchesne Quartermaster (stores)",
+          "loadId": "rr/boxcar-generic",
+          "carUnloadRate": 364000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "qm"
+          ],
+          "carTypeFilter": "XM*"
+        },
+        "forage": {
+          "kind": "IndustryUnloader",
+          "name": "Fort Duchesne Quartermaster (forage)",
+          "loadId": "rr/farming-supplies",
+          "carUnloadRate": 364000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "qm"
+          ],
+          "carTypeFilter": "XM*"
+        },
+        "coal": {
+          "kind": "IndustryUnloader",
+          "name": "Fort Duchesne Quartermaster (coal)",
+          "loadId": "rr/coal",
+          "carUnloadRate": 400000.0,
+          "storageConsumptionRate": 100000.0,
+          "maxStorage": 300000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "qm"
+          ],
+          "carTypeFilter": "HM*,HT*"
+        }
+      }
+    }
+  }
+}

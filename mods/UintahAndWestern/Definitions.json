@@ -29,6 +29,63 @@
         "path": "Terrain",
         "attribution": "Elevation: Mapterhorn (mapterhorn.com/attribution)"
       }
+    },
+    {
+      "identifier": "dibujaron/uw-gilsonite",
+      "metadata": {
+        "name": "Gilsonite (sacked)",
+        "description": "Natural asphalt from the Uinta Basin's veins, sacked and shipped by boxcar (U&W).",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Load",
+        "description": "Gilsonite (sacked)",
+        "units": "Pounds",
+        "density": 45.0,
+        "unitWeightInPounds": 0.0,
+        "importable": false,
+        "costPerUnit": 0.0,
+        "carTypeFilter": "XM*"
+      }
+    },
+    {
+      "identifier": "dibujaron/uw-wool",
+      "metadata": {
+        "name": "Wool (sacked)",
+        "description": "Basin wool in sacks, shipped by boxcar (U&W).",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Load",
+        "description": "Wool (sacked)",
+        "units": "Pounds",
+        "density": 15.0,
+        "unitWeightInPounds": 0.0,
+        "importable": true,
+        "costPerUnit": 0.0,
+        "carTypeFilter": "XM*"
+      }
+    },
+    {
+      "identifier": "dibujaron/uw-livestock",
+      "metadata": {
+        "name": "Livestock",
+        "description": "Cattle and sheep. In boxcars until there is a 3 ft stock car (U&W).",
+        "tags": [],
+        "credits": ""
+      },
+      "definition": {
+        "kind": "Load",
+        "description": "Livestock",
+        "units": "Pounds",
+        "density": 12.0,
+        "unitWeightInPounds": 0.0,
+        "importable": true,
+        "costPerUnit": 0.0,
+        "carTypeFilter": "XM*"
+      }
     }
   ]
 }

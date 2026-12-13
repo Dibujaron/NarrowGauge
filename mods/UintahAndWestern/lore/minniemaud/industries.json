@@ -1,0 +1,39 @@
+{
+  "site": "mm",
+  "area": "uw-tp-minnie-maud",
+  "prefix": "S-sd-minnie-maud-",
+  "_doc": "The Minnie Maud stock pens (lore/progression.md: stock pens at Minnie Maud), on the Minnie Maud milestone siding, which the town's stock pens (lt-mm-017, lore/linetowns/towns.py) stand beside: the pens are only reachable once that siding is built. Written by tools/industry_to_map.py --site mm. Livestock by boxcar until there is a 3 ft stock car: our load dibujaron/uw-livestock (Definitions.json). Rate: the floor.",
+  "industries": {
+    "uw-minnie-maud-pens": {
+      "name": "Minnie Maud Stock Pens",
+      "at": [
+        -37720.0,
+        -46490.0
+      ],
+      "usesContract": true,
+      "spans": {
+        "pens": [
+          "rail:rail-sd-minnie-maud-00",
+          75,
+          185
+        ]
+      },
+      "components": {
+        "livestock": {
+          "kind": "IndustryLoader",
+          "name": "Minnie Maud Stock Pens",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "dibujaron/uw-livestock",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "pens"
+          ],
+          "carTypeFilter": "XM*"
+        }
+      }
+    }
+  }
+}

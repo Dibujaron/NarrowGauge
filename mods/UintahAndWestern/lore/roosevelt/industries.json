@@ -1,0 +1,116 @@
+{
+  "site": "ro",
+  "area": "uw-tp-roosevelt",
+  "prefix": "S-sd-roosevelt-house-",
+  "_doc": "Roosevelt's industries on its house track (tools/siding_to_map.py --name roosevelt-house --line vs --km 12.97 13.22 --side right: double-ended, east of the main past the depot, clear of the town's street ends on the west side and of the Roosevelt milestone siding, km 12.55-12.80 on the same side), written by tools/industry_to_map.py --site ro. Not a milestone. The freight house and team track as Vernal's; the wool warehouse ships the basin's sacked wool (our load dibujaron/uw-wool) and hides (rr/hides). Rates: lore/progression.md, First cut.",
+  "industries": {
+    "uw-roosevelt-freight": {
+      "name": "Roosevelt Freight House",
+      "at": [
+        6375.3,
+        11946.2
+      ],
+      "usesContract": false,
+      "spans": {
+        "fr1": [
+          "rail:rail-sd-roosevelt-house-00",
+          50,
+          115
+        ]
+      },
+      "components": {
+        "fr1": {
+          "kind": "TeamTrack",
+          "name": "Roosevelt Freight House & Team Track",
+          "idealCars": 2.0,
+          "profileEntries": [
+            {
+              "tag": "a",
+              "export": false,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 0.75,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "b",
+              "export": true,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 1.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "c",
+              "export": false,
+              "loadId": "rr/building-supplies",
+              "loadingTime": 2.0,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "d",
+              "export": false,
+              "loadId": "rr/lumber-dimensional",
+              "loadingTime": 0.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "e",
+              "export": false,
+              "loadId": "rr/farming-machinery",
+              "loadingTime": 1.0,
+              "carTypeFilter": "FM"
+            }
+          ],
+          "trackSpans": [
+            "fr1"
+          ],
+          "carTypeFilter": "XM*,FM*"
+        }
+      }
+    },
+    "uw-roosevelt-wool": {
+      "name": "Uinta Basin Wool & Hide",
+      "at": [
+        6451.6,
+        11988.4
+      ],
+      "usesContract": true,
+      "spans": {
+        "wool": [
+          "rail:rail-sd-roosevelt-house-00",
+          130,
+          200
+        ]
+      },
+      "components": {
+        "wool": {
+          "kind": "IndustryLoader",
+          "name": "Uinta Basin Wool & Hide (wool)",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "dibujaron/uw-wool",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "wool"
+          ],
+          "carTypeFilter": "XM*"
+        },
+        "hides": {
+          "kind": "IndustryLoader",
+          "name": "Uinta Basin Wool & Hide (hides)",
+          "carLoadRate": 182000.0,
+          "orderAwayLoaded": true,
+          "loadId": "rr/hides",
+          "productionRate": 45500.0,
+          "maxStorage": 136500.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "wool"
+          ],
+          "carTypeFilter": "XM*"
+        }
+      }
+    }
+  }
+}

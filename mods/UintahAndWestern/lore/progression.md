@@ -56,7 +56,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **4,600,000** | 30 ore hoppers | 26 |
 | **Myton flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
 | | `rr/farming-supplies` in | Tatham Grain & Seed | 100,000 | **91,000** (floor) | 1.1 | 1 |
-| **Stock pens** (Minnie Maud; Myton's stockyard may move there) | `livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Minnie Maud stock pens** (on the Minnie Maud milestone siding) | `dibujaron/uw-livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
 | **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
 | **Nine Mile gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
@@ -64,6 +64,14 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | Tavaputs No. 2 (milestone) | `rr/mining-supplies` in | Dyer's supply house, scaled down | | **40,000** | 1 boxcar every 2–3 days | |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
+| **Gilsonite Draw Mine** | `dibujaron/uw-gilsonite` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
+| | `rr/mining-supplies` in | Tavaputs No. 2's supply house | | **40,000** | 1 boxcar every 2 days | |
+| **Uinta Basin Wool & Hide** (Roosevelt) | `dibujaron/uw-wool` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
+| | `rr/hides` out | none | | **45,500** | 0.6 | 0.5 |
+| **Fort Duchesne Quartermaster** (post and agency) | `rr/boxcar-generic` in (stores) | none | | **91,000** (floor) | 1.1 | 1 |
+| | `rr/farming-supplies` in (forage) | none | | **91,000** (floor) | 1.1 | 1 |
+| | `rr/coal` in | Myton lumber and coal, scaled down | | **100,000** | 1 hopper | 0.9 |
+| Roosevelt Freight House | team track, as Vernal's | | | | | |
 
 **Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore hoppers a day is two 15-car trains; 45 would be three. That is about 2.5× the base game's Alarka Copper M1 + M2 in pounds, but the game's ore hopper carries about three times what a real 3 ft car did. A real 3 ft road would move the same 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
 
@@ -174,4 +182,4 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [ ] Move the stockyard from Myton to Minnie Maud?
-- [ ] Rates for the industries not yet listed: Fort Duchesne (army post, agency), Wellington transload dock, wool and hides, Roosevelt and Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.
+- [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13): Wellington transload dock, Theodore, the Mountain Home and Hanna sawmills and its log loaders, the plateau tie camp.
