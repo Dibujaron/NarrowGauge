@@ -1,6 +1,6 @@
 """Farmland of the Uinta Basin, about 1900-1930: irrigated fields on the section grid, section-line roads, poplar
 windbreaks and farmsteads, around Roosevelt, the Uinta bottoms at Fort Duchesne, Myton's bench and the Ashley Valley.
-usage (from the mod folder): python lore/linetowns/farms.py [--only ro,fd,my,av] [--write]
+usage (from the mod folder): python lore/linetowns/farms.py [--only ro,fd,my,av,du,tb,lf] [--write]
 Draws lore/linetowns/farms-<code>.jpg; with --write puts objects 'lt-farm-<code>-*' into Data/Map.json in one write.
 
 Author, 2026-12-13: "I'd like to model the farmland, too; too much boring flat desert in this map".
@@ -50,6 +50,11 @@ DISTRICTS = {
     'fd': ('Uinta bottoms', (13500, 7500, 22000, 12500), [(17000, 9850, 17720, 10520)], (17580.0, 10440.0)),
     'my': ('Myton bench', (-4500, -4500, 4500, 4500), [(-900, -700, 700, 700), (-480, -1000, -40, -690)], (-125.0, 18.5)),   # town; engine terminal and south ladder (Myton session, 2026-12-13)
     'av': ('Ashley Valley', (37500, 21000, 48500, 34500), [(44700, 28780, 45480, 29580)], (44981.5, 29095.0)),   # Vernal (lore/vernal/town, re-laid on the reroute)
+    # branch farmland (2026-12-13): shown from the start (the land was farmed before the railroad came); the branch towns'
+    # sites are kept clear (450 m round each station point) for when they are built with their stages
+    'du': ('Duchesne bottoms', (-31500, -6500, -6000, 1500), [(-17978.8, -3169.4, -17078.8, -2269.4), (-29404, -3906, -28504, -3006)], (-17528.8, -2719.4)),   # Bridgeland, Theodore
+    'tb': ('Tabiona valley', (-61000, 12000, -49000, 26000), [(-55472, 17332, -54572, 18232), (-60147, 22852, -59247, 23752)], (-55022.0, 17782.0)),   # Tabiona, Hanna
+    'lf': ('Lake Fork', (-30500, 4000, -9500, 26000), [(-13726, 8841, -12826, 9741), (-19502, 17883, -18602, 18783), (-28178, 22297, -27278, 23197)], (-19052.0, 18333.0)),   # Upalco, Altamont, Mountain Home
 }
 
 T = Scene('lt-farm-probe', (0, 0, 1, 1), M=M).ground.T     # the live tiles (rrterrain.Terrain)
