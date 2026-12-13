@@ -12,6 +12,13 @@ Side: the body goes on the side with no other track within --clear m (hidden mil
 are clear, the side whose carved ground lies nearest the rail (node y - 0.6); "side":
 "left"/"right" (of the anchor segment's a -> b) overrides. A spot within --switch m of a switch is refused.
 Supply: no params = infinite (the game's default). "source": "<industry id>" draws from an industry (coal hauled in).
+Industries (the spec's "industries": {"<id>": {"name", "area"}}): an object with "source" and "unload": {"loadId",
+"half": m, other IndustryUnloader fields} gets a span of +-half m along its track around its own point (the car stands
+under the structure) and an IndustryUnloader there in its source industry, as the base map's engine service industries
+(Bryson, Dillsboro: carUnloadRate 10,000,000, no consumption, no orders; the player buys coal or diesel fuel at the
+Wellington interchange and waybills the car to the unloader). "site": "<industry id>" adds a milestone's delivery site,
+a ProgressionIndustryComponent over +-12 m (src/Progression.cs names it as <industry id>.site). Industries named in the
+spec, or earlier uw-svc- ones, are replaced in their areas.
 
 Ids: the spec's own; only objects listed in the spec, or earlier ones with the uw-svc- prefix, are replaced.
 
@@ -79,16 +86,22 @@ def plan_point(planfile, track, m):
     site = {'lore/wellington/plan.json': 'we', 'lore/myton/plan.json': 'my', 'lore/dyer/plan.json': 'dy'}[planfile]
     return float(np.interp(m, d, P[:, 0])), float(np.interp(m, d, P[:, 1])), f'S-yd-{site}-'
 
-out, problems = {}, []
-for item in spec['objects']:
-    oid = item['id']
-    x, z, pref = km_point(item['line'], item['km']) if 'line' in item else plan_point(item['plan'], item['track'], item['m'])
+def item_point(item, dm=0.0):
+    return km_point(item['line'], item['km'] + dm / 1000) if 'line' in item else plan_point(item['plan'], item['track'], item['m'] + dm)
+def snap(x, z, pref):
     best = None
     for k in S:
         if not k.startswith(pref): continue
         P, d = curve(k); e = np.hypot(P[:, 0] - x, P[:, 2] - z); i = int(np.argmin(e))
         if best is None or e[i] < best[0]: best = (e[i], k, i)
-    e, seg, i = best
+    return best
+SPEC_IND = spec.get('industries', {})
+inds = {iid: {'name': v['name'], 'area': v['area'], 'spans': {}, 'components': {}, 'at': None} for iid, v in SPEC_IND.items()}
+out, problems = {}, []
+for item in spec['objects']:
+    oid = item['id']
+    x, z, pref = item_point(item)
+    e, seg, i = snap(x, z, pref)
     if e > 2.0: problems.append(f'{oid}: nearest {pref}* track is {e:.1f} m away'); continue
     P, d = curve(seg); p = P[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P) - 1)
     tan = P[j1] - P[j0]; yaw_ab = math.degrees(math.atan2(tan[0], tan[2])) % 360
@@ -120,15 +133,51 @@ for item in spec['objects']:
            'position': [round(float(p[0]), 3), round(float(p[1]), 3), round(float(p[2]), 3)],
            'rotation': [0.0, round(yaw, 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': 'Fuw-service'}
     if item.get('source'): obj['params'] = {'supply': 'industry', 'sourceIndustryId': item['source']}
+    if item.get('unload'):
+        src = item.get('source')
+        if src not in inds: problems.append(f'{oid}: "unload" needs a "source" listed in the spec\'s industries'); continue
+        u = dict(item['unload']); half = u.pop('half', 10.0); locs = []
+        for dm in (-half, half):
+            ex, ez, _ = item_point(item, dm); b = snap(ex, ez, pref)
+            if b[0] > 2.0: problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
+            P2, d2 = curve(b[1]); locs.append(f'{b[1]}|a|{d2[b[2]]:.3f}')
+        else:
+            ind = inds[src]; sp = oid.replace('uw-svc-', '')
+            ind['spans'][sp] = locs
+            ind['components'][sp] = {'kind': 'IndustryUnloader', 'name': item.get('name', sp), 'carUnloadRate': 10000000.0,
+                                     'storageConsumptionRate': 0.0, 'orderAwayEmpties': False, 'orderLoads': False, **u, 'trackSpans': [sp]}
+            if ind['at'] is None: ind['at'] = [round(float(p[0]), 2), round(float(p[1]), 2), round(float(p[2]), 2)]
+    if item.get('site'):                     # a milestone's delivery site beside it (ProgressionIndustryComponent, always on)
+        st = item['site']
+        if st not in inds: problems.append(f'{oid}: site {st} not in the spec\'s industries'); continue
+        locs = []
+        for dm in (-12.0, 12.0):
+            ex, ez, _ = item_point(item, dm); b = snap(ex, ez, pref)
+            P2, d2 = curve(b[1]); locs.append(f'{b[1]}|a|{d2[b[2]]:.3f}')
+        inds[st]['spans']['site'] = locs
+        inds[st]['components']['site'] = {'kind': 'ProgressionIndustryComponent', 'name': inds[st]['name'], 'trackSpans': ['site'], 'carTypeFilter': '*'}
+        inds[st]['at'] = [round(float(p[0]), 2), round(float(p[1]), 2), round(float(p[2]), 2)]
     out[oid] = obj
     print(f"  {oid:28s} {item['builtin']:22s} {seg}|a|{d[i]:.1f} body {'right' if side == 1 else 'left'} of a->b (snap {e:.2f} m)")
 if problems:
     print(f'{len(problems)} problems'); [print('  ' + q) for q in problems]; sys.exit(1)
 print(f'{len(out)} objects')
+for iid, ind in inds.items():
+    if not ind['components']: problems.append(f'industry {iid}: no object unloads into it'); continue
+    if ind['area'] not in M['ops']['areas']: problems.append(f'industry {iid}: no area {ind["area"]}'); continue
+    print(f"  {iid} ({ind['area']}): {', '.join(c.get('loadId', c['kind']) + ' max ' + str(int(c.get('maxStorage', 0))) for c in ind['components'].values())}")
+if problems:
+    print(f'{len(problems)} problems'); [print('  ' + q) for q in problems]; sys.exit(1)
 if not a.write: sys.exit(0)
 objs = M['objects']
 for k in [k for k in objs if k.startswith('uw-svc-')]: del objs[k]
 objs.update(out)
+for ar in M['ops']['areas'].values():
+    for k in [k for k in ar.get('industries', {}) if k.startswith('uw-svc-') or k in inds]: del ar['industries'][k]
+for iid, ind in inds.items():
+    M['ops']['areas'][ind['area']].setdefault('industries', {})[iid] = {
+        'name': ind['name'], 'position': ind['at'], 'usesContract': False, 'trackSpans': ind['spans'], 'components': ind['components']}
+span_orient.orient(M)   # spans point inward, as the game reads them
 M.setdefault('folders', {})['Fuw-service'] = {'name': 'Engine service (water, coal)'}
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print(f'{mp}: wrote')

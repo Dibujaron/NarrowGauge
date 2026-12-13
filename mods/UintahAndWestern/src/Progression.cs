@@ -102,6 +102,23 @@ namespace UintahAndWestern
                 750),
         };
 
+        // Diesel stands as milestones (author, 2026-12-13), for the White Pass diesels or any 3 ft diesel. A
+        // DeliveryMilestone, as the base game's engine service sites: the player delivers building supplies to the
+        // stand's site (lore/engine-service.json: <stand>-site, an always-on ProgressionIndustryComponent on the service
+        // track), and on completion a feature enables the stand (map object) and its fuel industry, which takes diesel
+        // fuel bought at the Wellington interchange. Until then the industry is disabled and the stand hidden.
+        private static readonly (string id, string industry, string mapObject, string title, string description, int cost)[] DieselStands =
+        {
+            ("uw-diesel-wellington", "uw-svc-wellington-diesel", "uw-svc-wellington-diesel", "Wellington Diesel Stand",
+                "Wellington engine terminal: a fuel stand on the engine service track, for diesel locomotives. Fuel comes over the Rio Grande from Carbon County.",
+                500),
+            ("uw-diesel-myton", "uw-svc-myton-diesel", "uw-svc-myton-diesel", "Myton Diesel Stand",
+                "Myton engine terminal: a fuel stand on the inbound engine service track, so diesels can work the basin end without running back to Wellington.",
+                500),
+        };
+        private const string DieselStandLoad = "rr/building-supplies";
+        private const int DieselStandCars = 2;
+
         private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
 
         // ---- Track groups ----
@@ -205,6 +222,12 @@ namespace UintahAndWestern
                     works.includeIndustryIds = sp.industries;
                     works.mapObjectsEnableOnUnlock = sp.mapObjects;
                 }
+                foreach (var ds in DieselStands)
+                {
+                    var f = Feature(ds.id, ds.title, Array.Empty<string>());
+                    f.includeIndustryIds = new[] { ds.industry };
+                    f.mapObjectsEnableOnUnlock = new[] { ds.mapObject };
+                }
                 AccessTools.Field(typeof(MapFeatureManager), "_features").SetValue(manager, manager.GetComponentsInChildren<MapFeature>(true));
                 // MapFeatureManager.Awake indexed map objects by feature before these existed (IsMapObjectUnlocked: an
                 // object no feature lists is always shown), so index ours too.
@@ -286,6 +309,16 @@ namespace UintahAndWestern
                     else Loader.LogError($"Milestone {sp.id}: feature {sp.id}-works not found");
                 }
 
+                // Diesel stands: deliveries to the site, then the stand and its fuel industry come on.
+                foreach (var ds in DieselStands)
+                {
+                    var m = DeliveryFor(go.transform, ds.id, ds.title, ds.description, ds.cost, ds.industry + "-site.site",
+                        DieselStandLoad, DieselStandCars);
+                    var f = FindFeature(ds.id);
+                    if (f != null) m.enableFeaturesOnComplete.Add(f);
+                    else Loader.LogError($"Milestone {ds.id}: feature not found");
+                }
+
                 field.SetValue(manager, manager.GetComponentsInChildren<Game.Progression.Progression>(true));
                 Loader.Log($"Progression {ProgressionId} added: {go.GetComponentsInChildren<Milestone>(true).Length} milestone(s)");
             }
@@ -318,6 +351,33 @@ namespace UintahAndWestern
             m.enableFeaturesOnComplete = new List<MapFeature>();
             m.disableFeaturesOnComplete = new List<MapFeature>();
             m.constructTrackGroups = trackGroups.ToList();
+            return m;
+        }
+
+        /// <summary>A milestone completed by delivering cars of one load to a ProgressionIndustryComponent (its
+        /// "industry.component" id); nothing for MoW to build.</summary>
+        private static DeliveryMilestone DeliveryFor(Transform parent, string id, string title, string description, int cost,
+            string siteComponentId, string loadId, int count)
+        {
+            var go = new GameObject("Milestone " + id);
+            go.transform.SetParent(parent, false);
+            var m = go.AddComponent<DeliveryMilestone>();
+            var t = typeof(Milestone);
+            AccessTools.Field(t, "identifier").SetValue(m, id);
+            AccessTools.Field(t, "title").SetValue(m, title);
+            AccessTools.Field(t, "description").SetValue(m, description);
+            AccessTools.Field(t, "cost").SetValue(m, cost);
+            AccessTools.Field(t, "prerequisites").SetValue(m, new List<Milestone>());
+            m.enableFeaturesOnStart = new List<MapFeature>();
+            m.enableFeaturesOnComplete = new List<MapFeature>();
+            m.disableFeaturesOnComplete = new List<MapFeature>();
+            var delivery = new DeliveryMilestone.Delivery
+            {
+                loadId = loadId, count = count, direction = Game.Progression.DeliveryMilestone.Delivery.Direction.LoadToIndustry,
+                carTypeFilter = new CarTypeFilter("") // empty: the load's own filter
+            };
+            AccessTools.Field(typeof(DeliveryMilestone), "deliveries").SetValue(m, new[] { delivery });
+            AccessTools.Field(typeof(DeliveryMilestone), "industryComponentId").SetValue(m, siteComponentId);
             return m;
         }
 

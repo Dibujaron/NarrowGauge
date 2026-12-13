@@ -295919,666 +295919,6 @@
       ],
       "folder": "Fmy-bldg-myton buildings"
     },
-    "uw-svc-wellington-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-yd-we-c534-0376|a|34.893",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -56869.273,
-        1647.391,
-        -72608.794
-      ],
-      "rotation": [
-        0.0,
-        19.33,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-wellington-water": {
-      "kind": "Builtin",
-      "builtinId": "water-column",
-      "anchor": {
-        "location": "S-yd-we-1c98-0377|a|22.177",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -56835.777,
-        1647.059,
-        -72620.426
-      ],
-      "rotation": [
-        0.0,
-        19.097,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-sc-foot-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-4766-015376|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -51732.307,
-        1817.81,
-        -59407.773
-      ],
-      "rotation": [
-        0.0,
-        85.41,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-sc-summit-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-9844-037476|a|23.770",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -42731.678,
-        2251.908,
-        -50693.131
-      ],
-      "rotation": [
-        0.0,
-        357.531,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-minnie-maud-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-45af-044926|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -37538.747,
-        2102.427,
-        -46492.262
-      ],
-      "rotation": [
-        0.0,
-        353.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-harper-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-12bb-061332|a|17.869",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -24206.714,
-        1857.613,
-        -43803.46
-      ],
-      "rotation": [
-        0.0,
-        43.849,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dutch-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-3060-068925|a|25.305",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -18194.249,
-        1784.267,
-        -42593.073
-      ],
-      "rotation": [
-        0.0,
-        45.52,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dutch-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-ml-d5c0-068673|a|27.063",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -18387.874,
-        1785.496,
-        -42435.708
-      ],
-      "rotation": [
-        0.0,
-        36.475,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-gc-summit-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-0958-087226|a|24.192",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -13634.25,
-        2183.038,
-        -35447.095
-      ],
-      "rotation": [
-        0.0,
-        95.242,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-gilsonite-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-ml-8e28-109976|a|23.765",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -7685.177,
-        1848.272,
-        -18335.824
-      ],
-      "rotation": [
-        0.0,
-        259.757,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-myton-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-yd-my-9443-0358|a|12.382",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -286.273,
-        1553.039,
-        -665.782
-      ],
-      "rotation": [
-        0.0,
-        110.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-myton-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-yd-my-9443-0358|a|42.324",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        -275.734,
-        1552.897,
-        -637.746
-      ],
-      "rotation": [
-        0.0,
-        110.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-fort-duchesne-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-680a-027600|a|49.990",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        18371.033,
-        1521.25,
-        10448.396
-      ],
-      "rotation": [
-        0.0,
-        175.5,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-asphalt-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-d1d9-042000|a|49.992",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        32402.888,
-        1581.8,
-        10628.441
-      ],
-      "rotation": [
-        0.0,
-        177.808,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-ashley-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-8f5e-057003|a|46.777",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        40066.797,
-        1628.907,
-        18979.052
-      ],
-      "rotation": [
-        0.0,
-        122.208,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-vernal-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vs-0628-070794|a|56.369",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44741.175,
-        1632.947,
-        28690.536
-      ],
-      "rotation": [
-        0.0,
-        133.659,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-vernal-coal": {
-      "kind": "Builtin",
-      "builtinId": "coaling-tower-wooden",
-      "anchor": {
-        "location": "S-vs-e875-070100|a|49.991",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44193.824,
-        1635.471,
-        28255.47
-      ],
-      "rotation": [
-        0.0,
-        322.624,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dry-fork-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-44c1-012400|a|49.996",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        46113.286,
-        1726.268,
-        39877.446
-      ],
-      "rotation": [
-        0.0,
-        316.733,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-gompers-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-8cc3-029000|a|50.018",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        44289.212,
-        2101.031,
-        46542.697
-      ],
-      "rotation": [
-        0.0,
-        327.944,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-taylor-mountain-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-7a38-047900|a|50.019",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        40789.207,
-        2569.043,
-        48553.872
-      ],
-      "rotation": [
-        0.0,
-        243.708,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-grasshopper-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-vu-e9c1-058600|a|49.999",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": 90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        39484.788,
-        2656.847,
-        55612.116
-      ],
-      "rotation": [
-        0.0,
-        62.914,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
-    "uw-svc-dyer-water": {
-      "kind": "Builtin",
-      "builtinId": "water-tower",
-      "anchor": {
-        "location": "S-yd-dy-5333-0001|a|20.330",
-        "offset": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "angle": -90.0,
-        "snapToTerrain": false
-      },
-      "position": [
-        41923.187,
-        2982.106,
-        60151.875
-      ],
-      "rotation": [
-        0.0,
-        217.24,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fuw-service"
-    },
     "lt-mm-st-road": {
       "kind": "Builtin",
       "builtinId": "road",
@@ -677125,6 +676465,750 @@
         1.0
       ],
       "folder": "Flt-farm-av-trees"
+    },
+    "uw-svc-wellington-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-yd-we-c534-0376|a|34.893",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56869.273,
+        1647.391,
+        -72608.794
+      ],
+      "rotation": [
+        0.0,
+        19.33,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-wellington-engine"
+      }
+    },
+    "uw-svc-wellington-diesel": {
+      "kind": "Builtin",
+      "builtinId": "diesel-fueling-stand",
+      "anchor": {
+        "location": "S-yd-we-494a-0378|a|10.507",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56802.706,
+        1646.715,
+        -72631.875
+      ],
+      "rotation": [
+        0.0,
+        19.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-wellington-diesel"
+      }
+    },
+    "uw-svc-wellington-water": {
+      "kind": "Builtin",
+      "builtinId": "water-column",
+      "anchor": {
+        "location": "S-yd-we-1c98-0377|a|22.177",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -56835.777,
+        1647.059,
+        -72620.426
+      ],
+      "rotation": [
+        0.0,
+        19.097,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-sc-foot-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-4766-015376|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -51732.307,
+        1817.81,
+        -59407.773
+      ],
+      "rotation": [
+        0.0,
+        85.41,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-sc-summit-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-9844-037476|a|23.770",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -42731.678,
+        2251.908,
+        -50693.131
+      ],
+      "rotation": [
+        0.0,
+        357.531,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-minnie-maud-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-45af-044926|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -37538.747,
+        2102.427,
+        -46492.262
+      ],
+      "rotation": [
+        0.0,
+        353.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-harper-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-12bb-061332|a|17.869",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -24206.714,
+        1857.613,
+        -43803.46
+      ],
+      "rotation": [
+        0.0,
+        43.849,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dutch-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-3060-068925|a|25.305",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -18194.249,
+        1784.267,
+        -42593.073
+      ],
+      "rotation": [
+        0.0,
+        45.52,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dutch-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-ml-d5c0-068673|a|27.063",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -18387.874,
+        1785.496,
+        -42435.708
+      ],
+      "rotation": [
+        0.0,
+        36.475,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-dutch-engine"
+      }
+    },
+    "uw-svc-gc-summit-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-0958-087226|a|24.192",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -13634.25,
+        2183.038,
+        -35447.095
+      ],
+      "rotation": [
+        0.0,
+        95.242,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-gilsonite-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-8e28-109976|a|23.765",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -7685.177,
+        1848.272,
+        -18335.824
+      ],
+      "rotation": [
+        0.0,
+        259.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-myton-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|12.382",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -286.273,
+        1553.039,
+        -665.782
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-myton-engine"
+      }
+    },
+    "uw-svc-myton-diesel": {
+      "kind": "Builtin",
+      "builtinId": "diesel-fueling-stand",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|29.952",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -280.091,
+        1552.959,
+        -649.336
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-myton-diesel"
+      }
+    },
+    "uw-svc-myton-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-yd-my-9443-0358|a|42.324",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -275.734,
+        1552.897,
+        -637.746
+      ],
+      "rotation": [
+        0.0,
+        110.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-fort-duchesne-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-680a-027600|a|49.990",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        18371.033,
+        1521.25,
+        10448.396
+      ],
+      "rotation": [
+        0.0,
+        175.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-asphalt-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-d1d9-042000|a|49.992",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        32402.888,
+        1581.8,
+        10628.441
+      ],
+      "rotation": [
+        0.0,
+        177.808,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-ashley-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-8f5e-057003|a|46.777",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        40066.797,
+        1628.907,
+        18979.052
+      ],
+      "rotation": [
+        0.0,
+        122.208,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-vernal-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vs-0628-070794|a|56.369",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44741.175,
+        1632.947,
+        28690.536
+      ],
+      "rotation": [
+        0.0,
+        133.659,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-vernal-coal": {
+      "kind": "Builtin",
+      "builtinId": "coaling-tower-wooden",
+      "anchor": {
+        "location": "S-vs-e875-070100|a|49.991",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44193.824,
+        1635.471,
+        28255.47
+      ],
+      "rotation": [
+        0.0,
+        322.624,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-vernal-engine"
+      }
+    },
+    "uw-svc-dry-fork-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-44c1-012400|a|49.996",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        46113.286,
+        1726.268,
+        39877.446
+      ],
+      "rotation": [
+        0.0,
+        316.733,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-gompers-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-8cc3-029000|a|50.018",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        44289.212,
+        2101.031,
+        46542.697
+      ],
+      "rotation": [
+        0.0,
+        327.944,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-taylor-mountain-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-7a38-047900|a|50.019",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        40789.207,
+        2569.043,
+        48553.872
+      ],
+      "rotation": [
+        0.0,
+        243.708,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-grasshopper-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-vu-e9c1-058600|a|49.999",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        39484.788,
+        2656.847,
+        55612.116
+      ],
+      "rotation": [
+        0.0,
+        62.914,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-dyer-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-yd-dy-5333-0001|a|20.330",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        41923.187,
+        2982.106,
+        60151.875
+      ],
+      "rotation": [
+        0.0,
+        217.24,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
     }
   },
   "narrowGauge": {
@@ -678114,8 +678198,8 @@
             "usesContract": false,
             "trackSpans": {
               "dock-general": [
-                "S-yd-we-774c-0329|a|10",
-                "S-yd-we-0803-0332|b|2"
+                "S-yd-we-774c-0329|a|10.086",
+                "S-yd-we-0803-0332|b|2.196"
               ]
             },
             "components": {
@@ -678149,6 +678233,33 @@
                 "name": "Wellington MoW ties",
                 "loadId": "rr/ties",
                 "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "concrete": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wellington MoW concrete",
+                "loadId": "rr/concrete",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "coal": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Carbon County Fuel Co. (coal)",
+                "loadId": "rr/coal",
+                "ledgerCategory": "Fuel",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "diesel": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Carbon County Fuel Co. (diesel fuel)",
+                "loadId": "rr/diesel-fuel",
+                "ledgerCategory": "Fuel",
                 "trackSpans": [
                   "dock-general"
                 ]
@@ -678198,6 +678309,92 @@
                   "hopper"
                 ],
                 "carTypeFilter": "HM*"
+              }
+            }
+          },
+          "uw-svc-wellington-engine": {
+            "name": "Wellington Engine Service",
+            "position": [
+              -56869.27,
+              1647.39,
+              -72608.79
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "wellington-coal": [
+                "S-yd-we-c534-0376|a|25.282",
+                "S-yd-we-c534-0376|b|3.398"
+              ]
+            },
+            "components": {
+              "wellington-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Wellington Coaling Tower",
+                "carUnloadRate": 10000000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/coal",
+                "maxStorage": 300000.0,
+                "carTypeFilter": "H*",
+                "trackSpans": [
+                  "wellington-coal"
+                ]
+              }
+            }
+          },
+          "uw-svc-wellington-diesel": {
+            "name": "Wellington Diesel Stand",
+            "position": [
+              -56802.71,
+              1646.72,
+              -72631.88
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "wellington-diesel": [
+                "S-yd-we-494a-0378|a|4.105",
+                "S-yd-we-494a-0378|b|30.681"
+              ]
+            },
+            "components": {
+              "wellington-diesel": {
+                "kind": "IndustryUnloader",
+                "name": "Wellington Diesel Stand",
+                "carUnloadRate": 32000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/diesel-fuel",
+                "maxStorage": 16000.0,
+                "trackSpans": [
+                  "wellington-diesel"
+                ]
+              }
+            }
+          },
+          "uw-svc-wellington-diesel-site": {
+            "name": "Wellington Diesel Stand Site",
+            "position": [
+              -56802.71,
+              1646.72,
+              -72631.88
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "site": [
+                "S-yd-we-1c98-0377|a|45.015",
+                "S-yd-we-494a-0378|b|24.492"
+              ]
+            },
+            "components": {
+              "site": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Wellington Diesel Stand Site",
+                "trackSpans": [
+                  "site"
+                ],
+                "carTypeFilter": "*"
               }
             }
           }
@@ -678384,6 +678581,92 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-svc-myton-engine": {
+            "name": "Myton Engine Service",
+            "position": [
+              -286.27,
+              1553.04,
+              -665.78
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "myton-coal": [
+                "S-yd-my-9443-0358|a|2.986",
+                "S-yd-my-9443-0358|b|19.418"
+              ]
+            },
+            "components": {
+              "myton-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Coaling Tower",
+                "carUnloadRate": 10000000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/coal",
+                "maxStorage": 300000.0,
+                "carTypeFilter": "H*",
+                "trackSpans": [
+                  "myton-coal"
+                ]
+              }
+            }
+          },
+          "uw-svc-myton-diesel": {
+            "name": "Myton Diesel Stand",
+            "position": [
+              -280.09,
+              1552.96,
+              -649.34
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "myton-diesel": [
+                "S-yd-my-9443-0358|a|23.616",
+                "S-yd-my-9443-0358|b|6.648"
+              ]
+            },
+            "components": {
+              "myton-diesel": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Diesel Stand",
+                "carUnloadRate": 32000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/diesel-fuel",
+                "maxStorage": 16000.0,
+                "trackSpans": [
+                  "myton-diesel"
+                ]
+              }
+            }
+          },
+          "uw-svc-myton-diesel-site": {
+            "name": "Myton Diesel Stand Site",
+            "position": [
+              -280.09,
+              1552.96,
+              -649.34
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "site": [
+                "S-yd-my-9443-0358|a|17.316",
+                "S-yd-my-9443-0358|b|0.752"
+              ]
+            },
+            "components": {
+              "site": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Myton Diesel Stand Site",
+                "trackSpans": [
+                  "site"
+                ],
+                "carTypeFilter": "*"
+              }
+            }
           }
         },
         "order": 101
@@ -678468,6 +678751,37 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-svc-dutch-engine": {
+            "name": "Dutch Engine Service",
+            "position": [
+              -18387.87,
+              1785.5,
+              -42435.71
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dutch-coal": [
+                "S-ml-d5c0-068673|a|17.257",
+                "S-ml-d5c0-068673|b|22.176"
+              ]
+            },
+            "components": {
+              "dutch-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Dutch Coaling Tower",
+                "carUnloadRate": 10000000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/coal",
+                "maxStorage": 200000.0,
+                "carTypeFilter": "H*",
+                "trackSpans": [
+                  "dutch-coal"
+                ]
+              }
+            }
           }
         },
         "order": 105
@@ -678720,6 +679034,37 @@
                 "carTypeFilter": "XM*,FM*"
               }
             }
+          },
+          "uw-svc-vernal-engine": {
+            "name": "Vernal Engine Service",
+            "position": [
+              44193.82,
+              1635.47,
+              28255.47
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "vernal-coal": [
+                "S-vs-e875-070100|a|39.591",
+                "S-vs-7e55-070150|b|39.591"
+              ]
+            },
+            "components": {
+              "vernal-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Vernal Coaling Tower",
+                "carUnloadRate": 10000000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/coal",
+                "maxStorage": 200000.0,
+                "carTypeFilter": "H*",
+                "trackSpans": [
+                  "vernal-coal"
+                ]
+              }
+            }
           }
         },
         "order": 113
@@ -678915,10 +679260,34 @@
                 ],
                 "carTypeFilter": "HM*,HT*,GB*,GS*"
               },
-              "mow": {
-                "kind": "InterchangedIndustryLoader",
-                "name": "Nine Mile MoW ballast",
+              "ballast-seller": {
+                "kind": "IndustrySeller",
+                "name": "Nine Mile Gravel Pit T4 (company ballast)",
                 "loadId": "rr/ballast",
+                "carLoadRate": 1500000.0,
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "t4"
+                ]
+              },
+              "concrete": {
+                "kind": "IndustryLoader",
+                "name": "Nine Mile Gravel Pit T4 (concrete)",
+                "carLoadRate": 1000000.0,
+                "orderAwayLoaded": true,
+                "loadId": "rr/concrete",
+                "productionRate": 250000.0,
+                "maxStorage": 500000.0,
+                "orderEmpties": true,
+                "trackSpans": [
+                  "t4"
+                ]
+              },
+              "concrete-seller": {
+                "kind": "IndustrySeller",
+                "name": "Nine Mile Gravel Pit T4 (company concrete)",
+                "loadId": "rr/concrete",
+                "carLoadRate": 1000000.0,
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
                   "t4"
@@ -678967,6 +679336,17 @@
                 "maxStorage": 800000.0,
                 "orderEmpties": true,
                 "orderAwayLoaded": true,
+                "trackSpans": [
+                  "coal"
+                ],
+                "carTypeFilter": "HM*,HT*"
+              },
+              "company": {
+                "kind": "IndustrySeller",
+                "name": "Tavaputs No. 2 Tipple (company coal, for the coaling towers)",
+                "loadId": "rr/coal",
+                "carLoadRate": 800000.0,
+                "ledgerCategory": "Fuel",
                 "trackSpans": [
                   "coal"
                 ],

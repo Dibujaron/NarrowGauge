@@ -1,0 +1,22 @@
+{
+  "site": "we",
+  "area": "uw-tp-wellington",
+  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. Until 2026-12-13 the interchange was hand-written into Data/Map.json; this is it, unchanged, plus what the company buys there. The interchange (punchlist item 7) is a placeholder: a plain game Interchange on the general transfer dock's 3 ft track, where milestones open and bought equipment arrives at 3 ft. MoW materials (ballast, rails, ties, concrete) and fuel (coal for the coaling towers, diesel fuel for the diesel stands) are InterchangedIndustryLoaders, as the base game's Sylva and East Whittier interchanges: the player waybills an empty to one, it comes back full the next day, unbilled, and the player waybills it on (to a coaling tower's unloader, lore/engine-service.json). They must sit in the Interchange's own industry: an Interchange serves only those (decompile, Interchange.Loaders). Fuel from Carbon County, over the Rio Grande.",
+  "industries": {
+    "uw-wellington-interchange": {
+      "name": "Wellington Interchange",
+      "at": [-56832.22, -72659.76],
+      "usesContract": false,
+      "spans": {"dock-general": ["General transfer dock: 3 ft track", 31.6, 140.5]},
+      "components": {
+        "interchange": {"kind": "Interchange", "name": "General Transfer Dock", "trackSpans": ["dock-general"]},
+        "ballast": {"kind": "InterchangedIndustryLoader", "name": "Wellington MoW ballast", "loadId": "rr/ballast", "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["dock-general"]},
+        "rails": {"kind": "InterchangedIndustryLoader", "name": "Wellington MoW rails", "loadId": "rr/rails", "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["dock-general"]},
+        "ties": {"kind": "InterchangedIndustryLoader", "name": "Wellington MoW ties", "loadId": "rr/ties", "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["dock-general"]},
+        "concrete": {"kind": "InterchangedIndustryLoader", "name": "Wellington MoW concrete", "loadId": "rr/concrete", "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["dock-general"]},
+        "coal": {"kind": "InterchangedIndustryLoader", "name": "Carbon County Fuel Co. (coal)", "loadId": "rr/coal", "ledgerCategory": "Fuel", "trackSpans": ["dock-general"]},
+        "diesel": {"kind": "InterchangedIndustryLoader", "name": "Carbon County Fuel Co. (diesel fuel)", "loadId": "rr/diesel-fuel", "ledgerCategory": "Fuel", "trackSpans": ["dock-general"]}
+      }
+    }
+  }
+}

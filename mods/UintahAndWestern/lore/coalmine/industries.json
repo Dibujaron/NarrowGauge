@@ -40,6 +40,17 @@
           ],
           "carTypeFilter": "HM*,HT*"
         },
+        "company": {
+          "kind": "IndustrySeller",
+          "name": "Tavaputs No. 2 Tipple (company coal, for the coaling towers)",
+          "loadId": "rr/coal",
+          "carLoadRate": 800000.0,
+          "ledgerCategory": "Fuel",
+          "trackSpans": [
+            "coal"
+          ],
+          "carTypeFilter": "HM*,HT*"
+        },
         "sup": {
           "kind": "IndustryUnloader",
           "name": "Tavaputs No. 2 Supply House",
