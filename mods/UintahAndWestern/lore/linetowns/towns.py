@@ -214,7 +214,68 @@ def beside_house(code, name, rail, line, items, seed):
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
         place_free(S, ident, F.P(s, o + sd * back), F.toward_track(sd, s), label=label, folder=name, rng=rng, clear=4.0, max_relief=3.5)
 
-if want('gli'):                                            # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
+# ===================================================================================================================
+# Branch towns (2026-12-13), shown only once their branch stage is built (src/Progression.cs lists each town's
+# lt-<code>-* objects in the stage's works feature). No passenger stations yet: those come with the stages too.
+# Theodore (the real Duchesne; county seat from 1914): on the Duchesne River at the Tabiona Branch's first stage end.
+# Depot and freight house on the house track's side; Main Street runs out from the depot, a business block on it, the
+# county courthouse (a schoolhouse stands in), a church and the school, house lots on a cross street.
+def house_side(F, rail):
+    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
+    ss = [local(F, *q)[0] for q in (r[0], r[-1])]
+    return r, d, (1 if local(F, *r[len(r) // 2])[1] >= 0 else -1), min(ss), max(ss)
+
+if want('th'):
+    c = np.array([-28954.0, -3456.0]); S = place('th', 'Theodore', box_around(c, 450)); F = Frame(S, c, 'rv')
+    rng = random.Random(1906)
+    r, d, sd, h0, h1 = house_side(F, 'theodore-house')
+    s_d = h1 + 45
+    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-carcross-station', 'Theodore depot')
+    for m, ident, label in ((82, 'rr/freight-house-general', 'Theodore freight house'), (165, 'rr/barn', 'Duchesne Valley Mill & Elevator')):
+        x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
+        place_free(S, ident, F.P(s, o + sd * 11), F.toward_track(sd, s), label=label, folder='Railroad', rng=rng, clear=4.0, max_relief=3.5)
+    S.street('main', 'Main Street', [tuple(F.P(s_d + 30, sd * (doff + 10))), tuple(F.P(s_d + 30, sd * 330))], 10.0, ends=(1.0, 4.0))
+    S.street('center', 'Center Street', frame_lines(F, 'center', s_d - 170, s_d + 230, sd * 160.0), 8.0, ends=(3.0, 3.0))
+    k = lambda key, sf: s_near(S, key, F.P(sf, sd * 160.0)) if key == 'center' else sf
+    side_a, side_b = ('L', 'R') if sd > 0 else ('R', 'L')
+    s = row_g(S, 'main', side_a, 40.0, [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Theodore Mercantile', 'setback': 8.0}, 3.0,
+                                        {'id': 'rr/frontier-store-front-01', 'label': 'Bank of Duchesne', 'setback': 7.0}, 3.0,
+                                        {'id': 'rr/frontier-store-front-02', 'label': 'Drug store', 'setback': 7.0}, 3.0,
+                                        {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Theodore Hotel', 'setback': 9.0}], 0.0)
+    row_g(S, 'main', side_b, 40.0, [{'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office', 'setback': 7.0}, 4.0,
+                                    {'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith', 'setback': 9.0}, 6.0,
+                                    {'id': 'rr/school-01', 'label': 'Duchesne County Courthouse', 'setback': 14.0}], 0.0)
+    row_g(S, 'main', side_b, 210.0, [{'id': N_ + 'wp-y-carcross-church-1', 'label': 'Theodore Ward meetinghouse', 'setback': 12.0}, 10.0,
+                                     {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Theodore school', 'setback': 14.0}], 0.0)
+    sc = s_near(S, 'center', F.P(s_d + 30, sd * 160.0))
+    for sid in ('L', 'R'):
+        lots(S, rng, 'center', sid, sc + 20, 5, lot=34.0)
+        lots(S, rng, 'center', sid, sc - 20, 5, lot=34.0, direction=-1)
+    lots(S, rng, 'main', side_a, 200.0, 3, lot=34.0)
+
+# Bridgeland: a farm station on the Duchesne bottoms, rv km 15.7. Depot, store, a few houses, the section house.
+if want('bl'):
+    c = np.array([-17528.8, -2719.4]); S = place('bl', 'Bridgeland', box_around(c, 400)); F = Frame(S, c, 'rv')
+    rng = random.Random(1907)
+    sp = spot(S, F, (-60, 60), (-14, -14), want=None, clear=4.0, size=16)
+    sd = -1 if sp else 1
+    if not sp: sp = spot(S, F, (-60, 60), (14, 14), want=None, clear=4.0, size=16)
+    s_d = sp[0] if sp else 0.0
+    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', 'Bridgeland depot')
+    S.street('road', 'Bridgeland road', frame_lines(F, 'road', s_d - 160, s_d + 160, sd * 40.0), 7.0, ends=(6.0, 6.0))
+    S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 40.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
+    side_out = ('R' if sd > 0 else 'L')
+    kb = lambda sf: ks(S, F, 'road', sf)
+    s = row_g(S, 'road', side_out, kb(s_d - 30), [{'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Bridgeland store and post office', 'setback': 9.0}, 8.0,
+                                                  {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Bridgeland school', 'setback': 13.0}], 0.0)
+    lots(S, rng, 'road', side_out, s + 8, 3, lot=34.0)
+    lots(S, rng, 'road', side_out, kb(s_d - 60), 2, lot=34.0, direction=-1)
+    n = F.toward_track(sd, s_d + 50)
+    place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 50, sd * 16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, 'rr/utility-shed', F.P(s_d + 66, sd * 13), n, label='Tool house', folder='Railroad', rng=rng)
+
+if want('gli'):                                          # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
     beside_house('gli', 'Gilsonite Draw Mine', 'gilsonite-house', 'ml', [
         (100, 10, 'rr/freight-house-general', 'Sacking house'),
         (75, 38, N_ + 'wp-y-carcross-maintenance-shed', 'Hoist house'),

@@ -898286,6 +898286,3236 @@
         1.0
       ],
       "folder": "Flt-farm-lf-trees"
+    },
+    "lt-th-st-main": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -28691.497,
+        1680.471,
+        -3582.018
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "rotation": [
+              359.605,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p001": {
+            "position": [
+              -10.49,
+              0.274,
+              -22.693
+            ],
+            "rotation": [
+              359.473,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p002": {
+            "position": [
+              -20.98,
+              0.147,
+              -45.386
+            ],
+            "rotation": [
+              1.314,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p003": {
+            "position": [
+              -31.47,
+              -0.38,
+              -68.079
+            ],
+            "rotation": [
+              0.818,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p004": {
+            "position": [
+              -41.96,
+              -0.467,
+              -90.771
+            ],
+            "rotation": [
+              0.103,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p005": {
+            "position": [
+              -52.45,
+              -0.434,
+              -113.464
+            ],
+            "rotation": [
+              359.685,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p006": {
+            "position": [
+              -62.94,
+              -0.165,
+              -136.157
+            ],
+            "rotation": [
+              359.358,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p007": {
+            "position": [
+              -73.43,
+              -0.173,
+              -158.85
+            ],
+            "rotation": [
+              0.673,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p008": {
+            "position": [
+              -83.919,
+              -0.508,
+              -181.543
+            ],
+            "rotation": [
+              0.705,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p009": {
+            "position": [
+              -94.409,
+              -0.721,
+              -204.235
+            ],
+            "rotation": [
+              0.12,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p010": {
+            "position": [
+              -104.899,
+              -0.721,
+              -226.928
+            ],
+            "rotation": [
+              359.992,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p011": {
+            "position": [
+              -115.389,
+              -0.719,
+              -249.621
+            ],
+            "rotation": [
+              359.839,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p012": {
+            "position": [
+              -125.879,
+              -0.542,
+              -272.314
+            ],
+            "rotation": [
+              359.542,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          },
+          "p013": {
+            "position": [
+              -133.474,
+              -0.471,
+              -288.743
+            ],
+            "rotation": [
+              359.957,
+              204.809,
+              0.0
+            ],
+            "width": 10.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 1.0,
+        "capFalloffEnd": 4.0
+      },
+      "folder": "Flt-th-streets"
+    },
+    "lt-th-st-center": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -28935.182,
+        1681.255,
+        -3632.532
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              0.019,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p001": {
+            "position": [
+              22.693,
+              -0.005,
+              -10.49
+            ],
+            "rotation": [
+              0.042,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p002": {
+            "position": [
+              45.386,
+              -0.172,
+              -20.98
+            ],
+            "rotation": [
+              0.462,
+              114.808,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p003": {
+            "position": [
+              68.078,
+              -0.163,
+              -31.469
+            ],
+            "rotation": [
+              359.552,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p004": {
+            "position": [
+              90.771,
+              -0.17,
+              -41.959
+            ],
+            "rotation": [
+              0.807,
+              114.81,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p005": {
+            "position": [
+              113.464,
+              -0.528,
+              -52.45
+            ],
+            "rotation": [
+              0.424,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p006": {
+            "position": [
+              136.157,
+              -0.624,
+              -62.939
+            ],
+            "rotation": [
+              0.295,
+              114.808,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p007": {
+            "position": [
+              158.85,
+              -0.76,
+              -73.428
+            ],
+            "rotation": [
+              0.223,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p008": {
+            "position": [
+              181.543,
+              -1.006,
+              -83.918
+            ],
+            "rotation": [
+              0.901,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p009": {
+            "position": [
+              204.235,
+              -1.255,
+              -94.408
+            ],
+            "rotation": [
+              0.038,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p010": {
+            "position": [
+              226.928,
+              -1.29,
+              -104.898
+            ],
+            "rotation": [
+              0.488,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p011": {
+            "position": [
+              249.621,
+              -1.769,
+              -115.388
+            ],
+            "rotation": [
+              1.246,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p012": {
+            "position": [
+              272.314,
+              -2.005,
+              -125.878
+            ],
+            "rotation": [
+              0.002,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p013": {
+            "position": [
+              295.007,
+              -1.883,
+              -136.367
+            ],
+            "rotation": [
+              359.539,
+              114.809,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p014": {
+            "position": [
+              317.7,
+              -1.755,
+              -146.857
+            ],
+            "rotation": [
+              360.0,
+              114.808,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p015": {
+            "position": [
+              340.393,
+              -1.784,
+              -157.346
+            ],
+            "rotation": [
+              0.298,
+              114.675,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p016": {
+            "position": [
+              363.134,
+              -1.97,
+              -167.73
+            ],
+            "rotation": [
+              0.345,
+              114.542,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p017": {
+            "position": [
+              366.809,
+              -1.997,
+              -169.409
+            ],
+            "rotation": [
+              0.392,
+              114.542,
+              0.0
+            ],
+            "width": 8.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 3.0,
+        "capFalloffEnd": 3.0
+      },
+      "folder": "Flt-th-streets"
+    },
+    "lt-th-000-theodore-depot": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-station",
+      "position": [
+        -28719.449,
+        1681.274,
+        -3571.025
+      ],
+      "rotation": [
+        0.0,
+        294.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-depot"
+    },
+    "lt-th-000-theodore-depot-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 22.05,
+      "sizeZ": 31.51,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28718.949,
+        1681.224,
+        -3569.907
+      ],
+      "rotation": [
+        0.0,
+        294.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-depot"
+    },
+    "lt-th-001-theodore-freight-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        -28831.351,
+        1681.25,
+        -3526.757
+      ],
+      "rotation": [
+        0.0,
+        294.808,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-railroad"
+    },
+    "lt-th-002-duchesne-valley-mill-&-elevator": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28914.228,
+        1681.735,
+        -3491.873
+      ],
+      "rotation": [
+        0.0,
+        24.81,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-railroad"
+    },
+    "lt-th-002-duchesne-valley-mill-&-elevator-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28914.056,
+        1681.685,
+        -3491.501
+      ],
+      "rotation": [
+        0.0,
+        24.81,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-railroad"
+    },
+    "lt-th-003-theodore-mercantile": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+      "position": [
+        -28700.29,
+        1680.174,
+        -3633.952
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-003-theodore-mercantile-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 13.81,
+      "sizeZ": 22.66,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28699.75,
+        1680.124,
+        -3634.202
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-004-bank-of-duchesne": {
+      "kind": "Prop",
+      "identifier": "rr/frontier-store-front-01",
+      "position": [
+        -28712.591,
+        1679.768,
+        -3652.15
+      ],
+      "rotation": [
+        0.0,
+        114.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-005-drug-store": {
+      "kind": "Prop",
+      "identifier": "rr/frontier-store-front-02",
+      "position": [
+        -28716.011,
+        1679.668,
+        -3667.722
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-006-theodore-hotel": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+      "position": [
+        -28725.388,
+        1679.813,
+        -3683.195
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-006-theodore-hotel-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 16.89,
+      "sizeZ": 22.51,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28720.826,
+        1679.763,
+        -3685.85
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-007-post-office": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
+      "position": [
+        -28716.383,
+        1681.119,
+        -3618.195
+      ],
+      "rotation": [
+        0.0,
+        24.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-007-post-office-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 10.26,
+      "sizeZ": 7.56,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28720.214,
+        1681.069,
+        -3616.424
+      ],
+      "rotation": [
+        0.0,
+        24.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-008-blacksmith": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/blacksmith-shop-1",
+      "position": [
+        -28731.251,
+        1680.743,
+        -3628.409
+      ],
+      "rotation": [
+        0.0,
+        24.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-008-blacksmith-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 12.76,
+      "sizeZ": 16.85,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28729.544,
+        1680.693,
+        -3628.862
+      ],
+      "rotation": [
+        0.0,
+        24.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-009-duchesne-county-courthouse": {
+      "kind": "Prop",
+      "identifier": "rr/school-01",
+      "position": [
+        -28750.442,
+        1680.787,
+        -3655.695
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-010-theodore-ward-meetinghouse": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+      "position": [
+        -28799.029,
+        1680.089,
+        -3767.43
+      ],
+      "rotation": [
+        0.0,
+        114.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-010-theodore-ward-meetinghouse-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 7.84,
+      "sizeZ": 16.87,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28799.143,
+        1680.039,
+        -3767.377
+      ],
+      "rotation": [
+        0.0,
+        114.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-011-theodore-school": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-2",
+      "position": [
+        -28805.785,
+        1679.994,
+        -3783.046
+      ],
+      "rotation": [
+        0.0,
+        114.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-011-theodore-school-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.11,
+      "sizeZ": 15.5,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28807.669,
+        1679.944,
+        -3782.688
+      ],
+      "rotation": [
+        0.0,
+        114.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-town"
+    },
+    "lt-th-012-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28712.407,
+        1679.99,
+        -3715.436
+      ],
+      "rotation": [
+        0.0,
+        206.007,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-013-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -28708.624,
+        1679.75,
+        -3693.921
+      ],
+      "rotation": [
+        0.0,
+        19.07,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-013-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28708.663,
+        1679.7,
+        -3695.41
+      ],
+      "rotation": [
+        0.0,
+        19.07,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-014-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -28682.521,
+        1679.411,
+        -3726.804
+      ],
+      "rotation": [
+        0.0,
+        110.296,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-014-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28681.172,
+        1679.361,
+        -3727.308
+      ],
+      "rotation": [
+        0.0,
+        110.296,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-015-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -28668.254,
+        1679.427,
+        -3708.382
+      ],
+      "rotation": [
+        0.0,
+        18.696,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-015-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28668.283,
+        1679.377,
+        -3709.872
+      ],
+      "rotation": [
+        0.0,
+        18.696,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-016-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -28650.878,
+        1679.021,
+        -3745.325
+      ],
+      "rotation": [
+        0.0,
+        299.253,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-017-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -28647.543,
+        1679.145,
+        -3721.046
+      ],
+      "rotation": [
+        0.0,
+        19.774,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-017-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28647.6,
+        1679.095,
+        -3722.534
+      ],
+      "rotation": [
+        0.0,
+        19.774,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-018-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28619.656,
+        1679.112,
+        -3758.673
+      ],
+      "rotation": [
+        0.0,
+        209.444,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-019-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28611.067,
+        1679.0,
+        -3746.335
+      ],
+      "rotation": [
+        0.0,
+        117.311,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-019-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28609.419,
+        1678.95,
+        -3747.187
+      ],
+      "rotation": [
+        0.0,
+        117.311,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-020-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28589.633,
+        1679.19,
+        -3772.838
+      ],
+      "rotation": [
+        0.0,
+        201.154,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-021-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28574.278,
+        1679.0,
+        -3752.407
+      ],
+      "rotation": [
+        0.0,
+        213.362,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-021-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28574.504,
+        1678.95,
+        -3752.75
+      ],
+      "rotation": [
+        0.0,
+        213.362,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-022-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28811.387,
+        1680.986,
+        -3671.19
+      ],
+      "rotation": [
+        0.0,
+        201.778,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-023-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28801.739,
+        1681.248,
+        -3657.572
+      ],
+      "rotation": [
+        0.0,
+        117.005,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-023-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28800.086,
+        1681.198,
+        -3658.415
+      ],
+      "rotation": [
+        0.0,
+        117.005,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-024-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -28839.618,
+        1681.246,
+        -3653.536
+      ],
+      "rotation": [
+        0.0,
+        299.389,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-025-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28833.998,
+        1680.996,
+        -3637.741
+      ],
+      "rotation": [
+        0.0,
+        114.42,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-025-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28832.309,
+        1680.946,
+        -3638.508
+      ],
+      "rotation": [
+        0.0,
+        114.42,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-026-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -28872.858,
+        1681.195,
+        -3642.77
+      ],
+      "rotation": [
+        0.0,
+        293.327,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-027-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28871.519,
+        1681.0,
+        -3627.472
+      ],
+      "rotation": [
+        0.0,
+        108.14,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-027-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28869.757,
+        1680.95,
+        -3628.049
+      ],
+      "rotation": [
+        0.0,
+        108.14,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-028-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -28901.626,
+        1681.229,
+        -3623.602
+      ],
+      "rotation": [
+        0.0,
+        293.319,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-029-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28897.105,
+        1681.25,
+        -3610.483
+      ],
+      "rotation": [
+        0.0,
+        108.349,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-029-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28895.345,
+        1681.2,
+        -3611.067
+      ],
+      "rotation": [
+        0.0,
+        108.349,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-030-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -28727.668,
+        1679.747,
+        -3753.009
+      ],
+      "rotation": [
+        0.0,
+        291.575,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-030-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28729.005,
+        1679.697,
+        -3752.475
+      ],
+      "rotation": [
+        0.0,
+        291.575,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-031-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -28737.274,
+        1679.592,
+        -3770.819
+      ],
+      "rotation": [
+        0.0,
+        191.94,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-032-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28697.291,
+        1679.5,
+        -3763.878
+      ],
+      "rotation": [
+        0.0,
+        25.493,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-033-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28706.829,
+        1679.5,
+        -3777.991
+      ],
+      "rotation": [
+        0.0,
+        282.694,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-033-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28708.638,
+        1679.45,
+        -3777.583
+      ],
+      "rotation": [
+        0.0,
+        282.694,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-034-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -28667.826,
+        1679.25,
+        -3780.759
+      ],
+      "rotation": [
+        0.0,
+        116.263,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-035-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28676.237,
+        1679.252,
+        -3804.648
+      ],
+      "rotation": [
+        0.0,
+        29.257,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-035-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28676.037,
+        1679.202,
+        -3804.29
+      ],
+      "rotation": [
+        0.0,
+        29.257,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-036-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28635.497,
+        1679.5,
+        -3792.669
+      ],
+      "rotation": [
+        0.0,
+        23.725,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-037-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28643.072,
+        1679.453,
+        -3802.212
+      ],
+      "rotation": [
+        0.0,
+        284.906,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-037-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28644.865,
+        1679.403,
+        -3801.735
+      ],
+      "rotation": [
+        0.0,
+        284.906,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-038-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28603.589,
+        1679.5,
+        -3804.952
+      ],
+      "rotation": [
+        0.0,
+        22.517,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-039-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -28616.259,
+        1679.5,
+        -3825.664
+      ],
+      "rotation": [
+        0.0,
+        203.618,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-039-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28616.102,
+        1679.45,
+        -3824.183
+      ],
+      "rotation": [
+        0.0,
+        203.618,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-040-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28794.961,
+        1680.5,
+        -3716.972
+      ],
+      "rotation": [
+        0.0,
+        28.974,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-041-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -28801.088,
+        1680.517,
+        -3732.377
+      ],
+      "rotation": [
+        0.0,
+        202.368,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-042-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -28826.052,
+        1680.519,
+        -3703.385
+      ],
+      "rotation": [
+        0.0,
+        27.603,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-043-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28836.477,
+        1680.524,
+        -3723.67
+      ],
+      "rotation": [
+        0.0,
+        26.788,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-043-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28836.292,
+        1680.474,
+        -3723.304
+      ],
+      "rotation": [
+        0.0,
+        26.788,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-044-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -28856.518,
+        1680.962,
+        -3688.293
+      ],
+      "rotation": [
+        0.0,
+        27.419,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-045-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28867.177,
+        1680.75,
+        -3707.596
+      ],
+      "rotation": [
+        0.0,
+        26.208,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-045-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28866.996,
+        1680.7,
+        -3707.228
+      ],
+      "rotation": [
+        0.0,
+        26.208,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-046-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -28888.015,
+        1681.0,
+        -3675.388
+      ],
+      "rotation": [
+        0.0,
+        27.498,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-047-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -28895.99,
+        1681.0,
+        -3684.553
+      ],
+      "rotation": [
+        0.0,
+        203.265,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-048-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -28917.175,
+        1681.0,
+        -3662.832
+      ],
+      "rotation": [
+        0.0,
+        290.583,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-048-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28918.521,
+        1680.95,
+        -3662.321
+      ],
+      "rotation": [
+        0.0,
+        290.583,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-049-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28928.056,
+        1681.0,
+        -3677.428
+      ],
+      "rotation": [
+        0.0,
+        297.955,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-049-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28929.695,
+        1680.95,
+        -3676.558
+      ],
+      "rotation": [
+        0.0,
+        297.955,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-050-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -28766.554,
+        1679.575,
+        -3786.725
+      ],
+      "rotation": [
+        0.0,
+        298.868,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-051-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -28749.616,
+        1679.5,
+        -3799.563
+      ],
+      "rotation": [
+        0.0,
+        287.671,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-051-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28750.007,
+        1679.45,
+        -3799.439
+      ],
+      "rotation": [
+        0.0,
+        287.671,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-052-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -28780.254,
+        1679.515,
+        -3817.744
+      ],
+      "rotation": [
+        0.0,
+        298.184,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-053-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -28768.679,
+        1679.507,
+        -3824.201
+      ],
+      "rotation": [
+        0.0,
+        194.303,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-053-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -28769.137,
+        1679.457,
+        -3825.998
+      ],
+      "rotation": [
+        0.0,
+        194.303,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-th-054-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -28796.287,
+        1679.5,
+        -3847.523
+      ],
+      "rotation": [
+        0.0,
+        294.424,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-th-houses"
+    },
+    "lt-bl-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -17369.004,
+        1627.0,
+        -2826.281
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              0.0,
+              291.774,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p001": {
+            "position": [
+              -23.216,
+              0.001,
+              9.273
+            ],
+            "rotation": [
+              359.995,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p002": {
+            "position": [
+              -46.433,
+              0.027,
+              18.547
+            ],
+            "rotation": [
+              359.641,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p003": {
+            "position": [
+              -69.65,
+              0.222,
+              27.82
+            ],
+            "rotation": [
+              359.622,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p004": {
+            "position": [
+              -92.866,
+              0.25,
+              37.093
+            ],
+            "rotation": [
+              359.996,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p005": {
+            "position": [
+              -116.083,
+              0.383,
+              46.366
+            ],
+            "rotation": [
+              359.48,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p006": {
+            "position": [
+              -139.299,
+              0.509,
+              55.639
+            ],
+            "rotation": [
+              0.007,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p007": {
+            "position": [
+              -162.516,
+              0.508,
+              64.912
+            ],
+            "rotation": [
+              359.779,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p008": {
+            "position": [
+              -185.733,
+              1.012,
+              74.185
+            ],
+            "rotation": [
+              358.132,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p009": {
+            "position": [
+              -208.949,
+              1.666,
+              83.458
+            ],
+            "rotation": [
+              359.222,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p010": {
+            "position": [
+              -232.166,
+              1.938,
+              92.731
+            ],
+            "rotation": [
+              359.548,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p011": {
+            "position": [
+              -255.382,
+              2.055,
+              102.004
+            ],
+            "rotation": [
+              359.543,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p012": {
+            "position": [
+              -278.599,
+              2.244,
+              111.278
+            ],
+            "rotation": [
+              359.816,
+              291.773,
+              0.0
+            ],
+            "width": 7.0
+          },
+          "p013": {
+            "position": [
+              -297.172,
+              2.25,
+              118.696
+            ],
+            "rotation": [
+              0.0,
+              291.772,
+              0.0
+            ],
+            "width": 7.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-bl-streets"
+    },
+    "lt-bl-st-lane": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -17517.589,
+        1627.5,
+        -2766.933
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "rotation": [
+              0.0,
+              21.772,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              9.273,
+              -0.0,
+              23.216
+            ],
+            "rotation": [
+              0.0,
+              21.772,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p002": {
+            "position": [
+              10.237,
+              -0.0,
+              25.631
+            ],
+            "rotation": [
+              0.0,
+              21.772,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffEnd": 1.0
+      },
+      "folder": "Flt-bl-streets"
+    },
+    "lt-bl-000-bridgeland-depot": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-summit-station",
+      "position": [
+        -17504.8,
+        1628.459,
+        -2734.913
+      ],
+      "rotation": [
+        0.0,
+        291.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-depot"
+    },
+    "lt-bl-000-bridgeland-depot-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.0,
+      "sizeZ": 19.28,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17505.312,
+        1628.409,
+        -2736.195
+      ],
+      "rotation": [
+        0.0,
+        291.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-depot"
+    },
+    "lt-bl-001-bridgeland-store-and-post-office": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-general-store-red",
+      "position": [
+        -17505.281,
+        1627.399,
+        -2787.797
+      ],
+      "rotation": [
+        0.0,
+        291.773,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-town"
+    },
+    "lt-bl-001-bridgeland-store-and-post-office-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 13.81,
+      "sizeZ": 22.66,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17505.502,
+        1627.349,
+        -2788.35
+      ],
+      "rotation": [
+        0.0,
+        291.773,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-town"
+    },
+    "lt-bl-002-bridgeland-school": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-2",
+      "position": [
+        -17528.293,
+        1627.486,
+        -2782.461
+      ],
+      "rotation": [
+        0.0,
+        21.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-town"
+    },
+    "lt-bl-002-bridgeland-school-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.11,
+      "sizeZ": 15.5,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17528.551,
+        1627.436,
+        -2784.361
+      ],
+      "rotation": [
+        0.0,
+        21.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-town"
+    },
+    "lt-bl-003-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -17554.195,
+        1627.506,
+        -2770.906
+      ],
+      "rotation": [
+        0.0,
+        20.384,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-004-wp-y-carcross-maintenance-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -17564.118,
+        1627.508,
+        -2787.061
+      ],
+      "rotation": [
+        0.0,
+        297.043,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-004-wp-y-carcross-maintenance-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17564.189,
+        1627.458,
+        -2786.969
+      ],
+      "rotation": [
+        0.0,
+        297.043,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-005-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -17585.88,
+        1628.63,
+        -2758.223
+      ],
+      "rotation": [
+        0.0,
+        110.406,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-006-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -17618.12,
+        1629.0,
+        -2746.898
+      ],
+      "rotation": [
+        0.0,
+        111.999,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-007-wp-y-carcross-maintenance-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -17622.798,
+        1628.739,
+        -2762.501
+      ],
+      "rotation": [
+        0.0,
+        284.689,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-007-wp-y-carcross-maintenance-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17622.886,
+        1628.689,
+        -2762.426
+      ],
+      "rotation": [
+        0.0,
+        284.689,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-008-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -17453.34,
+        1627.25,
+        -2813.866
+      ],
+      "rotation": [
+        0.0,
+        110.929,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-009-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -17457.722,
+        1627.25,
+        -2835.125
+      ],
+      "rotation": [
+        0.0,
+        207.497,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-009-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17457.466,
+        1627.2,
+        -2833.658
+      ],
+      "rotation": [
+        0.0,
+        207.497,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-010-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -17420.068,
+        1627.25,
+        -2827.055
+      ],
+      "rotation": [
+        0.0,
+        288.874,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-010-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17421.429,
+        1627.2,
+        -2826.584
+      ],
+      "rotation": [
+        0.0,
+        288.874,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-011-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -17427.179,
+        1627.25,
+        -2855.959
+      ],
+      "rotation": [
+        0.0,
+        19.46,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-011-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17427.042,
+        1627.2,
+        -2855.573
+      ],
+      "rotation": [
+        0.0,
+        19.46,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-houses"
+    },
+    "lt-bl-012-section-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
+      "position": [
+        -17556.645,
+        1628.5,
+        -2729.916
+      ],
+      "rotation": [
+        0.0,
+        291.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-railroad"
+    },
+    "lt-bl-012-section-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.22,
+      "sizeZ": 12.38,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -17556.645,
+        1628.45,
+        -2729.916
+      ],
+      "rotation": [
+        0.0,
+        291.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-railroad"
+    },
+    "lt-bl-013-tool-house": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -17569.827,
+        1628.75,
+        -2719.784
+      ],
+      "rotation": [
+        0.0,
+        201.772,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-bl-railroad"
     }
   },
   "narrowGauge": {
@@ -902346,6 +905576,52 @@
     "Flt-farm-lf-trees": {
       "name": "Trees",
       "parent": "Flt-farm-lf"
+    },
+    "Flt-th": {
+      "name": "Theodore"
+    },
+    "Flt-th-streets": {
+      "name": "Streets",
+      "parent": "Flt-th"
+    },
+    "Flt-th-depot": {
+      "name": "Depot",
+      "parent": "Flt-th"
+    },
+    "Flt-th-railroad": {
+      "name": "Railroad",
+      "parent": "Flt-th"
+    },
+    "Flt-th-town": {
+      "name": "Town",
+      "parent": "Flt-th"
+    },
+    "Flt-th-houses": {
+      "name": "Houses",
+      "parent": "Flt-th"
+    },
+    "Flt-bl": {
+      "name": "Bridgeland"
+    },
+    "Flt-bl-streets": {
+      "name": "Streets",
+      "parent": "Flt-bl"
+    },
+    "Flt-bl-depot": {
+      "name": "Depot",
+      "parent": "Flt-bl"
+    },
+    "Flt-bl-town": {
+      "name": "Town",
+      "parent": "Flt-bl"
+    },
+    "Flt-bl-houses": {
+      "name": "Houses",
+      "parent": "Flt-bl"
+    },
+    "Flt-bl-railroad": {
+      "name": "Railroad",
+      "parent": "Flt-bl"
     }
   }
 }
