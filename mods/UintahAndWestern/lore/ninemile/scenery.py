@@ -6,7 +6,8 @@ Run after tools/pit_dig.py and tools/yard_to_map.py --site nm (props sit on the 
 
 Props (author, 2026-12-13: "put some equipment here; loaders, trucks"): the base game's own where it has them, sizes
 from the scenery-structures02 bundle (x across, z along, metres): rr/stone-hopper 10.8 x 19.0, 17.6 m high, a bin
-astride a track (here the lead's end, where the fan has splayed: the next track is 11 m off); rr/small-dump-truck
+over two tracks (legs at its sides and centre, track centres 2.6 m either side: here the lead and track 2, laid
+parallel 5.2 m apart for it); rr/small-dump-truck
 2.4 x 5.8; rr/portable-conveyor 1.9 x 6.4; rr/small-truck-scale 3.0 x 7.6; rr/linemen-tool-shed 4.6 x 8.0 (the pit
 office). RTM's gravel yard pile (rtm.mow.platform-blocks), the Rex tractor, and the WP&Y section house for the camp.
 No steam shovel exists in either set.
@@ -71,15 +72,17 @@ def prop(key, ident, x, z, y, yaw, clear=None, pitch=0.0):
 pit = {q['name']: q for q in plan['pit']['parts']}
 HOLE, MID, UP, BENCH = (pit[k]['h'] for k in ('old hole', 'middle tier', 'upper tier', 'track bench'))
 
-# the loading bin astride the lead near its end; the trucks come up the ramp and tip into it from the bench
-x, z, b = at(368.0, 0.0); prop('loading-bin', 'rr/stone-hopper', x, z, node_y(x, z), b)   # at the node's height, as the base map seats its tipples
-x, z, b = at(372.0, 10.0); x, z = spot(x, z, BENCH, 8); prop('pile-bench', 'rtm.mow.platform-blocks/gravel-yard-pile', x, z, ground(x, z), b + 20, clear=8)
+# the loading bin over the lead and track 2 (the plan's feature); the trucks come up the ramp road onto the bench beside it
+BIN = next(f for f in plan['features'] if f['name'].startswith('Loading bin'))
+x, z, b = BIN['x'], BIN['z'], BIN['bearing']; prop('loading-bin', 'rr/stone-hopper', x, z, node_y(x, z), b)   # at the node's height, as the base map seats its tipples
+x, z, b = at(335.0, -30.0); x, z = spot(x, z, BENCH, 8); prop('pile-bench', 'rtm.mow.platform-blocks/gravel-yard-pile', x, z, ground(x, z), b + 20, clear=8)
 # the ramp head: scale and pit office on the bench beside it
 rr_ = plan['pit']['parts']; ramp = next(q for q in rr_ if q['name'] == 'ramp road')['line']
-(xa, za, _), (xb, zb, _) = ramp[0], ramp[-1]; rb = math.degrees(math.atan2(xb - xa, zb - za)) % 360
+(x0, z0, _), (xa, za, _), (xb, zb, _) = ramp[0], ramp[1], ramp[-1]; rb = math.degrees(math.atan2(xb - xa, zb - za)) % 360
 ux, uz = (xb - xa) / math.hypot(xb - xa, zb - za), (zb - za) / math.hypot(xb - xa, zb - za)
-x, z, b = at(350.0, -38.0); x, z = spot(x, z, BENCH, 6); prop('truck-scale', 'rr/small-truck-scale', x, z, BENCH, b, clear=6)
-x, z = spot(x + 7 * math.cos(math.radians(b)), z - 7 * math.sin(math.radians(b)), BENCH, 7); prop('pit-office', 'rr/linemen-tool-shed', x, z, BENCH, b + 90, clear=7)
+# the scale on the ramp road's level run onto the bench, the pit office beside it (on the side away from the tracks)
+x, z = (x0 + xa) / 2, (z0 + za) / 2; b = math.degrees(math.atan2(xa - x0, za - z0)) % 360; prop('truck-scale', 'rr/small-truck-scale', x, z, BENCH, b, clear=6)
+x, z = spot(x - 9 * math.cos(math.radians(b)), z + 9 * math.sin(math.radians(b)), BENCH, 7); prop('pit-office', 'rr/linemen-tool-shed', x, z, BENCH, b + 90, clear=7)
 x, z = xa + ux * 30, za + uz * 30; prop('truck-ramp', 'rr/small-dump-truck', x, z, BENCH + (HOLE - BENCH) * 30 / math.hypot(xb - xa, zb - za), rb, clear=6,
      pitch=math.degrees(math.atan((BENCH - HOLE) / math.hypot(xb - xa, zb - za))))   # nose down the ramp
 # the old hole: trucks loading at a portable conveyor at the face, a pile
@@ -102,9 +105,16 @@ for k, x, z, c in checks:
 for k, o in objs:
     x, y, z = o['position']; g = ground(x, z)
     print(f"{k:18s} {o['identifier']:46s} ({x:.1f}, {z:.1f}) y {y:.2f} (ground {g - y:+.1f}) yaw {o['rotation'][1]:.0f}")
-# the bin straddles the lead: the next track must be clear of its 5.4 m half-width plus a car's 1.4 m
-x, z, _ = at(368.0, 0.0); o = min(track_dist(x + 0, z + 0) if False else min(np.hypot(*(A - (x, z)).T).min() for A in rails[1:-1] if A is not lead), 99)
-print(f'bin: next track {o:.1f} m from its centre'); bad += o < 7.0
+# the bin is over the lead and track 2: each 2.6 m from its centre the whole length of it, every other track clear of
+# its 5.4 m half-width plus a car's 1.4 m
+def seg_d(A, x, z): return min(float(np.hypot(*((x, z) - (p0 + np.clip(np.dot((x, z) - p0, p1 - p0) / np.dot(p1 - p0, p1 - p0), 0, 1) * (p1 - p0)))))
+                                for p0, p1 in zip(A[:-1], A[1:]))
+bx, bz, bb = BIN['x'], BIN['z'], math.radians(BIN['bearing'])
+for t in plan['tracks']:
+    A = np.array(t['points']); ds = [seg_d(A, bx + e * math.sin(bb), bz + e * math.cos(bb)) for e in (-9.5, 0, 9.5)]
+    if t['name'].startswith(('Pit lead', 'Loading track 2')):
+        print(f"bin over {t['name']}: {' '.join(f'{d:.2f}' for d in ds)} m from its centreline"); bad += max(abs(d - 2.6) for d in ds) > 0.15
+    elif min(ds) < 6.8: print(f"TOO CLOSE: bin {min(ds):.1f} m from {t['name']}"); bad += 1
 if bad: sys.exit(f'{bad} problems')
 
 if '--write' in sys.argv:

@@ -44,20 +44,25 @@ S_BEND = 320.0                   # beyond the ladder all tracks bend at this lin
 # (2026-12-13, author: the tracks ran into the wall at the canyon's north spur and the bench cut into it. The ladder and
 # bend line moved 35 m back toward the main, so the tracks keep their lengths and end at ~390 m, short of the wall.)
 REACH = 70.0                    # and run on this far past it (m, along the lead's direction)
-FAN = [0.0, -6.0, -12.0, -18.0]  # extra bend left beyond the bend line: the lead, then the tracks outward
+FAN = [0.0, 0.0, -6.0, -12.0]    # extra bend left beyond the bend line: the lead, then the tracks outward. The lead and
+# track 2 stay parallel, 5.2 m apart: the base game's stone hopper (the loading bin) is built over two tracks, legs at
+# its sides and centre and track centres 2.6 m either side of it (mesh, scenery-structures02; author, 2026-12-13: "the
+# loading bins are designed for two tracks, not one").
+LAD_OFF = [-5.2, -9.7, -14.2]    # tracks 2-4 off the lead at the ladder (m)
 
 lead = Path(*SW, B_ML, 'Pit lead (loading track 1)', 'main').curve(120, -12).straight(15).curve(200, LEAD_TURN)
 lead.straight(S_LAD - lead.length() + 30)                           # on to just past the ladder's switch
 T(ladder_track(lead, *S_RA, 4.5, R=120, frog=9.5, name='Runaround', kind='pass'))
 
-lad, starts = ladder(lead, S_LAD, [-4.5, -9.0, -13.5], R=120, frog=9.5)
+lad, starts = ladder(lead, S_LAD, LAD_OFF, R=120, frog=9.5)
 lad.name, lad.kind = 'Pit ladder', 'spur'; T(lad)
 names = ['Loading track 2', 'Loading track 3', 'Loading track 4 (company ballast)']
 xb, zb, bb = point_on(lead, S_BEND); ub = math.radians(bb)
 def along(q): return (q[0] - xb) * math.sin(ub) + (q[1] - zb) * math.cos(ub)   # metres past the bend line
 for p_, nm, bend in zip(starts, names, FAN[1:]):
     p_.name, p_.kind = nm, 'spur'
-    p_.straight(max(0.0, -along(p_.end))).curve(150, bend)
+    p_.straight(max(0.0, -along(p_.end)))
+    if bend: p_.curve(150, bend)
     u = math.radians(p_.b); xe, ze, _ = point_on(lead, S_BEND); xe += math.sin(ub) * REACH; ze += math.cos(ub) * REACH
     p_.straight(max(15.0, along(p_.end) and (REACH - along(p_.end)) / max(math.cos(math.radians(bend)), 0.5))); T(p_)
 lead.straight(S_BEND + REACH - lead.length())
@@ -70,7 +75,8 @@ for i, p1 in enumerate(tracks):
         if bad: print(f'FOUL: {p1.name} / {p2.name} at {A[bad[0][0]]}')
 
 # ---- features ------------------------------------------------------------------------------------------------------------
-x, z, b = beside(lead, S_BEND + 15, -10); features.append(('Loading tipple and screens (over tracks 2-4)', x, z, b, 30, 20))
+S_BIN = 360.0                    # the loading bin's centre, m along the lead (over the lead and track 2)
+x, z, b = beside(lead, S_BIN, LAD_OFF[0] / 2); features.append(('Loading bin (stone hopper over tracks 1 and 2)', x, z, b, 11, 19))
 x, z, b = beside(lead, S_BEND + REACH + 25, -20); features.append(('Pit face (gravel bank, foot of the spur)', x, z, b, 90, 30))
 x, z, b = beside(lead, 160, 25); features.append(('Pit camp and section house (between the runaround and the main)', x, z, b, 30, 25))
 features.append(('Switch on the main (N-ml)', *SW, B_ML, 0, 0))
@@ -79,8 +85,13 @@ features.append(('Switch on the main (N-ml)', *SW, B_ML, 0, 0))
 # itself a hole beside them, 8 m deeper, dug into the apron west of the fan (faces up to ~20 m), and a ramp road from
 # its floor up the pit's east wall to the bench at the tipple, where the wagons come up to the loading tracks. The main's side stays open: the
 # ground there is already at bench height.
-PIT_FROM = 190.0                 # the bench starts this far along the lead (m): near the runaround's end
-BENCH = _n['position'][1] - 0.6 + 0.8               # switch rail + 0.8 m
+PIT_FROM = 190.0                 # the bench starts this far along the lead (m): short of the runaround's north switch (200)
+BENCH_RISE = 3.8                 # the bench over the switch's rail (m). The apron rises along the lead and is 3-6 m over
+# the switch at the bench; the first bench (0.8 m) sat in a trench 3-6 m below the ground around it, with an undug strip
+# left between it and the hole (author, 2026-12-13: "depressed below surrounding terrain a bit for no clear reason").
+# At 3.8 m it is cut ~1-3 m on the pit side and on fill toward the main: a level bench across a sloping apron. The tiers
+# and ramps are set from it, so they rose with it.
+BENCH = _n['position'][1] - 0.6 + BENCH_RISE
 HOLE = BENCH - 8.0
 def _part(p_, s_from):
     A = p_.array(); d = np.r_[0, np.cumsum(np.hypot(*np.diff(A, axis=0).T))]; return A[d >= s_from]
@@ -93,7 +104,9 @@ MID, UPPER = BENCH - 3.0, BENCH + 14.0
 hole_line = [beside(lead, 285, -92)[:2], beside(lead, 345, -100)[:2], beside(lead, 370, -135)[:2]]   # the canyon mouth's apron
 mid_line = [beside(lead, 380, -165)[:2], beside(lead, 420, -190)[:2], beside(lead, 450, -215)[:2]]   # apron, 19-26 m over the bench
 up_line = [beside(lead, 478, -236)[:2], beside(lead, 512, -246)[:2]]    # the canyon floor, 32-49 m (floor 12 m up)
-ramp_pts = [(*beside(lead, 360, -42)[:2], BENCH), (*beside(lead, 290, -60)[:2], HOLE)]   # down the hole's east wall from the bench's end, ~75 m, 11%
+ramp_pts = [(*beside(lead, 378, -27)[:2], BENCH), (*beside(lead, 360, -42)[:2], BENCH), (*beside(lead, 290, -60)[:2], HOLE)]   # from the bench
+# floor beside track 4 (level ~23 m, so the road runs onto the bench rather than stopping at its edge), then down the
+# hole's east wall, ~75 m, 11%
 ramp2 = [(*beside(lead, 350, -125)[:2], HOLE), (*beside(lead, 392, -160)[:2], MID)]      # hole up to the middle tier, ~55 m
 ramp3 = [(*beside(lead, 440, -205)[:2], MID), (*beside(lead, 488, -238)[:2], UPPER)]    # middle up to the upper tier, ~60 m
 pit = {'face': 1.5, 'top': 22.0, 'parts': [
@@ -104,7 +117,7 @@ pit = {'face': 1.5, 'top': 22.0, 'parts': [
     {'kind': 'ramp', 'name': 'ramp road', 'width': 8.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp_pts]},
     {'kind': 'ramp', 'name': 'ramp to the middle tier', 'width': 7.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp2]},
     {'kind': 'ramp', 'name': 'ramp to the upper tier', 'width': 7.0, 'line': [[round(x_, 2), round(z_, 2), round(h_, 2)] for x_, z_, h_ in ramp3]}]}
-features.append(('Ramp road (pit floor up to the bench)', *ramp_pts[0][:2], 0, 8, 85))
+features.append(('Ramp road (pit floor up to the bench)', *ramp_pts[1][:2], 0, 8, 85))
 
 # ---- report: ground under each track, relative to the main's rail at the switch ----------------------------------------
 PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
@@ -117,12 +130,12 @@ for p_ in tracks:
     g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) - y_sw for s in q]
     print(f'{p_.name:40s} {d[-1]:6.0f} m  ground-rail: ' + ' '.join(f'{h:5.1f}' for h in g))
 
-# the lead's own heights (yard_to_map "profile", node y = ground + 0.6): from the switch, up 0.8 m to the bench, then level
+# the lead's own heights (yard_to_map "profile", node y = ground + 0.6): from the switch, up 3.8 m (2.5%) to the bench, level from short of the runaround's north switch
 # The game builds a switch only if the two legs' rails meet in 3D within 2 cm (Track.SwitchGeometry.LayOutLegs,
 # Core.LineSegment.Intersects): the lead must leave on the main's grade through the frog (~15 m out). The main falls
 # ~5 cm in the 25 m to the lead's first node (the end of the turnout curve); that node's height is tuned to it
 # (0.0 cm at the frog on the game's curves at 3 ft, 2026-12-13; the first lay climbed from the switch, missed by 6.6 cm, and the switch failed in game).
-FROG_NODE, FROG_Y = 25.1, 1913.245
+FROG_NODE, FROG_Y = 25.1, 1913.289
 lead.profile = [[0.0, round(_n['position'][1], 3)], [FROG_NODE, FROG_Y], [PIT_FROM, round(BENCH + 0.6, 3)], [round(lead.length() + 1, 1), round(BENCH + 0.6, 3)]]
 json.dump({'tracks': [{**({'profile': p.profile} if getattr(p, 'profile', None) else {}), 'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks],
