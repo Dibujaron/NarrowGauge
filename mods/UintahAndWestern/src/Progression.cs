@@ -612,6 +612,7 @@ namespace UintahAndWestern
                 if (setupDescriptor == null || setupDescriptor.identifier != UwProgression.SetupId) return;
                 UwProgression.WearFleet();
                 UwProgression.ReportFallback();
+                SceneryCars.Place();
             }
             catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }
         }
