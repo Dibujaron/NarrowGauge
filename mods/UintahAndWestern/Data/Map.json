@@ -908492,6 +908492,17 @@
                 "carTypeFilter": "XM*"
               }
             }
+          },
+          "uw-theodore-depot": {
+            "name": "Theodore Depot",
+            "position": [
+              -28936.09,
+              1682.37,
+              -3455.84
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 108
@@ -908505,7 +908516,19 @@
           1989.9,
           17774.09
         ],
-        "industries": {},
+        "industries": {
+          "uw-tabiona-depot": {
+            "name": "Tabiona Depot",
+            "position": [
+              -55033.46,
+              1990.13,
+              17788.44
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 109
       },
       "uw-tp-hanna": {
@@ -908562,6 +908585,17 @@
                 "carTypeFilter": "XM*"
               }
             }
+          },
+          "uw-hanna-depot": {
+            "name": "Hanna Depot",
+            "position": [
+              -59453.0,
+              2056.94,
+              23103.0
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 110
@@ -909043,7 +909077,19 @@
           1756.7,
           9106.38
         ],
-        "industries": {},
+        "industries": {
+          "uw-upalco-depot": {
+            "name": "Upalco Depot",
+            "position": [
+              -13317.43,
+              1755.79,
+              9103.14
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 115
       },
       "uw-tp-altamont": {
@@ -909055,7 +909101,19 @@
           1946.3,
           18328.7
         ],
-        "industries": {},
+        "industries": {
+          "uw-altamont-depot": {
+            "name": "Altamont Depot",
+            "position": [
+              -19067.42,
+              1946.13,
+              18320.51
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 116
       },
       "uw-tp-mountain-home": {
@@ -909112,6 +909170,17 @@
                 "carTypeFilter": "XM*"
               }
             }
+          },
+          "uw-mountain-home-depot": {
+            "name": "Mountain Home Depot",
+            "position": [
+              -27560.89,
+              2132.48,
+              22734.14
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
           }
         },
         "order": 117
@@ -909125,7 +909194,19 @@
           2476.4,
           40762.9
         ],
-        "industries": {},
+        "industries": {
+          "uw-moon-lake-depot": {
+            "name": "Moon Lake Depot",
+            "position": [
+              -36429.78,
+              2472.26,
+              40690.4
+            ],
+            "usesContract": false,
+            "trackSpans": {},
+            "components": {}
+          }
+        },
         "order": 118
       },
       "uw-ninemile-pit": {
@@ -909561,6 +909642,104 @@
           },
           "basePopulation": 15
         }
+      },
+      "theodore": {
+        "code": "TH",
+        "name": "Theodore",
+        "passengerStop": {
+          "industry": "uw-theodore-depot",
+          "trackSpans": {
+            "theodore-platform": [
+              "S-rv-5e18-027900|a|30.378",
+              "S-rv-a4d3-028050|b|30.379"
+            ]
+          },
+          "basePopulation": 25
+        }
+      },
+      "tabiona": {
+        "code": "TB",
+        "name": "Tabiona",
+        "passengerStop": {
+          "industry": "uw-tabiona-depot",
+          "trackSpans": {
+            "tabiona-platform": [
+              "S-rv-f342-067950|a|30.379",
+              "S-rv-b1b8-068100|b|30.380"
+            ]
+          },
+          "basePopulation": 8
+        }
+      },
+      "hanna": {
+        "code": "HN",
+        "name": "Hanna",
+        "passengerStop": {
+          "industry": "uw-hanna-depot",
+          "trackSpans": {
+            "hanna-platform": [
+              "S-rv-510f-075150|a|39.596",
+              "S-rv-8376-075300|b|39.598"
+            ]
+          },
+          "basePopulation": 5
+        }
+      },
+      "upalco": {
+        "code": "UP",
+        "name": "Upalco",
+        "passengerStop": {
+          "industry": "uw-upalco-depot",
+          "trackSpans": {
+            "upalco-platform": [
+              "S-mh-df46-015500|a|8.708",
+              "S-mh-a47c-015605|b|0.804"
+            ]
+          },
+          "basePopulation": 5
+        }
+      },
+      "altamont": {
+        "code": "AL",
+        "name": "Altamont",
+        "passengerStop": {
+          "industry": "uw-altamont-depot",
+          "trackSpans": {
+            "altamont-platform": [
+              "S-mh-381c-027800|a|30.384",
+              "S-mh-950c-027950|b|30.384"
+            ]
+          },
+          "basePopulation": 8
+        }
+      },
+      "mountain-home": {
+        "code": "MH",
+        "name": "Mountain Home",
+        "passengerStop": {
+          "industry": "uw-mountain-home-depot",
+          "trackSpans": {
+            "mountain-home-platform": [
+              "S-mh-091e-041350|a|30.383",
+              "S-mh-f193-041500|b|30.384"
+            ]
+          },
+          "basePopulation": 8
+        }
+      },
+      "moon-lake": {
+        "code": "ML",
+        "name": "Moon Lake",
+        "passengerStop": {
+          "industry": "uw-moon-lake-depot",
+          "trackSpans": {
+            "moon-lake-platform": [
+              "S-mu-bf5e-023700|a|40.469",
+              "S-mu-1c1b-023841|b|40.097"
+            ]
+          },
+          "basePopulation": 5
+        }
       }
     },
     "lines": {
@@ -909615,6 +909794,52 @@
           },
           "f": {
             "station": "dyer"
+          }
+        }
+      },
+      "tabiona": {
+        "name": "Tabiona Branch",
+        "order": 102,
+        "stations": {
+          "b": {
+            "station": "myton",
+            "traverseTimeToNext": 2800
+          },
+          "c": {
+            "station": "theodore",
+            "traverseTimeToNext": 4010
+          },
+          "d": {
+            "station": "tabiona",
+            "traverseTimeToNext": 720
+          },
+          "e": {
+            "station": "hanna"
+          }
+        }
+      },
+      "mountain-home": {
+        "name": "Mountain Home Branch",
+        "order": 103,
+        "stations": {
+          "b": {
+            "station": "myton",
+            "traverseTimeToNext": 1560
+          },
+          "c": {
+            "station": "upalco",
+            "traverseTimeToNext": 1230
+          },
+          "d": {
+            "station": "altamont",
+            "traverseTimeToNext": 1360
+          },
+          "e": {
+            "station": "mountain-home",
+            "traverseTimeToNext": 2380
+          },
+          "f": {
+            "station": "moon-lake"
           }
         }
       }
