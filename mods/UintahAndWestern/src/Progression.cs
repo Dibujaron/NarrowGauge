@@ -113,8 +113,18 @@ namespace UintahAndWestern
             ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-" }),   // Upalco, Altamont, Mountain Home
             ("uw-mtnhome-2", new[] { "lt-ml-" }),               // the Moon Lake dam camp
         };
+        // Branch towns' ops areas (uw-tp-<town>: depot, and any mill or freight house in it): on at the stage's completion.
+        // A passenger stop is gated only through its area (MapFeatureManager: includeIndustryIds sets the industry, not its
+        // PassengerStop), so without this the branch depots would draw passengers before their track exists.
+        private static readonly (string stage, string[] areas)[] BranchAreas =
+        {
+            ("uw-tabiona-1", new[] { "uw-tp-theodore" }),                                   // Bridgeland has no station
+            ("uw-tabiona-2", new[] { "uw-tp-tabiona", "uw-tp-hanna" }),
+            ("uw-mtnhome-1", new[] { "uw-tp-upalco", "uw-tp-altamont", "uw-tp-mountain-home" }),
+            ("uw-mtnhome-2", new[] { "uw-tp-moon-lake" }),
+        };
         private static IEnumerable<string> WorksStages =>
-            BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Distinct();
+            BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Concat(BranchAreas.Select(a => a.stage)).Distinct();
 
         internal static void AddBranchTownObjects(IEnumerable<string> keys)
         {
@@ -287,8 +297,11 @@ namespace UintahAndWestern
                     works.mapObjectsEnableOnUnlock = sp.mapObjects;
                 }
                 foreach (var stage in WorksStages)
-                    Feature(stage + "-works", stage + " (industries, towns)", Array.Empty<string>()).includeIndustryIds =
-                        BranchHouseTracks.Where(h => h.stage == stage).SelectMany(h => h.industries).ToArray();
+                {
+                    var works = Feature(stage + "-works", stage + " (industries, towns)", Array.Empty<string>());
+                    works.includeIndustryIds = BranchHouseTracks.Where(h => h.stage == stage).SelectMany(h => h.industries).ToArray();
+                    works.areaIdsEnableOnUnlock = BranchAreas.Where(a => a.stage == stage).SelectMany(a => a.areas).ToArray();
+                }
                 foreach (var ds in DieselStands)
                 {
                     var f = Feature(ds.id, ds.title, Array.Empty<string>());
