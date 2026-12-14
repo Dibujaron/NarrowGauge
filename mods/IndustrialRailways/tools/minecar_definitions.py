@@ -86,7 +86,9 @@ def truck(gauge):
             "diameter": round(2 * R, 4),
             "length": 0.0,
             "numberOfAxles": 1,
-            "wheelTransforms": [{"path": [model, "wheels"]}],
+            # from the prefab root: the stock trucks' first element is a child named after the
+            # model (their FBX root node); ours has "wheels" straight under the root
+            "wheelTransforms": [{"path": ["wheels"]}],
             "brakeAnimation": {"clipName": "Brake"},
             "components": {},
         },

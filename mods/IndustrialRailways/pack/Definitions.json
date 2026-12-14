@@ -24228,7 +24228,6 @@
         "wheelTransforms": [
           {
             "path": [
-              "ir-minecar-axle-2ft",
               "wheels"
             ]
           }
@@ -24256,7 +24255,6 @@
         "wheelTransforms": [
           {
             "path": [
-              "ir-minecar-axle-3ft",
               "wheels"
             ]
           }
@@ -24284,7 +24282,6 @@
         "wheelTransforms": [
           {
             "path": [
-              "ir-minecar-axle-metre",
               "wheels"
             ]
           }
@@ -24312,7 +24309,6 @@
         "wheelTransforms": [
           {
             "path": [
-              "ir-minecar-axle-cape",
               "wheels"
             ]
           }
@@ -24340,7 +24336,6 @@
         "wheelTransforms": [
           {
             "path": [
-              "ir-minecar-axle-sg",
               "wheels"
             ]
           }
