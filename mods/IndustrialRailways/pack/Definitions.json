@@ -22395,7 +22395,8 @@
         "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
         "tags": [
           "freight",
-          "industrial"
+          "industrial",
+          "coupler:linkpin"
         ],
         "credits": "dibujaron"
       },
@@ -22759,6 +22760,7 @@
         "tags": [
           "freight",
           "industrial",
+          "coupler:linkpin",
           "gauge:3ft",
           "family:dibujaron/ir-minecar"
         ],
@@ -23124,6 +23126,7 @@
         "tags": [
           "freight",
           "industrial",
+          "coupler:linkpin",
           "gauge:2ft",
           "family:dibujaron/ir-minecar"
         ],
@@ -23489,6 +23492,7 @@
         "tags": [
           "freight",
           "industrial",
+          "coupler:linkpin",
           "gauge:metre",
           "family:dibujaron/ir-minecar"
         ],
@@ -23854,6 +23858,7 @@
         "tags": [
           "freight",
           "industrial",
+          "coupler:linkpin",
           "gauge:3ft6in",
           "family:dibujaron/ir-minecar"
         ],

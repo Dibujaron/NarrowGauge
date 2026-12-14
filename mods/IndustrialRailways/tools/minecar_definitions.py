@@ -135,7 +135,7 @@ def car(gauge, ident, name, tags, visible):
         "metadata": {"name": name, "description": (
             "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from "
             "the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal "
-            "cars of American mines around 1900."), "tags": ["freight", "industrial", *tags], "credits": "dibujaron"},
+            "cars of American mines around 1900."), "tags": ["freight", "industrial", "coupler:linkpin", *tags], "credits": "dibujaron"},
         "definition": {
             "kind": "Car",
             "modelIdentifier": f"./ir-minecar-{gauge}",
