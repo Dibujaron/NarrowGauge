@@ -89,10 +89,13 @@ namespace NarrowGauge
             if (library == null) return;
             var found = new Dictionary<string, float>(StringComparer.Ordinal);
             var families = new Dictionary<string, string>(StringComparer.Ordinal);
+            var couplers = new Dictionary<string, string>(StringComparer.Ordinal);
             int shown = 0;
             foreach (TypedContainerItem<CarDefinition> info in library.AllCarDefinitionInfos)
             {
                 if (info?.Definition == null || info.Metadata?.Tags == null) continue;
+                foreach (string tag in info.Metadata.Tags)
+                    CouplerStyles.TryReadTag(info.Identifier, tag, couplers);
                 foreach (string tag in info.Metadata.Tags)
                 {
                     if (tag != null && tag.StartsWith(CarFamilies.TagPrefix, StringComparison.OrdinalIgnoreCase))
@@ -121,6 +124,9 @@ namespace NarrowGauge
                 }
             }
             CarFamilies.SetTags(families);
+            int linkPinBefore = CouplerStyles.TagCount;
+            CouplerStyles.SetTags(couplers);
+            if (couplers.Count != linkPinBefore) Loader.Log($"Coupler tags: {couplers.Count} link-and-pin car definitions");
             bool changed;
             lock (Lock)
             {

@@ -48,6 +48,13 @@ namespace NarrowGauge
         /// </summary>
         public static void SetCarGauge(string definitionIdentifier, float gauge) => CarGauges.Set(definitionIdentifier, gauge);
 
+        /// <summary>
+        /// Sets how a car definition's couplers look: "linkpin" (a link-and-pin drawhead, joined to the next
+        /// car by a link) or "knuckle" (the game's). Every car still couples to every other; only the look
+        /// changes. Data-only mods can tag the definition instead: <c>"tags": ["coupler:linkpin"]</c>.
+        /// </summary>
+        public static void SetCarCouplerStyle(string definitionIdentifier, string style) => CouplerStyles.Set(definitionIdentifier, style);
+
         /// <summary>The gauge a car runs on: as registered, else standard.</summary>
         public static float OfCar(Model.Car car) => CarGauges.Of(car);
 
