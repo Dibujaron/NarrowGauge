@@ -4,17 +4,26 @@ Things to do later. Nothing here is started.
 
 ## Couplers look mainline
 
-The game draws its own AAR knuckle couplers on every car, at `couplerHeight`. On the Porter and the
-mine car they look too big and too modern. Industrial and mine lines used link-and-pin, or a plain
-bumper block with a hook and chain. Options to look at:
+The game draws its own AAR knuckle on every car, at `couplerHeight`. On the Porter and the
+mine car it looks too big and too modern; industrial and mine lines used link-and-pin.
+**Keep the air brakes** (author, 2026-12-14: they are core to the game), so the air hoses stay.
 
-- Hide the game's coupler on our cars and model a link-and-pin drawhead in the body. That needs a
-  look at how the game builds and animates couplers (decompile: the coupler prefab, how it is
-  scaled and placed, whether a definition can swap or hide it). The knuckle still has to work,
-  so maybe draw it smaller or hide it behind the drawhead.
-- Coupler height: the mine car uses the Porter's 0.78 m so they line up. Real mine cars coupled
-  much lower (about 14-18 in). Change both together if the coupler changes.
-- The air hose is drawn as well, and mine cars had no air brakes.
+What the game does (decompile, `RollingStock/Coupler.cs`, `Model/Car.cs`):
+- `Coupler` is its own prefab, instantiated per end under the car body by `Car.SetupCouplers`
+  (right after `SetupTrucks`; if the trucks throw, no couplers). It carries the knuckle's mesh
+  renderers, an Animator for open/close, a pickable, and sounds. Air hoses are separate end gear.
+- `Car.PositionCoupler` puts it at the pivot `(0, couplerHeight, carLength / 2 - 0.276)` and
+  turns it toward the coupled car's pivot every frame. On the 2.6 m mine car that pivot is 0.15 m
+  inside the end wall, so the back of the knuckle shows inside the box.
+- `Coupler.SetVisible` switches all of its MeshRenderers.
+
+Plan (not started): a small C# mod (Railloader DLL, bundle 0Harmony) that, for our cars (a tag
+such as `coupler:linkpin`), hides the knuckle's renderers and parents our own model to the
+coupler transform: a cast drawhead with a bell mouth, and a link that shows when coupled. It
+follows the game's coupling as is (positions, slack, open/close click); only the look changes.
+The coupler height could then come down to real mine-car height (about 14-18 in) on both cars,
+since our cars would couple only to each other and the Porter (check what a stock car looks
+like coupled to one).
 
 ## Mine car loads
 
