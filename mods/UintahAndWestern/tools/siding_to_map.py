@@ -52,7 +52,9 @@ ap.add_argument('--radius', type=float, default=120.0, help='turnout curve radiu
 ap.add_argument('--step', type=float, default=25.0, help='node spacing along the siding (m)')
 ap.add_argument('--max-grade', type=float, default=2.6, help='with --near: steepest overall grade allowed, percent')
 ap.add_argument('--min-radius', type=float, default=150.0, help='with --near: sharpest line curve allowed (m)')
+ap.add_argument('--parent', help='lay off this track instead of a line: an exact segment id prefix such as S-sd-dutch- (its own segments only, not S-sd-dutch-x-); --km is then metres/1000 along it from the end nearer the line\'s lower km (author, 2026-12-13: a coal spur off the Dutch passing siding)')
 ap.add_argument('--stub', choices=['a', 'b'], help='single-ended: keep only the switch at end a (lower km) or b; the other end stops at the offset (author, 2026-12-13: switches are expensive and a house track or coal track never uses its rear one)')
+ap.add_argument('--stub-length', type=float, help='with --stub: clear track past the turnout (m); the stub then ends there, not at the other --km node (author, 2026-12-13: a coal track needs room for one car)')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 if not re.fullmatch(r'[a-z0-9-]+', a.name): sys.exit('--name: lower case, digits and dashes')
@@ -67,8 +69,29 @@ th = math.acos(1 - off / (2 * R)); T = 2 * R * math.sin(th); th_d = math.degrees
 
 # ---- the line: its nodes in station order, and its game curve ----------------------------------------------------------
 def station(nid): return int(nid.rsplit('-', 1)[1])
-line_segs = {k: v for k, v in SEGS.items() if k.startswith(f'S-{tag}-')}
-lnodes = sorted({n for v in line_segs.values() for n in (v['a'], v['b']) if n.startswith(f'N-{tag}-')}, key=station)
+if a.parent:                                                 # a siding as the parent: its chain, stationed in metres
+    _own = re.compile(re.escape(a.parent) + r'[0-9a-f]{4}-\d{3}$')
+    line_segs = {k: v for k, v in SEGS.items() if _own.match(k)}
+    if not line_segs: sys.exit(f'no segments {a.parent}<hash>-<n>')
+    _adj = {}
+    for v in line_segs.values(): _adj.setdefault(v['a'], []).append(v['b']); _adj.setdefault(v['b'], []).append(v['a'])
+    _ends = [n for n, l in _adj.items() if len(l) == 1]
+    if len(_ends) != 2: sys.exit(f'{a.parent}: not a simple chain ({len(_ends)} ends)')
+    _ln = sorted((int(n.rsplit('-', 1)[1]), n) for n in NODES if n.startswith(f'N-{tag}-') and n.rsplit('-', 1)[1].isdigit())
+    def _km_of(nid):
+        q = np.array(NODES[nid]['position']); return min(_ln, key=lambda sn: np.hypot(*(np.array(NODES[sn[1]]['position'])[[0, 2]] - q[[0, 2]])))[0]
+    _chain = [min(_ends, key=_km_of)]
+    while len(_chain) < len(_adj):
+        _chain.append(next(o for o in _adj[_chain[-1]] if o not in _chain))
+    _st = {_chain[0]: 0}
+    for x_, y_ in zip(_chain, _chain[1:]):
+        _st[y_] = _st[x_] + int(round(np.hypot(*(np.array(NODES[y_]['position']) - np.array(NODES[x_]['position']))[[0, 2]])))
+    def station(nid): return _st[nid]
+    lnodes = list(_chain)
+    print(f'parent {a.parent}: {len(lnodes)} nodes, {_st[_chain[-1]]} m, from {_chain[0]} (nearer {tag} km {_km_of(_chain[0]) / 1000:.2f})')
+else:
+    line_segs = {k: v for k, v in SEGS.items() if k.startswith(f'S-{tag}-')}
+    lnodes = sorted({n for v in line_segs.values() for n in (v['a'], v['b']) if n.startswith(f'N-{tag}-')}, key=station)
 lidx = {n: i for i, n in enumerate(lnodes)}
 st = np.array([station(n) for n in lnodes])
 pair = {}
@@ -198,7 +221,11 @@ else:
         A_ID, B_ID = best[1], best[2]
         print(f'best near km {a.near}: score {best[0]:.1f}, grade {best[3]:+.1f}%, line R >= {best[4]:.0f} m')
     s0, s1 = cv.ns[A_ID], cv.ns[B_ID]
-    if s1 - s0 < 2 * T + 30: sys.exit(f'switches {s1 - s0:.0f} m apart: too short for two {T:.0f} m turnouts and a siding')
+    if a.stub and a.stub_length:                             # the stub's end where asked, inside the --km stretch
+        if a.stub == 'a': s1 = min(s1, s0 + T + a.stub_length)
+        else: s0 = max(s0, s1 - T - a.stub_length)
+    if a.stub and s1 - s0 < T + 10: sys.exit(f'{s1 - s0:.0f} m: too short for a {T:.0f} m turnout and a stub')
+    if not a.stub and s1 - s0 < 2 * T + 30: sys.exit(f'switches {s1 - s0:.0f} m apart: too short for two {T:.0f} m turnouts and a siding')
     costs = {'left': side_cost(cv, s0 + T, s1 - T, 1), 'right': side_cost(cv, s0 + T, s1 - T, -1)}
     side = a.side if a.side != 'auto' else min(costs, key=lambda k: costs[k][0])
     SIGN = 1 if side == 'left' else -1

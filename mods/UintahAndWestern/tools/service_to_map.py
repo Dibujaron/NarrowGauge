@@ -16,7 +16,9 @@ Industries (the spec's "industries": {"<id>": {"name", "area"}}): an object with
 "half": m, other IndustryUnloader fields} gets a span of +-half m along its track around its own point (the car stands
 under the structure) and an IndustryUnloader there in its source industry, as the base map's engine service industries
 (Bryson, Dillsboro: carUnloadRate 10,000,000, no consumption, no orders; the player buys coal or diesel fuel at the
-Wellington interchange and waybills the car to the unloader). "on": "<segment prefix>" in "unload" puts the span on another
+Wellington interchange and waybills the car to the unloader). "snap": "<segment prefix>" stands the structure on
+another track found from the line's km (a tower on a passing siding, 8 m tolerance), and "away_from": "<prefix>" puts
+its body on the side away from that track. "on": "<segment prefix>" in "unload" puts the span on another
 track beside the structure (a coal track or passing siding, so the hopper doesn't stand on the main), at the points
 nearest the structure's own +-half m. "site": "<industry id>" adds a milestone's delivery site,
 a ProgressionIndustryComponent over +-12 m (src/Progression.cs names it as <industry id>.site). Industries named in the
@@ -103,8 +105,9 @@ out, problems = {}, []
 for item in spec['objects']:
     oid = item['id']
     x, z, pref = item_point(item)
+    pref = item.get('snap', pref)                            # "snap": stand on another track by the line's km (a siding)
     e, seg, i = snap(x, z, pref)
-    if e > 2.0: problems.append(f'{oid}: nearest {pref}* track is {e:.1f} m away'); continue
+    if e > (8.0 if 'snap' in item else 2.0): problems.append(f'{oid}: nearest {pref}* track is {e:.1f} m away'); continue
     P, d = curve(seg); p = P[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P) - 1)
     tan = P[j1] - P[j0]; yaw_ab = math.degrees(math.atan2(tan[0], tan[2])) % 360
     if len(SW) and np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])) < a.switch:
@@ -119,6 +122,11 @@ for item in spec['objects']:
             hit += int(m_.any())
         return hit
     if item.get('side') in ('left', 'right'): side = 1 if item['side'] == 'right' else -1
+    elif item.get('away_from'):                              # body on the side away from that track (the main, for a tower on a siding)
+        r_ = math.radians(yaw_ab + 90); u_ = np.array([math.sin(r_), math.cos(r_)]); q_ = np.array([p[0], p[2]])
+        near = [k for k in S if k.startswith(item['away_from']) and min(np.hypot(*(pos(S[k][e_])[[0, 2]] - q_)) for e_ in ('a', 'b')) < 80]
+        def dmin(sd): return min(float(np.min(np.hypot(curve(k)[0][:, 0] - (q_ + sd * 5 * u_)[0], curve(k)[0][:, 2] - (q_ + sd * 5 * u_)[1]))) for k in near)
+        side = -1 if dmin(1) < dmin(-1) else 1
     else:
         br, bl = blocked(1), blocked(-1)
         if br and bl: problems.append(f'{oid}: other track within {a.clear} m on both sides'); continue
@@ -142,7 +150,7 @@ for item in spec['objects']:
         for dm in (-half, half):
             ex, ez, _ = item_point(item, dm); b = snap(ex, ez, on or pref)
             if b is None: problems.append(f'{oid}: no {on or pref}* track in the map'); break
-            if b[0] > (12.0 if on else 2.0): problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
+            if b[0] > (18.0 if on else 2.0): problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
             P2, d2 = curve(b[1]); locs.append(f'{b[1]}|a|{d2[b[2]]:.3f}')
         else:
             ind = inds[src]; sp = oid.replace('uw-svc-', '')
