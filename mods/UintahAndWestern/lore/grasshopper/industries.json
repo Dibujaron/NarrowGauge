@@ -16,7 +16,7 @@
       "components": {
         "ties": {"kind": "IndustryLoader", "name": "Grasshopper Flat Tie Camp (ties)", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["ties"]},
         "ties-company": {"kind": "IndustrySeller", "name": "Grasshopper Flat Tie Camp (company ties)", "loadId": "rr/ties", "carLoadRate": 400000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["ties"]},
-        "lumber": {"kind": "IndustryLoader", "name": "Grasshopper Flat Tie Camp (lumber)", "loadId": "rr/lumber-dimensional", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["lumber"]}
+        "lumber": {"kind": "IndustryLoader", "name": "Grasshopper Flat Tie Camp (lumber)", "loadId": "rr/lumber-dimensional", "carTypeFilter": "XM*,FM*", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["lumber"]}
       }
     }
   }

@@ -1,38 +1,262 @@
 {
-  "_doc": "Passenger stations for the beta (punchlist item 15), written by tools/stations_to_map.py. The daily mixed train's stops on the open lines; the branch towns come with their milestones. Populations are the game's basePopulation (base map: 5 for a junction, 15-20 for a village, 50 for its biggest towns).",
-  "stations": {
-    "wellington": {"code": "WE", "name": "Wellington", "area": "uw-tp-wellington", "population": 30, "depot": "Wellington Joint Depot",
-                   "span": {"plan": "lore/wellington/plan.json", "track": "Station track (double-ended, beside the tail)", "from": 90, "to": 215}},
-    "minnie-maud": {"code": "MM", "name": "Minnie Maud", "area": "uw-tp-minnie-maud", "population": 8, "span": {"line": "ml", "half": 70}},
-    "harper": {"code": "HA", "name": "Harper", "area": "uw-tp-harper", "population": 5, "span": {"line": "ml", "half": 70}},
-    "dutch": {"code": "DU", "name": "Dutch", "area": "uw-tp-dutch", "population": 8, "span": {"line": "ml", "half": 70}},
-    "gilsonite": {"code": "GL", "name": "Gilsonite", "area": "uw-tp-gilsonite", "population": 5, "span": {"line": "ml", "half": 70}},
-    "myton": {"code": "MY", "name": "Myton", "area": "uw-tp-myton", "population": 40, "depot": "Myton Depot (U&W headquarters)",
-              "span": {"plan": "lore/myton/plan.json", "track": "Station track (passenger train)", "from": 65, "to": 150}},
-    "roosevelt": {"code": "RO", "name": "Roosevelt", "area": "uw-tp-roosevelt", "population": 25, "span": {"line": "vs", "half": 70}},
-    "fort-duchesne": {"code": "FD", "name": "Fort Duchesne", "area": "uw-tp-fort-duchesne", "population": 20, "span": {"line": "vs", "half": 70}},
-    "vernal": {"code": "VE", "name": "Vernal", "area": "uw-tp-vernal", "population": 50, "span": {"line": "vs", "half": 35}},
-    "dyer": {"code": "DY", "name": "Dyer", "area": "uw-tp-dyer", "population": 15, "span": {"plan": "lore/dyer/plan.json", "track": "Dyer main (tail)", "from": 15, "to": 95}},
-    "theodore": {"code": "TH", "name": "Theodore", "area": "uw-tp-theodore", "population": 25, "span": {"line": "rv", "half": 70}},
-    "tabiona": {"code": "TB", "name": "Tabiona", "area": "uw-tp-tabiona", "population": 8, "span": {"line": "rv", "half": 70}},
-    "hanna": {"code": "HN", "name": "Hanna", "area": "uw-tp-hanna", "population": 5, "span": {"line": "rv", "km": 75.25, "half": 60}},
-    "upalco": {"code": "UP", "name": "Upalco", "area": "uw-tp-upalco", "population": 5, "span": {"line": "mh", "half": 70}},
-    "altamont": {"code": "AL", "name": "Altamont", "area": "uw-tp-altamont", "population": 8, "span": {"line": "mh", "half": 70}},
-    "mountain-home": {"code": "MH", "name": "Mountain Home", "area": "uw-tp-mountain-home", "population": 8, "span": {"line": "mh", "km": 41.45, "half": 70}},
-    "moon-lake": {"code": "ML", "name": "Moon Lake", "area": "uw-tp-moon-lake", "population": 5, "span": {"line": "mu", "km": 23.8, "half": 60}}
+ "_doc": "Passenger stations for the beta (punchlist item 15), written by tools/stations_to_map.py. The daily mixed train's stops on the open lines; the branch towns come with their milestones. Populations are the game's basePopulation (base map: 5 for a junction, 15-20 for a village, 50 for its biggest towns). Lines (2026-12-13): the game allows one branch per junction station on the main, so the Nine Mile and Vernal Subdivisions are one main line, the Tabiona Branch joins it at Myton, and the Mountain Home Branch at Lake Fork Jct, a flag stop at its junction 1.4 km up the Vernal Sub (depot in Myton's area).",
+ "stations": {
+  "wellington": {
+   "code": "WE",
+   "name": "Wellington",
+   "area": "uw-tp-wellington",
+   "population": 30,
+   "depot": "Wellington Joint Depot",
+   "span": {
+    "plan": "lore/wellington/plan.json",
+    "track": "Station track (double-ended, beside the tail)",
+    "from": 90,
+    "to": 215
+   }
   },
-  "lines": {
-    "nine-mile": {"name": "Nine Mile Subdivision", "order": 100,
-                  "stations": ["wellington", "minnie-maud", "harper", "dutch", "gilsonite", "myton"],
-                  "km": {"wellington-minnie-maud": 44.6, "minnie-maud-harper": 16.4, "harper-dutch": 8.1, "dutch-gilsonite": 40.6, "gilsonite-myton": 25.9}},
-    "vernal": {"name": "Vernal Subdivision", "order": 101,
-               "stations": ["myton", "roosevelt", "fort-duchesne", "vernal", "dyer"],
-               "km": {"myton-roosevelt": 13.5, "roosevelt-fort-duchesne": 14.7, "fort-duchesne-vernal": 43.2, "vernal-dyer": 77.7}},
-    "tabiona": {"name": "Tabiona Branch", "order": 102,
-                "stations": ["myton", "theodore", "tabiona", "hanna"],
-                "km": {"myton-theodore": 28.0, "theodore-tabiona": 40.1, "tabiona-hanna": 7.2}},
-    "mountain-home": {"name": "Mountain Home Branch", "order": 103,
-                      "stations": ["myton", "upalco", "altamont", "mountain-home", "moon-lake"],
-                      "km": {"myton-upalco": 15.6, "upalco-altamont": 12.3, "altamont-mountain-home": 13.6, "mountain-home-moon-lake": 23.8}}
+  "minnie-maud": {
+   "code": "MM",
+   "name": "Minnie Maud",
+   "area": "uw-tp-minnie-maud",
+   "population": 8,
+   "span": {
+    "line": "ml",
+    "half": 70
+   }
+  },
+  "harper": {
+   "code": "HA",
+   "name": "Harper",
+   "area": "uw-tp-harper",
+   "population": 5,
+   "span": {
+    "line": "ml",
+    "half": 70
+   }
+  },
+  "dutch": {
+   "code": "DU",
+   "name": "Dutch",
+   "area": "uw-tp-dutch",
+   "population": 8,
+   "span": {
+    "line": "ml",
+    "half": 70
+   }
+  },
+  "gilsonite": {
+   "code": "GL",
+   "name": "Gilsonite",
+   "area": "uw-tp-gilsonite",
+   "population": 5,
+   "span": {
+    "line": "ml",
+    "half": 70
+   }
+  },
+  "myton": {
+   "code": "MY",
+   "name": "Myton",
+   "area": "uw-tp-myton",
+   "population": 40,
+   "depot": "Myton Depot (U&W headquarters)",
+   "span": {
+    "plan": "lore/myton/plan.json",
+    "track": "Station track (passenger train)",
+    "from": 65,
+    "to": 150
+   }
+  },
+  "lake-fork-jct": {
+   "code": "LF",
+   "name": "Lake Fork Jct",
+   "area": "uw-tp-myton",
+   "population": 2,
+   "depot": "Lake Fork Jct (flag stop)",
+   "span": {
+    "plan": "lore/myton/plan.json",
+    "track": "Vernal Subdivision (to Roosevelt, Fort Duchesne, Vernal)",
+    "from": 360,
+    "to": 460
+   }
+  },
+  "roosevelt": {
+   "code": "RO",
+   "name": "Roosevelt",
+   "area": "uw-tp-roosevelt",
+   "population": 25,
+   "span": {
+    "line": "vs",
+    "half": 70
+   }
+  },
+  "fort-duchesne": {
+   "code": "FD",
+   "name": "Fort Duchesne",
+   "area": "uw-tp-fort-duchesne",
+   "population": 20,
+   "span": {
+    "line": "vs",
+    "half": 70
+   }
+  },
+  "vernal": {
+   "code": "VE",
+   "name": "Vernal",
+   "area": "uw-tp-vernal",
+   "population": 50,
+   "span": {
+    "line": "vs",
+    "half": 35
+   }
+  },
+  "dyer": {
+   "code": "DY",
+   "name": "Dyer",
+   "area": "uw-tp-dyer",
+   "population": 15,
+   "span": {
+    "plan": "lore/dyer/plan.json",
+    "track": "Dyer main (tail)",
+    "from": 15,
+    "to": 95
+   }
+  },
+  "theodore": {
+   "code": "TH",
+   "name": "Theodore",
+   "area": "uw-tp-theodore",
+   "population": 25,
+   "span": {
+    "line": "rv",
+    "half": 70
+   }
+  },
+  "tabiona": {
+   "code": "TB",
+   "name": "Tabiona",
+   "area": "uw-tp-tabiona",
+   "population": 8,
+   "span": {
+    "line": "rv",
+    "half": 70
+   }
+  },
+  "hanna": {
+   "code": "HN",
+   "name": "Hanna",
+   "area": "uw-tp-hanna",
+   "population": 5,
+   "span": {
+    "line": "rv",
+    "km": 75.25,
+    "half": 60
+   }
+  },
+  "upalco": {
+   "code": "UP",
+   "name": "Upalco",
+   "area": "uw-tp-upalco",
+   "population": 5,
+   "span": {
+    "line": "mh",
+    "half": 70
+   }
+  },
+  "altamont": {
+   "code": "AL",
+   "name": "Altamont",
+   "area": "uw-tp-altamont",
+   "population": 8,
+   "span": {
+    "line": "mh",
+    "half": 70
+   }
+  },
+  "mountain-home": {
+   "code": "MH",
+   "name": "Mountain Home",
+   "area": "uw-tp-mountain-home",
+   "population": 8,
+   "span": {
+    "line": "mh",
+    "km": 41.45,
+    "half": 70
+   }
+  },
+  "moon-lake": {
+   "code": "ML",
+   "name": "Moon Lake",
+   "area": "uw-tp-moon-lake",
+   "population": 5,
+   "span": {
+    "line": "mu",
+    "km": 23.8,
+    "half": 60
+   }
   }
+ },
+ "lines": {
+  "main": {
+   "name": "Main Line (Wellington - Myton - Vernal - Dyer)",
+   "order": 100,
+   "stations": [
+    "wellington",
+    "minnie-maud",
+    "harper",
+    "dutch",
+    "gilsonite",
+    "myton",
+    "lake-fork-jct",
+    "roosevelt",
+    "fort-duchesne",
+    "vernal",
+    "dyer"
+   ],
+   "km": {
+    "wellington-minnie-maud": 44.6,
+    "minnie-maud-harper": 16.4,
+    "harper-dutch": 8.1,
+    "dutch-gilsonite": 40.6,
+    "gilsonite-myton": 25.9,
+    "roosevelt-fort-duchesne": 14.7,
+    "fort-duchesne-vernal": 43.2,
+    "vernal-dyer": 77.7,
+    "myton-lake-fork-jct": 1.5,
+    "lake-fork-jct-roosevelt": 12.0
+   }
+  },
+  "tabiona": {
+   "name": "Tabiona Branch",
+   "order": 102,
+   "stations": [
+    "myton",
+    "theodore",
+    "tabiona",
+    "hanna"
+   ],
+   "km": {
+    "myton-theodore": 28.0,
+    "theodore-tabiona": 40.1,
+    "tabiona-hanna": 7.2
+   }
+  },
+  "mountain-home": {
+   "name": "Mountain Home Branch",
+   "order": 103,
+   "stations": [
+    "lake-fork-jct",
+    "upalco",
+    "altamont",
+    "mountain-home",
+    "moon-lake"
+   ],
+   "km": {
+    "lake-fork-jct-upalco": 14.1,
+    "upalco-altamont": 12.3,
+    "altamont-mountain-home": 13.6,
+    "mountain-home-moon-lake": 23.8
+   }
+  }
+ }
 }

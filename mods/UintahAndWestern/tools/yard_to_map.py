@@ -218,6 +218,10 @@ def frog_fails(k, legs):
     A, F = flat(k); C = []
     for o in legs:
         B, Fo = flat(o); C.append(bezier(A, B, F, Fo, 200))
+    # from the shorter leg's points to the longer leg: the frog must fall within the shorter one (2026-12-13: measured
+    # from the first leg, a long one's far points passed a short leg that never got apart; the smelter plant track
+    # switch failed in game, 0.95 m at its 18 m leg's end)
+    C.sort(key=lambda c_: math.dist(c_[0][[0, 2]], c_[-1][[0, 2]]))
     sep = np.array([np.min(np.hypot(C[1][:, 0] - p_[0], C[1][:, 2] - p_[2])) for p_ in C[0]])
     hit = np.flatnonzero(sep >= 1.435)
     return not len(hit) or hit[0] >= len(sep) - 2

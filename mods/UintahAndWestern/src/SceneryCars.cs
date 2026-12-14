@@ -23,12 +23,12 @@ namespace UintahAndWestern
 
         private static readonly (string def, string mark, string style, string segment, float distance, bool endIsA)[] Cars =
         {
-            (Hopper, "RGW", MineralRed, "S-yd-sm-5946-0073", 19.270f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-sm-5946-0073", 8.098f, false),
-            (Hopper, "RGW", MineralRed, "S-yd-sm-05cc-0074", 18.237f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-sm-05cc-0074", 7.065f, false),
-            (Boxcar, "RGW", Tuscan, "S-yd-sm-1341-0070", 6.359f, false),
-            (Boxcar, "D&RG", Tuscan, "S-yd-sm-8aa5-0071", 15.054f, false),
+            (Hopper, "RGW", MineralRed, "S-yd-sm-52ce-0072", 19.270f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-sm-52ce-0072", 8.098f, false),
+            (Hopper, "RGW", MineralRed, "S-yd-sm-5946-0073", 18.237f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-sm-5946-0073", 7.065f, false),
+            (Boxcar, "RGW", Tuscan, "S-yd-sm-ad70-0069", 6.358f, false),
+            (Boxcar, "D&RG", Tuscan, "S-yd-sm-1341-0070", 15.054f, false),
         };
 
         internal static void Place()

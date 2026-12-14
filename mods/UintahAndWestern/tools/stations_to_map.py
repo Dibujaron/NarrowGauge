@@ -113,7 +113,7 @@ for lid, ln in spec['lines'].items():
 if not a.write: sys.exit(0)
 ops = M['ops']
 ops['stations'] = {k: v for k, v in ops.get('stations', {}).items() if k not in spec['stations']} | stations
-ops['lines'] = {k: v for k, v in ops.get('lines', {}).items() if k not in spec['lines']} | lines
+ops['lines'] = lines   # the spec holds every line (one main, branches each on their own junction): old ids go
 for (area, dep), ind in depots.items(): AREAS[area].setdefault('industries', {})[dep] = ind
 import span_orient; span_orient.orient(M)   # spans point inward, as the game reads them
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)

@@ -786,3 +786,37 @@ namespace UintahAndWestern
         }
     }
 }
+
+namespace UintahAndWestern
+{
+    // A passenger stop finds its platform's midpoint on Graph.Current, which leaves out track not yet built (hidden
+    // groups). The branch stations stand on unbuilt branch track, so that threw EndOfTrack and every stop after it went
+    // uninitialised (then a NullReferenceException in LoadState on restore). The midpoint is geometry only: let
+    // Initialize see the whole graph (Graph._all) while it runs. The stop still waits for passengers through its area.
+    [HarmonyLib.HarmonyPatch(typeof(Model.Ops.PassengerStop), nameof(Model.Ops.PassengerStop.Initialize))]
+    internal static class PassengerStopFullGraphPatch
+    {
+        private static readonly System.Reflection.FieldInfo Current = HarmonyLib.AccessTools.Field(typeof(Track.Graph), "_current");
+        private static readonly System.Reflection.FieldInfo All = HarmonyLib.AccessTools.Field(typeof(Track.Graph), "_all");
+
+        private static void Prefix(out object __state)
+        {
+            __state = null;
+            var g = Track.Graph.Shared;
+            if (g == null || Current == null || All == null) return;
+            __state = Current.GetValue(g);
+            Current.SetValue(g, All.GetValue(g));
+        }
+
+        // If a stop still can't place its platform, name it in the log and let the rest of the stops initialise (an
+        // exception here used to leave every later stop without its state object). This stop gets no named location.
+        private static System.Exception Finalizer(System.Exception __exception, object __state, Model.Ops.PassengerStop __instance)
+        {
+            var g = Track.Graph.Shared;
+            if (g != null && __state != null) Current.SetValue(g, __state);
+            if (__exception == null) return null;
+            Loader.LogError($"Passenger stop {__instance?.identifier}: platform not placed ({__exception.GetType().Name}); check its trackSpans in ops.stations");
+            return null;
+        }
+    }
+}
