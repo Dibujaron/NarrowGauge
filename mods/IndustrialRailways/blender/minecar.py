@@ -104,10 +104,10 @@ def box_body(m, g):
         m.box("wood", -hw, hw, y0 + 0.003, y0 + L_BOX / n_floor - 0.003, Z_SILL1, Z_FLOOR)
     # sides: four planks each, running the length between the end planks' faces
     for s in (-1, 1):
-        planks_along(m, s * (hw - t), s * hw, -HL, HL, zb, Z_TOP - 0.02, 4)
+        planks_along(m, s * (hw - t), s * hw, -HL, HL, zb, Z_TOP, 4)
     # ends: four planks across, between the sides. The front end is the door (hung from the top
     # rod, see door()); it stands a little proud so it reads as a separate panel
-    planks_along(m, -(hw - t), hw - t, -HL, -HL + t, zb, Z_TOP - 0.02, 4)
+    planks_along(m, -(hw - t), hw - t, -HL, -HL + t, zb, Z_TOP, 4)
     planks_along(m, -(hw - t) + 0.01, hw - t - 0.01, HL - t, HL + 0.005, zb + 0.02, Z_TOP - 0.04, 4)
     # inside faces darker with coal dust would be texture work; the load hides the floor
 
@@ -122,18 +122,23 @@ def ironwork(m, g):
         for sy in (-1, 1):
             x, y = sx * hw, sy * HL
             m.box("iron", min(x, x + sx * ti), max(x, x + sx * ti), min(y, y - sy * a), max(y, y - sy * a),
-                  zb - 0.01, Z_TOP)
+                  zb - 0.01, Z_TOP - 0.002)
             m.box("iron", min(x, x - sx * a), max(x, x - sx * a), min(y, y + sy * ti), max(y, y + sy * ti),
-                  zb - 0.01, Z_TOP)
+                  zb - 0.01, Z_TOP - 0.002)
             for zz in (zb + 0.08, (zb + Z_TOP) / 2, Z_TOP - 0.09):
                 rivet(m, "iron", (x + sx * ti, y - sy * a / 2, zz), (sx, 0, 0), 0.009)
                 rivet(m, "iron", (x - sx * a / 2, y + sy * ti, zz), (0, sy, 0), 0.009)
-    # top band: a flat iron capping the side and end planks, lapped over the outside
-    w = 0.06
+    # top band: a strap down the outside of the sides and the back end, and a flat cap over the
+    # plank tops. The pieces only touch (no two faces share a plane where they overlap), or the
+    # game z-fights them
+    w, tb, tc = 0.06, 0.012, 0.006
     for s in (-1, 1):
-        m.box("iron", s * hw - 0.012, s * hw + 0.012, -HL - 0.012, HL + 0.012, Z_TOP - w, Z_TOP)
-        m.box("iron", s * (hw - T_PLANK), s * hw, -HL, HL, Z_TOP - 0.008, Z_TOP + 0.004)
-    m.box("iron", -hw, hw, -HL - 0.012, -HL + T_PLANK, Z_TOP - w, Z_TOP + 0.004)
+        x0, x1 = sorted((s * hw, s * (hw + tb)))
+        m.box("iron", x0, x1, -HL - tb, HL + tb, Z_TOP - w, Z_TOP)                  # side strap
+        x0, x1 = sorted((s * (hw - T_PLANK), s * (hw + tb)))
+        m.box("iron", x0, x1, -HL - tb, HL + tb, Z_TOP, Z_TOP + tc)                # side cap
+    m.box("iron", -hw, hw, -HL - tb, -HL, Z_TOP - w, Z_TOP)                         # back strap
+    m.box("iron", -(hw - T_PLANK), hw - T_PLANK, -HL - tb, -HL + T_PLANK, Z_TOP, Z_TOP + tc)   # back cap
     # side stakes: two vertical straps a side, carried down onto the sills
     for s in (-1, 1):
         x = s * hw
@@ -158,9 +163,9 @@ def door(m, g):
     # hinge rod across the top, in eyes on the corner angles
     m.cyl("steel", (0, y + 0.02, zr), "x", 0.016, 2 * hw + 0.08, seg=10)
     for s in (-1, 1):
-        m.cyl("iron", (s * (hw + 0.025), y + 0.02, zr), "x", 0.03, 0.03, seg=10)
-        m.box("iron", s * hw + (0.0 if s > 0 else -0.012), s * hw + (0.012 if s > 0 else 0.0),
-              y - 0.02, y + 0.03, Z_TOP - 0.04, zr)
+        m.cyl("iron", (s * (hw + 0.03), y + 0.02, zr), "x", 0.03, 0.03, seg=10)
+        x0, x1 = sorted((s * (hw + 0.012), s * (hw + 0.022)))     # outside the side strap
+        m.box("iron", x0, x1, y - 0.02, y + 0.03, Z_TOP - 0.04, zr)
     # door straps: from the rod down the door, bent over the rod at the top
     for x in (-0.22, 0.22):
         m.box("iron", x - 0.03, x + 0.03, y, y + ti, Z_FLOOR - 0.02, Z_TOP + 0.01)
