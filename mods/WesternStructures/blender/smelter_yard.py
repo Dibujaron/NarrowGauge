@@ -13,8 +13,10 @@ dump:        the slag dump: a flat-topped heap of dark glassy slag, its top at t
              it), its sides at the angle of repose down to --sink. Long axis along Y, the tipping face at +Y.
 bank:        the slag bank's skin (2026-12-13): a sheet over the bank that tools/pit_dig.py built into the ground (a
              "heap" part), --lift m over the live, carved ground (U&W tools/bank_heights.py writes --heights), tapering
-             to 0.12 m at the toe, tucked just under the ground round its edge.
-             Cindery crust on the flat top, dull slag on the faces. Built in world metres about --origin x,z,y: place
+             to 0.12 m at the toe, tucked just under the ground round its edge. Under the 2 ft track a ribbon
+             (--rib-half m each side) follows the line just under the tie tops; the floor by it comes from the npz.
+             Dull clinker all over, trodden cinders on the ribbon under the track (a crust on the flat top,
+             chosen cell by cell, made a staircase once the slag was textured, 2026-12-14). Built in world metres about --origin x,z,y: place
              it there at yaw 180 (Blender +X, +Y then fall on world +x, +z; the FBX export mirrors X).
 copperhouse: the copper house: a corrugated-iron shed, 24 x 7.5 m, on a timber loading dock at car-floor height along
              a standard-gauge track (+X side, the track's centre at x = 6.0 + 1.75). Origin at the dock's floor level,
@@ -40,6 +42,7 @@ def args():
     p.add_argument("--heights", help="bank: pit_dig.py --out npz")
     p.add_argument("--origin", help="bank: x,z,y world origin of the model")
     p.add_argument("--lift", type=float, default=0.25)
+    p.add_argument("--rib-half", type=float, default=1.6, help="bank: half-width of the ribbon under the 2 ft track")
     p.add_argument("--length", type=float, default=6.0)
     p.add_argument("--sink", type=float, default=6.0)
     p.add_argument("--render")
@@ -191,30 +194,42 @@ def build_bank(o):
     # 1 m sawtooth where the edge cells dive through the ground)
     lift = np.clip(0.12 + 0.25 * (H - H0), 0.12, o.lift)
     Z = np.where(R, H + lift + rng.uniform(-0.02, 0.02, H.shape), H - 0.12)
-    if "T" in D.files:                                    # under the 2 ft track: up to just below the tie tops
-        T = D["T"][r0:r1, c0:c1]; Z = np.where(np.isfinite(T) & R, np.fmax(Z, T), Z)
-    sy, sx = np.gradient(H, gz[1] - gz[0], gx[1] - gx[0]); flat = np.hypot(sx, sy) < 0.12
+    if "T" in D.files:                                    # by the 2 ft track: the floor, taken outright close to it
+        T = D["T"][r0:r1, c0:c1]; ok = np.isfinite(T) & R
+        TF = D["TF"][r0:r1, c0:c1] if "TF" in D.files else np.zeros(T.shape, bool)
+        Z = np.where(ok & TF, T, np.where(ok, np.fmax(Z, T), Z))
     b = kit.Builder()
     top_bm, side_bm = b.bm("slag_crust"), b.bm("slag")
     vid = {}
-    def v(bm, i, j):
-        k = (id(bm), i, j)
-        if k not in vid: vid[k] = bm.verts.new((float(gx[j] - ox), float(gz[i] - oz), float(Z[i, j] - oy)))
-        return vid[k]
-    n_top = n_side = 0
+    def v(i, j):
+        if (i, j) not in vid: vid[i, j] = side_bm.verts.new((float(gx[j] - ox), float(gz[i] - oz), float(Z[i, j] - oy)))
+        return vid[i, j]
+    n_cell = 0
     for i in range(H.shape[0] - 1):
         for j in range(H.shape[1] - 1):
             q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]       # counter-clockwise seen from above (x east, y north)
             if not all(region[a_] for a_ in q) or not any(R[a_] for a_ in q): continue
-            top = all(R[a_] and flat[a_] for a_ in q)
-            bm = top_bm if top else side_bm
-            bm.faces.new([v(bm, *a_) for a_ in q])
-            if top: n_top += 1
-            else: n_side += 1
-    print(f"BANK {n_top} top and {n_side} face cells, {gx[-1] - gx[0]:.0f} x {gz[-1] - gz[0]:.0f} m")
+            side_bm.faces.new([v(*a_) for a_ in q]); n_cell += 1   # all slag: a crust chosen cell by cell made a staircase
+    # under the 2 ft track: a ribbon that follows the line exactly, just under the tie tops (the grid dives under it)
+    n_rib = 0
+    if "RB" in D.files and len(D["RB"]):
+        RB, RI, hw = D["RB"], D["RI"], o.rib_half
+        for r in np.unique(RI):
+            P = RB[RI == r]
+            if len(P) < 2: continue
+            d = np.gradient(P[:, [0, 2]], axis=0); d /= np.linalg.norm(d, axis=1)[:, None]
+            nrm = np.c_[-d[:, 1], d[:, 0]]
+            row = [[top_bm.verts.new((float(p_[0] + s_ * hw * q[0] - ox), float(p_[2] + s_ * hw * q[1] - oz), float(p_[1] - oy)))
+                    for s_ in (-1, 0, 1)] for p_, q in zip(P, nrm)]
+            for a_, b_ in zip(row[:-1], row[1:]):
+                for k in range(2):
+                    top_bm.faces.new([a_[k], a_[k + 1], b_[k + 1], b_[k]]); n_rib += 1
+    print(f"BANK {n_cell} cells, {n_rib} ribbon quads, {gx[-1] - gx[0]:.0f} x {gz[-1] - gz[0]:.0f} m")
     objs = b.finish("smelter_bank")
     for ob in objs:
-        if sum(p_.normal.z for p_ in ob.data.polygons) < 0: ob.data.flip_normals()   # an open sheet: face up
+        for p_ in ob.data.polygons:                    # an open sheet (and separate ribbon islands): every face up
+            if p_.normal.z < 0: p_.flip()
+        ob.data.update()
         for poly in ob.data.polygons:
             poly.use_smooth = True
     return objs

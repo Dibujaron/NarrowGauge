@@ -8,6 +8,11 @@ UNITY="${UNITY:-/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe}"
 MODDEV="${MODDEV:-$USERPROFILE/Documents/Railroader/ModDev}"
 DIR=WesternStructures
 DEST="$ADK/Assets/AssetPacks/$DIR"
+# Unity builds into a staging folder, then the files are swapped into ModDev: a running game holds the old Bundle
+# open and reads it lazily, so rewriting it in place crashes the game on its next load. Renaming an open file is
+# allowed: each old file is moved aside and the new one put in its place (as Industrial Railways' build.sh).
+STAGE="$HERE/build/stage"
+OLD="$MODDEV/../.ws-old"
 mkdir -p "$DEST"
 # payload only; keep Unity's .meta files and generated Materials/prefabs in the ADK copy
 cp "$HERE"/pack/*.json "$DEST/"
@@ -20,6 +25,26 @@ cp "$HERE/tools/HeadlessBuild.cs" "$ADK/Assets/Scripts/AssetPack/Editor/Headless
 LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
 "$UNITY" -batchmode -quit -nographics -projectPath "$(cygpath -w "$ADK")" \
   -executeMethod AssetPack.Editor.HeadlessBuild.Run -packDir "$DIR" \
-  -modDev "$(cygpath -w "$MODDEV")" -logFile "$(cygpath -w "$LOG")" || true
+  -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|prefab |material )|error CS|OVER BUDGET|Within Budget|  Prop  " "$LOG" | head -80
 grep -q "HEADLESS BUILD OK" "$LOG"
+
+# install: clear out files set aside earlier (any still open stay for next time), move changed live files aside,
+# copy the new ones in, drop files the new build no longer has
+mkdir -p "$OLD" "$MODDEV/$DIR"
+rm -rf "$OLD"/* 2>/dev/null || true
+stamp=$(date +%Y%m%d-%H%M%S)
+( cd "$MODDEV/$DIR" && find . -type f ) | while read -r f; do
+  f=${f#./}
+  if [ ! -e "$STAGE/$DIR/$f" ] || ! cmp -s "$STAGE/$DIR/$f" "$MODDEV/$DIR/$f"; then
+    mkdir -p "$(dirname "$OLD/$stamp/$f")"
+    mv "$MODDEV/$DIR/$f" "$OLD/$stamp/$f"
+  fi
+done
+( cd "$STAGE/$DIR" && find . -type f ) | while read -r f; do
+  f=${f#./}
+  [ -e "$MODDEV/$DIR/$f" ] && continue
+  mkdir -p "$(dirname "$MODDEV/$DIR/$f")"
+  cp "$STAGE/$DIR/$f" "$MODDEV/$DIR/$f"
+done
+echo "installed to $MODDEV/$DIR (a running game keeps the old build until it restarts)"

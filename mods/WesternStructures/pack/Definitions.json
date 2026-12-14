@@ -560,7 +560,7 @@
    "identifier": "dibujaron/ws-smelter-bank",
    "metadata": {
     "name": "Smelter Slag Bank (Mount Royal)",
-    "description": "The skin of the Mount Royal smelter's slag bank at Wellington on the U&W map: dull dark slag on the faces, a cindery crust on the flat top, 0.25 m over the bank the map builds into its terrain, tucked under the ground at the edge. Made for that one site, in world metres about (-58200, -71960, 1658): place it there at yaw 180.",
+    "description": "The skin of the Mount Royal smelter's slag bank at Wellington on the U&W map: dark clinker, up to 0.25 m over the bank the map builds into its terrain, tucked under the ground at the edge; a strip of trodden cinders under the 2 ft line, just below its tie tops. Made for that one site, in world metres about (-58200, -71960, 1658): place it there at yaw 180.",
     "tags": [
      "western",
      "industry",
