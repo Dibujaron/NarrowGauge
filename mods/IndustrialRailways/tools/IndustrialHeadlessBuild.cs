@@ -266,7 +266,8 @@ namespace AssetPack.Editor
                 t.SetParent(wheels, true);
             }
             if (wheels == null) throw new Exception($"{name}: no wheels__ objects");
-            go.AddComponent<Animator>();
+            // no Animator: the game's PrepareTruckPrefab adds one to the AnimationMap's object
+            // itself, and with one already there it gets null back and the truck fails to load
             var animMap = go.AddComponent<AnimationMap>();
             var clipPath = $"{root}/{name}-brake.anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
