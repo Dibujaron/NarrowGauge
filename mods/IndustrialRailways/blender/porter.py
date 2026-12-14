@@ -173,7 +173,7 @@ def make_materials():
         "lampcase": mat("lampcase", (0.10, 0.11, 0.13), 0.35, 0.7),       # Russia iron
         "rope": mat("rope", (0.55, 0.48, 0.35), 0.9),
         "rail": mat("rail", (0.3, 0.28, 0.26), 0.5, 0.8),
-        "coal": mat("coal", (0.018, 0.018, 0.02), 0.6),
+        "coal": mat("coal", (0.007, 0.007, 0.009), 0.28),     # darker than the paint, glossy
     }
     g = mats["glass"].node_tree.nodes["Principled BSDF"]
     g.inputs["Transmission Weight"].default_value = 0.9
