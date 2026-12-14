@@ -10,6 +10,17 @@ func named(item, name, description) {
     item["metadata"]["description"] = description
 }
 
+// Curve limit (degrees of curve, 100 ft chord). Without maximumCurveDegrees a car gets 23° and a steam loco a value
+// derived from its wheelbase that counts the pony and trailing trucks as rigid with the drivers
+// (SteamLocomotiveDefinition.EffectiveMaximumCurvatureDegrees): the stock K-35 comes out at 21°, the C-25 at 19°.
+// A train takes the lowest limit of its cars, and past it the curve speed falls linearly to 5 mph at limit + 15°
+// (TrainMath.MaximumSpeedMphForCurve). Narrow gauge equipment was built for sharp curves (lateral-motion and blind
+// drivers, radial trailing trucks): 40°, the game's own "permissive" value (diesels, Pullmans), about a 44 m radius.
+var NarrowCurveDegrees = 40
+func curveLimit(item, degrees) {
+    item["definition"]["maximumCurveDegrees"] = degrees
+}
+
 // Point a loco at kitbash tenders, keeping each pairing's settings (priority, drawbar, builder photo).
 // pairs: [[stock tender, kitbash tender], ...]
 func retender(item, pairs) {
@@ -33,6 +44,7 @@ var Metre = ["-metre", " (metre)", "metre"]
 func tender(definitions, stockId, newId, name, gauge) {
     definitions.modifyAs(stockId, newId + gauge[0], (item) => {
         named(item, name + " Tender" + gauge[1], "Tender for the " + name + ", " + gauge[2] + " gauge")
+        curveLimit(item, NarrowCurveDegrees)
     })
 }
 
@@ -59,14 +71,17 @@ func narrowCarLoad(definitions, name, loadHeight) {
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + "-n3", (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
         loadSpaceHeight(item, loadHeight)
+        curveLimit(item, NarrowCurveDegrees)
     })
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + Cape[0], (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
         loadSpaceHeight(item, loadHeight)
+        curveLimit(item, NarrowCurveDegrees)
     })
     definitions.modifyAs("rr/" + name, "dibujaron/" + name + Metre[0], (item) => {
         item["metadata"]["name"] = item["metadata"]["name"] + Metre[1]
         loadSpaceHeight(item, loadHeight)
+        curveLimit(item, NarrowCurveDegrees)
     })
 }
 
@@ -130,15 +145,25 @@ func shortPullman(definitions, stockId, newId, halfCut, kind, label, gauge) {
     })
 }
 
-// The Pn-18 and its tender at one gauge.
+// The Pn-20 and its tender at one gauge. Ids stay "pn18" (0.1.x saves); the class number is the tractive effort.
 func pacific(definitions, gauge) {
     let g = gauge[0]
-    tender(definitions, "rr/lt-462-p18", "dibujaron/lt-462-pn18", "Pn-18", gauge)
+    tender(definitions, "rr/lt-462-p18", "dibujaron/lt-462-pn18", "Pn-20", gauge)
     definitions.modifyAs("rr/ls-462-p18", "dibujaron/ls-462-pn18" + g, (item) => {
-        named(item, "Pn-18 Pacific" + gauge[1], "4-6-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed P-18)")
+        named(item, "Pn-20 Pacific" + gauge[1], "4-6-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed P-18, superheated, 200 psi)")
+        // Power: as stock (18,000 lbf, 1,662 sq ft, ~750 hp) it was barely above the An-17 (16,900 lbf, ~650 hp).
+        // Rebuilt as the fast passenger engine: 180 -> 200 psi scales the published tractive effort to 20,000 lbf,
+        // and a superheater (~380 sq ft, counted 1.5x, the usual rule) makes ~2,230 sq ft equivalent. The game's
+        // peak power is 0.454 hp per sq ft (TrainMath.CalculatePeakPowerSpeed): ~1,010 hp, between the An-17 and
+        // the Kn-35 (~1,360 hp), and its short stroke keeps it to ~45 mph. Price follows (EquipmentPricing).
+        let d = item["definition"]
+        d["maximumBoilerPressure"] = 200
+        d["publishedTractiveEffort"] = 20000
+        d["totalHeatingSurface"] = 2230
         // The P-18's JSON uses the legacy tenderIdentifier field, but the game migrates it into the tenders
         // map on load, before this script runs, so retender works as for the others.
         retender(item, [["rr/lt-462-p18", "dibujaron/lt-462-pn18" + g]])
+        // Curve limit: the P-18's derived 41° already passes NarrowCurveDegrees.
     })
 }
 
@@ -150,10 +175,11 @@ func prairie(definitions, gauge) {
     definitions.modifyAs("rr/ls-262-g16", "dibujaron/ls-262-gn16" + g, (item) => {
         named(item, "Gn-16 Prairie" + gauge[1], "2-6-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-16)")
         retender(item, [["rr/lt-262-g16", "dibujaron/lt-262-gn16" + g], ["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
+        curveLimit(item, NarrowCurveDegrees)
     })
 }
 
-// The rest of the kitbash locos and their tenders at one gauge (the Ln-27 takes the Pn-18 tender too).
+// The rest of the kitbash locos and their tenders at one gauge (the Ln-27 takes the Pn-20 tender too).
 func otherLocos(definitions, gauge) {
     let g = gauge[0]
     tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24", gauge)
@@ -164,10 +190,12 @@ func otherLocos(definitions, gauge) {
     definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24" + g, (item) => {
         named(item, "Gn-24 Mogul" + gauge[1], "2-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24)")
         retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
+        curveLimit(item, NarrowCurveDegrees)
     })
     definitions.modifyAs("rr/ls-460-t17", "dibujaron/ls-440-an17" + g, (item) => {
         named(item, "An-17 American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
         retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
+        curveLimit(item, NarrowCurveDegrees)
         // Drivers: the T-17's three axles, 2.181 m apart, become the rear two. The group's centre moves back
         // by half a spacing.
         let d = item["definition"]
@@ -186,16 +214,20 @@ func otherLocos(definitions, gauge) {
     definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25" + g, (item) => {
         named(item, "Cn-25 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed C-25)")
         retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g]])
+        curveLimit(item, NarrowCurveDegrees)
     })
     definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
         named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
         retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
+        curveLimit(item, NarrowCurveDegrees)
     })
     // Articulated (2-4-4-2 Mallet): NarrowGaugeKitbash.dll narrows the rear engine (main body) and the front
     // engine set ("front") separately. The stock L-27 takes most stock tenders; keep the ones we have kitbash versions of.
     definitions.modifyAs("rr/ls-2442-l27", "dibujaron/ls-2442-ln27" + g, (item) => {
         named(item, "Ln-27 Mallet" + gauge[1], "2-4-4-2 Articulated Steam Locomotive, " + gauge[2] + " gauge (kitbashed L-27)")
         retender(item, [["rr/lt-2442-l27", "dibujaron/lt-2442-ln27" + g], ["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g], ["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g], ["rr/lt-462-p18", "dibujaron/lt-462-pn18" + g], ["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
+        // Derived: 45° for the rear engine, 37° for the front; the articulation is what lets it curve.
+        curveLimit(item, 45)
     })
 }
 

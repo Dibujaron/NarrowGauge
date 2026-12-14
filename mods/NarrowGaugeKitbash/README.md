@@ -9,7 +9,7 @@
 | T-17 (4-6-0) | An-17 (4-4-0) | front driver removed |
 | C-25 (2-8-0) | Cn-25 | |
 | K-35 (2-8-2) | Kn-35 | |
-| P-18 (4-6-2) | Pn-18 | |
+| P-18 (4-6-2) | Pn-20 | superheated, 200 psi: 20,000 lbf, ~1,000 hp (id still `pn18`) |
 | L-27 (2-4-4-2) | Ln-27 | articulated: both engines narrowed, each with its own frame |
 
 How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU readback, so non-readable bundle meshes work), moves the wheels in to 3 ft, keeps counterweights and crank pins outboard, and generates the outside frame and Hartford-style cranks. Brake shoes and pony/trailing wheels move in too. Nothing from the game is redistributed. Design notes: `docs/kitbash-anatomy.md`.
@@ -27,6 +27,7 @@ Status (0.1.0):
 - Tender trucks are narrowed (`TruckNarrower`: outboard parts move in by Δ, the parts between the wheels are compressed).
 - Freight cars and cabooses under 40 ft, plus the 40 ft skeleton log car, come as `dibujaron/<stock id>-n3` variants: the stock car on narrowed trucks, at stock body width (the locos keep standard-gauge width too).
 - **Pulpwood in the 35 ft wooden gondola (0.3.1, issue #7).** The game picks a load's model by whether the model's minimum size fits the car's load space (`LoadModelVolume`), else it shows the generic crates. The stock gondola's space is 1.3 m tall and the pulpwood model needs 1.8 m, so pulpwood showed as crates. The kitbash copies (`gb-gondola3-n3`, `-3ft6in`, `-metre`) raise it to 1.9 m, the stock steel pulpwood rack's own: the pile stands above the sides. This gondola is Kitbash's pulpwood car. The steel rack (`fb-pulpwood-1953`, the only pulpwood car since MoW removed the wooden one) was tried narrowed and dropped: the narrowed wheels clip its frame, and it looks too modern for a narrow-gauge line. Ties, rails and crates now keep their height instead of being squashed, and lumber shows as lumber. The stock standard-gauge gondola is unchanged and still shows crates. The G-50-9 steel gondola (GS) can't carry pulpwood at all: the load is for car types FP and GB.
+- **Curves (0.4.0).** Kitbash locos, tenders and cars take curves down to 40° (about 44 m radius) at full curve speed; the Ln-27 45°. Without `maximumCurveDegrees` the game gives a car 23° and a steam loco a limit derived from its wheelbase, with pony and trailing trucks counted as rigid (stock K-35 21°, C-25 19°), and a train slows to 5 mph at 15° past its lowest limit. The Pn-20 keeps the P-18's derived 41°.
 - The Pullman 1900 open-platform coach also comes shortened (`CarShortener`: window bays cut out of the middle, underframe squeezed). There are two versions: 16 windows (53 ft) and 12 windows (42 ft). The stock MoW conversion of the coach (Pullman 1900 Open Platform Work Car) comes the same two ways: `dibujaron/mwx-pullman-lw-wood-19xx-16w-n3` (53 ft) and `dibujaron/mwx-pullman-lw-wood-19xx-n3` (42 ft).
 - Requires the base mod (`dibujaron/narrow-gauge` >= 0.8.0 since 0.2.0), which owns the track gauge and keeps 3 ft cars out of standard-gauge industry orders (the `-n3` cars share car type and loads with stock). At load, `GaugeRegistration` registers every definition above (locos, tenders, `-n3` cars) as 3 ft through `NarrowGauge.TrackGauge.SetCarGauge`; unregistered cars count as standard gauge and derail on 3 ft track. A new definition in `Data.rl` must be added there too.
 
