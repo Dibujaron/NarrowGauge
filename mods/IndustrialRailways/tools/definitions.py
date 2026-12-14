@@ -39,6 +39,13 @@ EXT_042 = 1.45                   # rear beam this much further back
 CAB_SHIFT_042 = 0.38             # cab, backhead and controls this much further back
 Y_AXT, R_T = -2.64, 8 * IN       # trailing axle, 16 in wheels
 Y_BUNK0, Z_BK = -2.66, 1.86      # bunker front, bunker top
+BIN_LEN, BIN_H = 0.50, 0.55      # porter_details: the 0-4-0's coal bin, back left of the cab
+
+
+def bin_centre(hw, yc1):
+    xo = hw - 0.05
+    xi = max(0.30, xo - 0.55)
+    return -(xo + xi) / 2, yc1 + 0.05 + BIN_LEN / 2
 
 # Blender materials (porter.make_materials: linear rgb, roughness, metallic), exported as porter-<key>
 MATERIALS = {
@@ -236,15 +243,22 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
         lever("Throttle", "Throttle", "Throttle", "throttle", THROTTLE_GRIP, 30.0),
         lever("Reverser", "Reverser", "Reverser", "reverser", REVERSER_GRIP, 50.0),
         comp("Seat", "Engineer Seat", tf(u(hw - 0.30, yc1 + 0.40, Z_FLOOR + 0.62)), priority=0),
-        comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), yc1 + 0.40, Z_FLOOR + 0.62)), priority=1),
-        # the crew boards at the back, from the step boards under the rear beam
-        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
-        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
+        # (on the 0-4-0 the fireman's seat box is ahead of the coal bin)
+        comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), yc1 + (0.40 if trailing else 0.78), Z_FLOOR + 0.62)),
+             priority=1),
+        # the crew boards at the back, from the step boards under the rear beam; a ladder's
+        # position is its middle: these reach from the step board up past the beam to the floor
+        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -tail - 0.08, 0.55 + DROP)), height=0.9),
+        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -tail - 0.08, 0.55 + DROP)), height=0.9),
         comp("LightFixture", "Cab Light", tf(u(0, (yc0 + yc1) / 2, Z_EAVE + 0.10), [0.7071068, 0, 0, 0.7071068]),
              key="light.cab"),
-        # coal in the cab (fuel, slot 0), water through the tank filler (slot 1)
+        # coal in the bunker or the cab's bin (fuel, slot 0), water through the tank filler (slot 1)
         comp("LoadTarget", "Coal", tf(u(0, (Y_BUNK0 + bunk_back) / 2, Z_BK) if trailing else
-                                      u(0, yc1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
+                                      u(*bin_centre(hw, yc1), Z_FLOOR + BIN_H)), radius=1.0, slotIndex=0),
+        # the coal surface goes down as the coal is used (blender/porter_coal.py, the Coal clip);
+        # no loadObject, as the stock tenders: empty, a thin layer stays on the floor
+        comp("LoadAnimation", "LoadAnimation Coal", animation={"clipName": "Coal"}, slotIndex=0,
+             loadIdentifier="rr/coal", loadObject=None),
         comp("LoadTarget", "Water", tf(u(0, Y_FILLER, Z_TANK_TOP + 0.10)), radius=1.0, slotIndex=1),
         comp("Decal", "Left Number", tf(u(-(hw - 0.005), (yc0 + yc1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),

@@ -233,7 +233,7 @@ namespace AssetPack.Editor
             go.AddComponent<Animator>();
             var animMap = go.AddComponent<AnimationMap>();
             var json = File.ReadAllText(Path.Combine(Path.GetDirectoryName(fbxPath), name + "-clips.json"));
-            foreach (var clipName in new[] { "Drivers", "Throttle", "Reverser", "Trailing" })
+            foreach (var clipName in new[] { "Drivers", "Throttle", "Reverser", "Trailing", "Coal" })
             {
                 if (!json.Contains($"\"{clipName}\"")) continue;
                 var clip = BuildClip(root, name, go, parts, json, clipName);

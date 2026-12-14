@@ -349,7 +349,13 @@ def pose(theta, gauge):
         # wheels roll with the drivers, turning faster for their size
         out["trailing"] = ((0, Y_AXT, R_T), 0.0)
         out["trailingwheels"] = ((0, Y_AXT, R_T), theta * R / R_T)
+    out["coalload"] = ((0, 0, -DROP), 0.0)          # built about the body origin
     return out
+
+
+def coal_drop():
+    """How far the coal surface goes down from full to empty (the Coal clip)."""
+    return porter_trailing.COAL_DROP if ARR == "042" else porter_details.BIN_COAL_DROP
 
 
 # --- frames, cylinders, smokebox ---------------------------------------------
@@ -812,6 +818,11 @@ def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="s
         moving["trailing"] = m.finish("trailing", mats)
         porter_trailing.trailing_wheelset(m, g)
         moving["trailingwheels"] = m.finish("trailingwheels", mats)
+    if ARR == "042":
+        porter_trailing.coal_load(m, gauge_name)
+    else:
+        porter_details.bin_coal(m, gauge_name)
+    moving["coalload"] = m.finish("coalload", mats)
     for side, name in ((-1, "l"), (1, "r")):
         for part_, fn in (("siderod", side_rod), ("mainrod", main_rod), ("crosshead", crosshead),
                           ("rocker", rocker), ("valverod", valve_rod)):

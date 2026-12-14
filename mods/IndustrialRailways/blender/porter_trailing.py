@@ -26,6 +26,7 @@ import porter as P
 from geom import nut, revolve, rivet, tube
 import porter_details as D
 from porter_ends import slab
+import porter_coal
 
 Z_BK = 1.86                       # bunker top, level with the cab's window sills
 FLARE, FLARE_H = 0.07, 0.13       # coping flared out round the top
@@ -79,25 +80,16 @@ def gangway(m, gname):
                               (xg, yg, P.Z_FLOOR + 0.80), (s * (hw - 0.01), ya, P.Z_FLOOR + 0.80)], 0.012)
 
 
-def coal_heap(m, bw, ya, yb, z_base, z_peak):
-    """A mound of coal filling the bunker's coal space ya..yb (ya > yb), highest in the middle."""
-    rings = []
-    ny, nx = 8, 14
-    for j in range(ny + 1):
-        v = j / ny
-        y = ya + (yb - ya) * v
-        hump = math.sin(math.pi * (0.15 + 0.7 * v))
-        ring = [(bw, y, z_base)]
-        for i in range(nx + 1):
-            u = i / nx
-            x = bw - 2 * bw * u
-            lump = 0.012 * math.sin(17 * u + 9 * v) * math.sin(11 * v + 5 * u)
-            ring.append((x, y, z_base + (z_peak - z_base) * hump * (0.55 + 0.45 * math.sin(math.pi * u)) + lump))
-        ring.append((-bw, y, z_base))
-        rings.append(ring)
-    m.loft("coal", rings)
-    for ring, back in ((rings[0], False), (rings[-1], True)):
-        m.faces("coal", [ring if back else ring[::-1]])
+TANK_LEN = 0.34                   # the rear water tank's length, from the bunker back
+COAL_DROP = 0.68                  # empty, the coal surface is this much lower (a layer on the floor)
+
+
+def coal_load(m, gname):
+    """The coal in the bunker ahead of the tank: the moving part "coalload" (porter_coal.py),
+    edges just under the coping, heaped above it in the middle."""
+    bw = bunker_hw(gname) - T - 0.002
+    yf, yt = P.Y_BUNK0 - T - 0.002, bunker_back() + TANK_LEN + 0.002
+    porter_coal.coal_load(m, -bw, bw, yt, yf, Z_BK - 0.10, Z_BK + 0.16, seed=42)
 
 
 def bunker(m, gname):
@@ -130,7 +122,7 @@ def bunker(m, gname):
     xe, yfe, yre = bw + FLARE, yf + FLARE, yr - FLARE
     tube(m, "body", [(-xe, yfe, ze), (xe, yfe, ze), (xe, yre, ze), (-xe, yre, ze), (-xe, yfe, ze)], 0.012, seg=6)
     # rear water tank: a closed top over the back of the bunker, a bulkhead, a filler hatch
-    yt = yr + 0.34
+    yt = yr + TANK_LEN
     m.box("body", -bw + T, bw - T, yr + T, yt, Z_BK - 0.08, Z_BK - 0.07)
     m.box("body", -bw + T, bw - T, yt - T, yt, z0, Z_BK - 0.07)
     yh = (yr + yt) / 2
@@ -139,8 +131,7 @@ def bunker(m, gname):
     m.cyl("steel", (0, yh - 0.14, Z_BK + 0.0), "x", 0.012, 0.12, seg=8)                   # hatch hinge
     for cy, cz in D.ring_points(0, yh, 0.165, 10):
         nut(m, "steel", (cy, cz, Z_BK - 0.065), (0, 0, 1), r=0.01, h=0.008)
-    # coal heaped in the space ahead of the tank
-    coal_heap(m, bw - T - 0.002, yf - T - 0.002, yt + 0.002, P.Z_FLOOR + 0.30, Z_BK + 0.16)
+    # (the coal heaped in the space ahead of the tank is the moving part, coal_load)
     # angle-iron corners and rivet rows: the vertical corners, along the foot, under the coping
     for sx in (-1, 1):
         for ye, out in ((yf, 1), (yr, -1)):

@@ -20,6 +20,8 @@ Clips (sampled here in Blender space: x right, y forward, z up; the build maps t
   Reverser  full reverse (0), centre (0.5), full forward (1)
   Trailing  (0-4-2) one revolution of the truck wheels, over 1 s; the game swings the truck
             itself (the "trailing" transform) and keeps it out of the other clips
+  Coal      the coal load ("coalload") from empty (0, lowered) to full (1); the game's
+            LoadAnimation sets the time to the fuel slot's fill fraction
 """
 import argparse
 import json
@@ -59,7 +61,7 @@ def clips(gauge, arr="040"):
             out[n] = [loc[0] - loc0[0], loc[1] - loc0[1], loc[2] - loc0[2], rx - rx0]
         return out
 
-    running = [n for n in base if n not in ("throttle", "reverser", "trailing", "trailingwheels")]
+    running = [n for n in base if n not in ("throttle", "reverser", "trailing", "trailingwheels", "coalload")]
     drivers = []
     for i in range(DRIVER_SAMPLES + 1):
         # rolling forward (+y) turns the wheels by negative angles about +x
@@ -74,14 +76,16 @@ def clips(gauge, arr="040"):
         names = list(samples[0])
         return {"length": 1.0, "parts": {n: [s[n] for s in samples] for n in names}}
 
-    out = {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser)}
+    out = {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser),
+           # fill fraction 0 (empty, lowered) to 1 (full, as built)
+           "Coal": pack([{"coalload": [0.0, 0.0, -(1 - i / 10) * P.coal_drop(), 0.0]} for i in range(11)])}
     if arr == "042":
         out["Trailing"] = pack([{"trailingwheels": [0.0, 0.0, 0.0, -2 * math.pi * i / DRIVER_SAMPLES]}
                                 for i in range(DRIVER_SAMPLES + 1)])
     return out
 
 
-MOVING = {"wheels_f", "wheels_r", "throttle", "reverser", "trailing", "trailingwheels"} | {
+MOVING = {"wheels_f", "wheels_r", "throttle", "reverser", "trailing", "trailingwheels", "coalload"} | {
     f"{p}_{s}" for p in ("siderod", "mainrod", "crosshead", "rocker", "valverod") for s in "lr"}
 
 

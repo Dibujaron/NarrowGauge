@@ -666,7 +666,7 @@
               "position": [
                 -0.8,
                 1.54,
-                -1.58
+                -1.2
               ],
               "rotation": [
                 0,
@@ -685,12 +685,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -710,12 +710,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -765,9 +765,39 @@
             "name": "Coal",
             "transform": {
               "position": [
-                0,
-                1.32,
+                -0.775,
+                1.47,
                 -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -2815,7 +2845,7 @@
               "position": [
                 -0.58,
                 1.54,
-                -1.58
+                -1.2
               ],
               "rotation": [
                 0,
@@ -2834,12 +2864,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -2859,12 +2889,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -2914,9 +2944,39 @@
             "name": "Coal",
             "transform": {
               "position": [
-                0,
-                1.32,
+                -0.565,
+                1.47,
                 -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -4964,7 +5024,7 @@
               "position": [
                 -0.44,
                 1.54,
-                -1.58
+                -1.2
               ],
               "rotation": [
                 0,
@@ -4983,12 +5043,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -5008,12 +5068,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -5063,9 +5123,39 @@
             "name": "Coal",
             "transform": {
               "position": [
-                0,
-                1.32,
+                -0.495,
+                1.47,
                 -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -7113,7 +7203,7 @@
               "position": [
                 -0.6,
                 1.54,
-                -1.58
+                -1.2
               ],
               "rotation": [
                 0,
@@ -7132,12 +7222,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -7157,12 +7247,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -7212,9 +7302,39 @@
             "name": "Coal",
             "transform": {
               "position": [
-                0,
-                1.32,
+                -0.575,
+                1.47,
                 -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -9262,7 +9382,7 @@
               "position": [
                 -0.64,
                 1.54,
-                -1.58
+                -1.2
               ],
               "rotation": [
                 0,
@@ -9281,12 +9401,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -9306,12 +9426,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -2.2136
               ],
               "rotation": [
@@ -9361,9 +9481,39 @@
             "name": "Coal",
             "transform": {
               "position": [
-                0,
-                1.32,
+                -0.615,
+                1.47,
                 -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -11442,12 +11592,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -11467,12 +11617,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -11525,6 +11675,36 @@
                 0,
                 1.76,
                 -3.0268
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -13687,12 +13867,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -13712,12 +13892,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -13770,6 +13950,36 @@
                 0,
                 1.76,
                 -3.0268
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -15932,12 +16142,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -15957,12 +16167,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -16015,6 +16225,36 @@
                 0,
                 1.76,
                 -3.0268
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -18177,12 +18417,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -18202,12 +18442,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -18260,6 +18500,36 @@
                 0,
                 1.76,
                 -3.0268
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -20422,12 +20692,12 @@
           },
           "rear-ladder-right": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Right",
             "transform": {
               "position": [
                 0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -20447,12 +20717,12 @@
           },
           "rear-ladder-left": {
             "kind": "Ladder",
-            "height": 0.62,
+            "height": 0.9,
             "name": "Rear Ladder Left",
             "transform": {
               "position": [
                 -0.4,
-                0.32,
+                0.55,
                 -3.6636
               ],
               "rotation": [
@@ -20505,6 +20775,36 @@
                 0,
                 1.76,
                 -3.0268
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadanimation-coal": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "LoadAnimation Coal",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,

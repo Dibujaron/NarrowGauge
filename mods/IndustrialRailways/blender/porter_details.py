@@ -10,6 +10,7 @@ from mathutils import Vector
 
 import porter as P
 from geom import bar, handwheel, nut, revolve, rivet, tube
+import porter_coal
 
 
 # --- helpers ---------------------------------------------------------------------
@@ -368,9 +369,56 @@ def cab_details(m, gname, hw):
         m.box("interior", x - 0.045, x + 0.045, P.Y_CAB1 + t, P.Y_CAB0 - 0.75 - 0.01, P.Z_FLOOR, P.Z_FLOOR + 0.008)
     for s in (-1, 1):
         x0, x1 = sorted((s * (hw - 0.40), s * (hw - t)))
-        m.box("wood", x0, x1, P.Y_CAB1 + t, P.Y_CAB1 + 0.45, P.Z_FLOOR, P.Z_FLOOR + 0.40)
-        m.box("interior", x0 + 0.02, x1 - 0.02, P.Y_CAB1 + t + 0.02, P.Y_CAB1 + 0.43, P.Z_FLOOR + 0.40, P.Z_FLOOR + 0.46)
+        # the 0-4-0 carries its coal in a bin in the fireman's back corner, his seat ahead of it
+        ya = P.Y_CAB1 + t + (BIN_LEN + 0.05 if s < 0 and P.ARR == "040" else 0.0)
+        yb = ya + (0.35 if ya > P.Y_CAB1 + t else 0.40)
+        m.box("wood", x0, x1, ya, yb, P.Z_FLOOR, P.Z_FLOOR + 0.40)
+        m.box("interior", x0 + 0.02, x1 - 0.02, ya + 0.02, yb - 0.02, P.Z_FLOOR + 0.40, P.Z_FLOOR + 0.46)
+    if P.ARR == "040":
+        coal_bin(m, hw)
     backhead_fittings(m)
+
+
+# coal bin (0-4-0): an open steel box in the back left corner of the cab, clear of the doorway
+BIN_LEN, BIN_H, BIN_T = 0.50, 0.55, 0.008
+BIN_COAL_DROP = BIN_H - 0.07            # empty, the coal surface is this much lower
+
+
+def bin_box(hw):
+    """x0, x1, y0, y1 (outside) of the bin."""
+    xo = hw - 0.05
+    xi = max(0.30, xo - 0.55)               # the doorway is +-0.28
+    return -xo, -xi, P.Y_CAB1 + 0.05, P.Y_CAB1 + 0.05 + BIN_LEN
+
+
+def coal_bin(m, hw):
+    x0, x1, y0, y1 = bin_box(hw)
+    z0, z1 = P.Z_FLOOR, P.Z_FLOOR + BIN_H
+    t = BIN_T
+    m.box("cabsteel", x0, x1, y0, y1, z0, z0 + 0.01)                      # bottom
+    m.box("cabsteel", x1 - t, x1, y0, y1, z0, z1)                         # sides and ends
+    m.box("cabsteel", x0, x0 + t, y0, y1, z0, z1)
+    m.box("cabsteel", x0, x1, y0, y0 + t, z0, z1)
+    m.box("cabsteel", x0, x1, y1 - t, y1, z0 + 0.20, z1)                  # front sheet, open at the foot
+    # a shovel plate at the front foot, where the coal comes out
+    m.box("cabsteel", x0 + t, x1 - t, y1 - 0.12, y1, z0 + 0.01, z0 + 0.02)
+    # angle round the top and down the open corners, rivets on the angles
+    for (a0, a1, b0, b1) in ((x0, x1, y1 - 0.03, y1 + 0.005), (x1 - 0.03, x1 + 0.005, y0, y1)):
+        m.box("cabsteel", a0, a1, b0, b1, z1 - 0.03, z1)
+    for x in (x1,):
+        for z in spaced(z0 + 0.05, z1 - 0.05, 0.09):
+            rivet(m, "cabsteel", (x, y1 - 0.02, z), (1, 0, 0), r=0.007)
+    for y in spaced(y0 + 0.05, y1 - 0.05, 0.09):
+        rivet(m, "cabsteel", (x1, y, z1 - 0.015), (1, 0, 0), r=0.007)
+    m.box("cabsteel", x1 - 0.005, x1 + 0.02, y1 - 0.03, y1 + 0.005, z0, z1)   # the open corner's post
+
+
+def bin_coal(m, gname):
+    """The coal in the bin: the moving part "coalload" (porter_coal.py)."""
+    x0, x1, y0, y1 = bin_box(P.CAB_HW[gname])
+    z1 = P.Z_FLOOR + BIN_H
+    porter_coal.coal_load(m, x0 + BIN_T + 0.002, x1 - BIN_T - 0.002, y0 + BIN_T + 0.002, y1 - BIN_T - 0.002,
+                          z1 - 0.04, z1 + 0.10, seed=7, res=0.035)
 
 
 
