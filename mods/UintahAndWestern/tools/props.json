@@ -1150,15 +1150,15 @@
    "front": "+x",
    "min": [
     -32.44,
-    -71.47
+    -24.77
    ],
    "max": [
     13.44,
-    -21.93
+    24.77
    ],
    "height": 3.76,
    "foundation": false,
-   "note": "a grid of plank pens, 46 x 50 m, origin well off the pens (a piece of a stockyard set); no chute (bundle, 2026-12-13)"
+   "note": "a grid of plank pens, 46 x 50 m, no chute. The bundle AABB put the pens 22-71 m off the origin in z, but in game they sit on it (Wells Draw, author screenshot 2026-12-13 221530): z re-centred on the origin; x as read (2026-12-13)"
   },
   "dibujaron/ws-depot-hq": {
    "front": "+x",

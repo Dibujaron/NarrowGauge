@@ -104,10 +104,15 @@ if want('mm'):
     n = F.toward_track(1, 85)                              # section house and tool house by the depot, facing the track
     place_free(S, N_ + 'wp-y-section-house', F.P(85, 16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(70, 14), n, label='Tool house', folder='Railroad', rng=rng)
-    so = outer_off(S, F, 270, -1, 20)                      # stock pens north of the siding, a lane to them across the tracks
-    place_free(S, N_ + 'stockyard-pens', F.P(272, -(so + 9)), F.toward_track(-1, 272), label='Minnie Maud stock pens', folder='Stock pens',
-               rng=rng, clear=6.0, max_relief=4.0)
-    S.street('stock', 'Stock pen lane', [tuple(F.P(222, 36.0)), tuple(F.P(222, -so - 14)), tuple(F.P(236, -so - 30))], 6.0, ends=(0.0, 3.0))
+    # stock pens on the town side, on their own house track off the main (S-sd-mm-pens, open from the start; author
+    # 2026-12-13: a passing siding is not an industry track, and the pens are not a milestone), a lane in from the road
+    # the smaller pens (27.5 m deep) fit between the house track (5 m out) and the road (40 m); their back fence is on the road
+    pr = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-mm-pens-00.npy'))[:, :2]
+    seg = np.cumsum(np.r_[0, np.hypot(*np.diff(pr, axis=0).T)]); m = seg[-1] - 22.0       # 22 m short of the stub end
+    pc = np.array([np.interp(m, seg, pr[:, 0]), np.interp(m, seg, pr[:, 1])])
+    pt = pr[np.searchsorted(seg, m + 5)] - pr[np.searchsorted(seg, m - 5)]; pt = pt / np.hypot(*pt)
+    pn = np.array([-pt[1], pt[0]]); pn = pn if abs(local(F, *(pc + pn))[1]) > abs(local(F, *pc)[1]) else -pn   # away from the main
+    S.facing(N_ + 'stockyard-2', pc + 2.3 * pn, -pn, label='Minnie Maud stock pens', folder='Stock pens', clear=2.0)
     ranch(S, F.P(-175, -62), F.toward_track(-1, -175), rng, label='Olsen ranch')        # up Minnie Maud Creek, on the bench
     ranch(S, F.P(330, 66), F.toward_track(1, 330), rng, label='Lower ranch')            # down the canyon, facing the road
     meadow(S, F, (110, 400), (52, 95))
@@ -194,7 +199,7 @@ if want('wd'):
     rng = random.Random(1899)
     sd = 1 if local(F, *c)[1] >= 0 else -1                 # the house track's side
     so = outer_off(S, F, 0, sd, 20); n = F.toward_track(sd, 0)
-    place_free(S, N_ + 'stockyard-pens', F.P(-25, sd * (so + 30)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
+    place_free(S, N_ + 'stockyard-pens', F.P(-25, sd * (so + 24)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
     place_free(S, 'rr/barn', F.P(25, sd * (so + 14)), n, label='Shearing shed', folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.5)
     place_free(S, 'rr/freight-house-general', F.P(75, sd * (so + 10)), n, label='Wool house', folder='Shearing pens', rng=rng, clear=4.0, max_relief=4.5)
     S.street('road', 'Wells Draw road', frame_lines(F, 'road', -150, 140, sd * (so + 85)), 6.0, ends=(6.0, 6.0))

@@ -128341,6 +128341,54 @@
           52.624,
           0.0
         ]
+      },
+      "N-sd-mm-pens-285a-000": {
+        "position": [
+          -37795.164,
+          2104.709,
+          -46522.225
+        ],
+        "rotation": [
+          0.294,
+          102.085,
+          0.0
+        ]
+      },
+      "N-sd-mm-pens-046e-001": {
+        "position": [
+          -37779.374,
+          2104.626,
+          -46523.049
+        ],
+        "rotation": [
+          0.359,
+          83.89,
+          0.0
+        ]
+      },
+      "N-sd-mm-pens-0663-002": {
+        "position": [
+          -37754.516,
+          2104.37,
+          -46520.388
+        ],
+        "rotation": [
+          0.888,
+          83.89,
+          0.0
+        ]
+      },
+      "N-sd-mm-pens-e728-003": {
+        "position": [
+          -37729.658,
+          2103.901,
+          -46517.727
+        ],
+        "rotation": [
+          1.152,
+          83.89,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -171134,6 +171182,22 @@
       "S-sd-vernal-coal-28b3-002": {
         "a": "N-sd-vernal-coal-3d66-001",
         "b": "N-sd-vernal-coal-6ba1-002"
+      },
+      "S-sd-mm-pens-16af-000": {
+        "a": "N-ml-ca85-044676",
+        "b": "N-sd-mm-pens-285a-000"
+      },
+      "S-sd-mm-pens-0534-001": {
+        "a": "N-sd-mm-pens-285a-000",
+        "b": "N-sd-mm-pens-046e-001"
+      },
+      "S-sd-mm-pens-d898-002": {
+        "a": "N-sd-mm-pens-046e-001",
+        "b": "N-sd-mm-pens-0663-002"
+      },
+      "S-sd-mm-pens-ccc3-003": {
+        "a": "N-sd-mm-pens-0663-002",
+        "b": "N-sd-mm-pens-e728-003"
       }
     },
     "turntables": {
@@ -296450,3078 +296514,6 @@
         1.0
       ],
       "folder": "Fmy-bldg-myton buildings"
-    },
-    "lt-mm-st-road": {
-      "kind": "Builtin",
-      "builtinId": "road",
-      "position": [
-        -38002.391,
-        2104.647,
-        -46582.122
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "params": {
-        "points": {
-          "p000": {
-            "position": [
-              -0.0,
-              -0.0,
-              -0.0
-            ],
-            "rotation": [
-              359.982,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p001": {
-            "position": [
-              24.858,
-              0.02,
-              2.661
-            ],
-            "rotation": [
-              0.144,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p002": {
-            "position": [
-              49.716,
-              -0.312,
-              5.321
-            ],
-            "rotation": [
-              0.754,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p003": {
-            "position": [
-              74.574,
-              -0.527,
-              7.983
-            ],
-            "rotation": [
-              0.833,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p004": {
-            "position": [
-              99.432,
-              -1.349,
-              10.643
-            ],
-            "rotation": [
-              3.613,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p005": {
-            "position": [
-              124.29,
-              -2.995,
-              13.305
-            ],
-            "rotation": [
-              0.653,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p006": {
-            "position": [
-              149.148,
-              -3.088,
-              15.965
-            ],
-            "rotation": [
-              0.862,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p007": {
-            "position": [
-              174.006,
-              -2.229,
-              18.626
-            ],
-            "rotation": [
-              356.202,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p008": {
-            "position": [
-              198.864,
-              -1.958,
-              21.287
-            ],
-            "rotation": [
-              0.535,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p009": {
-            "position": [
-              223.722,
-              -2.275,
-              23.948
-            ],
-            "rotation": [
-              1.173,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p010": {
-            "position": [
-              248.58,
-              -2.855,
-              26.609
-            ],
-            "rotation": [
-              1.297,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p011": {
-            "position": [
-              273.438,
-              -3.398,
-              29.27
-            ],
-            "rotation": [
-              1.02,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p012": {
-            "position": [
-              298.296,
-              -3.868,
-              31.931
-            ],
-            "rotation": [
-              1.082,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p013": {
-            "position": [
-              323.154,
-              -4.294,
-              34.592
-            ],
-            "rotation": [
-              0.838,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p014": {
-            "position": [
-              348.012,
-              -4.617,
-              37.253
-            ],
-            "rotation": [
-              0.516,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          },
-          "p015": {
-            "position": [
-              350.0,
-              -4.631,
-              37.466
-            ],
-            "rotation": [
-              0.525,
-              83.89,
-              0.0
-            ],
-            "width": 8.0
-          }
-        },
-        "yOffset": -0.05,
-        "renderMesh": false,
-        "capFalloffStart": 6.0,
-        "capFalloffEnd": 6.0
-      },
-      "folder": "Flt-mm-streets"
-    },
-    "lt-mm-st-lane": {
-      "kind": "Builtin",
-      "builtinId": "road",
-      "position": [
-        -37968.592,
-        2105.214,
-        -46550.244
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "params": {
-        "points": {
-          "p000": {
-            "position": [
-              -0.0,
-              -0.0,
-              0.0
-            ],
-            "rotation": [
-              1.15,
-              173.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p001": {
-            "position": [
-              2.565,
-              -0.375,
-              -23.963
-            ],
-            "rotation": [
-              0.928,
-              173.89,
-              0.0
-            ],
-            "width": 6.0
-          }
-        },
-        "yOffset": -0.05,
-        "renderMesh": false,
-        "capFalloffStart": 1.0
-      },
-      "folder": "Flt-mm-streets"
-    },
-    "lt-mm-st-stock": {
-      "kind": "Builtin",
-      "builtinId": "road",
-      "position": [
-        -37790.032,
-        2102.886,
-        -46555.367
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "params": {
-        "points": {
-          "p000": {
-            "position": [
-              -0.0,
-              0.0,
-              -0.0
-            ],
-            "rotation": [
-              358.477,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p001": {
-            "position": [
-              -2.023,
-              0.801,
-              18.892
-            ],
-            "rotation": [
-              355.575,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p002": {
-            "position": [
-              -2.661,
-              1.372,
-              24.858
-            ],
-            "rotation": [
-              355.746,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p003": {
-            "position": [
-              -3.3,
-              1.714,
-              30.824
-            ],
-            "rotation": [
-              358.59,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p004": {
-            "position": [
-              -4.045,
-              1.714,
-              37.784
-            ],
-            "rotation": [
-              0.0,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p005": {
-            "position": [
-              -4.79,
-              1.714,
-              44.744
-            ],
-            "rotation": [
-              0.141,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p006": {
-            "position": [
-              -5.322,
-              1.705,
-              49.716
-            ],
-            "rotation": [
-              359.624,
-              353.89,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p007": {
-            "position": [
-              -5.801,
-              1.769,
-              54.19
-            ],
-            "rotation": [
-              358.807,
-              14.483,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p008": {
-            "position": [
-              -4.365,
-              1.834,
-              56.236
-            ],
-            "rotation": [
-              358.666,
-              31.869,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p009": {
-            "position": [
-              5.979,
-              1.985,
-              70.967
-            ],
-            "rotation": [
-              359.886,
-              35.076,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p010": {
-            "position": [
-              6.416,
-              1.984,
-              71.589
-            ],
-            "rotation": [
-              359.957,
-              35.076,
-              0.0
-            ],
-            "width": 6.0
-          }
-        },
-        "yOffset": -0.05,
-        "renderMesh": false,
-        "capFalloffEnd": 3.0
-      },
-      "folder": "Flt-mm-streets"
-    },
-    "lt-mm-000-minnie-maud-depot": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-summit-station",
-      "position": [
-        -37969.271,
-        2106.877,
-        -46543.9
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-depot"
-    },
-    "lt-mm-000-minnie-maud-depot-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.0,
-      "sizeZ": 19.28,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37969.124,
-        2106.827,
-        -46545.272
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-depot"
-    },
-    "lt-mm-001-farm-house-02": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -37977.81,
-        2104.062,
-        -46597.918
-      ],
-      "rotation": [
-        0.0,
-        357.546,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-002-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -37975.918,
-        2103.877,
-        -46611.363
-      ],
-      "rotation": [
-        0.0,
-        260.178,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-002-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37977.746,
-        2103.827,
-        -46611.68
-      ],
-      "rotation": [
-        0.0,
-        260.178,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-003-minnie-maud-store-and-post-offic": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
-      "position": [
-        -37946.296,
-        2103.767,
-        -46591.012
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-town"
-    },
-    "lt-mm-003-minnie-maud-store-and-post-offic-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 13.81,
-      "sizeZ": 22.66,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37946.233,
-        2103.717,
-        -46591.604
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-town"
-    },
-    "lt-mm-004-minnie-maud-school": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
-      "position": [
-        -37925.629,
-        2102.367,
-        -46593.828
-      ],
-      "rotation": [
-        0.0,
-        353.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-town"
-    },
-    "lt-mm-004-minnie-maud-school-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 7.84,
-      "sizeZ": 16.87,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37925.616,
-        2102.317,
-        -46593.953
-      ],
-      "rotation": [
-        0.0,
-        353.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-town"
-    },
-    "lt-mm-005-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -37898.268,
-        2101.582,
-        -46594.354
-      ],
-      "rotation": [
-        0.0,
-        268.68,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-005-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37899.708,
-        2101.532,
-        -46594.383
-      ],
-      "rotation": [
-        0.0,
-        268.68,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-006-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -37893.462,
-        2102.499,
-        -46612.713
-      ],
-      "rotation": [
-        0.0,
-        272.119,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-006-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37895.315,
-        2102.449,
-        -46612.644
-      ],
-      "rotation": [
-        0.0,
-        272.119,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-007-farm-house-02": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -37865.912,
-        2102.27,
-        -46586.665
-      ],
-      "rotation": [
-        0.0,
-        357.963,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-008-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -37859.494,
-        2100.302,
-        -46609.248
-      ],
-      "rotation": [
-        0.0,
-        163.939,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-008-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37860.319,
-        2100.252,
-        -46608.008
-      ],
-      "rotation": [
-        0.0,
-        163.939,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-009-rural-house-01": {
-      "kind": "Prop",
-      "identifier": "rr/rural-house-01",
-      "position": [
-        -37831.449,
-        2100.871,
-        -46583.436
-      ],
-      "rotation": [
-        0.0,
-        80.151,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-010-utility-shed": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -37828.576,
-        2101.847,
-        -46596.263
-      ],
-      "rotation": [
-        0.0,
-        173.5,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-011-farm-house-02": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -37798.186,
-        2102.159,
-        -46579.101
-      ],
-      "rotation": [
-        0.0,
-        356.448,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-012-utility-shed": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -37793.759,
-        2101.77,
-        -46595.294
-      ],
-      "rotation": [
-        0.0,
-        176.755,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-013-1860s-farm-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -37885.545,
-        2103.477,
-        -46555.292
-      ],
-      "rotation": [
-        0.0,
-        174.389,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-014-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -37819.628,
-        2103.714,
-        -46544.407
-      ],
-      "rotation": [
-        0.0,
-        85.1,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-014-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37818.193,
-        2103.664,
-        -46544.289
-      ],
-      "rotation": [
-        0.0,
-        85.1,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-houses"
-    },
-    "lt-mm-015-section-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
-      "position": [
-        -37927.945,
-        2104.854,
-        -46554.15
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-railroad"
-    },
-    "lt-mm-015-section-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 9.22,
-      "sizeZ": 12.38,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37927.945,
-        2104.804,
-        -46554.15
-      ],
-      "rotation": [
-        0.0,
-        263.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-railroad"
-    },
-    "lt-mm-016-tool-house": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -37943.235,
-        2105.042,
-        -46552.246
-      ],
-      "rotation": [
-        0.0,
-        173.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-railroad"
-    },
-    "lt-mm-017-minnie-maud-stock-pens": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/stockyard-pens",
-      "position": [
-        -37700.581,
-        2104.207,
-        -46482.492
-      ],
-      "rotation": [
-        0.0,
-        83.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-stock pens"
-    },
-    "lt-mm-017-minnie-maud-stock-pens-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 46.88,
-      "sizeZ": 50.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37748.027,
-        2104.157,
-        -46478.017
-      ],
-      "rotation": [
-        0.0,
-        83.89,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-stock pens"
-    },
-    "lt-mm-018-olsen-ranch-house": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -38209.04,
-        2107.745,
-        -46516.749
-      ],
-      "rotation": [
-        0.0,
-        156.605,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-019-olsen-ranch-barn": {
-      "kind": "Prop",
-      "identifier": "rr/barn",
-      "position": [
-        -38232.255,
-        2108.238,
-        -46503.351
-      ],
-      "rotation": [
-        0.0,
-        77.947,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-019-olsen-ranch-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 11.04,
-      "sizeZ": 16.24,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -38231.854,
-        2108.188,
-        -46503.265
-      ],
-      "rotation": [
-        0.0,
-        77.947,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-020-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -38208.504,
-        2107.095,
-        -46481.204
-      ],
-      "rotation": [
-        0.0,
-        348.437,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-020-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -38207.779,
-        2107.045,
-        -46482.505
-      ],
-      "rotation": [
-        0.0,
-        348.437,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-021-utility-shed": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -38193.543,
-        2107.006,
-        -46502.794
-      ],
-      "rotation": [
-        0.0,
-        351.245,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-022-lower-ranch-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -37679.191,
-        2099.903,
-        -46578.043
-      ],
-      "rotation": [
-        0.0,
-        356.55,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-023-lower-ranch-barn": {
-      "kind": "Prop",
-      "identifier": "rr/barn",
-      "position": [
-        -37665.189,
-        2099.501,
-        -46608.004
-      ],
-      "rotation": [
-        0.0,
-        348.314,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-023-lower-ranch-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 11.04,
-      "sizeZ": 16.24,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37665.272,
-        2099.451,
-        -46607.603
-      ],
-      "rotation": [
-        0.0,
-        348.314,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-024-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -37681.885,
-        2099.83,
-        -46606.048
-      ],
-      "rotation": [
-        0.0,
-        77.522,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-024-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37683.174,
-        2099.78,
-        -46606.794
-      ],
-      "rotation": [
-        0.0,
-        77.522,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-025-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -37658.841,
-        2099.579,
-        -46581.538
-      ],
-      "rotation": [
-        0.0,
-        251.509,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-025-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -37660.6,
-        2099.529,
-        -46582.127
-      ],
-      "rotation": [
-        0.0,
-        251.509,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-026-utility-shed": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -37666.91,
-        2099.626,
-        -46585.204
-      ],
-      "rotation": [
-        0.0,
-        164.269,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-ranches"
-    },
-    "lt-mm-tr-000": {
-      "kind": "RectangleMask",
-      "sizeX": 48.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37873.693,
-        2100.374,
-        -46620.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-001": {
-      "kind": "RectangleMask",
-      "sizeX": 102.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37840.693,
-        2101.902,
-        -46614.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-002": {
-      "kind": "RectangleMask",
-      "sizeX": 120.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37795.693,
-        2101.552,
-        -46608.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-003": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37879.693,
-        2101.173,
-        -46605.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-004": {
-      "kind": "RectangleMask",
-      "sizeX": 162.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37774.693,
-        2101.331,
-        -46602.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-005": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37861.693,
-        2102.014,
-        -46596.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-006": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37810.693,
-        2101.873,
-        -46596.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-007": {
-      "kind": "RectangleMask",
-      "sizeX": 126.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37726.693,
-        2100.667,
-        -46596.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-008": {
-      "kind": "RectangleMask",
-      "sizeX": 36.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37639.693,
-        2099.251,
-        -46596.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-009": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37825.693,
-        2102.099,
-        -46590.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-010": {
-      "kind": "RectangleMask",
-      "sizeX": 180.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37699.693,
-        2100.183,
-        -46590.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-011": {
-      "kind": "RectangleMask",
-      "sizeX": 18.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37882.693,
-        2102.326,
-        -46587.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-012": {
-      "kind": "RectangleMask",
-      "sizeX": 120.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37729.693,
-        2100.697,
-        -46584.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-013": {
-      "kind": "RectangleMask",
-      "sizeX": 18.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37846.693,
-        2102.093,
-        -46581.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-014": {
-      "kind": "RectangleMask",
-      "sizeX": 18.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37816.693,
-        2102.243,
-        -46581.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-015": {
-      "kind": "RectangleMask",
-      "sizeX": 12.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37669.693,
-        2099.75,
-        -46578.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-016": {
-      "kind": "RectangleMask",
-      "sizeX": 48.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37633.693,
-        2099.368,
-        -46581.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-017": {
-      "kind": "RectangleMask",
-      "sizeX": 102.0,
-      "sizeZ": 12.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37738.693,
-        2101.096,
-        -46575.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-018": {
-      "kind": "RectangleMask",
-      "sizeX": 66.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37642.693,
-        2099.499,
-        -46572.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-019": {
-      "kind": "RectangleMask",
-      "sizeX": 138.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37678.693,
-        2100.034,
-        -46566.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-020": {
-      "kind": "RectangleMask",
-      "sizeX": 84.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37651.693,
-        2099.651,
-        -46560.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-021": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -37621.693,
-        2099.499,
-        -46554.953
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-022": {
-      "kind": "RectangleMask",
-      "sizeX": 12.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38335.379,
-        2112.312,
-        -46623.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-023": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38335.379,
-        2112.208,
-        -46617.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-024": {
-      "kind": "RectangleMask",
-      "sizeX": 42.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38332.379,
-        2112.125,
-        -46611.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-025": {
-      "kind": "RectangleMask",
-      "sizeX": 48.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38329.379,
-        2112.0,
-        -46605.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-026": {
-      "kind": "RectangleMask",
-      "sizeX": 66.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38326.379,
-        2111.916,
-        -46599.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-027": {
-      "kind": "RectangleMask",
-      "sizeX": 84.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38323.379,
-        2111.85,
-        -46593.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-028": {
-      "kind": "RectangleMask",
-      "sizeX": 96.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38317.379,
-        2111.402,
-        -46587.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-029": {
-      "kind": "RectangleMask",
-      "sizeX": 114.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38314.379,
-        2111.238,
-        -46581.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-030": {
-      "kind": "RectangleMask",
-      "sizeX": 132.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38311.379,
-        2111.011,
-        -46575.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-031": {
-      "kind": "RectangleMask",
-      "sizeX": 150.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38308.379,
-        2110.843,
-        -46569.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-032": {
-      "kind": "RectangleMask",
-      "sizeX": 162.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38302.379,
-        2110.586,
-        -46563.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-033": {
-      "kind": "RectangleMask",
-      "sizeX": 174.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38290.379,
-        2110.31,
-        -46557.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-034": {
-      "kind": "RectangleMask",
-      "sizeX": 180.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38281.379,
-        2110.102,
-        -46551.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-035": {
-      "kind": "RectangleMask",
-      "sizeX": 186.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38266.379,
-        2109.715,
-        -46545.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-036": {
-      "kind": "RectangleMask",
-      "sizeX": 198.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38254.379,
-        2109.308,
-        -46539.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-037": {
-      "kind": "RectangleMask",
-      "sizeX": 210.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38236.379,
-        2108.626,
-        -46533.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-038": {
-      "kind": "RectangleMask",
-      "sizeX": 204.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38227.379,
-        2108.308,
-        -46527.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-039": {
-      "kind": "RectangleMask",
-      "sizeX": 108.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38269.379,
-        2109.442,
-        -46521.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-040": {
-      "kind": "RectangleMask",
-      "sizeX": 72.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38167.379,
-        2106.745,
-        -46521.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-041": {
-      "kind": "RectangleMask",
-      "sizeX": 96.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38263.379,
-        2109.235,
-        -46515.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-042": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38167.379,
-        2106.691,
-        -46515.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-043": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38269.379,
-        2109.238,
-        -46509.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-044": {
-      "kind": "RectangleMask",
-      "sizeX": 12.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38221.379,
-        2108.042,
-        -46509.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-045": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38173.379,
-        2106.705,
-        -46509.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-046": {
-      "kind": "RectangleMask",
-      "sizeX": 48.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38263.379,
-        2109.024,
-        -46503.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-047": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38209.379,
-        2107.622,
-        -46503.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-048": {
-      "kind": "RectangleMask",
-      "sizeX": 42.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38170.379,
-        2106.541,
-        -46503.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-049": {
-      "kind": "RectangleMask",
-      "sizeX": 36.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38257.379,
-        2108.787,
-        -46497.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-050": {
-      "kind": "RectangleMask",
-      "sizeX": 60.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38191.379,
-        2106.877,
-        -46497.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-051": {
-      "kind": "RectangleMask",
-      "sizeX": 96.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38215.379,
-        2107.458,
-        -46491.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-052": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38230.379,
-        2107.895,
-        -46485.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-053": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38188.379,
-        2105.823,
-        -46485.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-054": {
-      "kind": "RectangleMask",
-      "sizeX": 12.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38131.379,
-        2105.999,
-        -46485.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-055": {
-      "kind": "RectangleMask",
-      "sizeX": 18.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38224.379,
-        2107.483,
-        -46479.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-056": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38191.379,
-        2106.6,
-        -46479.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-057": {
-      "kind": "RectangleMask",
-      "sizeX": 18.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38134.379,
-        2105.913,
-        -46479.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-058": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38200.379,
-        2106.942,
-        -46473.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-059": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38137.379,
-        2105.988,
-        -46473.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-060": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38140.379,
-        2106.299,
-        -46467.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-061": {
-      "kind": "RectangleMask",
-      "sizeX": 30.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38146.379,
-        2106.454,
-        -46461.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
-    },
-    "lt-mm-tr-062": {
-      "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 6.0,
-      "order": 0,
-      "radius": 0.5,
-      "falloff": 1.0,
-      "flattenHeightmap": false,
-      "biomeClass": 30,
-      "position": [
-        -38143.379,
-        2106.45,
-        -46455.983
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-mm-meadows"
     },
     "lt-du-st-road": {
       "kind": "Builtin",
@@ -674596,504 +671588,6 @@
       ],
       "folder": "Fdy"
     },
-    "lt-wd-st-road": {
-      "kind": "Builtin",
-      "builtinId": "road",
-      "position": [
-        -7669.131,
-        1989.299,
-        -25624.421
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "params": {
-        "points": {
-          "p000": {
-            "position": [
-              0.0,
-              0.0,
-              -0.0
-            ],
-            "rotation": [
-              358.696,
-              7.375,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p001": {
-            "position": [
-              1.361,
-              0.213,
-              10.512
-            ],
-            "rotation": [
-              359.529,
-              9.938,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p002": {
-            "position": [
-              4.479,
-              0.419,
-              24.57
-            ],
-            "rotation": [
-              358.202,
-              12.508,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p003": {
-            "position": [
-              6.439,
-              0.839,
-              33.405
-            ],
-            "rotation": [
-              356.15,
-              12.523,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p004": {
-            "position": [
-              9.902,
-              2.63,
-              48.975
-            ],
-            "rotation": [
-              352.294,
-              12.538,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p005": {
-            "position": [
-              11.866,
-              3.838,
-              57.809
-            ],
-            "rotation": [
-              352.924,
-              12.252,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p006": {
-            "position": [
-              15.173,
-              5.313,
-              73.413
-            ],
-            "rotation": [
-              356.75,
-              11.967,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p007": {
-            "position": [
-              17.844,
-              5.689,
-              86.013
-            ],
-            "rotation": [
-              359.487,
-              9.348,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p008": {
-            "position": [
-              19.264,
-              5.686,
-              98.049
-            ],
-            "rotation": [
-              0.644,
-              6.727,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p009": {
-            "position": [
-              21.979,
-              5.022,
-              121.07
-            ],
-            "rotation": [
-              3.132,
-              3.505,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p010": {
-            "position": [
-              21.988,
-              4.92,
-              122.89
-            ],
-            "rotation": [
-              3.306,
-              1.55,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p011": {
-            "position": [
-              22.113,
-              3.198,
-              147.889
-            ],
-            "rotation": [
-              3.639,
-              0.287,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p012": {
-            "position": [
-              22.155,
-              2.728,
-              156.269
-            ],
-            "rotation": [
-              2.401,
-              358.344,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p013": {
-            "position": [
-              21.11,
-              2.669,
-              172.856
-            ],
-            "rotation": [
-              357.704,
-              356.395,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p014": {
-            "position": [
-              20.516,
-              3.384,
-              182.288
-            ],
-            "rotation": [
-              353.693,
-              356.369,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p015": {
-            "position": [
-              19.524,
-              5.109,
-              197.806
-            ],
-            "rotation": [
-              354.786,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p016": {
-            "position": [
-              18.922,
-              5.712,
-              207.237
-            ],
-            "rotation": [
-              359.06,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p017": {
-            "position": [
-              17.93,
-              4.3,
-              222.755
-            ],
-            "rotation": [
-              9.065,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p018": {
-            "position": [
-              17.327,
-              2.647,
-              232.186
-            ],
-            "rotation": [
-              10.68,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p019": {
-            "position": [
-              16.335,
-              -0.125,
-              247.704
-            ],
-            "rotation": [
-              8.357,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p020": {
-            "position": [
-              15.733,
-              -1.367,
-              257.135
-            ],
-            "rotation": [
-              7.125,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p021": {
-            "position": [
-              14.741,
-              -2.983,
-              272.653
-            ],
-            "rotation": [
-              4.399,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p022": {
-            "position": [
-              14.138,
-              -3.559,
-              282.084
-            ],
-            "rotation": [
-              2.674,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          },
-          "p023": {
-            "position": [
-              13.181,
-              -3.948,
-              297.053
-            ],
-            "rotation": [
-              0.944,
-              356.343,
-              0.0
-            ],
-            "width": 6.0
-          }
-        },
-        "yOffset": -0.05,
-        "renderMesh": false,
-        "capFalloffStart": 6.0,
-        "capFalloffEnd": 6.0
-      },
-      "folder": "Flt-wd-streets"
-    },
-    "lt-wd-000-wells-draw-shearing-pens": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/stockyard-pens",
-      "position": [
-        -7697.186,
-        1997.507,
-        -25551.741
-      ],
-      "rotation": [
-        0.0,
-        177.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-000-wells-draw-shearing-pens-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 46.88,
-      "sizeZ": 50.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -7690.128,
-        1997.457,
-        -25504.61
-      ],
-      "rotation": [
-        0.0,
-        177.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-001-shearing-shed": {
-      "kind": "Prop",
-      "identifier": "rr/barn",
-      "position": [
-        -7711.451,
-        1995.856,
-        -25446.248
-      ],
-      "rotation": [
-        0.0,
-        267.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-001-shearing-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 11.04,
-      "sizeZ": 16.24,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -7711.86,
-        1995.806,
-        -25446.269
-      ],
-      "rotation": [
-        0.0,
-        267.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-002-wool-house": {
-      "kind": "Prop",
-      "identifier": "rr/freight-house-general",
-      "position": [
-        -7723.647,
-        1991.257,
-        -25390.454
-      ],
-      "rotation": [
-        0.0,
-        177.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-003-herders-house": {
-      "kind": "Prop",
-      "identifier": "rr/rural-house-01",
-      "position": [
-        -7626.576,
-        1990.679,
-        -25440.789
-      ],
-      "rotation": [
-        0.0,
-        357.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
-    "lt-wd-004-shed": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -7628.342,
-        1992.83,
-        -25420.832
-      ],
-      "rotation": [
-        0.0,
-        87.019,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-wd-shearing pens"
-    },
     "lt-gli-000-sacking-house": {
       "kind": "Prop",
       "identifier": "rr/freight-house-general",
@@ -906726,6 +903220,3406 @@
         1.0
       ],
       "folder": "Fuw-service"
+    },
+    "lt-mm-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -38002.391,
+        2104.647,
+        -46582.122
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "rotation": [
+              359.982,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p001": {
+            "position": [
+              24.858,
+              0.02,
+              2.661
+            ],
+            "rotation": [
+              0.144,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p002": {
+            "position": [
+              49.716,
+              -0.312,
+              5.321
+            ],
+            "rotation": [
+              0.754,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p003": {
+            "position": [
+              74.574,
+              -0.527,
+              7.983
+            ],
+            "rotation": [
+              0.833,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p004": {
+            "position": [
+              99.432,
+              -1.349,
+              10.643
+            ],
+            "rotation": [
+              3.613,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p005": {
+            "position": [
+              124.29,
+              -2.995,
+              13.305
+            ],
+            "rotation": [
+              0.653,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p006": {
+            "position": [
+              149.148,
+              -3.088,
+              15.965
+            ],
+            "rotation": [
+              0.862,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p007": {
+            "position": [
+              174.006,
+              -2.229,
+              18.626
+            ],
+            "rotation": [
+              356.202,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p008": {
+            "position": [
+              198.864,
+              -1.958,
+              21.287
+            ],
+            "rotation": [
+              0.535,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p009": {
+            "position": [
+              223.722,
+              -2.275,
+              23.948
+            ],
+            "rotation": [
+              1.173,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p010": {
+            "position": [
+              248.58,
+              -2.855,
+              26.609
+            ],
+            "rotation": [
+              1.297,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p011": {
+            "position": [
+              273.438,
+              -3.398,
+              29.27
+            ],
+            "rotation": [
+              1.02,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p012": {
+            "position": [
+              298.296,
+              -3.868,
+              31.931
+            ],
+            "rotation": [
+              1.082,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p013": {
+            "position": [
+              323.154,
+              -4.294,
+              34.592
+            ],
+            "rotation": [
+              0.838,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p014": {
+            "position": [
+              348.012,
+              -4.617,
+              37.253
+            ],
+            "rotation": [
+              0.516,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          },
+          "p015": {
+            "position": [
+              350.0,
+              -4.631,
+              37.466
+            ],
+            "rotation": [
+              0.525,
+              83.89,
+              0.0
+            ],
+            "width": 8.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-mm-streets"
+    },
+    "lt-mm-st-lane": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -37968.592,
+        2105.214,
+        -46550.244
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "rotation": [
+              1.15,
+              173.89,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              2.565,
+              -0.375,
+              -23.963
+            ],
+            "rotation": [
+              0.928,
+              173.89,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 1.0
+      },
+      "folder": "Flt-mm-streets"
+    },
+    "lt-mm-000-minnie-maud-depot": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-summit-station",
+      "position": [
+        -37969.271,
+        2106.877,
+        -46543.9
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-depot"
+    },
+    "lt-mm-000-minnie-maud-depot-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.0,
+      "sizeZ": 19.28,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37969.124,
+        2106.827,
+        -46545.272
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-depot"
+    },
+    "lt-mm-001-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -37977.81,
+        2104.062,
+        -46597.918
+      ],
+      "rotation": [
+        0.0,
+        357.546,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-002-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -37975.918,
+        2103.877,
+        -46611.363
+      ],
+      "rotation": [
+        0.0,
+        260.178,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-002-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37977.746,
+        2103.827,
+        -46611.68
+      ],
+      "rotation": [
+        0.0,
+        260.178,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-003-minnie-maud-store-and-post-offic": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+      "position": [
+        -37946.296,
+        2103.767,
+        -46591.012
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-town"
+    },
+    "lt-mm-003-minnie-maud-store-and-post-offic-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 13.81,
+      "sizeZ": 22.66,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37946.233,
+        2103.717,
+        -46591.604
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-town"
+    },
+    "lt-mm-004-minnie-maud-school": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+      "position": [
+        -37925.629,
+        2102.367,
+        -46593.828
+      ],
+      "rotation": [
+        0.0,
+        353.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-town"
+    },
+    "lt-mm-004-minnie-maud-school-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 7.84,
+      "sizeZ": 16.87,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37925.616,
+        2102.317,
+        -46593.953
+      ],
+      "rotation": [
+        0.0,
+        353.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-town"
+    },
+    "lt-mm-005-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -37898.268,
+        2101.582,
+        -46594.354
+      ],
+      "rotation": [
+        0.0,
+        268.68,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-005-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37899.708,
+        2101.532,
+        -46594.383
+      ],
+      "rotation": [
+        0.0,
+        268.68,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-006-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -37893.462,
+        2102.499,
+        -46612.713
+      ],
+      "rotation": [
+        0.0,
+        272.119,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-006-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37895.315,
+        2102.449,
+        -46612.644
+      ],
+      "rotation": [
+        0.0,
+        272.119,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-007-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -37865.912,
+        2102.27,
+        -46586.665
+      ],
+      "rotation": [
+        0.0,
+        357.963,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-008-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -37859.494,
+        2100.302,
+        -46609.248
+      ],
+      "rotation": [
+        0.0,
+        163.939,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-008-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37860.319,
+        2100.252,
+        -46608.008
+      ],
+      "rotation": [
+        0.0,
+        163.939,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-009-rural-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -37831.449,
+        2100.871,
+        -46583.436
+      ],
+      "rotation": [
+        0.0,
+        80.151,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-010-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -37828.576,
+        2101.847,
+        -46596.263
+      ],
+      "rotation": [
+        0.0,
+        173.5,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-011-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -37798.186,
+        2102.159,
+        -46579.101
+      ],
+      "rotation": [
+        0.0,
+        356.448,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-012-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -37793.759,
+        2101.77,
+        -46595.294
+      ],
+      "rotation": [
+        0.0,
+        176.755,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-013-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -37885.545,
+        2103.477,
+        -46555.292
+      ],
+      "rotation": [
+        0.0,
+        174.389,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-014-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -37819.628,
+        2103.714,
+        -46544.407
+      ],
+      "rotation": [
+        0.0,
+        85.1,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-014-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37818.193,
+        2103.664,
+        -46544.289
+      ],
+      "rotation": [
+        0.0,
+        85.1,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-houses"
+    },
+    "lt-mm-015-section-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
+      "position": [
+        -37927.945,
+        2104.854,
+        -46554.15
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-railroad"
+    },
+    "lt-mm-015-section-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.22,
+      "sizeZ": 12.38,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37927.945,
+        2104.804,
+        -46554.15
+      ],
+      "rotation": [
+        0.0,
+        263.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-railroad"
+    },
+    "lt-mm-016-tool-house": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -37943.235,
+        2105.042,
+        -46552.246
+      ],
+      "rotation": [
+        0.0,
+        173.89,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-railroad"
+    },
+    "lt-mm-017-minnie-maud-stock-pens": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/stockyard-2",
+      "position": [
+        -37750.869,
+        2102.261,
+        -46536.15
+      ],
+      "rotation": [
+        0.0,
+        353.899,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-stock pens"
+    },
+    "lt-mm-017-minnie-maud-stock-pens-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 41.37,
+      "sizeZ": 28.52,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37750.864,
+        2102.211,
+        -46536.15
+      ],
+      "rotation": [
+        0.0,
+        353.899,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-stock pens"
+    },
+    "lt-mm-018-olsen-ranch-house": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -38209.04,
+        2107.745,
+        -46516.749
+      ],
+      "rotation": [
+        0.0,
+        156.605,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-019-olsen-ranch-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -38232.255,
+        2108.238,
+        -46503.351
+      ],
+      "rotation": [
+        0.0,
+        77.947,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-019-olsen-ranch-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -38231.854,
+        2108.188,
+        -46503.265
+      ],
+      "rotation": [
+        0.0,
+        77.947,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-020-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -38208.504,
+        2107.095,
+        -46481.204
+      ],
+      "rotation": [
+        0.0,
+        348.437,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-020-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -38207.778,
+        2107.045,
+        -46482.505
+      ],
+      "rotation": [
+        0.0,
+        348.437,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-021-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -38193.543,
+        2107.006,
+        -46502.794
+      ],
+      "rotation": [
+        0.0,
+        351.245,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-022-lower-ranch-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -37679.191,
+        2099.903,
+        -46578.043
+      ],
+      "rotation": [
+        0.0,
+        356.55,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-023-lower-ranch-barn": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -37665.189,
+        2099.501,
+        -46608.004
+      ],
+      "rotation": [
+        0.0,
+        348.314,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-023-lower-ranch-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37665.272,
+        2099.451,
+        -46607.603
+      ],
+      "rotation": [
+        0.0,
+        348.314,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-024-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -37681.885,
+        2099.83,
+        -46606.048
+      ],
+      "rotation": [
+        0.0,
+        77.522,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-024-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37683.174,
+        2099.78,
+        -46606.794
+      ],
+      "rotation": [
+        0.0,
+        77.522,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-025-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -37658.841,
+        2099.579,
+        -46581.538
+      ],
+      "rotation": [
+        0.0,
+        251.509,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-025-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -37660.6,
+        2099.529,
+        -46582.127
+      ],
+      "rotation": [
+        0.0,
+        251.509,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-026-utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -37666.91,
+        2099.626,
+        -46585.204
+      ],
+      "rotation": [
+        0.0,
+        164.269,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-ranches"
+    },
+    "lt-mm-tr-000": {
+      "kind": "RectangleMask",
+      "sizeX": 48.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37873.693,
+        2100.374,
+        -46620.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-001": {
+      "kind": "RectangleMask",
+      "sizeX": 102.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37840.693,
+        2101.902,
+        -46614.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-002": {
+      "kind": "RectangleMask",
+      "sizeX": 120.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37795.693,
+        2101.552,
+        -46608.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-003": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37879.693,
+        2101.173,
+        -46605.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-004": {
+      "kind": "RectangleMask",
+      "sizeX": 162.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37774.693,
+        2101.331,
+        -46602.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-005": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37861.693,
+        2102.014,
+        -46596.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-006": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37810.693,
+        2101.873,
+        -46596.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-007": {
+      "kind": "RectangleMask",
+      "sizeX": 126.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37726.693,
+        2100.667,
+        -46596.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-008": {
+      "kind": "RectangleMask",
+      "sizeX": 36.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37639.693,
+        2099.251,
+        -46596.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-009": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37825.693,
+        2102.099,
+        -46590.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-010": {
+      "kind": "RectangleMask",
+      "sizeX": 180.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37699.693,
+        2100.183,
+        -46590.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-011": {
+      "kind": "RectangleMask",
+      "sizeX": 18.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37882.693,
+        2102.326,
+        -46587.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-012": {
+      "kind": "RectangleMask",
+      "sizeX": 120.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37729.693,
+        2100.697,
+        -46584.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-013": {
+      "kind": "RectangleMask",
+      "sizeX": 18.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37846.693,
+        2102.093,
+        -46581.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-014": {
+      "kind": "RectangleMask",
+      "sizeX": 18.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37816.693,
+        2102.243,
+        -46581.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-015": {
+      "kind": "RectangleMask",
+      "sizeX": 12.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37669.693,
+        2099.75,
+        -46578.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-016": {
+      "kind": "RectangleMask",
+      "sizeX": 48.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37633.693,
+        2099.368,
+        -46581.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-017": {
+      "kind": "RectangleMask",
+      "sizeX": 102.0,
+      "sizeZ": 12.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37738.693,
+        2101.096,
+        -46575.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-018": {
+      "kind": "RectangleMask",
+      "sizeX": 66.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37642.693,
+        2099.499,
+        -46572.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-019": {
+      "kind": "RectangleMask",
+      "sizeX": 138.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37678.693,
+        2100.034,
+        -46566.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-020": {
+      "kind": "RectangleMask",
+      "sizeX": 84.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37651.693,
+        2099.651,
+        -46560.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-021": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -37621.693,
+        2099.499,
+        -46554.953
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-022": {
+      "kind": "RectangleMask",
+      "sizeX": 12.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38335.378,
+        2112.312,
+        -46623.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-023": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38335.378,
+        2112.208,
+        -46617.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-024": {
+      "kind": "RectangleMask",
+      "sizeX": 42.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38332.378,
+        2112.125,
+        -46611.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-025": {
+      "kind": "RectangleMask",
+      "sizeX": 48.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38329.378,
+        2112.0,
+        -46605.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-026": {
+      "kind": "RectangleMask",
+      "sizeX": 66.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38326.378,
+        2111.916,
+        -46599.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-027": {
+      "kind": "RectangleMask",
+      "sizeX": 84.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38323.378,
+        2111.85,
+        -46593.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-028": {
+      "kind": "RectangleMask",
+      "sizeX": 96.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38317.378,
+        2111.402,
+        -46587.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-029": {
+      "kind": "RectangleMask",
+      "sizeX": 114.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38314.378,
+        2111.238,
+        -46581.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-030": {
+      "kind": "RectangleMask",
+      "sizeX": 132.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38311.378,
+        2111.011,
+        -46575.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-031": {
+      "kind": "RectangleMask",
+      "sizeX": 144.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38305.378,
+        2110.778,
+        -46569.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-032": {
+      "kind": "RectangleMask",
+      "sizeX": 162.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38302.378,
+        2110.586,
+        -46563.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-033": {
+      "kind": "RectangleMask",
+      "sizeX": 174.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38290.378,
+        2110.31,
+        -46557.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-034": {
+      "kind": "RectangleMask",
+      "sizeX": 180.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38281.378,
+        2110.102,
+        -46551.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-035": {
+      "kind": "RectangleMask",
+      "sizeX": 186.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38266.378,
+        2109.715,
+        -46545.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-036": {
+      "kind": "RectangleMask",
+      "sizeX": 198.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38254.378,
+        2109.308,
+        -46539.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-037": {
+      "kind": "RectangleMask",
+      "sizeX": 210.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38236.378,
+        2108.626,
+        -46533.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-038": {
+      "kind": "RectangleMask",
+      "sizeX": 204.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38227.378,
+        2108.308,
+        -46527.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-039": {
+      "kind": "RectangleMask",
+      "sizeX": 108.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38269.378,
+        2109.442,
+        -46521.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-040": {
+      "kind": "RectangleMask",
+      "sizeX": 72.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38167.378,
+        2106.745,
+        -46521.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-041": {
+      "kind": "RectangleMask",
+      "sizeX": 96.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38263.378,
+        2109.235,
+        -46515.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-042": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38167.378,
+        2106.691,
+        -46515.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-043": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38269.378,
+        2109.238,
+        -46509.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-044": {
+      "kind": "RectangleMask",
+      "sizeX": 12.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38221.378,
+        2108.042,
+        -46509.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-045": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38173.378,
+        2106.705,
+        -46509.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-046": {
+      "kind": "RectangleMask",
+      "sizeX": 48.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38263.378,
+        2109.024,
+        -46503.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-047": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38209.378,
+        2107.622,
+        -46503.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-048": {
+      "kind": "RectangleMask",
+      "sizeX": 42.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38170.378,
+        2106.541,
+        -46503.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-049": {
+      "kind": "RectangleMask",
+      "sizeX": 36.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38257.378,
+        2108.787,
+        -46497.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-050": {
+      "kind": "RectangleMask",
+      "sizeX": 60.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38191.378,
+        2106.877,
+        -46497.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-051": {
+      "kind": "RectangleMask",
+      "sizeX": 96.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38215.378,
+        2107.458,
+        -46491.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-052": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38230.378,
+        2107.895,
+        -46485.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-053": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38188.378,
+        2105.823,
+        -46485.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-054": {
+      "kind": "RectangleMask",
+      "sizeX": 12.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38131.378,
+        2105.999,
+        -46485.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-055": {
+      "kind": "RectangleMask",
+      "sizeX": 18.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38224.378,
+        2107.483,
+        -46479.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-056": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38191.378,
+        2106.599,
+        -46479.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-057": {
+      "kind": "RectangleMask",
+      "sizeX": 18.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38134.378,
+        2105.913,
+        -46479.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-058": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38200.378,
+        2106.942,
+        -46473.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-059": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38137.378,
+        2105.988,
+        -46473.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-060": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38140.378,
+        2106.299,
+        -46467.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-061": {
+      "kind": "RectangleMask",
+      "sizeX": 30.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38146.378,
+        2106.454,
+        -46461.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-mm-tr-062": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 6.0,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 1.0,
+      "flattenHeightmap": false,
+      "biomeClass": 30,
+      "position": [
+        -38143.378,
+        2106.45,
+        -46455.983
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-mm-meadows"
+    },
+    "lt-wd-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -7669.131,
+        1989.299,
+        -25624.421
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              358.696,
+              7.375,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              1.361,
+              0.213,
+              10.512
+            ],
+            "rotation": [
+              359.529,
+              9.938,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p002": {
+            "position": [
+              4.479,
+              0.419,
+              24.57
+            ],
+            "rotation": [
+              358.202,
+              12.508,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p003": {
+            "position": [
+              6.439,
+              0.839,
+              33.405
+            ],
+            "rotation": [
+              356.15,
+              12.523,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p004": {
+            "position": [
+              9.902,
+              2.63,
+              48.975
+            ],
+            "rotation": [
+              352.294,
+              12.538,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p005": {
+            "position": [
+              11.866,
+              3.838,
+              57.809
+            ],
+            "rotation": [
+              352.924,
+              12.252,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p006": {
+            "position": [
+              15.173,
+              5.313,
+              73.413
+            ],
+            "rotation": [
+              356.75,
+              11.967,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p007": {
+            "position": [
+              17.844,
+              5.689,
+              86.013
+            ],
+            "rotation": [
+              359.487,
+              9.348,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p008": {
+            "position": [
+              19.264,
+              5.686,
+              98.049
+            ],
+            "rotation": [
+              0.644,
+              6.727,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p009": {
+            "position": [
+              21.979,
+              5.022,
+              121.07
+            ],
+            "rotation": [
+              3.132,
+              3.505,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p010": {
+            "position": [
+              21.988,
+              4.92,
+              122.89
+            ],
+            "rotation": [
+              3.306,
+              1.55,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p011": {
+            "position": [
+              22.113,
+              3.198,
+              147.889
+            ],
+            "rotation": [
+              3.639,
+              0.287,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p012": {
+            "position": [
+              22.155,
+              2.728,
+              156.269
+            ],
+            "rotation": [
+              2.401,
+              358.344,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p013": {
+            "position": [
+              21.11,
+              2.669,
+              172.856
+            ],
+            "rotation": [
+              357.704,
+              356.395,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p014": {
+            "position": [
+              20.516,
+              3.384,
+              182.288
+            ],
+            "rotation": [
+              353.693,
+              356.369,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p015": {
+            "position": [
+              19.524,
+              5.109,
+              197.806
+            ],
+            "rotation": [
+              354.786,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p016": {
+            "position": [
+              18.922,
+              5.712,
+              207.237
+            ],
+            "rotation": [
+              359.06,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p017": {
+            "position": [
+              17.93,
+              4.3,
+              222.755
+            ],
+            "rotation": [
+              9.065,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p018": {
+            "position": [
+              17.327,
+              2.647,
+              232.186
+            ],
+            "rotation": [
+              10.68,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p019": {
+            "position": [
+              16.335,
+              -0.125,
+              247.704
+            ],
+            "rotation": [
+              8.357,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p020": {
+            "position": [
+              15.733,
+              -1.367,
+              257.135
+            ],
+            "rotation": [
+              7.125,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p021": {
+            "position": [
+              14.741,
+              -2.983,
+              272.653
+            ],
+            "rotation": [
+              4.399,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p022": {
+            "position": [
+              14.138,
+              -3.559,
+              282.084
+            ],
+            "rotation": [
+              2.674,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p023": {
+            "position": [
+              13.181,
+              -3.948,
+              297.053
+            ],
+            "rotation": [
+              0.944,
+              356.343,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-wd-streets"
+    },
+    "lt-wd-000-wells-draw-shearing-pens": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/stockyard-pens",
+      "position": [
+        -7705.603,
+        1997.908,
+        -25504.735
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-000-wells-draw-shearing-pens-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 46.88,
+      "sizeZ": 50.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7696.116,
+        1997.858,
+        -25504.241
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-001-shearing-shed": {
+      "kind": "Prop",
+      "identifier": "rr/barn",
+      "position": [
+        -7711.451,
+        1995.856,
+        -25446.248
+      ],
+      "rotation": [
+        0.0,
+        267.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-001-shearing-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 11.04,
+      "sizeZ": 16.24,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7711.86,
+        1995.806,
+        -25446.269
+      ],
+      "rotation": [
+        0.0,
+        267.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-002-wool-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        -7723.647,
+        1991.257,
+        -25390.454
+      ],
+      "rotation": [
+        0.0,
+        177.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-003-herders-house": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -7626.576,
+        1990.679,
+        -25440.789
+      ],
+      "rotation": [
+        0.0,
+        357.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
+    },
+    "lt-wd-004-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -7628.342,
+        1992.83,
+        -25420.832
+      ],
+      "rotation": [
+        0.0,
+        87.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-wd-shearing pens"
     }
   },
   "narrowGauge": {
@@ -908232,8 +908126,8 @@
             "usesContract": true,
             "trackSpans": {
               "pens": [
-                "S-sd-minnie-maud-5818-003|a|6.083",
-                "S-sd-minnie-maud-38ec-008|b|18.981"
+                "S-sd-mm-pens-d898-002|a|2.298",
+                "S-sd-mm-pens-ccc3-003|b|1.647"
               ]
             },
             "components": {
@@ -910657,41 +910551,6 @@
       "name": "Trees",
       "parent": "Fmy-town"
     },
-    "Flt-mm": {
-      "name": "Minnie Maud"
-    },
-    "Flt-mm-streets": {
-      "name": "Streets",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-depot": {
-      "name": "Depot",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-houses": {
-      "name": "Houses",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-town": {
-      "name": "Town",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-railroad": {
-      "name": "Railroad",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-stock pens": {
-      "name": "Stock pens",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-ranches": {
-      "name": "Ranches",
-      "parent": "Flt-mm"
-    },
-    "Flt-mm-meadows": {
-      "name": "Meadows",
-      "parent": "Flt-mm"
-    },
     "Flt-du": {
       "name": "Dutch"
     },
@@ -910999,17 +910858,6 @@
     "Fdy": {
       "name": "Dyer (Mount Royal Copper)"
     },
-    "Flt-wd": {
-      "name": "Wells Draw"
-    },
-    "Flt-wd-streets": {
-      "name": "Streets",
-      "parent": "Flt-wd"
-    },
-    "Flt-wd-shearing pens": {
-      "name": "Shearing pens",
-      "parent": "Flt-wd"
-    },
     "Flt-gli": {
       "name": "Gilsonite Draw Mine"
     },
@@ -911311,6 +911159,52 @@
     "Flt-ha-meadows": {
       "name": "Meadows",
       "parent": "Flt-ha"
+    },
+    "Flt-mm": {
+      "name": "Minnie Maud"
+    },
+    "Flt-mm-streets": {
+      "name": "Streets",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-depot": {
+      "name": "Depot",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-houses": {
+      "name": "Houses",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-town": {
+      "name": "Town",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-railroad": {
+      "name": "Railroad",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-stock pens": {
+      "name": "Stock pens",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-ranches": {
+      "name": "Ranches",
+      "parent": "Flt-mm"
+    },
+    "Flt-mm-meadows": {
+      "name": "Meadows",
+      "parent": "Flt-mm"
+    },
+    "Flt-wd": {
+      "name": "Wells Draw"
+    },
+    "Flt-wd-streets": {
+      "name": "Streets",
+      "parent": "Flt-wd"
+    },
+    "Flt-wd-shearing pens": {
+      "name": "Shearing pens",
+      "parent": "Flt-wd"
     }
   }
 }

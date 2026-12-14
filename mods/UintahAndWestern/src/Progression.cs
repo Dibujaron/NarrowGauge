@@ -90,7 +90,7 @@ namespace UintahAndWestern
         // carries them (as IndustrySpurs' works), so they stay out of the Company window until then.
         private static readonly Dictionary<string, string[]> SidingIndustries = new Dictionary<string, string[]>
         {
-            { "minnie-maud", new[] { "uw-minnie-maud-pens" } },   // Minnie Maud stock pens (lt-mm-017 beside the siding)
+            // (Minnie Maud stock pens moved 2026-12-13 to their own house track off the main, open from the start)
         };
 
         // House tracks along a branch (siding_to_map, S-sd-<name>-*): built with the branch stage they stand on (their

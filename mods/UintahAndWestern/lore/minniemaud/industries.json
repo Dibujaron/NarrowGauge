@@ -1,8 +1,8 @@
 {
   "site": "mm",
   "area": "uw-tp-minnie-maud",
-  "prefix": "S-sd-minnie-maud-",
-  "_doc": "The Minnie Maud stock pens (lore/progression.md: stock pens at Minnie Maud), on the Minnie Maud milestone siding, which the town's stock pens (lt-mm-017, lore/linetowns/towns.py) stand beside: the pens are only reachable once that siding is built. Written by tools/industry_to_map.py --site mm. Livestock by boxcar until there is a 3 ft stock car: our load dibujaron/uw-livestock (Definitions.json). Rate: the floor.",
+  "prefix": "S-sd-mm-pens-",
+  "_doc": "The Minnie Maud stock pens (lore/progression.md: stock pens at Minnie Maud) on their own single-ended house track off the main, on the town side (tools/siding_to_map.py --name mm-pens --line ml --km 44.67 44.80 --side right --offset 5 --radius 50 --stub a --stub-length 50; 82 m, ~50 m clear), open from the start: not a milestone, and not on the Minnie Maud passing siding (author, 2026-12-13). The pens (lt-mm-017, the smaller RTM stockyard-2, lore/linetowns/towns.py) stand between the track and the road. Written by tools/industry_to_map.py --site mm. Livestock by boxcar until there is a 3 ft stock car: our load dibujaron/uw-livestock (Definitions.json). Rate: the floor.",
   "industries": {
     "uw-minnie-maud-pens": {
       "name": "Minnie Maud Stock Pens",
@@ -13,9 +13,9 @@
       "usesContract": true,
       "spans": {
         "pens": [
-          "rail:rail-sd-minnie-maud-00",
-          75,
-          185
+          "rail:rail-sd-mm-pens-00",
+          34,
+          80
         ]
       },
       "components": {
