@@ -32,14 +32,17 @@ def slab(m, mat, p0, p1, wdir, w, t):
 
 
 def steps(m, gauge):
-    """Step boards either side of the drawhead, hung from the beam, with tread bars."""
+    """Step boards either side of the drawhead, reaching out past the beam (No. 26's rear step),
+    hung from under the beam end; they stop short of the knuckle (HALF + 0.15)."""
     for s in (-1, 1):
         x0, x1 = sorted((s * 0.22, s * 0.58))
-        y0, y1 = P.HALF - 0.24, P.HALF - 0.01
+        y0, y1 = P.HALF - 0.08, P.HALF + 0.13
         zs = P.Z_STEP
         m.box("beam", x0, x1, y0, y1, zs, zs + 0.03)
         for xh in (s * 0.25, s * 0.55):
-            m.box("body", xh - 0.012, xh + 0.012, y1 - 0.05, y1 - 0.02, zs + 0.03, P.Z_BEAM0)
+            m.box("body", xh - 0.012, xh + 0.012, P.HALF - 0.05, P.HALF - 0.02, zs + 0.03, P.Z_BEAM0)
+            # a brace from the hanger out under the board's outer edge
+            m.box("body", xh - 0.01, xh + 0.01, P.HALF - 0.05, y1 - 0.02, zs - 0.012, zs)
         for xx in D.spaced(x0 + 0.03, x1 - 0.03, 0.06):
             m.box("steel", xx - 0.004, xx + 0.004, y0 + 0.01, y1 - 0.01, zs + 0.03, zs + 0.035)
 

@@ -223,8 +223,8 @@ def porter(gauge, ident, name, tags, visible):
         comp("Seat", "Engineer Seat", tf(u(hw - 0.30, Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=0),
         comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=1),
         # the crew boards at the back, from the step boards under the rear beam
-        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -HALF - 0.05, 0.32 + DROP)), height=0.62),
-        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -HALF - 0.05, 0.32 + DROP)), height=0.62),
+        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -HALF - 0.08, 0.32 + DROP)), height=0.62),
+        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -HALF - 0.08, 0.32 + DROP)), height=0.62),
         comp("LightFixture", "Cab Light", tf(u(0, (Y_CAB0 + Y_CAB1) / 2, Z_EAVE + 0.10), [0.7071068, 0, 0, 0.7071068]),
              key="light.cab"),
         # coal in the cab (fuel, slot 0), water through the tank filler (slot 1)
