@@ -64,7 +64,8 @@ Y_STACK = 1.62
 Y_DOME = 0.30
 Y_FILLER = 0.66
 Y_BELL = 1.00
-Y_CAB0, Y_CAB1 = -0.29, -1.98        # cab front and back walls
+Y_CAB0, Y_CAB1 = -0.29, -1.98        # cab front and back walls (0-4-0; set_arrangement moves them)
+Y_CAB0_040, Y_CAB1_040 = Y_CAB0, Y_CAB1
 Z_FLOOR = 1.02
 Z_EAVE = 2.52
 Z_CROWN = 2.70
@@ -77,24 +78,35 @@ Y_BEAM_R = -HALF + 0.16
 # wheels, 11 ft 8 in total wheelbase and is 18 ft 3 in over all.
 ARR = "040"
 TAIL = HALF                          # front of the engine to the rear beam face is HALF + TAIL
-EXT_042 = 1.25                       # how much longer the 0-4-2 is, all of it at the back
-Y_AXT = -2.76                        # trailing axle (total wheelbase 11 ft 4 in)
+# Laid out after No. 37 (p. 50): the cab moved back off the drivers (Porter's back-truck cabs
+# start just behind the rear driver; ours is longer, so it still overlaps it), a short gangway,
+# and the truck axle at the bunker's front face, the wheel half under the gangway.
+EXT_042 = 1.45                       # how much longer the 0-4-2 is, all of it at the back
+CAB_SHIFT_042 = 0.38                 # cab (and backhead, controls) this much further back
+Y_AXT = -2.64                        # trailing axle (total wheelbase 11 ft 0 in)
 R_T = 8 * IN                         # 16 in truck wheels
-Y_BUNK0 = -2.38                      # bunker front; the deck between it and the cab is the gangway
+Y_BUNK0 = -2.66                      # bunker front; the deck between it and the cab is the gangway
 Y_SILL0 = -1.45                      # the frames are shallow sills from here back (0-4-2)
 Z_SILL_042 = 0.68                    # sill bottom (body heights): 0.58 m above the rail, clear of the truck
 
 
 def set_arrangement(arr):
-    global ARR, TAIL, Y_BEAM_R
+    global ARR, TAIL, Y_BEAM_R, Y_CAB0, Y_CAB1
     ARR = arr
     TAIL = HALF + (EXT_042 if arr == "042" else 0.0)
     Y_BEAM_R = -TAIL + 0.16
+    shift = CAB_SHIFT_042 if arr == "042" else 0.0
+    Y_CAB0, Y_CAB1 = Y_CAB0_040 - shift, Y_CAB1_040 - shift
     # run as a script this is __main__, and the part modules read their numbers from the
     # "porter" module they imported: keep that copy in step
     other = sys.modules.get("porter")
     if other is not None and other is not sys.modules[__name__]:
         other.ARR, other.TAIL, other.Y_BEAM_R = ARR, TAIL, Y_BEAM_R
+        other.Y_CAB0, other.Y_CAB1 = Y_CAB0, Y_CAB1
+    for name in ("porter_cab", "porter_details"):     # their numbers derived from the cab's
+        mod = sys.modules.get(name)
+        if mod is not None:
+            mod.refresh()
 
 
 def end_half(sgn):

@@ -19,8 +19,17 @@ from geom import rivet, tube
 
 # side layout (from the cab front wall back): post, window, mullion, window, post
 POST_F, WIN, MULLION = 0.13, 0.66, 0.12
-SIDE_WINS = [(P.Y_CAB0 - POST_F, P.Y_CAB0 - POST_F - WIN),
-             (P.Y_CAB0 - POST_F - WIN - MULLION, P.Y_CAB0 - POST_F - 2 * WIN - MULLION)]
+SIDE_WINS = []
+
+
+def refresh():
+    """Recompute the numbers that follow the cab's position (porter.set_arrangement)."""
+    global SIDE_WINS
+    SIDE_WINS = [(P.Y_CAB0 - POST_F, P.Y_CAB0 - POST_F - WIN),
+                 (P.Y_CAB0 - POST_F - WIN - MULLION, P.Y_CAB0 - POST_F - 2 * WIN - MULLION)]
+
+
+refresh()
 Z_SILL0, Z_SILL1 = P.Z_FLOOR - 0.06, P.Z_FLOOR + 0.08     # sill rail
 Z_BELT0 = P.Z_WIN0 - 0.10                                  # belt rail under the windows
 PANEL = 0.025                                              # the wood panel sits this far behind the frame

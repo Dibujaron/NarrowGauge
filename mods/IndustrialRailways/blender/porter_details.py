@@ -446,8 +446,17 @@ def roof_and_bell(m):
 
 # --- controls (animated by the game's RadialControl components) ---------------------------
 
-THROTTLE_PIVOT = (0.12, P.Y_CAB0 - 0.75 - 0.07, P.ZB + 0.36)
-REVERSER_PIVOT = (0.42, P.Y_CAB0 - 0.75 - 0.30, P.Z_FLOOR + 0.12)
+THROTTLE_PIVOT = REVERSER_PIVOT = None
+
+
+def refresh():
+    """Recompute the control pivots, which follow the cab (porter.set_arrangement)."""
+    global THROTTLE_PIVOT, REVERSER_PIVOT
+    THROTTLE_PIVOT = (0.12, P.Y_CAB0 - 0.75 - 0.07, P.ZB + 0.36)
+    REVERSER_PIVOT = (0.42, P.Y_CAB0 - 0.75 - 0.30, P.Z_FLOOR + 0.12)
+
+
+refresh()
 
 
 def controls(m, gname, mats):

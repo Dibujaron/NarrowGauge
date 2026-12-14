@@ -205,7 +205,9 @@ namespace AssetPack.Editor
             // (the definition's wheelset transform "trailing"); both pivots sit on the axle
             if (parts.TryGetValue("trailing", out var truck) && parts.TryGetValue("trailingwheels", out var tw))
                 tw.SetParent(truck, true);
-            var back = parts.ContainsKey("trailing") ? 1.25f : 0f;     // porter.py EXT_042
+            var trailing = parts.ContainsKey("trailing");
+            var back = trailing ? 1.45f : 0f;                // porter.py EXT_042
+            var cabShift = trailing ? 0.38f : 0f;            // porter.py CAB_SHIFT_042
 
             var col = new GameObject("Exterior Collider");
             col.transform.SetParent(go.transform, false);
@@ -215,7 +217,7 @@ namespace AssetPack.Editor
             tank.center = new Vector3(0f, 1.55f, 0.55f);
             tank.size = new Vector3(1.4f, 1.3f, 2.9f);
             var cab = col.AddComponent<BoxCollider>();
-            cab.center = new Vector3(0f, 1.9f, -1.14f);
+            cab.center = new Vector3(0f, 1.9f, -1.14f - cabShift);
             cab.size = new Vector3(1.9f, 1.8f, 1.75f);
             var frame = col.AddComponent<BoxCollider>();
             frame.center = new Vector3(0f, 0.6f, -back / 2f);
@@ -224,8 +226,8 @@ namespace AssetPack.Editor
             {
                 // the bunker (blender/porter_trailing.py)
                 var bunker = col.AddComponent<BoxCollider>();
-                bunker.center = new Vector3(0f, 1.38f, -2.79f);
-                bunker.size = new Vector3(1.7f, 1.0f, 0.82f);
+                bunker.center = new Vector3(0f, 1.38f, -3.03f);
+                bunker.size = new Vector3(1.7f, 1.0f, 0.74f);
             }
 
             go.AddComponent<Animator>();

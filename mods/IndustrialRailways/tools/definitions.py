@@ -35,9 +35,10 @@ THROTTLE_GRIP = (0.0, -0.42, -0.10)                  # from the pivot (porter_de
 REVERSER_PIVOT = (0.42, Y_CAB0 - 1.05, Z_FLOOR + 0.12)
 REVERSER_GRIP = (0.0, 0.0, 0.78)
 # the 0-4-2 (porter.py set_arrangement("042"), porter_trailing.py)
-EXT_042 = 1.25                   # rear beam this much further back
-Y_AXT, R_T = -2.76, 8 * IN       # trailing axle, 16 in wheels
-Y_BUNK0, Z_BK = -2.38, 1.86      # bunker front, bunker top
+EXT_042 = 1.45                   # rear beam this much further back
+CAB_SHIFT_042 = 0.38             # cab, backhead and controls this much further back
+Y_AXT, R_T = -2.64, 8 * IN       # trailing axle, 16 in wheels
+Y_BUNK0, Z_BK = -2.66, 1.86      # bunker front, bunker top
 
 # Blender materials (porter.make_materials: linear rgb, roughness, metallic), exported as porter-<key>
 MATERIALS = {
@@ -174,16 +175,17 @@ OPTIONS = {
 TURNED = [0.0, 1.0, 0.0, 0.0]                 # 180 degrees about Y: the front-end model at the rear
 
 
-def option_components(gauge, ext=0.0):
-    """ext: how much further back the rear beam is than on the 0-4-0 (the rear-end models are
-    built for the 0-4-0's rear beam)."""
+def option_components(gauge, ext=0.0, cab_shift=0.0):
+    """ext: how much further back the rear beam is than on the 0-4-0, cab_shift the cab (the
+    part models are built for the 0-4-0)."""
     out = []
     for key, (values, pattern, default) in OPTIONS.items():
         short = key.split(".")[1]
         for v in values:
             cname = f"{short}-{v}"
             rot = TURNED if short == "rear" else (0, 0, 0, 1)
-            pos = (0, 0, -ext) if short == "rear" and ext else (0, 0, 0)
+            back = ext if short == "rear" else cab_shift if short == "cab" else 0.0
+            pos = (0, 0, -back) if back else (0, 0, 0)
             out.append(comp("DetailModel", cname, tf(pos, rot), model="./" + pattern.format(v=v, g=gauge),
                             offset=[0, 0, 0], count=1, cullScreenHeight=0.01))
             out[-1]["enabled"] = False
@@ -195,8 +197,9 @@ def option_components(gauge, ext=0.0):
 
 def porter(gauge, ident, name, tags, visible, arr="040"):
     hw = CAB_HW[gauge]
-    yb = Y_BACKHEAD
     trailing = arr == "042"
+    cs = CAB_SHIFT_042 if trailing else 0.0
+    yc0, yc1, yb = Y_CAB0 - cs, Y_CAB1 - cs, Y_BACKHEAD - cs
     ext = EXT_042 if trailing else 0.0
     tail = HALF + ext
     bunk_back = -tail + 0.16 + 0.03            # porter_trailing.bunker_back()
@@ -208,44 +211,44 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
         comp("FireboxEffect", "FireboxEffect", tf(u(0, yb - 0.02, Z_FLOOR + 0.44), FRONT, 0.6)),
         comp("Headlight", "Front Headlight", tf(u(0, Y_SB1 + 0.17, ZB + R_SMOKEBOX - 0.03 + 0.18), scale=0.55),
              forward=True, lighting="ShadowCasting"),
-        comp("Headlight", "Rear Headlight", tf(u(0, Y_CAB1 - 0.11, Z_CROWN + 0.04 + 0.18), FRONT, 0.55),
+        comp("Headlight", "Rear Headlight", tf(u(0, yc1 - 0.11, Z_CROWN + 0.04 + 0.18), FRONT, 0.55),
              forward=False, lighting="ShadowCasting"),
-        comp("Whistle", "Whistle", tf(u(0, Y_CAB0 - 0.18, Z_CROWN + 0.15)), defaultWhistleIdentifier=""),
+        comp("Whistle", "Whistle", tf(u(0, yc0 - 0.18, Z_CROWN + 0.15)), defaultWhistleIdentifier=""),
         comp("Bell", "Bell", tf(u(0, Y_BELL, Z_TANK_TOP + 0.30)), animation=None, defaultBellIdentifier=None),
         comp("Compressor", "Compressor", tf(u(0.55, 1.50, ZB)), style=0, animation=None, animationSpeed=1.0),
         # backhead and cab front: boiler pressure on the backhead, air gauges on the
         # engineer's side of the front wall
         comp("Gauge", "Boiler Pressure", tf(u(-0.17, yb - 0.03, ZB + 0.30), FRONT, 0.5), style="BoilerPressure"),
-        comp("Gauge", "Main Reservoir Equalizing", tf(u(0.52, Y_CAB0 - 0.03, 1.80), FRONT, 0.45),
+        comp("Gauge", "Main Reservoir Equalizing", tf(u(0.52, yc0 - 0.03, 1.80), FRONT, 0.45),
              style="DualReservoirMainEq"),
-        comp("Gauge", "Brake Cylinder", tf(u(0.70, Y_CAB0 - 0.03, 1.80), FRONT, 0.38),
+        comp("Gauge", "Brake Cylinder", tf(u(0.70, yc0 - 0.03, 1.80), FRONT, 0.38),
              style="DualBrakeCylinderLine"),
         comp("PrefabControl", "SightGlass", tf(u(0.20, yb - 0.03, ZB - 0.02), scale=0.55), prefab="SightGlass"),
         # brake valves on the right cab wall ahead of the engineer (the S-23's arrangement)
-        comp("PrefabControl", "BS6T", tf(u(hw - 0.16, Y_CAB0 - 0.40, Z_FLOOR + 0.62),
+        comp("PrefabControl", "BS6T", tf(u(hw - 0.16, yc0 - 0.40, Z_FLOOR + 0.62),
                                          [0.0, 0.8870108, 0.0, -0.46174866], 0.8), prefab="BrakeStand6Train"),
-        comp("PrefabControl", "BS6L", tf(u(hw - 0.12, Y_CAB0 - 0.25, Z_FLOOR + 0.78),
+        comp("PrefabControl", "BS6L", tf(u(hw - 0.12, yc0 - 0.25, Z_FLOOR + 0.78),
                                          [0.0, 0.8191521, 0.0, -0.57357657], 0.8), prefab="BrakeStand6Locomotive"),
-        comp("PrefabControl", "BS6CO", tf(u(hw - 0.14, Y_CAB0 - 0.35, Z_FLOOR + 0.30), FRONT, 0.4),
+        comp("PrefabControl", "BS6CO", tf(u(hw - 0.14, yc0 - 0.35, Z_FLOOR + 0.30), FRONT, 0.4),
              prefab="BrakeStand6CutOut"),
-        comp("PrefabControl", "HCBD", tf(u(hw - 0.06, Y_CAB0 - 0.15, Z_EAVE - 0.22), scale=0.6),
+        comp("PrefabControl", "HCBD", tf(u(hw - 0.06, yc0 - 0.15, Z_EAVE - 0.22), scale=0.6),
              prefab="HeadlightControlBidirectionalDimming"),
         lever("Throttle", "Throttle", "Throttle", "throttle", THROTTLE_GRIP, 30.0),
         lever("Reverser", "Reverser", "Reverser", "reverser", REVERSER_GRIP, 50.0),
-        comp("Seat", "Engineer Seat", tf(u(hw - 0.30, Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=0),
-        comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=1),
+        comp("Seat", "Engineer Seat", tf(u(hw - 0.30, yc1 + 0.40, Z_FLOOR + 0.62)), priority=0),
+        comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), yc1 + 0.40, Z_FLOOR + 0.62)), priority=1),
         # the crew boards at the back, from the step boards under the rear beam
         comp("Ladder", "Rear Ladder Right", tf(u(0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
         comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
-        comp("LightFixture", "Cab Light", tf(u(0, (Y_CAB0 + Y_CAB1) / 2, Z_EAVE + 0.10), [0.7071068, 0, 0, 0.7071068]),
+        comp("LightFixture", "Cab Light", tf(u(0, (yc0 + yc1) / 2, Z_EAVE + 0.10), [0.7071068, 0, 0, 0.7071068]),
              key="light.cab"),
         # coal in the cab (fuel, slot 0), water through the tank filler (slot 1)
         comp("LoadTarget", "Coal", tf(u(0, (Y_BUNK0 + bunk_back) / 2, Z_BK) if trailing else
-                                      u(0, Y_CAB1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
+                                      u(0, yc1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
         comp("LoadTarget", "Water", tf(u(0, Y_FILLER, Z_TANK_TOP + 0.10)), radius=1.0, slotIndex=1),
-        comp("Decal", "Left Number", tf(u(-(hw - 0.005), (Y_CAB0 + Y_CAB1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
+        comp("Decal", "Left Number", tf(u(-(hw - 0.005), (yc0 + yc1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
-        comp("Decal", "Right Number", tf(u(hw - 0.005, (Y_CAB0 + Y_CAB1) / 2, 1.55), RIGHT), size=[0.55, 0.32, 0.05],
+        comp("Decal", "Right Number", tf(u(hw - 0.005, (yc0 + yc1) / 2, 1.55), RIGHT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
         comp("Decal", "Left Lettering", tf(u(-(R_TANK + 0.01), 0.62, ZB + 0.05), LEFT), size=[1.1, 0.26, 0.05],
              content="RailroadName", image=None, styleClass="lettering"),
@@ -257,7 +260,7 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
     if trailing:
         # the crew boards at the gangway between the cab and the bunker, from steps either side
         # (a ladder's position is its middle)
-        yg = (Y_CAB1 + Y_BUNK0) / 2
+        yg = (yc1 + Y_BUNK0) / 2
         zl0, zl1 = 0.32 + DROP, Z_FLOOR
         for side, sx, rot in (("Left", -1, [0.0, 0.7071068, 0.0, 0.7071068]),
                               ("Right", 1, [0.0, 0.7071068, 0.0, -0.7071068])):
@@ -265,7 +268,7 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
                                    height=round(zl1 - zl0 + 0.2, 3)))
         components.append(comp("Decal", "Rear Number", tf(u(0, bunk_back - 0.005, 1.40)), size=[0.55, 0.32, 0.05],
                                content="RoadNumber", image=None, styleClass="lettering roadNumber"))
-    components += option_components(gauge, ext)
+    components += option_components(gauge, ext, cs)
     head = HALF + 0.15                     # knuckle face; the open head reaches ~0.3 m past it
     tail_pos = tail + 0.15
     drivers = {"offset": round((Y_AXF + Y_AXR) / 2, 4), "length": round(WHEELBASE, 4),
