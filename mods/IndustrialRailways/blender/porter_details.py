@@ -194,7 +194,8 @@ def frame_details(m, g, pl):
         for y in spaced(P.Y_BEAM_R + 0.08, P.Y_BEAM_F - 0.08, 0.12):
             if abs(y - P.Y_AXF) > 0.22 and abs(y - P.Y_AXR) > 0.22:
                 rivet(m, "body", (s * pl["frame_out"], y, 0.74), (s, 0, 0), r=0.01)
-                rivet(m, "body", (s * pl["frame_out"], y, 0.52), (s, 0, 0), r=0.01)
+                if P.ARR != "042" or y > P.Y_SILL0 - 0.25:
+                    rivet(m, "body", (s * pl["frame_out"], y, 0.52), (s, 0, 0), r=0.01)
         for ya in (P.Y_AXF, P.Y_AXR):
             # leaf spring over the journal box, hung from brackets on the frame top
             zb = leaf_spring(m, s * xf, ya, 0.93)

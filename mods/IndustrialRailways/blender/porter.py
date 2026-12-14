@@ -81,6 +81,8 @@ EXT_042 = 1.25                       # how much longer the 0-4-2 is, all of it a
 Y_AXT = -2.76                        # trailing axle (total wheelbase 11 ft 4 in)
 R_T = 8 * IN                         # 16 in truck wheels
 Y_BUNK0 = -2.38                      # bunker front; the deck between it and the cab is the gangway
+Y_SILL0 = -1.45                      # the frames are shallow sills from here back (0-4-2)
+Z_SILL_042 = 0.68                    # sill bottom (body heights): 0.58 m above the rail, clear of the truck
 
 
 def set_arrangement(arr):
@@ -349,6 +351,11 @@ def frames(m, gauge):
                    (Y_AXF + 0.16, ZA - 0.13), (Y_AXF - 0.16, ZA - 0.13), (Y_AXF - 0.16, 0.48),
                    (Y_AXR + 0.16, 0.48), (Y_AXR + 0.16, ZA - 0.13), (Y_AXR - 0.16, ZA - 0.13),
                    (Y_AXR - 0.16, 0.48), (Y_BEAM_R, 0.48)]
+        if ARR == "042":
+            # behind the firebox the frames step up to a shallow sill under the deck (Nos. 37
+            # and 48, p. 50 and 52), leaving the truck free to swing beneath
+            outline[-1] = (Y_SILL0, 0.48)
+            outline += [(Y_SILL0 - 0.30, Z_SILL_042), (Y_BEAM_R, Z_SILL_042)]
         m.xprism("body", outline, x0, x1)
         for ya in (Y_AXF, Y_AXR):
             # horn stay under the box, and the horn cheeks either side of the gap
@@ -359,7 +366,8 @@ def frames(m, gauge):
     # cross-stretchers
     xi = p["frame_in"]
     for y in (Y_BEAM_F - 0.3, (Y_AXF + Y_AXR) / 2, Y_BEAM_R + 0.3):
-        m.box("body", -xi, xi, y - 0.06, y + 0.06, 0.55, 0.75)
+        z0 = Z_SILL_042 if ARR == "042" and y < Y_SILL0 else 0.55
+        m.box("body", -xi, xi, y - 0.06, y + 0.06, z0, 0.75 if z0 < 0.75 else 0.78)
 
 
 def splashers(m, gauge):
