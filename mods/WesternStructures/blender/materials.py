@@ -45,8 +45,8 @@ MATERIALS = {
     # smelter yard: dark glassy slag, the cinder bed of the slag line, slag pots, copper pigs
     # tipped slag: dark clinker (Poly Haven gravel_stones, near-black with a little rust), dull; the trodden top: finer,
     # browner cinders (rock_ground). Textured, not flat (author, 2026-12-14: the bank was "quite textureless")
-    "slag": dict(src="gravel_stones", tint=(0.17, 0.15, 0.14), chroma=0.25, tile=2.5, metal=0.0, wear=0.1),
-    "slag_crust": dict(src="rock_ground", tint=(0.24, 0.21, 0.18), chroma=0.3, tile=4.0, metal=0.0, wear=0.15),
+    "slag": dict(src="gravel_stones", tint=(0.25, 0.22, 0.20), chroma=0.4, tile=2.5, metal=0.0, wear=0.1),   # near-black read as a flat mass in game (2026-12-14)
+    "slag_crust": dict(src="rock_ground", tint=(0.31, 0.27, 0.23), chroma=0.4, tile=4.0, metal=0.0, wear=0.15),
     "cinders": dict(colour=(0.06, 0.055, 0.05), rough=0.95, metal=0.0, wear=0.0),
     "pot_iron": dict(colour=(0.07, 0.045, 0.035), rough=0.7, metal=0.5, wear=0.2),
     "copper": dict(colour=(0.45, 0.17, 0.08), rough=0.45, metal=0.85, wear=0.1),

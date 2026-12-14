@@ -1,0 +1,23 @@
+{
+ "note": "written by tools/bank_heights.py: 2 ft track on the slag bank, no game roadbed (src/NoRoadbed.cs)",
+ "segments": [
+  "S-yd-sm-09a9-0083",
+  "S-yd-sm-1dce-0094",
+  "S-yd-sm-377b-0085",
+  "S-yd-sm-40af-0093",
+  "S-yd-sm-47e1-0080",
+  "S-yd-sm-815c-0090",
+  "S-yd-sm-9b6f-0089",
+  "S-yd-sm-a4d3-0081",
+  "S-yd-sm-ab07-0095",
+  "S-yd-sm-bb15-0082",
+  "S-yd-sm-c176-0079",
+  "S-yd-sm-cf88-0091",
+  "S-yd-sm-e0cd-0092",
+  "S-yd-sm-e129-0084"
+ ],
+ "nodes": [
+  "N-yd-sm-1be7-0008",
+  "N-yd-sm-9935-0006"
+ ]
+}

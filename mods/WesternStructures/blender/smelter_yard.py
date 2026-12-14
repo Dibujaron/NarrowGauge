@@ -15,8 +15,8 @@ bank:        the slag bank's skin (2026-12-13): a sheet over the bank that tools
              "heap" part), --lift m over the live, carved ground (U&W tools/bank_heights.py writes --heights), tapering
              to 0.12 m at the toe, tucked just under the ground round its edge. Under the 2 ft track a ribbon
              (--rib-half m each side) follows the line just under the tie tops; the floor by it comes from the npz.
-             Dull clinker all over, trodden cinders on the ribbon under the track (a crust on the flat top,
-             chosen cell by cell, made a staircase once the slag was textured, 2026-12-14). Built in world metres about --origin x,z,y: place
+             Dull clinker all over (a crust on the flat top, chosen cell by cell, made a staircase once the slag
+             was textured, 2026-12-14); trodden cinders on a ribbon under any track that keeps the game's roadbed. Built in world metres about --origin x,z,y: place
              it there at yaw 180 (Blender +X, +Y then fall on world +x, +z; the FBX export mirrors X).
 copperhouse: the copper house: a corrugated-iron shed, 24 x 7.5 m, on a timber loading dock at car-floor height along
              a standard-gauge track (+X side, the track's centre at x = 6.0 + 1.75). Origin at the dock's floor level,
@@ -184,22 +184,25 @@ def build_bank(o):
     ox, oz, oy = (float(v) for v in o.origin.split(","))
     def grow(m):                                          # one-cell dilation (Blender's Python has no scipy)
         g = m.copy(); g[1:] |= m[:-1]; g[:-1] |= m[1:]; g[:, 1:] |= m[:, :-1]; g[:, :-1] |= m[:, 1:]; return g
-    region = grow(R)
+    # the outline: smoothed (bank_heights.py SM), the skin crossing the ground where it is 0.5, so the line where they
+    # meet is smooth; a tuck cell by cell left a 1 m sawtooth of skin on the ground along the toe (2026-12-14)
+    SM = D["SM"] if "SM" in D.files else R.astype(float)
+    region = grow(grow(SM > 0.05) | R)
     rows, cols = np.nonzero(grow(region))
     r0, r1, c0, c1 = rows.min(), rows.max() + 1, cols.min(), cols.max() + 1
-    H, H0, R, region = H[r0:r1, c0:c1], H0[r0:r1, c0:c1], R[r0:r1, c0:c1], region[r0:r1, c0:c1]
+    H, H0, R, region, SM = H[r0:r1, c0:c1], H0[r0:r1, c0:c1], R[r0:r1, c0:c1], region[r0:r1, c0:c1], SM[r0:r1, c0:c1]
     gx, gz = gx[c0:c1], gz[r0:r1]
     rng = np.random.default_rng(3)
-    # over the bank: --lift, tapering to 0.12 m at the toe; round the edge: just under the ground (a deeper tuck showed a
-    # 1 m sawtooth where the edge cells dive through the ground)
-    lift = np.clip(0.12 + 0.25 * (H - H0), 0.12, o.lift)
-    Z = np.where(R, H + lift + rng.uniform(-0.02, 0.02, H.shape), H - 0.12)
+    # over the bank: --lift, tapering to 0.12 m at the toe, then across the smoothed outline to 0.12 m under the ground
+    lift = np.clip(0.12 + 0.25 * (H - H0), 0.12, o.lift) + rng.uniform(-0.02, 0.02, H.shape)
+    t = np.clip((SM - 0.5) / 0.3, -1, 1)
+    Z = H + np.where(t >= 0, t * lift, t * 0.12)
     if "T" in D.files:                                    # by the 2 ft track: the floor, taken outright close to it
         T = D["T"][r0:r1, c0:c1]; ok = np.isfinite(T) & R
         TF = D["TF"][r0:r1, c0:c1] if "TF" in D.files else np.zeros(T.shape, bool)
         Z = np.where(ok & TF, T, np.where(ok, np.fmax(Z, T), Z))
     b = kit.Builder()
-    top_bm, side_bm = b.bm("slag_crust"), b.bm("slag")
+    side_bm = b.bm("slag")
     vid = {}
     def v(i, j):
         if (i, j) not in vid: vid[i, j] = side_bm.verts.new((float(gx[j] - ox), float(gz[i] - oz), float(Z[i, j] - oy)))
@@ -208,12 +211,14 @@ def build_bank(o):
     for i in range(H.shape[0] - 1):
         for j in range(H.shape[1] - 1):
             q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]       # counter-clockwise seen from above (x east, y north)
-            if not all(region[a_] for a_ in q) or not any(R[a_] for a_ in q): continue
+            if not all(region[a_] for a_ in q) or not any(SM[a_] > 0.5 for a_ in q): continue
             side_bm.faces.new([v(*a_) for a_ in q]); n_cell += 1   # all slag: a crust chosen cell by cell made a staircase
-    # under the 2 ft track: a ribbon that follows the line exactly, just under the tie tops (the grid dives under it)
+    # under 2 ft track that keeps the game's roadbed: a ribbon that follows the line exactly, just under the tie tops (the
+    # grid dives under it); on the bank's own track (no game roadbed, U&W noroadbed.json) the grid carries the track
     n_rib = 0
     if "RB" in D.files and len(D["RB"]):
         RB, RI, hw = D["RB"], D["RI"], o.rib_half
+        top_bm = b.bm("slag_crust")
         for r in np.unique(RI):
             P = RB[RI == r]
             if len(P) < 2: continue

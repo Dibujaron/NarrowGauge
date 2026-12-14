@@ -13,11 +13,14 @@ T: near the bank's 2 ft track (Data/Map.json narrowGauge "2ft" segments), the sk
 skin takes T outright (else the higher of T and the bank skin). The game draws its own roadbed under track
 (Track/RoadbedBuilder: the ground at 0.217 m under the rail head within 1 m, blended back over 20 m; ties' tops ~0.18 m
 under it, so only a few cm between), up to 0.28 m over these tiles (carved 0.5 m under the rail).
-- Under the track (--rib-half of the centre line) the skin is a ribbon that follows the line exactly (RB: x, height,
+- On track with the game's roadbed (not on noroadbed.json): under it (--rib-half of the centre line) the skin is a ribbon that follows the line exactly (RB: x, height,
   z; RI: run id), --rib-cover over the roadbed, under the tie tops; the grid skin dives under it within --dive. A grid skin
   alone (1 m cells) left a sawtooth of roadbed dirt along the line and buried the ties where the bank's own lift won
   (author, 2026-12-14, screenshot).
-- Beside it the grid follows the game's roadbed estimate (flat to --flat-half, smoothstep back to the ground over
+- On the bank's own track (2 ft segments --no-roadbed-share or more on the bank, listed in noroadbed.json beside
+  the DLL, src/NoRoadbed.cs) the game builds no roadbed: the ground stays at the carve, ~0.5 m under the rail, and
+  the grid itself lies --rib-under the rail (just under the tie tops) to --rib-half + 0.3 m, then a cinder shoulder.
+- Beside the ribbon the grid follows the game's roadbed estimate (flat to --flat-half, smoothstep back to the ground over
   20 m) plus --cover, rising to it over 1 m from --dive, so it stands clear of the roadbed at the ribbon's edge; only where the ground lies within 1 m under the
   bed (the bank's top and the incline, not its faces).
 """
@@ -37,6 +40,9 @@ ap.add_argument('--cover', type=float, default=0.12, help='m of skin over the ga
 ap.add_argument('--rib-half', type=float, default=1.6, help='m each side of the 2 ft centre line: the ribbon')
 ap.add_argument('--dive', type=float, default=1.0, help='m each side of the centre line where the grid lies under the ribbon')
 ap.add_argument('--rib-cover', type=float, default=0.02, help='m of ribbon over the game roadbed (tie tops ~0.04)')
+ap.add_argument('--rib-under', type=float, default=0.20, help='m under the rail head: the skin on track with no game roadbed (tie tops ~0.19)')
+ap.add_argument('--shoulder', type=float, default=0.3, help='rise per metre of the cinder shoulder beside track with no game roadbed')
+ap.add_argument('--no-roadbed-share', type=float, default=0.85, help='share of a 2 ft segment on the bank for it to get no game roadbed')
 ap.add_argument('--flat-half', type=float, default=1.5, help='m each side of the centre line where the game bed is flat')
 a = ap.parse_args()
 P = json.load(open(os.path.join(ROOT, a.plan) if not os.path.isabs(a.plan) else a.plan))
@@ -65,31 +71,53 @@ lab, _ = ndimage.label(up); keep = np.unique(lab[up & (d < 3.0)]); raised = np.i
 # the 2 ft track over the bank: sample each segment (straight between its nodes) every 0.25 m with its rail height
 M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))
 N, S = M['graph']['nodes'], M['graph']['segments']
-tp_ = []
+near = ndimage.binary_dilation(raised, iterations=2)
+def cell(P):                                                  # nearest grid cell of world points, and whether in the grid
+    i = np.clip(np.round((P[:, 2] - gz[0]) / c).astype(int), 0, len(gz) - 1); j = np.clip(np.round((P[:, 0] - gx[0]) / c).astype(int), 0, len(gx) - 1)
+    return i, j, (gx[0] <= P[:, 0]) & (P[:, 0] <= gx[-1]) & (gz[0] <= P[:, 2]) & (P[:, 2] <= gz[-1])
+tp_, nr_, segs = [], [], []
 for sid, gauge in M['narrowGauge']['segments'].items():
     if gauge != '2ft' or sid not in S: continue
     pa, pb = (np.array(N[S[sid][k]]['position'], float) for k in ('a', 'b'))
     k = max(2, int(np.hypot(*(pb - pa)[[0, 2]]) / 0.25) + 1)
-    tp_.append(pa + (pb - pa) * np.linspace(0, 1, k)[:, None])
+    P = pa + (pb - pa) * np.linspace(0, 1, k)[:, None]; i, j, ins = cell(P)
+    share = (near[i, j] & ins).mean()
+    if share >= a.no_roadbed_share: segs.append(sid)       # on the bank: no game roadbed (src/NoRoadbed.cs)
+    tp_.append(P); nr_.append(np.full(len(P), share >= a.no_roadbed_share))
+# switches on the bank: nodes with three or more segments, all of them listed
+deg = {}
+for sid, sg in S.items():
+    for e in ('a', 'b'): deg.setdefault(sg[e], []).append(sid)
+nodes = sorted(n for n, ss in deg.items() if len(ss) >= 3 and all(x in segs for x in ss))
+json.dump({'note': 'written by tools/bank_heights.py: 2 ft track on the slag bank, no game roadbed (src/NoRoadbed.cs)',
+           'segments': sorted(segs), 'nodes': nodes}, open(os.path.join(ROOT, 'noroadbed.json'), 'w'), indent=1)
 T = np.full(H.shape, np.nan); TF = np.zeros(H.shape, bool); RB = np.zeros((0, 3)); RI = np.zeros(0, int)
 if tp_:
-    TP = np.vstack(tp_); dt, it = cKDTree(TP[:, [0, 2]]).query(np.c_[X.ravel(), Z.ravel()])
-    dt, it = dt.reshape(H.shape), it.reshape(H.shape)
+    TP, NR = np.vstack(tp_), np.concatenate(nr_); dt, it = cKDTree(TP[:, [0, 2]]).query(np.c_[X.ravel(), Z.ravel()])
+    dt, it = dt.reshape(H.shape), it.reshape(H.shape); nr = NR[it]
     bed = TP[it, 1] - 0.217                                   # the game's roadbed level at the nearest track point
+    # with the game's roadbed: its ground estimated, the grid under the ribbon within --dive, then --cover over it
     sx_ = np.clip((dt - a.flat_half) / 20.0, 0, 1); w = 1 - sx_ * sx_ * (3 - 2 * sx_)
-    G = H + (bed - H) * w                                     # the game's ground, estimated
-    ramp = np.clip(dt - a.dive, 0, 1)                         # cover rises over 1 m from --dive (inside the ribbon's edge)
+    G = H + (bed - H) * w
+    ramp = np.clip(dt - a.dive, 0, 1)
     F = np.where(dt <= a.dive, bed - 0.03, G + a.rib_cover + (a.cover - a.rib_cover) * ramp)
-    near = ndimage.binary_dilation(raised, iterations=2)
-    on = (w > 0) & (bed - H > -0.3) & (bed - H < 1.0) & near
-    T[on] = F[on]; TF = on & (dt <= a.dive + 1.0)
-    # the ribbon: the track samples over the bank, in runs (a break wherever the line leaves it)
-    ri, rj = (np.clip(np.round((TP[:, k] - g0) / c).astype(int), 0, m - 1) for k, g0, m in ((2, gz[0], len(gz)), (0, gx[0], len(gx))))
-    keep = near[ri, rj] & (gx[0] <= TP[:, 0]) & (TP[:, 0] <= gx[-1]) & (gz[0] <= TP[:, 2]) & (TP[:, 2] <= gz[-1])
+    # without it (the bank's own track): the ground is the carved tiles (~0.5 m under the rail), so the grid itself
+    # carries the track, --rib-under the rail out to --rib-half + 0.3 (no ribbon: it showed its edges and joints
+    # standing over the grid), then a cinder shoulder down at --shoulder (rise per metre) to --cover over the ground
+    RL = TP[it, 1] - a.rib_under; e = a.rib_half + 0.3
+    Fn = np.where(dt <= e, RL, np.fmax(H + a.cover, RL - (dt - e) * a.shoulder))
+    F = np.where(nr, Fn, F)
+    on = np.where(nr, (H < RL) & (RL - H < 1.5) & (dt < e + 3.0), (w > 0) & (bed - H > -0.3) & (bed - H < 1.0)) & near
+    T[on] = F[on]; TF = on & np.where(nr, dt <= e + 3.0, dt <= a.dive + 1.0)
+    # the ribbon (track with the game's roadbed only): the samples over the bank, in runs (a break where the line leaves)
+    ri, rj, ins = cell(TP); keep = near[ri, rj] & ins & ~NR
     seg = np.concatenate([np.full(len(q), k) for k, q in enumerate(tp_)])
     brk = np.r_[True, (seg[1:] != seg[:-1]) | ~keep[:-1]]
     run = np.cumsum(brk) - 1
     RB = np.c_[TP[keep, 0], TP[keep, 1] - 0.217 + a.rib_cover, TP[keep, 2]]; RI = run[keep]
-np.savez_compressed(a.out, H=H, H0=H0, gx=gx, gz=gz, raised=raised, T=T, TF=TF, RB=RB, RI=RI)
-print(f'2 ft track over the bank: {np.isfinite(T).sum()} cells ({TF.sum()} forced), ribbon {len(RB)} samples in {len(np.unique(RI))} runs')
+# the bank's outline smoothed: the skin meets the ground where this crosses 0.5 (a smooth line, not the cells' staircase)
+SM = ndimage.gaussian_filter(raised.astype(float), 1.5)
+np.savez_compressed(a.out, H=H, H0=H0, gx=gx, gz=gz, raised=raised, T=T, TF=TF, RB=RB, RI=RI, SM=SM)
+print(f'2 ft track over the bank: {np.isfinite(T).sum()} cells ({TF.sum()} forced), ribbon {len(RB)} samples in {len(np.unique(RI))} runs; '
+      f'no game roadbed on {len(segs)} segments, {len(nodes)} switches (noroadbed.json)')
 print(f'bank: {raised.sum()} cells ({raised.sum() * c * c / 1e4:.2f} ha), up to {np.max(np.where(raised, H - H0, 0)):.1f} m; wrote {a.out}')
