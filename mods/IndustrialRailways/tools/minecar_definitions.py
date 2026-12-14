@@ -137,8 +137,11 @@ def car(gauge, ident, name, tags, visible):
         "definition": {
             "kind": "Car",
             "modelIdentifier": f"./ir-minecar-{gauge}",
-            "carType": "HT",
-            "archetype": "HopperOpen",
+            # G: a gondola (open box, emptied by tipping), not a hopper. "GMC" is our own subtype,
+            # so industries ordering by "GB", "G*" or "H*" never draw these little cars; they
+            # come from the placer or the equipment window only
+            "carType": "GMC",
+            "archetype": "Gondola",
             "visibleInPlacer": visible,
             "basePrice": 180,
             "baseRoadNumber": "100",
