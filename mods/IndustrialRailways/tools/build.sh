@@ -25,6 +25,8 @@ if [ "${1:-}" != "--no-blender" ]; then
     extra=""; [ "$g" = sg ] && extra="--stacks"     # stacks are the same for every gauge
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" $extra 2>&1 \
       | grep -E "^fbx|Error|Traceback" || true ) &
+    ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" --arr 042 2>&1 \
+      | grep -E "^fbx|Error|Traceback" || true ) &
   done
   wait
 fi

@@ -228,7 +228,7 @@ def preview(path, side=False, size=(1600, 1000), view=(-125, 12, 9, 0.0, 1.4), o
     if side:
         cam.data.type = "ORTHO"
         cam.data.ortho_scale = ortho
-        cam.location = (-30, 0, 1.5)
+        cam.location = (-30, view[3], 1.5)                # view[3]: the y to centre on
         cam.rotation_euler = (math.radians(90), 0, math.radians(-90))
     else:
         cam.data.type = "PERSP"

@@ -2,11 +2,12 @@
 its clips (pack/Models/<model>-clips.json) for tools/IndustrialHeadlessBuild.cs, which
 builds the AnimationClips (the ADK build does not import FBX animation).
 
-  blender -b --factory-startup --python export.py -- --pack ../pack [--gauge 3ft] [--stacks]
+  blender -b --factory-startup --python export.py -- --pack ../pack [--gauge 3ft] [--stacks] [--arr 042]
 
 Besides the engine (ir-porter-<gauge>), each swappable part is its own model for the game's
 DetailModel components: ir-cab-<wood|steel>-<gauge>, ir-end-<option>-<gauge> (built at the
-front; the rear uses the same model turned round) and ir-stack-<style>.
+front; the rear uses the same model turned round) and ir-stack-<style>. --arr 042 exports the
+back-truck engine (ir-porter042-<gauge>) alone: it fits the same part models.
 
 Moving parts leave at their zero pose (crank angle 0, controls shut and centred), each an
 object pair named <part>__<material> with its origin on the part's pivot. The headless
@@ -17,6 +18,8 @@ Clips (sampled here in Blender space: x right, y forward, z up; the build maps t
             the revolution fraction)
   Throttle  shut (0) to wide open (1)
   Reverser  full reverse (0), centre (0.5), full forward (1)
+  Trailing  (0-4-2) one revolution of the truck wheels, over 1 s; the game swings the truck
+            itself (the "trailing" transform) and keeps it out of the other clips
 """
 import argparse
 import json
@@ -39,11 +42,12 @@ DRIVER_SAMPLES = 72
 MAT_PREFIX = "porter-"
 
 
-def model_name(gauge):
-    return f"ir-porter-{gauge}"
+def model_name(gauge, arr="040"):
+    return f"ir-porter-{gauge}" if arr == "040" else f"ir-porter{arr}-{gauge}"
 
 
-def clips(gauge):
+def clips(gauge, arr="040"):
+    P.set_arrangement(arr)
     g = P.GAUGES[gauge]
     base = P.pose(0.0, g)
     base.update(D.control_pose())
@@ -55,7 +59,7 @@ def clips(gauge):
             out[n] = [loc[0] - loc0[0], loc[1] - loc0[1], loc[2] - loc0[2], rx - rx0]
         return out
 
-    running = [n for n in base if n not in ("throttle", "reverser")]
+    running = [n for n in base if n not in ("throttle", "reverser", "trailing", "trailingwheels")]
     drivers = []
     for i in range(DRIVER_SAMPLES + 1):
         # rolling forward (+y) turns the wheels by negative angles about +x
@@ -70,10 +74,14 @@ def clips(gauge):
         names = list(samples[0])
         return {"length": 1.0, "parts": {n: [s[n] for s in samples] for n in names}}
 
-    return {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser)}
+    out = {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser)}
+    if arr == "042":
+        out["Trailing"] = pack([{"trailingwheels": [0.0, 0.0, 0.0, -2 * math.pi * i / DRIVER_SAMPLES]}
+                                for i in range(DRIVER_SAMPLES + 1)])
+    return out
 
 
-MOVING = {"wheels_f", "wheels_r", "throttle", "reverser"} | {
+MOVING = {"wheels_f", "wheels_r", "throttle", "reverser", "trailing", "trailingwheels"} | {
     f"{p}_{s}" for p in ("siderod", "mainrod", "crosshead", "rocker", "valverod") for s in "lr"}
 
 
@@ -105,20 +113,24 @@ def write_fbx(path, objs):
     return tris
 
 
-def export(pack_dir, gauge, stacks):
+def export(pack_dir, gauge, stacks, arr="040"):
     """The engine without its swappable parts, then the parts: cabs and end equipment for
-    this gauge, and (with stacks) the stacks, which are the same for every gauge."""
+    this gauge, and (with stacks) the stacks, which are the same for every gauge. The 0-4-2
+    is the engine alone (it uses the 0-4-0's part models)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = P.make_materials()
     for key, m in mats.items():
         m.name = MAT_PREFIX + key
     models = os.path.join(pack_dir, "Models")
     os.makedirs(models, exist_ok=True)
-    objs, _ = P.build(gauge, None, 0.0, mats, cab=None, front=None, rear=None)
-    name = model_name(gauge)
+    objs, _ = P.build(gauge, None, 0.0, mats, cab=None, front=None, rear=None, arr=arr)
+    name = model_name(gauge, arr)
     write_fbx(os.path.join(models, name + ".fbx"), objs)
     with open(os.path.join(models, name + "-clips.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(clips(gauge), f)
+        json.dump(clips(gauge, arr), f)
+    if arr != "040":
+        return
+    P.set_arrangement("040")
     parts = [("cab", c) for c in PC.CABS] + [("end", e) for e in PE.ENDS]
     if stacks:
         parts += [("stack", s) for s in P.STACKS]
@@ -134,8 +146,9 @@ def main():
     p.add_argument("--pack", required=True)
     p.add_argument("--gauge", default="3ft", choices=sorted(P.GAUGES))
     p.add_argument("--stacks", action="store_true", help="also export the stacks (gauge-independent)")
+    p.add_argument("--arr", default="040", choices=["040", "042"])
     o = p.parse_args(argv)
-    export(os.path.abspath(o.pack), o.gauge, o.stacks)
+    export(os.path.abspath(o.pack), o.gauge, o.stacks, o.arr)
 
 
 if __name__ == "__main__":

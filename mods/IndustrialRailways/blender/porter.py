@@ -70,6 +70,34 @@ Z_EAVE = 2.52
 Z_CROWN = 2.70
 Y_BEAM_F = HALF - 0.20               # inner face of the front bumper beam
 Y_BEAM_R = -HALF + 0.16
+# Wheel arrangement: "040" (the Kismet as catalogued) or "042", the same engine with the frames
+# carried back over a radial trailing truck under a coal bunker (Porter's "back-truck" engines,
+# class 2-B-R, p. 50-51; the catalogue's code TRASHY is an engine with both saddle and rear tanks).
+# set_arrangement() moves the rear beam; the 8x14 back-truck size (HUMAIN) has 16 in truck
+# wheels, 11 ft 8 in total wheelbase and is 18 ft 3 in over all.
+ARR = "040"
+TAIL = HALF                          # front of the engine to the rear beam face is HALF + TAIL
+EXT_042 = 1.25                       # how much longer the 0-4-2 is, all of it at the back
+Y_AXT = -2.76                        # trailing axle (total wheelbase 11 ft 4 in)
+R_T = 8 * IN                         # 16 in truck wheels
+Y_BUNK0 = -2.38                      # bunker front; the deck between it and the cab is the gangway
+
+
+def set_arrangement(arr):
+    global ARR, TAIL, Y_BEAM_R
+    ARR = arr
+    TAIL = HALF + (EXT_042 if arr == "042" else 0.0)
+    Y_BEAM_R = -TAIL + 0.16
+    # run as a script this is __main__, and the part modules read their numbers from the
+    # "porter" module they imported: keep that copy in step
+    other = sys.modules.get("porter")
+    if other is not None and other is not sys.modules[__name__]:
+        other.ARR, other.TAIL, other.Y_BEAM_R = ARR, TAIL, Y_BEAM_R
+
+
+def end_half(sgn):
+    """Distance from the origin to the beam face at the front (sgn 1) or rear (sgn -1)."""
+    return HALF if sgn > 0 else TAIL
 # The sprung body (frames up) is drawn in these coordinates and then lowered by DROP at
 # assembly: first built too high, it rode 10 cm above the No. 26 photograph (cab sill, beams).
 # Wheels, rods, axle boxes and brakes are placed at the true rail-head heights.
@@ -131,6 +159,7 @@ def make_materials():
         "lampcase": mat("lampcase", (0.10, 0.11, 0.13), 0.35, 0.7),       # Russia iron
         "rope": mat("rope", (0.55, 0.48, 0.35), 0.9),
         "rail": mat("rail", (0.3, 0.28, 0.26), 0.5, 0.8),
+        "coal": mat("coal", (0.018, 0.018, 0.02), 0.6),
     }
     g = mats["glass"].node_tree.nodes["Principled BSDF"]
     g.inputs["Transmission Weight"].default_value = 0.9
@@ -301,6 +330,11 @@ def pose(theta, gauge):
         v = VALVE_TRAVEL * math.sin(a + 0.35)
         out["rocker_" + name] = ((0, Y_ROCKER, zr), -math.asin(v / ROCKER_ARM))
         out["valverod_" + name] = ((0, Y_ROCKER + v, zv), 0.0)
+    if ARR == "042":
+        # the truck frame stays square to the body here (the game turns it to the track); its
+        # wheels roll with the drivers, turning faster for their size
+        out["trailing"] = ((0, Y_AXT, R_T), 0.0)
+        out["trailingwheels"] = ((0, Y_AXT, R_T), theta * R / R_T)
     return out
 
 
@@ -363,20 +397,21 @@ def beams(m, gauge):
     p = planes(gauge)
     hw = p["cyl"] + 0.16
     m.box("beam", -hw, hw, Y_BEAM_F, HALF, Z_BEAM0, Z_BEAM1)
-    m.box("beam", -hw, hw, -HALF, Y_BEAM_R, Z_BEAM0, Z_BEAM1)
+    m.box("beam", -hw, hw, -TAIL, Y_BEAM_R, Z_BEAM0, Z_BEAM1)
     # iron end straps, top plate, and the cast drawheads with their open mouths
     for sgn in (1, -1):
-        y0, y1 = sorted((sgn * (HALF - 0.004), sgn * (HALF + 0.008)))
+        e = end_half(sgn)
+        y0, y1 = sorted((sgn * (e - 0.004), sgn * (e + 0.008)))
         for xs in (-hw + 0.03, hw - 0.03):
             m.box("body", xs - 0.03, xs + 0.03, y0, y1, Z_BEAM0, Z_BEAM1)
-        yb0, yb1 = sorted((sgn * (HALF - 0.20), sgn * HALF))
+        yb0, yb1 = sorted((sgn * (e - 0.20), sgn * e))
         m.box("body", -hw, hw, yb0, yb1, Z_BEAM1, Z_BEAM1 + 0.01)
-        ya, yb = sorted((sgn * (HALF - 0.01), sgn * (HALF + 0.035)))
+        ya, yb = sorted((sgn * (e - 0.01), sgn * (e + 0.035)))
         m.box("body", -0.15, 0.15, ya, yb, ZC - 0.11, ZC - 0.07)
         m.box("body", -0.15, 0.15, ya, yb, ZC + 0.07, ZC + 0.11)
         m.box("body", -0.15, -0.11, ya, yb, ZC - 0.07, ZC + 0.07)
         m.box("body", 0.11, 0.15, ya, yb, ZC - 0.07, ZC + 0.07)
-        yi0, yi1 = sorted((sgn * (HALF - 0.012), sgn * (HALF - 0.002)))
+        yi0, yi1 = sorted((sgn * (e - 0.012), sgn * (e - 0.002)))
         m.box("interior", -0.11, 0.11, yi0, yi1, ZC - 0.07, ZC + 0.07)
 
 
@@ -720,9 +755,11 @@ def rails(m, gauge, n=0):
 CRANK_SIGN = 1
 
 
-def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="steps", rear="steps"):
+def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="steps", rear="steps", arr="040"):
     """The engine. The game swaps the stack, the cab and the end equipment as separate models
-    (see part()); pass None for any of them to leave it out, as the export does."""
+    (see part()); pass None for any of them to leave it out, as the export does. arr "042"
+    builds the back-truck version (porter_trailing.py)."""
+    set_arrangement(arr)
     g = GAUGES[gauge_name]
     m = Mesh()
     frames(m, g)
@@ -736,6 +773,8 @@ def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="s
     backhead(m, g)
     steps_and_rails(m, gauge_name)
     porter_details.all_details(m, gauge_name)
+    if ARR == "042":
+        porter_trailing.body_parts(m, gauge_name)
     body = m.finish("body", mats)
     for ob in body:
         ob.location.z -= DROP
@@ -748,6 +787,11 @@ def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="s
         if name == "wheels_f":
             eccentrics(m, g, CRANK_SIGN)
         moving[name] = m.finish(name, mats)
+    if ARR == "042":
+        porter_trailing.trailing_truck(m, g)
+        moving["trailing"] = m.finish("trailing", mats)
+        porter_trailing.trailing_wheelset(m, g)
+        moving["trailingwheels"] = m.finish("trailingwheels", mats)
     for side, name in ((-1, "l"), (1, "r")):
         for part_, fn in (("siderod", side_rod), ("mainrod", main_rod), ("crosshead", crosshead),
                           ("rocker", rocker), ("valverod", valve_rod)):
@@ -774,6 +818,7 @@ def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="s
     if rear:
         for ob in part("end", rear, gauge_name, mats, name="rear"):
             ob.rotation_euler = (0, 0, math.pi)          # the game turns the same model round
+            ob.location.y -= TAIL - HALF                 # and sets it back to this engine's rear beam
             parts.append(ob)
     allobjs = body + parts + [o for v in moving.values() for o in v]
     smooth(allobjs)
@@ -812,18 +857,22 @@ def main():
     p.add_argument("--front-end", dest="front_end", default="steps")
     p.add_argument("--rear-end", dest="rear", default="steps")
     p.add_argument("--theta", type=float, default=30.0)
+    p.add_argument("--arr", default="040", choices=["040", "042"])
     p.add_argument("--cam", default="-128,9,8.5,0.0,1.25", help="azimuth,elevation,dist,target y,target z")
     o = p.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
     objs, extra = build(o.gauge, o.stack, o.theta, mats, with_rails=True, cab=o.cab, front=o.front_end,
-                        rear=o.rear)
+                        rear=o.rear, arr=o.arr)
     if o.render:
         preview(o.render, view=tuple(float(v) for v in o.cam.split(",")))
     if o.side:
         for ob in extra:
             ob.hide_render = True
-        preview(o.side, side=True, size=(2000, 1300), ortho=5.2)
+        if o.arr == "042":
+            preview(o.side, side=True, size=(2400, 1300), ortho=6.3, view=(0, 0, 0, -0.62, 0))
+        else:
+            preview(o.side, side=True, size=(2000, 1300), ortho=5.2)
     if o.front:
         for ob in extra:
             ob.hide_render = False
@@ -835,6 +884,7 @@ def main():
 import porter_details  # noqa: E402
 import porter_cab  # noqa: E402
 import porter_ends  # noqa: E402
+import porter_trailing  # noqa: E402
 
 if __name__ == "__main__":
     main()

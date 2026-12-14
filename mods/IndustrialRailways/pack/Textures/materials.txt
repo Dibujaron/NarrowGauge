@@ -16,4 +16,5 @@ porter-interior|454545|mgs_dielectric|0.20
 porter-lamp|F3F1E1|mgs_dielectric|0.90
 porter-rope|C4B8A0|mgs_dielectric|0.10
 porter-lampcase|595D65|mgs_metal|0.65
+porter-coal|242427|mgs_dielectric|0.40
 porter-glass|SHARED:Window/Railroader Window Glass (Shared)||

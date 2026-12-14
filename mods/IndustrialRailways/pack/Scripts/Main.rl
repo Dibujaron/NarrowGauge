@@ -1,12 +1,14 @@
 from railroader import ui
 import "rr/UIExtensions" as uiExt
 
-// Customize panel for the Porter-type 0-4-0ST: the catalogue's options (stack, cab, end
-// equipment) and the paint. Each option is a car property; the definition's
+// Customize panel for the Porter-type 0-4-0ST and 0-4-2ST: the catalogue's options (stack, cab,
+// end equipment) and the paint. Each option is a car property; the definition's
 // EnableComponentsPropertyEquals scripts show the matching part model.
 
 var porters = ["dibujaron/ir-porter", "dibujaron/ir-porter-3ft", "dibujaron/ir-porter-2ft",
-               "dibujaron/ir-porter-metre", "dibujaron/ir-porter-cape"]
+               "dibujaron/ir-porter-metre", "dibujaron/ir-porter-cape",
+               "dibujaron/ir-porter042", "dibujaron/ir-porter042-3ft", "dibujaron/ir-porter042-2ft",
+               "dibujaron/ir-porter042-metre", "dibujaron/ir-porter042-cape"]
 
 var paint = [
     ["Renderer.body", "Body"],

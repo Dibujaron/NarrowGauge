@@ -264,7 +264,8 @@ def brakes(m, g, pl):
 def beam_details(m, pl, hw_cab):
     hw = pl["cyl"] + 0.16
     for sgn in (1, -1):
-        yf = sgn * (P.HALF + 0.008)
+        half = P.end_half(sgn)
+        yf = sgn * (half + 0.008)
         n = (0, sgn, 0)
         for x in (-hw + 0.22, -hw + 0.36, hw - 0.36, hw - 0.22):
             for z in (P.Z_BEAM0 + 0.08, P.Z_BEAM1 - 0.08):
@@ -277,7 +278,7 @@ def beam_details(m, pl, hw_cab):
             revolve(m, "body", (x, yf - sgn * 0.004, P.ZC - 0.04), n,
                     [(0, 0.06), (0.04, 0.06), (0.04, 0.045), (0.01, 0.045), (0.01, 0.0)], seg=12)
         # coupling pin hole and chain eye on the drawhead top
-        m.cyl("steel", (0, sgn * (P.HALF + 0.012), P.ZC + 0.13), "z", 0.012, 0.06, seg=8)
+        m.cyl("steel", (0, sgn * (half + 0.012), P.ZC + 0.13), "z", 0.012, 0.06, seg=8)
 
 
 # --- plumbing -------------------------------------------------------------------------------

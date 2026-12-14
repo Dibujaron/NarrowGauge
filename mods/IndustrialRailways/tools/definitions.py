@@ -1,4 +1,5 @@
-"""Writes pack/Definitions.json and pack/Textures/materials.txt for the Porter-type 0-4-0ST.
+"""Writes pack/Definitions.json and pack/Textures/materials.txt for the Porter-type 0-4-0ST and
+its back-truck 0-4-2ST.
 
 Positions are Unity car space: X right, Y up from rail head, Z forward (smokebox). The
 model numbers below are blender/porter.py's (Blender x right, y forward, z up), so a
@@ -33,6 +34,10 @@ THROTTLE_PIVOT = (0.12, Y_CAB0 - 0.82, ZB + 0.36)      # porter_details.THROTTLE
 THROTTLE_GRIP = (0.0, -0.42, -0.10)                  # from the pivot (porter_details.controls)
 REVERSER_PIVOT = (0.42, Y_CAB0 - 1.05, Z_FLOOR + 0.12)
 REVERSER_GRIP = (0.0, 0.0, 0.78)
+# the 0-4-2 (porter.py set_arrangement("042"), porter_trailing.py)
+EXT_042 = 1.25                   # rear beam this much further back
+Y_AXT, R_T = -2.76, 8 * IN       # trailing axle, 16 in wheels
+Y_BUNK0, Z_BK = -2.38, 1.86      # bunker front, bunker top
 
 # Blender materials (porter.make_materials: linear rgb, roughness, metallic), exported as porter-<key>
 MATERIALS = {
@@ -44,7 +49,7 @@ MATERIALS = {
     "wheel": ((0.04, 0.04, 0.04), 0.5, 0), "tyre": ((0.40, 0.40, 0.40), 0.35, 1),
     "brass": ((0.50, 0.36, 0.15), 0.5, 1), "interior": ((0.06, 0.06, 0.06), 0.8, 0),
     "lamp": ((0.9, 0.88, 0.75), 0.1, 0), "rope": ((0.55, 0.48, 0.35), 0.9, 0),
-    "lampcase": ((0.10, 0.11, 0.13), 0.35, 1),
+    "lampcase": ((0.10, 0.11, 0.13), 0.35, 1), "coal": ((0.018, 0.018, 0.02), 0.6, 0),
 }
 
 FRONT = [0.0, 1.0, 0.0, 0.0]                 # turned to face -Z (into the cab, or back)
@@ -169,14 +174,17 @@ OPTIONS = {
 TURNED = [0.0, 1.0, 0.0, 0.0]                 # 180 degrees about Y: the front-end model at the rear
 
 
-def option_components(gauge):
+def option_components(gauge, ext=0.0):
+    """ext: how much further back the rear beam is than on the 0-4-0 (the rear-end models are
+    built for the 0-4-0's rear beam)."""
     out = []
     for key, (values, pattern, default) in OPTIONS.items():
         short = key.split(".")[1]
         for v in values:
             cname = f"{short}-{v}"
             rot = TURNED if short == "rear" else (0, 0, 0, 1)
-            out.append(comp("DetailModel", cname, tf((0, 0, 0), rot), model="./" + pattern.format(v=v, g=gauge),
+            pos = (0, 0, -ext) if short == "rear" and ext else (0, 0, 0)
+            out.append(comp("DetailModel", cname, tf(pos, rot), model="./" + pattern.format(v=v, g=gauge),
                             offset=[0, 0, 0], count=1, cullScreenHeight=0.01))
             out[-1]["enabled"] = False
             out.append(comp("Script", f"{cname}-script", scriptAsset="rr/EnableComponentsPropertyEquals",
@@ -185,9 +193,13 @@ def option_components(gauge):
     return out
 
 
-def porter(gauge, ident, name, tags, visible):
+def porter(gauge, ident, name, tags, visible, arr="040"):
     hw = CAB_HW[gauge]
     yb = Y_BACKHEAD
+    trailing = arr == "042"
+    ext = EXT_042 if trailing else 0.0
+    tail = HALF + ext
+    bunk_back = -tail + 0.16 + 0.03            # porter_trailing.bunker_back()
     components = [
         comp("Chuff", "Chuff", tf(u(0, Y_STACK, H_EXTREME + DROP)), engineSetIdentifier="", enableSound=True,
              enableParticles=True),
@@ -223,12 +235,13 @@ def porter(gauge, ident, name, tags, visible):
         comp("Seat", "Engineer Seat", tf(u(hw - 0.30, Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=0),
         comp("Seat", "Fireman Seat", tf(u(-(hw - 0.30), Y_CAB1 + 0.40, Z_FLOOR + 0.62)), priority=1),
         # the crew boards at the back, from the step boards under the rear beam
-        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -HALF - 0.08, 0.32 + DROP)), height=0.62),
-        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -HALF - 0.08, 0.32 + DROP)), height=0.62),
+        comp("Ladder", "Rear Ladder Right", tf(u(0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
+        comp("Ladder", "Rear Ladder Left", tf(u(-0.40, -tail - 0.08, 0.32 + DROP)), height=0.62),
         comp("LightFixture", "Cab Light", tf(u(0, (Y_CAB0 + Y_CAB1) / 2, Z_EAVE + 0.10), [0.7071068, 0, 0, 0.7071068]),
              key="light.cab"),
         # coal in the cab (fuel, slot 0), water through the tank filler (slot 1)
-        comp("LoadTarget", "Coal", tf(u(0, Y_CAB1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
+        comp("LoadTarget", "Coal", tf(u(0, (Y_BUNK0 + bunk_back) / 2, Z_BK) if trailing else
+                                      u(0, Y_CAB1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
         comp("LoadTarget", "Water", tf(u(0, Y_FILLER, Z_TANK_TOP + 0.10)), radius=1.0, slotIndex=1),
         comp("Decal", "Left Number", tf(u(-(hw - 0.005), (Y_CAB0 + Y_CAB1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
@@ -241,22 +254,51 @@ def porter(gauge, ident, name, tags, visible):
     ]
     components += [comp("RendererGroup", f"paint-{mat}", styleClass=cls, material={"materialName": f"porter-{mat}"},
                         colorGamma=1.0) for cls, mat, _ in PAINT]
-    components += option_components(gauge)
+    if trailing:
+        # the crew boards at the gangway between the cab and the bunker, from steps either side
+        # (a ladder's position is its middle)
+        yg = (Y_CAB1 + Y_BUNK0) / 2
+        zl0, zl1 = 0.32 + DROP, Z_FLOOR
+        for side, sx, rot in (("Left", -1, [0.0, 0.7071068, 0.0, 0.7071068]),
+                              ("Right", 1, [0.0, 0.7071068, 0.0, -0.7071068])):
+            components.append(comp("Ladder", f"Gangway Ladder {side}", tf(u(sx * (hw + 0.10), yg, (zl0 + zl1) / 2), rot),
+                                   height=round(zl1 - zl0 + 0.2, 3)))
+        components.append(comp("Decal", "Rear Number", tf(u(0, bunk_back - 0.005, 1.40)), size=[0.55, 0.32, 0.05],
+                               content="RoadNumber", image=None, styleClass="lettering roadNumber"))
+    components += option_components(gauge, ext)
     head = HALF + 0.15                     # knuckle face; the open head reaches ~0.3 m past it
+    tail_pos = tail + 0.15
+    drivers = {"offset": round((Y_AXF + Y_AXR) / 2, 4), "length": round(WHEELBASE, 4),
+               "diameter": round(2 * R, 4), "numberOfAxles": 2,
+               "animation": {"clipName": "Drivers"}, "transform": {"path": None}}
+    wheelsets = [drivers]
+    if trailing:
+        # the game puts this transform's origin on the track at the offset and turns it to the rails
+        wheelsets.append({"offset": Y_AXT, "length": 0.0, "diameter": round(2 * R_T, 4), "numberOfAxles": 1,
+                          "animation": {"clipName": "Trailing"}, "transform": {"path": ["trailing"]}})
+    if trailing:
+        desc = ("H.K. Porter 0-4-2 saddle tank: the 8 x 14 in, 26 in driver 'Kismet' with its frames carried back "
+                "over a radial trailing truck (16 in wheels) under a coal bunker with a rear water tank, after "
+                "Porter's back-truck engines of the 1907 catalogue. About 14 tons.")
+    else:
+        desc = ("H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' "
+                "size of Porter's 1907 catalogue).")
+    # working order: 0-4-0 24,000 lb, all on the drivers; the 0-4-2 about 28,500 lb with some
+    # 6,900 lb on the truck. Empty = working order less the water (8.34 lb/gal) and the coal.
+    coal, water = (900.0, 400.0) if trailing else (300.0, 250.0)
+    empty = round((28500 if trailing else 24000) - coal - 8.34 * water, -2)
     return {
         "identifier": ident,
-        "metadata": {"name": name, "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, "
-                     "26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "metadata": {"name": name, "description": desc,
                      "tags": ["steam", "industrial", *tags], "credits": "dibujaron"},
         "definition": {
             "kind": "SteamLocomotive",
             "publishedTractiveEffort": 4680,
             "positionHead": round(head, 3),
-            "positionTail": round(-head, 3),
+            "positionTail": round(-tail_pos, 3),
             "mainDriverIndex": 0,
-            "wheelsets": [{"offset": round(-(Y_AXF + Y_AXR) / 2, 4), "length": round(WHEELBASE, 4),
-                           "diameter": round(2 * R, 4), "numberOfAxles": 2,
-                           "animation": {"clipName": "Drivers"}, "transform": {"path": None}}],
+            # front to back; a set's offset is its middle (the game: front axle = offset + length / 2)
+            "wheelsets": wheelsets,
             "pistonDiameterInches": 8.0,
             "pistonStrokeInches": 14.0,
             "maximumBoilerPressure": 160.0,
@@ -264,22 +306,22 @@ def porter(gauge, ident, name, tags, visible):
             # the game holds adhesion fixed and warns above the empty weight (stock engines set them
             # equal), so the empty engine; full of water and coal it is the catalogue's 24,000 lb
             "weightOnDrivers": 21600.0,
-            "length": round(2 * head, 3),
+            "length": round(head + tail_pos, 3),
             "styles": {**{selector(cls): {"color": hexc(mat), "customize-color": label} for cls, mat, label in PAINT},
                        "Decal.lettering": {"color": LETTERING, "customize-color": "Lettering"}},
             "defaultProperties": {**{k: d for k, (_, _, d) in OPTIONS.items()},
                                   "style": {"id": scheme_id(SCHEMES[0][0])}},
-            "modelIdentifier": f"./ir-porter-{gauge}",
+            "modelIdentifier": f"./ir-porter-{gauge}" if not trailing else f"./ir-porter{arr}-{gauge}",
             "carType": "LS",
             "archetype": "LocomotiveSteam",
             "visibleInPlacer": visible,
-            "basePrice": 3500,
+            "basePrice": 4200 if trailing else 3500,
             "baseRoadNumber": "1",
-            "weightEmpty": 21600,                  # working order less 250 gal of water and the coal
+            "weightEmpty": empty,
             "truckIdentifier": "",
             "loadSlots": [
-                {"maximumCapacity": 300.0, "loadUnits": "Pounds", "requiredLoadIdentifier": "rr/coal"},
-                {"maximumCapacity": 250.0, "loadUnits": "Gallons", "requiredLoadIdentifier": "rr/water"},
+                {"maximumCapacity": coal, "loadUnits": "Pounds", "requiredLoadIdentifier": "rr/coal"},
+                {"maximumCapacity": water, "loadUnits": "Gallons", "requiredLoadIdentifier": "rr/water"},
             ],
             "truckSeparation": round(WHEELBASE, 4),
             "couplerHeight": Z_COUPLER,
@@ -294,13 +336,14 @@ def main():
     write_materials()
     # standard gauge is the family's main (untagged, shown without the Narrow Gauge mod); the
     # narrow ones are tagged and hidden, and that mod lists them under the main
-    main = "dibujaron/ir-porter"
-    name = "H.K. Porter 0-4-0ST"
-    objects = [porter("sg", main, name, [], True)]
-    for gauge, label, tag in (("3ft", "3 ft", "3ft"), ("2ft", "2 ft", "2ft"), ("metre", "metre", "metre"),
-                              ("cape", "3 ft 6 in", "3ft6in")):
-        objects.append(porter(gauge, f"{main}-{gauge}", f"{name} ({label})", [f"gauge:{tag}", f"family:{main}"],
-                              False))
+    objects = []
+    for arr, main, name in (("040", "dibujaron/ir-porter", "H.K. Porter 0-4-0ST"),
+                            ("042", "dibujaron/ir-porter042", "H.K. Porter 0-4-2ST")):
+        objects.append(porter("sg", main, name, [], True, arr))
+        for gauge, label, tag in (("3ft", "3 ft", "3ft"), ("2ft", "2 ft", "2ft"), ("metre", "metre", "metre"),
+                                  ("cape", "3 ft 6 in", "3ft6in")):
+            objects.append(porter(gauge, f"{main}-{gauge}", f"{name} ({label})", [f"gauge:{tag}", f"family:{main}"],
+                                  False, arr))
     ids = [o["identifier"] for o in objects]
     for key, sname, colours in SCHEMES:
         objects.append({
