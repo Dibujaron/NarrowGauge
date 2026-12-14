@@ -37,10 +37,10 @@ THROTTLE_GRIP = (0.0, -0.42, -0.10)                  # from the pivot (porter_de
 REVERSER_PIVOT = (0.42, Y_CAB0 - 1.05, Z_FLOOR + 0.12)
 REVERSER_GRIP = (0.0, 0.0, 0.78)
 # the 0-4-2 (porter.py set_arrangement("042"), porter_trailing.py)
-EXT_042 = 1.45                   # rear beam this much further back
+EXT_042 = 1.75                   # rear beam this much further back
 CAB_SHIFT_042 = 0.38             # cab, backhead and controls this much further back
-Y_AXT, R_T = -2.64, 8 * IN       # trailing axle, 16 in wheels
-Y_BUNK0, Z_BK = -2.66, 1.86      # bunker front, bunker top
+Y_AXT, R_T = -2.80, 8 * IN       # trailing axle, 16 in wheels
+Y_BUNK0, Z_BK = -2.96, 1.86      # bunker front, bunker top
 BIN_LEN, BIN_H = 0.50, 0.55      # porter_details: the 0-4-0's coal bin, back left of the cab
 
 
@@ -213,6 +213,7 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
     ext = EXT_042 if trailing else 0.0
     tail = HALF + ext
     bunk_back = -tail + 0.16 + 0.03            # porter_trailing.bunker_back()
+    y_letter = 0.62 - cs / 2                   # the tank's middle (on the 0-4-2 it reaches back by cs)
     components = [
         comp("Chuff", "Chuff", tf(u(0, Y_STACK, H_EXTREME + DROP)), engineSetIdentifier="", enableSound=True,
              enableParticles=True),
@@ -267,9 +268,9 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
         comp("Decal", "Right Number", tf(u(hw - 0.005, (yc0 + yc1) / 2, 1.55), RIGHT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
-        comp("Decal", "Left Lettering", tf(u(-(R_TANK + 0.01), 0.62, ZB + 0.05), LEFT), size=[1.1, 0.26, 0.05],
+        comp("Decal", "Left Lettering", tf(u(-(R_TANK + 0.01), y_letter, ZB + 0.05), LEFT), size=[1.1, 0.26, 0.05],
              content="RailroadName", image=None, styleClass="lettering"),
-        comp("Decal", "Right Lettering", tf(u(R_TANK + 0.01, 0.62, ZB + 0.05), RIGHT), size=[1.1, 0.26, 0.05],
+        comp("Decal", "Right Lettering", tf(u(R_TANK + 0.01, y_letter, ZB + 0.05), RIGHT), size=[1.1, 0.26, 0.05],
              content="RailroadName", image=None, styleClass="lettering"),
     ]
     components += [comp("RendererGroup", f"paint-{mat}", styleClass=cls, material={"materialName": f"porter-{mat}"},

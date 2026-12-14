@@ -210,7 +210,7 @@ namespace AssetPack.Editor
             if (parts.TryGetValue("trailing", out var truck) && parts.TryGetValue("trailingwheels", out var tw))
                 tw.SetParent(truck, true);
             var trailing = parts.ContainsKey("trailing");
-            var back = trailing ? 1.45f : 0f;                // porter.py EXT_042
+            var back = trailing ? 1.75f : 0f;                // porter.py EXT_042
             var cabShift = trailing ? 0.38f : 0f;            // porter.py CAB_SHIFT_042
 
             var col = new GameObject("Exterior Collider");
@@ -230,7 +230,7 @@ namespace AssetPack.Editor
             {
                 // the bunker (blender/porter_trailing.py)
                 var bunker = col.AddComponent<BoxCollider>();
-                bunker.center = new Vector3(0f, 1.38f, -3.03f);
+                bunker.center = new Vector3(0f, 1.38f, -3.33f);
                 bunker.size = new Vector3(1.7f, 1.0f, 0.74f);
             }
 

@@ -61,20 +61,24 @@ def gangway(m, gname):
         for y in (P.Y_CAB1 - 0.15, P.Y_BUNK0 - 0.35, P.Y_BEAM_R + 0.10):
             xa, xb = sorted((s * pl["frame_out"], s * (pl["frame_out"] + 0.02)))
             m.box("body", xa, xb, y - 0.05, y + 0.05, 0.74, zd0)
-    # steps down each side of the gangway: two treads on hangers from the deck edge
+    # steps down each side of the gangway: two treads on hangers from the deck edge, standing
+    # out from it like a stair, the lower one further
     y0, y1 = P.Y_BUNK0 + 0.05, P.Y_CAB1 - 0.06
     for s in (-1, 1):
-        for zs, xin in ((P.Z_STEP, 0.30), (P.Z_STEP + 0.30, 0.18)):
-            x0, x1 = sorted((s * (hw - xin), s * (hw + 0.02)))
+        for zs, xout in ((P.Z_STEP, 0.24), (P.Z_STEP + 0.30, 0.12)):
+            x0, x1 = sorted((s * (hw - 0.06), s * (hw + xout)))
             m.box("beam", x0, x1, y0, y1, zs, zs + 0.03)
             for xx in D.spaced(x0 + 0.03, x1 - 0.03, 0.06):
                 m.box("steel", xx - 0.004, xx + 0.004, y0 + 0.01, y1 - 0.01, zs + 0.03, zs + 0.035)
         for yh in (y0 + 0.02, y1 - 0.02):
-            xh = s * (hw - 0.01)
-            m.box("body", xh - 0.012, xh + 0.012, yh - 0.012, yh + 0.012, P.Z_STEP, zd0)
-            m.box("body", *sorted((s * (hw - 0.30), xh)), yh - 0.01, yh + 0.01, P.Z_STEP - 0.012, P.Z_STEP)
+            # a hanger down each end, out to the lower tread's edge and up to the upper one
+            xh, xl = s * (hw - 0.01), s * (hw + 0.23)
+            m.box("body", xh - 0.012, xh + 0.012, yh - 0.012, yh + 0.012, P.Z_STEP + 0.30, zd0)
+            tube(m, "body", [(xh, yh, P.Z_STEP + 0.30), (s * (hw + 0.11), yh, P.Z_STEP + 0.30),
+                             (xl, yh, P.Z_STEP + 0.03), (xl, yh, P.Z_STEP - 0.01)], 0.012, seg=6)
+            m.box("body", *sorted((s * (hw - 0.06), xl)), yh - 0.01, yh + 0.01, P.Z_STEP - 0.012, P.Z_STEP)
         # grab irons: up the cab's back corner and the bunker's front corner, either side of the steps
-        xg = s * (hw + 0.05)
+        xg = s * (hw + 0.06)
         for yg, ya in ((P.Y_CAB1 - 0.06, P.Y_CAB1 - 0.01), (P.Y_BUNK0 + 0.06, P.Y_BUNK0 + 0.01)):
             tube(m, "steel", [(s * (hw - 0.01), ya, P.Z_FLOOR + 0.12), (xg, yg, P.Z_FLOOR + 0.12),
                               (xg, yg, P.Z_FLOOR + 0.80), (s * (hw - 0.01), ya, P.Z_FLOOR + 0.80)], 0.012)
@@ -174,8 +178,33 @@ def body_bolster(m, gname):
             nut(m, "steel", (x, y + dy, zp), (0, 0, -1), r=0.012, h=0.01)
 
 
+PIN_Y = 0.88                      # radius-bar pin, ahead of the truck axle (truck_planes space)
+
+
+def pin_bracket(m, gname):
+    """The radius bar's pin carried in a jaw under a cross-member between the frame sills: a
+    drop casting from the cross-member, cheeks over and under the bar's eye (wide, as the eye
+    swings sideways on curves) and a web ahead of it (body heights)."""
+    pl = P.planes(P.GAUGES[gname])
+    xi = pl["frame_in"]
+    yp = P.Y_AXT + PIN_Y - 0.03                                  # pin centre
+    zs = P.Z_SILL_042
+    za = P.R_T + P.DROP                                          # axle height, body coordinates
+    m.box("body", -xi, xi, yp - 0.07, yp + 0.07, zs, zs + 0.10)  # cross-member
+    for s in (-1, 1):
+        m.box("body", *sorted((s * (xi - 0.10), s * xi)), yp - 0.10, yp + 0.10, zs, zs + 0.025)
+    ztop, zbot = za + 0.145, za + 0.025                          # cheek faces: over and under the eye
+    m.box("body", -0.10, 0.10, yp - 0.05, yp + 0.08, ztop + 0.03, zs)          # drop casting
+    m.box("body", -0.17, 0.17, yp - 0.09, yp + 0.08, ztop, ztop + 0.03)        # upper cheek
+    m.box("body", -0.17, 0.17, yp - 0.09, yp + 0.08, zbot - 0.03, zbot)        # lower cheek
+    m.box("body", -0.17, 0.17, yp + 0.05, yp + 0.08, zbot - 0.03, ztop + 0.03)  # web
+    m.cyl("steel", (0, yp, ztop + 0.04), "z", 0.03, 0.02, seg=10)              # pin head
+    nut(m, "steel", (0, yp, zbot - 0.03), (0, 0, -1), r=0.025, h=0.02)
+
+
 def body_parts(m, gname):
     gangway(m, gname)
+    pin_bracket(m, gname)
     bunker(m, gname)
     body_bolster(m, gname)
 
@@ -228,7 +257,7 @@ def trailing_truck(m, gauge):
     m.box("body", -xb1, xb1, yt - 0.04, yt + 0.04, 0.05, 0.13)
     for s in (-1, 1):
         m.box("body", *sorted((s * xb0, s * xb1)), yt - 0.04, yt + 0.04, 0.05, 0.20)
-    ypin = 0.88
+    ypin = PIN_Y
     for s in (-1, 1):
         tube(m, "body", [(s * (xb0 - 0.02), yt + 0.03, 0.09), (s * 0.05, ypin - 0.06, 0.09)], 0.02, seg=8)
     m.box("body", -0.07, 0.07, ypin - 0.08, ypin + 0.02, 0.06, 0.12)                   # pin eye

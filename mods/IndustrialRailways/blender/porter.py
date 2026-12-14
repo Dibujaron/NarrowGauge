@@ -55,8 +55,10 @@ Y_SB0, Y_SB1 = 1.25, 1.92            # smokebox
 R_TANK = 0.66                        # saddle tank outer radius about the boiler centre
 Z_TANK_BOT = 0.98                    # where its straight sides end
 # The tank ends are flat vertical plates, flanged onto the wrapper with a small rounded edge.
-# Bare boiler shows between the tank and the cab.
+# Bare boiler shows between the tank and the cab. On the 0-4-2 the tank reaches back as far as
+# the cab moves back (more water, and no long bare gap ahead of the cab).
 Y_TANK0, Y_TANK1 = -0.06, 1.32
+Y_TANK0_040 = Y_TANK0
 TANK_BULGE = 0.0                     # straight run of the sides starts this far in from an end
 TANK_EDGE = 0.05                     # radius of the flanged edge at the crown and the bottom
 Z_TANK_TOP = ZB + R_TANK             # 2.08
@@ -81,28 +83,29 @@ TAIL = HALF                          # front of the engine to the rear beam face
 # Laid out after No. 37 (p. 50): the cab moved back off the drivers (Porter's back-truck cabs
 # start just behind the rear driver; ours is longer, so it still overlaps it), a short gangway,
 # and the truck axle at the bunker's front face, the wheel half under the gangway.
-EXT_042 = 1.45                       # how much longer the 0-4-2 is, all of it at the back
+EXT_042 = 1.75                       # how much longer the 0-4-2 is, all of it at the back
 CAB_SHIFT_042 = 0.38                 # cab (and backhead, controls) this much further back
-Y_AXT = -2.64                        # trailing axle (total wheelbase 11 ft 0 in)
+Y_AXT = -2.80                        # trailing axle, under the gangway's back half
 R_T = 8 * IN                         # 16 in truck wheels
-Y_BUNK0 = -2.66                      # bunker front; the deck between it and the cab is the gangway
+Y_BUNK0 = -2.96                      # bunker front; the deck between it and the cab is the gangway (0.60)
 Y_SILL0 = -1.45                      # the frames are shallow sills from here back (0-4-2)
 Z_SILL_042 = 0.68                    # sill bottom (body heights): 0.58 m above the rail, clear of the truck
 
 
 def set_arrangement(arr):
-    global ARR, TAIL, Y_BEAM_R, Y_CAB0, Y_CAB1
+    global ARR, TAIL, Y_BEAM_R, Y_CAB0, Y_CAB1, Y_TANK0
     ARR = arr
     TAIL = HALF + (EXT_042 if arr == "042" else 0.0)
     Y_BEAM_R = -TAIL + 0.16
     shift = CAB_SHIFT_042 if arr == "042" else 0.0
     Y_CAB0, Y_CAB1 = Y_CAB0_040 - shift, Y_CAB1_040 - shift
+    Y_TANK0 = Y_TANK0_040 - shift
     # run as a script this is __main__, and the part modules read their numbers from the
     # "porter" module they imported: keep that copy in step
     other = sys.modules.get("porter")
     if other is not None and other is not sys.modules[__name__]:
         other.ARR, other.TAIL, other.Y_BEAM_R = ARR, TAIL, Y_BEAM_R
-        other.Y_CAB0, other.Y_CAB1 = Y_CAB0, Y_CAB1
+        other.Y_CAB0, other.Y_CAB1, other.Y_TANK0 = Y_CAB0, Y_CAB1, Y_TANK0
     for name in ("porter_cab", "porter_details"):     # their numbers derived from the cab's
         mod = sys.modules.get(name)
         if mod is not None:
@@ -901,7 +904,7 @@ def main():
         for ob in extra:
             ob.hide_render = True
         if o.arr == "042":
-            preview(o.side, side=True, size=(2400, 1300), ortho=6.3, view=(0, 0, 0, -0.62, 0))
+            preview(o.side, side=True, size=(2500, 1300), ortho=6.7, view=(0, 0, 0, -0.80, 0))
         else:
             preview(o.side, side=True, size=(2000, 1300), ortho=5.2)
     if o.front:
