@@ -16,6 +16,8 @@ curve (the Bezier the game draws between its nodes), level across, at the line's
   extension leaves the existing siding at its last node before the end turnout, runs on parallel for about M more
   metres and joins the line through a new turnout. The old turnout stays, as a crossover in the middle of the longer
   siding. The new switch on the siding only exists once the extension's track group is built.
+- Single-ended (--stub a|b): only the switch at that end (a: lower km); the track runs on at the offset to the other
+  --km and stops there. For house tracks, coal tracks and industry tracks: a rear switch costs money and is never used.
 - --side auto picks the side where the pre-carve ground lies nearest the rail (less cut and fill).
 - Track groups: none here. src/Progression.cs makes a group of every segment with a siding's id prefix, for the
   sidings it lists as milestones; the starting sidings are simply not listed.
@@ -50,6 +52,7 @@ ap.add_argument('--radius', type=float, default=120.0, help='turnout curve radiu
 ap.add_argument('--step', type=float, default=25.0, help='node spacing along the siding (m)')
 ap.add_argument('--max-grade', type=float, default=2.6, help='with --near: steepest overall grade allowed, percent')
 ap.add_argument('--min-radius', type=float, default=150.0, help='with --near: sharpest line curve allowed (m)')
+ap.add_argument('--stub', choices=['a', 'b'], help='single-ended: keep only the switch at end a (lower km) or b; the other end stops at the offset (author, 2026-12-13: switches are expensive and a house track or coal track never uses its rear one)')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 if not re.fullmatch(r'[a-z0-9-]+', a.name): sys.exit('--name: lower case, digits and dashes')
@@ -205,7 +208,11 @@ L = s1 - s0
 def body(sa, sb):
     n = max(1, int(math.ceil((sb - sa) / a.step)))
     return [(sa + (sb - sa) * i / n, off, 0.0, None) for i in range(n + 1)]
-if EXT is None:
+if EXT is None and a.stub == 'a':                            # one switch, at the lower km; a stub at the other end
+    pts = [(s0, 0.0, 0.0, A_ID), (s0 + T / 2, off / 2, th_d, None)] + body(s0 + T, s1)
+elif EXT is None and a.stub == 'b':
+    pts = body(s0, s1 - T) + [(s1 - T / 2, off / 2, -th_d, None), (s1, 0.0, 0.0, B_ID)]
+elif EXT is None:
     pts = [(s0, 0.0, 0.0, A_ID), (s0 + T / 2, off / 2, th_d, None)] + body(s0 + T, s1 - T) \
           + [(s1 - T / 2, off / 2, -th_d, None), (s1, 0.0, 0.0, B_ID)]
 elif EXT['d'] == 1:                                          # from J on toward higher km
@@ -262,7 +269,7 @@ km_a, km_b = station(A_ID) / 1000, station(B_ID) / 1000
 print(f'{what} {a.name} beside {tag}: km {km_a:.2f}-{km_b:.2f}, switches {A_ID} .. {B_ID} ({L:.0f} m apart), side {side} '
       f'(ground miss mean/max ' + ', '.join(f'{k} {v[0]:.1f}/{v[1]:.1f} m' for k, v in costs.items()) + ')')
 print(f'  {np.sum(h):.0f} m of track, sharpest R {min(rsm) if rsm else 0:.0f} m, grade {(C[-1, 1] - C[0, 1]) / np.sum(h) * 100:+.1f}%; '
-      + (f'clear siding about {L - 2 * T:.0f} m' if not EXT else f'siding now {abs(station(EXT["B2"]) - station(EXT["far"])):.0f} m switch to switch (stations)'))
+      + (f'single-ended (switch at {a.stub}), clear track about {L - T:.0f} m' if a.stub and not EXT else f'clear siding about {L - 2 * T:.0f} m' if not EXT else f'siding now {abs(station(EXT["B2"]) - station(EXT["far"])):.0f} m switch to switch (stations)'))
 for r_ in report: print('  ' + r_)
 print(f'{len(problems)} problems' + ''.join('\n  ' + p for p in problems))
 if not a.write: sys.exit(0)

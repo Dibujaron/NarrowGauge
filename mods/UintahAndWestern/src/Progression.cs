@@ -549,13 +549,13 @@ namespace UintahAndWestern
                     // 11 m from the yard switch fouled it). The engine's front stands at the marker and the cut trails
                     // behind it, so a marker at the yard end of the span with the far end toward the turntable faces
                     // the engine out toward the yard, ready to leave. Engine 1: 24-45 m from the yard switch; engine 2: 58-79 m.
-                    Placement(go.transform, "S-yd-my-96e8-0365|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-8c74-0366" }, EngineLength),
-                    Placement(go.transform, "S-yd-my-8c74-0366|a|19.3", new[] { An17[0] }, new[] { "S-yd-my-9590-0367" }, EngineLength),
+                    Placement(go.transform, "S-yd-my-34ee-0359|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-7a2b-0360" }, EngineLength),
+                    Placement(go.transform, "S-yd-my-7a2b-0360|a|19.3", new[] { An17[0] }, new[] { "S-yd-my-ba9c-0361" }, EngineLength),
                     // The worst-kept Gn-24 is in the back shop (66 m, stub); the other An-17 in roundhouse stall 1.
-                    Placement(go.transform, "S-yd-my-3e05-0382|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
-                    Placement(go.transform, "S-yd-my-2c5d-0370|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
+                    Placement(go.transform, "S-yd-my-6f3b-0375|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
+                    Placement(go.transform, "S-yd-my-0238-0364|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
-                    Placement(go.transform, "S-yd-my-a02b-0399|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
+                    Placement(go.transform, "S-yd-my-65f0-0392|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
                     // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
                     // a switch): the Gn-16 near the bumper, tender toward it, facing out.
                     Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
@@ -620,9 +620,9 @@ namespace UintahAndWestern
 
         // Where a cut's far end may land (segment ids): the whole track for stubs, one segment to pin a span.
         private const float EngineLength = 21f; // engine and tender, with slack
-        private static readonly string[] BackShop = { "S-yd-my-8f09-0381", "S-yd-my-3e05-0382" };
-        private static readonly string[] Stall1 = { "S-yd-my-2c5d-0370" };
-        private static readonly string[] MowTrack2 = { "S-yd-my-b471-0387", "S-yd-my-d5eb-0397", "S-yd-my-f58c-0398", "S-yd-my-a02b-0399" };
+        private static readonly string[] BackShop = { "S-yd-my-4abc-0374", "S-yd-my-6f3b-0375" };
+        private static readonly string[] Stall1 = { "S-yd-my-0238-0364" };
+        private static readonly string[] MowTrack2 = { "S-yd-my-afbe-0380", "S-yd-my-3303-0390", "S-yd-my-7c40-0391", "S-yd-my-65f0-0392" };
 
         private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)
         {

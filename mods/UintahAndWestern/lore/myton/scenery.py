@@ -86,7 +86,7 @@ put(N_ + 'wp-y-carcross-maintenance-shed', p + away(241.0) * 10.5, (brg(*away(24
 
 # ---- industry spur: flour mill and elevator, stock pens -----------------------------------------------------------
 SP = Line('Industry spur and yard lead (flour mill, stockyard)')
-EV = Line('Elevator track (flour mill and elevator; double-ended)')   # the mill's own track, south of the spur (2026-12-13)
+EV = Line('Elevator track (flour mill and elevator)')   # the mill's own track, south of the spur (2026-12-13)
 s_mill = 84.0                                    # spout (local z -17) at 101 in the grain span, dock (z 7..22) at 62-77
 p, u, r = EV.frame(s_mill)
 yaw_m = (brg(*u) + 180.0) % 360                  # local +z toward decreasing s; local +x (the buildings) to the right of -u

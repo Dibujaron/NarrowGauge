@@ -136,7 +136,9 @@ if want('ha'):
     # the freight house (the stage company's second barn) and the section house, between the road and the bench by the ramp
     row_g(S, 'road', 'L', k(105), [{'id': N_ + 'wp-y-carcross-maintenance-shed', 'label': 'Freight house (the old stage barn)', 'setback': 7.0}, 10.0,
                                    {'id': N_ + 'wp-y-section-house', 'label': 'Section house', 'setback': 7.5}], 0.0)
-    ranch(S, F.P(250, 95), F.toward_track(1, 250), rng, label='Taylor ranch', barns=2)
+    # 33 m nearer the road than first laid: at 95 m the barns behind the house stood across the creek on an 8 m bluff,
+    # no way to them (author, 2026-12-13, screenshot); a bridge there would hang 8 m over the house side
+    ranch(S, F.P(250, 62), F.toward_track(1, 250), rng, label='Taylor ranch', barns=2)
     meadow(S, F, (-230, 330), (62, 150))
 
 
