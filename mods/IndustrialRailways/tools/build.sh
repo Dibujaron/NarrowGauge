@@ -20,8 +20,10 @@ STAGE="$HERE/build/stage"
 OLD="$MODDEV/../.ir-old"
 
 if [ "${1:-}" != "--no-blender" ]; then
+  rm -f "$HERE"/pack/Models/*.fbx "$HERE"/pack/Models/*-clips.json
   for g in sg 3ft 2ft metre cape; do
-    ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" 2>&1 \
+    extra=""; [ "$g" = sg ] && extra="--stacks"     # stacks are the same for every gauge
+    ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" $extra 2>&1 \
       | grep -E "^fbx|Error|Traceback" || true ) &
   done
   wait
@@ -29,9 +31,10 @@ fi
 python "$HERE/tools/make_textures.py" >/dev/null
 python "$HERE/tools/definitions.py"
 
-mkdir -p "$DEST/Models" "$DEST/Textures"
+mkdir -p "$DEST/Models" "$DEST/Textures" "$DEST/Scripts"
 # payload only; keep Unity's .meta files and generated Materials/prefabs/clips in the ADK copy
 cp "$HERE"/pack/*.json "$DEST/"
+rm -f "$DEST"/Scripts/*.rl; cp "$HERE"/pack/Scripts/*.rl "$DEST/Scripts/"
 for f in "$DEST"/Models/*.fbx; do
   [ -e "$f" ] || continue; n=$(basename "$f" .fbx)
   [ -e "$HERE/pack/Models/$n.fbx" ] || rm -f "$f" "$f.meta" "$DEST/Models/$n-clips.json"* "$DEST/$n.prefab" "$DEST/$n.prefab.meta"
@@ -44,7 +47,7 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
 "$UNITY" -batchmode -quit -nographics -projectPath "$(cygpath -w "$ADK")" \
   -executeMethod AssetPack.Editor.IndustrialHeadlessBuild.Run -packDir "$DIR" \
   -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
-grep -E "^(HEADLESS BUILD|prefab |material |porter |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
+grep -E "^(HEADLESS BUILD|material |porter |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
 grep -q "HEADLESS BUILD OK" "$LOG"
 
 # install: clear out files set aside by earlier installs (any still open are left for next time),

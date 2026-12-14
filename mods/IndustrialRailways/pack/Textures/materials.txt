@@ -3,6 +3,8 @@ porter-body|353535|mgs_dielectric|0.55
 porter-smokebox|303030|mgs_dielectric|0.20
 porter-wood|815538|mgs_dielectric|0.45
 porter-trim|613F27|mgs_dielectric|0.50
+porter-cabsteel|353535|mgs_dielectric|0.50
+porter-pilot|815538|mgs_dielectric|0.35
 porter-roof|3F3F3F|mgs_dielectric|0.30
 porter-beam|4B423C|mgs_dielectric|0.30
 porter-chrome|F3F3F3|mgs_metal|0.95

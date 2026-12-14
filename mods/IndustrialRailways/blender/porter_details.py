@@ -278,16 +278,6 @@ def beam_details(m, pl, hw_cab):
                     [(0, 0.06), (0.04, 0.06), (0.04, 0.045), (0.01, 0.045), (0.01, 0.0)], seg=12)
         # coupling pin hole and chain eye on the drawhead top
         m.cyl("steel", (0, sgn * (P.HALF + 0.012), P.ZC + 0.13), "z", 0.012, 0.06, seg=8)
-    # front step boards, either side of the drawhead (catalogue: "front and rear")
-    for s in (-1, 1):
-        x0, x1 = sorted((s * 0.22, s * 0.58))
-        y0, y1 = P.HALF - 0.24, P.HALF - 0.01
-        zs = P.Z_STEP
-        m.box("body", x0, x1, y0, y1, zs, zs + 0.03)
-        for xh in (s * 0.25, s * 0.55):
-            m.box("body", xh - 0.012, xh + 0.012, y1 - 0.05, y1 - 0.02, zs + 0.03, P.Z_BEAM0)
-        for xx in spaced(x0 + 0.03, x1 - 0.03, 0.06):
-            m.box("steel", xx - 0.004, xx + 0.004, y0 + 0.01, y1 - 0.01, zs + 0.03, zs + 0.035)   # tread grip bars
 
 
 # --- plumbing -------------------------------------------------------------------------------
@@ -368,60 +358,12 @@ def air(m, pl, hw):
 
 # --- cab ------------------------------------------------------------------------------------
 
-def sash(m, mat, plane, c, a0, a1, b0, b1, w=0.02, d=0.012, out=1):
-    """A frame round a window: plane 'x' (side) or 'y' (end) at c, from a0..a1 (along the wall)
-    and b0..b1 (height), standing d proud on the 'out' side."""
-    c0, c1 = sorted((c, c + out * d))
-    pieces = [(a0 - w, a1 + w, b0 - w, b0), (a0 - w, a1 + w, b1, b1 + w), (a0 - w, a0, b0, b1), (a1, a1 + w, b0, b1)]
-    for pa0, pa1, pb0, pb1 in pieces:
-        if plane == "x":
-            m.box(mat, c0, c1, pa0, pa1, pb0, pb1)
-        else:
-            m.box(mat, pa0, pa1, c0, c1, pb0, pb1)
-    mid = (b0 + b1) / 2                                   # meeting rail of the two sashes
-    if plane == "x":
-        m.box(mat, c0, c1, a0, a1, mid - 0.007, mid + 0.007)
-    else:
-        m.box(mat, a0, a1, c0, c1, mid - 0.007, mid + 0.007)
-
-
 def cab_details(m, gname, hw):
+    """Inside the cab, whichever cab is fitted (porter_cab.py builds the walls and roof)."""
     t = 0.05
-    for s in (-1, 1):
-        for a, b in ((P.Y_CAB0 - 0.20, P.Y_CAB0 - 0.86), (P.Y_CAB0 - 0.98, P.Y_CAB0 - 1.60)):
-            sash(m, "trim", "x", s * (hw + 0.001), min(a, b), max(a, b), P.Z_WIN0, P.Z_WIN1, out=s)
-    for y, out in ((P.Y_CAB0, 1), (P.Y_CAB1, -1)):
-        for xa, xb in ((-hw + 0.12 if y == P.Y_CAB1 else -hw + 0.10, -0.40 if y == P.Y_CAB1 else -0.30),
-                       (0.40 if y == P.Y_CAB1 else 0.30, hw - 0.12 if y == P.Y_CAB1 else hw - 0.10)):
-            z0 = P.Z_WIN0 if y == P.Y_CAB1 else P.Z_WIN0 + 0.04
-            sash(m, "trim", "y", y + out * 0.001, xa, xb, z0, P.Z_WIN1, out=out)
-    # door frame and a drip moulding over the doorway
-    yb = P.Y_CAB1 - 0.001
-    for xa, xb in ((-0.31, -0.28), (0.28, 0.31)):
-        m.box("trim", xa, xb, yb - 0.02, yb, P.Z_FLOOR, P.Z_WIN1 + 0.03)
-    m.box("trim", -0.34, 0.34, yb - 0.05, yb, P.Z_WIN1 + 0.03, P.Z_WIN1 + 0.07)
-    # gutters along the eaves
-    ov = 0.10
-    for s in (-1, 1):
-        x = s * (hw + ov)
-        xa, xb = sorted((x, x + s * 0.025))
-        m.box("roof", xa, xb, P.Y_CAB1 - 0.165, P.Y_CAB0 + 0.105, P.Z_EAVE + 0.025, P.Z_EAVE + 0.045)
-    # roof hatch over the backhead and a stovepipe-style ventilator
-    span = hw + ov
-
-    def zroof(x):
-        return P.Z_EAVE + (P.Z_CROWN - P.Z_EAVE) * (1 - (x / span) ** 2) + 0.02 + 0.045
-
-    xs = [-0.24 + 0.48 * i / 12 for i in range(13)]
-    lid = [(x, zroof(x) + 0.022) for x in xs] + [(x, zroof(x) - 0.004) for x in reversed(xs)]
-    ya, yb2 = P.Y_CAB0 - 0.92, P.Y_CAB0 - 0.58
-    m.prism("roof", lid, (0, (ya + yb2) / 2, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), (yb2 - ya) / 2, (yb2 - ya) / 2)
-    for x in (-0.15, 0.15):
-        m.cyl("steel", (x, yb2 + 0.008, zroof(x) + 0.012), "x", 0.009, 0.07, seg=8)
-    m.box("steel", -0.03, 0.03, ya - 0.015, ya, zroof(0) + 0.005, zroof(0) + 0.018)    # lift handle
     # floor boards and seat boxes
     for x in spaced(-hw + 0.08, hw - 0.08, 0.10):
-        m.box("trim", x - 0.045, x + 0.045, P.Y_CAB1 + t, P.Y_CAB0 - 0.75 - 0.01, P.Z_FLOOR, P.Z_FLOOR + 0.008)
+        m.box("interior", x - 0.045, x + 0.045, P.Y_CAB1 + t, P.Y_CAB0 - 0.75 - 0.01, P.Z_FLOOR, P.Z_FLOOR + 0.008)
     for s in (-1, 1):
         x0, x1 = sorted((s * (hw - 0.40), s * (hw - t)))
         m.box("wood", x0, x1, P.Y_CAB1 + t, P.Y_CAB1 + 0.45, P.Z_FLOOR, P.Z_FLOOR + 0.40)

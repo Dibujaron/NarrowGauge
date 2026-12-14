@@ -14,7 +14,8 @@ Valve gear is Stephenson, inside the frames (eccentrics on the front axle, rocke
 valve rod above the guides); outside motion is cylinder, two-bar guides, crosshead, main
 rod to the rear crank pin, and the side rod.
 
-Run:  blender -b --factory-startup --python porter.py -- --render out.png [--side side.png]
+Run:  blender -b --factory-startup --python porter.py -- --render out.png [--side side.png] [--cab wood|steel]
+          [--front-end steps|footboard|woodpilot|ironpilot] [--rear-end steps|footboard]
           [--gauge 3ft|2ft|sg] [--stack straight|taper|diamond|balloon|sunflower] [--theta deg]
 """
 import argparse
@@ -113,6 +114,8 @@ def make_materials():
         "body": mat("body", (0.035, 0.035, 0.035), 0.45),
         "smokebox": mat("smokebox", (0.03, 0.03, 0.03), 0.8),
         "wood": mat("wood", (0.22, 0.09, 0.04), 0.55),
+        "cabsteel": mat("cabsteel", (0.035, 0.035, 0.035), 0.5),
+        "pilot": mat("pilot", (0.22, 0.09, 0.04), 0.65),
         "trim": mat("trim", (0.12, 0.05, 0.02), 0.5),
         "roof": mat("roof", (0.05, 0.05, 0.05), 0.7),
         "beam": mat("beam", (0.07, 0.055, 0.045), 0.7),
@@ -547,7 +550,8 @@ def top_fittings(m, stack):
             [(zb0 + 0.12, 0.115), (zb0 + 0.14, 0.11), (zb0 + 0.22, 0.075), (zb0 + 0.30, 0.06),
              (zb0 + 0.33, 0.03), (zb0 + 0.34, 0.0)], seg=24)
     m.box("body", -0.15, 0.15, Y_BELL - 0.015, Y_BELL + 0.015, zb0 + 0.30, zb0 + 0.33)
-    STACKS[stack](m)
+    if stack:
+        STACKS[stack](m)
     # headlights: on the smokebox front, over the door (No. 246), and on the cab roof at the back
     zs = ZB + R_SMOKEBOX - 0.03
     m.box("body", -0.06, 0.06, Y_SB1 - 0.14, Y_SB1 - 0.02, zs - 0.03, zs + 0.03)
@@ -661,78 +665,6 @@ def wall_y(m, mat, y, t, x0, x1, z0, z1, holes, glass=None):
 Z_WIN0, Z_WIN1 = 1.86, 2.36
 
 
-def cab_wood(m, gauge):
-    hw = CAB_HW[gauge]
-    t = 0.05
-    # sides: narrow front window, main window, then the doorway at the rear
-    # sides: two windows over a solid panel; the crew boards at the back (No. 26, No. 246)
-    side_wins = [(Y_CAB0 - 0.20, Y_CAB0 - 0.86), (Y_CAB0 - 0.98, Y_CAB0 - 1.60)]
-    side_holes = [(a, b, Z_WIN0, Z_WIN1) for a, b in side_wins]
-    for s in (-1, 1):
-        x = s * (hw - t / 2)
-        wall_x(m, "wood", x, t, Y_CAB0, Y_CAB1, Z_FLOOR, Z_EAVE, side_holes, glass="glass")
-        # raised panel and moulding on the lower side, belt rail, sill
-        x2 = s * (hw + 0.008)
-        xa, xb = sorted((x, x2))
-        m.box("trim", xa, xb, Y_CAB0 - 0.08, Y_CAB1 + 0.08, Z_FLOOR + 0.10, Z_WIN0 - 0.12)
-        m.box("trim", xa, xb, Y_CAB0, Y_CAB1, Z_WIN0 - 0.05, Z_WIN0)
-        m.box("trim", xa, xb, Y_CAB0, Y_CAB1, Z_FLOOR - 0.04, Z_FLOOR + 0.03)
-        m.box("trim", xa, xb, Y_CAB0, Y_CAB1, Z_WIN1 + 0.08, Z_WIN1 + 0.12)
-        # window sash bars
-        for ya, yb in side_wins:
-            ymid = (ya + yb) / 2
-            xm0, xm1 = sorted((s * (hw - 0.02), s * (hw + 0.006)))
-            m.box("trim", xm0, xm1, ymid - 0.008, ymid + 0.008, Z_WIN0, Z_WIN1)
-    # front wall: above and beside the tank, windows either side of the boiler
-    yf = Y_CAB0 - t / 2
-    wall_y(m, "wood", yf, t, -hw + t, hw - t, Z_FLOOR, Z_EAVE,
-           [(-hw + 0.10, -0.30, Z_WIN0 + 0.04, Z_WIN1), (0.30, hw - 0.10, Z_WIN0 + 0.04, Z_WIN1)], glass="glass")
-    # back wall: the doorway in the middle, a window each side
-    yb = Y_CAB1 + t / 2
-    wins = [(-hw + 0.12, -0.40, Z_WIN0, Z_WIN1), (0.40, hw - 0.12, Z_WIN0, Z_WIN1)]
-    wall_y(m, "wood", yb, t, -hw + t, hw - t, Z_FLOOR, Z_EAVE, wins + [(-0.28, 0.28, Z_FLOOR, Z_WIN1)])
-    for h in wins:
-        m.box("glass", h[0], h[1], yb - 0.003, yb + 0.003, h[2], h[3])
-    # gables: close the walls up to the roof arch
-    for y in (yf, yb):
-        arc = [(x, Z_EAVE + (Z_CROWN - Z_EAVE) * (1 - (x / (hw + 0.10)) ** 2) + 0.035)   # tucked into the roof
-               for x in [-hw + 2 * hw * i / 20 for i in range(21)]]
-        m.prism("wood", [(-hw, Z_EAVE - 0.01)] + arc + [(hw, Z_EAVE - 0.01)][::1],
-                (0, y, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), t / 2, t / 2)
-    # corner posts, standing a little proud of the end wall and the side trim
-    for sx in (-1, 1):
-        for y, inward in ((Y_CAB0, -1), (Y_CAB1, 1)):
-            xa, xb = sorted((sx * (hw - 0.035), sx * (hw + 0.015)))
-            ya, yb2 = sorted((y - inward * 0.012, y + inward * 0.06))
-            m.box("trim", xa, xb, ya, yb2, Z_FLOOR - 0.04, Z_EAVE)
-    cab_roof(m, hw)
-    # floor
-    m.box("interior", -hw + t, hw - t, Y_CAB1 + t, Y_CAB0 - t, Z_FLOOR - 0.04, Z_FLOOR)
-    # cab underframe: sills on the frames under the cab sides
-    m.box("body", -hw, hw, Y_CAB1 - 0.02, Y_CAB0, Z_FLOOR - 0.12, Z_FLOOR - 0.04)
-
-
-def cab_roof(m, hw):
-    """Arched roof with overhang and a drip moulding (No. 26)."""
-    ov_x, ov_f, ov_r = 0.10, 0.10, 0.16
-    xs = [-(hw + ov_x) + 2 * (hw + ov_x) * i / 24 for i in range(25)]
-
-    def z(x):
-        return Z_EAVE + (Z_CROWN - Z_EAVE) * (1 - (x / (hw + ov_x)) ** 2) + 0.02
-
-    th = 0.045
-    top = [(x, z(x) + th) for x in xs]
-    bot = [(x, z(x)) for x in reversed(xs)]
-    outline = top + bot
-    y0, y1 = Y_CAB1 - ov_r, Y_CAB0 + ov_f
-    m.prism("roof", outline, (0, (y0 + y1) / 2, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0), (y1 - y0) / 2, (y1 - y0) / 2)
-    # eave boards
-    for s in (-1, 1):
-        x = s * (hw + ov_x)
-        xa, xb = sorted((x + s * 0.008, x - s * 0.022))
-        m.box("trim", xa, xb, y0 + 0.004, y1 - 0.004, Z_EAVE - 0.05, Z_EAVE + 0.035)
-
-
 def backhead(m, gauge):
     """Firebox, backhead and the crew's view: boiler in the cab, fire door, the ash pan."""
     p = planes(gauge)
@@ -748,13 +680,7 @@ def steps_and_rails(m, gauge_name):
     hw = CAB_HW[gauge_name]
     gauge = GAUGES[gauge_name]
     for s in (-1, 1):
-        # step board hung under the rear beam, either side of the coupler, and grab irons
-        # at the doorway (the crew boards at the back)
-        x0, x1 = sorted((s * 0.22, s * 0.58))
-        y0, y1 = -HALF + 0.01, -HALF + 0.24
-        m.box("body", x0, x1, y0, y1, Z_STEP, Z_STEP + 0.03)
-        for xh in (s * 0.25, s * 0.55):
-            m.box("body", xh - 0.012, xh + 0.012, y0 + 0.02, y0 + 0.05, Z_STEP + 0.03, Z_BEAM0)
+        # grab irons at the doorway (the crew boards at the back, from the rear end's steps)
         yg = Y_CAB1 - 0.06
         xg = s * 0.33
         tube(m, "steel", [(xg, Y_CAB1, Z_FLOOR + 0.15), (xg, yg, Z_FLOOR + 0.15),
@@ -794,7 +720,9 @@ def rails(m, gauge, n=0):
 CRANK_SIGN = 1
 
 
-def build(gauge_name, stack, theta, mats, with_rails=False):
+def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="steps", rear="steps"):
+    """The engine. The game swaps the stack, the cab and the end equipment as separate models
+    (see part()); pass None for any of them to leave it out, as the export does."""
     g = GAUGES[gauge_name]
     m = Mesh()
     frames(m, g)
@@ -803,8 +731,8 @@ def build(gauge_name, stack, theta, mats, with_rails=False):
     cylinders(m, g)
     smokebox(m)
     saddle_tank(m)
-    top_fittings(m, stack)
-    cab_wood(m, gauge_name)
+    top_fittings(m, None)
+    porter_cab.cab_floor(m, gauge_name)
     backhead(m, g)
     steps_and_rails(m, gauge_name)
     porter_details.all_details(m, gauge_name)
@@ -821,10 +749,10 @@ def build(gauge_name, stack, theta, mats, with_rails=False):
             eccentrics(m, g, CRANK_SIGN)
         moving[name] = m.finish(name, mats)
     for side, name in ((-1, "l"), (1, "r")):
-        for part, fn in (("siderod", side_rod), ("mainrod", main_rod), ("crosshead", crosshead),
-                         ("rocker", rocker), ("valverod", valve_rod)):
+        for part_, fn in (("siderod", side_rod), ("mainrod", main_rod), ("crosshead", crosshead),
+                          ("rocker", rocker), ("valverod", valve_rod)):
             fn(m, g, side)
-            moving[part + "_" + name] = m.finish(part + "_" + name, mats)
+            moving[part_ + "_" + name] = m.finish(part_ + "_" + name, mats)
     for name, objs in porter_details.controls(m, gauge_name, mats).items():
         moving[name] = objs
     tr = pose(math.radians(theta), g)
@@ -839,9 +767,37 @@ def build(gauge_name, stack, theta, mats, with_rails=False):
     if with_rails:
         rails(m, g)
         extra = m.finish("rails", mats)
-    allobjs = body + [o for v in moving.values() for o in v]
+    parts = []
+    for kind, choice in (("stack", stack), ("cab", cab), ("end", front)):
+        if choice:
+            parts += part(kind, choice, gauge_name, mats)
+    if rear:
+        for ob in part("end", rear, gauge_name, mats, name="rear"):
+            ob.rotation_euler = (0, 0, math.pi)          # the game turns the same model round
+            parts.append(ob)
+    allobjs = body + parts + [o for v in moving.values() for o in v]
     smooth(allobjs)
     return allobjs, extra
+
+
+def part(kind, choice, gauge_name, mats, name=None):
+    """One swappable part (kind 'stack', 'cab' or 'end'), in the engine's own coordinates."""
+    m = Mesh()
+    if kind == "stack":
+        STACKS[choice](m)
+    elif kind == "cab":
+        porter_cab.CABS[choice](m, gauge_name)
+    else:
+        porter_ends.ENDS[choice](m, GAUGES[gauge_name])
+    objs = m.finish(name or f"{kind}-{choice}", mats)
+    for ob in objs:
+        ob.location.z -= DROP
+    return objs
+
+
+# model names of the parts (stacks are the same for every gauge)
+def part_model(kind, choice, gauge_name):
+    return f"ir-stack-{choice}" if kind == "stack" else f"ir-{kind}-{choice}-{gauge_name}"
 
 
 def main():
@@ -852,12 +808,16 @@ def main():
     p.add_argument("--front")
     p.add_argument("--gauge", default="3ft", choices=sorted(GAUGES))
     p.add_argument("--stack", default="straight", choices=sorted(STACKS))
+    p.add_argument("--cab", default="wood", choices=["wood", "steel"])
+    p.add_argument("--front-end", dest="front_end", default="steps")
+    p.add_argument("--rear-end", dest="rear", default="steps")
     p.add_argument("--theta", type=float, default=30.0)
     p.add_argument("--cam", default="-128,9,8.5,0.0,1.25", help="azimuth,elevation,dist,target y,target z")
     o = p.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
-    objs, extra = build(o.gauge, o.stack, o.theta, mats, with_rails=True)
+    objs, extra = build(o.gauge, o.stack, o.theta, mats, with_rails=True, cab=o.cab, front=o.front_end,
+                        rear=o.rear)
     if o.render:
         preview(o.render, view=tuple(float(v) for v in o.cam.split(",")))
     if o.side:
@@ -871,8 +831,10 @@ def main():
     print(f"main rod {MAIN_ROD:.3f} m, crosshead mid {XH_MID:.3f}, axles {Y_AXF:.3f} {Y_AXR:.3f}")
 
 
-# last: porter_details imports this module back for its numbers
+# last: these import this module back for its numbers
 import porter_details  # noqa: E402
+import porter_cab  # noqa: E402
+import porter_ends  # noqa: E402
 
 if __name__ == "__main__":
     main()

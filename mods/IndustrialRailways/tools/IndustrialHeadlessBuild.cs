@@ -167,7 +167,8 @@ namespace AssetPack.Editor
                 foreach (var kv in mats)
                     map.entries.Add(new MaterialMap.MapEntry { name = kv.Key, material = kv.Value });
 
-                if (name.StartsWith("ir-porter"))
+                // the engine itself; the swappable parts (cab, stack, end equipment) are plain models
+                if (File.Exists(Path.Combine(Path.GetDirectoryName(path), name + "-clips.json")))
                     SetUpPorter(root, name, go, path);
 
                 PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");

@@ -38,6 +38,7 @@ REVERSER_GRIP = (0.0, 0.0, 0.78)
 MATERIALS = {
     "body": ((0.035, 0.035, 0.035), 0.45, 0), "smokebox": ((0.03, 0.03, 0.03), 0.8, 0),
     "wood": ((0.22, 0.09, 0.04), 0.55, 0), "trim": ((0.12, 0.05, 0.02), 0.5, 0),
+    "cabsteel": ((0.035, 0.035, 0.035), 0.5, 0), "pilot": ((0.22, 0.09, 0.04), 0.65, 0),
     "roof": ((0.05, 0.05, 0.05), 0.7, 0), "beam": ((0.07, 0.055, 0.045), 0.7, 0),
     "chrome": ((0.9, 0.9, 0.9), 0.05, 1), "steel": ((0.42, 0.42, 0.42), 0.5, 1),
     "wheel": ((0.04, 0.04, 0.04), 0.5, 0), "tyre": ((0.40, 0.40, 0.40), 0.35, 1),
@@ -112,6 +113,78 @@ def lever(name, purpose, clip, part, grip, degrees):
                           "height": 0.16})
 
 
+# --- paint ---------------------------------------------------------------------------
+# Each paintable material is a RendererGroup; its colour comes from the car's style (Customize
+# > Paint). (style class, material key, Customize label). The cab classes share "cab" so the
+# game's own ALW Steam Standard scheme gives the trim its red.
+PAINT = [
+    ("body", "body", "Body"),
+    ("smokebox", "smokebox", "Smokebox"),
+    ("cab wood", "wood", "Cab Wood"),
+    ("cab steel", "cabsteel", "Cab Steel"),
+    ("cab trim", "trim", "Cab Trim"),
+    ("roof", "roof", "Roof"),
+    ("beam", "beam", "Beams and Steps"),
+    ("pilot", "pilot", "Pilot"),
+    ("drivers", "wheel", "Drivers"),
+    ("headlight", "lampcase", "Headlight Cases"),
+    ("brass", "brass", "Brass"),
+    ("interior", "interior", "Interior"),
+]
+LETTERING = "D9C48A"
+
+
+def hexc(key):
+    return "".join(f"{srgb(c):02X}" for c in MATERIALS[key][0])
+
+
+def selector(style_class):
+    return "Renderer." + ".".join(style_class.split())
+
+
+# Paint schemes offered for the Porter (the first is the default). Only what differs from the
+# engine's own colours (the first scheme, as built) is listed.
+SCHEMES = [
+    ("porter", "Porter Standard", {}),
+    ("painted-cab", "Painted Cab", {"cab wood": "5A1A12", "cab trim": "1C1C1C", "beam": "5A1A12",
+                                    "pilot": "5A1A12"}),
+    ("plantation", "Plantation Green", {"body": "1F3B2B", "cab wood": "1F3B2B", "cab steel": "1F3B2B",
+                                        "cab trim": "7A1A10", "beam": "7A1A10", "pilot": "7A1A10",
+                                        "drivers": "7A1A10", "roof": "1C1C1C"}),
+]
+
+
+def scheme_id(key):
+    return f"dibujaron/ir-porter-style-{key}"
+
+
+# --- swappable parts (Customize > Configurations) --------------------------------------
+# property, its choices (value, model name pattern) and the default; {g} is the gauge
+OPTIONS = {
+    "customize.smokestack": (["straight", "taper", "diamond", "balloon", "sunflower"], "ir-stack-{v}", "straight"),
+    "customize.cab": (["wood", "steel"], "ir-cab-{v}-{g}", "wood"),
+    "customize.front": (["steps", "footboard", "woodpilot", "ironpilot"], "ir-end-{v}-{g}", "steps"),
+    "customize.rear": (["steps", "footboard"], "ir-end-{v}-{g}", "steps"),
+}
+TURNED = [0.0, 1.0, 0.0, 0.0]                 # 180 degrees about Y: the front-end model at the rear
+
+
+def option_components(gauge):
+    out = []
+    for key, (values, pattern, default) in OPTIONS.items():
+        short = key.split(".")[1]
+        for v in values:
+            cname = f"{short}-{v}"
+            rot = TURNED if short == "rear" else (0, 0, 0, 1)
+            out.append(comp("DetailModel", cname, tf((0, 0, 0), rot), model="./" + pattern.format(v=v, g=gauge),
+                            offset=[0, 0, 0], count=1, cullScreenHeight=0.01))
+            out[-1]["enabled"] = False
+            out.append(comp("Script", f"{cname}-script", scriptAsset="rr/EnableComponentsPropertyEquals",
+                            scriptInline="", parameters={"components": [cname], "key": key, "value": v,
+                                                         "defaultEnabled": v == default}))
+    return out
+
+
 def porter(gauge, ident, name, tags, visible):
     hw = CAB_HW[gauge]
     yb = Y_BACKHEAD
@@ -157,15 +230,18 @@ def porter(gauge, ident, name, tags, visible):
         # coal in the cab (fuel, slot 0), water through the tank filler (slot 1)
         comp("LoadTarget", "Coal", tf(u(0, Y_CAB1 + 0.30, Z_FLOOR + 0.40)), radius=1.0, slotIndex=0),
         comp("LoadTarget", "Water", tf(u(0, Y_FILLER, Z_TANK_TOP + 0.10)), radius=1.0, slotIndex=1),
-        comp("Decal", "Left Number", tf(u(-(hw + 0.01), (Y_CAB0 + Y_CAB1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
+        comp("Decal", "Left Number", tf(u(-(hw - 0.005), (Y_CAB0 + Y_CAB1) / 2, 1.55), LEFT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
-        comp("Decal", "Right Number", tf(u(hw + 0.01, (Y_CAB0 + Y_CAB1) / 2, 1.55), RIGHT), size=[0.55, 0.32, 0.05],
+        comp("Decal", "Right Number", tf(u(hw - 0.005, (Y_CAB0 + Y_CAB1) / 2, 1.55), RIGHT), size=[0.55, 0.32, 0.05],
              content="RoadNumber", image=None, styleClass="lettering roadNumber cab"),
         comp("Decal", "Left Lettering", tf(u(-(R_TANK + 0.01), 0.62, ZB + 0.05), LEFT), size=[1.1, 0.26, 0.05],
              content="RailroadName", image=None, styleClass="lettering"),
         comp("Decal", "Right Lettering", tf(u(R_TANK + 0.01, 0.62, ZB + 0.05), RIGHT), size=[1.1, 0.26, 0.05],
              content="RailroadName", image=None, styleClass="lettering"),
     ]
+    components += [comp("RendererGroup", f"paint-{mat}", styleClass=cls, material={"materialName": f"porter-{mat}"},
+                        colorGamma=1.0) for cls, mat, _ in PAINT]
+    components += option_components(gauge)
     head = HALF + 0.15                     # knuckle face; the open head reaches ~0.3 m past it
     return {
         "identifier": ident,
@@ -189,8 +265,10 @@ def porter(gauge, ident, name, tags, visible):
             # equal), so the empty engine; full of water and coal it is the catalogue's 24,000 lb
             "weightOnDrivers": 21600.0,
             "length": round(2 * head, 3),
-            "styles": {},
-            "defaultProperties": {},
+            "styles": {**{selector(cls): {"color": hexc(mat), "customize-color": label} for cls, mat, label in PAINT},
+                       "Decal.lettering": {"color": LETTERING, "customize-color": "Lettering"}},
+            "defaultProperties": {**{k: d for k, (_, _, d) in OPTIONS.items()},
+                                  "style": {"id": scheme_id(SCHEMES[0][0])}},
             "modelIdentifier": f"./ir-porter-{gauge}",
             "carType": "LS",
             "archetype": "LocomotiveSteam",
@@ -223,6 +301,16 @@ def main():
                               ("cape", "3 ft 6 in", "3ft6in")):
         objects.append(porter(gauge, f"{main}-{gauge}", f"{name} ({label})", [f"gauge:{tag}", f"family:{main}"],
                               False))
+    ids = [o["identifier"] for o in objects]
+    for key, sname, colours in SCHEMES:
+        objects.append({
+            "identifier": scheme_id(key),
+            "metadata": {"name": sname, "description": "Industrial Railways paint scheme", "tags": [],
+                         "credits": "dibujaron"},
+            "definition": {"kind": "CarStyle", "name": sname, "carIdentifiers": ids,
+                           "styles": {selector(cls): {"color": c} for cls, c in colours.items()},
+                           "components": {}, "defaultProperties": {}},
+        })
     with open(os.path.join(PACK, "Definitions.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)
         f.write("\n")

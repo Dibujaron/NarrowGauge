@@ -2,7 +2,11 @@
 its clips (pack/Models/<model>-clips.json) for tools/IndustrialHeadlessBuild.cs, which
 builds the AnimationClips (the ADK build does not import FBX animation).
 
-  blender -b --factory-startup --python export.py -- --pack ../pack [--gauge 3ft] [--stack straight]
+  blender -b --factory-startup --python export.py -- --pack ../pack [--gauge 3ft] [--stacks]
+
+Besides the engine (ir-porter-<gauge>), each swappable part is its own model for the game's
+DetailModel components: ir-cab-<wood|steel>-<gauge>, ir-end-<option>-<gauge> (built at the
+front; the rear uses the same model turned round) and ir-stack-<style>.
 
 Moving parts leave at their zero pose (crank angle 0, controls shut and centred), each an
 object pair named <part>__<material> with its origin on the part's pivot. The headless
@@ -26,7 +30,10 @@ import bpy  # noqa: E402
 from mathutils import Matrix  # noqa: E402
 
 import porter as P  # noqa: E402
+import porter_cab as PC  # noqa: E402
 import porter_details as D  # noqa: E402
+import porter_ends as PE  # noqa: E402
+from geom import smooth  # noqa: E402
 
 DRIVER_SAMPLES = 72
 MAT_PREFIX = "porter-"
@@ -66,20 +73,18 @@ def clips(gauge):
     return {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser)}
 
 
-def export(pack_dir, gauge, stack):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    mats = P.make_materials()
-    for key, m in mats.items():
-        m.name = MAT_PREFIX + key
-    objs, _ = P.build(gauge, stack, 0.0, mats)
-    moving = {"wheels_f", "wheels_r", "throttle", "reverser"} | {
-        f"{p}_{s}" for p in ("siderod", "mainrod", "crosshead", "rocker", "valverod") for s in "lr"}
+MOVING = {"wheels_f", "wheels_r", "throttle", "reverser"} | {
+    f"{p}_{s}" for p in ("siderod", "mainrod", "crosshead", "rocker", "valverod") for s in "lr"}
+
+
+def write_fbx(path, objs):
+    """Name, turn and export objects; returns the triangle count."""
     tris = 0
     turn = Matrix.Rotation(math.pi, 4, "Z")
     for ob in objs:
         mat = ob.data.materials[0].name[len(MAT_PREFIX):]
         part = ob.name[: -(len(mat) + 1)]
-        ob.name = f"{part}__{mat}" if part in moving else f"body__{mat}"
+        ob.name = f"{part}__{mat}" if part in MOVING else f"body__{mat}"
         # bake the pose rotation into the mesh, then turn the model so the smokebox
         # faces Unity +Z (with these FBX axes Blender +y lands on Unity -z)
         rot = ob.matrix_basis.to_3x3().to_4x4()
@@ -87,10 +92,6 @@ def export(pack_dir, gauge, stack):
         ob.location = turn @ ob.location
         ob.rotation_euler = (0, 0, 0)
         tris += sum(len(p.vertices) - 2 for p in ob.data.polygons)
-    models = os.path.join(pack_dir, "Models")
-    os.makedirs(models, exist_ok=True)
-    name = model_name(gauge)
-    path = os.path.join(models, name + ".fbx")
     bpy.ops.object.select_all(action="DESELECT")
     for ob in objs:
         ob.select_set(True)
@@ -100,9 +101,31 @@ def export(pack_dir, gauge, stack):
         apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=False,
         mesh_smooth_type="OFF", use_triangles=True, use_tspace=False,
         add_leaf_bones=False, path_mode="STRIP")
+    print(f"fbx {path} ({len(objs)} objects, {tris} triangles)")
+    return tris
+
+
+def export(pack_dir, gauge, stacks):
+    """The engine without its swappable parts, then the parts: cabs and end equipment for
+    this gauge, and (with stacks) the stacks, which are the same for every gauge."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    mats = P.make_materials()
+    for key, m in mats.items():
+        m.name = MAT_PREFIX + key
+    models = os.path.join(pack_dir, "Models")
+    os.makedirs(models, exist_ok=True)
+    objs, _ = P.build(gauge, None, 0.0, mats, cab=None, front=None, rear=None)
+    name = model_name(gauge)
+    write_fbx(os.path.join(models, name + ".fbx"), objs)
     with open(os.path.join(models, name + "-clips.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(clips(gauge), f)
-    print(f"fbx {path} ({len(objs)} objects, {tris} triangles)")
+    parts = [("cab", c) for c in PC.CABS] + [("end", e) for e in PE.ENDS]
+    if stacks:
+        parts += [("stack", s) for s in P.STACKS]
+    for kind, choice in parts:
+        objs = P.part(kind, choice, gauge, mats)
+        smooth(objs)
+        write_fbx(os.path.join(models, P.part_model(kind, choice, gauge) + ".fbx"), objs)
 
 
 def main():
@@ -110,9 +133,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--pack", required=True)
     p.add_argument("--gauge", default="3ft", choices=sorted(P.GAUGES))
-    p.add_argument("--stack", default="straight", choices=sorted(P.STACKS))
+    p.add_argument("--stacks", action="store_true", help="also export the stacks (gauge-independent)")
     o = p.parse_args(argv)
-    export(os.path.abspath(o.pack), o.gauge, o.stack)
+    export(os.path.abspath(o.pack), o.gauge, o.stacks)
 
 
 if __name__ == "__main__":
