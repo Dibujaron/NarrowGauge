@@ -17,13 +17,11 @@ What the game does (decompile, `RollingStock/Coupler.cs`, `Model/Car.cs`):
   inside the end wall, so the back of the knuckle shows inside the box.
 - `Coupler.SetVisible` switches all of its MeshRenderers.
 
-Plan (not started): a small C# mod (Railloader DLL, bundle 0Harmony) that, for our cars (a tag
-such as `coupler:linkpin`), hides the knuckle's renderers and parents our own model to the
-coupler transform: a cast drawhead with a bell mouth, and a link that shows when coupled. It
-follows the game's coupling as is (positions, slack, open/close click); only the look changes.
-The coupler height could then come down to real mine-car height (about 14-18 in) on both cars,
-since our cars would couple only to each other and the Porter (check what a stock car looks
-like coupled to one).
+Done in the Narrow Gauge mod (0.10.0, commit 2ba9505), not here: the tag `coupler:linkpin` hides the
+knuckle and draws a drawhead and link in code (`mods/NarrowGauge/src/Patches/CouplerPatches.cs`).
+Every car still couples to every other; the link tilts across different heights. The mine car
+is tagged. Still open: tag the Porters too? Lower the coupler height to mine-car height (14-18 in)
+once it looks right in game.
 
 ## Mine car loads
 
