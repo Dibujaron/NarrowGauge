@@ -25,7 +25,16 @@ var paint = [
     ["Renderer.interior", "Interior"]
 ]
 
+// the four-wheel mine car: paint only (each new car gets one of its wood schemes at random)
+var minecars = ["dibujaron/ir-minecar", "dibujaron/ir-minecar-3ft", "dibujaron/ir-minecar-2ft",
+                "dibujaron/ir-minecar-metre", "dibujaron/ir-minecar-cape"]
+
 func onWorldLoad(ctx) {
+    for carId in minecars {
+        ui.registerStyleProperty(carId, "Renderer.minecar.wood", "color", "Boards", "paint")
+        ui.registerStyleProperty(carId, "Renderer.minecar.iron", "color", "Ironwork", "paint")
+        ui.registerStyleProperty(carId, "Decal.lettering", "color", "Lettering", "color")
+    }
     for carId in porters {
         ui.extend("carInspector.equipment.customize")
             .id(carId + "-configurations")

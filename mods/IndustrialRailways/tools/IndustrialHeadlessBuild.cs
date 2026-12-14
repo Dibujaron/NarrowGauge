@@ -170,6 +170,10 @@ namespace AssetPack.Editor
                 // the engine itself; the swappable parts (cab, stack, end equipment) are plain models
                 if (File.Exists(Path.Combine(Path.GetDirectoryName(path), name + "-clips.json")))
                     SetUpPorter(root, name, go, path);
+                else if (name.StartsWith("ir-minecar-axle-"))
+                    SetUpMineCarAxle(root, name, go);
+                else if (name.StartsWith("ir-minecar-"))
+                    AddBodyCollider(name, go, bounds);
 
                 PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");
                 UnityEngine.Object.DestroyImmediate(go);
@@ -239,6 +243,57 @@ namespace AssetPack.Editor
                 var clip = BuildClip(root, name, go, parts, json, clipName);
                 animMap.animationClips.Add(new AnimationMap.MapEntry { name = clipName, clip = clip });
             }
+        }
+
+        /// The mine car's one-axle "truck" (blender/export_minecar.py): the wheels__ objects go
+        /// under a "wheels" transform on the axle centre (the definition's wheel transform; the
+        /// game spins it about local X). A truck needs an AnimationMap with its brake clip;
+        /// the car has no brake rigging, so "Brake" is an empty clip.
+        static void SetUpMineCarAxle(string root, string name, GameObject go)
+        {
+            Transform wheels = null;
+            foreach (var t in go.GetComponentsInChildren<Transform>(true).ToList())
+            {
+                if (!t.name.StartsWith("wheels__", StringComparison.Ordinal)) continue;
+                if (wheels == null)
+                {
+                    wheels = new GameObject("wheels").transform;
+                    wheels.SetParent(go.transform, false);
+                    wheels.localPosition = go.transform.InverseTransformPoint(t.position);
+                    wheels.localRotation = Quaternion.identity;
+                    Debug.Log($"minecar {name}: wheels at {wheels.localPosition}");
+                }
+                t.SetParent(wheels, true);
+            }
+            if (wheels == null) throw new Exception($"{name}: no wheels__ objects");
+            go.AddComponent<Animator>();
+            var animMap = go.AddComponent<AnimationMap>();
+            var clipPath = $"{root}/{name}-brake.anim";
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (clip == null)
+            {
+                clip = new AnimationClip();
+                AssetDatabase.CreateAsset(clip, clipPath);
+            }
+            clip.ClearCurves();
+            // one still key on the wheels' own pose, so the clip has a length and moves nothing
+            var p = wheels.localPosition;
+            var tpath = AnimationUtility.CalculateTransformPath(wheels, go.transform);
+            clip.SetCurve(tpath, typeof(Transform), "m_LocalPosition.y", AnimationCurve.Constant(0f, 1f, p.y));
+            EditorUtility.SetDirty(clip);
+            animMap.animationClips.Add(new AnimationMap.MapEntry { name = "Brake", clip = clip });
+        }
+
+        /// A plain freight car body: one box collider over its mesh, on the car layer.
+        static void AddBodyCollider(string name, GameObject go, Bounds bounds)
+        {
+            var col = new GameObject("Exterior Collider");
+            col.transform.SetParent(go.transform, false);
+            col.layer = CarLayer;
+            var box = col.AddComponent<BoxCollider>();
+            box.center = go.transform.InverseTransformPoint(bounds.center);
+            box.size = bounds.size;
+            Debug.Log($"minecar {name}: collider {box.center} {box.size}");
         }
 
         static AnimationClip BuildClip(string root, string name, GameObject go, Dictionary<string, Transform> parts,

@@ -27,6 +27,8 @@ if [ "${1:-}" != "--no-blender" ]; then
       | grep -E "^fbx|Error|Traceback" || true ) &
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" --arr 042 2>&1 \
       | grep -E "^fbx|Error|Traceback" || true ) &
+    ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export_minecar.py" -- --pack "$HERE/pack" --gauge "$g" 2>&1 \
+      | grep -E "^fbx|Error|Traceback" || true ) &
   done
   wait
 fi
@@ -49,7 +51,7 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
 "$UNITY" -batchmode -quit -nographics -projectPath "$(cygpath -w "$ADK")" \
   -executeMethod AssetPack.Editor.IndustrialHeadlessBuild.Run -packDir "$DIR" \
   -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
-grep -E "^(HEADLESS BUILD|material |porter |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
+grep -E "^(HEADLESS BUILD|material |porter |minecar |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
 grep -q "HEADLESS BUILD OK" "$LOG"
 
 # install: clear out files set aside by earlier installs (any still open are left for next time),

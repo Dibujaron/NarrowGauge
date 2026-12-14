@@ -22387,6 +22387,2131 @@
         "components": {},
         "defaultProperties": {}
       }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar",
+      "metadata": {
+        "name": "Four-Wheel Mine Car",
+        "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
+        "tags": [
+          "freight",
+          "industrial"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "./ir-minecar-sg",
+        "carType": "HT",
+        "archetype": "HopperOpen",
+        "visibleInPlacer": true,
+        "basePrice": 180,
+        "baseRoadNumber": "100",
+        "weightEmpty": 2670,
+        "truckIdentifier": "dibujaron/ir-minecar-axle-sg",
+        "loadSlots": [
+          {
+            "maximumCapacity": 4200.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 1.0,
+        "length": 2.6,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.25,
+          0.62,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6F6152",
+            "customize-color": "Boards"
+          },
+          "Renderer.minecar.iron": {
+            "color": "353230",
+            "customize-color": "Ironwork"
+          },
+          "Decal.lettering": {
+            "color": "D8D0BC",
+            "customize-color": "Lettering"
+          }
+        },
+        "requiresDedicatedStyles": true,
+        "components": {
+          "load": {
+            "kind": "LoadTarget",
+            "radius": 1.5,
+            "slotIndex": 0,
+            "name": "Load",
+            "transform": {
+              "position": [
+                0,
+                1.28,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadmodelvolume": {
+            "kind": "LoadModelVolume",
+            "slotIndex": 0,
+            "size": [
+              1.755,
+              0.86,
+              2.0
+            ],
+            "name": "LoadModelVolume",
+            "transform": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "aggregateloadmodel": {
+            "kind": "AggregateLoadModel",
+            "keyframes": [
+              {
+                "percentFull": 0.0,
+                "size": [
+                  1.655,
+                  0.0,
+                  1.7
+                ],
+                "position": [
+                  0.0,
+                  0.47,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 0.5,
+                "size": [
+                  1.755,
+                  0.15,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  0.745,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 1.0,
+                "size": [
+                  1.755,
+                  0.25,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  1.06,
+                  0.0
+                ]
+              }
+            ],
+            "name": "AggregateLoadModel",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.9305,
+                0.88,
+                -0.7
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.9305,
+                0.88,
+                0.7
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Name",
+            "transform": {
+              "position": [
+                -0.9305,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Name",
+            "transform": {
+              "position": [
+                0.9305,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-wood": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar wood",
+            "material": {
+              "materialName": "minecar-wood"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-wood",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-iron": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar iron",
+            "material": {
+              "materialName": "minecar-iron"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-iron",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-3ft",
+      "metadata": {
+        "name": "Four-Wheel Mine Car (3 ft)",
+        "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
+        "tags": [
+          "freight",
+          "industrial",
+          "gauge:3ft",
+          "family:dibujaron/ir-minecar"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "./ir-minecar-3ft",
+        "carType": "HT",
+        "archetype": "HopperOpen",
+        "visibleInPlacer": false,
+        "basePrice": 180,
+        "baseRoadNumber": "100",
+        "weightEmpty": 2200,
+        "truckIdentifier": "dibujaron/ir-minecar-axle-3ft",
+        "loadSlots": [
+          {
+            "maximumCapacity": 2900.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 1.0,
+        "length": 2.6,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.25,
+          0.62,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6F6152",
+            "customize-color": "Boards"
+          },
+          "Renderer.minecar.iron": {
+            "color": "353230",
+            "customize-color": "Ironwork"
+          },
+          "Decal.lettering": {
+            "color": "D8D0BC",
+            "customize-color": "Lettering"
+          }
+        },
+        "requiresDedicatedStyles": true,
+        "components": {
+          "load": {
+            "kind": "LoadTarget",
+            "radius": 1.5,
+            "slotIndex": 0,
+            "name": "Load",
+            "transform": {
+              "position": [
+                0,
+                1.28,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadmodelvolume": {
+            "kind": "LoadModelVolume",
+            "slotIndex": 0,
+            "size": [
+              1.234,
+              0.86,
+              2.0
+            ],
+            "name": "LoadModelVolume",
+            "transform": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "aggregateloadmodel": {
+            "kind": "AggregateLoadModel",
+            "keyframes": [
+              {
+                "percentFull": 0.0,
+                "size": [
+                  1.134,
+                  0.0,
+                  1.7
+                ],
+                "position": [
+                  0.0,
+                  0.47,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 0.5,
+                "size": [
+                  1.234,
+                  0.15,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  0.745,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 1.0,
+                "size": [
+                  1.234,
+                  0.25,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  1.06,
+                  0.0
+                ]
+              }
+            ],
+            "name": "AggregateLoadModel",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.6702,
+                0.88,
+                -0.7
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.6702,
+                0.88,
+                0.7
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Name",
+            "transform": {
+              "position": [
+                -0.6702,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Name",
+            "transform": {
+              "position": [
+                0.6702,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-wood": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar wood",
+            "material": {
+              "materialName": "minecar-wood"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-wood",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-iron": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar iron",
+            "material": {
+              "materialName": "minecar-iron"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-iron",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-2ft",
+      "metadata": {
+        "name": "Four-Wheel Mine Car (2 ft)",
+        "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
+        "tags": [
+          "freight",
+          "industrial",
+          "gauge:2ft",
+          "family:dibujaron/ir-minecar"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "./ir-minecar-2ft",
+        "carType": "HT",
+        "archetype": "HopperOpen",
+        "visibleInPlacer": false,
+        "basePrice": 180,
+        "baseRoadNumber": "100",
+        "weightEmpty": 1930,
+        "truckIdentifier": "dibujaron/ir-minecar-axle-2ft",
+        "loadSlots": [
+          {
+            "maximumCapacity": 2200.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 1.0,
+        "length": 2.6,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.25,
+          0.62,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6F6152",
+            "customize-color": "Boards"
+          },
+          "Renderer.minecar.iron": {
+            "color": "353230",
+            "customize-color": "Ironwork"
+          },
+          "Decal.lettering": {
+            "color": "D8D0BC",
+            "customize-color": "Lettering"
+          }
+        },
+        "requiresDedicatedStyles": true,
+        "components": {
+          "load": {
+            "kind": "LoadTarget",
+            "radius": 1.5,
+            "slotIndex": 0,
+            "name": "Load",
+            "transform": {
+              "position": [
+                0,
+                1.28,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadmodelvolume": {
+            "kind": "LoadModelVolume",
+            "slotIndex": 0,
+            "size": [
+              0.93,
+              0.86,
+              2.0
+            ],
+            "name": "LoadModelVolume",
+            "transform": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "aggregateloadmodel": {
+            "kind": "AggregateLoadModel",
+            "keyframes": [
+              {
+                "percentFull": 0.0,
+                "size": [
+                  0.83,
+                  0.0,
+                  1.7
+                ],
+                "position": [
+                  0.0,
+                  0.47,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 0.5,
+                "size": [
+                  0.93,
+                  0.15,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  0.745,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 1.0,
+                "size": [
+                  0.93,
+                  0.25,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  1.06,
+                  0.0
+                ]
+              }
+            ],
+            "name": "AggregateLoadModel",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.5178,
+                0.88,
+                -0.7
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.5178,
+                0.88,
+                0.7
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Name",
+            "transform": {
+              "position": [
+                -0.5178,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Name",
+            "transform": {
+              "position": [
+                0.5178,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-wood": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar wood",
+            "material": {
+              "materialName": "minecar-wood"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-wood",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-iron": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar iron",
+            "material": {
+              "materialName": "minecar-iron"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-iron",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-metre",
+      "metadata": {
+        "name": "Four-Wheel Mine Car (metre)",
+        "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
+        "tags": [
+          "freight",
+          "industrial",
+          "gauge:metre",
+          "family:dibujaron/ir-minecar"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "./ir-minecar-metre",
+        "carType": "HT",
+        "archetype": "HopperOpen",
+        "visibleInPlacer": false,
+        "basePrice": 180,
+        "baseRoadNumber": "100",
+        "weightEmpty": 2280,
+        "truckIdentifier": "dibujaron/ir-minecar-axle-metre",
+        "loadSlots": [
+          {
+            "maximumCapacity": 3100.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 1.0,
+        "length": 2.6,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.25,
+          0.62,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6F6152",
+            "customize-color": "Boards"
+          },
+          "Renderer.minecar.iron": {
+            "color": "353230",
+            "customize-color": "Ironwork"
+          },
+          "Decal.lettering": {
+            "color": "D8D0BC",
+            "customize-color": "Lettering"
+          }
+        },
+        "requiresDedicatedStyles": true,
+        "components": {
+          "load": {
+            "kind": "LoadTarget",
+            "radius": 1.5,
+            "slotIndex": 0,
+            "name": "Load",
+            "transform": {
+              "position": [
+                0,
+                1.28,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadmodelvolume": {
+            "kind": "LoadModelVolume",
+            "slotIndex": 0,
+            "size": [
+              1.32,
+              0.86,
+              2.0
+            ],
+            "name": "LoadModelVolume",
+            "transform": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "aggregateloadmodel": {
+            "kind": "AggregateLoadModel",
+            "keyframes": [
+              {
+                "percentFull": 0.0,
+                "size": [
+                  1.22,
+                  0.0,
+                  1.7
+                ],
+                "position": [
+                  0.0,
+                  0.47,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 0.5,
+                "size": [
+                  1.32,
+                  0.15,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  0.745,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 1.0,
+                "size": [
+                  1.32,
+                  0.25,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  1.06,
+                  0.0
+                ]
+              }
+            ],
+            "name": "AggregateLoadModel",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.713,
+                0.88,
+                -0.7
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.713,
+                0.88,
+                0.7
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Name",
+            "transform": {
+              "position": [
+                -0.713,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Name",
+            "transform": {
+              "position": [
+                0.713,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-wood": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar wood",
+            "material": {
+              "materialName": "minecar-wood"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-wood",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-iron": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar iron",
+            "material": {
+              "materialName": "minecar-iron"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-iron",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-cape",
+      "metadata": {
+        "name": "Four-Wheel Mine Car (3 ft 6 in)",
+        "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
+        "tags": [
+          "freight",
+          "industrial",
+          "gauge:3ft6in",
+          "family:dibujaron/ir-minecar"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "./ir-minecar-cape",
+        "carType": "HT",
+        "archetype": "HopperOpen",
+        "visibleInPlacer": false,
+        "basePrice": 180,
+        "baseRoadNumber": "100",
+        "weightEmpty": 2340,
+        "truckIdentifier": "dibujaron/ir-minecar-axle-cape",
+        "loadSlots": [
+          {
+            "maximumCapacity": 3300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": ""
+          }
+        ],
+        "truckSeparation": 1.0,
+        "length": 2.6,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.25,
+          0.62,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6F6152",
+            "customize-color": "Boards"
+          },
+          "Renderer.minecar.iron": {
+            "color": "353230",
+            "customize-color": "Ironwork"
+          },
+          "Decal.lettering": {
+            "color": "D8D0BC",
+            "customize-color": "Lettering"
+          }
+        },
+        "requiresDedicatedStyles": true,
+        "components": {
+          "load": {
+            "kind": "LoadTarget",
+            "radius": 1.5,
+            "slotIndex": 0,
+            "name": "Load",
+            "transform": {
+              "position": [
+                0,
+                1.28,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadmodelvolume": {
+            "kind": "LoadModelVolume",
+            "slotIndex": 0,
+            "size": [
+              1.387,
+              0.86,
+              2.0
+            ],
+            "name": "LoadModelVolume",
+            "transform": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "aggregateloadmodel": {
+            "kind": "AggregateLoadModel",
+            "keyframes": [
+              {
+                "percentFull": 0.0,
+                "size": [
+                  1.287,
+                  0.0,
+                  1.7
+                ],
+                "position": [
+                  0.0,
+                  0.47,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 0.5,
+                "size": [
+                  1.387,
+                  0.15,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  0.745,
+                  0.0
+                ]
+              },
+              {
+                "percentFull": 1.0,
+                "size": [
+                  1.387,
+                  0.25,
+                  2.0
+                ],
+                "position": [
+                  0.0,
+                  1.06,
+                  0.0
+                ]
+              }
+            ],
+            "name": "AggregateLoadModel",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.7464,
+                0.88,
+                -0.7
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.36,
+              0.16,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.7464,
+                0.88,
+                0.7
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Name",
+            "transform": {
+              "position": [
+                -0.7464,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-name": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.14,
+              0.05
+            ],
+            "content": "ReportingMark",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Name",
+            "transform": {
+              "position": [
+                0.7464,
+                0.88,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-wood": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar wood",
+            "material": {
+              "materialName": "minecar-wood"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-wood",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-iron": {
+            "kind": "RendererGroup",
+            "styleClass": "minecar iron",
+            "material": {
+              "materialName": "minecar-iron"
+            },
+            "colorGamma": 1.0,
+            "name": "paint-iron",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-axle-2ft",
+      "metadata": {
+        "name": "Mine Car Wheelset (2ft)",
+        "description": "One axle of the four-wheel mine car",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./ir-minecar-axle-2ft",
+        "diameter": 0.3556,
+        "length": 0.0,
+        "numberOfAxles": 1,
+        "wheelTransforms": [
+          {
+            "path": [
+              "ir-minecar-axle-2ft",
+              "wheels"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brake"
+        },
+        "components": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-axle-3ft",
+      "metadata": {
+        "name": "Mine Car Wheelset (3ft)",
+        "description": "One axle of the four-wheel mine car",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./ir-minecar-axle-3ft",
+        "diameter": 0.3556,
+        "length": 0.0,
+        "numberOfAxles": 1,
+        "wheelTransforms": [
+          {
+            "path": [
+              "ir-minecar-axle-3ft",
+              "wheels"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brake"
+        },
+        "components": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-axle-metre",
+      "metadata": {
+        "name": "Mine Car Wheelset (metre)",
+        "description": "One axle of the four-wheel mine car",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./ir-minecar-axle-metre",
+        "diameter": 0.3556,
+        "length": 0.0,
+        "numberOfAxles": 1,
+        "wheelTransforms": [
+          {
+            "path": [
+              "ir-minecar-axle-metre",
+              "wheels"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brake"
+        },
+        "components": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-axle-cape",
+      "metadata": {
+        "name": "Mine Car Wheelset (cape)",
+        "description": "One axle of the four-wheel mine car",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./ir-minecar-axle-cape",
+        "diameter": 0.3556,
+        "length": 0.0,
+        "numberOfAxles": 1,
+        "wheelTransforms": [
+          {
+            "path": [
+              "ir-minecar-axle-cape",
+              "wheels"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brake"
+        },
+        "components": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-axle-sg",
+      "metadata": {
+        "name": "Mine Car Wheelset (sg)",
+        "description": "One axle of the four-wheel mine car",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "Truck",
+        "modelIdentifier": "./ir-minecar-axle-sg",
+        "diameter": 0.3556,
+        "length": 0.0,
+        "numberOfAxles": 1,
+        "wheelTransforms": [
+          {
+            "path": [
+              "ir-minecar-axle-sg",
+              "wheels"
+            ]
+          }
+        ],
+        "brakeAnimation": {
+          "clipName": "Brake"
+        },
+        "components": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-weathered",
+      "metadata": {
+        "name": "Mine Car Weathered Grey",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Weathered Grey",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "7A746A"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-pine",
+      "metadata": {
+        "name": "Mine Car New Pine",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "New Pine",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "B08A5A"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-oak",
+      "metadata": {
+        "name": "Mine Car Oak",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Oak",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "7A5A3A"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-oiled",
+      "metadata": {
+        "name": "Mine Car Oiled Dark",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Oiled Dark",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "4A3D30"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-oxide",
+      "metadata": {
+        "name": "Mine Car Red Oxide",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Red Oxide",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "6E2E20"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-minecar-style-faded",
+      "metadata": {
+        "name": "Mine Car Faded Red",
+        "description": "Industrial Railways mine car boards",
+        "tags": [],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Faded Red",
+        "carIdentifiers": [
+          "dibujaron/ir-minecar",
+          "dibujaron/ir-minecar-3ft",
+          "dibujaron/ir-minecar-2ft",
+          "dibujaron/ir-minecar-metre",
+          "dibujaron/ir-minecar-cape"
+        ],
+        "styles": {
+          "Renderer.minecar.wood": {
+            "color": "8C5446"
+          }
+        },
+        "components": {},
+        "defaultProperties": {}
+      }
     }
   ]
 }

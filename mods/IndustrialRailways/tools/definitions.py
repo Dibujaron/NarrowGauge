@@ -11,6 +11,8 @@ import json
 import math
 import os
 
+import minecar_definitions
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = os.path.join(HERE, "..", "pack")
 
@@ -81,6 +83,7 @@ def write_materials():
         hexc = "".join(f"{srgb(c):02X}" for c in rgb)
         lines.append(f"porter-{key}|{hexc}|{'mgs_metal' if metal else 'mgs_dielectric'}|{1 - rough:.2f}")
     lines.append("porter-glass|SHARED:Window/Railroader Window Glass (Shared)||")
+    lines += minecar_definitions.material_lines()
     with open(os.path.join(PACK, "Textures", "materials.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -371,6 +374,7 @@ def main():
                            "styles": {selector(cls): {"color": c} for cls, c in colours.items()},
                            "components": {}, "defaultProperties": {}},
         })
+    objects += minecar_definitions.objects()          # the four-wheel mine car
     with open(os.path.join(PACK, "Definitions.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"objects": objects}, f, indent=2)
         f.write("\n")
