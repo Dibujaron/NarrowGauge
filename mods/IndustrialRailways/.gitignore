@@ -1,0 +1,5 @@
+reference/
+build/
+__pycache__/
+pack/Models/
+pack/Textures/*.png

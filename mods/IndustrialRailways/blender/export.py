@@ -1,0 +1,119 @@
+"""Export the Porter-type 0-4-0ST for the game: one FBX per gauge, and the keyframes of
+its clips (pack/Models/<model>-clips.json) for tools/IndustrialHeadlessBuild.cs, which
+builds the AnimationClips (the ADK build does not import FBX animation).
+
+  blender -b --factory-startup --python export.py -- --pack ../pack [--gauge 3ft] [--stack straight]
+
+Moving parts leave at their zero pose (crank angle 0, controls shut and centred), each an
+object pair named <part>__<material> with its origin on the part's pivot. The headless
+build puts each part under a pivot transform and keys that.
+
+Clips (sampled here in Blender space: x right, y forward, z up; the build maps them):
+  Drivers   one wheel revolution, rolling forward, over 1 s (the game sets clip time to
+            the revolution fraction)
+  Throttle  shut (0) to wide open (1)
+  Reverser  full reverse (0), centre (0.5), full forward (1)
+"""
+import argparse
+import json
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import bpy  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+
+import porter as P  # noqa: E402
+import porter_details as D  # noqa: E402
+
+DRIVER_SAMPLES = 72
+MAT_PREFIX = "porter-"
+
+
+def model_name(gauge):
+    return f"ir-porter-{gauge}"
+
+
+def clips(gauge):
+    g = P.GAUGES[gauge]
+    base = P.pose(0.0, g)
+    base.update(D.control_pose())
+
+    def delta(tr, names):
+        out = {}
+        for n in names:
+            (loc, rx), (loc0, rx0) = tr[n], base[n]
+            out[n] = [loc[0] - loc0[0], loc[1] - loc0[1], loc[2] - loc0[2], rx - rx0]
+        return out
+
+    running = [n for n in base if n not in ("throttle", "reverser")]
+    drivers = []
+    for i in range(DRIVER_SAMPLES + 1):
+        # rolling forward (+y) turns the wheels by negative angles about +x
+        theta = -2 * math.pi * i / DRIVER_SAMPLES
+        drivers.append(delta(P.pose(theta, g), running))
+    # unwrap: the wheel angle runs on to -2 pi rather than jumping back
+    throttle = [delta(D.control_pose(throttle=i / 10), ["throttle"]) for i in range(11)]
+    # Johnson bar forward = top toward the smokebox = negative angle about +x
+    reverser = [delta(D.control_pose(reverser=-(2 * i / 10 - 1)), ["reverser"]) for i in range(11)]
+
+    def pack(samples):
+        names = list(samples[0])
+        return {"length": 1.0, "parts": {n: [s[n] for s in samples] for n in names}}
+
+    return {"Drivers": pack(drivers), "Throttle": pack(throttle), "Reverser": pack(reverser)}
+
+
+def export(pack_dir, gauge, stack):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    mats = P.make_materials()
+    for key, m in mats.items():
+        m.name = MAT_PREFIX + key
+    objs, _ = P.build(gauge, stack, 0.0, mats)
+    moving = {"wheels_f", "wheels_r", "throttle", "reverser"} | {
+        f"{p}_{s}" for p in ("siderod", "mainrod", "crosshead", "rocker", "valverod") for s in "lr"}
+    tris = 0
+    turn = Matrix.Rotation(math.pi, 4, "Z")
+    for ob in objs:
+        mat = ob.data.materials[0].name[len(MAT_PREFIX):]
+        part = ob.name[: -(len(mat) + 1)]
+        ob.name = f"{part}__{mat}" if part in moving else f"body__{mat}"
+        # bake the pose rotation into the mesh, then turn the model so the smokebox
+        # faces Unity +Z (with these FBX axes Blender +y lands on Unity -z)
+        rot = ob.matrix_basis.to_3x3().to_4x4()
+        ob.data.transform(turn @ rot)
+        ob.location = turn @ ob.location
+        ob.rotation_euler = (0, 0, 0)
+        tris += sum(len(p.vertices) - 2 for p in ob.data.polygons)
+    models = os.path.join(pack_dir, "Models")
+    os.makedirs(models, exist_ok=True)
+    name = model_name(gauge)
+    path = os.path.join(models, name + ".fbx")
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.export_scene.fbx(
+        filepath=path, use_selection=True, axis_forward="Y", axis_up="Z",
+        apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=False,
+        mesh_smooth_type="OFF", use_triangles=True, use_tspace=False,
+        add_leaf_bones=False, path_mode="STRIP")
+    with open(os.path.join(models, name + "-clips.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(clips(gauge), f)
+    print(f"fbx {path} ({len(objs)} objects, {tris} triangles)")
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    p = argparse.ArgumentParser()
+    p.add_argument("--pack", required=True)
+    p.add_argument("--gauge", default="3ft", choices=sorted(P.GAUGES))
+    p.add_argument("--stack", default="straight", choices=sorted(P.STACKS))
+    o = p.parse_args(argv)
+    export(os.path.abspath(o.pack), o.gauge, o.stack)
+
+
+if __name__ == "__main__":
+    main()

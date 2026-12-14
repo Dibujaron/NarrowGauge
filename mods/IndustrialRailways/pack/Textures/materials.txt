@@ -1,0 +1,17 @@
+# name | base colour (hex) | mask texture (R metallic, G occlusion, A smoothness) | smoothness [| albedo texture [| normal map]]   (or SHARED:<path>)
+porter-body|353535|mgs_dielectric|0.55
+porter-smokebox|303030|mgs_dielectric|0.20
+porter-wood|815538|mgs_dielectric|0.45
+porter-trim|613F27|mgs_dielectric|0.50
+porter-roof|3F3F3F|mgs_dielectric|0.30
+porter-beam|4B423C|mgs_dielectric|0.30
+porter-chrome|F3F3F3|mgs_metal|0.95
+porter-steel|ADADAD|mgs_metal|0.50
+porter-wheel|383838|mgs_dielectric|0.50
+porter-tyre|AAAAAA|mgs_metal|0.65
+porter-brass|BCA26C|mgs_metal|0.50
+porter-interior|454545|mgs_dielectric|0.20
+porter-lamp|F3F1E1|mgs_dielectric|0.90
+porter-rope|C4B8A0|mgs_dielectric|0.10
+porter-lampcase|595D65|mgs_metal|0.65
+porter-glass|SHARED:Window/Railroader Window Glass (Shared)||

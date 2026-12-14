@@ -1,0 +1,14 @@
+{
+  "identifier": "dibujaron/industrial-railways",
+  "name": "Industrial Railways",
+  "author": "dibujaron",
+  "version": "0.0.1",
+  "description": "Original models of small industrial steam: a Porter-type 0-4-0 saddle tank, built from the maker's 1907 catalogue.",
+  "license": "Models, textures, configuration and scripts CC0",
+  "dependencies": {
+    "required": [
+      "rr/game >=0.6.3",
+      "rr/shared >=0.1.1"
+    ]
+  }
+}

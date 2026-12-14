@@ -1,0 +1,4412 @@
+{
+  "objects": [
+    {
+      "identifier": "dibujaron/ir-porter",
+      "metadata": {
+        "name": "H.K. Porter 0-4-0ST",
+        "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "tags": [
+          "steam",
+          "industrial"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "SteamLocomotive",
+        "publishedTractiveEffort": 4680,
+        "positionHead": 2.284,
+        "positionTail": -2.284,
+        "mainDriverIndex": 0,
+        "wheelsets": [
+          {
+            "offset": 0.062,
+            "length": 1.524,
+            "diameter": 0.6604,
+            "numberOfAxles": 2,
+            "animation": {
+              "clipName": "Drivers"
+            },
+            "transform": {
+              "path": null
+            }
+          }
+        ],
+        "pistonDiameterInches": 8.0,
+        "pistonStrokeInches": 14.0,
+        "maximumBoilerPressure": 160.0,
+        "totalHeatingSurface": 210.0,
+        "weightOnDrivers": 21600.0,
+        "length": 4.567,
+        "styles": {},
+        "defaultProperties": {},
+        "modelIdentifier": "./ir-porter-sg",
+        "carType": "LS",
+        "archetype": "LocomotiveSteam",
+        "visibleInPlacer": true,
+        "basePrice": 3500,
+        "baseRoadNumber": "1",
+        "weightEmpty": 21600,
+        "truckIdentifier": "",
+        "loadSlots": [
+          {
+            "maximumCapacity": 300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 250.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 1.524,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.3,
+          0.7,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "components": {
+          "chuff": {
+            "kind": "Chuff",
+            "engineSetIdentifier": "",
+            "enableSound": true,
+            "enableParticles": true,
+            "name": "Chuff",
+            "transform": {
+              "position": [
+                0,
+                2.9972,
+                1.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cylindercock": {
+            "kind": "CylinderCock",
+            "engineSetIdentifier": "",
+            "radius": 0.903,
+            "forwardOffset": 0.25,
+            "name": "CylinderCock",
+            "transform": {
+              "position": [
+                0,
+                0.2,
+                1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireboxeffect": {
+            "kind": "FireboxEffect",
+            "name": "FireboxEffect",
+            "transform": {
+              "position": [
+                0,
+                1.36,
+                -1.06
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0,
+                1.9,
+                2.09
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0,
+                2.82,
+                -2.09
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "whistle": {
+            "kind": "Whistle",
+            "defaultWhistleIdentifier": "",
+            "name": "Whistle",
+            "transform": {
+              "position": [
+                0,
+                2.75,
+                -0.47
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0,
+                2.28,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 0,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.55,
+                1.32,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "boiler-pressure": {
+            "kind": "Gauge",
+            "style": "BoilerPressure",
+            "name": "Boiler Pressure",
+            "transform": {
+              "position": [
+                -0.17,
+                1.62,
+                -1.07
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "main-reservoir-equalizing": {
+            "kind": "Gauge",
+            "style": "DualReservoirMainEq",
+            "name": "Main Reservoir Equalizing",
+            "transform": {
+              "position": [
+                0.52,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "brake-cylinder": {
+            "kind": "Gauge",
+            "style": "DualBrakeCylinderLine",
+            "name": "Brake Cylinder",
+            "transform": {
+              "position": [
+                0.7,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.38,
+                0.38,
+                0.38
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "sightglass": {
+            "kind": "PrefabControl",
+            "prefab": "SightGlass",
+            "name": "SightGlass",
+            "transform": {
+              "position": [
+                0.2,
+                1.3,
+                -1.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6t": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Train",
+            "name": "BS6T",
+            "transform": {
+              "position": [
+                0.94,
+                1.54,
+                -0.69
+              ],
+              "rotation": [
+                0.0,
+                0.8870108,
+                0.0,
+                -0.46174866
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6l": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Locomotive",
+            "name": "BS6L",
+            "transform": {
+              "position": [
+                0.98,
+                1.7,
+                -0.54
+              ],
+              "rotation": [
+                0.0,
+                0.8191521,
+                0.0,
+                -0.57357657
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6co": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6CutOut",
+            "name": "BS6CO",
+            "transform": {
+              "position": [
+                0.96,
+                1.22,
+                -0.64
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.4,
+                0.4,
+                0.4
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "hcbd": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "HCBD",
+            "transform": {
+              "position": [
+                1.04,
+                2.2,
+                -0.44
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.432,
+            "rotationDegrees": 30.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.432,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.082453,
+                0.702283,
+                -0.082453,
+                0.702283
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.78,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.78,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.8,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireman-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Fireman Seat",
+            "transform": {
+              "position": [
+                -0.8,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-right": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Right",
+            "transform": {
+              "position": [
+                0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-left": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Left",
+            "transform": {
+              "position": [
+                -0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0,
+                2.52,
+                -1.135
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "coal": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 0,
+            "name": "Coal",
+            "transform": {
+              "position": [
+                0,
+                1.32,
+                -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 1,
+            "name": "Water",
+            "transform": {
+              "position": [
+                0,
+                2.08,
+                0.66
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -1.11,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                1.11,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-porter-3ft",
+      "metadata": {
+        "name": "H.K. Porter 0-4-0ST (3 ft)",
+        "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "tags": [
+          "steam",
+          "industrial",
+          "gauge:3ft",
+          "family:dibujaron/ir-porter"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "SteamLocomotive",
+        "publishedTractiveEffort": 4680,
+        "positionHead": 2.284,
+        "positionTail": -2.284,
+        "mainDriverIndex": 0,
+        "wheelsets": [
+          {
+            "offset": 0.062,
+            "length": 1.524,
+            "diameter": 0.6604,
+            "numberOfAxles": 2,
+            "animation": {
+              "clipName": "Drivers"
+            },
+            "transform": {
+              "path": null
+            }
+          }
+        ],
+        "pistonDiameterInches": 8.0,
+        "pistonStrokeInches": 14.0,
+        "maximumBoilerPressure": 160.0,
+        "totalHeatingSurface": 210.0,
+        "weightOnDrivers": 21600.0,
+        "length": 4.567,
+        "styles": {},
+        "defaultProperties": {},
+        "modelIdentifier": "./ir-porter-3ft",
+        "carType": "LS",
+        "archetype": "LocomotiveSteam",
+        "visibleInPlacer": false,
+        "basePrice": 3500,
+        "baseRoadNumber": "1",
+        "weightEmpty": 21600,
+        "truckIdentifier": "",
+        "loadSlots": [
+          {
+            "maximumCapacity": 300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 250.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 1.524,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.3,
+          0.7,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "components": {
+          "chuff": {
+            "kind": "Chuff",
+            "engineSetIdentifier": "",
+            "enableSound": true,
+            "enableParticles": true,
+            "name": "Chuff",
+            "transform": {
+              "position": [
+                0,
+                2.9972,
+                1.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cylindercock": {
+            "kind": "CylinderCock",
+            "engineSetIdentifier": "",
+            "radius": 0.642,
+            "forwardOffset": 0.25,
+            "name": "CylinderCock",
+            "transform": {
+              "position": [
+                0,
+                0.2,
+                1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireboxeffect": {
+            "kind": "FireboxEffect",
+            "name": "FireboxEffect",
+            "transform": {
+              "position": [
+                0,
+                1.36,
+                -1.06
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0,
+                1.9,
+                2.09
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0,
+                2.82,
+                -2.09
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "whistle": {
+            "kind": "Whistle",
+            "defaultWhistleIdentifier": "",
+            "name": "Whistle",
+            "transform": {
+              "position": [
+                0,
+                2.75,
+                -0.47
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0,
+                2.28,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 0,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.55,
+                1.32,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "boiler-pressure": {
+            "kind": "Gauge",
+            "style": "BoilerPressure",
+            "name": "Boiler Pressure",
+            "transform": {
+              "position": [
+                -0.17,
+                1.62,
+                -1.07
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "main-reservoir-equalizing": {
+            "kind": "Gauge",
+            "style": "DualReservoirMainEq",
+            "name": "Main Reservoir Equalizing",
+            "transform": {
+              "position": [
+                0.52,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "brake-cylinder": {
+            "kind": "Gauge",
+            "style": "DualBrakeCylinderLine",
+            "name": "Brake Cylinder",
+            "transform": {
+              "position": [
+                0.7,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.38,
+                0.38,
+                0.38
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "sightglass": {
+            "kind": "PrefabControl",
+            "prefab": "SightGlass",
+            "name": "SightGlass",
+            "transform": {
+              "position": [
+                0.2,
+                1.3,
+                -1.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6t": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Train",
+            "name": "BS6T",
+            "transform": {
+              "position": [
+                0.72,
+                1.54,
+                -0.69
+              ],
+              "rotation": [
+                0.0,
+                0.8870108,
+                0.0,
+                -0.46174866
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6l": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Locomotive",
+            "name": "BS6L",
+            "transform": {
+              "position": [
+                0.76,
+                1.7,
+                -0.54
+              ],
+              "rotation": [
+                0.0,
+                0.8191521,
+                0.0,
+                -0.57357657
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6co": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6CutOut",
+            "name": "BS6CO",
+            "transform": {
+              "position": [
+                0.74,
+                1.22,
+                -0.64
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.4,
+                0.4,
+                0.4
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "hcbd": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "HCBD",
+            "transform": {
+              "position": [
+                0.82,
+                2.2,
+                -0.44
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.432,
+            "rotationDegrees": 30.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.432,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.082453,
+                0.702283,
+                -0.082453,
+                0.702283
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.78,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.78,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.58,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireman-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Fireman Seat",
+            "transform": {
+              "position": [
+                -0.58,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-right": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Right",
+            "transform": {
+              "position": [
+                0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-left": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Left",
+            "transform": {
+              "position": [
+                -0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0,
+                2.52,
+                -1.135
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "coal": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 0,
+            "name": "Coal",
+            "transform": {
+              "position": [
+                0,
+                1.32,
+                -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 1,
+            "name": "Water",
+            "transform": {
+              "position": [
+                0,
+                2.08,
+                0.66
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.89,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.89,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-porter-2ft",
+      "metadata": {
+        "name": "H.K. Porter 0-4-0ST (2 ft)",
+        "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "tags": [
+          "steam",
+          "industrial",
+          "gauge:2ft",
+          "family:dibujaron/ir-porter"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "SteamLocomotive",
+        "publishedTractiveEffort": 4680,
+        "positionHead": 2.284,
+        "positionTail": -2.284,
+        "mainDriverIndex": 0,
+        "wheelsets": [
+          {
+            "offset": 0.062,
+            "length": 1.524,
+            "diameter": 0.6604,
+            "numberOfAxles": 2,
+            "animation": {
+              "clipName": "Drivers"
+            },
+            "transform": {
+              "path": null
+            }
+          }
+        ],
+        "pistonDiameterInches": 8.0,
+        "pistonStrokeInches": 14.0,
+        "maximumBoilerPressure": 160.0,
+        "totalHeatingSurface": 210.0,
+        "weightOnDrivers": 21600.0,
+        "length": 4.567,
+        "styles": {},
+        "defaultProperties": {},
+        "modelIdentifier": "./ir-porter-2ft",
+        "carType": "LS",
+        "archetype": "LocomotiveSteam",
+        "visibleInPlacer": false,
+        "basePrice": 3500,
+        "baseRoadNumber": "1",
+        "weightEmpty": 21600,
+        "truckIdentifier": "",
+        "loadSlots": [
+          {
+            "maximumCapacity": 300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 250.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 1.524,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.3,
+          0.7,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "components": {
+          "chuff": {
+            "kind": "Chuff",
+            "engineSetIdentifier": "",
+            "enableSound": true,
+            "enableParticles": true,
+            "name": "Chuff",
+            "transform": {
+              "position": [
+                0,
+                2.9972,
+                1.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cylindercock": {
+            "kind": "CylinderCock",
+            "engineSetIdentifier": "",
+            "radius": 0.49,
+            "forwardOffset": 0.25,
+            "name": "CylinderCock",
+            "transform": {
+              "position": [
+                0,
+                0.2,
+                1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireboxeffect": {
+            "kind": "FireboxEffect",
+            "name": "FireboxEffect",
+            "transform": {
+              "position": [
+                0,
+                1.36,
+                -1.06
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0,
+                1.9,
+                2.09
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0,
+                2.82,
+                -2.09
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "whistle": {
+            "kind": "Whistle",
+            "defaultWhistleIdentifier": "",
+            "name": "Whistle",
+            "transform": {
+              "position": [
+                0,
+                2.75,
+                -0.47
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0,
+                2.28,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 0,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.55,
+                1.32,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "boiler-pressure": {
+            "kind": "Gauge",
+            "style": "BoilerPressure",
+            "name": "Boiler Pressure",
+            "transform": {
+              "position": [
+                -0.17,
+                1.62,
+                -1.07
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "main-reservoir-equalizing": {
+            "kind": "Gauge",
+            "style": "DualReservoirMainEq",
+            "name": "Main Reservoir Equalizing",
+            "transform": {
+              "position": [
+                0.52,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "brake-cylinder": {
+            "kind": "Gauge",
+            "style": "DualBrakeCylinderLine",
+            "name": "Brake Cylinder",
+            "transform": {
+              "position": [
+                0.7,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.38,
+                0.38,
+                0.38
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "sightglass": {
+            "kind": "PrefabControl",
+            "prefab": "SightGlass",
+            "name": "SightGlass",
+            "transform": {
+              "position": [
+                0.2,
+                1.3,
+                -1.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6t": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Train",
+            "name": "BS6T",
+            "transform": {
+              "position": [
+                0.58,
+                1.54,
+                -0.69
+              ],
+              "rotation": [
+                0.0,
+                0.8870108,
+                0.0,
+                -0.46174866
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6l": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Locomotive",
+            "name": "BS6L",
+            "transform": {
+              "position": [
+                0.62,
+                1.7,
+                -0.54
+              ],
+              "rotation": [
+                0.0,
+                0.8191521,
+                0.0,
+                -0.57357657
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6co": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6CutOut",
+            "name": "BS6CO",
+            "transform": {
+              "position": [
+                0.6,
+                1.22,
+                -0.64
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.4,
+                0.4,
+                0.4
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "hcbd": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "HCBD",
+            "transform": {
+              "position": [
+                0.68,
+                2.2,
+                -0.44
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.432,
+            "rotationDegrees": 30.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.432,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.082453,
+                0.702283,
+                -0.082453,
+                0.702283
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.78,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.78,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.44,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireman-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Fireman Seat",
+            "transform": {
+              "position": [
+                -0.44,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-right": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Right",
+            "transform": {
+              "position": [
+                0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-left": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Left",
+            "transform": {
+              "position": [
+                -0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0,
+                2.52,
+                -1.135
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "coal": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 0,
+            "name": "Coal",
+            "transform": {
+              "position": [
+                0,
+                1.32,
+                -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 1,
+            "name": "Water",
+            "transform": {
+              "position": [
+                0,
+                2.08,
+                0.66
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.75,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.75,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-porter-metre",
+      "metadata": {
+        "name": "H.K. Porter 0-4-0ST (metre)",
+        "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "tags": [
+          "steam",
+          "industrial",
+          "gauge:metre",
+          "family:dibujaron/ir-porter"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "SteamLocomotive",
+        "publishedTractiveEffort": 4680,
+        "positionHead": 2.284,
+        "positionTail": -2.284,
+        "mainDriverIndex": 0,
+        "wheelsets": [
+          {
+            "offset": 0.062,
+            "length": 1.524,
+            "diameter": 0.6604,
+            "numberOfAxles": 2,
+            "animation": {
+              "clipName": "Drivers"
+            },
+            "transform": {
+              "path": null
+            }
+          }
+        ],
+        "pistonDiameterInches": 8.0,
+        "pistonStrokeInches": 14.0,
+        "maximumBoilerPressure": 160.0,
+        "totalHeatingSurface": 210.0,
+        "weightOnDrivers": 21600.0,
+        "length": 4.567,
+        "styles": {},
+        "defaultProperties": {},
+        "modelIdentifier": "./ir-porter-metre",
+        "carType": "LS",
+        "archetype": "LocomotiveSteam",
+        "visibleInPlacer": false,
+        "basePrice": 3500,
+        "baseRoadNumber": "1",
+        "weightEmpty": 21600,
+        "truckIdentifier": "",
+        "loadSlots": [
+          {
+            "maximumCapacity": 300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 250.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 1.524,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.3,
+          0.7,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "components": {
+          "chuff": {
+            "kind": "Chuff",
+            "engineSetIdentifier": "",
+            "enableSound": true,
+            "enableParticles": true,
+            "name": "Chuff",
+            "transform": {
+              "position": [
+                0,
+                2.9972,
+                1.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cylindercock": {
+            "kind": "CylinderCock",
+            "engineSetIdentifier": "",
+            "radius": 0.685,
+            "forwardOffset": 0.25,
+            "name": "CylinderCock",
+            "transform": {
+              "position": [
+                0,
+                0.2,
+                1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireboxeffect": {
+            "kind": "FireboxEffect",
+            "name": "FireboxEffect",
+            "transform": {
+              "position": [
+                0,
+                1.36,
+                -1.06
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0,
+                1.9,
+                2.09
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0,
+                2.82,
+                -2.09
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "whistle": {
+            "kind": "Whistle",
+            "defaultWhistleIdentifier": "",
+            "name": "Whistle",
+            "transform": {
+              "position": [
+                0,
+                2.75,
+                -0.47
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0,
+                2.28,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 0,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.55,
+                1.32,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "boiler-pressure": {
+            "kind": "Gauge",
+            "style": "BoilerPressure",
+            "name": "Boiler Pressure",
+            "transform": {
+              "position": [
+                -0.17,
+                1.62,
+                -1.07
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "main-reservoir-equalizing": {
+            "kind": "Gauge",
+            "style": "DualReservoirMainEq",
+            "name": "Main Reservoir Equalizing",
+            "transform": {
+              "position": [
+                0.52,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "brake-cylinder": {
+            "kind": "Gauge",
+            "style": "DualBrakeCylinderLine",
+            "name": "Brake Cylinder",
+            "transform": {
+              "position": [
+                0.7,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.38,
+                0.38,
+                0.38
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "sightglass": {
+            "kind": "PrefabControl",
+            "prefab": "SightGlass",
+            "name": "SightGlass",
+            "transform": {
+              "position": [
+                0.2,
+                1.3,
+                -1.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6t": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Train",
+            "name": "BS6T",
+            "transform": {
+              "position": [
+                0.74,
+                1.54,
+                -0.69
+              ],
+              "rotation": [
+                0.0,
+                0.8870108,
+                0.0,
+                -0.46174866
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6l": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Locomotive",
+            "name": "BS6L",
+            "transform": {
+              "position": [
+                0.78,
+                1.7,
+                -0.54
+              ],
+              "rotation": [
+                0.0,
+                0.8191521,
+                0.0,
+                -0.57357657
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6co": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6CutOut",
+            "name": "BS6CO",
+            "transform": {
+              "position": [
+                0.76,
+                1.22,
+                -0.64
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.4,
+                0.4,
+                0.4
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "hcbd": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "HCBD",
+            "transform": {
+              "position": [
+                0.84,
+                2.2,
+                -0.44
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.432,
+            "rotationDegrees": 30.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.432,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.082453,
+                0.702283,
+                -0.082453,
+                0.702283
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.78,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.78,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.6,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireman-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Fireman Seat",
+            "transform": {
+              "position": [
+                -0.6,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-right": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Right",
+            "transform": {
+              "position": [
+                0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-left": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Left",
+            "transform": {
+              "position": [
+                -0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0,
+                2.52,
+                -1.135
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "coal": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 0,
+            "name": "Coal",
+            "transform": {
+              "position": [
+                0,
+                1.32,
+                -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 1,
+            "name": "Water",
+            "transform": {
+              "position": [
+                0,
+                2.08,
+                0.66
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.91,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.91,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "dibujaron/ir-porter-cape",
+      "metadata": {
+        "name": "H.K. Porter 0-4-0ST (3 ft 6 in)",
+        "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
+        "tags": [
+          "steam",
+          "industrial",
+          "gauge:3ft6in",
+          "family:dibujaron/ir-porter"
+        ],
+        "credits": "dibujaron"
+      },
+      "definition": {
+        "kind": "SteamLocomotive",
+        "publishedTractiveEffort": 4680,
+        "positionHead": 2.284,
+        "positionTail": -2.284,
+        "mainDriverIndex": 0,
+        "wheelsets": [
+          {
+            "offset": 0.062,
+            "length": 1.524,
+            "diameter": 0.6604,
+            "numberOfAxles": 2,
+            "animation": {
+              "clipName": "Drivers"
+            },
+            "transform": {
+              "path": null
+            }
+          }
+        ],
+        "pistonDiameterInches": 8.0,
+        "pistonStrokeInches": 14.0,
+        "maximumBoilerPressure": 160.0,
+        "totalHeatingSurface": 210.0,
+        "weightOnDrivers": 21600.0,
+        "length": 4.567,
+        "styles": {},
+        "defaultProperties": {},
+        "modelIdentifier": "./ir-porter-cape",
+        "carType": "LS",
+        "archetype": "LocomotiveSteam",
+        "visibleInPlacer": false,
+        "basePrice": 3500,
+        "baseRoadNumber": "1",
+        "weightEmpty": 21600,
+        "truckIdentifier": "",
+        "loadSlots": [
+          {
+            "maximumCapacity": 300.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 250.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 1.524,
+        "couplerHeight": 0.78,
+        "airHosePosition": [
+          0.3,
+          0.7,
+          0.0
+        ],
+        "brakeAnimations": [],
+        "components": {
+          "chuff": {
+            "kind": "Chuff",
+            "engineSetIdentifier": "",
+            "enableSound": true,
+            "enableParticles": true,
+            "name": "Chuff",
+            "transform": {
+              "position": [
+                0,
+                2.9972,
+                1.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cylindercock": {
+            "kind": "CylinderCock",
+            "engineSetIdentifier": "",
+            "radius": 0.718,
+            "forwardOffset": 0.25,
+            "name": "CylinderCock",
+            "transform": {
+              "position": [
+                0,
+                0.2,
+                1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireboxeffect": {
+            "kind": "FireboxEffect",
+            "name": "FireboxEffect",
+            "transform": {
+              "position": [
+                0,
+                1.36,
+                -1.06
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "front-headlight": {
+            "kind": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Front Headlight",
+            "transform": {
+              "position": [
+                0,
+                1.9,
+                2.09
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight": {
+            "kind": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0,
+                2.82,
+                -2.09
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "whistle": {
+            "kind": "Whistle",
+            "defaultWhistleIdentifier": "",
+            "name": "Whistle",
+            "transform": {
+              "position": [
+                0,
+                2.75,
+                -0.47
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0,
+                2.28,
+                1.0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 0,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.55,
+                1.32,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "boiler-pressure": {
+            "kind": "Gauge",
+            "style": "BoilerPressure",
+            "name": "Boiler Pressure",
+            "transform": {
+              "position": [
+                -0.17,
+                1.62,
+                -1.07
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "main-reservoir-equalizing": {
+            "kind": "Gauge",
+            "style": "DualReservoirMainEq",
+            "name": "Main Reservoir Equalizing",
+            "transform": {
+              "position": [
+                0.52,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "brake-cylinder": {
+            "kind": "Gauge",
+            "style": "DualBrakeCylinderLine",
+            "name": "Brake Cylinder",
+            "transform": {
+              "position": [
+                0.7,
+                1.7,
+                -0.32
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.38,
+                0.38,
+                0.38
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "sightglass": {
+            "kind": "PrefabControl",
+            "prefab": "SightGlass",
+            "name": "SightGlass",
+            "transform": {
+              "position": [
+                0.2,
+                1.3,
+                -1.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.55,
+                0.55,
+                0.55
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6t": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Train",
+            "name": "BS6T",
+            "transform": {
+              "position": [
+                0.78,
+                1.54,
+                -0.69
+              ],
+              "rotation": [
+                0.0,
+                0.8870108,
+                0.0,
+                -0.46174866
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6l": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6Locomotive",
+            "name": "BS6L",
+            "transform": {
+              "position": [
+                0.82,
+                1.7,
+                -0.54
+              ],
+              "rotation": [
+                0.0,
+                0.8191521,
+                0.0,
+                -0.57357657
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bs6co": {
+            "kind": "PrefabControl",
+            "prefab": "BrakeStand6CutOut",
+            "name": "BS6CO",
+            "transform": {
+              "position": [
+                0.8,
+                1.22,
+                -0.64
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.4,
+                0.4,
+                0.4
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "hcbd": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "HCBD",
+            "transform": {
+              "position": [
+                0.88,
+                2.2,
+                -0.44
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.6,
+                0.6,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.432,
+            "rotationDegrees": 30.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.432,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.082453,
+                0.702283,
+                -0.082453,
+                0.702283
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "Reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.78,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "center": [
+                0.78,
+                0.0,
+                0.0
+              ],
+              "radius": 0.04,
+              "height": 0.16
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "engineer-seat": {
+            "kind": "Seat",
+            "priority": 0,
+            "name": "Engineer Seat",
+            "transform": {
+              "position": [
+                0.64,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "fireman-seat": {
+            "kind": "Seat",
+            "priority": 1,
+            "name": "Fireman Seat",
+            "transform": {
+              "position": [
+                -0.64,
+                1.54,
+                -1.58
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-right": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Right",
+            "transform": {
+              "position": [
+                0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-ladder-left": {
+            "kind": "Ladder",
+            "height": 0.62,
+            "name": "Rear Ladder Left",
+            "transform": {
+              "position": [
+                -0.4,
+                0.32,
+                -2.1836
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0,
+                2.52,
+                -1.135
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "coal": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 0,
+            "name": "Coal",
+            "transform": {
+              "position": [
+                0,
+                1.32,
+                -1.68
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water": {
+            "kind": "LoadTarget",
+            "radius": 1.0,
+            "slotIndex": 1,
+            "name": "Water",
+            "transform": {
+              "position": [
+                0,
+                2.08,
+                0.66
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Left Number",
+            "transform": {
+              "position": [
+                -0.95,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-number": {
+            "kind": "Decal",
+            "size": [
+              0.55,
+              0.32,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering roadNumber cab",
+            "name": "Right Number",
+            "transform": {
+              "position": [
+                0.95,
+                1.45,
+                -1.135
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "left-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Left Lettering",
+            "transform": {
+              "position": [
+                -0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "right-lettering": {
+            "kind": "Decal",
+            "size": [
+              1.1,
+              0.26,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering",
+            "name": "Right Lettering",
+            "transform": {
+              "position": [
+                0.67,
+                1.37,
+                0.62
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    }
+  ]
+}
