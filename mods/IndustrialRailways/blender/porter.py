@@ -365,9 +365,9 @@ def frames(m, gauge):
                 m.box("body", xa, xc2, yy - 0.015, yy + 0.015, ZA - 0.14, 0.50)
     # cross-stretchers
     xi = p["frame_in"]
-    for y in (Y_BEAM_F - 0.3, (Y_AXF + Y_AXR) / 2, Y_BEAM_R + 0.3):
-        z0 = Z_SILL_042 if ARR == "042" and y < Y_SILL0 else 0.55
-        m.box("body", -xi, xi, y - 0.06, y + 0.06, z0, 0.75 if z0 < 0.75 else 0.78)
+    # (the 0-4-2's rear one is its bolster over the trailing axle, porter_trailing.body_bolster)
+    for y in (Y_BEAM_F - 0.3, (Y_AXF + Y_AXR) / 2) + (() if ARR == "042" else (Y_BEAM_R + 0.3,)):
+        m.box("body", -xi, xi, y - 0.06, y + 0.06, 0.55, 0.75)
 
 
 def splashers(m, gauge):

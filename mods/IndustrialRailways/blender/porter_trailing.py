@@ -8,7 +8,13 @@ the back doorway), the bunker over the truck, and the rear beam 1.25 m further b
 
 The truck is outside-framed after the No. 37 photograph (p. 50): journal boxes outside the
 wheels in pedestals, a short leaf spring over each, a transom ahead of the wheels, and a radius
-bar forward to its pin. The game swings it to the track about its axle (the wheelset transform
+bar forward to its pin. The caption says it "has pivotal, lateral, and radial-bar motion": the
+radius bar only steers and draws it; the engine's weight comes down through a centre bearing on
+a bolster over the axle, which turns and slides sideways under a wide slide plate on the
+engine's own cross-bolster. Load path: frame sills, body bolster, slide plate, centre bearing,
+truck bolster, side frames, spring hangers, springs, saddle pins, journal boxes, axle. With the
+bearing over the axle it sits on the game's pivot, so the two stay together on curves; the truck
+shifts a few cm sideways under the plate there, as the real one did. The game swings it to the track about its axle (the wheelset transform
 "trailing") and turns its wheels with the "Trailing" clip ("trailingwheels", inside it).
 
 Coordinates as porter.py: X across, Y forward, Z up, metres; the bunker and gangway are body
@@ -157,9 +163,30 @@ def bunker(m, gname):
     m.box("body", -0.06, 0.06, yr - 0.06, yr, Z_BK - 0.20, Z_BK - 0.17)
 
 
+BEARING_Z = 0.345                 # truck centre bearing top, above the axle (true heights)
+
+
+def body_bolster(m, gname):
+    """The engine's cross-bolster between the frame sills over the trailing axle, and the slide
+    plate under it that the truck's centre bearing carries (body heights)."""
+    pl = P.planes(P.GAUGES[gname])
+    xi = pl["frame_in"]
+    y = P.Y_AXT
+    zs = P.Z_SILL_042
+    m.box("body", -xi, xi, y - 0.08, y + 0.08, zs, 0.78)
+    for s in (-1, 1):                                       # gussets to the sills
+        m.box("body", *sorted((s * (xi - 0.12), s * xi)), y - 0.11, y + 0.11, zs, zs + 0.03)
+    zp = BEARING_Z + P.R_T + P.DROP                         # plate face, in body heights
+    m.box("steel", -0.16, 0.16, y - 0.09, y + 0.09, zp, zs)
+    for x in (-0.12, 0.12):
+        for dy in (-0.06, 0.06):
+            nut(m, "steel", (x, y + dy, zp), (0, 0, -1), r=0.012, h=0.01)
+
+
 def body_parts(m, gname):
     gangway(m, gname)
     bunker(m, gname)
+    body_bolster(m, gname)
 
 
 # --- the truck (its own pivot space: origin on the axle centre) -----------------------------
@@ -192,6 +219,19 @@ def trailing_truck(m, gauge):
             bx("steel", xm - 0.025, xm + 0.025, e * 0.21 - 0.01, e * 0.21 + 0.01, 0.20, 0.30)
         for y in (-0.30, 0.40):
             nut(m, "steel", (s * xb1, y, 0.175), (s, 0, 0), r=0.011, h=0.008)
+    # bolster across over the axle, just clear of the wheel tops, on knees from the side frames;
+    # the centre bearing on it carries the engine (body_bolster)
+    zb0, zb1 = 0.25, 0.32
+    m.box("body", -xb0, xb0, -0.08, 0.08, zb0, zb1)
+    for s in (-1, 1):
+        m.box("body", *sorted((s * (xb0 - 0.025), s * xb1)), -0.10, 0.10, 0.20, zb1)     # knee onto the frame
+        for dy in (-0.06, 0.06):
+            nut(m, "steel", (s * xb1, dy, 0.27), (s, 0, 0), r=0.011, h=0.008)
+    revolve(m, "body", (0, 0, zb1), (0, 0, 1), [(0, 0.11), (0.012, 0.11), (0.012, 0.085), (0.015, 0.085),
+                                                (0.015, 0.0)], seg=24)            # centre casting
+    m.cyl("steel", (0, 0, (zb1 + 0.015 + BEARING_Z) / 2), "z", 0.075,
+          BEARING_Z - zb1 - 0.015, seg=24)                                      # the bearing
+    m.cyl("steel", (0, 0, BEARING_Z + 0.02), "z", 0.02, 0.06, seg=10)           # king pin up into the plate's slot
     # transom across ahead of the wheels, under the engine's frames; radius bars to the pin
     yt = 0.42
     m.box("body", -xb1, xb1, yt - 0.04, yt + 0.04, 0.05, 0.13)
