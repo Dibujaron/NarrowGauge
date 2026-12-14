@@ -199,6 +199,10 @@ def bar(m, mat, a, b, w, t, x):
 
 def smooth(objs, deg=35):
     for ob in objs:
+        mats = ob.data.materials
+        if mats and mats[0] and mats[0].name.endswith("coal"):
+            ob.data.shade_flat()                 # lumps read by their facets
+            continue
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(deg))
 

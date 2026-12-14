@@ -4,7 +4,8 @@ A load is a thin, lumpy surface (a heightfield heaped in the middle, with a shor
 edges) and loose lumps scattered over it (jittered octahedra). It is the moving part "coalload":
 the game's LoadAnimation sets the "Coal" clip to the fill fraction (0 empty, 1 full), and the
 clip lowers the whole surface by up to COAL_DROP of its space. The walls of the bunker or bin
-hide its sides, so only the top shows; empty, a thin layer is left on the floor.
+hide its sides, so only the top shows; empty, a thin layer is left on the floor. Coal is
+flat-shaded (geom.smooth), so every facet catches the light.
 
 Built in body coordinates (as porter.py: X across, Y forward, Z up; drawn high by DROP), about
 the body origin, so the part's pivot is the body origin lowered by DROP.
@@ -12,7 +13,8 @@ the body origin, so the part's pivot is the body origin lowered by DROP.
 import math
 import random
 
-LUMPS_PER_M2 = 260
+LUMP_STEP = 0.045                 # one loose lump per this-sized cell
+JITTER = 0.01
 SKIRT = 0.04
 
 
@@ -46,7 +48,8 @@ def coal_load(m, x0, x1, y0, y1, z_edge, z_peak, seed=1, res=0.045, mat="coal"):
         return h
 
     grid = [[(x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny) for i in range(nx + 1)] for j in range(ny + 1)]
-    pts = [[(x, y, height(x, y)) for x, y in row] for row in grid]
+    # each vertex jittered a little up or down, so the surface breaks into facets
+    pts = [[(x, y, height(x, y) + rnd.uniform(-1, 1) * JITTER) for x, y in row] for row in grid]
     polys = []
     for j in range(ny):
         for i in range(nx):
@@ -63,16 +66,19 @@ def coal_load(m, x0, x1, y0, y1, z_edge, z_peak, seed=1, res=0.045, mat="coal"):
         polys.append((q, p, (p[0], p[1], p[2] - SKIRT), (q[0], q[1], q[2] - SKIRT)))
     m.faces(mat, polys)
     # loose lumps lying on the surface
-    for _ in range(int(area * LUMPS_PER_M2)):
-        x = rnd.uniform(x0 + 0.04, x1 - 0.04)
-        y = rnd.uniform(y0 + 0.04, y1 - 0.04)
-        lump(m, mat, (x, y, height(x, y)), rnd.uniform(0.012, 0.035) * (1.6 if rnd.random() < 0.1 else 1.0), rnd)
+    # loose lumps carpeting the whole surface: one per cell of a jittered grid, a few big ones
+    for j in range(round((y1 - y0) / LUMP_STEP)):
+        for i in range(round((x1 - x0) / LUMP_STEP)):
+            x = min(max(x0 + (i + rnd.uniform(0.1, 0.9)) * LUMP_STEP, x0 + 0.025), x1 - 0.025)
+            y = min(max(y0 + (j + rnd.uniform(0.1, 0.9)) * LUMP_STEP, y0 + 0.025), y1 - 0.025)
+            size = rnd.uniform(0.022, 0.04) * (1.7 if rnd.random() < 0.08 else 1.0)
+            lump(m, mat, (x, y, height(x, y)), size, rnd)
 
 
 def lump(m, mat, base, size, rnd):
     """A jittered octahedron, its lower part sunk into the heap."""
     sx, sy, sz = (size * rnd.uniform(0.7, 1.3) for _ in range(3))
-    sz *= 0.55
+    sz *= 0.65
     yaw, tilt = rnd.uniform(0, 2 * math.pi), rnd.uniform(-0.5, 0.5)
     cy, syw, ct, st = math.cos(yaw), math.sin(yaw), math.cos(tilt), math.sin(tilt)
 
