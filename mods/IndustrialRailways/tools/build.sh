@@ -11,11 +11,13 @@ MODDEV="${MODDEV:-$USERPROFILE/Documents/Railroader/ModDev}"
 DIR=IndustrialRailways
 DEST="$ADK/Assets/AssetPacks/$DIR"
 
-# the game keeps ModDev bundles open: rewriting one under a running game crashes it on next load
-if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
-  echo "Railroader is running: close it before building (the install would crash it)." >&2
-  exit 1
-fi
+# Unity builds into a staging folder, then the files are swapped into ModDev. A running game
+# holds the old Bundle open and reads it lazily: rewriting it in place crashes the game on its
+# next load ("Archive file was modified while it was opened"). Renaming an open file is allowed,
+# so each old file is moved aside (the game keeps reading it) and the new one is put in its place.
+# The game picks up the new build on its next launch.
+STAGE="$HERE/build/stage"
+OLD="$MODDEV/../.ir-old"
 
 if [ "${1:-}" != "--no-blender" ]; then
   for g in sg 3ft 2ft metre cape; do
@@ -41,6 +43,26 @@ cp "$HERE/tools/IndustrialHeadlessBuild.cs" "$ADK/Assets/Scripts/AssetPack/Edito
 LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
 "$UNITY" -batchmode -quit -nographics -projectPath "$(cygpath -w "$ADK")" \
   -executeMethod AssetPack.Editor.IndustrialHeadlessBuild.Run -packDir "$DIR" \
-  -modDev "$(cygpath -w "$MODDEV")" -logFile "$(cygpath -w "$LOG")" || true
+  -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|prefab |material |porter |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
 grep -q "HEADLESS BUILD OK" "$LOG"
+
+# install: clear out files set aside by earlier installs (any still open are left for next time),
+# move the live files aside, copy the new ones in, and drop files the new build no longer has
+mkdir -p "$OLD" "$MODDEV/$DIR"
+rm -rf "$OLD"/* 2>/dev/null || true
+stamp=$(date +%Y%m%d-%H%M%S)
+( cd "$MODDEV/$DIR" && find . -type f ) | while read -r f; do
+  f=${f#./}
+  if [ ! -e "$STAGE/$DIR/$f" ] || ! cmp -s "$STAGE/$DIR/$f" "$MODDEV/$DIR/$f"; then
+    mkdir -p "$(dirname "$OLD/$stamp/$f")"
+    mv "$MODDEV/$DIR/$f" "$OLD/$stamp/$f"
+  fi
+done
+( cd "$STAGE/$DIR" && find . -type f ) | while read -r f; do
+  f=${f#./}
+  [ -e "$MODDEV/$DIR/$f" ] && continue
+  mkdir -p "$(dirname "$MODDEV/$DIR/$f")"
+  cp "$STAGE/$DIR/$f" "$MODDEV/$DIR/$f"
+done
+echo "installed to $MODDEV/$DIR (a running game keeps the old build until it restarts)"
