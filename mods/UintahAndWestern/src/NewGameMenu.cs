@@ -21,7 +21,7 @@ namespace UintahAndWestern
         // Placeholder names (author to settle; punchlist item 9).
         internal const string StartName = "Copper Boom Start";
         internal const string CompanyBlurb =
-            "<style=p>Run the Rio Grande's narrow-gauge line into the Uinta Basin. Haul copper ore from Dyer down to the " +
+            "<style=p>Run a narrow gauge line into the Uinta Basin. Haul copper ore from Dyer down to the " +
             "smelter at Wellington, and build out sidings, branches and the road's own coal mine.</style>";
 
         private static readonly AccessTools.FieldRef<NewGameMenu, string> MapIdentifier =
