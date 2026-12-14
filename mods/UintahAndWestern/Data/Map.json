@@ -128270,111 +128270,75 @@
           0.0
         ]
       },
-      "N-sd-vernal-coal-ae08-000": {
-        "position": [
-          44144.632,
-          1635.791,
-          28211.601
-        ],
-        "rotation": [
-          0.239,
-          69.222,
-          0.0
-        ]
-      },
-      "N-sd-vernal-coal-3d66-001": {
-        "position": [
-          44174.907,
-          1635.635,
-          28228.436
-        ],
-        "rotation": [
-          0.275,
-          52.625,
-          0.0
-        ]
-      },
-      "N-sd-vernal-coal-6ba1-002": {
-        "position": [
-          44192.787,
-          1635.521,
-          28242.094
-        ],
-        "rotation": [
-          0.311,
-          52.624,
-          0.0
-        ]
-      },
-      "N-sd-vernal-coal-f256-003": {
-        "position": [
-          44210.667,
-          1635.389,
-          28255.753
-        ],
-        "rotation": [
-          0.364,
-          52.624,
-          0.0
-        ]
-      },
       "N-sd-dutchcoal-a859-000": {
         "position": [
-          -18091.237,
-          1781.393,
-          -42711.524
+          -18052.693,
+          1780.313,
+          -42750.772
         ],
         "rotation": [
-          1.149,
-          152.114,
+          0.881,
+          161.361,
           0.0
         ]
       },
       "N-sd-dutchcoal-38bd-001": {
         "position": [
-          -18070.787,
-          1780.715,
-          -42739.484
+          -18040.99,
+          1780.144,
+          -42769.826
         ],
         "rotation": [
-          1.227,
+          -0.038,
           135.519,
           0.0
         ]
       },
       "N-sd-dutchcoal-06cd-002": {
         "position": [
-          -18056.54,
-          1780.319,
-          -42753.992
+          -18029.779,
+          1780.234,
+          -42781.241
         ],
         "rotation": [
-          0.895,
+          -0.546,
           135.519,
           0.0
         ]
       },
-      "N-sd-dutchcoal-a30d-003": {
+      "N-sd-vernal-coal-ae08-000": {
         "position": [
-          -18042.293,
-          1780.144,
-          -42768.499
+          44174.445,
+          1635.62,
+          28234.375
         ],
         "rotation": [
-          0.042,
-          135.519,
+          0.279,
+          78.467,
           0.0
         ]
       },
-      "N-sd-dutchcoal-1957-004": {
+      "N-sd-vernal-coal-3d66-001": {
         "position": [
-          -18028.045,
-          1780.259,
-          -42783.007
+          44194.799,
+          1635.507,
+          28243.631
         ],
         "rotation": [
-          -0.588,
-          135.518,
+          0.315,
+          52.624,
+          0.0
+        ]
+      },
+      "N-sd-vernal-coal-6ba1-002": {
+        "position": [
+          44212.282,
+          1635.376,
+          28256.986
+        ],
+        "rotation": [
+          0.367,
+          52.624,
           0.0
         ]
       }
@@ -171147,24 +171111,8 @@
         "a": "N-yd-my-00d9-0147",
         "b": "N-yd-my-936f-0136"
       },
-      "S-sd-vernal-coal-4901-000": {
-        "a": "N-vs-be2f-070050",
-        "b": "N-sd-vernal-coal-ae08-000"
-      },
-      "S-sd-vernal-coal-4cac-001": {
-        "a": "N-sd-vernal-coal-ae08-000",
-        "b": "N-sd-vernal-coal-3d66-001"
-      },
-      "S-sd-vernal-coal-28b3-002": {
-        "a": "N-sd-vernal-coal-3d66-001",
-        "b": "N-sd-vernal-coal-6ba1-002"
-      },
-      "S-sd-vernal-coal-ccaf-003": {
-        "a": "N-sd-vernal-coal-6ba1-002",
-        "b": "N-sd-vernal-coal-f256-003"
-      },
       "S-sd-dutchcoal-0c32-000": {
-        "a": "N-sd-dutch-2ff6-001",
+        "a": "N-sd-dutch-9f5a-004",
         "b": "N-sd-dutchcoal-a859-000"
       },
       "S-sd-dutchcoal-0d97-001": {
@@ -171175,13 +171123,17 @@
         "a": "N-sd-dutchcoal-38bd-001",
         "b": "N-sd-dutchcoal-06cd-002"
       },
-      "S-sd-dutchcoal-d0e2-003": {
-        "a": "N-sd-dutchcoal-06cd-002",
-        "b": "N-sd-dutchcoal-a30d-003"
+      "S-sd-vernal-coal-4901-000": {
+        "a": "N-vs-fc17-070100",
+        "b": "N-sd-vernal-coal-ae08-000"
       },
-      "S-sd-dutchcoal-33cd-004": {
-        "a": "N-sd-dutchcoal-a30d-003",
-        "b": "N-sd-dutchcoal-1957-004"
+      "S-sd-vernal-coal-4cac-001": {
+        "a": "N-sd-vernal-coal-ae08-000",
+        "b": "N-sd-vernal-coal-3d66-001"
+      },
+      "S-sd-vernal-coal-28b3-002": {
+        "a": "N-sd-vernal-coal-3d66-001",
+        "b": "N-sd-vernal-coal-6ba1-002"
       }
     },
     "turntables": {
@@ -908359,8 +908311,8 @@
             "usesContract": false,
             "trackSpans": {
               "dutch-coal": [
-                "S-sd-dutchcoal-d0e2-003|a|18.900",
-                "S-sd-dutchcoal-33cd-004|b|1.789"
+                "S-sd-dutchcoal-0d97-001|a|17.886",
+                "S-sd-dutchcoal-ce4b-002|b|0.010"
               ]
             },
             "components": {
@@ -909036,8 +908988,8 @@
             "usesContract": false,
             "trackSpans": {
               "vernal-coal": [
-                "S-sd-vernal-coal-28b3-002|a|21.307",
-                "S-sd-vernal-coal-ccaf-003|b|3.534"
+                "S-sd-vernal-coal-4cac-001|a|18.268",
+                "S-sd-vernal-coal-28b3-002|b|5.696"
               ]
             },
             "components": {
