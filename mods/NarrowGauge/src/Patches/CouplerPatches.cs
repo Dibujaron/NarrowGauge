@@ -25,8 +25,7 @@ namespace NarrowGauge.Patches
         // coupler-local frame: +z out of the car, origin at the pivot, which is Coupler.Inset (0.276 m) in
         // from the car's end (the knuckle face)
         private const float End = 0.276f;
-        // close to the coupling point: link-and-pin cars ride with their buffer beams a hand apart
-        private const float Mouth = End - 0.02f;     // face of the drawhead
+        private const float Mouth = End - 0.06f;     // face of the drawhead
         private const float PinZ = Mouth - 0.07f;    // the coupling pin through the drawhead
         private const float KnuckleThroat = End - 0.05f;
         private const float LinkWidth = 0.075f;      // over the bars' centres

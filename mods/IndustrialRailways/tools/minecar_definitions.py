@@ -16,7 +16,7 @@ L_BOX, T_PLANK = 2.10, 0.05
 HL = L_BOX / 2
 Z_FLOOR, Z_TOP = 0.47, 1.08
 Z_COUPLER = 0.50
-HEAD = HL + 0.07                 # bumper face (minecar.BUMPER_OUT)
+HEAD = HL + 0.10                 # bumper face
 
 
 def box_hw(g):
@@ -105,8 +105,7 @@ def car(gauge, ident, name, tags, visible):
     # coal at about 50 lb/ft3 (800 kg/m3) heaped a little: the 3 ft car takes about 2 1/2 tons
     capacity = round(volume * 1.1 * 800 / 0.4536, -2)
     empty = round(1000 + 900 * (2 * hw), -1)          # oak box and iron: ~2,200 lb for the 3 ft car
-    from definitions import COUPLER_REACH
-    length = 2 * (HEAD + COUPLER_REACH)               # to the coupling points (as the Porter)
+    length = 2 * (HEAD + 0.15)                        # to the knuckle faces (as the Porter)
     components = [
         comp("LoadTarget", "Load", tf((0, Z_TOP + 0.2, 0)), radius=1.5, slotIndex=0),
         comp("LoadModelVolume", "LoadModelVolume", tf((0, (Z_FLOOR + Z_TOP + 0.25) / 2, 0)), slotIndex=0,

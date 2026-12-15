@@ -20,7 +20,6 @@ IN = 0.0254
 # --- blender/porter.py numbers (keep in step) ---
 DROP = 0.10                      # the body is drawn this much high and lowered at assembly
 Z_COUPLER = 0.62
-COUPLER_REACH = 0.06            # coupling point past the beam face (minecar_definitions uses it too)
 R = 13 * IN                      # driver radius
 Y_AXF, WHEELBASE = 0.70, 60 * IN
 Y_AXR = Y_AXF - WHEELBASE
@@ -290,10 +289,8 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
         components.append(comp("Decal", "Rear Number", tf(u(0, bunk_back - 0.005, 1.40)), size=[0.55, 0.32, 0.05],
                                content="RoadNumber", image=None, styleClass="lettering roadNumber"))
     components += option_components(gauge, ext, cs)
-    # the coupling point, just past the beam: link-and-pin cars ran with their beams nearly touching
-    # (the game spaces coupled cars by their lengths; a knuckle would want ~0.15)
-    head = HALF + COUPLER_REACH
-    tail_pos = tail + COUPLER_REACH
+    head = HALF + 0.15                     # knuckle face; the open head reaches ~0.3 m past it
+    tail_pos = tail + 0.15
     drivers = {"offset": round((Y_AXF + Y_AXR) / 2, 4), "length": round(WHEELBASE, 4),
                "diameter": round(2 * R, 4), "numberOfAxles": 2,
                "animation": {"clipName": "Drivers"}, "transform": {"path": None}}
