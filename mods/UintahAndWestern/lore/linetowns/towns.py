@@ -312,17 +312,37 @@ if want('mth'):
     mill_buildings(S, F, 'mountain-home-mill', 'Mountain Home Lumber Co.', 1914)
 
 # Moon Lake: the dam builders' camp at the end of the Mountain Home Branch (second stage), by the dam's west end
-# where the track stops: a bunkhouse, the cook house, the engineer's office, a few cabins and a powder house.
+# where the track stops. Was 7 buildings inside 40 m with no depot (author, 2026-12-13). Now: the depot at the station's
+# platform (rail -> station 'moon-lake', S-mu km 23.70-23.84), a camp road along the track on the depot's side, and the
+# camp strung out along it, each building on the best ground in its own 30 m window: the engineer's office and the
+# commissary toward the end of track, the cook house and bunkhouses back along the road, cabins beyond, the powder house
+# well off past them (a powder magazine keeps its distance).
 if want('ml'):
-    c = np.array([-36533.5, 40762.9]); S = place('ml', 'Moon Lake dam camp', box_around(c, 350)); F = Frame(S, c, 'mu')
+    c, _, _ = station(M, 'moon-lake'); S = place('ml', 'Moon Lake dam camp', box_around(c, 450)); F = Frame(S, c, 'mu')
     rng = random.Random(1935)
-    for k, (ident, label) in enumerate([(N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (N_ + 'wp-y-section-house', 'Cook house'),
-                                        ('rr/utility-shed', "Engineer's office"), ('rr/rural-house-01', 'Cabin'), ('rr/rural-house-01', 'Cabin'),
-                                        ('rr/1860s-farm-house', 'Cabin'), ('rr/utility-shed', 'Powder house')]):
-        for side in (1, -1):
-            sp = spot(S, F, (-160 + 22 * k - 20, -160 + 22 * k + 20), (side * 16, side * 60), clear=5.0, size=12, step=4.0)
-            if sp and place_free(S, ident, F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label=label, folder='Camp',
-                                 rng=rng, clear=5.0, max_relief=3.5): break
+    end = local(F, -36533.5, 40762.9)[0]; dn = 1 if end > 0 else -1    # dn: toward the end of track
+    sd, sp = 1, spot(S, F, (-40, 40), (14, 14), want=None, clear=4.0, size=16)
+    if not sp: sd, sp = -1, spot(S, F, (-40, 40), (-14, -14), want=None, clear=4.0, size=16)
+    s_d = sp[0] if sp else 0.0
+    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', 'Moon Lake depot')
+    road = (s_d - dn * 250, end - dn * 3)                  # back toward Mountain Home past the camp; stops at the end of track
+    S.street('road', 'Moon Lake camp road', frame_lines(F, 'road', road[0], road[1], sd * 32.0), 6.0, ends=(6.0, 6.0))
+    S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 32.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
+    # the end of track is only ~110 m past the depot, so the camp strings out back along the road from the depot
+    camp = [(N_ + 'wp-y-carcross-shed', "Engineer's office", 45), (N_ + 'wp-y-section-house', 'Cook house', -40),
+            (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -80), (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -120),
+            ('rr/utility-shed', 'Commissary', 85), ('rr/rural-house-01', 'Cabin', -160), ('rr/1860s-farm-house', 'Cabin', -190),
+            ('rr/rural-house-01', 'Cabin', -215)]
+    for ident, label, m in camp:                           # m: metres from the depot toward the end of track
+        s0 = s_d + dn * m; sp_ = None
+        for o_rng in ((sd * 42, sd * 60), (sd * 12, sd * 22), (-sd * 16, -sd * 40)):    # beyond the road, between road and track, across the track
+            sp_ = spot(S, F, (s0 - 15, s0 + 15), tuple(sorted(o_rng)), clear=6.0, size=14, step=4.0)
+            if sp_ and place_free(S, ident, F.P(*sp_), F.toward_track(int(np.sign(sp_[1])), sp_[0]), label=label, folder='Camp',
+                                  rng=rng, clear=6.0, max_relief=3.5): break
+            sp_ = None
+        if not sp_: S.notes.append(f'Moon Lake: no room for the {label.lower()} near {m} m')
+    sp_ = spot(S, F, (s_d - dn * 340, s_d - dn * 280), tuple(sorted((sd * 40, sd * 90))), clear=10.0, size=10, step=5.0)   # past the camp
+    if sp_: place_free(S, 'rr/utility-shed', F.P(*sp_), F.toward_track(sd, sp_[0]), label='Powder house', folder='Camp', rng=rng, clear=8.0, max_relief=3.5)
 
 # The Nutter cattle outfit's headquarters (Preston Nutter ran cattle in this country; where his headquarters stood is
 # not checked): the best flat bench beside the main in Nine Mile Canyon between Minnie Maud and Harper, a ranch
@@ -363,6 +383,17 @@ if want('fdi'):                                            # Fort Duchesne: the 
     beside_house('fdi', 'Fort Duchesne Quartermaster', 'fort-duchesne-house', 'vs', [
         (100, 10, 'rr/freight-house-general', 'Quartermaster storehouse'),
         (165, 10, 'rr/coal-dealer-shed', 'Quartermaster coal shed')], 1886)
+if want('gfi'):                                            # Grasshopper Flat tie camp (author, 2026-12-13: "bare"): tie stacks
+    LP = 'rtm.mow.aggregate-lumber-pack/lumber-planks'     # and a lumber pile on the house track, the tie mill, the camp
+    beside_house('gfi', 'Grasshopper Flat Tie Camp', 'gf-tiecamp', 'vu', [   # behind; spans: ties 40-90 m, lumber 95-140 m
+        (48, 6, LP, 'Tie stack'), (60, 6, LP, 'Tie stack'), (72, 6, LP, 'Tie stack'), (84, 6, LP, 'Tie stack'),
+        (104, 6, LP, 'Lumber pile'), (118, 6, LP, 'Lumber pile'), (132, 6, LP, 'Lumber pile'),
+        (70, 28, N_ + 'wp-y-carcross-maintenance-shed', 'Tie mill'),
+        (115, 30, N_ + 'wp-y-carcross-shed', 'Lumber shed'),
+        (40, 55, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
+        (85, 60, N_ + 'wp-y-section-house', 'Cook shack'),
+        (130, 58, 'rr/utility-shed', 'Camp office'),
+        (150, 40, 'rr/utility-shed', 'Saw filer\'s shed')], 1908)
 
 
 # ===================================================================================================================

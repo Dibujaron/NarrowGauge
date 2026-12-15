@@ -3,15 +3,15 @@
   "area": "uw-grasshopper-tiecamp",
   "prefix": "S-sd-gf-tiecamp-",
   "areaDef": {"name": "Grasshopper Flat Tie Camp", "at": [39445.0, 55740.0], "radius": 180.0, "tagColor": "6b8e5aff", "order": 160},
-  "_doc": "The plateau tie and timber camp at Grasshopper Flat (punchlist item 8; lore/branches.md: the mine's own timber, ties for the road), written by tools/industry_to_map.py --site gf. Its track is a double-ended house track left of the Vernal Subdivision above Vernal (tools/siding_to_map.py --name gf-tiecamp --line vu --km 58.667 58.90 --side left; 232 m, ~141 m clear, -1.7%; open from the start, not a milestone), carved with roadbed.py --only 'rail-sd-gf-tiecamp*'. Ties: an IndustryLoader (loads sold off the line) and an IndustrySeller beside it, so the company buys its own ties here for the milestones (ledger MaintenanceOfWay; waybill an empty to it), as the Nine Mile pit does ballast. Lumber out, sold off the line. Rates are a first cut (2026-12-13), not yet in lore/progression.md: ties 160,000 lb/day at T5 (about two flatcars), lumber 91,000 (the floor). The Grasshopper water tower moved 50 m west (km 58.60) to keep 30 m from the house track's switch.",
+  "_doc": "The plateau tie and timber camp at Grasshopper Flat (punchlist item 8; lore/branches.md: the mine's own timber, ties for the road), written by tools/industry_to_map.py --site gf. Its track is a single-ended house track left of the Vernal Subdivision above Vernal, switch at km 58.667 facing Vernal (tools/siding_to_map.py --name gf-tiecamp --line vu --km 58.667 58.90 --side left --stub a --stub-length 110 --radius 60; 143 m, ~110 m clear, -1.7%; open from the start, not a milestone; re-laid single-ended 2026-12-14, it was double-ended), carved with roadbed.py --only 'rail-sd-gf-tiecamp*'. Ties: an IndustryLoader (loads sold off the line) and an IndustrySeller beside it, so the company buys its own ties here for the milestones (ledger MaintenanceOfWay; waybill an empty to it), as the Nine Mile pit does ballast. Lumber out, sold off the line. Rates are a first cut (2026-12-13), not yet in lore/progression.md: ties 160,000 lb/day at T5 (about two flatcars), lumber 91,000 (the floor). The Grasshopper water tower moved 50 m west (km 58.60) to keep 30 m from the house track's switch.",
   "industries": {
     "uw-grasshopper-tiecamp": {
       "name": "Grasshopper Flat Tie Camp",
       "at": [39445.0, 55740.0],
       "usesContract": true,
       "spans": {
-        "ties": ["rail:rail-sd-gf-tiecamp-00", 45, 125],
-        "lumber": ["rail:rail-sd-gf-tiecamp-00", 135, 188]
+        "ties": ["rail:rail-sd-gf-tiecamp-00", 40, 90],
+        "lumber": ["rail:rail-sd-gf-tiecamp-00", 95, 140]
       },
       "components": {
         "ties": {"kind": "IndustryLoader", "name": "Grasshopper Flat Tie Camp (ties)", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["ties"]},

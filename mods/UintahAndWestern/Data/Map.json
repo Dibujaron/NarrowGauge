@@ -121382,114 +121382,6 @@
           0.0
         ]
       },
-      "N-sd-gf-tiecamp-8738-000": {
-        "position": [
-          39465.428,
-          2656.137,
-          55647.361
-        ],
-        "rotation": [
-          0.99,
-          327.287,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-962d-001": {
-        "position": [
-          39455.619,
-          2655.738,
-          55668.753
-        ],
-        "rotation": [
-          0.98,
-          343.508,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-32a7-002": {
-        "position": [
-          39449.953,
-          2655.338,
-          55691.878
-        ],
-        "rotation": [
-          0.976,
-          348.363,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-4a7b-003": {
-        "position": [
-          39445.226,
-          2654.936,
-          55714.831
-        ],
-        "rotation": [
-          0.995,
-          348.364,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-7648-004": {
-        "position": [
-          39440.499,
-          2654.527,
-          55737.785
-        ],
-        "rotation": [
-          0.998,
-          348.363,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-ef4a-005": {
-        "position": [
-          39435.772,
-          2654.124,
-          55760.74
-        ],
-        "rotation": [
-          0.972,
-          348.366,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-306c-006": {
-        "position": [
-          39430.956,
-          2653.73,
-          55783.531
-        ],
-        "rotation": [
-          0.952,
-          346.584,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-06fe-007": {
-        "position": [
-          39424.518,
-          2653.342,
-          55805.618
-        ],
-        "rotation": [
-          0.945,
-          341.23,
-          0.0
-        ]
-      },
-      "N-sd-gf-tiecamp-5bdb-008": {
-        "position": [
-          39418.277,
-          2652.965,
-          55827.666
-        ],
-        "rotation": [
-          0.938,
-          346.947,
-          0.0
-        ]
-      },
       "N-sd-wells-draw-9301-000": {
         "position": [
           -7748.098,
@@ -128387,6 +128279,198 @@
         "rotation": [
           1.098,
           126.074,
+          0.0
+        ]
+      },
+      "N-yd-dm-1796-0008": {
+        "position": [
+          41687.182,
+          2996.985,
+          60554.556
+        ],
+        "rotation": [
+          -0.0,
+          347.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-3875-0007": {
+        "position": [
+          41682.768,
+          2996.985,
+          60574.063
+        ],
+        "rotation": [
+          -0.0,
+          347.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-8760-0006": {
+        "position": [
+          41679.58,
+          2996.985,
+          60584.024
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-281a-0005": {
+        "position": [
+          41667.979,
+          2996.985,
+          60611.69
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-3cd9-0004": {
+        "position": [
+          41656.378,
+          2996.985,
+          60639.356
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-bb71-0003": {
+        "position": [
+          41651.682,
+          2996.985,
+          60646.659
+        ],
+        "rotation": [
+          -0.0,
+          317.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-2a8e-0002": {
+        "position": [
+          41644.77,
+          2996.985,
+          60651.914
+        ],
+        "rotation": [
+          -0.0,
+          297.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-2702-0001": {
+        "position": [
+          41636.479,
+          2996.985,
+          60654.489
+        ],
+        "rotation": [
+          -0.0,
+          277.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-09fa-0000": {
+        "position": [
+          41626.559,
+          2996.985,
+          60655.751
+        ],
+        "rotation": [
+          -0.0,
+          277.251,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-8738-000": {
+        "position": [
+          39468.077,
+          2656.255,
+          55640.967
+        ],
+        "rotation": [
+          0.995,
+          320.887,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-962d-001": {
+        "position": [
+          39459.965,
+          2655.974,
+          55655.505
+        ],
+        "rotation": [
+          0.99,
+          340.442,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-32a7-002": {
+        "position": [
+          39453.356,
+          2655.596,
+          55676.899
+        ],
+        "rotation": [
+          0.977,
+          345.526,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-4a7b-003": {
+        "position": [
+          39448.569,
+          2655.221,
+          55698.597
+        ],
+        "rotation": [
+          0.976,
+          348.362,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-7648-004": {
+        "position": [
+          39444.132,
+          2654.842,
+          55720.145
+        ],
+        "rotation": [
+          0.999,
+          348.363,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-ef4a-005": {
+        "position": [
+          39439.694,
+          2654.458,
+          55741.693
+        ],
+        "rotation": [
+          0.995,
+          348.363,
+          0.0
+        ]
+      },
+      "N-sd-gf-tiecamp-306c-006": {
+        "position": [
+          39435.257,
+          2654.081,
+          55763.241
+        ],
+        "rotation": [
+          0.969,
+          348.367,
           0.0
         ]
       }
@@ -168916,46 +169000,6 @@
         "a": "N-sd-fort-duchesne-house-61b7-009",
         "b": "N-vs-3baf-026600"
       },
-      "S-sd-gf-tiecamp-4609-000": {
-        "a": "N-vu-d1c2-058667",
-        "b": "N-sd-gf-tiecamp-8738-000"
-      },
-      "S-sd-gf-tiecamp-064d-001": {
-        "a": "N-sd-gf-tiecamp-8738-000",
-        "b": "N-sd-gf-tiecamp-962d-001"
-      },
-      "S-sd-gf-tiecamp-4a87-002": {
-        "a": "N-sd-gf-tiecamp-962d-001",
-        "b": "N-sd-gf-tiecamp-32a7-002"
-      },
-      "S-sd-gf-tiecamp-d269-003": {
-        "a": "N-sd-gf-tiecamp-32a7-002",
-        "b": "N-sd-gf-tiecamp-4a7b-003"
-      },
-      "S-sd-gf-tiecamp-2945-004": {
-        "a": "N-sd-gf-tiecamp-4a7b-003",
-        "b": "N-sd-gf-tiecamp-7648-004"
-      },
-      "S-sd-gf-tiecamp-157c-005": {
-        "a": "N-sd-gf-tiecamp-7648-004",
-        "b": "N-sd-gf-tiecamp-ef4a-005"
-      },
-      "S-sd-gf-tiecamp-a3b6-006": {
-        "a": "N-sd-gf-tiecamp-ef4a-005",
-        "b": "N-sd-gf-tiecamp-306c-006"
-      },
-      "S-sd-gf-tiecamp-b638-007": {
-        "a": "N-sd-gf-tiecamp-306c-006",
-        "b": "N-sd-gf-tiecamp-06fe-007"
-      },
-      "S-sd-gf-tiecamp-5cd7-008": {
-        "a": "N-sd-gf-tiecamp-06fe-007",
-        "b": "N-sd-gf-tiecamp-5bdb-008"
-      },
-      "S-sd-gf-tiecamp-3647-009": {
-        "a": "N-sd-gf-tiecamp-5bdb-008",
-        "b": "N-vu-53c3-058900"
-      },
       "S-sd-wells-draw-89d6-000": {
         "a": "N-ml-577f-101680",
         "b": "N-sd-wells-draw-9301-000"
@@ -171198,6 +171242,66 @@
       "S-sd-harper-08e5-010": {
         "a": "N-sd-harper-a397-009",
         "b": "N-ml-6f2b-061332"
+      },
+      "S-yd-dm-c582-0000": {
+        "a": "N-yd-dm-1796-0008",
+        "b": "N-yd-dm-3875-0007"
+      },
+      "S-yd-dm-1d57-0001": {
+        "a": "N-yd-dm-3875-0007",
+        "b": "N-yd-dm-8760-0006"
+      },
+      "S-yd-dm-4ab7-0002": {
+        "a": "N-yd-dm-8760-0006",
+        "b": "N-yd-dm-281a-0005"
+      },
+      "S-yd-dm-7f5c-0003": {
+        "a": "N-yd-dm-281a-0005",
+        "b": "N-yd-dm-3cd9-0004"
+      },
+      "S-yd-dm-0be8-0004": {
+        "a": "N-yd-dm-3cd9-0004",
+        "b": "N-yd-dm-bb71-0003"
+      },
+      "S-yd-dm-a5d5-0005": {
+        "a": "N-yd-dm-bb71-0003",
+        "b": "N-yd-dm-2a8e-0002"
+      },
+      "S-yd-dm-4c57-0006": {
+        "a": "N-yd-dm-2a8e-0002",
+        "b": "N-yd-dm-2702-0001"
+      },
+      "S-yd-dm-2430-0007": {
+        "a": "N-yd-dm-2702-0001",
+        "b": "N-yd-dm-09fa-0000"
+      },
+      "S-sd-gf-tiecamp-4609-000": {
+        "a": "N-vu-d1c2-058667",
+        "b": "N-sd-gf-tiecamp-8738-000"
+      },
+      "S-sd-gf-tiecamp-064d-001": {
+        "a": "N-sd-gf-tiecamp-8738-000",
+        "b": "N-sd-gf-tiecamp-962d-001"
+      },
+      "S-sd-gf-tiecamp-4a87-002": {
+        "a": "N-sd-gf-tiecamp-962d-001",
+        "b": "N-sd-gf-tiecamp-32a7-002"
+      },
+      "S-sd-gf-tiecamp-d269-003": {
+        "a": "N-sd-gf-tiecamp-32a7-002",
+        "b": "N-sd-gf-tiecamp-4a7b-003"
+      },
+      "S-sd-gf-tiecamp-2945-004": {
+        "a": "N-sd-gf-tiecamp-4a7b-003",
+        "b": "N-sd-gf-tiecamp-7648-004"
+      },
+      "S-sd-gf-tiecamp-157c-005": {
+        "a": "N-sd-gf-tiecamp-7648-004",
+        "b": "N-sd-gf-tiecamp-ef4a-005"
+      },
+      "S-sd-gf-tiecamp-a3b6-006": {
+        "a": "N-sd-gf-tiecamp-ef4a-005",
+        "b": "N-sd-gf-tiecamp-306c-006"
       }
     },
     "turntables": {
@@ -671528,66 +671632,6 @@
         "extendEnd": false
       }
     },
-    "dy-mill": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-mill",
-      "position": [
-        41742.234,
-        2978.385,
-        60555.939
-      ],
-      "rotation": [
-        0.0,
-        347.251,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
-    "dy-supply-house": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-supply",
-      "position": [
-        41753.776,
-        2978.949,
-        60484.615
-      ],
-      "rotation": [
-        0.0,
-        347.276,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
-    "dy-portal": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-portal",
-      "position": [
-        41702.3,
-        2986.689,
-        60616.7
-      ],
-      "rotation": [
-        0.0,
-        257.276,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
     "lt-gli-000-sacking-house": {
       "kind": "Prop",
       "identifier": "rr/freight-house-general",
@@ -896052,204 +896096,6 @@
       ],
       "folder": "Flt-al-railroad"
     },
-    "lt-ml-000-bunkhouse": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
-      "position": [
-        -36557.918,
-        2478.531,
-        40725.252
-      ],
-      "rotation": [
-        0.0,
-        302.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-000-bunkhouse-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 10.93,
-      "sizeZ": 15.64,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -36557.97,
-        2478.481,
-        40725.172
-      ],
-      "rotation": [
-        0.0,
-        302.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-001-cook-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
-      "position": [
-        -36566.653,
-        2478.958,
-        40738.535
-      ],
-      "rotation": [
-        0.0,
-        302.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-001-cook-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 9.22,
-      "sizeZ": 12.38,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -36566.653,
-        2478.908,
-        40738.535
-      ],
-      "rotation": [
-        0.0,
-        302.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-002-engineers-office": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -36546.355,
-        2479.106,
-        40714.903
-      ],
-      "rotation": [
-        0.0,
-        212.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-003-cabin": {
-      "kind": "Prop",
-      "identifier": "rr/rural-house-01",
-      "position": [
-        -36582.373,
-        2480.476,
-        40732.694
-      ],
-      "rotation": [
-        0.0,
-        122.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-004-cabin": {
-      "kind": "Prop",
-      "identifier": "rr/rural-house-01",
-      "position": [
-        -36563.422,
-        2479.725,
-        40714.443
-      ],
-      "rotation": [
-        0.0,
-        122.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-005-cabin": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -36544.266,
-        2477.367,
-        40726.578
-      ],
-      "rotation": [
-        0.0,
-        32.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
-    "lt-ml-006-powder-house": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -36558.045,
-        2478.519,
-        40734.846
-      ],
-      "rotation": [
-        0.0,
-        212.961,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-ml-camp"
-    },
     "lt-hn-st-road": {
       "kind": "Builtin",
       "builtinId": "road",
@@ -906620,6 +906466,1513 @@
         1.0
       ],
       "folder": "Flt-wd-shearing pens"
+    },
+    "dy-mill": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-mill",
+      "position": [
+        41742.234,
+        2978.385,
+        60555.939
+      ],
+      "rotation": [
+        0.0,
+        347.251,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-supply-house": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-supply",
+      "position": [
+        41753.776,
+        2978.949,
+        60484.615
+      ],
+      "rotation": [
+        0.0,
+        347.276,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-portal": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-portal",
+      "position": [
+        41626.858,
+        2996.985,
+        60655.712
+      ],
+      "rotation": [
+        0.0,
+        277.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "lt-ml-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -36311.798,
+        2465.878,
+        40444.814
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "rotation": [
+              359.721,
+              324.924,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              -13.775,
+              -0.097,
+              19.616
+            ],
+            "rotation": [
+              1.618,
+              328.435,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p002": {
+            "position": [
+              -14.259,
+              -0.127,
+              20.525
+            ],
+            "rotation": [
+              2.066,
+              329.642,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p003": {
+            "position": [
+              -22.813,
+              -1.344,
+              36.579
+            ],
+            "rotation": [
+              1.838,
+              337.195,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p004": {
+            "position": [
+              -24.868,
+              -1.388,
+              43.071
+            ],
+            "rotation": [
+              359.385,
+              342.437,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p005": {
+            "position": [
+              -28.471,
+              -0.871,
+              54.455
+            ],
+            "rotation": [
+              355.109,
+              347.986,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p006": {
+            "position": [
+              -29.943,
+              0.118,
+              67.431
+            ],
+            "rotation": [
+              358.392,
+              353.529,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p007": {
+            "position": [
+              -30.681,
+              0.112,
+              73.94
+            ],
+            "rotation": [
+              1.185,
+              355.696,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p008": {
+            "position": [
+              -31.369,
+              -0.481,
+              92.377
+            ],
+            "rotation": [
+              1.08,
+              357.861,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p009": {
+            "position": [
+              -31.61,
+              -0.538,
+              98.822
+            ],
+            "rotation": [
+              359.841,
+              357.857,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p010": {
+            "position": [
+              -32.305,
+              0.16,
+              117.359
+            ],
+            "rotation": [
+              357.011,
+              357.853,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p011": {
+            "position": [
+              -32.555,
+              0.47,
+              124.035
+            ],
+            "rotation": [
+              357.805,
+              355.818,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p012": {
+            "position": [
+              -34.538,
+              0.823,
+              142.247
+            ],
+            "rotation": [
+              359.054,
+              353.789,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p013": {
+            "position": [
+              -35.723,
+              0.903,
+              153.143
+            ],
+            "rotation": [
+              0.405,
+              349.937,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p014": {
+            "position": [
+              -39.099,
+              0.682,
+              166.771
+            ],
+            "rotation": [
+              1.244,
+              346.087,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p015": {
+            "position": [
+              -42.706,
+              0.324,
+              181.331
+            ],
+            "rotation": [
+              0.644,
+              342.228,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p016": {
+            "position": [
+              -46.392,
+              0.35,
+              190.627
+            ],
+            "rotation": [
+              359.131,
+              338.374,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p017": {
+            "position": [
+              -53.597,
+              0.689,
+              208.8
+            ],
+            "rotation": [
+              359.4,
+              334.535,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p018": {
+            "position": [
+              -56.264,
+              0.746,
+              213.553
+            ],
+            "rotation": [
+              359.328,
+              330.703,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p019": {
+            "position": [
+              -67.783,
+              0.814,
+              234.082
+            ],
+            "rotation": [
+              0.179,
+              326.856,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p020": {
+            "position": [
+              -68.661,
+              0.81,
+              235.249
+            ],
+            "rotation": [
+              0.117,
+              324.982,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p021": {
+            "position": [
+              -83.703,
+              1.257,
+              255.217
+            ],
+            "rotation": [
+              357.534,
+              323.011,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p022": {
+            "position": [
+              -85.556,
+              1.403,
+              257.678
+            ],
+            "rotation": [
+              356.999,
+              319.17,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p023": {
+            "position": [
+              -100.968,
+              2.534,
+              273.264
+            ],
+            "rotation": [
+              357.797,
+              315.321,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p024": {
+            "position": [
+              -105.968,
+              2.752,
+              278.32
+            ],
+            "rotation": [
+              358.545,
+              311.462,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p025": {
+            "position": [
+              -120.143,
+              3.087,
+              289.234
+            ],
+            "rotation": [
+              358.976,
+              307.591,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p026": {
+            "position": [
+              -129.271,
+              3.429,
+              296.261
+            ],
+            "rotation": [
+              356.917,
+              305.299,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p027": {
+            "position": [
+              -140.576,
+              4.291,
+              303.604
+            ],
+            "rotation": [
+              356.187,
+              303.009,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p028": {
+            "position": [
+              -150.605,
+              5.208,
+              310.12
+            ],
+            "rotation": [
+              355.471,
+              302.984,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p029": {
+            "position": [
+              -161.546,
+              6.025,
+              317.214
+            ],
+            "rotation": [
+              357.147,
+              302.959,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p030": {
+            "position": [
+              -171.582,
+              6.441,
+              323.721
+            ],
+            "rotation": [
+              359.015,
+              302.96,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p031": {
+            "position": [
+              -182.523,
+              6.647,
+              330.815
+            ],
+            "rotation": [
+              358.902,
+              302.961,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p032": {
+            "position": [
+              -192.549,
+              7.013,
+              337.317
+            ],
+            "rotation": [
+              357.79,
+              302.961,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p033": {
+            "position": [
+              -200.101,
+              7.384,
+              342.214
+            ],
+            "rotation": [
+              357.693,
+              302.962,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-ml-streets"
+    },
+    "lt-ml-st-lane": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -36379.58,
+        2467.246,
+        40678.896
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              357.058,
+              237.104,
+              0.0
+            ],
+            "width": 6.0
+          },
+          "p001": {
+            "position": [
+              -16.458,
+              1.115,
+              -10.645
+            ],
+            "rotation": [
+              356.739,
+              237.104,
+              0.0
+            ],
+            "width": 6.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffEnd": 1.0
+      },
+      "folder": "Flt-ml-streets"
+    },
+    "lt-ml-000-moon-lake-depot": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-summit-station",
+      "position": [
+        -36401.815,
+        2471.443,
+        40664.514
+      ],
+      "rotation": [
+        0.0,
+        147.104,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-depot"
+    },
+    "lt-ml-000-moon-lake-depot-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.0,
+      "sizeZ": 19.28,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -36400.656,
+        2471.393,
+        40665.264
+      ],
+      "rotation": [
+        0.0,
+        147.104,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-depot"
+    },
+    "lt-ml-001-engineers-office": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -36419.049,
+        2467.881,
+        40739.557
+      ],
+      "rotation": [
+        0.0,
+        129.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-001-engineers-office-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -36417.608,
+        2467.831,
+        40738.389
+      ],
+      "rotation": [
+        0.0,
+        129.019,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-002-cook-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
+      "position": [
+        -36340.677,
+        2465.154,
+        40629.201
+      ],
+      "rotation": [
+        0.0,
+        162.783,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-002-cook-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.22,
+      "sizeZ": 12.38,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -36340.677,
+        2465.104,
+        40629.201
+      ],
+      "rotation": [
+        0.0,
+        162.783,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-003-bunkhouse": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+      "position": [
+        -36323.176,
+        2464.394,
+        40613.034
+      ],
+      "rotation": [
+        0.0,
+        167.303,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-003-bunkhouse-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 10.93,
+      "sizeZ": 15.64,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -36323.083,
+        2464.344,
+        40613.055
+      ],
+      "rotation": [
+        0.0,
+        167.303,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-004-bunkhouse": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+      "position": [
+        -36316.631,
+        2462.76,
+        40546.637
+      ],
+      "rotation": [
+        0.0,
+        177.86,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-004-bunkhouse-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 10.93,
+      "sizeZ": 15.64,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -36316.537,
+        2462.71,
+        40546.64
+      ],
+      "rotation": [
+        0.0,
+        177.86,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-005-commissary": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -36429.055,
+        2468.081,
+        40748.106
+      ],
+      "rotation": [
+        0.0,
+        35.135,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-006-cabin": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -36327.517,
+        2464.802,
+        40522.213
+      ],
+      "rotation": [
+        0.0,
+        357.861,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-007-cabin": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -36308.046,
+        2461.239,
+        40496.724
+      ],
+      "rotation": [
+        0.0,
+        249.969,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-008-cabin": {
+      "kind": "Prop",
+      "identifier": "rr/rural-house-01",
+      "position": [
+        -36302.619,
+        2463.447,
+        40478.821
+      ],
+      "rotation": [
+        0.0,
+        326.252,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-ml-009-powder-house": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -36252.211,
+        2460.962,
+        40413.429
+      ],
+      "rotation": [
+        0.0,
+        54.79,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-ml-camp"
+    },
+    "lt-gfi-000-tie-stack": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39448.229,
+        2657.932,
+        55667.529
+      ],
+      "rotation": [
+        0.0,
+        343.654,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-000-tie-stack-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39448.212,
+        2657.882,
+        55667.534
+      ],
+      "rotation": [
+        0.0,
+        343.654,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-001-tie-stack": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39445.003,
+        2657.41,
+        55679.723
+      ],
+      "rotation": [
+        0.0,
+        346.608,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-001-tie-stack-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39444.986,
+        2657.36,
+        55679.729
+      ],
+      "rotation": [
+        0.0,
+        346.608,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-002-tie-stack": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39442.579,
+        2657.304,
+        55690.82
+      ],
+      "rotation": [
+        0.0,
+        348.331,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-002-tie-stack-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39442.562,
+        2657.254,
+        55690.826
+      ],
+      "rotation": [
+        0.0,
+        348.331,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-003-tie-stack": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39440.164,
+        2657.311,
+        55702.581
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-003-tie-stack-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39440.147,
+        2657.261,
+        55702.588
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-004-lumber-pile": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39436.129,
+        2657.386,
+        55722.17
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-004-lumber-pile-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39436.113,
+        2657.336,
+        55722.177
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-005-lumber-pile": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39433.306,
+        2657.154,
+        55735.882
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-005-lumber-pile-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39433.289,
+        2657.104,
+        55735.889
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-006-lumber-pile": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        39430.481,
+        2656.704,
+        55749.594
+      ],
+      "rotation": [
+        0.0,
+        348.364,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-006-lumber-pile-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39430.464,
+        2656.654,
+        55749.601
+      ],
+      "rotation": [
+        0.0,
+        348.364,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-007-tie-mill": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        39419.947,
+        2662.176,
+        55683.937
+      ],
+      "rotation": [
+        0.0,
+        348.221,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-007-tie-mill-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39419.974,
+        2662.126,
+        55684.05
+      ],
+      "rotation": [
+        0.0,
+        348.221,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-008-lumber-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        39410.483,
+        2660.681,
+        55726.235
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-008-lumber-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39410.109,
+        2660.631,
+        55728.052
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-009-bunkhouse": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+      "position": [
+        39400.92,
+        2665.339,
+        55643.115
+      ],
+      "rotation": [
+        0.0,
+        341.763,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-009-bunkhouse-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 10.93,
+      "sizeZ": 15.64,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39400.83,
+        2665.289,
+        55643.085
+      ],
+      "rotation": [
+        0.0,
+        341.763,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-010-cook-shack": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-section-house",
+      "position": [
+        39384.445,
+        2665.039,
+        55692.138
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-010-cook-shack-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 9.22,
+      "sizeZ": 12.38,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39384.445,
+        2664.989,
+        55692.138
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-011-camp-office": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        39378.815,
+        2663.332,
+        55736.923
+      ],
+      "rotation": [
+        0.0,
+        258.364,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-012-saw-filers-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        39393.824,
+        2661.475,
+        55753.289
+      ],
+      "rotation": [
+        0.0,
+        258.366,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
     }
   },
   "narrowGauge": {
@@ -906898,7 +908251,15 @@
       "S-yd-sm-e0cd-0092": "2ft",
       "S-yd-sm-40af-0093": "2ft",
       "S-yd-sm-1dce-0094": "2ft",
-      "S-yd-sm-ab07-0095": "2ft"
+      "S-yd-sm-ab07-0095": "2ft",
+      "S-yd-dm-c582-0000": "2ft",
+      "S-yd-dm-1d57-0001": "2ft",
+      "S-yd-dm-4ab7-0002": "2ft",
+      "S-yd-dm-7f5c-0003": "2ft",
+      "S-yd-dm-0be8-0004": "2ft",
+      "S-yd-dm-a5d5-0005": "2ft",
+      "S-yd-dm-4c57-0006": "2ft",
+      "S-yd-dm-2430-0007": "2ft"
     },
     "ballastSegments": {
       "S-yd-we-5532-0000": "full",
@@ -907549,7 +908910,15 @@
       "S-yd-my-1138-0395": "full",
       "S-yd-my-ae2b-0396": "full",
       "S-yd-my-d5eb-0397": "full",
-      "S-yd-my-f58c-0398": "full"
+      "S-yd-my-f58c-0398": "full",
+      "S-yd-dm-c582-0000": "none",
+      "S-yd-dm-1d57-0001": "none",
+      "S-yd-dm-4ab7-0002": "none",
+      "S-yd-dm-7f5c-0003": "none",
+      "S-yd-dm-0be8-0004": "none",
+      "S-yd-dm-a5d5-0005": "none",
+      "S-yd-dm-4c57-0006": "none",
+      "S-yd-dm-2430-0007": "none"
     },
     "tieSpacing": 0.55,
     "tieSpacingSegments": {
@@ -907574,7 +908943,15 @@
       "S-yd-sm-e0cd-0092": 0.85,
       "S-yd-sm-40af-0093": 0.85,
       "S-yd-sm-1dce-0094": 0.85,
-      "S-yd-sm-ab07-0095": 0.85
+      "S-yd-sm-ab07-0095": 0.85,
+      "S-yd-dm-c582-0000": 0.85,
+      "S-yd-dm-1d57-0001": 0.85,
+      "S-yd-dm-4ab7-0002": 0.85,
+      "S-yd-dm-7f5c-0003": 0.85,
+      "S-yd-dm-0be8-0004": 0.85,
+      "S-yd-dm-a5d5-0005": 0.85,
+      "S-yd-dm-4c57-0006": 0.85,
+      "S-yd-dm-2430-0007": 0.85
     }
   },
   "ops": {
@@ -909315,18 +910692,18 @@
             "name": "Grasshopper Flat Tie Camp",
             "position": [
               39445.0,
-              2654.53,
+              2654.46,
               55740.0
             ],
             "usesContract": true,
             "trackSpans": {
               "ties": [
-                "S-sd-gf-tiecamp-064d-001|a|21.761",
-                "S-sd-gf-tiecamp-157c-005|b|16.222"
+                "S-sd-gf-tiecamp-4a87-002|a|6.814",
+                "S-sd-gf-tiecamp-2945-004|b|9.779"
               ],
               "lumber": [
-                "S-sd-gf-tiecamp-157c-005|a|17.397",
-                "S-sd-gf-tiecamp-5cd7-008|b|22.315"
+                "S-sd-gf-tiecamp-2945-004|a|17.163",
+                "S-sd-gf-tiecamp-a3b6-006|b|4.003"
               ]
             },
             "components": {
@@ -911051,13 +912428,6 @@
       "name": "Railroad",
       "parent": "Flt-al"
     },
-    "Flt-ml": {
-      "name": "Moon Lake dam camp"
-    },
-    "Flt-ml-camp": {
-      "name": "Camp",
-      "parent": "Flt-ml"
-    },
     "Flt-hn": {
       "name": "Hanna"
     },
@@ -911205,6 +912575,28 @@
     "Flt-wd-shearing pens": {
       "name": "Shearing pens",
       "parent": "Flt-wd"
+    },
+    "Flt-ml": {
+      "name": "Moon Lake dam camp"
+    },
+    "Flt-ml-streets": {
+      "name": "Streets",
+      "parent": "Flt-ml"
+    },
+    "Flt-ml-depot": {
+      "name": "Depot",
+      "parent": "Flt-ml"
+    },
+    "Flt-ml-camp": {
+      "name": "Camp",
+      "parent": "Flt-ml"
+    },
+    "Flt-gfi": {
+      "name": "Grasshopper Flat Tie Camp"
+    },
+    "Flt-gfi-grasshopper flat tie camp": {
+      "name": "Grasshopper Flat Tie Camp",
+      "parent": "Flt-gfi"
     }
   }
 }
