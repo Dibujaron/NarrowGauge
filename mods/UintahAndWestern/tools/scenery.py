@@ -448,7 +448,7 @@ class Scene:
             o = self._road_object(st); o['folder'] = folder(st['folder']); objs[f'{self.prefix}-st-{k}'] = o
         for j, p in enumerate(self.props):
             slug = (p['label'] or p['id'].split('/')[-1]).lower().replace(' ', '-').replace("'", '')[:32]
-            key = f'{self.prefix}-{j:03d}-{slug}'
+            key = f"{p.get('kp') or self.prefix}-{j:03d}-{slug}"   # kp: a prop keyed apart from its scene (a mill shown by its own milestone)
             pos = [round(p['x'], 3), round(p['y'], 3), round(p['z'], 3)]
             objs[key] = {'kind': 'Prop', 'identifier': p['id'], 'position': pos, 'rotation': [round(p.get('pitch', 0.0) % 360, 4), round(p['yaw'], 3), 0.0],
                          'scale': [1.0, 1.0, 1.0], 'folder': folder(p['folder'])}

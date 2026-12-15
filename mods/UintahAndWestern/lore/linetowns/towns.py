@@ -293,8 +293,9 @@ def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, roa
     return S, F
 
 def mill_buildings(S, F, rail, name, seed):
-    """A sawmill beside its house track (lore/sawmills): mill shed, lumber sheds, burner stand-in, office; in the
-    town's own scene, so it shows with the town when the stage is built."""
+    """A sawmill beside its house track (lore/sawmills): mill shed, lumber sheds, burner stand-in, office. Placed in the
+    town's scene (clear of its buildings) but keyed lt-<town>m-* (lt-hnm-, lt-mthm-), so it shows with the first logging
+    milestone that opens the mill, not with the town (author, 2026-12-14: no mill service until the logging is built)."""
     r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
     sd = 1 if local(F, *r[len(r) // 2])[1] >= 0 else -1; rng = random.Random(seed)
@@ -302,7 +303,9 @@ def mill_buildings(S, F, rail, name, seed):
                                   (175, 12, 'rr/coal-dealer-shed', 'Lumber shed'), (60, 40, 'rr/utility-shed', 'Mill office'),
                                   (115, 45, N_ + 'wp-y-carcross-shed', 'Planing shed')):
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s_, o = local(F, x, z)
-        place_free(S, ident, F.P(s_, o + sd * back), F.toward_track(sd, s_), label=label, folder='Sawmill', rng=rng, clear=4.0, max_relief=3.5)
+        q = place_free(S, ident, F.P(s_, o + sd * back), F.toward_track(sd, s_), label=label, folder='Sawmill', rng=rng, clear=4.0, max_relief=3.5)
+        if q is not None: q['kp'] = S.prefix + 'm'
+    S.extra_prefixes = getattr(S, 'extra_prefixes', []) + [S.prefix + 'm']
 
 if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, 'wp-y-carcross-general-store-red')
 if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'wp-y-carcross-general-store', (4, 3))
@@ -622,7 +625,8 @@ if a.write:
     O = Mw['objects']; Fo = Mw.setdefault('folders', {}); n = 0
     for code, S in SCENES.items():
         objs, folders = S.objects(); pre = S.prefix + '-'
-        keep = [(k, v) for k, v in O.items() if not k.startswith(pre)]
+        pres = tuple([pre] + [x + '-' for x in getattr(S, 'extra_prefixes', [])])
+        keep = [(k, v) for k, v in O.items() if not k.startswith(pres)]
         O = dict(keep + list(objs.items())); n += len(objs)
         for k in [k for k in Fo if k == f'F{S.prefix}' or k.startswith(f'F{S.prefix}-')]: del Fo[k]
         Fo.update(folders)
