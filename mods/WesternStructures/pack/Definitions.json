@@ -932,6 +932,78 @@
     "cullingRadius": 900,
     "components": {}
    }
+  },
+  {
+   "identifier": "dibujaron/ws-transload-dock",
+   "metadata": {
+    "name": "Transfer Dock",
+    "description": "Wellington docks (U&W): general transfer: a plank platform at car-floor height between a 3 ft and a standard-gauge track 14 m apart, an open transfer shed over it, freight on the floor. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./transload-dock",
+    "cullingRadius": 350,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-transload-liquid",
+   "metadata": {
+    "name": "Liquid Transfer",
+    "description": "Wellington docks (U&W): pump house between the tracks, pipe headers and standpipes with spouts over both tracks. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./transload-liquid",
+    "cullingRadius": 350,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-transload-coal",
+   "metadata": {
+    "name": "Coal Transload",
+    "description": "Wellington docks (U&W): track-hopper house over the standard-gauge track, conveyor gallery up across to a timber bin on bents over the 3 ft track. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./transload-coal",
+    "cullingRadius": 350,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-transload-stock",
+   "metadata": {
+    "name": "Stock Transfer",
+    "description": "Wellington docks (U&W): a row of plank pens between the tracks and loading chutes up to the car doors on both. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./transload-stock",
+    "cullingRadius": 350,
+    "components": {}
+   }
   }
  ]
 }

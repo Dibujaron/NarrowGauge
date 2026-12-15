@@ -61,6 +61,10 @@ MATERIALS = {
     "riprap": dict(src="gravel_stones", tint=(0.60, 0.56, 0.50), chroma=0.4, tile=7.0, metal=0.0, wear=0.1),
     "concrete": dict(src="rock_ground", tint=(0.72, 0.70, 0.66), chroma=0.1, tile=2.5, metal=0.0, wear=0.2),
     "gravel": dict(src="rock_ground", tint=(0.55, 0.51, 0.46), chroma=0.3, tile=3.0, metal=0.0, wear=0.1),
+    # Wellington docks: freight crates, barrels, pen bedding
+    "crate": dict(src="weathered_planks", tint=(0.66, 0.60, 0.52), chroma=0.25, tile=3.2, metal=0.0, wear=0.2),
+    "barrel": dict(colour=(0.16, 0.09, 0.05), rough=0.8, metal=0.0, wear=0.2),
+    "straw": dict(src="rock_ground", tint=(0.62, 0.52, 0.36), chroma=0.5, tile=3.0, metal=0.0, wear=0.1),
     "burlap": dict(colour=(0.20, 0.145, 0.085), rough=0.95, metal=0.0, wear=0.15),
 }
 
