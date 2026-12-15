@@ -914139,16 +914139,16 @@
               },
               "ballast": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Wellington MoW ballast",
+                "name": "Price River Gravel Co.",
                 "loadId": "rr/ballast",
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
-                  "dock-general"
+                  "dock-coal"
                 ]
               },
               "rails": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Wellington MoW rails",
+                "name": "Pueblo Steel Works",
                 "loadId": "rr/rails",
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
@@ -914157,7 +914157,7 @@
               },
               "ties": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Wellington MoW ties",
+                "name": "Wasatch Tie Co.",
                 "loadId": "rr/ties",
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
@@ -914166,7 +914166,7 @@
               },
               "concrete": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Wellington MoW concrete",
+                "name": "Salt Lake Cement Co.",
                 "loadId": "rr/concrete",
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [

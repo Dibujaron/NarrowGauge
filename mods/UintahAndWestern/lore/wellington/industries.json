@@ -1,7 +1,7 @@
 {
   "site": "we",
   "area": "uw-tp-wellington",
-  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases stay on the interchange (an InterchangedIndustryLoader only fills in the Interchange's own industry, decompile Interchange.Loaders) but sit at the dock that fits them: MoW materials at the general dock, coal at the coal transload, diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'.",
+  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases stay on the interchange (an InterchangedIndustryLoader only fills in the Interchange's own industry, decompile Interchange.Loaders) but sit at the dock that fits them: rails, ties and cement at the general dock (by crane and by hand); coal and ballast at the coal transload (bulk: standard-gauge hoppers dump from the trestle into chutes over the 3 ft cars), diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'. Sellers are named as companies, as the base map's (a waybill reads 'General Transfer Dock to <seller>'): Price River Gravel Co. (ballast), Pueblo Steel Works (rails), Wasatch Tie Co. (ties), Salt Lake Cement Co. (concrete), Carbon County Fuel Co. (coal, diesel), Ewing Locomotive Works (repair parts); author, 2026-12-14.",
   "industries": {
     "uw-wellington-interchange": {
       "name": "Wellington Interchange",
@@ -37,16 +37,16 @@
         },
         "ballast": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Wellington MoW ballast",
+          "name": "Price River Gravel Co.",
           "loadId": "rr/ballast",
           "ledgerCategory": "MaintenanceOfWay",
           "trackSpans": [
-            "dock-general"
+            "dock-coal"
           ]
         },
         "rails": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Wellington MoW rails",
+          "name": "Pueblo Steel Works",
           "loadId": "rr/rails",
           "ledgerCategory": "MaintenanceOfWay",
           "trackSpans": [
@@ -55,7 +55,7 @@
         },
         "ties": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Wellington MoW ties",
+          "name": "Wasatch Tie Co.",
           "loadId": "rr/ties",
           "ledgerCategory": "MaintenanceOfWay",
           "trackSpans": [
@@ -64,7 +64,7 @@
         },
         "concrete": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Wellington MoW concrete",
+          "name": "Salt Lake Cement Co.",
           "loadId": "rr/concrete",
           "ledgerCategory": "MaintenanceOfWay",
           "trackSpans": [
