@@ -99,8 +99,10 @@ namespace UintahAndWestern
         private static readonly (string name, string stage, string[] industries)[] BranchHouseTracks =
         {
             ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill" }),   // Theodore, rv km 27.8-28.05
-            ("hanna-mill", "uw-tabiona-2", new[] { "uw-hanna-mill" }),                    // sawmill near the end of the line
-            ("mountain-home-mill", "uw-mtnhome-1", new[] { "uw-mountain-home-mill" }),    // sawmill near Mountain Home
+            // The sawmills run like Whittier, on their landings' captive logs (author, 2026-12-14), so they come with the
+            // first logging milestone, not the branch stage: the mill track joins its track group, the mill its -works.
+            ("hanna-mill", "uw-log-hanna", new[] { "uw-hanna-mill" }),                    // sawmill near the end of the line
+            ("mountain-home-mill", "uw-log-moraine", new[] { "uw-mountain-home-mill" }),  // sawmill near Mountain Home
         };
 
         // Branch towns (props and streets, by map-object key prefix): hidden until their branch stage is complete, shown by
@@ -114,6 +116,8 @@ namespace UintahAndWestern
             // Moon Lake: only the depot, its pad and its station agent wait for the stage (author, 2026-12-14: the dam camp
             // was there before the railroad and works by wagon road until the rails come; the rest of lt-ml-* shows always).
             ("uw-mtnhome-2", MoonLakeDepot),
+            ("uw-log-hanna", new[] { "lt-hnm-" }),             // the Hanna sawmill's buildings
+            ("uw-log-moraine", new[] { "lt-mthm-" }),          // the Mountain Home sawmill's buildings
         };
         private static readonly string[] MoonLakeDepot = { "lt-ml-000-moon-lake-depot" }; // the depot, its -pad and -agent
         // Branch towns' ops areas (uw-tp-<town>: depot, and any mill or freight house in it): on at the stage's completion.
@@ -126,8 +130,10 @@ namespace UintahAndWestern
             ("uw-mtnhome-1", new[] { "uw-tp-upalco", "uw-tp-altamont", "uw-tp-mountain-home" }),
             ("uw-mtnhome-2", new[] { "uw-tp-moon-lake" }),
         };
+        // Logging milestones make their own -works feature (with their mills' industries), so they're left out here.
         private static IEnumerable<string> WorksStages =>
-            BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Concat(BranchAreas.Select(a => a.stage)).Distinct();
+            BranchHouseTracks.Select(h => h.stage).Concat(BranchTowns.Select(t => t.stage)).Concat(BranchAreas.Select(a => a.stage)).Distinct()
+                .Where(st => !LoggingSpurs.Any(l => l.id == st));
 
         internal static void AddBranchTownObjects(IEnumerable<string> keys)
         {
@@ -181,21 +187,22 @@ namespace UintahAndWestern
         // Logging lines as milestones (the logging session's spec, 2026-12-14; lore/logging): like IndustrySpurs, but the track
         // group is every segment under any of several prefixes (the line's tags and its landing's siding), a prerequisite
         // milestone, and on completion the landing's industry, its camp (map objects by key prefix, as BranchTowns) and the
-        // woods' ops area. Priced as the base game's Walker extension.
+        // woods' ops area. Priced as the base game's Walker extension ($500); the first stage of each district also builds
+        // its sawmill and the mill track (BranchHouseTracks), $750.
         private static readonly (string id, string title, string description, int cost, string prerequisite, string[] prefixes,
             string[] industries, string[] objectPrefixes, string[] areas)[] LoggingSpurs =
         {
             ("uw-log-moraine", "Moraine Spur",
-                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp.",
-                500, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-" },
+                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp, and the Mountain Home sawmill and its track.",
+                750, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-" },
                 new[] { "uw-lgm-lower" }, new[] { "lt-lgml-" }, new[] { "uw-lake-fork-woods" }),
             ("uw-log-ridge", "Ridge Switchback",
                 "Mountain Home Branch: from the Moraine Spur's switchback, 1 km on up the ridge to the Ridge Landing.",
                 500, "uw-log-moraine", new[] { "S-lgm2-", "S-sd-lgm-upper-" },
                 new[] { "uw-lgm-upper" }, new[] { "lt-lgmu-" }, Array.Empty<string>()),
             ("uw-log-hanna", "Hanna Draw",
-                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing.",
-                500, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-" },
+                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing, and the Hanna sawmill and its track.",
+                750, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-" },
                 new[] { "uw-lgh-lower" }, new[] { "lt-lghl-" }, new[] { "uw-hanna-woods" }),
             ("uw-log-northfork", "North Fork",
                 "Tabiona Branch: 1.25 km on up the north fork to the North Fork Landing and the Hanna woods camp.",
@@ -345,8 +352,8 @@ namespace UintahAndWestern
                 foreach (var l in LoggingSpurs)
                 {
                     Feature(l.id, l.title, new[] { l.id });
-                    var works = Feature(l.id + "-works", l.title + " (landing and camp)", Array.Empty<string>());
-                    works.includeIndustryIds = l.industries;
+                    var works = Feature(l.id + "-works", l.title + " (landing, camp, mill)", Array.Empty<string>());
+                    works.includeIndustryIds = l.industries.Concat(BranchHouseTracks.Where(h => h.stage == l.id).SelectMany(h => h.industries)).ToArray();
                     works.areaIdsEnableOnUnlock = l.areas;   // its camp's objects: AddBranchTownObjects, by prefix
                 }
                 foreach (var stage in WorksStages)
