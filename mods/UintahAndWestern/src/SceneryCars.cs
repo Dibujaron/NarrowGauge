@@ -15,10 +15,17 @@ namespace UintahAndWestern
     /// structure there" (the copper house). Each car goes back where the author spotted it in their save (the save's
     /// track location of that car: segment, distance, end); the Rio Grande Western was the line through Wellington until
     /// the D&amp;RG absorbed it in 1908, so its cars still mix with the parent road's.
+    ///
+    /// Also (punchlist, author 2026-12-13: "D&amp;RG rolling stock at the interchange", the simple way): Rio Grande cars on
+    /// the standard-gauge stubs of the Wellington transfer docks (lore/wellington/plan.py DOCKS), spotted back from each
+    /// stub's bumper: three boxcars at the general transfer dock, two tank cars at the liquid transfer, four hoppers at
+    /// the coal transload. The livestock transfer's stub stays empty (no base-game stock car). They never move; the
+    /// docks' standard-gauge side is scenery until the Home Fleet docks are built. Spots computed from Data/Map.json
+    /// (segment, metres from its B end); a yard re-run of --site we renumbers S-yd-we-*: recompute them.
     /// </summary>
     internal static class SceneryCars
     {
-        private const string Hopper = "rr/hm-hopper02", Boxcar = "rr/xm-boxcar05";
+        private const string Hopper = "rr/hm-hopper02", Boxcar = "rr/xm-boxcar05", Tank = "rr/tm-tankcar02";
         private const string MineralRed = "rr/style-mineral-red", Tuscan = "rr/style-tuscan";
 
         private static readonly (string def, string mark, string style, string segment, float distance, bool endIsA)[] Cars =
@@ -29,6 +36,16 @@ namespace UintahAndWestern
             (Hopper, "D&RG", MineralRed, "S-yd-sm-5946-0073", 7.065f, false),
             (Boxcar, "RGW", Tuscan, "S-yd-sm-ad70-0069", 6.358f, false),
             (Boxcar, "D&RG", Tuscan, "S-yd-sm-1341-0070", 15.054f, false),
+            // Wellington transfer docks, standard-gauge stubs (from the bumper back)
+            (Boxcar, "D&RG", Tuscan, "S-yd-we-35ce-0338", 8f, false),          // general transfer dock
+            (Boxcar, "RGW", Tuscan, "S-yd-we-35ce-0338", 22f, false),
+            (Boxcar, "D&RG", Tuscan, "S-yd-we-3e0e-0337", 2.666f, false),
+            (Tank, "D&RG", null, "S-yd-we-7f4a-0348", 8f, false),            // liquid transfer
+            (Tank, "D&RG", null, "S-yd-we-7f4a-0348", 21f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 7f, false),   // coal transload
+            (Hopper, "RGW", MineralRed, "S-yd-we-1e22-0360", 18f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 29f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 40f, false),
         };
 
         internal static void Place()
@@ -44,17 +61,16 @@ namespace UintahAndWestern
                     Loader.LogError($"Scenery car {c.mark} {c.def}: {(segment == null ? "segment " + c.segment : "definition")} not found");
                     continue;
                 }
-                var properties = new Dictionary<string, Value>
-                {
-                    ["style"] = Value.Dictionary(new Dictionary<string, Value> { ["id"] = Value.String(c.style) }),
-                };
+                var properties = new Dictionary<string, Value>();
+                if (c.style != null)
+                    properties["style"] = Value.Dictionary(new Dictionary<string, Value> { ["id"] = Value.String(c.style) });
                 var descriptor = new CarDescriptor(info, new CarIdent(c.mark, null), properties: properties);
                 var loc = new Location(segment, c.distance, c.endIsA ? TrackSegment.End.A : TrackSegment.End.B);
                 tc.PlaceTrain(loc, new List<CarDescriptor> { descriptor }, null, 1f, PlaceTrainHandbrakes.Automatic);
                 foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) car.SetHandbrake(true);
                 placed++;
             }
-            Loader.Log($"Scenery cars: {placed} of {Cars.Length} on the Rio Grande's smelter siding, not the player's");
+            Loader.Log($"Scenery cars: {placed} of {Cars.Length} on the Rio Grande's smelter siding and the docks' standard-gauge stubs, not the player's");
         }
     }
 }
