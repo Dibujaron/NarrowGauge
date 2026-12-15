@@ -313,7 +313,7 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
     return {
         "identifier": ident,
         "metadata": {"name": name, "description": desc,
-                     "tags": ["steam", "industrial", "coupler:linkpin", *tags], "credits": "dibujaron"},
+                     "tags": ["steam", "industrial", *tags], "credits": "dibujaron"},
         "definition": {
             "kind": "SteamLocomotive",
             "publishedTractiveEffort": 4680,

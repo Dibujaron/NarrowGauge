@@ -7,8 +7,7 @@
         "description": "H.K. Porter class B-S 0-4-0 saddle tank, 8 x 14 in cylinders, 26 in drivers, 12 tons (the 'Kismet' size of Porter's 1907 catalogue).",
         "tags": [
           "steam",
-          "industrial",
-          "coupler:linkpin"
+          "industrial"
         ],
         "credits": "dibujaron"
       },
@@ -2186,7 +2185,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft",
           "family:dibujaron/ir-porter"
         ],
@@ -4366,7 +4364,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft",
           "family:dibujaron/ir-porter"
         ],
@@ -6546,7 +6543,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:metre",
           "family:dibujaron/ir-porter"
         ],
@@ -8726,7 +8722,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft6in",
           "family:dibujaron/ir-porter"
         ],
@@ -10906,7 +10901,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:800mm",
           "family:dibujaron/ir-porter"
         ],
@@ -13086,7 +13080,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft6in",
           "family:dibujaron/ir-porter"
         ],
@@ -15266,7 +15259,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft3in",
           "family:dibujaron/ir-porter"
         ],
@@ -17446,7 +17438,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:600mm",
           "family:dibujaron/ir-porter"
         ],
@@ -19625,8 +19616,7 @@
         "description": "H.K. Porter 0-4-2 saddle tank: the 8 x 14 in, 26 in driver 'Kismet' with its frames carried back over a radial trailing truck (16 in wheels) under a coal bunker with a rear water tank, after Porter's back-truck engines of the 1907 catalogue. About 14 tons.",
         "tags": [
           "steam",
-          "industrial",
-          "coupler:linkpin"
+          "industrial"
         ],
         "credits": "dibujaron"
       },
@@ -21900,7 +21890,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft",
           "family:dibujaron/ir-porter042"
         ],
@@ -24176,7 +24165,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft",
           "family:dibujaron/ir-porter042"
         ],
@@ -26452,7 +26440,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:metre",
           "family:dibujaron/ir-porter042"
         ],
@@ -28728,7 +28715,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft6in",
           "family:dibujaron/ir-porter042"
         ],
@@ -31004,7 +30990,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:800mm",
           "family:dibujaron/ir-porter042"
         ],
@@ -33280,7 +33265,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft6in",
           "family:dibujaron/ir-porter042"
         ],
@@ -35556,7 +35540,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft3in",
           "family:dibujaron/ir-porter042"
         ],
@@ -37832,7 +37815,6 @@
         "tags": [
           "steam",
           "industrial",
-          "coupler:linkpin",
           "gauge:600mm",
           "family:dibujaron/ir-porter042"
         ],
@@ -40253,8 +40235,7 @@
         "description": "Four-wheel wooden mine car: a plank box with iron corners and straps, an end door hung from the top rod for dumping at the tipple, 14 in plate wheels on a 39 in wheelbase. After the coal cars of American mines around 1900.",
         "tags": [
           "freight",
-          "industrial",
-          "coupler:linkpin"
+          "industrial"
         ],
         "credits": "dibujaron"
       },
@@ -40618,7 +40599,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft",
           "family:dibujaron/ir-minecar"
         ],
@@ -40984,7 +40964,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft",
           "family:dibujaron/ir-minecar"
         ],
@@ -41350,7 +41329,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:metre",
           "family:dibujaron/ir-minecar"
         ],
@@ -41716,7 +41694,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:3ft6in",
           "family:dibujaron/ir-minecar"
         ],
@@ -42082,7 +42059,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:800mm",
           "family:dibujaron/ir-minecar"
         ],
@@ -42448,7 +42424,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft6in",
           "family:dibujaron/ir-minecar"
         ],
@@ -42814,7 +42789,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:2ft3in",
           "family:dibujaron/ir-minecar"
         ],
@@ -43180,7 +43154,6 @@
         "tags": [
           "freight",
           "industrial",
-          "coupler:linkpin",
           "gauge:600mm",
           "family:dibujaron/ir-minecar"
         ],

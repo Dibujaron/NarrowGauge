@@ -122,8 +122,8 @@ def end_half(sgn):
 # Wheels, rods, axle boxes and brakes are placed at the true rail-head heights.
 DROP = 0.10
 ZA = R + DROP                        # the axle centre, in body coordinates
-Z_COUPLER = 0.62                     # drawhead centre above the rail, about 24 in: industrial height, with
-                                     # link-and-pin couplers (Narrow Gauge coupler:linkpin); game knuckles run 0.80-0.93
+Z_COUPLER = 0.62                     # coupler centre above the rail, about 24 in: industrial height (the game's
+                                     # knuckle is drawn at the definition's couplerHeight; stock cars run 0.80-0.93)
 ZC = Z_COUPLER + DROP
 Z_STEP = 0.32 + DROP                 # step boards front and rear
 Z_BEAM0, Z_BEAM1 = ZC - 0.22, ZC + 0.10
