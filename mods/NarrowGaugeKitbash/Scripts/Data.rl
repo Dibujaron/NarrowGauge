@@ -15,8 +15,12 @@ func named(item, name, description) {
 // (SteamLocomotiveDefinition.EffectiveMaximumCurvatureDegrees): the stock K-35 comes out at 21°, the C-25 at 19°.
 // A train takes the lowest limit of its cars, and past it the curve speed falls linearly to 5 mph at limit + 15°
 // (TrainMath.MaximumSpeedMphForCurve). Narrow gauge equipment was built for sharp curves (lateral-motion and blind
-// drivers, radial trailing trucks): 40°, the game's own "permissive" value (diesels, Pullmans), about a 44 m radius.
+// drivers, radial trailing trucks): 40°, the game's own "permissive" value (diesels, Pullmans), about a 44 m radius,
+// for cars, tenders and the short engines. The big engines keep the stock wheelbase, longer than a real 3 ft engine's,
+// so they get 30° (about 58 m), about what real 3 ft Consolidations and Mikados were run on (0.4.1). Below the
+// limit the speed is the track's own (143 * deg^-0.57 mph, less 3 mph or 20%), the same for every engine.
 var NarrowCurveDegrees = 40
+var BigLocoCurveDegrees = 30
 func curveLimit(item, degrees) {
     item["definition"]["maximumCurveDegrees"] = degrees
 }
@@ -163,7 +167,7 @@ func pacific(definitions, gauge) {
         // The P-18's JSON uses the legacy tenderIdentifier field, but the game migrates it into the tenders
         // map on load, before this script runs, so retender works as for the others.
         retender(item, [["rr/lt-462-p18", "dibujaron/lt-462-pn18" + g]])
-        // Curve limit: the P-18's derived 41° already passes NarrowCurveDegrees.
+        curveLimit(item, BigLocoCurveDegrees)  // derived from the P-18 it would be 41°
     })
 }
 
@@ -214,12 +218,12 @@ func otherLocos(definitions, gauge) {
     definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25" + g, (item) => {
         named(item, "Cn-25 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed C-25)")
         retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g]])
-        curveLimit(item, NarrowCurveDegrees)
+        curveLimit(item, BigLocoCurveDegrees)
     })
     definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
         named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
         retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
-        curveLimit(item, NarrowCurveDegrees)
+        curveLimit(item, BigLocoCurveDegrees)
     })
     // Articulated (2-4-4-2 Mallet): NarrowGaugeKitbash.dll narrows the rear engine (main body) and the front
     // engine set ("front") separately. The stock L-27 takes most stock tenders; keep the ones we have kitbash versions of.
