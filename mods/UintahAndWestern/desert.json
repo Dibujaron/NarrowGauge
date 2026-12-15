@@ -1,205 +1,266 @@
 {
-    "_comment": "U&W desert look. Read by UintahAndWestern.dll; edit and re-open the map to see changes (no restart needed). Game ground slices: 0 leaf litter, 1 ballast, 2 lawn grass, 3 rock, 4 buff gravelly dirt, 5 same, 6 tan sandy dirt, 7 meadow grass.",
-    "sliceMap": [
-        6,
-        1,
-        4,
-        3,
-        4,
-        2,
-        6,
-        7
+ "_comment": "U&W desert look. Read by UintahAndWestern.dll; edit and re-open the map to see changes (no restart needed). Game ground slices: 0 leaf litter, 1 ballast, 2 lawn grass, 3 rock, 4 buff gravelly dirt, 5 same, 6 tan sandy dirt, 7 meadow grass.",
+ "sliceMap": [
+  6,
+  1,
+  4,
+  3,
+  4,
+  2,
+  6,
+  7
+ ],
+ "_tints": "Per destination slice: MicroSplat per-texture tint (linear RGB multiplier, may exceed 1). The game dims its dirt slices to 0.28-0.46, which reads as dark badlands. v1 (1.45-1.8, warm) read as orange sand; now greyer buff. Sage (2026-12-06): slices 0, 2 and 7 (leaf litter and grass slots, painted under Shrub and Grass land cover) tinted grey-olive so shrubby ground reads as sagebrush from a distance; the author found shrub country 'bare' when zoomed out. v2: the slots sit on buff dirt textures, so v1's tint read khaki; now darker and greyer, so shrub country shows as dark grey-green mottle from a distance (plants are culled beyond a short range and the ground colour has to stand in for them).",
+ "tints": {
+  "0": [
+   0.62,
+   0.74,
+   0.66
+  ],
+  "2": [
+   0.66,
+   0.78,
+   0.68
+  ],
+  "4": [
+   1.3,
+   1.3,
+   1.3
+  ],
+  "6": [
+   1.15,
+   1.25,
+   1.35
+  ]
+ },
+ "trees": [
+  {
+   "match": "beech_tree",
+   "band": 4,
+   "scale": 0.55,
+   "width": 0.9,
+   "tint": [
+    0.9,
+    0.85,
+    0.72
+   ],
+   "alt": [
+    2300,
+    2150
+   ]
+  },
+  {
+   "match": "Fir_04_Standalone",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Fir_05_Standalone",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Fir_06_Forest",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Fir_07_Forest",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Fir_08_Dead_Forest",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Prefab_Forest_pine_03",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Prefab_Forest_pine_09",
+   "alt": [
+    2150,
+    2300
+   ]
+  },
+  {
+   "match": "Prefab_Forest_pine_10_dead",
+   "alt": [
+    2150,
+    2300
+   ]
+  }
+ ],
+ "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass. Grey willow ('band': 4) grows only beside water, so it lines the Duchesne.",
+ "details": [
+  {
+   "match": "grey_willow",
+   "band": 4
+  },
+  {
+   "match": "heath",
+   "tint": [
+    1.5,
+    1.0,
+    1.6
+   ],
+   "scale": 1.0
+  },
+  {
+   "match": "dwarf_pine",
+   "scale": 0.8
+  },
+  {
+   "match": "grass_02_A",
+   "tint": [
+    2.0,
+    1.1,
+    0.8
+   ],
+   "scale": 0.8
+  },
+  {
+   "match": "grass_03_A",
+   "tint": [
+    2.0,
+    1.1,
+    0.8
+   ],
+   "scale": 0.8
+  },
+  {
+   "match": "Prefab_grass_01_1",
+   "tint": [
+    2.0,
+    1.1,
+    0.8
+   ],
+   "scale": 0.8
+  },
+  {
+   "match": "grass_meadow_03_3"
+  },
+  {
+   "match": "grass_meadow_01_detailed_2"
+  },
+  {
+   "match": "grass_meadow_02_detailed_1"
+  },
+  {
+   "match": "flower_sunroot_01_2"
+  },
+  {
+   "match": "flower_goldenrod_01_3"
+  }
+ ],
+ "_crops": "The game's crop plants (2026-12-13): five ground-cover prefabs whose density graph is only 'Computed: crop_field, Exclude Vegetation', so they grow on Crops land cover (farms.py). Before this they matched no rule and were dropped, which left the fields bare. Untinted, so fields stay green and gold against the sage country. The crop_field computed layer itself has a lowland Altitude Band (3), so it was zero at our altitude: 'computed' moves it to band 4 on our map (same mechanism as the plants' 'band').",
+ "computed": [
+  {
+   "match": "crop_field",
+   "band": 4
+  }
+ ],
+ "_cropGround": "Crop ground (2026-12-13): the game's splat graph never samples Crops, so fields painted like grass and our sage tint made them read as sagebrush from a distance. The DLL rewires the graph on our map: each entry's layer paints only its biome code; that layer's own painting moves to 'donor' (layers 4/5 were the same buff dirt, 0/7 the same sage, so nothing else changes); every other layer gives way under the crops. farms.py paints alfalfa 71 and small grain 72 (variants of Crops 70, so the game's crop plants still grow on both); the satellite land cover's own Crops (70) keeps the sage ground, which stops the green blobs around and between our fields. Textures: sliceMap[5] = 2 (lawn grass), sliceMap[7] = 7 (meadow grass); colours in tintMul (multiplies the stock tint, logged as 'Stock ground tints'). Takes effect on re-opening the map.",
+ "cropGround": [
+  {
+   "code": 71,
+   "slice": 5,
+   "donor": 4
+  },
+  {
+   "code": 72,
+   "slice": 7,
+   "donor": 0
+  }
+ ],
+ "_tintMul": "Per destination layer: multiplies the stock tint after the slice remap (unlike 'tints', which replaces it). 5 alfalfa: lighter and yellower than lawn green, author 2026-12-13 'must be some serious irrigation to get that green'. 7 small grain: gold.",
+ "tintMul": {
+  "5": [
+   1.2,
+   1.05,
+   0.7
+  ],
+  "7": [
+   1.9,
+   1.45,
+   0.65
+  ]
+ },
+ "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Beeches stand in for Fremont cottonwoods along the Duchesne (broad, spreading crowns; the game's poplars are columnar and read as pines, author 2026-12-06). They grow on Trees land cover, which desertify.py keeps only in valley bottoms. 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude). 2026-12-06: still 'too tall, not scrubby, forest trees, quite green': now only along the river (green.py grows no trees in draws), 55% height, 90% width ('scale' = height, 'width' = width, applied to the planted instances), tinted dusty olive. Custom desert tree models are on the to-do list.",
+ "vegetation": "custom",
+ "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only.",
+ "_tints_history": [
+  {
+   "2026-12-06 before sage": {
+    "0": [
+     1.15,
+     1.25,
+     1.35
     ],
-    "_tints": "Per destination slice: MicroSplat per-texture tint (linear RGB multiplier, may exceed 1). The game dims its dirt slices to 0.28-0.46, which reads as dark badlands. v1 (1.45-1.8, warm) read as orange sand; now greyer buff. Sage (2026-12-06): slices 0, 2 and 7 (leaf litter and grass slots, painted under Shrub and Grass land cover) tinted grey-olive so shrubby ground reads as sagebrush from a distance; the author found shrub country 'bare' when zoomed out. v2: the slots sit on buff dirt textures, so v1's tint read khaki; now darker and greyer, so shrub country shows as dark grey-green mottle from a distance (plants are culled beyond a short range and the ground colour has to stand in for them).",
-    "tints": {
-        "0": [
-            0.62,
-            0.74,
-            0.66
-        ],
-        "2": [
-            0.66,
-            0.78,
-            0.68
-        ],
-        "4": [
-            1.3,
-            1.3,
-            1.3
-        ],
-        "6": [
-            1.15,
-            1.25,
-            1.35
-        ]
-    },
-    "trees": [
-        {
-            "match": "beech_tree",
-            "band": 4,
-            "scale": 0.55,
-            "width": 0.9,
-            "tint": [
-                0.9,
-                0.85,
-                0.72
-            ]
-        }
+    "2": [
+     1.35,
+     1.35,
+     1.3
     ],
-    "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass. Grey willow ('band': 4) grows only beside water, so it lines the Duchesne.",
-    "details": [
-        {
-            "match": "grey_willow",
-            "band": 4
-        },
-        {
-            "match": "heath",
-            "tint": [
-                1.5,
-                1.0,
-                1.6
-            ],
-            "scale": 1.0
-        },
-        {
-            "match": "dwarf_pine",
-            "scale": 0.8
-        },
-        {
-            "match": "grass_02_A",
-            "tint": [
-                2.0,
-                1.1,
-                0.8
-            ],
-            "scale": 0.8
-        },
-        {
-            "match": "grass_03_A",
-            "tint": [
-                2.0,
-                1.1,
-                0.8
-            ],
-            "scale": 0.8
-        },
-        {
-            "match": "Prefab_grass_01_1",
-            "tint": [
-                2.0,
-                1.1,
-                0.8
-            ],
-            "scale": 0.8
-        },
-        {
-            "match": "grass_meadow_03_3"
-        },
-        {
-            "match": "grass_meadow_01_detailed_2"
-        },
-        {
-            "match": "grass_meadow_02_detailed_1"
-        },
-        {
-            "match": "flower_sunroot_01_2"
-        },
-        {
-            "match": "flower_goldenrod_01_3"
-        }
-    ],
-    "_crops": "The game's crop plants (2026-12-13): five ground-cover prefabs whose density graph is only 'Computed: crop_field, Exclude Vegetation', so they grow on Crops land cover (farms.py). Before this they matched no rule and were dropped, which left the fields bare. Untinted, so fields stay green and gold against the sage country. The crop_field computed layer itself has a lowland Altitude Band (3), so it was zero at our altitude: 'computed' moves it to band 4 on our map (same mechanism as the plants' 'band').",
-    "computed": [
-        {
-            "match": "crop_field",
-            "band": 4
-        }
-    ],
-    "_cropGround": "Crop ground (2026-12-13): the game's splat graph never samples Crops, so fields painted like grass and our sage tint made them read as sagebrush from a distance. The DLL rewires the graph on our map: each entry's layer paints only its biome code; that layer's own painting moves to 'donor' (layers 4/5 were the same buff dirt, 0/7 the same sage, so nothing else changes); every other layer gives way under the crops. farms.py paints alfalfa 71 and small grain 72 (variants of Crops 70, so the game's crop plants still grow on both); the satellite land cover's own Crops (70) keeps the sage ground, which stops the green blobs around and between our fields. Textures: sliceMap[5] = 2 (lawn grass), sliceMap[7] = 7 (meadow grass); colours in tintMul (multiplies the stock tint, logged as 'Stock ground tints'). Takes effect on re-opening the map.",
-    "cropGround": [
-        {
-            "code": 71,
-            "slice": 5,
-            "donor": 4
-        },
-        {
-            "code": 72,
-            "slice": 7,
-            "donor": 0
-        }
-    ],
-    "_tintMul": "Per destination layer: multiplies the stock tint after the slice remap (unlike 'tints', which replaces it). 5 alfalfa: lighter and yellower than lawn green, author 2026-12-13 'must be some serious irrigation to get that green'. 7 small grain: gold.",
-    "tintMul": {
-        "5": [
-            1.2,
-            1.05,
-            0.7
-        ],
-        "7": [
-            1.9,
-            1.45,
-            0.65
-        ]
-    },
-    "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Beeches stand in for Fremont cottonwoods along the Duchesne (broad, spreading crowns; the game's poplars are columnar and read as pines, author 2026-12-06). They grow on Trees land cover, which desertify.py keeps only in valley bottoms. 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude). 2026-12-06: still 'too tall, not scrubby, forest trees, quite green': now only along the river (green.py grows no trees in draws), 55% height, 90% width ('scale' = height, 'width' = width, applied to the planted instances), tinted dusty olive. Custom desert tree models are on the to-do list.",
-    "vegetation": "custom",
-    "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only.",
-    "_tints_history": [
-        {
-            "2026-12-06 before sage": {
-                "0": [
-                    1.15,
-                    1.25,
-                    1.35
-                ],
-                "2": [
-                    1.35,
-                    1.35,
-                    1.3
-                ],
-                "7": [
-                    1.2,
-                    1.28,
-                    1.35
-                ]
-            }
-        },
-        {
-            "2026-12-06 sage v1 (read khaki, little contrast)": {
-                "0": [
-                    1.0,
-                    1.15,
-                    0.9
-                ],
-                "2": [
-                    1.05,
-                    1.2,
-                    0.95
-                ],
-                "7": [
-                    1.0,
-                    1.15,
-                    0.9
-                ]
-            }
-        },
-        {
-            "2026-12-13 before crop ground (slice 5 was buff dirt like 4)": {
-                "5": [
-                    1.25,
-                    1.28,
-                    1.3
-                ]
-            }
-        },
-        {
-            "2026-12-13 before the grain layer (layer 7 was sage on sand, like layer 0)": {
-                "7": [
-                    0.62,
-                    0.74,
-                    0.66
-                ]
-            }
-        }
+    "7": [
+     1.2,
+     1.28,
+     1.35
     ]
+   }
+  },
+  {
+   "2026-12-06 sage v1 (read khaki, little contrast)": {
+    "0": [
+     1.0,
+     1.15,
+     0.9
+    ],
+    "2": [
+     1.05,
+     1.2,
+     0.95
+    ],
+    "7": [
+     1.0,
+     1.15,
+     0.9
+    ]
+   }
+  },
+  {
+   "2026-12-13 before crop ground (slice 5 was buff dirt like 4)": {
+    "5": [
+     1.25,
+     1.28,
+     1.3
+    ]
+   }
+  },
+  {
+   "2026-12-13 before the grain layer (layer 7 was sage on sand, like layer 0)": {
+    "7": [
+     0.62,
+     0.74,
+     0.66
+    ]
+   }
+  }
+ ],
+ "_conifers": "Montane forest (2026-12-14, the logging districts, lore/logging/README.md): desertify.py keeps Trees land cover at 2,250 m and up. 'alt': [from, to] replaces a plant's Altitude Band with a smoothstep of world height (from < to grows above, from > to below): the beech cottonwoods fade out from 2,150 to 2,300 m, and the game's firs and forest pines (dead ones included) fade in over the same range. The game's own bands all end below 940 m, under our whole map."
 }
