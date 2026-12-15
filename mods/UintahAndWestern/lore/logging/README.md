@@ -23,7 +23,7 @@ The moraines west of the Moon Lake line are timbered: on the fetched land cover,
 
 - **Moraine Spur** (`lgm1`, milestone `uw-log-moraine`, $500, after "Mountain Home - Moon Lake"): leaves the Moon Lake line at mu km 15.24 (switch on `N-mu-fcfa-015239`, facing trains from Mountain Home). It climbs 2.7 km at 4%, from 2,330 m to 2,435 m, up a trough between the moraine ridges, with cuts and fills of 6 m at most. The **Moraine Spur Landing** sits on a stub at km 1.40, with the woods camp beside it: bunkhouses, cook house, office, filer's shed, horse barn and powder house. The line ends at **the switchback**: a 100 m level tail (`lgm1t`) for the engine and a few cars.
 - **Ridge Switchback** (`lgm2`, `uw-log-ridge`, $500, after the Moraine Spur): from the switchback, back south along the next ridge, 1.0 km at 4% to 2,471 m. The **Ridge Landing** sits on a stub at km 0.75.
-- Landings: 232,000 lb/day each (about five 49,500 lb log cars) into the Mountain Home mill. The mill now also takes logs: a log unloader on the mill track and a formula at Whittier's ratio, 464,000 lb of logs giving 364,000 lb more lumber. It still saws its own logs at the old rate, so it works before the woods are built.
+- Landings: 232,000 lb/day each (about five 49,500 lb log cars) into the Mountain Home mill, which saws 464,000 lb of logs into 364,000 lb of lumber.
 
 ## Hanna woods
 
@@ -31,8 +31,12 @@ The moraines west of the Moon Lake line are timbered: on the fetched land cover,
 
 - **Hanna Draw** (`lgh1`, `uw-log-hanna`, after "Theodore - Hanna"): on from the end of track at Hanna (joined to `N-rv-adaa-075569`). It runs 2.6 km at 4% up the draw north of town, through the timbered slopes, from 2,063 m to 2,156 m, with cuts and fills under 4.5 m. The **Hanna Draw Landing** sits on a stub at km 1.70.
 - **North Fork** (`lgh2`, `uw-log-northfork`, after Hanna Draw): 1.25 km on up the north fork's floor to 2,204 m, along the foot of the timbered escarpment. The **North Fork Landing** and the Hanna woods camp are at km 1.00. There's no switchback here: the escarpment rises about 200 m in 300 m, too steep even for one.
-- Landings: 116,000 lb/day each into the Hanna mill (232,000 lb of logs giving 182,000 lb more lumber).
+- Landings: 116,000 lb/day each into the Hanna mill (232,000 lb of logs giving 182,000 lb of lumber).
 - 24 terrain tiles were fetched for the draw.
+
+## The mills (as Whittier)
+
+Author, 2026-12-14: the mills run like the base game's Whittier mill. Each is on contract and saws only the captive logs its own landings send. The landings order no empties and send no waybills; the log cars' auto destination is the mill's log unloader. A formula at Whittier's ratio turns logs into lumber, which ships out on the contract. There's no baseline production and no supplies, so **no mill service until the logging is built**. The mill, its house track and its buildings (`lt-mthm-*`, `lt-hnm-*`) come with the first logging milestone of each district (Moraine Spur, Hanna Draw), not with the branch stage. The player brings log cars to the landings, as at Walker.
 
 ## Forest
 
