@@ -11,6 +11,9 @@ industries.json:
                            "spans": {"<span>": ["<plan track name>", from_m, to_m]},
                            "components": {<the game's own component JSON, as in the base map's Map.json>}}}}
 
+Optional "homeFleet": ["<industry>.<component>", ...]: Interchange components of this site's industries to run as Narrow
+Gauge home-fleet interchanges (Map.json narrowGauge.homeFleet; that list's other entries are kept).
+
 A span's track may also be "rail:<name>", a rail file in lore/terrain-survey (e.g. rail:rail-sd-vernal-house-00, from
 siding_to_map.py), metres from its first point; give "prefix" then for its segments. "at" may be [x, z].
 
@@ -115,5 +118,9 @@ print(f'{len(out)} industries for {spec["area"]}: {", ".join(out)}')
 if not a.write: sys.exit(0)
 areas[spec['area']].setdefault('industries', {}).update(out)
 import span_orient; span_orient.orient(M)   # spans point inward, as the game reads them
+if 'homeFleet' in spec:                     # Narrow Gauge home-fleet interchanges ("industry.component"): this site's listed ones
+    ng = M.setdefault('narrowGauge', {})
+    hf = [h for h in ng.get('homeFleet', []) if h.split('.')[0] not in spec['industries']] + spec['homeFleet']
+    ng['homeFleet'] = hf; print(f'narrowGauge.homeFleet: {hf}')
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print(f'{mp}: wrote')

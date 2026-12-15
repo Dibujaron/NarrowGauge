@@ -914090,7 +914090,10 @@
       "S-yd-dm-a5d5-0005": 0.85,
       "S-yd-dm-4c57-0006": 0.85,
       "S-yd-dm-2430-0007": 0.85
-    }
+    },
+    "homeFleet": [
+      "uw-wellington-interchange.interchange"
+    ]
   },
   "ops": {
     "areas": {
@@ -914116,6 +914119,14 @@
               "dock-general": [
                 "S-yd-we-774c-0329|a|10.086",
                 "S-yd-we-0803-0332|b|2.196"
+              ],
+              "dock-liquid": [
+                "S-yd-we-b4c9-0341|a|10.085",
+                "S-yd-we-3a1d-0343|b|1.977"
+              ],
+              "dock-coal": [
+                "S-yd-we-5191-0351|a|10.086",
+                "S-yd-we-d358-0354|b|2.112"
               ]
             },
             "components": {
@@ -914168,7 +914179,7 @@
                 "loadId": "rr/coal",
                 "ledgerCategory": "Fuel",
                 "trackSpans": [
-                  "dock-general"
+                  "dock-coal"
                 ]
               },
               "diesel": {
@@ -914177,7 +914188,7 @@
                 "loadId": "rr/diesel-fuel",
                 "ledgerCategory": "Fuel",
                 "trackSpans": [
-                  "dock-general"
+                  "dock-liquid"
                 ]
               }
             }
@@ -914311,6 +914322,307 @@
                   "site"
                 ],
                 "carTypeFilter": "*"
+              }
+            }
+          },
+          "uw-wellington-general-dock": {
+            "name": "Wellington General Transfer Dock",
+            "position": [
+              -56832.22,
+              1646.9,
+              -72659.76
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dock": [
+                "S-yd-we-774c-0329|a|10.086",
+                "S-yd-we-0803-0332|b|2.196"
+              ]
+            },
+            "components": {
+              "in-merchandise": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (merchandise in)",
+                "loadId": "rr/boxcar-generic",
+                "carLoadRate": 400000.0,
+                "productionRate": 300000.0,
+                "maxStorage": 600000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "in-parts": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (parts in)",
+                "loadId": "rr/boxcar-parts",
+                "carLoadRate": 400000.0,
+                "productionRate": 150000.0,
+                "maxStorage": 300000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "FM*,XM*"
+              },
+              "in-building": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (building supplies in)",
+                "loadId": "rr/building-supplies",
+                "carLoadRate": 400000.0,
+                "productionRate": 200000.0,
+                "maxStorage": 400000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "in-farm": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (farm supplies in)",
+                "loadId": "rr/farming-supplies",
+                "carLoadRate": 400000.0,
+                "productionRate": 300000.0,
+                "maxStorage": 600000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "in-machinery": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (farm machinery in)",
+                "loadId": "rr/farming-machinery",
+                "carLoadRate": 400000.0,
+                "productionRate": 150000.0,
+                "maxStorage": 300000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "in-mining": {
+                "kind": "IndustryLoader",
+                "name": "General Transfer Dock (mining supplies in)",
+                "loadId": "rr/mining-supplies",
+                "carLoadRate": 400000.0,
+                "productionRate": 200000.0,
+                "maxStorage": 400000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "out-merchandise": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (merchandise out)",
+                "loadId": "rr/boxcar-generic",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "out-grain": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (grain out)",
+                "loadId": "rr/grain",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "HMR*,XM*"
+              },
+              "out-gilsonite": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (gilsonite out)",
+                "loadId": "dibujaron/uw-gilsonite",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "out-wool": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (wool out)",
+                "loadId": "dibujaron/uw-wool",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "out-hides": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (hides out)",
+                "loadId": "rr/hides",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "out-lumber": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (lumber out)",
+                "loadId": "rr/lumber-dimensional",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*,FM*"
+              },
+              "out-ties": {
+                "kind": "IndustryUnloader",
+                "name": "General Transfer Dock (ties out)",
+                "loadId": "rr/ties",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ]
+              }
+            }
+          },
+          "uw-wellington-coal-dock": {
+            "name": "Wellington Coal Transload",
+            "position": [
+              -56832.22,
+              1646.9,
+              -72659.76
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dock": [
+                "S-yd-we-5191-0351|a|10.086",
+                "S-yd-we-d358-0354|b|2.112"
+              ]
+            },
+            "components": {
+              "in-coal": {
+                "kind": "IndustryLoader",
+                "name": "Coal Transload (Carbon County coal in)",
+                "loadId": "rr/coal",
+                "carLoadRate": 400000.0,
+                "productionRate": 300000.0,
+                "maxStorage": 600000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "HM*,HT*"
+              },
+              "out-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Coal Transload (line coal out)",
+                "loadId": "rr/coal",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "HM*,HT*"
+              },
+              "out-ballast": {
+                "kind": "IndustryUnloader",
+                "name": "Coal Transload (ballast out)",
+                "loadId": "rr/ballast",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "HM*,HT*,GB*,GS*"
+              },
+              "out-concrete": {
+                "kind": "IndustryUnloader",
+                "name": "Coal Transload (concrete out)",
+                "loadId": "rr/concrete",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ]
+              }
+            }
+          },
+          "uw-wellington-livestock-dock": {
+            "name": "Wellington Livestock Transfer",
+            "position": [
+              -56832.22,
+              1646.9,
+              -72659.76
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dock": [
+                "S-yd-we-5524-0363|a|10.086",
+                "S-yd-we-38ab-0366|b|2.196"
+              ]
+            },
+            "components": {
+              "out-livestock": {
+                "kind": "IndustryUnloader",
+                "name": "Livestock Transfer (stock out)",
+                "loadId": "dibujaron/uw-livestock",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 1000000.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "XM*"
               }
             }
           }

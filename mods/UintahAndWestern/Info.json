@@ -10,7 +10,7 @@
     "dependencies": {
         "required": [
             "rr/game >=0.6.3",
-            "dibujaron/narrow-gauge >=0.9.1",
+            "dibujaron/narrow-gauge >=0.9.3",
             "rtm.mow/asset-pack >=6.8.3",
             "dibujaron/western-structures >=0.0.1"
         ]

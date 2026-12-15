@@ -489,6 +489,13 @@ namespace UintahAndWestern
         private const string WorkCoach = "dibujaron/mwx-pullman-lw-wood-19xx-n3";
         private const string Gondola = "dibujaron/gb-gondola3-n3";
 
+        // Freight cars (author, 2026-12-14: the line runs a home fleet, Narrow Gauge "Home fleet"; nothing spawns at the
+        // Wellington interchange, so the company starts with cars of its own): Kitbash 3 ft cars, in Wellington yard
+        // beside the transfer docks. Boxcars for most of the line's freight, flats for parts and lumber, covered hoppers
+        // for Myton's grain, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
+        private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
+        private const string Flatcar = "dibujaron/fm-flatcar03-n3", CoveredHopper = "dibujaron/hmr-hopper03-n3", Hopper = "dibujaron/hm-hopper02-n3";
+
         /// <summary>
         /// Wear per car, in placement order for each identifier (an engine and its tender share a row):
         /// condition, and overhaul intervals run since the last overhaul. Each full interval takes 10% off the
@@ -501,6 +508,7 @@ namespace UintahAndWestern
             ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
             ["Work coach"] = new[] { (0.55f, 1.20f) },
             ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
+            ["Freight"] = new[] { (0.74f, 0.80f), (0.58f, 1.30f), (0.66f, 1.10f), (0.49f, 2.10f), (0.81f, 0.60f), (0.61f, 1.60f) },
         };
 
         private static readonly Dictionary<string, string> WearClass = new Dictionary<string, string>
@@ -510,6 +518,7 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [CoveredHopper] = "Freight", [Hopper] = "Freight",
         };
 
         internal static void EnsureSetup()
@@ -559,6 +568,13 @@ namespace UintahAndWestern
                     // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
                     // a switch): the Gn-16 near the bumper, tender toward it, facing out.
                     Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
+                    // Wellington Yard 1 (341 m between its ladders): ten boxcars and two flats, from the east end.
+                    Placement(go.transform, "S-yd-we-d97a-0291|b|2.0",
+                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Flatcar, Flatcar },
+                        WellingtonYard1, 12 * 13f),
+                    // Wellington Yard 2 (287 m): two covered hoppers and three hoppers.
+                    Placement(go.transform, "S-yd-we-e443-0298|b|2.0", new[] { CoveredHopper, CoveredHopper, Hopper, Hopper, Hopper },
+                        WellingtonYard2, 5 * 12f),
                 }.Where(p => p != null).ToArray();
                 if (missing.Count > 0)
                 {
@@ -584,6 +600,8 @@ namespace UintahAndWestern
             [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
             [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" },
             [Gondola] = new[] { "rr/gb-gondola3" },
+            [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
+            [CoveredHopper] = new[] { "rr/hmr-hopper03" }, [Hopper] = new[] { "rr/hm-hopper02" },
         };
         private const int UnknownCarCredit = 5000; // a car with no stock source on record
 
@@ -622,6 +640,8 @@ namespace UintahAndWestern
         private const float EngineLength = 21f; // engine and tender, with slack
         private static readonly string[] BackShop = { "S-yd-my-4abc-0374", "S-yd-my-6f3b-0375" };
         private static readonly string[] Stall1 = { "S-yd-my-0238-0364" };
+        private static readonly string[] WellingtonYard1 = { "S-yd-we-48f1-0285", "S-yd-we-71d8-0286", "S-yd-we-815f-0287", "S-yd-we-ea04-0288", "S-yd-we-0b76-0289", "S-yd-we-27d9-0290", "S-yd-we-d97a-0291" };
+        private static readonly string[] WellingtonYard2 = { "S-yd-we-41fc-0294", "S-yd-we-1ef2-0295", "S-yd-we-a0fe-0296", "S-yd-we-738f-0297", "S-yd-we-e443-0298" };
         private static readonly string[] MowTrack2 = { "S-yd-my-afbe-0380", "S-yd-my-3303-0390", "S-yd-my-7c40-0391", "S-yd-my-65f0-0392" };
 
         private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)
@@ -690,6 +710,7 @@ namespace UintahAndWestern
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
                 car.SetHandbrake(true); // CompanyModeSetup places cuts with no handbrakes; the yards are not dead level
+                if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }
             Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");

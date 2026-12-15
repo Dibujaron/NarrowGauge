@@ -151,6 +151,8 @@ Old, small, worn power: a well-built road that hasn't been looked after. All fro
 
 **Work train** (author, 2026-12-12): the short work coach (Kitbash's 42 ft `mwx-pullman-lw-wood-19xx-n3`) and four 3 ft gondolas (`gb-gondola3-n3`) for ties, rail and ballast. The game has no MoW-specific gondola: any gondola is a MoW car if it carries materials. Starts on Myton MoW track 2.
 
+**Freight cars** (2026-12-14, with the home fleet below): the company owns its freight cars, since nothing spawns at the interchange. Ten boxcars (Kitbash 40 ft and 36 ft), two flats, two covered hoppers and three hoppers, worn like the rest, in Wellington Yards 1 and 2 beside the docks. The work train's four gondolas are **held** (never given home-fleet orders). More cars are bought in the equipment window as traffic grows: a full order book with no cars is the sign to buy.
+
 **Where the fleet starts** (author, 2026-12-12): at the engine terminal, not in the yard. Myton: the good Gn-24 and An-17 on the ready track; the other An-17 in roundhouse stall 1; the worst-kept Gn-24 already in the back shop. The Gn-16 on the Wellington engine service track. Handbrakes on everything (the game's setup places cuts without them). The player spawns on the platform of the reserved headquarters depot. Opening money $38,640.
 
 **Each car worn to its own degree** (author, 2026-12-12), set in `src/Progression.cs` (`Wear`): one Gn-24 kept up and not yet due for overhaul, the other run hard and two intervals over; the good An-17 just due, the other half an interval past; the Wellington Gn-16 long neglected (repairs top out at 70%); the work cars middling to poor.
@@ -177,6 +179,23 @@ The ruling grade is not settled: the route optimizer is trying 3%, and it may en
 
 Station kilometres past km 61 are provisional: the mainline session is still choosing the Gate Canyon line (2026-12-07).
 
+## Wellington transfer docks (home fleet, 2026-12-14)
+
+The author chose the **home fleet** (Narrow Gauge README, "Home fleet"; decision D20) for the beta: nothing spawns at the Wellington interchange. Industry orders go to it as before, and the player's own free cars fill them. Loads cross to and from the Rio Grande at the transfer docks (`lore/wellington/industries.json`):
+
+| Dock | In (loader: orders your empties, fills them, sends them on full) | Out (unloader: orders loads from the line) |
+|---|---|---|
+| General transfer dock | merchandise, building supplies, farm supplies and machinery, mining supplies, parts | merchandise, grain, gilsonite, wool, hides, lumber, ties |
+| Liquid transfer | diesel fuel (company purchase only; no line industry takes tank-car loads yet) | |
+| Coal transload | Carbon County coal for the dealers (Myton, Fort Duchesne), and company coal for the towers | the line's own coal (Tavaputs No. 2), ballast and concrete (Nine Mile) |
+| Livestock transfer | | livestock and sheep |
+
+**Rates, first cut:** the dock gang is fast (cars filled or emptied at 400,000 lb/day) and the docks never run dry or full: loaders make 300,000 lb/day (150,000-200,000 for parts, machinery, building and mining supplies) and store two days of it; unloaders take 1,000,000 lb/day. So the line's own industries and the fleet set the pace, not the docks. **No lumber comes in:** the line makes its own (Grasshopper Flat from the start, the sawmills later), so the dealers and team tracks are served from there.
+
+**Pay:** a load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service payment): inbound loads by the line's consignees, outbound by the dock. Empties pay like the game's own.
+
+**Two rules in Narrow Gauge 0.9.3** (`HomeFleet.ShipsOn`): a load the company bought for itself (an interchange purchase or an industry seller: coal for the towers, ballast and ties) is never handed to an order; and no load goes back into the industry that loaded it (the coal dock both brings coal in and ships the line's coal out).
+
 ## Open
 
 - [x] The line to Dyer: open at the start (author, 2026-12-07).
@@ -186,4 +205,4 @@ Station kilometres past km 61 are provisional: the mainline session is still cho
 - [x] Ballast: a gravel pit in **Nine Mile Canyon**, between the two climbs (author, 2026-12-08; was at the foot of Soldier Creek, 2026-12-07); no tie plant. See [`nine-mile-route.md`](nine-mile-route.md#settlements-and-line-side-industry).
 - [x] Main-line settlements: **Minnie Maud** and **Harper**, plus a station at **Gilsonite** (author, 2026-12-07).
 - [x] Move the stockyard from Myton to Minnie Maud? Yes (2026-12-13): the Minnie Maud stock pens, with the Minnie Maud Siding milestone; plus the Wells Draw shearing pens. Myton keeps none.
-- [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13): Wellington transload dock, the log loaders (once the logging branches exist), the plateau tie camp. Theodore and the sawmills set 2026-12-13 (Theodore's mill at the floor, as Vernal's farm supply).
+- [ ] Rates for the industries not yet listed (Fort Duchesne, wool and hides, Roosevelt and Gilsonite set 2026-12-13; the Wellington docks 2026-12-14, above): the log loaders (once the logging branches exist), the plateau tie camp. Theodore and the sawmills set 2026-12-13 (Theodore's mill at the floor, as Vernal's farm supply).
