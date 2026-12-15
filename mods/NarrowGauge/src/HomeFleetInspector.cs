@@ -18,9 +18,13 @@ namespace NarrowGauge
             "flats) or set aside. Holding a car that is on its way, empty, to an order releases it, and the " +
             "order goes to another car.";
 
+        // Ahead of other mods' sections (author, 2026-12-14: with General Waybilling's above it, it was below the fold;
+        // the inspector sizes once to its content and the Operations tab scrolls). The registry orders by priority, lowest first.
+        private const int Priority = -100;
+
         internal static void Register()
         {
-            UIExtensionRegistry.RegisterExtension<Car>("carInspector.operations", "narrowgauge.homefleet", null, 100, Build);
+            UIExtensionRegistry.RegisterExtension<Car>("carInspector.operations", "narrowgauge.homefleet", null, Priority, Build);
         }
 
         /// <summary>
@@ -35,35 +39,35 @@ namespace NarrowGauge
             private static void Postfix() => Register();
         }
 
+        // One row (author, 2026-12-14): the hold toggle, the game's copy-to-coupled button (as in its own Actions row),
+        // and Release while the car is on its way to fill an order.
         private static void Build(UIPanelBuilder builder, Car car)
         {
             if (car == null || !HomeFleet.Any || !car.IsOwnedByPlayer || !car.CarType.IsFreight) return;
             builder.AddSection("Home Fleet", section =>
             {
                 section.FieldLabelWidth = 100f;
-                section.AddField("Hold", section.AddToggle(() => HomeFleet.IsHeld(car), hold =>
+                section.AddField("Hold", section.HStack(row =>
                 {
-                    HomeFleet.SetHold(car, hold);
-                    section.Rebuild();
-                })).Tooltip("Hold", HoldTooltip);
-                section.AddField("Coupled", section.ButtonStrip(strip =>
-                {
-                    strip.AddButton("Hold All", () => SetHoldCoupled(car, true, section))
-                        .Tooltip("Hold Coupled", "Hold this car and every freight car coupled to it.");
-                    strip.AddButton("Unhold All", () => SetHoldCoupled(car, false, section))
-                        .Tooltip("Unhold Coupled", "Let this car and every freight car coupled to it take orders again.");
-                }));
-                if (HomeFleet.IsClaimedEmpty(car))
-                {
-                    section.AddField("Order", section.ButtonStrip(strip =>
+                    row.AddToggle(() => HomeFleet.IsHeld(car), hold =>
                     {
-                        strip.AddButton("Release", () =>
-                        {
-                            HomeFleet.Release(car);
-                            section.Rebuild();
-                        }).Tooltip("Release", "Take this car off the order it is on its way to fill. The order goes to another car if one is free.");
-                    }));
-                }
+                        HomeFleet.SetHold(car, hold);
+                        section.Rebuild();
+                    }).Tooltip("Hold", HoldTooltip);
+                    row.Spacer(8f);
+                    row.ButtonStrip(strip =>
+                    {
+                        strip.AddButton("<sprite name=Copy><sprite name=Coupled>", () => SetHoldCoupled(car, HomeFleet.IsHeld(car), section))
+                            .Tooltip("Copy to Coupled", "Copy this car's hold to every freight car coupled to it.");
+                        if (HomeFleet.IsClaimedEmpty(car))
+                            strip.AddButton("Release", () =>
+                            {
+                                HomeFleet.Release(car);
+                                section.Rebuild();
+                            }).Tooltip("Release", "Take this car off the order it is on its way to fill. The order goes to another car if one is free.");
+                    });
+                    row.Spacer();
+                }));
             });
         }
 
