@@ -16,7 +16,8 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
 - Profile (2026-12-12): a plan track may carry "profile": [[metres along it, node height], ...]; on the main it
   replaces the smoothed ground (and the anchor ease), for a spur that must climb evenly and run level (the smelter).
   On any other track it sets that track's heights (anchors keep their own).
-- Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n> (hashed, so they load in random order: mainline_to_map explains
+- Ids: N-yd-<site>-<hash>-<n>, S-yd-<site>-<hash>-<n>, kept across re-runs where a node stays put (within 0.5 m) and a
+  segment joins the same two nodes; new track numbers on past the highest (--renumber: all fresh, the old way). Hashed, so they load in random order: mainline_to_map explains
   why). Replaces only this site's yard track; keeps everything else in Map.json.
 - Gauge: tracks of kind 'sg' go into narrowGauge.segments as "standard", kind '2ft' as "2ft" with ties 0.85 m apart (tieSpacingSegments). Ballast: yard, passing, engine and spur tracks
   get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README). A plan
@@ -77,6 +78,7 @@ SITES = {
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITES))
 ap.add_argument('--write', action='store_true', help='write Data/Map.json and the rail-yd npy files')
+ap.add_argument('--renumber', action='store_true', help="fresh ids for the whole site (the old way); without it, ids already in the map are kept (stable ids: a save's cars stand on segment ids)")
 ap.add_argument('--no-plane', action='store_true', help='leave switches on their own ground lines (to compare)')
 ap.add_argument('--smooth', type=float, default=None, help="ground smoothing along a track (m, gaussian sigma; the site's own, else 120)")
 ap.add_argument('--lift', type=float, default=0.6, help='node height above the ground line (m), as mainline_to_map')
@@ -442,8 +444,35 @@ for zone in ([] if a.no_plane else _cl.values()):
 print(f'{len(_cl)} switch clusters on planes ({len(PLANE)} nodes): heights moved {max(_moved + [0.0]):.2f} m at most, median {np.median(_moved + [0.0]):.2f} m')
 
 # ---- ids, rotations ----------------------------------------------------------------------------------------------------
+# Stable ids (punchlist item 19, lore/stable-ids.md, 2026-12-14): a save keeps its cars by segment id, so a re-run keeps
+# the ids already in the map. A node within KEEP_ID m of one of this site's nodes there takes its id (nearest pairs
+# first, each old id once); a segment between the same two node ids takes that segment's id. Anything new or moved gets
+# a fresh id numbered past the highest in the map, so it can't collide with a kept one. --renumber: the old way.
+KEEP_ID = 0.5
+_M0 = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))['graph']
+_old_n = {} if a.renumber else {k: v['position'] for k, v in _M0['nodes'].items() if k.startswith(f'N-yd-{a.site}-') and '-tt' not in k}
+_old_s = {} if a.renumber else {frozenset((v['a'], v['b'])): k for k, v in _M0['segments'].items() if k.startswith(f'S-yd-{a.site}-')}
+_suffix = lambda k: int(k.rsplit('-', 1)[1]) if k.rsplit('-', 1)[1].isdigit() else -1
+_next_n = max([_suffix(k) for k in _old_n] + [-1]) + 1
+_next_s = max([_suffix(k) for k in _old_s.values()] + [-1]) + 1
+if _old_n:
+    from scipy.spatial import cKDTree as _KDT
+    _ok = list(_old_n); _ot = _KDT(np.array([[_old_n[k][0], _old_n[k][2]] for k in _ok]))
+    _pairs = []
+    for k, n in nodes.items():
+        if n['id'] or n['anchor']: continue
+        for d_, j_ in zip(*_ot.query([n['x'], n['z']], k=3, distance_upper_bound=KEEP_ID)):
+            if np.isfinite(d_): _pairs.append((d_, k, _ok[j_]))
+    _used = set()
+    for d_, k, oid in sorted(_pairs):
+        if nodes[k]['id'] or oid in _used: continue
+        nodes[k]['id'] = oid; _used.add(oid)
+_kept_n = sum(1 for n in nodes.values() if n['id'] in _old_n)
 for i, (k, n) in enumerate(sorted(nodes.items(), key=lambda kv: (kv[1]['x'], kv[1]['z']))):
-    if not n['id']: n['id'] = f"N-yd-{a.site}-{hashlib.md5(f'{a.site}N{i}'.encode()).hexdigest()[:4]}-{i:04d}"
+    if not n['id']:
+        i_ = i if a.renumber else _next_n; _next_n += 0 if a.renumber else 1
+        n['id'] = f"N-yd-{a.site}-{hashlib.md5(f'{a.site}N{i_}'.encode()).hexdigest()[:4]}-{i_:04d}"
+print(f'ids: {_kept_n} of {sum(1 for n in nodes.values() if not n["anchor"] and "tt" not in n)} nodes keep their id in the map' + (' (--renumber)' if a.renumber else ''))
 pitch = {}
 for t in tracks:                                             # pitch from the track's own height line, in its yaw direction
     K = t['K']; d = np.r_[0, np.cumsum([math.dist(t['V'][j][:2], t['V'][j + 1][:2]) for j in range(len(K) - 1)])]
@@ -635,9 +664,14 @@ def on_bridge(ka, kb):
             if not (-0.01 <= f <= 1.01 and abs((px - x0) * dz - (pz - z0) * dx) / math.sqrt(L2) < 1.0): break
         else: return True
     return False
-rails = {}
+rails = {}; _kept_s = 0
 for j, (ka, kb, ti) in enumerate(segs):
-    sid = f"S-yd-{a.site}-{hashlib.md5(f'{a.site}S{j}'.encode()).hexdigest()[:4]}-{j:04d}"
+    sid = _old_s.get(frozenset((nodes[ka]['id'], nodes[kb]['id'])))
+    if sid in gr['segments']: sid = None                      # (two segments between one pair of nodes: the second is new)
+    if sid: _kept_s += 1
+    else:
+        j_ = j if a.renumber else _next_s; _next_s += 0 if a.renumber else 1
+        sid = f"S-yd-{a.site}-{hashlib.md5(f'{a.site}S{j_}'.encode()).hexdigest()[:4]}-{j_:04d}"
     seg = {'a': nodes[ka]['id'], 'b': nodes[kb]['id']}
     br = on_bridge(ka, kb)
     if not br:                                               # over water: sample the segment
@@ -652,6 +686,7 @@ for j, (ka, kb, ti) in enumerate(segs):
     if tracks[ti].get('ballast'): NGb[sid] = tracks[ti]['ballast']
     C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]])) + 1))
     rails.setdefault(ti, []).append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if br else 0.0)])
+print(f'ids: {_kept_s} of {len(segs)} segments keep their id in the map')
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 rd = os.path.join(ROOT, 'lore', 'terrain-survey')
 for f in os.listdir(rd):
