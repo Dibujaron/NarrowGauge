@@ -1,0 +1,29 @@
+# Beta shakedown, round 2
+
+Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026-12-14). They're in the order you'd come to them in a **new Company game**, unless an item says otherwise. Restart the game first (the DLLs changed). Results go in [`beta-punchlist.md`](beta-punchlist.md) under the item number given.
+
+**Note from the code side:** the game's code has no "MoW yard" (item 24). Nothing marks a yard as one, so there's nothing to set up.
+
+## 1. Loading an old save
+- [ ] **ewh-steam**: load an existing U&W save. The log has no `Failed to find setup: ewh-steam`.
+- [ ] **29**: an old save that had the Nine Mile pit open loses the pit's track until its milestone is built. This is expected.
+
+## 2. Myton, the first minutes
+- [ ] **35**: the engines start with their handbrakes off. The freight cars and the work train are still braked.
+- [ ] **23** Road numbers: An-17s are Nos. 4 and 5, Gn-24s 6 and 7, the Gn-16 is 10 (tenders 4T and so on). Boxcars are numbered from 101 and 151, flats from 301, hoppers from 501, ore hoppers from 601. Gondolas are 401–404, the work coach W1, the coaches 20–21. Buy an engine afterwards: its number doesn't collide with these (it may take 1–3, 8 or 9).
+- [ ] **24** Work gondolas on Myton MoW track 2: one empty, one ballast at about 55%, one rails at about 40%, one ties at about 65%.
+- [ ] **27**: three boxcars and a flat in Myton Yard 2. Wellington Yard 1 now has seven boxcars and a flat.
+- [ ] **28**: two 42 ft coaches on the Myton station track by the depot. Kitbash has no 3 ft combine or baggage car.
+
+## 3. Wellington
+- [ ] **34**: a D&RG T-17 4-6-0 and three wooden coaches on the union depot's standard-gauge track. The engine stands west of the depot, clear of the plank crossing.
+- [ ] **22** Slag bank: four loaded cars (coal standing in for slag) and the 0-4-2 on the 60 m tipping track. They're not the player's: off the roster and braked. The log says "Scenery train (...)".
+
+## 4. Main line and Vernal Sub
+- [ ] **29** Nine Mile Gravel Pit is now a milestone (`uw-gravel-pit`, $750). At the start its track, equipment and industry are hidden, but the dug pit ground shows. MoW builds it, and the industry comes on when it's finished.
+
+## 5. Dyer
+- [ ] **22** Mine line: an Industrial Railways 0-4-0 Porter and five loaded ore cars (MRC) on the contour. They're not the player's: off the roster and braked. Without Industrial Railways installed they're skipped, with one log line.
+
+## 6. Branches and milestones
+- [ ] **40** (code side): with "Mountain Home - Moon Lake" unbuilt, the Moon Lake camp, its road and lane show. Only the depot, its pad and its station agent are hidden.
