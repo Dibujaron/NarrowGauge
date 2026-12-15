@@ -110,7 +110,7 @@ areas = M.setdefault('ops', {}).setdefault('areas', {})
 if spec['area'] not in areas and spec.get('areaDef'):    # a lineside industry's own area (places_to_map keeps non-town areas)
     ad = spec['areaDef']; x, z = feats[ad['at']] if isinstance(ad['at'], str) else ad['at']
     near = min(N.values(), key=lambda n: math.hypot(n['position'][0] - x, n['position'][2] - z))
-    areas[spec['area']] = {'name': ad['name'], 'radius': ad.get('radius', 150.0), 'tagColor': ad.get('tagColor', 'ffd27fff'),
+    areas[spec['area']] = {'name': ad['name'], 'radius': ad.get('radius', 150.0), 'tagColor': ad['tagColor'],
                            'position': [round(x, 3), round(near['position'][1], 3), round(z, 3)], 'industries': {}, 'order': ad.get('order', 199)}
     print(f'new area {spec["area"]} ({ad["name"]})')
 if spec['area'] not in areas: sys.exit(f'area {spec["area"]} not in Map.json (tools/places_to_map.py makes the town areas; or give "areaDef")')

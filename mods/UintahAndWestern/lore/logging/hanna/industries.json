@@ -2,7 +2,7 @@
   "site": "lgh",
   "area": "uw-hanna-woods",
   "prefix": "S-sd-lgh-",
-  "areaDef": {"name": "Hanna Woods", "at": [-59700.0, 25200.0], "radius": 900.0, "tagColor": "4f7a3cff", "order": 176},
+  "areaDef": {"name": "Hanna Woods", "at": [-59700.0, 25200.0], "radius": 900.0, "tagColor": "6b8e23ff", "order": 176},
   "_doc": "Hanna Lumber Co.'s woods up the draw north of Hanna (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower off the Hanna Draw line (lgh1 km 1.70), the upper off the North Fork line (lgh2 km 1.00). Logs are captive, as at Mountain Home and the base game's Walker. Rates: 116,000 lb/day each at T5 (about 2-3 log cars), together what the Hanna mill saws (lore/sawmills/hanna).",
   "industries": {
     "uw-lgh-lower": {

@@ -918589,7 +918589,7 @@
       "uw-tp-wellington": {
         "name": "Wellington",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "c0392bff",
         "position": [
           -57195.9,
           1654.2,
@@ -919175,7 +919175,7 @@
       "uw-tp-myton": {
         "name": "Myton",
         "radius": 550.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "f1c40fff",
         "position": [
           -20.3,
           1549.6,
@@ -919523,7 +919523,7 @@
       "uw-tp-soldier-summit": {
         "name": "Soldier Summit",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "d35400ff",
         "position": [
           -42139.9,
           2269.6,
@@ -919535,7 +919535,7 @@
       "uw-tp-minnie-maud": {
         "name": "Minnie Maud",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "e67e22ff",
         "position": [
           -37986.016,
           2107.16,
@@ -919590,7 +919590,7 @@
       "uw-tp-harper": {
         "name": "Harper",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "eb984eff",
         "position": [
           -24343.26,
           1861.54,
@@ -919614,7 +919614,7 @@
       "uw-tp-dutch": {
         "name": "Dutch",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "dc7633ff",
         "position": [
           -18040.096,
           1780.1,
@@ -919669,7 +919669,7 @@
       "uw-tp-gate-canyon-summit": {
         "name": "Gate Summit",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "b9770eff",
         "position": [
           -13561.544,
           2189.852,
@@ -919681,7 +919681,7 @@
       "uw-tp-gilsonite": {
         "name": "Gilsonite",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "7e5109ff",
         "position": [
           -7567.76,
           1856.06,
@@ -919750,7 +919750,7 @@
       "uw-tp-theodore": {
         "name": "Theodore",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "2471a3ff",
         "position": [
           -28951.37,
           1682.3,
@@ -919875,7 +919875,7 @@
       "uw-tp-tabiona": {
         "name": "Tabiona",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "3498dbff",
         "position": [
           -55025.76,
           1989.9,
@@ -919899,7 +919899,7 @@
       "uw-tp-hanna": {
         "name": "Hanna",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "85c1e9ff",
         "position": [
           -59696.31,
           2062.6,
@@ -919998,7 +919998,7 @@
       "uw-tp-roosevelt": {
         "name": "Roosevelt",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "7d3c98ff",
         "position": [
           6228.09,
           1554.6,
@@ -920130,7 +920130,7 @@
       "uw-tp-fort-duchesne": {
         "name": "Fort Duchesne",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "a569bdff",
         "position": [
           17575.06,
           1522.6,
@@ -920213,7 +920213,7 @@
       "uw-tp-vernal": {
         "name": "Vernal",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "c2185bff",
         "position": [
           44967.47,
           1628.65,
@@ -920376,7 +920376,7 @@
       "uw-tp-dyer": {
         "name": "Dyer",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "f06292ff",
         "position": [
           41971.19,
           2981.5,
@@ -920466,7 +920466,7 @@
       "uw-tp-upalco": {
         "name": "Upalco",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "117a65ff",
         "position": [
           -13329.22,
           1756.7,
@@ -920490,7 +920490,7 @@
       "uw-tp-altamont": {
         "name": "Altamont",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "16a085ff",
         "position": [
           -19073.4,
           1946.3,
@@ -920514,7 +920514,7 @@
       "uw-tp-mountain-home": {
         "name": "Mountain Home",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "48c9b0ff",
         "position": [
           -27728.0,
           2135.5,
@@ -920613,7 +920613,7 @@
       "uw-tp-moon-lake": {
         "name": "Moon Lake",
         "radius": 150.0,
-        "tagColor": "ffd27fff",
+        "tagColor": "a3e4d7ff",
         "position": [
           -36533.5,
           2476.4,
@@ -920874,7 +920874,7 @@
       "uw-wells-draw": {
         "name": "Wells Draw",
         "radius": 250.0,
-        "tagColor": "d8c8a0ff",
+        "tagColor": "efe6d2ff",
         "position": [
           -7712.4,
           1996.75,
@@ -921007,7 +921007,7 @@
       "uw-hanna-woods": {
         "name": "Hanna Woods",
         "radius": 900.0,
-        "tagColor": "4f7a3cff",
+        "tagColor": "6b8e23ff",
         "position": [
           -59700.0,
           2140.601,

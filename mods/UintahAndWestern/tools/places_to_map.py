@@ -48,6 +48,13 @@ TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),
 # not at the main line's yard limit 2 km south; its area covers the town, yard, shops and mill
 AT = {'Myton': [-20.3, 1549.6, -55.22]}
 RADIUS = {'Myton': 550.0}
+# Car tag colours (punchlist 30, 2026-12-14): one per town, hue families by line, lighter along it: main line reds to
+# gold (Wellington to Myton), Tabiona Branch blues, Mountain Home Branch teals, Vernal Sub purples. A new town needs one.
+TAG = {'Wellington': 'c0392bff', 'Soldier Summit': 'd35400ff', 'Minnie Maud': 'e67e22ff', 'Harper': 'eb984eff',
+       'Dutch': 'dc7633ff', 'Gate Summit': 'b9770eff', 'Gilsonite': '7e5109ff', 'Myton': 'f1c40fff',
+       'Theodore': '2471a3ff', 'Tabiona': '3498dbff', 'Hanna': '85c1e9ff', 'Upalco': '117a65ff',
+       'Altamont': '16a085ff', 'Mountain Home': '48c9b0ff', 'Moon Lake': 'a3e4d7ff', 'Roosevelt': '7d3c98ff',
+       'Fort Duchesne': 'a569bdff', 'Vernal': 'c2185bff', 'Dyer': 'f06292ff'}
 
 def load(key):
     d = json.load(open(os.path.join(TS, LINES[key][0])))
@@ -70,7 +77,7 @@ def add(aid, name, pos, order, color, key, line, area=True):
 
 for k, (name, line, px, pz) in enumerate(TOWNS):
     pos = AT[name] if name in AT else at_km(line, pz) if px is None else near(line, px, pz)[0]
-    add(name.lower().replace(' ', '-'), name, pos, 100 + k, 'ffd27fff', None, line)
+    add(name.lower().replace(' ', '-'), name, pos, 100 + k, TAG[name], None, line)
 if a.every > 0:
     for j, (key, (_, label, rng)) in enumerate(LINES.items()):
         km = load(key)[0]; k0, k1 = rng or (km[0], km[-1])
