@@ -22,7 +22,8 @@ arc. Tracks without verts (OSM polylines) get a node every 25 m.
   get "full" in narrowGauge.ballastSegments (light ballast blotches between close tracks; Narrow Gauge README). A plan
   track's own "ballast" (e.g. "none": the smelter's slag line, laid on slag) overrides that.
 - Rail for tools/roadbed.py: one lore/terrain-survey/rail-yd-<site>-<n>.npy per track (x, z, node-frame height, flag;
-  1 m), with --write. roadbed.py carves every rail-*.npy.
+  1 m), with --write. roadbed.py carves every rail-*.npy. A site's rail_trim stops a track's file short of its far
+  end (the Dyer mine line: its adit, so the cut isn't carried on past the portal).
 
 usage: python tools/yard_to_map.py --site my [--write]     (without --write: checks and a report only)
 """
@@ -47,6 +48,12 @@ SITES = {
     'dy': dict(plan='lore/dyer/plan.json', main='Dyer main (tail)', smooth=400.0,
                anchors={'N-vu-a5a3-076738': ([41971.217, 2981.33, 60115.366], [-1.596, 307.24, 0.0])},
                bridges=[]),
+    # Dyer mine line (lore/dyer/mineline.py): 2 ft, standing alone from the adit into the mill's head house; its own
+    # site so neither re-run renumbers the other. Heights from its profile.
+    # rail_trim: the rail file stops this many metres short of the track's free end, so roadbed.py's flat bench (which
+    # runs --cut-half past a track's end) stops at the adit and the cut's back slope stands over the portal's collar.
+    'dm': dict(plan='lore/dyer/mineline.json', main='Dyer mine line, 2 ft', anchors={}, bridges=[],
+               rail_trim={'Dyer mine line, 2 ft': 1.0}),
     # The Mount Royal smelter (lore/wellington/smelter/plan.py): its own site, so a re-run of 'we' (which renumbers
     # every Wellington id) and of this one stay apart. The spur leaves the main line's node at km 1.976 (a switch there).
     # Heights from the plan's own profile (level spur and trestle), not the smoothed ground.
@@ -650,6 +657,10 @@ rd = os.path.join(ROOT, 'lore', 'terrain-survey')
 for f in os.listdir(rd):
     if f.startswith(f'rail-yd-{a.site}-') and f.endswith('.npy'): os.remove(os.path.join(rd, f))
 for ti, parts in rails.items():
+    trim = S.get('rail_trim', {}).get(tracks[ti]['name'])
+    if trim:                                                 # drop the rail within `trim` m of the track's far end
+        R_ = np.vstack(parts); ex, ez = tracks[ti]['V'][-1][:2]
+        parts = [R_[np.hypot(R_[:, 0] - ex, R_[:, 1] - ez) > trim]]
     np.save(os.path.join(rd, f'rail-yd-{a.site}-{ti:02d}.npy'), np.vstack(parts).astype(np.float32))
 print(f"  {sum(1 for v in gr['segments'].values() if v.get('flags') == 2 and v['a'].startswith(f'N-yd-{a.site}'))} bridge segments")
 print(f'{mp}: wrote {sum(1 for n in nodes.values() if not n["anchor"])} nodes, {len(segs)} segments; {len(rails)} rail-yd files')

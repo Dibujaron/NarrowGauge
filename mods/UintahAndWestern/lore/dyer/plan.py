@@ -15,7 +15,7 @@ import sys, os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from trackgeom import Path, point_on, ladder_track, ladder
+from trackgeom import Path, point_on, ladder_track, ladder, turnout_to_offset
 
 M_ = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))
 END_ID = 'N-vu-a5a3-076738'
@@ -61,6 +61,32 @@ for p_, nm, s_end in zip(starts, names, ends):
     p_.straight(along); T(p_)
 ore = [t for t in tracks if t.name.startswith('Ore track')][0]
 
+# Turntable (punchlist, Dyer review, author 2026-12-13: no way to turn at the end of the line; the nearest are Myton's
+# wye and table, 148 km round trip tender-first). The game has one turntable model, a 30 m table (15 m pit radius,
+# Track.Turntable.ModelRadius), so it needs a 32 m pad. Surveyed 2026-12-14 on the pre-carve ground for a level pad at
+# rail height: past the tail or anywhere downhill it lands in the draw (fills of 5-11k m3); uphill of the yard it cuts
+# 4-8k m3; uphill of the line's end, ~21 m off and 10-30 m short of it, about 0.4k m3 cut and 0.6k fill. So there,
+# beside the last of the Vernal Sub, fed by a stub trailing off the terminal's first straight: an engine off the train
+# runs back down the main, through the switch and onto the table. One track on the table (it turns end for end).
+# Last in the plan so the ids of the tracks before it stay put (the main's split at the switch aside).
+TT_R, TT_STOPS, TT_OFF, TT_SW = 15.0, 36, -21.0, 70.0          # pit radius (fixed), stops, offset (left), switch (m along the main)
+TTK = T(turnout_to_offset(M, TT_SW, TT_OFF, 0.0, R=40.0, frog=25.0, name='Turntable track', kind='engine', reverse=True))
+TTK.straight(10.0)                                              # onto the table's rim, square to it
+(xr, zr), br = TTK.end, TTK.b
+xt, zt = xr + TT_R * math.sin(math.radians(br)), zr + TT_R * math.cos(math.radians(br))
+features.append(('Turntable (30 m)', xt, zt, br, 2 * TT_R, 2 * TT_R))
+# the game's stop i is at bearing yaw + i * 360 / stops: yaw = the track's heading onto the table, so the track ends
+# on stop 0 (yard_to_map reports which)
+# its pad (tools/pit_dig.py, plan.json "pit"): level 0.6 m under the rim (the rim's node height, from yard_to_map's
+# report: the formation, as roadbed.py puts it under the rail), 17 m round the centre: cut on the uphill side, filled
+# on the downhill side at the angle of repose. Rerun pit_dig.py if the table moves or the rim height changes.
+TT_RIM = 2982.09
+PIT = {'face': 1.5, 'top': 12, 'parts': [
+    {'kind': 'floor', 'name': 'Turntable pad', 'h': round(TT_RIM - 0.6, 2), 'radius': 17.0, 'lines': [[[round(xt, 2), round(zt, 2)], [round(xt + 0.5, 2), round(zt, 2)]]]},
+    {'kind': 'heap', 'name': 'Turntable pad fill', 'half': 17.0, 'face': 0.7, 'noise': 0.0, 'seed': 1,
+     'lines': [[[round(xt, 2), round(zt, 2), round(TT_RIM - 0.6, 2)], [round(xt + 0.5, 2), round(zt, 2), round(TT_RIM - 0.6, 2)]]]}]}
+turntables = [dict(name='Dyer turntable', x=xt, z=zt, yaw=(br + 180) % 360, radius=TT_R, subdivisions=TT_STOPS, default=0)]
+
 # ---- features ------------------------------------------------------------------------------------------------------------
 x, z, b = beside(M, L - 70, -26); features.append(('Concentrator (above the ore bins)', x, z, b, 60, 30))
 x, z, b = beside(M, LAD + 110, -22); features.append(('Supply house', x, z, b, 25, 10))
@@ -81,7 +107,8 @@ for p_ in tracks:
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],
                 'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in p.verts] if len(p.verts) > 1 else None} for p in tracks],
-           'turntables': [],
+           'pit': PIT,
+           'turntables': [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in t_.items()} for t_ in turntables],
            'features': [{'name': f[0], 'x': round(f[1], 1), 'z': round(f[2], 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': f[5]} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track; main {L:.0f} m, bearing {M.b % 360:.1f}')

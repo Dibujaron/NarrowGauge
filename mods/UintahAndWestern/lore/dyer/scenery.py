@@ -11,8 +11,9 @@ below their floors so the slope buries them: no terrain edits. Placement:
   ore bins' span (35-218 m).
 - ws-dyer-supply: origin at rail head on the supplies track, mid-span (30-92 m), same yaw: the house on the left in
   the cut, its dock on the track.
-- ws-dyer-portal: the adit's collar facing downhill, origin at the portal floor, yaw = the uphill bearing (the adit
-  runs toward the prop's +Z); the ore house on its trestle stands out downhill. At plan.json's "Mine portal" spot.
+- ws-dyer-portal: the adit's collar at the end of the 2 ft mine line (mineline.py, real game track from the adit into
+  the mill's head house; until 2026-12-14 the model carried its own overgrown trestle and ore house), origin at the
+  line's rail head, yaw = the line's bearing into the hill (the adit runs toward the prop's +Z).
 """
 import sys, os, json, math
 import numpy as np
@@ -48,10 +49,12 @@ def prop(key, ident, x, z, y, yaw):
 
 x, z, b = at(track('Ore track'), 160.0); prop('mill', 'dibujaron/ws-dyer-mill', x, z, rail(x, z), b)
 x, z, b = at(track('Supplies track'), 61.0); prop('supply-house', 'dibujaron/ws-dyer-supply', x, z, rail(x, z), b)
-f = next(f for f in plan['features'] if f['name'].startswith('Mine portal'))
-up = (b - 90.0) % 360                                       # uphill: left of the tracks (bearing 347)
-px, pz = f['x'], f['z']
-prop('portal', 'dibujaron/ws-dyer-portal', px, pz, ground(px, pz) - 0.1, up)
+# the adit at the 2 ft mine line's end (mineline.json, lore/dyer/mineline.py), facing back down the line; its origin
+# 0.3 m short of the track's end, so the rails run on into the dark of the adit (the carve's flat stops about
+# there: yard_to_map's rail_trim)
+pt = json.load(open(os.path.join(HERE, 'mineline.json')))['portal']
+r = math.radians(pt['bearing']); px, pz = pt['x'] - 0.3 * math.sin(r), pt['z'] - 0.3 * math.cos(r)
+prop('portal', 'dibujaron/ws-dyer-portal', px, pz, pt['y'], pt['bearing'])
 
 # report: the ground under each model's key points, against its floors (positive: ground above)
 def local(o, lx, lz):
@@ -62,10 +65,10 @@ for k, o in objs:
     y0 = o['position'][1]
     print(f"{k:14s} {o['identifier']:26s} ({o['position'][0]:.1f}, {o['position'][2]:.1f}) y {y0:.2f} yaw {o['rotation'][1]:.1f}")
     checks = {'dy-mill': [('bin front', -2.6, 0, 0.6), ('tier 1 front', -9, 0, 7.6), ('tier 2 front', -19, 0, 10.3), ('tier 3 front', -29, 0, 13.0),
-                          ('tier 4 front', -39, 0, 15.8), ('head house', -49, 0, 18.6), ('tram deck', -63, 0, 24.1),
+                          ('tier 4 front', -39, 0, 15.8), ('head house', -49, 0, 18.6), ('mine line door', -54, 10.6, 18.6),
                           ('tier 1 front, -Z end', -9, -15, 7.6), ('tier 1 front, +Z end', -9, 15, 7.6), ('head house +Z', -49, 10, 18.6)],
               'dy-supply-house': [('dock face', -2.4, 0, 1.1), ('back wall', -9.4, 0, 7.0), ('back, ends', -9.4, 9, 7.0)],
-              'dy-portal': [('collar', 0, 0, 0), ('behind collar', 0, 2.5, 0), ('ore house far end', 0, -16, -0.2)]}[k]
+              'dy-portal': [('collar', 0, 0, 0), ('behind collar', 0, 2.5, 0), ('collar ends', -6, 0, 0), ('collar ends', 6, 0, 0)]}[k]
     for name, lx, lz, fl in checks:
         gx, gz = local(o, lx, lz); g = ground(gx, gz) - y0
         print(f"    {name:22s} ground {g:+6.1f} m vs floor {fl:+5.1f} ({'buried' if g > fl + 0.3 else 'floating' if g < fl - 7 else 'ok'})")

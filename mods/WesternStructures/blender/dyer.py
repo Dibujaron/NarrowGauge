@@ -14,9 +14,9 @@ mill:   a gravity concentrator stepping down the hill, the classic western mill.
 supply: the mine's supply house, two storeys against the cut: a dock at car-floor height on the track side (Blender -X)
         and the upper floor's door on the hill side. Origin at rail head on the supplies track's centreline, mid-length;
         the house on +X.
-portal: the mine adit's timbered portal in a stone collar, with a short mine-car track out to an ore house on a
-        trestle. Origin at the portal floor on its centreline; the adit runs into the hill toward -Y (Unity +Z: a prop
-        placed with yaw = the uphill bearing), the ore house stands out on +Y.
+portal: the mine adit's timbered portal in a stone collar. Origin at the portal floor (the 2 ft line's rail head) on
+        its centreline; the adit runs into the hill toward -Y (Unity +Z: a prop placed with yaw = the line's bearing
+        into the adit). The line itself is real game track (U&W lore/dyer/mineline.py).
 """
 import argparse
 import math
@@ -155,18 +155,15 @@ def build_mill(o):
         b.prism("siding", [(xa, E), (xb, E), ((xa + xb) / 2, r)], (0, ya, 0), (0, yb, 0))
         windows_y(b, ey + d, xa + 1, xb - 1, hf + 5.5, hf + 7.0, every=3.0, face=1 if d > 0 else -1)
     windows_x(b, xa, -hy * 0.7 + 1, hy * 0.7 - 1, hf + 5.5, hf + 7.0, face=-1)
-    # tram terminal: an open shed on posts beyond the head house, the bullwheel under it, the rope's way out uphill
-    ta, tb = xb, xb + 8.0
-    tf = hf + 5.5
-    b.box("deck", ta, tb, -5.0, 5.0, tf - 0.25, tf)
-    for xx in (ta + 0.4, tb - 0.4):
-        for yy in (-4.6, 4.6):
-            b.box("timber", xx - 0.2, xx + 0.2, yy - 0.2, yy + 0.2, tf - sink, tf + 5.5)
-    shed_roof(b, "roof", ta, tb, tf + 5.5, tf + 5.0, -5.0, 5.0)
-    b.cylinder("iron", tb - 3.0, 0.0, tf + 1.2, tf + 1.45, 2.6, seg=24)     # bullwheel rim
-    b.cylinder("timber", tb - 3.0, 0.0, tf, tf + 1.2, 0.35, seg=10)          # its post
-    for yy in (-2.6, 2.6):                                                    # the rope, out to the first tower (off the prop)
-        b.box("iron", tb - 3.0, tb + 0.6, yy - 0.03, yy + 0.03, tf + 1.3, tf + 1.36)
+    # the mine line's door (U&W lore/dyer/mineline.py, real 2 ft track): in the head house's north-west gable (Blender
+    # -Y, Unity +Z: the track's direction), floor level; the 2 ft track ends at it. Ore enters at the top of the mill.
+    # (Until 2026-12-14 an aerial-tram terminal stood here; with no rope or towers it read as a broken deck.)
+    gy = -hy * 0.7 - 0.1
+    b.box("window_dark", 52.8, 55.2, gy - 0.06, gy, hf, hf + 2.9)
+    for xx in (52.6, 55.4):
+        b.box("timber", xx - 0.2, xx + 0.2, gy - 0.2, gy, hf - 0.2, hf + 3.1)
+    b.box("timber", 52.4, 55.6, gy - 0.22, gy, hf + 2.9, hf + 3.2)
+    b.box("deck", 52.2, 55.8, gy - 0.6, gy, hf - 0.5, hf - 0.3)                # sill under the track end's ties
     # boiler house stack beside the head house (steam for the crushers and rolls)
     b.cylinder("iron", xa - 2.5, hy * 0.7 + 2.0, floors[-1], floors[-1] + 22.0, 0.55, seg=14)
     return b.finish("dyer_mill")
@@ -215,24 +212,8 @@ def build_portal(o):
         b.box("timber", s * W / 2 - 0.15, s * W / 2 + 0.15, -0.6, 0.0, -0.2, H + 0.3)
     b.box("timber", -W / 2 - 0.4, W / 2 + 0.4, -0.6, 0.0, H + 0.3, H + 0.62)
     b.box("deck", -6.0, 6.0, -2.0, 0.3, H + 2.2, H + 2.35)                 # cap on the collar
-    # mine-car track out of the adit on a short trestle to the ore house
-    for x in (-0.31, 0.31):
-        b.box("iron", x - 0.03, x + 0.03, -8.0, 16.0, 0.0, 0.08)
-    b.box("deck", -1.2, 1.2, -1.0, 16.0, -0.2, 0.0)
-    for y in range(1, 16, 3):
-        b.box("timber", -1.2, 1.2, y - 0.15, y + 0.15, -0.5, -0.2)
-        for x in (-1.0, 1.0):
-            b.box("timber", x - 0.15, x + 0.15, y - 0.15, y + 0.15, -sink, -0.5)
-    # ore house: a small frame shed over the track's end, a chute out its downhill end
-    ya, yb = 8.0, 16.0
-    b.box("siding", -3.0, 3.0, ya, yb, -0.2, 4.2)
-    gable_roof(b, "roof", 0.0, 3.0, 4.2, 30, ya, yb, oh=0.35)
-    b.prism("siding", [(-3.0, 4.2), (3.0, 4.2), (0.0, 4.2 + 3.0 * math.tan(math.radians(30)))], (0, yb, 0), (0, yb + 0.1, 0))
-    b.box("window_dark", -1.0, 1.0, ya - 0.04, ya, -0.1, 2.4)               # the track's way in
-    b.prism("timber", [(-0.6, 1.0), (0.6, 1.0), (0.6, 0.6), (-0.6, 0.6)], (0, yb, -0.8), (0, yb + 2.5, -2.6))
-    for x in (-2.9, 2.9):
-        for y in (ya + 0.2, yb - 0.2):
-            b.box("timber", x - 0.15, x + 0.15, y - 0.15, y + 0.15, -sink, -0.2)
+    # (until 2026-12-14 a mine-car track ran out on a trestle to an ore house: now real 2 ft game track runs from the
+    # adit to the mill, lore/dyer/mineline.py; the trestle was overgrown and the ore house's chute hung in the air)
     return b.finish("dyer_portal")
 
 
