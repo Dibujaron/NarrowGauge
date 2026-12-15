@@ -35,15 +35,15 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 - [ ] **Slag bank (2 ft):** no tan dirt by the track, ties just proud of the slag, cinder shoulder, smooth toe; log says NoRoadbed 14 segments, 2 switches.
 
 ## 4. Main line, Wellington to Myton
-- [ ] Trestles over open ground, no fill or float (worst old spots: main km 42.6, Vernal Sub km 48.2, `vu` km 60.5 and 74.9).
-- [ ] Stations: passengers at the ten stations; the depot with no components accepted.
-- [ ] Wells Draw: house track, pens and wool house, nothing floating on the slope.
-- [ ] Gilsonite: house track, industry, contract; Gilsonite (sacked) loads a boxcar.
-- [ ] A creek confluence or two: no square ends or trenches.
+- [x] Trestles over open ground, no fill or float (worst old spots: main km 42.6, Vernal Sub km 48.2, `vu` km 60.5 and 74.9).
+- [x] Stations: passengers at the ten stations; the depot with no components accepted.
+- [x] Wells Draw: house track, pens and wool house, nothing floating on the slope.
+- [x] Gilsonite: house track, industry, contract; Gilsonite (sacked) loads a boxcar.
+- [x] A creek confluence or two: no square ends or trenches.
 
 ## 5. Myton to Vernal and Dyer
 - [ ] Roosevelt and Fort Duchesne: house tracks, industries, contracts.
-- [ ] Vernal: Ashley Valley Farm Supply, Vernal Freight House on the house track, the coal unloader at the tower.
+- [x] Vernal: Ashley Valley Farm Supply, Vernal Freight House on the house track, the coal unloader at the tower.
 - [ ] Grasshopper Flat tie camp: the single-ended house track's switch and stub end, a flatcar loading ties, the camp on its slope.
 - [ ] Dyer: mill top without the tram deck, bullwheel and rope; the 2 ft mine line from the portal to the crusher head house floor, ties without ballast.
 
@@ -56,6 +56,6 @@ Console: `/progression list`, then `/progression advance <id>` (prerequisites fi
 - [ ] One the slow way, with MoW building it: `uw-coal-mine`; if there's time, a branch stage (how long 25–47 km takes).
 
 ## 7. Map and odds
-- [ ] Map labels: shown, right way up, readable at both zoom ends, moving with the map.
-- [ ] Kitbash disabled, new game: cars left out, their price added to the balance, the console note.
-- [ ] An old save: what it does with new track and renamed milestones.
+- [x] Map labels: shown, right way up, readable at both zoom ends, moving with the map.
+- [x] Kitbash disabled, new game: cars left out, their price added to the balance, the console note.
+- [x] An old save: what it does with new track and renamed milestones.
