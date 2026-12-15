@@ -292,17 +292,16 @@ namespace NarrowGauge
         /// <summary>
         /// Waybills the car to the order's destination. A load is paid by the industry that unloads it, from
         /// where it was loaded (IndustryUnloader's freight payment), so its waybill pays nothing on arrival;
-        /// an empty is paid like the game's own empties.
+        /// neither does an empty's.
         /// </summary>
         private static void Assign(Car car, Order order, Interchange interchange, OpsCarPosition? from)
         {
             OpsCarPosition origin = from ?? interchange;
-            int payment = 0;
-            if (order.Criteria.IsEmpty && !order.NoPayment)
-            {
-                int tons = Mathf.CeilToInt(car.Definition.WeightEmpty / 2000f);
-                if (!Ops.TryPaymentForMove(origin, order.Destination, tons, out payment)) payment = 0;
-            }
+            // Nothing is paid on arrival, empties included (author, 2026-12-14): moving your own empty car to your own
+            // customer earns nothing; the load pays when it is unloaded. With no payment there is no condition fine
+            // either (Waybill.ConditionFineForCarCondition is a share of PaymentOnArrival), which charged worn cars
+            // "damage" for being delivered to the transfer dock.
+            const int payment = 0;
             int graceDays = Ops.CalculateGraceDays(origin, order.Destination);
             var waybill = new Waybill(TimeWeather.Now, origin, order.Destination, payment, completed: false, order.Tag, graceDays);
             car.SetWaybill(waybill);
