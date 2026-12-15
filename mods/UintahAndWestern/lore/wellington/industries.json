@@ -408,12 +408,12 @@
       "spans": {
         "eh1": [
           "Engine service track (ash pit, coal, water, sand)",
-          160,
+          178,
           200
         ],
         "eh2": [
           "Enginehouse track 2",
-          95,
+          115,
           137
         ]
       },

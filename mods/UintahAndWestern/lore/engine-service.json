@@ -11,7 +11,7 @@
     "uw-svc-dutch-engine": {"name": "Dutch Engine Service", "area": "uw-tp-dutch"}
   },
   "objects": [
-    {"id": "uw-svc-wellington-coal", "source": "uw-svc-wellington-engine", "name": "Wellington Coaling Tower", "unload": {"loadId": "rr/coal", "maxStorage": 300000.0, "half": 10, "carTypeFilter": "H*"}, "builtin": "coaling-tower-wooden", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 95},
+    {"id": "uw-svc-wellington-coal", "source": "uw-svc-wellington-engine", "name": "Wellington Coaling Tower", "unload": {"loadId": "rr/coal", "maxStorage": 300000.0, "half": 10, "carTypeFilter": "H*"}, "builtin": "coaling-tower-wooden", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 102},
     {"id": "uw-svc-wellington-diesel", "source": "uw-svc-wellington-diesel", "site": "uw-svc-wellington-diesel-site", "name": "Wellington Diesel Stand", "unload": {"loadId": "rr/diesel-fuel", "carUnloadRate": 32000.0, "maxStorage": 16000.0, "half": 6}, "builtin": "diesel-fueling-stand", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 165},
     {"id": "uw-svc-wellington-water", "builtin": "water-column", "plan": "lore/wellington/plan.json", "track": "Engine service track (ash pit, coal, water, sand)", "m": 130},
     {"id": "uw-svc-sc-foot-water", "builtin": "water-tower", "line": "ml", "km": 15.4},

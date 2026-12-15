@@ -25,6 +25,9 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 - [ ] **34**: a D&RG T-17 4-6-0 and three wooden coaches on the union depot's standard-gauge track. The engine stands west of the depot, clear of the plank crossing.
 - [ ] **22** Slag bank: four loaded cars (coal standing in for slag) and the 0-4-2 on the 60 m tipping track. They're not the player's: off the roster and braked. The log says "Scenery train (...)".
 
+- [ ] **26**: `/tp wellington`, then go to the engine service tracks by the wye. The 2-stall enginehouse stands over the ends of both tracks. Check that the tracks run straight through its doors 4.5 m apart (no splay), that it isn't floating or buried, and that a car pushed in gets repaired (the repair spans are now inside the stalls). The coaling tower has moved ~7 m along its track, and the Gn-16 starter loco (new game) should still sit on track 2, now inside the house or near its doors. **Saves:** a car that stood on the old enginehouse track 2 may be lost or moved.
+- [ ] **Still lake**: `/tp moonlake`. The lake surface stands still: no streaming, no sideways ripple, no flow seams where the ribbons overlap. The log should have one "Lake water: flow zeroed on lake-moon-..." line, and the creeks and the Duchesne should still flow. If it looks frozen or blotchy instead of calm, say so (a slow uniform flow is the fallback).
+
 ## 4. Main line and Vernal Sub
 - [ ] **29** Nine Mile Gravel Pit is now a milestone (`uw-gravel-pit`, $750). At the start its track, equipment and industry are hidden, but the dug pit ground shows. MoW builds it, and the industry comes on when it's finished.
 

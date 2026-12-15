@@ -151,7 +151,7 @@ for name, L, w in DOCKS:
 # Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
 # 2026-12-09). A service track (ash pit, coal, water, sand) and a 2-stall enginehouse, with room for two more stalls.
 ES = T(turnout_to_offset(ADp, chain(ADp, *P(s_pt + 100, -51)), -9.0, 140, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
-T(turnout_to_offset(ES, 60, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))
+T(turnout_to_offset(ES, 65, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))   # past ES's own turnout curves (~61 m), so it runs parallel at 4.5 m (punchlist 26: from 60 m it splayed to 7-8.7 m)
 F('Ash pit', *P(s_pt + 150, -60)); F('Coal, water, sand', *P(s_pt + 190, -67))
 F('Enginehouse (2 stalls; room for 2 more)', *P(s_pt + 245, -63), BRG, 40, 12)
 
