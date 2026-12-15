@@ -77,7 +77,7 @@
       "components": {
         "grain": {
           "kind": "IndustryLoader",
-          "name": "Duchesne Valley Mill & Elevator (grain)",
+          "name": "Duchesne Valley Elevator",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/grain",
@@ -91,7 +91,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Duchesne Valley Mill & Elevator (farm supplies)",
+          "name": "Duchesne Valley Mill",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,

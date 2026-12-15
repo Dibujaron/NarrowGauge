@@ -21,7 +21,7 @@
       "components": {
         "lumber": {
           "kind": "IndustryLoader",
-          "name": "Mountain Home Lumber Co. (lumber)",
+          "name": "Mountain Home Lumber Co.",
           "carLoadRate": 728000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/lumber-dimensional",
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Mountain Home Lumber Co. (supplies)",
+          "name": "Mountain Home Lumber Co.",
           "loadId": "rr/boxcar-generic",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,

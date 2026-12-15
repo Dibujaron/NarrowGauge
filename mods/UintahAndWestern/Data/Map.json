@@ -914175,7 +914175,7 @@
               },
               "coal": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Carbon County Fuel Co. (coal)",
+                "name": "Carbon County Fuel Co.",
                 "loadId": "rr/coal",
                 "ledgerCategory": "Fuel",
                 "trackSpans": [
@@ -914184,7 +914184,7 @@
               },
               "diesel": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Carbon County Fuel Co. (diesel fuel)",
+                "name": "Carbon County Fuel Co.",
                 "loadId": "rr/diesel-fuel",
                 "ledgerCategory": "Fuel",
                 "trackSpans": [
@@ -914193,7 +914193,7 @@
               },
               "repair-parts": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Ewing Locomotive Works (repair parts)",
+                "name": "Ewing Locomotive Works",
                 "loadId": "rr/repair-parts",
                 "ledgerCategory": "RepairSupplies",
                 "trackSpans": [
@@ -914351,7 +914351,7 @@
             "components": {
               "in-merchandise": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (merchandise in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/boxcar-generic",
                 "carLoadRate": 400000.0,
                 "productionRate": 300000.0,
@@ -914365,7 +914365,7 @@
               },
               "in-parts": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (parts in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/boxcar-parts",
                 "carLoadRate": 400000.0,
                 "productionRate": 150000.0,
@@ -914379,7 +914379,7 @@
               },
               "in-building": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (building supplies in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/building-supplies",
                 "carLoadRate": 400000.0,
                 "productionRate": 200000.0,
@@ -914393,7 +914393,7 @@
               },
               "in-farm": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (farm supplies in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/farming-supplies",
                 "carLoadRate": 400000.0,
                 "productionRate": 300000.0,
@@ -914407,7 +914407,7 @@
               },
               "in-machinery": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (farm machinery in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/farming-machinery",
                 "carLoadRate": 400000.0,
                 "productionRate": 150000.0,
@@ -914421,7 +914421,7 @@
               },
               "in-mining": {
                 "kind": "IndustryLoader",
-                "name": "General Transfer Dock (mining supplies in)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/mining-supplies",
                 "carLoadRate": 400000.0,
                 "productionRate": 200000.0,
@@ -914435,7 +914435,7 @@
               },
               "out-merchandise": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (merchandise out)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/boxcar-generic",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914449,7 +914449,7 @@
               },
               "out-grain": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (grain out)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/grain",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914463,7 +914463,7 @@
               },
               "out-gilsonite": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (gilsonite out)",
+                "name": "Wellington General Dock",
                 "loadId": "dibujaron/uw-gilsonite",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914477,7 +914477,7 @@
               },
               "out-wool": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (wool out)",
+                "name": "Wellington General Dock",
                 "loadId": "dibujaron/uw-wool",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914491,7 +914491,7 @@
               },
               "out-hides": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (hides out)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/hides",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914505,7 +914505,7 @@
               },
               "out-lumber": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (lumber out)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/lumber-dimensional",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914519,7 +914519,7 @@
               },
               "out-ties": {
                 "kind": "IndustryUnloader",
-                "name": "General Transfer Dock (ties out)",
+                "name": "Wellington General Dock",
                 "loadId": "rr/ties",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914549,7 +914549,7 @@
             "components": {
               "in-coal": {
                 "kind": "IndustryLoader",
-                "name": "Coal Transload (Carbon County coal in)",
+                "name": "Wellington Coal Dock",
                 "loadId": "rr/coal",
                 "carLoadRate": 400000.0,
                 "productionRate": 300000.0,
@@ -914563,7 +914563,7 @@
               },
               "out-coal": {
                 "kind": "IndustryUnloader",
-                "name": "Coal Transload (line coal out)",
+                "name": "Wellington Coal Dock",
                 "loadId": "rr/coal",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914577,7 +914577,7 @@
               },
               "out-ballast": {
                 "kind": "IndustryUnloader",
-                "name": "Coal Transload (ballast out)",
+                "name": "Wellington Coal Dock",
                 "loadId": "rr/ballast",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914591,7 +914591,7 @@
               },
               "out-concrete": {
                 "kind": "IndustryUnloader",
-                "name": "Coal Transload (concrete out)",
+                "name": "Wellington Coal Dock",
                 "loadId": "rr/concrete",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914621,7 +914621,7 @@
             "components": {
               "out-livestock": {
                 "kind": "IndustryUnloader",
-                "name": "Livestock Transfer (stock out)",
+                "name": "Wellington Stock Dock",
                 "loadId": "dibujaron/uw-livestock",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914636,7 +914636,7 @@
             }
           },
           "uw-wellington-enginehouse": {
-            "name": "Wellington Enginehouse",
+            "name": "Wellington Repair Track",
             "position": [
               -56821.9,
               1646.82,
@@ -914656,7 +914656,7 @@
             "components": {
               "repair": {
                 "kind": "RepairTrack",
-                "name": "Wellington Enginehouse",
+                "name": "Wellington Repair Track",
                 "repairPartsLoadId": "rr/repair-parts",
                 "canOverhaul": false,
                 "carTypeFilter": "*",
@@ -914667,7 +914667,7 @@
               },
               "parts": {
                 "kind": "IndustryUnloader",
-                "name": "Wellington Enginehouse (parts)",
+                "name": "Wellington Repair Track",
                 "loadId": "rr/repair-parts",
                 "carUnloadRate": 200000.0,
                 "storageConsumptionRate": 0.0,
@@ -914714,7 +914714,7 @@
             "components": {
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Myton Flour Mill (farm supplies)",
+                "name": "Myton Flour Mill",
                 "loadId": "rr/farming-supplies",
                 "carUnloadRate": 200000.0,
                 "storageConsumptionRate": 91000.0,
@@ -914763,7 +914763,7 @@
             "components": {
               "coal": {
                 "kind": "IndustryUnloader",
-                "name": "Myton Lumber & Coal (coal)",
+                "name": "Myton Coal Yard",
                 "loadId": "rr/coal",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 133000.0,
@@ -914776,7 +914776,7 @@
               },
               "lumber": {
                 "kind": "IndustryUnloader",
-                "name": "Myton Lumber & Coal (lumber)",
+                "name": "Myton Lumber Yard",
                 "loadId": "rr/lumber-dimensional",
                 "carUnloadRate": 200000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915013,7 +915013,7 @@
               },
               "parts": {
                 "kind": "IndustryUnloader",
-                "name": "Myton Shops (parts)",
+                "name": "Myton Shops",
                 "loadId": "rr/repair-parts",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 0.0,
@@ -915227,7 +915227,7 @@
             "components": {
               "gilsonite": {
                 "kind": "IndustryLoader",
-                "name": "Gilsonite Draw Mine (sacking house)",
+                "name": "Gilsonite Sacking House",
                 "carLoadRate": 364000.0,
                 "orderAwayLoaded": true,
                 "loadId": "dibujaron/uw-gilsonite",
@@ -915241,7 +915241,7 @@
               },
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Gilsonite Draw Mine (supplies)",
+                "name": "Gilsonite Draw Mine",
                 "loadId": "rr/mining-supplies",
                 "carUnloadRate": 160000.0,
                 "storageConsumptionRate": 40000.0,
@@ -915341,7 +915341,7 @@
             "components": {
               "grain": {
                 "kind": "IndustryLoader",
-                "name": "Duchesne Valley Mill & Elevator (grain)",
+                "name": "Duchesne Valley Elevator",
                 "carLoadRate": 364000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/grain",
@@ -915355,7 +915355,7 @@
               },
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Duchesne Valley Mill & Elevator (farm supplies)",
+                "name": "Duchesne Valley Mill",
                 "loadId": "rr/farming-supplies",
                 "carUnloadRate": 364000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915434,7 +915434,7 @@
             "components": {
               "lumber": {
                 "kind": "IndustryLoader",
-                "name": "Hanna Lumber Co. (lumber)",
+                "name": "Hanna Lumber Co.",
                 "carLoadRate": 728000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/lumber-dimensional",
@@ -915448,7 +915448,7 @@
               },
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Hanna Lumber Co. (supplies)",
+                "name": "Hanna Lumber Co.",
                 "loadId": "rr/boxcar-generic",
                 "carUnloadRate": 364000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915577,7 +915577,7 @@
             "components": {
               "wool": {
                 "kind": "IndustryLoader",
-                "name": "Uinta Basin Wool & Hide (wool)",
+                "name": "Uinta Basin Wool & Hide",
                 "carLoadRate": 364000.0,
                 "orderAwayLoaded": true,
                 "loadId": "dibujaron/uw-wool",
@@ -915591,7 +915591,7 @@
               },
               "hides": {
                 "kind": "IndustryLoader",
-                "name": "Uinta Basin Wool & Hide (hides)",
+                "name": "Uinta Basin Wool & Hide",
                 "carLoadRate": 182000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/hides",
@@ -915646,7 +915646,7 @@
             "components": {
               "stores": {
                 "kind": "IndustryUnloader",
-                "name": "Fort Duchesne Quartermaster (stores)",
+                "name": "Fort Duchesne Stores",
                 "loadId": "rr/boxcar-generic",
                 "carUnloadRate": 364000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915660,7 +915660,7 @@
               },
               "forage": {
                 "kind": "IndustryUnloader",
-                "name": "Fort Duchesne Quartermaster (forage)",
+                "name": "Fort Duchesne Forage",
                 "loadId": "rr/farming-supplies",
                 "carUnloadRate": 364000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915674,7 +915674,7 @@
               },
               "coal": {
                 "kind": "IndustryUnloader",
-                "name": "Fort Duchesne Quartermaster (coal)",
+                "name": "Fort Duchesne Coal",
                 "loadId": "rr/coal",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 100000.0,
@@ -915729,7 +915729,7 @@
             "components": {
               "machinery": {
                 "kind": "IndustryUnloader",
-                "name": "Ashley Valley Farm Supply (machinery)",
+                "name": "Ashley Valley Farm Supply",
                 "loadId": "rr/farming-machinery",
                 "carUnloadRate": 200000.0,
                 "storageConsumptionRate": 91000.0,
@@ -915743,7 +915743,7 @@
               },
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Ashley Valley Farm Supply (supplies)",
+                "name": "Ashley Valley Farm Supply",
                 "loadId": "rr/farming-supplies",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 100000.0,
@@ -916019,7 +916019,7 @@
             "components": {
               "lumber": {
                 "kind": "IndustryLoader",
-                "name": "Mountain Home Lumber Co. (lumber)",
+                "name": "Mountain Home Lumber Co.",
                 "carLoadRate": 728000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/lumber-dimensional",
@@ -916033,7 +916033,7 @@
               },
               "supplies": {
                 "kind": "IndustryUnloader",
-                "name": "Mountain Home Lumber Co. (supplies)",
+                "name": "Mountain Home Lumber Co.",
                 "loadId": "rr/boxcar-generic",
                 "carUnloadRate": 364000.0,
                 "storageConsumptionRate": 91000.0,
@@ -916124,7 +916124,7 @@
             "components": {
               "ballast": {
                 "kind": "IndustryLoader",
-                "name": "Nine Mile Gravel Pit (ballast)",
+                "name": "Nine Mile Gravel Pit",
                 "carLoadRate": 1500000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/ballast",
@@ -916140,7 +916140,7 @@
               },
               "ballast-seller": {
                 "kind": "IndustrySeller",
-                "name": "Nine Mile Gravel Pit T4 (company ballast)",
+                "name": "Nine Mile Gravel Pit T4",
                 "loadId": "rr/ballast",
                 "carLoadRate": 1500000.0,
                 "ledgerCategory": "MaintenanceOfWay",
@@ -916150,7 +916150,7 @@
               },
               "concrete": {
                 "kind": "IndustryLoader",
-                "name": "Nine Mile Gravel Pit T4 (concrete)",
+                "name": "Nine Mile Gravel Pit T4",
                 "carLoadRate": 1000000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/concrete",
@@ -916163,7 +916163,7 @@
               },
               "concrete-seller": {
                 "kind": "IndustrySeller",
-                "name": "Nine Mile Gravel Pit T4 (company concrete)",
+                "name": "Nine Mile Gravel Pit T4",
                 "loadId": "rr/concrete",
                 "carLoadRate": 1000000.0,
                 "ledgerCategory": "MaintenanceOfWay",
@@ -916221,7 +916221,7 @@
               },
               "company": {
                 "kind": "IndustrySeller",
-                "name": "Tavaputs No. 2 Tipple (company coal, for the coaling towers)",
+                "name": "Tavaputs No. 2 Tipple",
                 "loadId": "rr/coal",
                 "carLoadRate": 800000.0,
                 "ledgerCategory": "Fuel",
@@ -916280,7 +916280,7 @@
             "components": {
               "ties": {
                 "kind": "IndustryLoader",
-                "name": "Grasshopper Flat Tie Camp (ties)",
+                "name": "Grasshopper Tie Camp",
                 "loadId": "rr/ties",
                 "carLoadRate": 400000.0,
                 "productionRate": 160000.0,
@@ -916293,7 +916293,7 @@
               },
               "ties-company": {
                 "kind": "IndustrySeller",
-                "name": "Grasshopper Flat Tie Camp (company ties)",
+                "name": "Grasshopper Tie Camp",
                 "loadId": "rr/ties",
                 "carLoadRate": 400000.0,
                 "ledgerCategory": "MaintenanceOfWay",
@@ -916303,7 +916303,7 @@
               },
               "lumber": {
                 "kind": "IndustryLoader",
-                "name": "Grasshopper Flat Tie Camp (lumber)",
+                "name": "Grasshopper Tie Camp",
                 "loadId": "rr/lumber-dimensional",
                 "carTypeFilter": "XM*,FM*",
                 "carLoadRate": 200000.0,
@@ -916347,7 +916347,7 @@
             "components": {
               "wool": {
                 "kind": "IndustryLoader",
-                "name": "Wells Draw Shearing Pens (wool)",
+                "name": "Wells Draw Pens",
                 "carLoadRate": 364000.0,
                 "orderAwayLoaded": true,
                 "loadId": "dibujaron/uw-wool",
@@ -916361,7 +916361,7 @@
               },
               "sheep": {
                 "kind": "IndustryLoader",
-                "name": "Wells Draw Shearing Pens (sheep)",
+                "name": "Wells Draw Pens",
                 "carLoadRate": 364000.0,
                 "orderAwayLoaded": true,
                 "loadId": "dibujaron/uw-livestock",

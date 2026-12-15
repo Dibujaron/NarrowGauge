@@ -12,7 +12,7 @@
         "grain": ["Elevator track (flour mill and elevator)", 85, 123]
       },
       "components": {
-        "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill (farm supplies)", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},
+        "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},
         "grain": {"kind": "IndustryLoader", "name": "Myton Elevator", "carLoadRate": 500000.0, "orderAwayLoaded": true, "loadId": "rr/grain", "productionRate": 200000.0, "maxStorage": 400000.0, "orderEmpties": true, "trackSpans": ["grain"], "carTypeFilter": "XM*,HMR*"}
       }
     },
@@ -25,8 +25,8 @@
         "lumber": ["House track (freight house, team track, lumber and coal; double-ended)", 225, 245]
       },
       "components": {
-        "coal": {"kind": "IndustryUnloader", "name": "Myton Lumber & Coal (coal)", "loadId": "rr/coal", "carUnloadRate": 400000.0, "storageConsumptionRate": 133000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["coal"]},
-        "lumber": {"kind": "IndustryUnloader", "name": "Myton Lumber & Coal (lumber)", "loadId": "rr/lumber-dimensional", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 150000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["lumber"], "carTypeFilter": "XM"}
+        "coal": {"kind": "IndustryUnloader", "name": "Myton Coal Yard", "loadId": "rr/coal", "carUnloadRate": 400000.0, "storageConsumptionRate": 133000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["coal"]},
+        "lumber": {"kind": "IndustryUnloader", "name": "Myton Lumber Yard", "loadId": "rr/lumber-dimensional", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 150000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["lumber"], "carTypeFilter": "XM"}
       }
     },
     "uw-myton-freight": {
@@ -60,7 +60,7 @@
       },
       "components": {
         "repair": {"kind": "RepairTrack", "name": "Myton Shops", "repairPartsLoadId": "rr/repair-parts", "canOverhaul": true, "carTypeFilter": "*", "trackSpans": ["backshop", "stall1", "stall2", "stall3", "carshop1", "carshop2"]},
-        "parts": {"kind": "IndustryUnloader", "name": "Myton Shops (parts)", "loadId": "rr/repair-parts", "carUnloadRate": 400000.0, "storageConsumptionRate": 0.0, "maxStorage": 400000.0, "orderAwayEmpties": false, "orderLoads": false, "trackSpans": ["backshop", "carshop1", "carshop2"]}
+        "parts": {"kind": "IndustryUnloader", "name": "Myton Shops", "loadId": "rr/repair-parts", "carUnloadRate": 400000.0, "storageConsumptionRate": 0.0, "maxStorage": 400000.0, "orderAwayEmpties": false, "orderLoads": false, "trackSpans": ["backshop", "carshop1", "carshop2"]}
       }
     }
   }

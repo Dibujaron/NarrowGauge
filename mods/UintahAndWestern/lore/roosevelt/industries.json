@@ -84,7 +84,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Uinta Basin Wool & Hide (wool)",
+          "name": "Uinta Basin Wool & Hide",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -98,7 +98,7 @@
         },
         "hides": {
           "kind": "IndustryLoader",
-          "name": "Uinta Basin Wool & Hide (hides)",
+          "name": "Uinta Basin Wool & Hide",
           "carLoadRate": 182000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/hides",

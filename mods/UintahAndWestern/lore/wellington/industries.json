@@ -73,7 +73,7 @@
         },
         "coal": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Carbon County Fuel Co. (coal)",
+          "name": "Carbon County Fuel Co.",
           "loadId": "rr/coal",
           "ledgerCategory": "Fuel",
           "trackSpans": [
@@ -82,7 +82,7 @@
         },
         "diesel": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Carbon County Fuel Co. (diesel fuel)",
+          "name": "Carbon County Fuel Co.",
           "loadId": "rr/diesel-fuel",
           "ledgerCategory": "Fuel",
           "trackSpans": [
@@ -91,7 +91,7 @@
         },
         "repair-parts": {
           "kind": "InterchangedIndustryLoader",
-          "name": "Ewing Locomotive Works (repair parts)",
+          "name": "Ewing Locomotive Works",
           "loadId": "rr/repair-parts",
           "ledgerCategory": "RepairSupplies",
           "trackSpans": [
@@ -117,7 +117,7 @@
       "components": {
         "in-merchandise": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (merchandise in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/boxcar-generic",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
@@ -131,7 +131,7 @@
         },
         "in-parts": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (parts in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/boxcar-parts",
           "carLoadRate": 400000.0,
           "productionRate": 150000.0,
@@ -145,7 +145,7 @@
         },
         "in-building": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (building supplies in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/building-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 200000.0,
@@ -159,7 +159,7 @@
         },
         "in-farm": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (farm supplies in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/farming-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
@@ -173,7 +173,7 @@
         },
         "in-machinery": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (farm machinery in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/farming-machinery",
           "carLoadRate": 400000.0,
           "productionRate": 150000.0,
@@ -187,7 +187,7 @@
         },
         "in-mining": {
           "kind": "IndustryLoader",
-          "name": "General Transfer Dock (mining supplies in)",
+          "name": "Wellington General Dock",
           "loadId": "rr/mining-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 200000.0,
@@ -201,7 +201,7 @@
         },
         "out-merchandise": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (merchandise out)",
+          "name": "Wellington General Dock",
           "loadId": "rr/boxcar-generic",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -215,7 +215,7 @@
         },
         "out-grain": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (grain out)",
+          "name": "Wellington General Dock",
           "loadId": "rr/grain",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -229,7 +229,7 @@
         },
         "out-gilsonite": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (gilsonite out)",
+          "name": "Wellington General Dock",
           "loadId": "dibujaron/uw-gilsonite",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -243,7 +243,7 @@
         },
         "out-wool": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (wool out)",
+          "name": "Wellington General Dock",
           "loadId": "dibujaron/uw-wool",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -257,7 +257,7 @@
         },
         "out-hides": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (hides out)",
+          "name": "Wellington General Dock",
           "loadId": "rr/hides",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -271,7 +271,7 @@
         },
         "out-lumber": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (lumber out)",
+          "name": "Wellington General Dock",
           "loadId": "rr/lumber-dimensional",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -285,7 +285,7 @@
         },
         "out-ties": {
           "kind": "IndustryUnloader",
-          "name": "General Transfer Dock (ties out)",
+          "name": "Wellington General Dock",
           "loadId": "rr/ties",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -315,7 +315,7 @@
       "components": {
         "in-coal": {
           "kind": "IndustryLoader",
-          "name": "Coal Transload (Carbon County coal in)",
+          "name": "Wellington Coal Dock",
           "loadId": "rr/coal",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
@@ -329,7 +329,7 @@
         },
         "out-coal": {
           "kind": "IndustryUnloader",
-          "name": "Coal Transload (line coal out)",
+          "name": "Wellington Coal Dock",
           "loadId": "rr/coal",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -343,7 +343,7 @@
         },
         "out-ballast": {
           "kind": "IndustryUnloader",
-          "name": "Coal Transload (ballast out)",
+          "name": "Wellington Coal Dock",
           "loadId": "rr/ballast",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -357,7 +357,7 @@
         },
         "out-concrete": {
           "kind": "IndustryUnloader",
-          "name": "Coal Transload (concrete out)",
+          "name": "Wellington Coal Dock",
           "loadId": "rr/concrete",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -387,7 +387,7 @@
       "components": {
         "out-livestock": {
           "kind": "IndustryUnloader",
-          "name": "Livestock Transfer (stock out)",
+          "name": "Wellington Stock Dock",
           "loadId": "dibujaron/uw-livestock",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 1000000.0,
@@ -402,7 +402,7 @@
       }
     },
     "uw-wellington-enginehouse": {
-      "name": "Wellington Enginehouse",
+      "name": "Wellington Repair Track",
       "at": "Enginehouse (2 stalls; room for 2 more)",
       "usesContract": false,
       "spans": {
@@ -420,7 +420,7 @@
       "components": {
         "repair": {
           "kind": "RepairTrack",
-          "name": "Wellington Enginehouse",
+          "name": "Wellington Repair Track",
           "repairPartsLoadId": "rr/repair-parts",
           "canOverhaul": false,
           "carTypeFilter": "*",
@@ -431,7 +431,7 @@
         },
         "parts": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Enginehouse (parts)",
+          "name": "Wellington Repair Track",
           "loadId": "rr/repair-parts",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 0.0,

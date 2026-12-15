@@ -21,7 +21,7 @@
       "components": {
         "lumber": {
           "kind": "IndustryLoader",
-          "name": "Hanna Lumber Co. (lumber)",
+          "name": "Hanna Lumber Co.",
           "carLoadRate": 728000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/lumber-dimensional",
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Hanna Lumber Co. (supplies)",
+          "name": "Hanna Lumber Co.",
           "loadId": "rr/boxcar-generic",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,

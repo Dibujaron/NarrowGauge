@@ -15,10 +15,10 @@
         "t4": ["Loading track 4 (company ballast)", 20, 86]
       },
       "components": {
-        "ballast": {"kind": "IndustryLoader", "name": "Nine Mile Gravel Pit (ballast)", "carLoadRate": 1500000.0, "orderAwayLoaded": true, "loadId": "rr/ballast", "productionRate": 750000.0, "maxStorage": 1500000.0, "orderEmpties": true, "trackSpans": ["t1", "t2", "t3"], "carTypeFilter": "HM*,HT*,GB*,GS*"},
-        "ballast-seller": {"kind": "IndustrySeller", "name": "Nine Mile Gravel Pit T4 (company ballast)", "loadId": "rr/ballast", "carLoadRate": 1500000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["t4"]},
-        "concrete": {"kind": "IndustryLoader", "name": "Nine Mile Gravel Pit T4 (concrete)", "carLoadRate": 1000000.0, "orderAwayLoaded": true, "loadId": "rr/concrete", "productionRate": 250000.0, "maxStorage": 500000.0, "orderEmpties": true, "trackSpans": ["t4"]},
-        "concrete-seller": {"kind": "IndustrySeller", "name": "Nine Mile Gravel Pit T4 (company concrete)", "loadId": "rr/concrete", "carLoadRate": 1000000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["t4"]}
+        "ballast": {"kind": "IndustryLoader", "name": "Nine Mile Gravel Pit", "carLoadRate": 1500000.0, "orderAwayLoaded": true, "loadId": "rr/ballast", "productionRate": 750000.0, "maxStorage": 1500000.0, "orderEmpties": true, "trackSpans": ["t1", "t2", "t3"], "carTypeFilter": "HM*,HT*,GB*,GS*"},
+        "ballast-seller": {"kind": "IndustrySeller", "name": "Nine Mile Gravel Pit T4", "loadId": "rr/ballast", "carLoadRate": 1500000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["t4"]},
+        "concrete": {"kind": "IndustryLoader", "name": "Nine Mile Gravel Pit T4", "carLoadRate": 1000000.0, "orderAwayLoaded": true, "loadId": "rr/concrete", "productionRate": 250000.0, "maxStorage": 500000.0, "orderEmpties": true, "trackSpans": ["t4"]},
+        "concrete-seller": {"kind": "IndustrySeller", "name": "Nine Mile Gravel Pit T4", "loadId": "rr/concrete", "carLoadRate": 1000000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["t4"]}
       }
     }
   }

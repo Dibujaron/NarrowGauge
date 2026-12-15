@@ -21,7 +21,7 @@
       "components": {
         "gilsonite": {
           "kind": "IndustryLoader",
-          "name": "Gilsonite Draw Mine (sacking house)",
+          "name": "Gilsonite Sacking House",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-gilsonite",
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Gilsonite Draw Mine (supplies)",
+          "name": "Gilsonite Draw Mine",
           "loadId": "rr/mining-supplies",
           "carUnloadRate": 160000.0,
           "storageConsumptionRate": 40000.0,

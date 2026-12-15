@@ -21,7 +21,7 @@
       "components": {
         "stores": {
           "kind": "IndustryUnloader",
-          "name": "Fort Duchesne Quartermaster (stores)",
+          "name": "Fort Duchesne Stores",
           "loadId": "rr/boxcar-generic",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,
@@ -35,7 +35,7 @@
         },
         "forage": {
           "kind": "IndustryUnloader",
-          "name": "Fort Duchesne Quartermaster (forage)",
+          "name": "Fort Duchesne Forage",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,
@@ -49,7 +49,7 @@
         },
         "coal": {
           "kind": "IndustryUnloader",
-          "name": "Fort Duchesne Quartermaster (coal)",
+          "name": "Fort Duchesne Coal",
           "loadId": "rr/coal",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 100000.0,

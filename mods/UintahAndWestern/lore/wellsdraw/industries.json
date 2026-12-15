@@ -31,7 +31,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Wells Draw Shearing Pens (wool)",
+          "name": "Wells Draw Pens",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -45,7 +45,7 @@
         },
         "sheep": {
           "kind": "IndustryLoader",
-          "name": "Wells Draw Shearing Pens (sheep)",
+          "name": "Wells Draw Pens",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-livestock",
