@@ -66,7 +66,26 @@ namespace UintahAndWestern
                     properties["style"] = Value.Dictionary(new Dictionary<string, Value> { ["id"] = Value.String(c.style) });
                 var descriptor = new CarDescriptor(info, new CarIdent(c.mark, null), properties: properties);
                 var loc = new Location(segment, c.distance, c.endIsA ? TrackSegment.End.A : TrackSegment.End.B);
-                tc.PlaceTrain(loc, new List<CarDescriptor> { descriptor }, null, 1f, PlaceTrainHandbrakes.Automatic);
+                // The spots are measured from the bumper end with each car lying away from it; the game lays a cut
+                // backwards from its location, so place it flipped. The other way only if that doesn't fit, and one car
+                // that fits neither way must not stop the rest (2026-12-14: the last smelter hopper did, and the
+                // docks' cars were never placed).
+                bool done = false;
+                foreach (Location at in new[] { loc.Flipped(), loc })
+                {
+                    try
+                    {
+                        tc.PlaceTrain(at, new List<CarDescriptor> { descriptor }, null, 1f, PlaceTrainHandbrakes.Automatic);
+                        done = true;
+                        break;
+                    }
+                    catch (Exception) { /* not enough track this way */ }
+                }
+                if (!done)
+                {
+                    Loader.LogError($"Scenery car {c.mark} {c.def} at {c.segment} {c.distance:0.0} m: not enough track either way");
+                    continue;
+                }
                 foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) car.SetHandbrake(true);
                 placed++;
             }

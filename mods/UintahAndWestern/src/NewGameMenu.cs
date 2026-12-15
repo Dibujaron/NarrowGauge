@@ -22,7 +22,7 @@ namespace UintahAndWestern
         internal const string StartName = "Copper Boom Start";
         internal const string CompanyBlurb =
             "<style=p>Run a narrow gauge line into the Uinta Basin. Haul copper ore from Dyer down to the " +
-            "smelter at Wellington, and build out sidings, branches and the road's own coal mine.</style>";
+            "smelter at Wellington, and build out branches, sidings and the road's own coal mine.</style>";
 
         private static readonly AccessTools.FieldRef<NewGameMenu, string> MapIdentifier =
             AccessTools.FieldRefAccess<NewGameMenu, string>("_mapIdentifier");
