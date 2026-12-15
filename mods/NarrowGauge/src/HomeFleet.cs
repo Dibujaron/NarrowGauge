@@ -93,8 +93,31 @@ namespace NarrowGauge
                 if (c.Load == null) return false;
                 CarLoadInfo? info = car.GetLoadInfo(c.Load.id, out _);
                 if (!info.HasValue || info.Value.Quantity <= 0.001f) return false;
+                if (!ShipsOn(info.Value.OriginId, order.Destination)) return false;
             }
             return Ops.CanWaybillTo(car, order.Destination);
+        }
+
+        private static readonly MethodInfo ComponentForIdentifierMethod =
+            AccessTools.Method(typeof(OpsController), "IndustryComponentForIdentifier");
+
+        private static IndustryComponent ComponentFor(string identifier) =>
+            string.IsNullOrEmpty(identifier) ? null : ComponentForIdentifierMethod?.Invoke(Ops, new object[] { identifier }) as IndustryComponent;
+
+        /// <summary>
+        /// Whether a load may fill an order for it at <paramref name="destination"/>, by where it was loaded:
+        /// - not a load the company bought for itself (an interchange purchase or an industry seller: coal for
+        ///   the coaling towers, ballast and ties for the milestones), which waits, unbilled, for the player;
+        /// - not back into the industry that loaded it (a transfer dock with a loader and an unloader for the same
+        ///   load, coal in from the standard gauge and the line's own coal out, would ship a car to itself).
+        /// </summary>
+        internal static bool ShipsOn(string originId, OpsCarPosition destination)
+        {
+            IndustryComponent origin = ComponentFor(originId);
+            if (origin == null) return true;
+            if (origin is InterchangedIndustryLoader || origin is IndustrySeller) return false;
+            IndustryComponent to = ComponentFor(destination.Identifier);
+            return to == null || origin.Industry == null || to.Industry != origin.Industry;
         }
 
         /// <summary>How much of the order one car fills: its load (or capacity) for an amount, else one car.</summary>

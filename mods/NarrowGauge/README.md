@@ -118,6 +118,7 @@ In the map editor, an Interchange component's **Use** is **Freight**, **Home Fle
 | Take away a load (grain loaded at the elevator) | Waybilled to the interchange | Takes the oldest open order for that load (a transfer dock unloader that ships grain off the line orders it), or stays free |
 
 - **A free car** is yours, has no waybill and no standing auto destination, isn't held, isn't a maintenance-of-way car (car type `MW…`), and isn't off-map. Cars you have given standing destinations (the game's captive service) are left alone and follow them.
+- **Loads that stay put** (0.9.3). A load the company bought for itself, from an interchange purchase (`InterchangedIndustryLoader`) or an industry seller (engine coal, MoW ballast and ties), is never given an order: it waits for you. A load never goes back into the industry that loaded it, so one dock can both bring a load in and ship the line's own out.
 - **Hold.** The car inspector's Operations tab has a **Home Fleet** section for your freight cars. **Hold** keeps a car from ever being given an order: use it for ordinary gondolas and flats in work service. **Hold All** and **Unhold All** do the same for every freight car coupled to it.
 - **Release.** A car on its way, empty, to an order it was given can be released: its waybill is cleared, and the order goes to the nearest other free car that fits, or waits for one. Holding such a car releases it too.
 - **When.** Orders are filled at the interchange's daily service, nearest car first. A car released between services takes an open order at once.
