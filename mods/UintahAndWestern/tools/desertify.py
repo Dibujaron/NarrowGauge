@@ -16,6 +16,9 @@ Rules:
             cottonwoods); with --riparian, Trees more than that many metres above the lowest
             ground within --riparian-window m become Shrub instead (pinyon-juniper on slopes
             and mesas reads as the dwarf-pine junipers). --no-trees turns all Trees into Wetland.
+            With --upland H, Trees standing H m or higher are kept too: the montane forest of the
+            Uinta and Tavaputs high country (fir, spruce, lodgepole), the logging districts' timber
+            (2026-12-14, lore/logging/). desert.json grows conifers only up there.
   Bare   -> Dirt in noise patches covering about --dirt of it
   Water, Crops, Built unchanged.
 
@@ -72,10 +75,16 @@ if __name__ == '__main__':
     ap.add_argument('--no-trees', action='store_true')
     ap.add_argument('--riparian', type=float, help='keep Trees only this many metres or less above the valley bottom')
     ap.add_argument('--riparian-window', type=float, default=200)
+    ap.add_argument('--upland', type=float, help='with --riparian: also keep Trees at or above this ground height (m): the montane forest')
+    ap.add_argument('--only', default='', help='only these tiles, "tx,ty;tx,ty" (an incremental build, tools/build_terrain_tiles.py)')
     a = ap.parse_args()
+    def _name(s):
+        import rrterrain as _rt; x, y = map(int, s.split(',')); return f'tile_{_rt.fmt(x)}_{_rt.fmt(y)}.riff'
+    ONLY = {_name(s) for s in a.only.split(';') if s}
     total = np.zeros(256, int)
     for k, p in enumerate(sorted(glob.glob(os.path.join(a.pristine_dir, 'tile_*.riff')))):
         if not os.path.exists(os.path.join(a.terrain_dir, os.path.basename(p))): continue   # trimmed (trim.json)
+        if a.only and os.path.basename(p) not in ONLY: continue
         src = open(p, 'rb').read()
         try: off, w, h = find_rbio(src)
         except ValueError: print('no land cover (RBIO) in', os.path.basename(p), '- skipped (fetch it again)'); continue
@@ -91,7 +100,9 @@ if __name__ == '__main__':
             H = rt.read_tile(p)['height']; n = H.shape[0]
             rel = H - ndimage.minimum_filter(H, size=max(3, int(a.riparian_window / 500 * n)), mode='nearest')
             rows = (np.arange(h) + .5) / h * (n - 1); cols = (np.arange(w) + .5) / w * (n - 1)
-            valley = rel[np.ix_(rows.round().astype(int), cols.round().astype(int))] <= a.riparian
+            ix = np.ix_(rows.round().astype(int), cols.round().astype(int))
+            valley = rel[ix] <= a.riparian
+            if a.upland is not None: valley |= H[ix] >= a.upland
         # seeded by the tile's name, not its place in the list: a tile comes out the same however
         # many others were fetched (2026-12-09: the index seed reshuffled every tile on a new fetch)
         new = remap(bio, np.random.default_rng(zlib.crc32(os.path.basename(p).encode())), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees, valley)

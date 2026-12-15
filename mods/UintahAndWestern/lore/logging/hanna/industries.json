@@ -1,0 +1,27 @@
+{
+  "site": "lgh",
+  "area": "uw-hanna-woods",
+  "prefix": "S-sd-lgh-",
+  "areaDef": {"name": "Hanna Woods", "at": [-59700.0, 25200.0], "radius": 900.0, "tagColor": "4f7a3cff", "order": 176},
+  "_doc": "Hanna Lumber Co.'s woods up the draw north of Hanna (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower off the Hanna Draw line (lgh1 km 1.70), the upper off the North Fork line (lgh2 km 1.00). Logs are captive, as at Mountain Home and the base game's Walker. Rates: 116,000 lb/day each at T5 (about 2-3 log cars), together what the Hanna mill saws (lore/sawmills/hanna).",
+  "industries": {
+    "uw-lgh-lower": {
+      "name": "Hanna Draw Landing",
+      "at": [-59950.0, 25000.0],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-lower-00", 25, 108]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Hanna Draw Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgh-upper": {
+      "name": "North Fork Landing",
+      "at": [-58900.0, 26300.0],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-upper-00", 25, 108]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "North Fork Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    }
+  }
+}

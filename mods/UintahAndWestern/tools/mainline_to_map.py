@@ -365,7 +365,7 @@ while j < len(q) - 1:
         keep[i + 1:k] = False; i = k
     j = e_
 if a.join_start:                          # the first node is the lower segment's last
-    _nd = [(k_, v_['position']) for k_, v_ in gr['nodes'].items()]
+    _nd = [(k_, v_['position']) for k_, v_ in gr['nodes'].items() if k_.startswith('N-') and not k_.startswith(f'N-{TAG}-')]   # track nodes only: the map also has named points (spawns) on line ends, e.g. 'hanna'
     _dd = [math.hypot(pp[0] - X[0], pp[2] - Z[0]) for _, pp in _nd]
     if _nd and min(_dd) < 2.0:
         ids[0] = _nd[int(np.argmin(_dd))][0]; print(f'start joined to {ids[0]} ({min(_dd):.2f} m)')

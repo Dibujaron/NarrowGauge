@@ -411,6 +411,17 @@ if want('lgmu'):                                           # Ridge Landing (stub
         (30, 7, DECK, 'Log deck'), (48, 4.2, JAM, 'Gin-pole loader'), (68, 7, DECK, 'Log deck'), (86, 7, DECK, 'Log deck'),
         (60, 30, 'rr/utility-shed', 'Landing shanty')], 1912)
 
+if want('lghl'):                                           # Hanna Draw Landing (stub lgh-lower off lgh1)
+    beside_house('lghl', 'Hanna Draw Landing', 'lgh-lower', 'lgh1', [
+        (30, 7, DECK, 'Log deck'), (50, 4.2, JAM, 'Gin-pole loader'), (72, 7, DECK, 'Log deck'),
+        (60, 30, 'rr/utility-shed', 'Landing shanty')], 1909)
+if want('lghu'):                                           # North Fork Landing and the Hanna woods camp (stub lgh-upper off lgh2)
+    beside_house('lghu', 'North Fork Landing', 'lgh-upper', 'lgh2', [
+        (30, 7, DECK, 'Log deck'), (50, 4.2, JAM, 'Gin-pole loader'), (72, 7, DECK, 'Log deck'), (88, 7, DECK, 'Log deck'),
+        (25, 36, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (60, 38, N_ + 'wp-y-section-house', 'Cook house'),
+        (95, 32, N_ + 'wp-y-carcross-shed', 'Camp office'), (5, 30, 'rr/utility-shed', "Saw filer's shed"),
+        (120, 50, 'rtm.mow.rex-house-pack4/rex-am-barn', 'Horse barn'), (140, 70, 'rr/utility-shed', 'Powder house')], 1911)
+
 
 # ===================================================================================================================
 # Roosevelt: the farm town of the 1905 opening, on a cardinal grid (Mormon-size blocks, Main Street east-west). The

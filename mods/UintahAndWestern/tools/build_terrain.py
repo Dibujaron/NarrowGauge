@@ -73,13 +73,15 @@ else:
 shutil.copy2(os.path.join(LIVE, 'Terrain.json'), out)
 print(f'{len(glob.glob(os.path.join(out, "tile_*.riff")))} tiles in {out} ({len(block)} from the Myton block)')
 
+from build_terrain_args import DESERTIFY, GREEN
 run = lambda *cmd: subprocess.run([sys.executable, *cmd], check=True)
 # 2-3. seam, desertify (both read the pristine set)
 run(os.path.join(HERE, 'seam.py'), a.pristine, out)
 # greener than bare high desert: the creeks run bank-full after a strong rain, and the land blushes
 # green with them (author, 2026-12-10: "all that water looks strange next to dry terrain"; was
 # keep-grass 0.15, keep-shrub 0.35, dirt 0.45; green grass 0.25, hollow 1.5)
-run(os.path.join(HERE, 'desertify.py'), a.pristine, out, '--riparian', '4', '--keep-grass', '0.35', '--keep-shrub', '0.5', '--dirt', '0.3')
+# montane forest kept above 2,250 m (2026-12-14, the logging districts: lore/logging/README.md)
+run(os.path.join(HERE, 'desertify.py'), a.pristine, out, *DESERTIFY)
 # 4. green the fetched tiles: snapshot their land cover as desertify left it, then green.py
 base = out + '-landcover'
 if os.path.isdir(base): shutil.rmtree(base)
@@ -92,7 +94,7 @@ for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff')):
     if b'RBIO' not in chunks(b): continue
     i, n = chunks(b)[b'RBIO']
     open(os.path.join(base, os.path.basename(f)[:-5] + '.rbio'), 'wb').write(b[i:i + 8 + n])
-run(os.path.join(HERE, 'green.py'), '--tiles', out, '--base', base, '--grass', '0.5', '--hollow', '1.0')
+run(os.path.join(HERE, 'green.py'), '--tiles', out, '--base', base, *GREEN)
 shutil.rmtree(base)
 # 5. manifest min/max from the heights
 mp = os.path.join(out, 'Terrain.json'); man = json.load(open(mp)); ent = {(t['x'], t['y']): t for t in man['tiles']}
