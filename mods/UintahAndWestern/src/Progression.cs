@@ -495,6 +495,10 @@ namespace UintahAndWestern
         // are a 1930s car; author, 2026-12-14), flats for parts and lumber, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
         private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
         private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
+        // Ore hoppers (author, 2026-12-14): Dyer is the road's reason to exist, so the first ore train can run on day
+        // one; the rest of the ~30 (lore/progression.md) are bought as the mine grows. Captive: give them auto
+        // destinations, Dyer empty and the Wellington smelter loaded.
+        private const string OreHopper = "dibujaron/hma-hopper-u18-n3";
 
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
@@ -502,7 +506,7 @@ namespace UintahAndWestern
         private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
-            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red",
+            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreHopper] = "rr/style-ore-burnt",
         };
 
         private static void SetPaint(Car car, string styleId)
@@ -535,7 +539,7 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
-            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreHopper] = "Freight",
         };
 
         internal static void EnsureSetup()
@@ -589,6 +593,8 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-we-d97a-0291|b|2.0",
                         new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Flatcar, Flatcar },
                         WellingtonYard1, 12 * 13f),
+                    // Myton Yard 3 (304 m), mid-track: six ore hoppers for Dyer.
+                    Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 6).ToArray(), MytonYard3, 6 * 10f),
                     // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
                     Placement(go.transform, "S-yd-we-e443-0298|b|2.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
                         WellingtonYard2, 2 * 13f + 3 * 12f),
@@ -618,7 +624,7 @@ namespace UintahAndWestern
             [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" },
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
-            [Hopper] = new[] { "rr/hm-hopper02" },
+            [Hopper] = new[] { "rr/hm-hopper02" }, [OreHopper] = new[] { "rr/hma-hopper-u18" },
         };
         private const int UnknownCarCredit = 5000; // a car with no stock source on record
 
@@ -659,6 +665,7 @@ namespace UintahAndWestern
         private static readonly string[] Stall1 = { "S-yd-my-0238-0364" };
         private static readonly string[] WellingtonYard1 = { "S-yd-we-48f1-0285", "S-yd-we-71d8-0286", "S-yd-we-815f-0287", "S-yd-we-ea04-0288", "S-yd-we-0b76-0289", "S-yd-we-27d9-0290", "S-yd-we-d97a-0291" };
         private static readonly string[] WellingtonYard2 = { "S-yd-we-41fc-0294", "S-yd-we-1ef2-0295", "S-yd-we-a0fe-0296", "S-yd-we-738f-0297", "S-yd-we-e443-0298" };
+        private static readonly string[] MytonYard3 = { "S-yd-my-f966-0233", "S-yd-my-37d5-0234", "S-yd-my-2932-0235", "S-yd-my-55e1-0236", "S-yd-my-ab6a-0237", "S-yd-my-216d-0238" };
         private static readonly string[] MowTrack2 = { "S-yd-my-afbe-0380", "S-yd-my-3303-0390", "S-yd-my-7c40-0391", "S-yd-my-65f0-0392" };
 
         private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)

@@ -914244,7 +914244,7 @@
                 "trackSpans": [
                   "hopper"
                 ],
-                "carTypeFilter": "HM*"
+                "carTypeFilter": "HM,HMA"
               }
             }
           },
@@ -914559,7 +914559,7 @@
                 "trackSpans": [
                   "dock"
                 ],
-                "carTypeFilter": "HM*,HT*"
+                "carTypeFilter": "HM,HMA,HT*"
               },
               "out-coal": {
                 "kind": "IndustryUnloader",
@@ -914573,7 +914573,7 @@
                 "trackSpans": [
                   "dock"
                 ],
-                "carTypeFilter": "HM*,HT*"
+                "carTypeFilter": "HM,HMA,HT*"
               },
               "out-ballast": {
                 "kind": "IndustryUnloader",
@@ -914587,7 +914587,7 @@
                 "trackSpans": [
                   "dock"
                 ],
-                "carTypeFilter": "HM*,HT*,GB*,GS*"
+                "carTypeFilter": "HM,HMA,HT*,GB*,GS*"
               },
               "out-concrete": {
                 "kind": "IndustryUnloader",
@@ -915684,7 +915684,7 @@
                 "trackSpans": [
                   "qm"
                 ],
-                "carTypeFilter": "HM*,HT*"
+                "carTypeFilter": "HM,HMA,HT*"
               }
             }
           }
@@ -915912,7 +915912,7 @@
                 "trackSpans": [
                   "bins"
                 ],
-                "carTypeFilter": "HM*"
+                "carTypeFilter": "HM,HMA"
               },
               "sup": {
                 "kind": "IndustryUnloader",
@@ -916136,7 +916136,7 @@
                   "t2",
                   "t3"
                 ],
-                "carTypeFilter": "HM*,HT*,GB*,GS*"
+                "carTypeFilter": "HM,HMA,HT*,GB*,GS*"
               },
               "ballast-seller": {
                 "kind": "IndustrySeller",
@@ -916219,7 +916219,7 @@
                 "trackSpans": [
                   "coal"
                 ],
-                "carTypeFilter": "HM*,HT*"
+                "carTypeFilter": "HM,HMA,HT*"
               },
               "company": {
                 "kind": "IndustrySeller",
@@ -916230,7 +916230,7 @@
                 "trackSpans": [
                   "coal"
                 ],
-                "carTypeFilter": "HM*,HT*"
+                "carTypeFilter": "HM,HMA,HT*"
               },
               "sup": {
                 "kind": "IndustryUnloader",

@@ -11,7 +11,7 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 
 ## 2. Myton, the first five minutes
 - [x] Spawn on the HQ depot platform; weather clear, staying clear till about 08:30.
-- [ ] Log (**clean** on the first two loads, except a harmless `Failed to find setup: ewh-steam` on loading a save, punchlist): no load errors; **"Scenery cars: 15 of 15"**; no "Wearing the starting fleet failed".
+- [x] Log (**clean** on the first two loads, except a harmless `Failed to find setup: ewh-steam` on loading a save, punchlist): no load errors; **"Scenery cars: 15 of 15"**; no "Wearing the starting fleet failed".
 - [x] Engine terminal: good Gn-24 and An-17 on the ready track, other An-17 in stall 1, worn Gn-24 in the back shop; handbrakes on, visibly worn.
 - [x] MoW track 2: work coach and four gondolas. A gondola's Operations tab has a **Home Fleet** section (**there**, second run; scroll down to it, punchlist item 25) with **Hold** ticked (not yet seen).
 - [x] Balance $38,640.
@@ -24,8 +24,8 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 - [x] Enginehouse track 2: the Gn-16.
 - [X] Rio Grande cars on the docks' standard-gauge stubs (3 boxcars general, 2 tanks liquid, 4 hoppers coal) and on the smelter siding (4 hoppers, 2 boxcars, not overlapping). On the rails, braked.
 - [X] The General Transfer Dock, Bulk Transload and Livestock Transfer show as industries. Nothing spawns at the interchange.
-- [ ] Purchases (a waybill reads "General Transfer Dock to <seller>"): rails, ties, cement at the general dock; ballast and coal at the bulk dock; diesel at the liquid dock.
-- [ ] First interchange service: the console says how many cars were assigned and how many orders wait.
+- [X] Purchases (a waybill reads "General Transfer Dock to <seller>"): rails, ties, cement at the general dock; ballast and coal at the bulk dock; diesel at the liquid dock.
+- [x] First interchange service: the console says how many cars were assigned and how many orders wait (**ran** 2026-12-14: 15 assigned, 20 waiting; punchlist 31).
 - [ ] **Inbound:** a free boxcar waybilled to the general dock, filled there, then waybilled on full to a consignee (Myton mill, a freight house).
 - [ ] **Outbound:** gilsonite or wool from up the line waybilled to the general dock and paid on unloading; Tavaputs coal to the bulk dock.
 - [ ] **Purchases stay put:** tower coal bought at the bulk dock gets no home-fleet waybill and waits for you.

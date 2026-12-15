@@ -59,7 +59,7 @@
           "trackSpans": [
             "qm"
           ],
-          "carTypeFilter": "HM*,HT*"
+          "carTypeFilter": "HM,HMA,HT*"
         }
       }
     }

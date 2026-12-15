@@ -52,7 +52,6 @@ namespace UintahAndWestern
             (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 7f, false),    // coal transload
             (Hopper, "UTAH", NearBlack, "S-yd-we-1e22-0360", 18f, false),
             (Hopper, "D&RG", Muddy, "S-yd-we-1e22-0360", 29f, false),
-            (Hopper, "UTAH", NearBlack, "S-yd-we-1e22-0360", 40f, false),
         };
 
         internal static void Place()

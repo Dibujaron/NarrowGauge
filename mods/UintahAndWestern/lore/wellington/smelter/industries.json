@@ -32,7 +32,7 @@
           "trackSpans": [
             "hopper"
           ],
-          "carTypeFilter": "HM*"
+          "carTypeFilter": "HM,HMA"
         }
       }
     }

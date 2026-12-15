@@ -49,7 +49,7 @@
           "trackSpans": [
             "bins"
           ],
-          "carTypeFilter": "HM*"
+          "carTypeFilter": "HM,HMA"
         },
         "sup": {
           "kind": "IndustryUnloader",

@@ -325,7 +325,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "HM*,HT*"
+          "carTypeFilter": "HM,HMA,HT*"
         },
         "out-coal": {
           "kind": "IndustryUnloader",
@@ -339,7 +339,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "HM*,HT*"
+          "carTypeFilter": "HM,HMA,HT*"
         },
         "out-ballast": {
           "kind": "IndustryUnloader",
@@ -353,7 +353,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "HM*,HT*,GB*,GS*"
+          "carTypeFilter": "HM,HMA,HT*,GB*,GS*"
         },
         "out-concrete": {
           "kind": "IndustryUnloader",
