@@ -193,6 +193,14 @@ namespace UintahAndWestern
                 "Mountain Home Branch: from the Moraine Spur's switchback, 1 km on up the ridge to the Ridge Landing.",
                 500, "uw-log-moraine", new[] { "S-lgm2-", "S-sd-lgm-upper-" },
                 new[] { "uw-lgm-upper" }, new[] { "lt-lgmu-" }, Array.Empty<string>()),
+            ("uw-log-hanna", "Hanna Draw",
+                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing.",
+                500, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-" },
+                new[] { "uw-lgh-lower" }, new[] { "lt-lghl-" }, new[] { "uw-hanna-woods" }),
+            ("uw-log-northfork", "North Fork",
+                "Tabiona Branch: 1.25 km on up the north fork to the North Fork Landing and the Hanna woods camp.",
+                500, "uw-log-hanna", new[] { "S-lgh2-", "S-sd-lgh-upper-" },
+                new[] { "uw-lgh-upper" }, new[] { "lt-lghu-" }, Array.Empty<string>()),
         };
 
         // Diesel stands as milestones (author, 2026-12-13), for the White Pass diesels or any 3 ft diesel. A

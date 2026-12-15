@@ -49,6 +49,8 @@ namespace UintahAndWestern
             public float Scale = 1f;                // multiplies min/max width and height
             public float? Width;                    // trees: width multiplier (default: Scale)
             public int? Band;                       // altitude band (1-6) to use on our map instead of the plant's own
+            public float[] Alt;                     // [from, to] m world height: a smoothstep from 0 at 'from' to 1 at 'to', in place of the band
+            internal int? EffectiveBand => Alt != null && Alt.Length == 2 ? AltRamp.Code(Alt[0], Alt[1]) : Band;
         }
 
         private static Config _config = new Config();
@@ -103,6 +105,7 @@ namespace UintahAndWestern
                 Tint = d["tint"] is JArray t ? ToColor(t) : (Color?)null,
                 Scale = (float?)d["scale"] ?? 1f,
                 Band = (int?)d["band"],
+                Alt = d["alt"] is JArray al ? al.Select(x => (float)x).ToArray() : null,
                 Width = (float?)d["width"],
             }).ToList();
 
@@ -315,7 +318,7 @@ namespace UintahAndWestern
                     var rule = active && cfg.Computed != null
                         ? cfg.Computed.FirstOrDefault(r => r.Match != null && string.Equals(r.Match, c.name, StringComparison.OrdinalIgnoreCase))
                         : null;
-                    n += Reband(c.graph, rule?.Band);
+                    n += Reband(c.graph, rule?.EffectiveBand);
                 }
                 if (n > 0 && !_computedLogged) { _computedLogged = true; Loader.Log($"Altitude band overridden on {n} computed layer graph(s)"); }
             }
@@ -377,9 +380,9 @@ namespace UintahAndWestern
                 RebandComputed(__instance);
                 int rebanded = 0;
                 for (int i = 0; i < __instance.trees.Count; i++)
-                    rebanded += Reband(__instance.trees[i].densityGraph, active && cfg.Trees != null ? Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees)?.Band : null);
+                    rebanded += Reband(__instance.trees[i].densityGraph, active && cfg.Trees != null ? Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees)?.EffectiveBand : null);
                 for (int i = 0; i < __instance.details.Count; i++)
-                    rebanded += Reband(__instance.details[i].densityGraph, active ? Desert.RuleFor(__instance.details[i].prefab, cfg.Details)?.Band : null);
+                    rebanded += Reband(__instance.details[i].densityGraph, active ? Desert.RuleFor(__instance.details[i].prefab, cfg.Details)?.EffectiveBand : null);
                 if (Desert.Active && !_graphsLogged && rebanded > 0) Loader.Log($"Altitude band overridden on {rebanded} plant graph(s)");
                 if (Desert.Active && !_graphsLogged)
                 {
@@ -592,6 +595,55 @@ namespace UintahAndWestern
                 }
             }
             catch (Exception ex) { Loader.LogError("Tree sizing failed: " + ex.Message); }
+        }
+    }
+}
+
+
+namespace UintahAndWestern
+{
+    /// Altitude ranges for plants on our map (desert.json rule "alt": [from, to], logging session 2026-12-14). The game's
+    /// Altitude Band is a smoothstep of world height over fixed Smokies bands (540-940 m); all of our map lies above
+    /// 940 m, so no band can tell the valleys from the montane forest. A rule's range is registered here under a band code
+    /// of 100 and up, which Reband writes into the plant's Altitude Band subgraph; the patch on
+    /// DensitySubgraphLibrary.EmitAltBand compiles that code as smoothstep(from, to) of world height (from < to: grows
+    /// above, from > to: grows below), keeping the subgraph's 'floor'. Other codes compile as the game's.
+    internal static class AltRamp
+    {
+        internal const int First = 100;
+        private static readonly List<(float from, float to)> _ranges = new List<(float, float)>();
+
+        internal static int Code(float from, float to)
+        {
+            int i = _ranges.IndexOf((from, to));
+            if (i < 0) { _ranges.Add((from, to)); i = _ranges.Count - 1; }
+            return First + i;
+        }
+
+        internal static bool TryGet(int code, out (float from, float to) r)
+        {
+            int i = code - First;
+            if (i >= 0 && i < _ranges.Count) { r = _ranges[i]; return true; }
+            r = default; return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(Map.Runtime.Density.DensitySubgraphLibrary), "EmitAltBand")]
+    internal static class AltRampPatch
+    {
+        private static bool Prefix(Map.Runtime.Density.DensityProgram p, in Map.Runtime.Density.SubgraphArgs args)
+        {
+            int code = UnityEngine.Mathf.RoundToInt(args.GetFloat("band", 0f));
+            if (code < AltRamp.First || !AltRamp.TryGet(code, out var r)) return true;
+            p.Emit(Map.Runtime.Density.DensityInstruction.SampleHeight());
+            p.Emit(Map.Runtime.Density.DensityInstruction.Smoothstep(r.from, r.to));
+            float floor = args.GetFloat("floor", 0f);
+            if (floor > 0f)
+            {
+                p.Emit(Map.Runtime.Density.DensityInstruction.PushConst(floor));
+                p.Emit(Map.Runtime.Density.DensityInstruction.Max());
+            }
+            return false;
         }
     }
 }
