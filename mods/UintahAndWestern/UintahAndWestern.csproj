@@ -30,6 +30,7 @@
     <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Map.Runtime"><HintPath>$(RrManagedDir)\Map.Runtime.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="NatureManufacture"><HintPath>$(RrManagedDir)\NatureManufacture.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(RrManagedDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(RrManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="KeyValue.Runtime"><HintPath>$(RrManagedDir)\KeyValue.Runtime.dll</HintPath><Private>False</Private></Reference>
