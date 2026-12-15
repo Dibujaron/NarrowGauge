@@ -192,7 +192,7 @@ The author chose the **home fleet** (Narrow Gauge README, "Home fleet"; decision
 
 **Rates, first cut:** the dock gang is fast (cars filled or emptied at 400,000 lb/day) and the docks never run dry or full: loaders make 300,000 lb/day (150,000-200,000 for parts, machinery, building and mining supplies) and store about one car's worth (80,000 lb; coal 120,000), so each asks for one car at a time (2026-12-14, after the first service took every free boxcar; Narrow Gauge also sends an empty to a loader only while someone has ordered its load); unloaders take 1,000,000 lb/day. So the line's own industries and the fleet set the pace, not the docks. **No lumber comes in:** the line makes its own (Grasshopper Flat from the start, the sawmills later), so the dealers and team tracks are served from there.
 
-**Pay:** a load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service payment): inbound loads by the line's consignees, outbound by the dock. Empties pay like the game's own.
+**Pay:** a load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service payment): inbound loads by the line's consignees, outbound by the dock. Empties pay nothing (2026-12-14): your own car to your own dock earns nothing, and so worn cars draw no condition fine.
 
 **Two rules in Narrow Gauge 0.9.3** (`HomeFleet.ShipsOn`): a load the company bought for itself (an interchange purchase or an industry seller: coal for the towers, ballast and ties) is never handed to an order; and no load goes back into the industry that loaded it (the bulk dock both brings coal in and ships the line's coal out).
 
