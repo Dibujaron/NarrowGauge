@@ -163,7 +163,7 @@ def box_uv(me, tile):
             uv.data[li].uv = (u / tile, v / tile)
 
 
-def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(1400, 900)):
+def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(1400, 900), ground_z=0.0):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples = 48
@@ -187,7 +187,7 @@ def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(14
     g.use_nodes = True
     g.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.52, 0.42, 0.30, 1)
     g.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
-    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -0.01))
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, ground_z - 0.01))
     bpy.context.object.data.materials.append(g)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     cam.data.lens = 35

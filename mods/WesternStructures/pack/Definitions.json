@@ -914,6 +914,24 @@
     "cullingRadius": 40,
     "components": {}
    }
+  },
+  {
+   "identifier": "dibujaron/ws-moonlake-dam",
+   "metadata": {
+    "name": "Moon Lake Dam",
+    "description": "The structure of the U&W's Moon Lake dam, fitted to the dam's ground there (U&W tools/dam_heights.py, lore/moonlake/dam.json): riprap on the upstream face, the crest road with guard rails, the concrete spillway and its bridge, gate tower with footbridge, outlet house and pipe. Place at the spec's origin with no rotation; elsewhere it fits nothing.",
+    "tags": [
+     "western",
+     "water"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./moonlake-dam",
+    "cullingRadius": 900,
+    "components": {}
+   }
   }
  ]
 }

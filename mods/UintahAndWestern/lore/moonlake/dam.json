@@ -1,0 +1,107 @@
+{
+ "_doc": "Moon Lake dam structure (punchlist 40): world x, z; heights in m. Read by tools/dam_heights.py, which writes the npz for Western Structures' blender/dam.py. crest: the dam's crest line west to east (flat at 'crest_y' in the ground); lake: the water level (lake-moon-* ribbons); spillway: its line from the weir down the chute (west notch); tower: the gate tower in the lake; outlet: the outlet house at the downstream toe.",
+ "box": [
+  [
+   -36470,
+   40700
+  ],
+  [
+   -36080,
+   40880
+  ]
+ ],
+ "origin": [
+  -36259,
+  2467.8,
+  40818
+ ],
+ "crest": [
+  [
+   -36381,
+   40809
+  ],
+  [
+   -36339,
+   40824
+  ],
+  [
+   -36299,
+   40828
+  ],
+  [
+   -36239,
+   40816
+  ],
+  [
+   -36179,
+   40806
+  ],
+  [
+   -36119,
+   40796
+  ]
+ ],
+ "crest_y": 2467.8,
+ "lake": 2454.4,
+ "spillway": {
+  "line": [
+   [
+    -36404,
+    40840
+   ],
+   [
+    -36400,
+    40815
+   ],
+   [
+    -36390,
+    40785
+   ],
+   [
+    -36380,
+    40745
+   ],
+   [
+    -36370,
+    40712
+   ]
+  ],
+  "width": 12.0,
+  "wall": 3.0,
+  "floor": [
+   2460.4,
+   2456.6
+  ],
+  "sill": 1.2,
+  "bridge": [
+   [
+    -36413,
+    40798
+   ],
+   [
+    -36381,
+    40809
+   ]
+  ]
+ },
+ "tower": {
+  "at": [
+   -36250,
+   40874
+  ],
+  "bridge_to": [
+   -36250,
+   40822
+  ]
+ },
+ "outlet": {
+  "at": [
+   -36252,
+   40782
+  ],
+  "pipe_to": [
+   -36252,
+   40752
+  ]
+ }
+}

@@ -57,6 +57,10 @@ MATERIALS = {
     # gilsonite mine: pale Uinta country rock on the dumps, the black glassy ore itself, burlap ore sacks
     "waste": dict(src="rock_ground", tint=(0.62, 0.56, 0.48), chroma=0.35, tile=4.0, metal=0.0, wear=0.1),
     "gilsonite": dict(colour=(0.014, 0.013, 0.012), rough=0.2, metal=0.1, wear=0.0),
+    # Moon Lake dam: placed-stone riprap, old board-formed concrete, the crest road's gravel
+    "riprap": dict(src="gravel_stones", tint=(0.60, 0.56, 0.50), chroma=0.4, tile=7.0, metal=0.0, wear=0.1),
+    "concrete": dict(src="rock_ground", tint=(0.72, 0.70, 0.66), chroma=0.1, tile=2.5, metal=0.0, wear=0.2),
+    "gravel": dict(src="rock_ground", tint=(0.55, 0.51, 0.46), chroma=0.3, tile=3.0, metal=0.0, wear=0.1),
     "burlap": dict(colour=(0.20, 0.145, 0.085), rough=0.95, metal=0.0, wear=0.15),
 }
 
