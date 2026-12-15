@@ -4,6 +4,9 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 
 **Note from the code side:** the game's code has no "MoW yard" (item 24). Nothing marks a yard as one, so there's nothing to set up.
 
+## 0. Anywhere
+- [ ] **38**: `/tp` alone lists the new one-word names. Town aliases: minnie, minniemaud, fortduchesne, duchesne, fort, mountainhome, moonlake, lakefork, soldier, soldiersummit, gate, gatesummit. Sites: wells, wellsdraw, smelter, slag, docks, ewing, pit, ninemile, gravelpit, coalmine, tavaputs, mine, tiecamp, pens. Each lands on its track.
+
 ## 1. Loading an old save
 - [ ] **ewh-steam**: load an existing U&W save. The log has no `Failed to find setup: ewh-steam`.
 - [ ] **29**: an old save that had the Nine Mile pit open loses the pit's track until its milestone is built. This is expected.
@@ -26,7 +29,10 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 ## 5. Dyer
 - [ ] **22** Mine line: an Industrial Railways 0-4-0 Porter and five loaded ore cars (MRC) on the contour. They're not the player's: off the roster and braked. Without Industrial Railways installed they're skipped, with one log line.
 
+- [ ] **43**: `/tp mine`. The mine line's ties sit on the ground and show along the whole line: no game roadbed under it, and the ground carved 0.30 m under the rail.
+- [ ] **44**: the 2 ft track runs 5 m into the mill's head house, through an open, dark doorway with a plank floor. It also runs 2.5 m into the adit, which now has a 2.7 m recess with timber sets fading into the dark. Check there's no hump of ground over the rails in the adit, and that the portal hasn't moved.
 - [ ] **42** Dyer turntable: it now stands 32 m off the main (it was 21). The main's rails show all the way past it; the game's pit flattens the ground out to 29 m from its centre, which had buried them. An engine runs from the main through the switch onto the table and turns. The pad cut into the hill (up to 9 m) looks dug, and nothing of the camp sits in or on the pit's edge (there are two fewer miner's cabins).
 
 ## 6. Branches and milestones
 - [ ] **40** (code side): with "Mountain Home - Moon Lake" unbuilt, the Moon Lake camp, its road and lane show. Only the depot, its pad and its station agent are hidden.
+- [ ] **41 Logging milestones** (`uw-log-moraine`, `uw-log-ridge`): at the start neither shows, and neither do the landings or camps. Once "Mountain Home - Moon Lake" is complete, "Moraine Spur" ($500) can be built. When it's done, the Moraine Spur Landing, its camp and the Lake Fork Woods area appear, and "Ridge Switchback" ($500) becomes buildable. The log shows a track-group count for each and no "prerequisite not found".
