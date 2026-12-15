@@ -77,27 +77,6 @@ Members are still separate definitions, so orders, prices, waybills and saves se
 
 Tags are read the first time anything lists car definitions after packs load or change, so Relay data scripts that add definitions are covered too.
 
-### Link-and-pin couplers
-
-The game draws an AAR knuckle coupler on every car. Tag a car `coupler:linkpin` and it shows a
-link-and-pin drawhead instead:
-
-```json
-"metadata": { "name": "...", "tags": ["coupler:linkpin"] }
-```
-
-Only the look changes. Every car still couples to every other car, the way railways ran mixed trains
-through the changeover:
-
-- **Two link-and-pin cars:** a link from pin to pin.
-- **A link-and-pin car and a knuckle car:** the knuckle stays, and the link goes into its throat.
-- **Two knuckle cars:** the game's couplers, unchanged.
-
-Each car keeps its own `couplerHeight`, and the link tilts to bridge any difference. Real crews did
-the same with bent links. Air hoses, coupling, slack and clicking the coupler to uncouple work as
-before. Without this mod the car shows the game's knuckle. A DLL can call
-`TrackGauge.SetCarCouplerStyle(identifier, "linkpin")` instead of tagging.
-
 ### The DLL API
 
 Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dependencies in your `Info.json`. The API is the public static class `NarrowGauge.TrackGauge`:
@@ -110,7 +89,6 @@ Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dep
 | `BreakAt(TrackNode)` | The gauges meeting at a node, if they differ; empty otherwise. |
 | `Same`, `Label`, `TryParse` | Compare, display and parse gauges. |
 | `SetCarGauge(definitionId, gauge)` | Registers the gauge a car definition runs on. Call it when your mod loads. Unregistered and untagged cars are standard. |
-| `SetCarCouplerStyle(definitionId, style)` | `"linkpin"` or `"knuckle"`: how the car's couplers look (see Link-and-pin couplers). Same as the `coupler:` tag. |
 | `OfCar(Car)`, `OfCarDefinition(id)` | The gauge a car runs on. |
 | `SetCarFamily(id, family)` | Puts a definition in a gauge family, named by its main definition's identifier (see Gauge families). `null` leaves it. Wins over a `family:` tag. |
 | `FamilyOfCarDefinition(id)`, `FamilyMemberFor(id, gauge)` | A definition's family (its main identifier, or null), and the member of that family for a gauge. |
