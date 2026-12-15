@@ -9,6 +9,7 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 - [ ] **29**: an old save that had the Nine Mile pit open loses the pit's track until its milestone is built. This is expected.
 
 ## 2. Myton, the first minutes
+- [ ] **25** Car inspector, Operations tab, on an owned freight car: the Home Fleet section is now the first of the mod sections, on one row: a Hold toggle, the copy-to-coupled icon button (copies this car's hold to every coupled freight car), and Release, shown only while the car is claimed for an order (Narrow Gauge 109b5ee).
 - [ ] **35**: the engines start with their handbrakes off. The freight cars and the work train are still braked.
 - [ ] **23** Road numbers: An-17s are Nos. 4 and 5, Gn-24s 6 and 7, the Gn-16 is 10 (tenders 4T and so on). Boxcars are numbered from 101 and 151, flats from 301, hoppers from 501, ore hoppers from 601. Gondolas are 401–404, the work coach W1, the coaches 20–21. Buy an engine afterwards: its number doesn't collide with these (it may take 1–3, 8 or 9).
 - [ ] **24** Work gondolas on Myton MoW track 2: one empty, one ballast at about 55%, one rails at about 40%, one ties at about 65%.
@@ -24,6 +25,8 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 
 ## 5. Dyer
 - [ ] **22** Mine line: an Industrial Railways 0-4-0 Porter and five loaded ore cars (MRC) on the contour. They're not the player's: off the roster and braked. Without Industrial Railways installed they're skipped, with one log line.
+
+- [ ] **42** Dyer turntable: it now stands 32 m off the main (it was 21). The main's rails show all the way past it; the game's pit flattens the ground out to 29 m from its centre, which had buried them. An engine runs from the main through the switch onto the table and turns. The pad cut into the hill (up to 9 m) looks dug, and nothing of the camp sits in or on the pit's edge (there are two fewer miner's cabins).
 
 ## 6. Branches and milestones
 - [ ] **40** (code side): with "Mountain Home - Moon Lake" unbuilt, the Moon Lake camp, its road and lane show. Only the depot, its pad and its station agent are hidden.
