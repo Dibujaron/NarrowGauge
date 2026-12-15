@@ -13,7 +13,7 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 - [x] Spawn on the HQ depot platform; weather clear, staying clear till about 08:30.
 - [ ] Log: no load errors; **"Scenery cars: 15 of 15"**; no "Wearing the starting fleet failed".
 - [x] Engine terminal: good Gn-24 and An-17 on the ready track, other An-17 in stall 1, worn Gn-24 in the back shop; handbrakes on, visibly worn.
-- [ ] MoW track 2: work coach and four gondolas. A gondola's Operations tab has a **Home Fleet** section with **Hold** ticked (missing in the first run; fixed 2026-12-14).
+- [ ] MoW track 2: work coach and four gondolas. A gondola's Operations tab has a **Home Fleet** section (**there**, second run; scroll down to it, punchlist item 25) with **Hold** ticked (not yet seen).
 - [x] Balance $38,640.
 - [x] Hidden at the start: branches, siding extensions, milestone sidings, coal mine spur.
 - [x] The four doubling sidings: switches and carve.
