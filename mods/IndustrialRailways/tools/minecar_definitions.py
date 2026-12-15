@@ -8,13 +8,14 @@ point (x, y, z) is (x, z, y) here.
 IN = 0.0254
 
 # --- blender/minecar.py numbers (keep in step) ---
-GAUGES = {"2ft": 24 * IN, "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
+GAUGES = {"600mm": 0.600, "2ft": 24 * IN, "2ft3in": 27 * IN, "2ft6in": 30 * IN, "800mm": 0.800,
+          "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
 R = 7 * IN
 WHEELBASE = 1.0
 L_BOX, T_PLANK = 2.10, 0.05
 HL = L_BOX / 2
 Z_FLOOR, Z_TOP = 0.47, 1.08
-Z_COUPLER = 0.78
+Z_COUPLER = 0.50
 HEAD = HL + 0.10                 # bumper face
 
 
@@ -154,7 +155,7 @@ def car(gauge, ident, name, tags, visible):
             "truckSeparation": WHEELBASE,
             "length": round(length, 3),
             "couplerHeight": Z_COUPLER,
-            "airHosePosition": [0.25, 0.62, 0.0],
+            "airHosePosition": [0.25, 0.42, 0.0],
             "brakeAnimations": [],
             "styles": {**{"Renderer." + ".".join(cls.split()): {"color": hexc(MATERIALS[mat][0]),
                                                                "customize-color": label}
@@ -168,8 +169,8 @@ def car(gauge, ident, name, tags, visible):
 
 def objects():
     out = [car("sg", "dibujaron/ir-minecar", "Four-Wheel Mine Car", [], True)]
-    for gauge, label, tag in (("3ft", "3 ft", "3ft"), ("2ft", "2 ft", "2ft"), ("metre", "metre", "metre"),
-                              ("cape", "3 ft 6 in", "3ft6in")):
+    from definitions import NARROW
+    for gauge, label, tag in NARROW:
         out.append(car(gauge, f"dibujaron/ir-minecar-{gauge}", f"Four-Wheel Mine Car ({label})",
                        [f"gauge:{tag}", "family:dibujaron/ir-minecar"], False))
     ids = [o["identifier"] for o in out]

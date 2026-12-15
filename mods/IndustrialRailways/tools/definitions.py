@@ -19,7 +19,7 @@ PACK = os.path.join(HERE, "..", "pack")
 IN = 0.0254
 # --- blender/porter.py numbers (keep in step) ---
 DROP = 0.10                      # the body is drawn this much high and lowered at assembly
-Z_COUPLER = 0.78
+Z_COUPLER = 0.62
 R = 13 * IN                      # driver radius
 Y_AXF, WHEELBASE = 0.70, 60 * IN
 Y_AXR = Y_AXF - WHEELBASE
@@ -29,8 +29,10 @@ Y_STACK, H_EXTREME = 1.62, 118 * IN
 Y_CAB0, Y_CAB1, Z_FLOOR, Z_EAVE, Z_CROWN = -0.29, -1.98, 1.02, 2.52, 2.70
 Z_TANK_TOP, R_TANK, Y_FILLER, Y_BELL = ZB + 0.66, 0.66, 0.66, 1.00
 Y_CYL0, Y_CYL1, Z_CYL = 1.33, 1.83, 0.56
-CAB_HW = {"2ft": 0.74, "3ft": 0.88, "metre": 0.90, "cape": 0.94, "sg": 1.10}
-GAUGES = {"2ft": 24 * IN, "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
+CAB_HW = {"600mm": 0.74, "2ft": 0.74, "2ft3in": 0.775, "2ft6in": 0.81, "800mm": 0.83,
+          "3ft": 0.88, "metre": 0.90, "cape": 0.94, "sg": 1.10}
+GAUGES = {"600mm": 0.600, "2ft": 24 * IN, "2ft3in": 27 * IN, "2ft6in": 30 * IN, "800mm": 0.800,
+          "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
 Y_BACKHEAD = Y_CAB0 - 0.75
 THROTTLE_PIVOT = (0.12, Y_CAB0 - 0.82, ZB + 0.36)      # porter_details.THROTTLE_PIVOT
 THROTTLE_GRIP = (0.0, -0.42, -0.10)                  # from the pivot (porter_details.controls)
@@ -311,7 +313,7 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
     return {
         "identifier": ident,
         "metadata": {"name": name, "description": desc,
-                     "tags": ["steam", "industrial", *tags], "credits": "dibujaron"},
+                     "tags": ["steam", "industrial", "coupler:linkpin", *tags], "credits": "dibujaron"},
         "definition": {
             "kind": "SteamLocomotive",
             "publishedTractiveEffort": 4680,
@@ -346,11 +348,18 @@ def porter(gauge, ident, name, tags, visible, arr="040"):
             ],
             "truckSeparation": round(WHEELBASE, 4),
             "couplerHeight": Z_COUPLER,
-            "airHosePosition": [0.30, 0.70, 0.0],
+            "airHosePosition": [0.30, 0.55, 0.0],
             "brakeAnimations": [],
             "components": {c["name"].lower().replace(" ", "-"): c for c in components},
         },
     }
+
+
+# the narrow gauges every Industrial Railways car is built for: (model key, label, Narrow Gauge tag),
+# all of the Narrow Gauge mod's named gauges. Standard gauge is each family's untagged main.
+NARROW = [("3ft", "3 ft", "3ft"), ("2ft", "2 ft", "2ft"), ("metre", "metre", "metre"),
+          ("cape", "3 ft 6 in", "3ft6in"), ("800mm", "800 mm", "800mm"), ("2ft6in", "2 ft 6 in", "2ft6in"),
+          ("2ft3in", "2 ft 3 in", "2ft3in"), ("600mm", "600 mm", "600mm")]
 
 
 def main():
@@ -361,8 +370,7 @@ def main():
     for arr, main, name in (("040", "dibujaron/ir-porter", "H.K. Porter 0-4-0ST"),
                             ("042", "dibujaron/ir-porter042", "H.K. Porter 0-4-2ST")):
         objects.append(porter("sg", main, name, [], True, arr))
-        for gauge, label, tag in (("3ft", "3 ft", "3ft"), ("2ft", "2 ft", "2ft"), ("metre", "metre", "metre"),
-                                  ("cape", "3 ft 6 in", "3ft6in")):
+        for gauge, label, tag in NARROW:
             objects.append(porter(gauge, f"{main}-{gauge}", f"{name} ({label})", [f"gauge:{tag}", f"family:{main}"],
                                   False, arr))
     ids = [o["identifier"] for o in objects]

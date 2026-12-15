@@ -41,9 +41,11 @@ RC = STROKE / 2                      # crank radius
 BORE = 8 * IN
 H_EXTREME = 9 * FT + 10 * IN         # top of stack, 2.997
 
-GAUGES = {"2ft": 24 * IN, "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
+GAUGES = {"600mm": 0.600, "2ft": 24 * IN, "2ft3in": 27 * IN, "2ft6in": 30 * IN, "800mm": 0.800,
+          "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
 # cab half-width by gauge (Porter cabs widened with the gauge; the boiler did not)
-CAB_HW = {"2ft": 0.74, "3ft": 0.88, "metre": 0.90, "cape": 0.94, "sg": 1.10}
+CAB_HW = {"600mm": 0.74, "2ft": 0.74, "2ft3in": 0.775, "2ft6in": 0.81, "800mm": 0.83,
+          "3ft": 0.88, "metre": 0.90, "cape": 0.94, "sg": 1.10}
 
 # --- judged from the photographs ---------------------------------------------
 Y_AXF = 0.70                         # front axle
@@ -120,7 +122,8 @@ def end_half(sgn):
 # Wheels, rods, axle boxes and brakes are placed at the true rail-head heights.
 DROP = 0.10
 ZA = R + DROP                        # the axle centre, in body coordinates
-Z_COUPLER = 0.78                     # drawhead centre above the rail (game couplers run 0.80-0.93)
+Z_COUPLER = 0.62                     # drawhead centre above the rail, about 24 in: industrial height, with
+                                     # link-and-pin couplers (Narrow Gauge coupler:linkpin); game knuckles run 0.80-0.93
 ZC = Z_COUPLER + DROP
 Z_STEP = 0.32 + DROP                 # step boards front and rear
 Z_BEAM0, Z_BEAM1 = ZC - 0.22, ZC + 0.10

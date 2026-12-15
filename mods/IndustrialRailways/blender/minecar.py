@@ -31,7 +31,8 @@ import bpy  # noqa: E402
 
 from geom import IN, Mesh, nut, preview, rivet, smooth, tube  # noqa: E402
 
-GAUGES = {"2ft": 24 * IN, "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
+GAUGES = {"600mm": 0.600, "2ft": 24 * IN, "2ft3in": 27 * IN, "2ft6in": 30 * IN, "800mm": 0.800,
+          "3ft": 36 * IN, "metre": 1.0, "cape": 42 * IN, "sg": 56.5 * IN}
 
 R = 7 * IN                     # 14 in wheels (tread radius)
 WHEELBASE = 1.0                # the game's floor for truckSeparation; see above
@@ -42,7 +43,7 @@ Z_SILL0, Z_SILL1 = 0.27, 0.42  # timber sills (bottom, top)
 Z_FLOOR = Z_SILL1 + 0.05       # top of the floor planks
 Z_TOP = 1.08                   # top of the sides (iron band)
 T_PLANK = 0.05                 # side and end planks
-Z_COUPLER = 0.78               # the Porter's (porter.Z_COUPLER), so a train lines up
+Z_COUPLER = 0.50               # about 20 in, at the floor line; the Porter's is 0.62 and the link tilts
 BUMPER_OUT = 0.10              # bumper block past the end planks
 HEAD = HL + BUMPER_OUT         # the bumper face, from the centre
 
@@ -173,7 +174,7 @@ def door(m, g):
         for zz in (Z_FLOOR + 0.10, Z_FLOOR + 0.30, Z_FLOOR + 0.50):
             rivet(m, "iron", (x, y + ti, zz), (0, 1, 0), 0.009)
     # latch bar across the bottom of the door, in a hasp each side
-    zl = Z_FLOOR + 0.02
+    zl = Z_COUPLER + 0.18                     # above the bumper block
     m.box("iron", -hw - 0.03, hw + 0.03, y + 0.01, y + 0.04, zl - 0.025, zl + 0.025)
     for s in (-1, 1):
         m.box("iron", s * hw - 0.02, s * hw + 0.02, y - 0.06, y + 0.055, zl - 0.04, zl - 0.025)

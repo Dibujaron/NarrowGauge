@@ -6,9 +6,17 @@ import "rr/UIExtensions" as uiExt
 // EnableComponentsPropertyEquals scripts show the matching part model.
 
 var porters = ["dibujaron/ir-porter", "dibujaron/ir-porter-3ft", "dibujaron/ir-porter-2ft",
-               "dibujaron/ir-porter-metre", "dibujaron/ir-porter-cape",
-               "dibujaron/ir-porter042", "dibujaron/ir-porter042-3ft", "dibujaron/ir-porter042-2ft",
-               "dibujaron/ir-porter042-metre", "dibujaron/ir-porter042-cape"]
+              "dibujaron/ir-porter-metre", "dibujaron/ir-porter-cape", "dibujaron/ir-porter-800mm",
+              "dibujaron/ir-porter-2ft6in", "dibujaron/ir-porter-2ft3in", "dibujaron/ir-porter-600mm",
+              "dibujaron/ir-porter042", "dibujaron/ir-porter042-3ft", "dibujaron/ir-porter042-2ft",
+              "dibujaron/ir-porter042-metre", "dibujaron/ir-porter042-cape",
+              "dibujaron/ir-porter042-800mm", "dibujaron/ir-porter042-2ft6in",
+              "dibujaron/ir-porter042-2ft3in", "dibujaron/ir-porter042-600mm"]
+
+// the four-wheel mine car: paint only (each new car gets one of its wood schemes at random)
+var minecars = ["dibujaron/ir-minecar", "dibujaron/ir-minecar-3ft", "dibujaron/ir-minecar-2ft",
+               "dibujaron/ir-minecar-metre", "dibujaron/ir-minecar-cape", "dibujaron/ir-minecar-800mm",
+               "dibujaron/ir-minecar-2ft6in", "dibujaron/ir-minecar-2ft3in", "dibujaron/ir-minecar-600mm"]
 
 var paint = [
     ["Renderer.body", "Body"],
@@ -24,10 +32,6 @@ var paint = [
     ["Renderer.brass", "Brass"],
     ["Renderer.interior", "Interior"]
 ]
-
-// the four-wheel mine car: paint only (each new car gets one of its wood schemes at random)
-var minecars = ["dibujaron/ir-minecar", "dibujaron/ir-minecar-3ft", "dibujaron/ir-minecar-2ft",
-                "dibujaron/ir-minecar-metre", "dibujaron/ir-minecar-cape"]
 
 func onWorldLoad(ctx) {
     for carId in minecars {

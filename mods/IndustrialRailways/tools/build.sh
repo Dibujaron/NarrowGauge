@@ -21,7 +21,7 @@ OLD="$MODDEV/../.ir-old"
 
 if [ "${1:-}" != "--no-blender" ]; then
   rm -f "$HERE"/pack/Models/*.fbx "$HERE"/pack/Models/*-clips.json
-  for g in sg 3ft 2ft metre cape; do
+  for g in sg 3ft 2ft metre cape 800mm 2ft6in 2ft3in 600mm; do
     extra=""; [ "$g" = sg ] && extra="--stacks"     # stacks are the same for every gauge
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" $extra 2>&1 \
       | grep -E "^fbx|Error|Traceback" || true ) &

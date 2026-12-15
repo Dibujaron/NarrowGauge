@@ -3,7 +3,7 @@
   "name": "Industrial Railways",
   "author": "dibujaron",
   "version": "0.0.1",
-  "description": "Original models of small industrial steam: a Porter-type 0-4-0 saddle tank and its 0-4-2 back-truck version, built from the maker's 1907 catalogue, in standard, Cape, metre, 3 ft and 2 ft gauge. Customize offers the catalogue's options (five stacks, wood or steel cab, step boards, footboard, wooden or iron pilot) and paint, with three Porter schemes.",
+  "description": "Original models of small industrial steam: a Porter-type 0-4-0 saddle tank and its 0-4-2 back-truck version, built from the maker's 1907 catalogue, and a four-wheel wooden mine car, in standard, 3 ft 6 in, metre, 3 ft, 800 mm, 2 ft 6 in, 2 ft 3 in, 2 ft and 600 mm gauge. With the Narrow Gauge mod (0.10 or later) they couple with link and pin. Customize offers the catalogue's options (five stacks, wood or steel cab, step boards, footboard, wooden or iron pilot) and paint, with three Porter schemes.",
   "license": "Models, textures, configuration and scripts CC0",
   "dependencies": {
     "required": [
