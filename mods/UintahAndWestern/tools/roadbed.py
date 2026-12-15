@@ -63,6 +63,7 @@ ap.add_argument('--wall-min', type=int, default=3, help='walled runs shorter tha
 ap.add_argument('--wall-gap', type=int, default=4, help='stations (25 m) of fill between two walls on one side that are walled too')
 ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
+ap.add_argument('--tiles', default='', help='carve only these tiles, "tx,ty;tx,ty", and restore nothing (tests: set UW_TERRAIN to a scratch folder holding Terrain.json and those tiles)')
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()
 
@@ -153,6 +154,7 @@ if a.only:
     _Ro = np.vstack([_Rs[i] for i in _sel])
     tiles &= {(int(x // 500), int(z // 500)) for x, z in _Ro[::5, :2] for x, z in [(x + dx, z + dz) for dx in (-reach, 0, reach) for dz in (-reach, 0, reach)]}
     print(f'--only {a.only}: {len(_sel)} rail files, {len(tiles)} tiles')
+if a.tiles: tiles &= {tuple(int(v) for v in t_.split(',')) for t_ in a.tiles.split(';')}
 cut_v = fill_v = 0.0; n_tiles = 0; carved = set()
 for (tx, ty) in sorted(tiles):
     name = f'tile_{fmt(tx)}_{fmt(ty)}.riff'
@@ -276,7 +278,7 @@ for (tx, ty) in sorted(tiles):
 # at km 62, where the old horseshoe ran).
 pre_man = {(t['x'], t['y']): t for t in json.load(open(os.path.join(a.precarve, 'Terrain.json')))['tiles']}
 restored = 0
-for pth in ([] if a.only else glob.glob(os.path.join(a.precarve, 'tile_*.riff'))):
+for pth in ([] if a.only or a.tiles else glob.glob(os.path.join(a.precarve, 'tile_*.riff'))):
     name = os.path.basename(pth); tx, ty = (int(v) for v in name[5:-5].split('_'))
     if (tx, ty) in carved: continue
     dst = os.path.join(terrain, name)
