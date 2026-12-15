@@ -20,7 +20,7 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 - [x] `/weather forecast` (clear).
 
 ## 3. Wellington: Home Fleet's first run
-- [x] Yard 1: ten boxcars, two flats. Yard 2: two covered hoppers, three hoppers. Worn, braked.
+- [x] Yard 1: ten boxcars, two flats. Yard 2: two covered hoppers, three hoppers (first run; a new game now has two boxcars there instead, and the Myton elevator loads boxcars). Worn, braked.
 - [x] Enginehouse track 2: the Gn-16.
 - [ ] Rio Grande cars on the docks' standard-gauge stubs (3 boxcars general, 2 tanks liquid, 4 hoppers coal) and on the smelter siding (4 hoppers, 2 boxcars, not overlapping). On the rails, braked.
 - [ ] The General Transfer Dock, Coal Transload and Livestock Transfer show as industries. Nothing spawns at the interchange.

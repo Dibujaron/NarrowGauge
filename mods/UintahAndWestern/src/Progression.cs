@@ -491,10 +491,10 @@ namespace UintahAndWestern
 
         // Freight cars (author, 2026-12-14: the line runs a home fleet, Narrow Gauge "Home fleet"; nothing spawns at the
         // Wellington interchange, so the company starts with cars of its own): Kitbash 3 ft cars, in Wellington yard
-        // beside the transfer docks. Boxcars for most of the line's freight, flats for parts and lumber, covered hoppers
-        // for Myton's grain, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
+        // beside the transfer docks. Boxcars for most of the line's freight and Myton's grain (no covered hoppers: they
+        // are a 1930s car; author, 2026-12-14), flats for parts and lumber, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
         private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
-        private const string Flatcar = "dibujaron/fm-flatcar03-n3", CoveredHopper = "dibujaron/hmr-hopper03-n3", Hopper = "dibujaron/hm-hopper02-n3";
+        private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
 
         /// <summary>
         /// Wear per car, in placement order for each identifier (an engine and its tender share a row):
@@ -518,7 +518,7 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
-            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [CoveredHopper] = "Freight", [Hopper] = "Freight",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight",
         };
 
         internal static void EnsureSetup()
@@ -572,9 +572,9 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-we-d97a-0291|b|2.0",
                         new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Flatcar, Flatcar },
                         WellingtonYard1, 12 * 13f),
-                    // Wellington Yard 2 (287 m): two covered hoppers and three hoppers.
-                    Placement(go.transform, "S-yd-we-e443-0298|b|2.0", new[] { CoveredHopper, CoveredHopper, Hopper, Hopper, Hopper },
-                        WellingtonYard2, 5 * 12f),
+                    // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
+                    Placement(go.transform, "S-yd-we-e443-0298|b|2.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
+                        WellingtonYard2, 2 * 13f + 3 * 12f),
                 }.Where(p => p != null).ToArray();
                 if (missing.Count > 0)
                 {
@@ -601,7 +601,7 @@ namespace UintahAndWestern
             [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" },
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
-            [CoveredHopper] = new[] { "rr/hmr-hopper03" }, [Hopper] = new[] { "rr/hm-hopper02" },
+            [Hopper] = new[] { "rr/hm-hopper02" },
         };
         private const int UnknownCarCredit = 5000; // a car with no stock source on record
 

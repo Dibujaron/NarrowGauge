@@ -13,7 +13,7 @@
       },
       "components": {
         "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill (farm supplies)", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},
-        "grain": {"kind": "IndustryLoader", "name": "Myton Elevator", "carLoadRate": 500000.0, "orderAwayLoaded": true, "loadId": "rr/grain", "productionRate": 200000.0, "maxStorage": 400000.0, "orderEmpties": true, "trackSpans": ["grain"], "carTypeFilter": "HMR"}
+        "grain": {"kind": "IndustryLoader", "name": "Myton Elevator", "carLoadRate": 500000.0, "orderAwayLoaded": true, "loadId": "rr/grain", "productionRate": 200000.0, "maxStorage": 400000.0, "orderEmpties": true, "trackSpans": ["grain"], "carTypeFilter": "XM*,HMR*"}
       }
     },
     "uw-myton-fuel": {

@@ -914684,7 +914684,7 @@
                 "trackSpans": [
                   "grain"
                 ],
-                "carTypeFilter": "HMR"
+                "carTypeFilter": "XM*,HMR*"
               }
             }
           },
