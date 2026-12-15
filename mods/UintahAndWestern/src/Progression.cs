@@ -136,18 +136,18 @@ namespace UintahAndWestern
             if (manager == null || _featureRoot == null) { Loader.LogError("Branch towns: map features not ready"); return; }
             var byObject = (Dictionary<string, List<MapFeature>>)AccessTools.Field(typeof(MapFeatureManager), "_featuresByMapObject").GetValue(manager);
             var all = keys.ToList();
-            foreach (var t in BranchTowns)
+            foreach (var (stage, prefixes) in BranchTowns.Select(t => (t.stage, t.prefixes)).Concat(LoggingSpurs.Select(l => (l.id, l.objectPrefixes))))
             {
-                var works = FindFeature(t.stage + "-works");
-                if (works == null) { Loader.LogError($"Branch towns: no feature {t.stage}-works"); continue; }
-                var mine = all.Where(k => t.prefixes.Any(k.StartsWith)).ToList();
+                var works = FindFeature(stage + "-works");
+                if (works == null) { Loader.LogError($"Branch towns: no feature {stage}-works"); continue; }
+                var mine = all.Where(k => prefixes.Any(k.StartsWith)).ToList();
                 works.mapObjectsEnableOnUnlock = (works.mapObjectsEnableOnUnlock ?? Array.Empty<string>()).Union(mine).ToArray();
                 foreach (string key in mine)
                 {
                     if (!byObject.TryGetValue(key, out var list)) byObject[key] = list = new List<MapFeature>();
                     if (!list.Contains(works)) list.Add(works);
                 }
-                Loader.Log($"Branch towns: {mine.Count} objects ({string.Join(", ", t.prefixes)}) shown when {t.stage} is complete");
+                Loader.Log($"Branch towns: {mine.Count} objects ({string.Join(", ", prefixes)}) shown when {stage} is complete");
             }
         }
 
@@ -178,6 +178,23 @@ namespace UintahAndWestern
                 750),
         };
 
+        // Logging lines as milestones (the logging session's spec, 2026-12-14; lore/logging): like IndustrySpurs, but the track
+        // group is every segment under any of several prefixes (the line's tags and its landing's siding), a prerequisite
+        // milestone, and on completion the landing's industry, its camp (map objects by key prefix, as BranchTowns) and the
+        // woods' ops area. Priced as the base game's Walker extension.
+        private static readonly (string id, string title, string description, int cost, string prerequisite, string[] prefixes,
+            string[] industries, string[] objectPrefixes, string[] areas)[] LoggingSpurs =
+        {
+            ("uw-log-moraine", "Moraine Spur",
+                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp.",
+                500, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-" },
+                new[] { "uw-lgm-lower" }, new[] { "lt-lgml-" }, new[] { "uw-lake-fork-woods" }),
+            ("uw-log-ridge", "Ridge Switchback",
+                "Mountain Home Branch: from the Moraine Spur's switchback, 1 km on up the ridge to the Ridge Landing.",
+                500, "uw-log-moraine", new[] { "S-lgm2-", "S-sd-lgm-upper-" },
+                new[] { "uw-lgm-upper" }, new[] { "lt-lgmu-" }, Array.Empty<string>()),
+        };
+
         // Diesel stands as milestones (author, 2026-12-13), for the White Pass diesels or any 3 ft diesel. A
         // DeliveryMilestone, as the base game's engine service sites: the player delivers building supplies to the
         // stand's site (lore/engine-service.json: <stand>-site, an always-on ProgressionIndustryComponent on the service
@@ -202,7 +219,7 @@ namespace UintahAndWestern
         internal static void AddTrackGroups(GraphDTO graph)
         {
             var counts = LineGroups.Select(g => g.group).Concat(Sidings.Select(sd => "uw-sd-" + sd.name))
-                .Concat(IndustrySpurs.Select(sp => sp.id)).ToDictionary(g => g, g => 0);
+                .Concat(IndustrySpurs.Select(sp => sp.id)).Concat(LoggingSpurs.Select(l => l.id)).ToDictionary(g => g, g => 0);
             var sidingNames = new HashSet<string>(Sidings.Select(sd => sd.name));
             foreach (string g in counts.Keys.ToList())
                 if (!graph.groups.ContainsKey(g))
@@ -211,6 +228,13 @@ namespace UintahAndWestern
             {
                 string id = pair.Key;
                 if (!id.StartsWith("S-")) continue;
+                var log = LoggingSpurs.FirstOrDefault(l => l.prefixes.Any(id.StartsWith));
+                if (log.id != null)
+                {
+                    pair.Value.groupId = log.id;
+                    counts[log.id]++;
+                    continue;
+                }
                 var spur = IndustrySpurs.FirstOrDefault(sp => id.StartsWith(sp.prefix));
                 if (spur.id != null)
                 {
@@ -309,6 +333,13 @@ namespace UintahAndWestern
                     var works = Feature(sp.id + "-works", sp.title + " (works)", Array.Empty<string>());
                     works.includeIndustryIds = sp.industries;
                     works.mapObjectsEnableOnUnlock = sp.mapObjects;
+                }
+                foreach (var l in LoggingSpurs)
+                {
+                    Feature(l.id, l.title, new[] { l.id });
+                    var works = Feature(l.id + "-works", l.title + " (landing and camp)", Array.Empty<string>());
+                    works.includeIndustryIds = l.industries;
+                    works.areaIdsEnableOnUnlock = l.areas;   // its camp's objects: AddBranchTownObjects, by prefix
                 }
                 foreach (var stage in WorksStages)
                 {
@@ -416,6 +447,17 @@ namespace UintahAndWestern
                     var works = FindFeature(sp.id + "-works");
                     if (works != null) m.enableFeaturesOnComplete.Add(works);
                     else Loader.LogError($"Milestone {sp.id}: feature {sp.id}-works not found");
+                }
+
+                // Logging lines: each after its prerequisite (a branch stage or the line below it); landing and camp on completion.
+                foreach (var l in LoggingSpurs)
+                {
+                    var pre = go.GetComponentsInChildren<Milestone>(true).FirstOrDefault(x => x.Identifier == l.prerequisite);
+                    if (pre == null) Loader.LogError($"Milestone {l.id}: prerequisite {l.prerequisite} not found");
+                    var m = TrackMilestone(go.transform, l.id, l.title, l.description, l.cost, l.id, pre);
+                    var works = FindFeature(l.id + "-works");
+                    if (works != null) m.enableFeaturesOnComplete.Add(works);
+                    else Loader.LogError($"Milestone {l.id}: feature {l.id}-works not found");
                 }
 
                 // Diesel stands: deliveries to the site, then the stand and its fuel industry come on.
