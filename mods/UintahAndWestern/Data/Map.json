@@ -908599,9 +908599,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/stockyard-pens",
       "position": [
-        -7705.603,
+        -7696.116,
         1997.908,
-        -25504.735
+        -25504.241
       ],
       "rotation": [
         0.0,
@@ -918507,17 +918507,6 @@
       "name": "Meadows",
       "parent": "Flt-mm"
     },
-    "Flt-wd": {
-      "name": "Wells Draw"
-    },
-    "Flt-wd-streets": {
-      "name": "Streets",
-      "parent": "Flt-wd"
-    },
-    "Flt-wd-shearing pens": {
-      "name": "Shearing pens",
-      "parent": "Flt-wd"
-    },
     "Flt-ml": {
       "name": "Moon Lake dam camp"
     },
@@ -918566,6 +918555,17 @@
     "Fwe-town-trees": {
       "name": "Trees",
       "parent": "Fwe-town"
+    },
+    "Flt-wd": {
+      "name": "Wells Draw"
+    },
+    "Flt-wd-streets": {
+      "name": "Streets",
+      "parent": "Flt-wd"
+    },
+    "Flt-wd-shearing pens": {
+      "name": "Shearing pens",
+      "parent": "Flt-wd"
     }
   }
 }

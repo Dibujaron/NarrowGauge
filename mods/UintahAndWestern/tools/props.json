@@ -1149,16 +1149,16 @@
   "rtm.mow.nick-building-pack/stockyard-pens": {
    "front": "+x",
    "min": [
-    -32.44,
+    -22.94,
     -24.77
    ],
    "max": [
-    13.44,
+    22.94,
     24.77
    ],
    "height": 3.76,
    "foundation": false,
-   "note": "a grid of plank pens, 46 x 50 m, no chute. The bundle AABB put the pens 22-71 m off the origin in z, but in game they sit on it (Wells Draw, author screenshot 2026-12-13 221530): z re-centred on the origin; x as read (2026-12-13)"
+   "note": "a grid of plank pens, 46 x 50 m, no chute. The bundle AABB put the pens 22-71 m off the origin in z, but in game they sit on it (Wells Draw, author screenshot 2026-12-13 221530): z re-centred on the origin; x as read (2026-12-13). x re-centred too (2026-12-14, author screenshot 214201: the pad sat 9.5 m off the pens)"
   },
   "dibujaron/ws-depot-hq": {
    "front": "+x",
