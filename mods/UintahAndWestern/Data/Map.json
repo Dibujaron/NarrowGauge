@@ -914132,7 +914132,7 @@
             "components": {
               "interchange": {
                 "kind": "Interchange",
-                "name": "General Transfer Dock",
+                "name": "Wellington Interchange",
                 "trackSpans": [
                   "dock-general"
                 ]

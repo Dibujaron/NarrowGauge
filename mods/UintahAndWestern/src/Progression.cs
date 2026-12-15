@@ -598,7 +598,7 @@ namespace UintahAndWestern
                     setup.initialMoney += credit;
                     _fallback = $"U&W: {missing.Count} car(s) of the starting fleet aren't installed (Narrow Gauge Kitbash is recommended), " +
                         $"so their price, ${credit:N0}, is added to the opening balance. Buy 3 ft equipment in the Company window; " +
-                        "it is delivered to the Wellington General Transfer Dock.";
+                        "it is delivered to the Wellington Interchange.";
                     Loader.Log($"Setup: not installed, paid out ${credit}: {string.Join(", ", missing)}");
                 }
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
