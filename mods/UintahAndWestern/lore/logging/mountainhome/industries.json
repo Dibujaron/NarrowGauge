@@ -1,0 +1,27 @@
+{
+  "site": "lgm",
+  "area": "uw-lake-fork-woods",
+  "prefix": "S-sd-lgm-",
+  "areaDef": {"name": "Lake Fork Woods", "at": [-32700.0, 35200.0], "radius": 900.0, "tagColor": "3f6b3aff", "order": 175},
+  "_doc": "Mountain Home Lumber Co.'s woods on the moraines west of the Moon Lake line (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower landing off the Moraine Spur (lgm1 km 1.40), the upper off the Ridge Switchback (lgm2 km 0.75). Logs are captive, as the base game's Walker and Connelly Creek: loaders that order no empties and leave loads unwaybilled; the player's own log cars take them by auto destination to the Mountain Home mill's log unloader. Rates: each landing 232,000 lb/day at T5 (about five 49,500 lb log cars), together what the mill saws (lore/sawmills/mountainhome).",
+  "industries": {
+    "uw-lgm-lower": {
+      "name": "Moraine Spur Landing",
+      "at": [-32450.0, 34800.0],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-lower-00", 25, 110]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Moraine Spur Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgm-upper": {
+      "name": "Ridge Landing",
+      "at": [-33150.0, 35150.0],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-upper-00", 25, 108]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Ridge Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    }
+  }
+}

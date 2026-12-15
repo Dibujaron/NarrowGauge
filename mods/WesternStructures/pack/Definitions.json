@@ -738,6 +738,86 @@
     "modelIdentifier": "./dyer-portal",
     "cullingRadius": 35
    }
+  },
+  {
+   "identifier": "dibujaron/ws-logging-deck",
+   "metadata": {
+    "name": "Log Deck",
+    "description": "A cold deck of ~40 pine logs, 10 m long, piled 2.6 m high beside a landing track. Origin on the ground at the middle of the pile's track-side foot; logs along X, the pile runs back along -Z (6.8 m).",
+    "tags": [
+     "western",
+     "logging",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./logging-deck",
+    "cullingRadius": 40,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       12.0,
+       7.5
+      ],
+      "order": 1,
+      "falloff": 3.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -3.4
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-logging-jammer",
+   "metadata": {
+    "name": "Gin-Pole Log Loader",
+    "description": "A guyed 13 m gin pole with a boom swinging out over the track (along +Z, 7.5 m), and its steam donkey on a log sled under a plank roof behind the mast. Origin on the ground at the mast foot; set it about 4 m from the track centre.",
+    "tags": [
+     "western",
+     "logging",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./logging-jammer",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       6.0,
+       10.0
+      ],
+      "order": 1,
+      "falloff": 3.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -3.5
+       ]
+      }
+     }
+    }
+   }
   }
  ]
 }

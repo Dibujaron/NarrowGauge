@@ -50,6 +50,9 @@ MATERIALS = {
     "cinders": dict(colour=(0.06, 0.055, 0.05), rough=0.95, metal=0.0, wear=0.0),
     "pot_iron": dict(colour=(0.07, 0.045, 0.035), rough=0.7, metal=0.5, wear=0.2),
     "copper": dict(colour=(0.45, 0.17, 0.08), rough=0.45, metal=0.85, wear=0.1),
+    # logging camps: pine logs with the bark on, and sawn end grain
+    "bark": dict(src="pine_bark", tint=None, tile=1.6, metal=0.0, wear=0.2, size=1024),
+    "endgrain": dict(colour=(0.50, 0.36, 0.20), rough=0.85, metal=0.0, wear=0.2),
     "rust_iron": dict(src="worn_corrugated_iron", tint=(0.42, 0.30, 0.24), chroma=0.4, tile=1.8, metal=0.4, wear=0.3),
 }
 

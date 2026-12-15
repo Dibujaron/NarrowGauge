@@ -2,7 +2,7 @@
   "site": "ha",
   "area": "uw-tp-hanna",
   "prefix": "S-sd-hanna-mill-",
-  "_doc": "The Hanna Lumber Co. sawmill (punchlist item 3, the mill end; the logging branches into the timber aren't laid yet, so it saws its own logs for now: lumber out, supplies in, no rr/logs unloader until there are log spurs), on its house track (tools/siding_to_map.py, see 'prefix'), written by tools/industry_to_map.py. Track and industry come with the branch stage (BranchHouseTracks in src/Progression.cs). Rate: two boxcars a day at T5 (about half a base-game mill), lore/progression.md.",
+  "_doc": "The Hanna Lumber Co. sawmill (punchlist item 3, the mill end; the logging branches into the timber aren't laid yet, it saws its own logs (lumber out, supplies in, at the rate below) and, once the logging lines are built (lore/logging/), the logs they bring in as well: a log unloader on the mill track (captive logs, as the base game's Whittier mill) and a formula, logs to lumber at Whittier's ratio), on its house track (tools/siding_to_map.py, see 'prefix'), written by tools/industry_to_map.py. Track and industry come with the branch stage (BranchHouseTracks in src/Progression.cs). Rate: two boxcars a day at T5 (about half a base-game mill), lore/progression.md. Logs (2026-12-14): 232,000 lb/day in (about 5 log cars) -> 182,000 lb of lumber more.",
   "industries": {
     "uw-hanna-mill": {
       "name": "Hanna Lumber Co.",
@@ -26,7 +26,7 @@
           "orderAwayLoaded": true,
           "loadId": "rr/lumber-dimensional",
           "productionRate": 182000.0,
-          "maxStorage": 546000.0,
+          "maxStorage": 910000.0,
           "orderEmpties": true,
           "trackSpans": [
             "mill"
@@ -46,6 +46,36 @@
             "mill"
           ],
           "carTypeFilter": "XM*"
+        },
+        "logs": {
+          "kind": "IndustryUnloader",
+          "name": "Hanna Lumber Co. Log Track",
+          "loadId": "rr/logs",
+          "carUnloadRate": 72000000.0,
+          "storageConsumptionRate": 0.0,
+          "maxStorage": 464000.0,
+          "orderAwayEmpties": false,
+          "orderLoads": false,
+          "trackSpans": [
+            "mill"
+          ]
+        },
+        "formula": {
+          "kind": "FormulaicIndustryComponent",
+          "name": "Hanna Lumber Co.",
+          "inputTerms": [
+            {
+              "loadId": "rr/logs",
+              "unitsPerDay": 232000.0
+            }
+          ],
+          "outputTerms": [
+            {
+              "loadId": "rr/lumber-dimensional",
+              "unitsPerDay": 182000.0
+            }
+          ],
+          "trackSpans": []
         }
       }
     }

@@ -395,6 +395,22 @@ if want('gfi'):                                            # Grasshopper Flat ti
         (130, 58, 'rr/utility-shed', 'Camp office'),
         (150, 40, 'rr/utility-shed', 'Saw filer\'s shed')], 1908)
 
+# Logging landings (lore/logging/, punchlist 3 and 41; 2026-12-14): log decks along each landing stub, a gin-pole
+# loader over it (Western Structures), and at the lower landing the camp: bunkhouses, cook house, filer's shed, office,
+# horse barn, powder house. Hidden with their logging stage (src/Progression.cs, lt-<code>-*).
+DECK, JAM = 'dibujaron/ws-logging-deck', 'dibujaron/ws-logging-jammer'
+if want('lgml'):                                           # Moraine Spur Landing, the woods camp (stub lgm-lower off lgm1)
+    beside_house('lgml', 'Moraine Spur Landing', 'lgm-lower', 'lgm1', [
+        (30, 7, DECK, 'Log deck'), (50, 4.2, JAM, 'Gin-pole loader'), (72, 7, DECK, 'Log deck'), (88, 7, DECK, 'Log deck'),
+        (25, 36, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (55, 40, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
+        (85, 38, N_ + 'wp-y-section-house', 'Cook house'), (110, 30, N_ + 'wp-y-carcross-shed', 'Camp office'),
+        (5, 30, 'rr/utility-shed', "Saw filer's shed"), (120, 55, 'rtm.mow.rex-house-pack4/rex-am-barn', 'Horse barn'),
+        (140, 75, 'rr/utility-shed', 'Powder house')], 1910)
+if want('lgmu'):                                           # Ridge Landing (stub lgm-upper off lgm2)
+    beside_house('lgmu', 'Ridge Landing', 'lgm-upper', 'lgm2', [
+        (30, 7, DECK, 'Log deck'), (48, 4.2, JAM, 'Gin-pole loader'), (68, 7, DECK, 'Log deck'), (86, 7, DECK, 'Log deck'),
+        (60, 30, 'rr/utility-shed', 'Landing shanty')], 1912)
+
 
 # ===================================================================================================================
 # Roosevelt: the farm town of the 1905 opening, on a cardinal grid (Mormon-size blocks, Main Street east-west). The
