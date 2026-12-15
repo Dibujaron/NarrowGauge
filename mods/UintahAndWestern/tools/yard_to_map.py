@@ -54,7 +54,7 @@ SITES = {
     # rail_trim: the rail file stops this many metres short of the track's free end, so roadbed.py's flat bench (which
     # runs --cut-half past a track's end) stops at the adit and the cut's back slope stands over the portal's collar.
     'dm': dict(plan='lore/dyer/mineline.json', main='Dyer mine line, 2 ft', anchors={}, bridges=[],
-               rail_trim={'Dyer mine line, 2 ft': 1.0}),
+               rail_trim={'Dyer mine line, 2 ft': 0.5}),   # the bench reaches the track's end 2.5 m inside the adit (mineline.py ADIT; ws-dyer-portal's recess is 2.7 m deep)
     # The Mount Royal smelter (lore/wellington/smelter/plan.py): its own site, so a re-run of 'we' (which renumbers
     # every Wellington id) and of this one stay apart. The spur leaves the main line's node at km 1.976 (a switch there).
     # Heights from the plan's own profile (level spur and trestle), not the smoothed ground.

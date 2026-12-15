@@ -32,11 +32,15 @@ HEAD_FLOOR = 18.6                                              # head house floo
 HEAD_LX, HEAD_GABLE = -54.0, 10.5                              # its centreline up the hill; its NW gable (hy * 0.7)
 START = W(HEAD_LX, HEAD_GABLE + 0.3)                           # the bumper just outside the gable's door
 R1, R2 = 60.0, 25.0
+INSIDE = 5.0                                                   # metres of track inside the head house (punchlist 44, 2026-12-14: into the building through its open door; ws-dyer-mill's vestibule is 6 m deep)
+ADIT = 2.5                                                     # and on into the adit past the collar's face (the portal's recess is 2.7 m deep;
+                                                               # yard_to_map's rail_trim for dm keeps the carve where it was)
 HILL = 5.0                                                     # the hill 3 m behind the collar, over the rail (the collar is 5.6 m tall)
 
-def build(a1, t1, a2, t2, inh):
-    p = Path(*START, YAW % 360, 'Dyer mine line, 2 ft', '2ft')
-    p.straight(a1)
+def build(a1, t1, a2, t2, inh, inside=0.0):
+    start = W(HEAD_LX, HEAD_GABLE + 0.3 - inside) if inside else START
+    p = Path(*start, YAW % 360, 'Dyer mine line, 2 ft', '2ft')
+    p.straight(a1 + inside)
     if t1: p.curve(R1, -t1)
     p.straight(a2).curve(R2, -t2).straight(inh)
     return p
@@ -62,12 +66,17 @@ if __name__ == '__main__':
     print(f'straight {a1}, left {t1} (R {R1:.0f}), straight {a2}, left {t2} into the hill (R {R2:.0f}), {inh} m into the portal cut; grade {gd * 100:.1f}% up to the adit; {d[-1]:.0f} m; cost {c:.2f}')
     print('ground - rail every ~10 m: ' + ' '.join(f'{v:+.1f}' for v in (gr - rail)[::2]))
     print(f'hill 3 m behind the collar: {ahead:+.1f} m over the rail')
-    ex, ez = p.end
-    prof = [[0.0, round(Y0 + HEAD_FLOOR, 3)], [round(float(d[-1]), 2), round(Y0 + HEAD_FLOOR + gd * float(d[-1]), 3)]]
+    ex, ez = p.end                                             # the collar's face: the portal stands here
+    y_portal = Y0 + HEAD_FLOOR + gd * float(d[-1])
+    # the track as laid: INSIDE m more at the head house end, ADIT m more into the adit (level there)
+    p = build(a1, t1, a2, t2, inh + ADIT, inside=INSIDE)
+    L = p.length()
+    prof = [[0.0, round(Y0 + HEAD_FLOOR, 3)], [round(INSIDE + float(d[-1]), 2), round(y_portal, 3)], [round(L, 2), round(y_portal, 3)]]
+    if gd == 0: prof = [prof[0], prof[-1]]
     json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'ballast': 'none', 'profile': prof,
                            'points': [[round(a, 2), round(c_, 2)] for a, c_ in p.pts],
                            'verts': [[round(a, 3), round(c_, 3), round(b % 360, 4)] for a, c_, b in p.verts]}],
                'turntables': [], 'features': [],
-               'portal': {'x': round(ex, 2), 'z': round(ez, 2), 'y': prof[-1][1], 'bearing': round(p.b % 360, 2)}},
+               'portal': {'x': round(ex, 2), 'z': round(ez, 2), 'y': round(y_portal, 3), 'bearing': round(p.b % 360, 2)}},
               open(os.path.join(HERE, 'mineline.json'), 'w'), indent=1)
     print(f'wrote mineline.json: portal at ({ex:.1f}, {ez:.1f}), rail {prof[-1][1]:.2f}, facing {(p.b + 180) % 360:.0f}')

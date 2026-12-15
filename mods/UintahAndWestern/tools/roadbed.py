@@ -79,6 +79,15 @@ if not os.path.isdir(a.precarve):
 # mainline_to_map.py, carved together (each run restores the rest from the pre-carve copy)
 _rails = [os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy')] + sorted(glob.glob(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-*.npy')))
 _Rs = [np.load(f).astype(np.float64) for f in _rails]
+# Per-file roadbed depth (m under the rail), where the game draws no roadbed of its own (noroadbed.json, src/NoRoadbed.cs):
+# the ground is then what the map's tiles say, so carve it just under the ties. The Dyer mine line (2 ft, no ballast;
+# punchlist 43, 2026-12-14): under the game's roadbed (0.217 m under the rail head, ties ~3 cm proud of it, a few cm of
+# ground noise) its ties were buried. Done by raising the file's rail by the difference from --below.
+BELOW = {'rail-yd-dm-*': 0.30}
+import fnmatch as _fn
+for _i, _f in enumerate(_rails):
+    for _g, _b in BELOW.items():
+        if _fn.fnmatch(os.path.basename(_f), _g): _Rs[_i][:, 2] += a.below - _b
 R = np.vstack(_Rs); LID = np.concatenate([np.full(len(r_), i) for i, r_ in enumerate(_Rs)])
 print(f'rail curves: {", ".join(os.path.basename(f) for f in _rails)}')
 tree = cKDTree(R[:, :2])

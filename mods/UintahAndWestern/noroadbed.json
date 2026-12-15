@@ -1,6 +1,14 @@
 {
- "note": "written by tools/bank_heights.py: 2 ft track on the slag bank, no game roadbed (src/NoRoadbed.cs)",
+ "note": "no game roadbed (src/NoRoadbed.cs). The slag bank by tools/bank_heights.py; other 2 ft track (the Dyer mine line) by hand, kept on a rerun",
  "segments": [
+  "S-yd-dm-0be8-0004",
+  "S-yd-dm-0ec9-0008",
+  "S-yd-dm-1d57-0001",
+  "S-yd-dm-4ab7-0002",
+  "S-yd-dm-4c57-0006",
+  "S-yd-dm-7f5c-0003",
+  "S-yd-dm-a5d5-0005",
+  "S-yd-dm-e300-0009",
   "S-yd-sm-09a9-0083",
   "S-yd-sm-1dce-0094",
   "S-yd-sm-377b-0085",
