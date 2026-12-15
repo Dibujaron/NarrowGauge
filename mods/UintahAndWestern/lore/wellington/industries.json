@@ -121,7 +121,7 @@
           "loadId": "rr/boxcar-generic",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
-          "maxStorage": 600000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -135,7 +135,7 @@
           "loadId": "rr/boxcar-parts",
           "carLoadRate": 400000.0,
           "productionRate": 150000.0,
-          "maxStorage": 300000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -149,7 +149,7 @@
           "loadId": "rr/building-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 200000.0,
-          "maxStorage": 400000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -163,7 +163,7 @@
           "loadId": "rr/farming-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
-          "maxStorage": 600000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -177,7 +177,7 @@
           "loadId": "rr/farming-machinery",
           "carLoadRate": 400000.0,
           "productionRate": 150000.0,
-          "maxStorage": 300000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -191,7 +191,7 @@
           "loadId": "rr/mining-supplies",
           "carLoadRate": 400000.0,
           "productionRate": 200000.0,
-          "maxStorage": 400000.0,
+          "maxStorage": 80000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -319,7 +319,7 @@
           "loadId": "rr/coal",
           "carLoadRate": 400000.0,
           "productionRate": 300000.0,
-          "maxStorage": 600000.0,
+          "maxStorage": 120000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
