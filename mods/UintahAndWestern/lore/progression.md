@@ -187,14 +187,14 @@ The author chose the **home fleet** (Narrow Gauge README, "Home fleet"; decision
 |---|---|---|
 | General transfer dock | merchandise, building supplies, farm supplies and machinery, mining supplies, parts | merchandise, grain, gilsonite, wool, hides, lumber, ties |
 | Liquid transfer | diesel fuel (company purchase only; no line industry takes tank-car loads yet) | |
-| Coal transload | Carbon County coal for the dealers (Myton, Fort Duchesne), and company coal for the towers | the line's own coal (Tavaputs No. 2), ballast and concrete (Nine Mile) |
+| Bulk transload (coal, ballast) | Carbon County coal for the dealers (Myton, Fort Duchesne), and company coal for the towers | the line's own coal (Tavaputs No. 2), ballast and concrete (Nine Mile) |
 | Livestock transfer | | livestock and sheep |
 
 **Rates, first cut:** the dock gang is fast (cars filled or emptied at 400,000 lb/day) and the docks never run dry or full: loaders make 300,000 lb/day (150,000-200,000 for parts, machinery, building and mining supplies) and store two days of it; unloaders take 1,000,000 lb/day. So the line's own industries and the fleet set the pace, not the docks. **No lumber comes in:** the line makes its own (Grasshopper Flat from the start, the sawmills later), so the dealers and team tracks are served from there.
 
 **Pay:** a load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service payment): inbound loads by the line's consignees, outbound by the dock. Empties pay like the game's own.
 
-**Two rules in Narrow Gauge 0.9.3** (`HomeFleet.ShipsOn`): a load the company bought for itself (an interchange purchase or an industry seller: coal for the towers, ballast and ties) is never handed to an order; and no load goes back into the industry that loaded it (the coal dock both brings coal in and ships the line's coal out).
+**Two rules in Narrow Gauge 0.9.3** (`HomeFleet.ShipsOn`): a load the company bought for itself (an interchange purchase or an industry seller: coal for the towers, ballast and ties) is never handed to an order; and no load goes back into the industry that loaded it (the bulk dock both brings coal in and ships the line's coal out).
 
 ## Repairs (2026-12-14)
 

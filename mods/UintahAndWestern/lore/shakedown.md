@@ -22,14 +22,14 @@ A walk through a new U&W Company game, in the order you'd come to things. Result
 ## 3. Wellington: Home Fleet's first run
 - [x] Yard 1: ten boxcars, two flats. Yard 2: two covered hoppers, three hoppers (first run; a new game now has two boxcars there instead, and the Myton elevator loads boxcars). Worn, braked.
 - [x] Enginehouse track 2: the Gn-16.
-- [ ] Rio Grande cars on the docks' standard-gauge stubs (3 boxcars general, 2 tanks liquid, 4 hoppers coal) and on the smelter siding (4 hoppers, 2 boxcars, not overlapping). On the rails, braked.
-- [ ] The General Transfer Dock, Coal Transload and Livestock Transfer show as industries. Nothing spawns at the interchange.
-- [ ] Purchases: MoW ballast, rails, ties at the general dock; coal at the coal dock; diesel at the liquid dock.
+- [X] Rio Grande cars on the docks' standard-gauge stubs (3 boxcars general, 2 tanks liquid, 4 hoppers coal) and on the smelter siding (4 hoppers, 2 boxcars, not overlapping). On the rails, braked.
+- [X] The General Transfer Dock, Bulk Transload and Livestock Transfer show as industries. Nothing spawns at the interchange.
+- [ ] Purchases (a waybill reads "General Transfer Dock to <seller>"): rails, ties, cement at the general dock; ballast and coal at the bulk dock; diesel at the liquid dock.
 - [ ] First interchange service: the console says how many cars were assigned and how many orders wait.
 - [ ] **Inbound:** a free boxcar waybilled to the general dock, filled there, then waybilled on full to a consignee (Myton mill, a freight house).
-- [ ] **Outbound:** gilsonite or wool from up the line waybilled to the general dock and paid on unloading; Tavaputs coal to the coal dock.
-- [ ] **Purchases stay put:** tower coal bought at the coal dock gets no home-fleet waybill and waits for you.
-- [ ] A load filled at the coal dock never goes to the coal dock's own unloader.
+- [ ] **Outbound:** gilsonite or wool from up the line waybilled to the general dock and paid on unloading; Tavaputs coal to the bulk dock.
+- [ ] **Purchases stay put:** tower coal bought at the bulk dock gets no home-fleet waybill and waits for you.
+- [ ] A load filled at the bulk dock never goes to the bulk dock's own unloader.
 - [ ] If cars ignore orders: check General Waybilling's auto-waybills on them (a car with one isn't free).
 - [ ] Town: Front Street (street nearer the tracks, row fronts on it); 300 North where the creek bends, no barn, nothing in the water.
 - [ ] **Slag bank (2 ft):** no tan dirt by the track, ties just proud of the slag, cinder shoulder, smooth toe; log says NoRoadbed 14 segments, 2 switches.

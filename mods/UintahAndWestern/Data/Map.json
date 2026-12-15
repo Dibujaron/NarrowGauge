@@ -914533,7 +914533,7 @@
             }
           },
           "uw-wellington-coal-dock": {
-            "name": "Wellington Coal Transload",
+            "name": "Wellington Bulk Transload",
             "position": [
               -56832.22,
               1646.9,
@@ -914549,7 +914549,7 @@
             "components": {
               "in-coal": {
                 "kind": "IndustryLoader",
-                "name": "Wellington Coal Dock",
+                "name": "Wellington Bulk Dock",
                 "loadId": "rr/coal",
                 "carLoadRate": 400000.0,
                 "productionRate": 300000.0,
@@ -914563,7 +914563,7 @@
               },
               "out-coal": {
                 "kind": "IndustryUnloader",
-                "name": "Wellington Coal Dock",
+                "name": "Wellington Bulk Dock",
                 "loadId": "rr/coal",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914577,7 +914577,7 @@
               },
               "out-ballast": {
                 "kind": "IndustryUnloader",
-                "name": "Wellington Coal Dock",
+                "name": "Wellington Bulk Dock",
                 "loadId": "rr/ballast",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
@@ -914591,7 +914591,7 @@
               },
               "out-concrete": {
                 "kind": "IndustryUnloader",
-                "name": "Wellington Coal Dock",
+                "name": "Wellington Bulk Dock",
                 "loadId": "rr/concrete",
                 "carUnloadRate": 400000.0,
                 "storageConsumptionRate": 1000000.0,
