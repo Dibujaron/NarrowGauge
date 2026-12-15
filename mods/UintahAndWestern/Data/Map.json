@@ -120590,102 +120590,6 @@
           0.0
         ]
       },
-      "N-sd-gilsonite-house-8705-000": {
-        "position": [
-          -7576.165,
-          1854.743,
-          -18926.485
-        ],
-        "rotation": [
-          1.371,
-          0.871,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-b0ca-001": {
-        "position": [
-          -7578.063,
-          1854.327,
-          -18903.324
-        ],
-        "rotation": [
-          0.511,
-          349.758,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-1721-002": {
-        "position": [
-          -7581.886,
-          1854.325,
-          -18882.17
-        ],
-        "rotation": [
-          -0.429,
-          349.757,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-719e-003": {
-        "position": [
-          -7585.708,
-          1854.588,
-          -18861.016
-        ],
-        "rotation": [
-          -0.858,
-          349.757,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-3402-004": {
-        "position": [
-          -7589.531,
-          1854.932,
-          -18839.861
-        ],
-        "rotation": [
-          -1.098,
-          349.758,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-1a2e-005": {
-        "position": [
-          -7593.353,
-          1855.394,
-          -18818.707
-        ],
-        "rotation": [
-          -1.266,
-          349.758,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-7a27-006": {
-        "position": [
-          -7597.175,
-          1855.819,
-          -18797.552
-        ],
-        "rotation": [
-          -1.062,
-          349.758,
-          0.0
-        ]
-      },
-      "N-sd-gilsonite-house-0a3b-007": {
-        "position": [
-          -7603.502,
-          1856.266,
-          -18775.192
-        ],
-        "rotation": [
-          -0.989,
-          338.644,
-          0.0
-        ]
-      },
       "N-sd-roosevelt-house-869c-000": {
         "position": [
           6341.304,
@@ -131399,6 +131303,78 @@
         "rotation": [
           -2.471,
           53.392,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-8705-000": {
+        "position": [
+          -7576.165,
+          1854.743,
+          -18926.485
+        ],
+        "rotation": [
+          1.371,
+          0.871,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-b0ca-001": {
+        "position": [
+          -7578.063,
+          1854.327,
+          -18903.324
+        ],
+        "rotation": [
+          0.511,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-1721-002": {
+        "position": [
+          -7582.509,
+          1854.355,
+          -18878.723
+        ],
+        "rotation": [
+          -0.555,
+          349.757,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-719e-003": {
+        "position": [
+          -7586.954,
+          1854.694,
+          -18854.121
+        ],
+        "rotation": [
+          -0.856,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-3402-004": {
+        "position": [
+          -7591.399,
+          1855.149,
+          -18829.52
+        ],
+        "rotation": [
+          -1.256,
+          349.758,
+          0.0
+        ]
+      },
+      "N-sd-gilsonite-house-1a2e-005": {
+        "position": [
+          -7595.844,
+          1855.684,
+          -18804.918
+        ],
+        "rotation": [
+          -1.072,
+          349.758,
           0.0
         ]
       }
@@ -171648,42 +171624,6 @@
         "a": "N-vs-dd26-072220",
         "b": "N-vu-5218-001150"
       },
-      "S-sd-gilsonite-house-c7f0-000": {
-        "a": "N-ml-d2d0-109376",
-        "b": "N-sd-gilsonite-house-8705-000"
-      },
-      "S-sd-gilsonite-house-ca44-001": {
-        "a": "N-sd-gilsonite-house-8705-000",
-        "b": "N-sd-gilsonite-house-b0ca-001"
-      },
-      "S-sd-gilsonite-house-cf22-002": {
-        "a": "N-sd-gilsonite-house-b0ca-001",
-        "b": "N-sd-gilsonite-house-1721-002"
-      },
-      "S-sd-gilsonite-house-06d7-003": {
-        "a": "N-sd-gilsonite-house-1721-002",
-        "b": "N-sd-gilsonite-house-719e-003"
-      },
-      "S-sd-gilsonite-house-cf2e-004": {
-        "a": "N-sd-gilsonite-house-719e-003",
-        "b": "N-sd-gilsonite-house-3402-004"
-      },
-      "S-sd-gilsonite-house-a517-005": {
-        "a": "N-sd-gilsonite-house-3402-004",
-        "b": "N-sd-gilsonite-house-1a2e-005"
-      },
-      "S-sd-gilsonite-house-c4c9-006": {
-        "a": "N-sd-gilsonite-house-1a2e-005",
-        "b": "N-sd-gilsonite-house-7a27-006"
-      },
-      "S-sd-gilsonite-house-a996-007": {
-        "a": "N-sd-gilsonite-house-7a27-006",
-        "b": "N-sd-gilsonite-house-0a3b-007"
-      },
-      "S-sd-gilsonite-house-8d6a-008": {
-        "a": "N-sd-gilsonite-house-0a3b-007",
-        "b": "N-ml-a643-109576"
-      },
       "S-sd-roosevelt-house-8f7e-000": {
         "a": "N-vs-f93e-012950",
         "b": "N-sd-roosevelt-house-869c-000"
@@ -175069,6 +175009,30 @@
       "S-sd-lgh-upper-01e5-005": {
         "a": "N-sd-lgh-upper-8f6d-004",
         "b": "N-sd-lgh-upper-ae6e-005"
+      },
+      "S-sd-gilsonite-house-c7f0-000": {
+        "a": "N-ml-d2d0-109376",
+        "b": "N-sd-gilsonite-house-8705-000"
+      },
+      "S-sd-gilsonite-house-ca44-001": {
+        "a": "N-sd-gilsonite-house-8705-000",
+        "b": "N-sd-gilsonite-house-b0ca-001"
+      },
+      "S-sd-gilsonite-house-cf22-002": {
+        "a": "N-sd-gilsonite-house-b0ca-001",
+        "b": "N-sd-gilsonite-house-1721-002"
+      },
+      "S-sd-gilsonite-house-06d7-003": {
+        "a": "N-sd-gilsonite-house-1721-002",
+        "b": "N-sd-gilsonite-house-719e-003"
+      },
+      "S-sd-gilsonite-house-cf2e-004": {
+        "a": "N-sd-gilsonite-house-719e-003",
+        "b": "N-sd-gilsonite-house-3402-004"
+      },
+      "S-sd-gilsonite-house-a517-005": {
+        "a": "N-sd-gilsonite-house-3402-004",
+        "b": "N-sd-gilsonite-house-1a2e-005"
       }
     },
     "turntables": {
@@ -676764,144 +676728,6 @@
         "extendEnd": false
       }
     },
-    "lt-gli-000-sacking-house": {
-      "kind": "Prop",
-      "identifier": "rr/freight-house-general",
-      "position": [
-        -7574.158,
-        1850.459,
-        -18841.03
-      ],
-      "rotation": [
-        0.0,
-        169.758,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
-    "lt-gli-001-hoist-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
-      "position": [
-        -7542.856,
-        1847.615,
-        -18867.647
-      ],
-      "rotation": [
-        0.0,
-        169.757,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
-    "lt-gli-001-hoist-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 6.88,
-      "sizeZ": 15.07,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -7542.887,
-        1847.565,
-        -18867.76
-      ],
-      "rotation": [
-        0.0,
-        169.757,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
-    "lt-gli-002-mine-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -7551.329,
-        1850.188,
-        -18816.591
-      ],
-      "rotation": [
-        0.0,
-        169.758,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
-    "lt-gli-002-mine-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -7550.999,
-        1850.138,
-        -18818.417
-      ],
-      "rotation": [
-        0.0,
-        169.758,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
-    "lt-gli-003-mine-office": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -7564.439,
-        1853.189,
-        -18795.44
-      ],
-      "rotation": [
-        0.0,
-        79.758,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Flt-gli-gilsonite draw mine"
-    },
     "lt-roi-000-roosevelt-freight-house": {
       "kind": "Prop",
       "identifier": "rr/freight-house-general",
@@ -917594,6 +917420,535 @@
         1.0
       ],
       "folder": "Flt-lghu-north fork landing"
+    },
+    "lt-gli-st-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "position": [
+        -7529.0,
+        1849.681,
+        -18941.466
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "params": {
+        "points": {
+          "p000": {
+            "position": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "rotation": [
+              2.172,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p001": {
+            "position": [
+              -2.873,
+              -1.575,
+              23.868
+            ],
+            "rotation": [
+              4.605,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p002": {
+            "position": [
+              -2.988,
+              -1.653,
+              24.821
+            ],
+            "rotation": [
+              4.56,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p003": {
+            "position": [
+              -5.746,
+              -2.892,
+              47.735
+            ],
+            "rotation": [
+              0.906,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p004": {
+            "position": [
+              -5.975,
+              -2.915,
+              49.642
+            ],
+            "rotation": [
+              0.51,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p005": {
+            "position": [
+              -8.62,
+              -2.489,
+              71.613
+            ],
+            "rotation": [
+              357.901,
+              353.135,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p006": {
+            "position": [
+              -8.963,
+              -2.38,
+              74.462
+            ],
+            "rotation": [
+              357.848,
+              353.135,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p007": {
+            "position": [
+              -11.494,
+              -1.572,
+              95.481
+            ],
+            "rotation": [
+              357.739,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p008": {
+            "position": [
+              -11.951,
+              -1.418,
+              99.283
+            ],
+            "rotation": [
+              357.676,
+              353.136,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p009": {
+            "position": [
+              -14.367,
+              -0.361,
+              119.348
+            ],
+            "rotation": [
+              356.011,
+              353.069,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p010": {
+            "position": [
+              -14.95,
+              -0.002,
+              124.103
+            ],
+            "rotation": [
+              355.504,
+              353.002,
+              0.0
+            ],
+            "width": 5.0
+          },
+          "p011": {
+            "position": [
+              -17.418,
+              1.452,
+              144.202
+            ],
+            "rotation": [
+              356.417,
+              353.002,
+              0.0
+            ],
+            "width": 5.0
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false,
+        "capFalloffStart": 6.0,
+        "capFalloffEnd": 6.0
+      },
+      "folder": "Flt-gli-streets"
+    },
+    "lt-gli-000-sacking-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        -7573.269,
+        1850.201,
+        -18845.95
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-001-ore-wagon": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-wagon",
+      "position": [
+        -7581.897,
+        1852.286,
+        -18825.758
+      ],
+      "rotation": [
+        0.0,
+        259.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-001-ore-wagon-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 7.66,
+      "sizeZ": 3.04,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7581.671,
+        1852.236,
+        -18827.008
+      ],
+      "rotation": [
+        0.0,
+        259.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-002-mine-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -7559.202,
+        1850.786,
+        -18818.014
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-002-mine-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7558.872,
+        1850.736,
+        -18819.84
+      ],
+      "rotation": [
+        0.0,
+        169.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-003-mine-office": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -7548.436,
+        1847.467,
+        -18884.006
+      ],
+      "rotation": [
+        0.0,
+        79.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-004-no.-1-shaft": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-headframe",
+      "position": [
+        -7515.041,
+        1848.492,
+        -18928.782
+      ],
+      "rotation": [
+        0.0,
+        259.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-005-no.-1-dump": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-dump",
+      "position": [
+        -7513.377,
+        1846.955,
+        -18910.851
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-005-no.-1-dump-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 20.5,
+      "sizeZ": 29.5,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7505.098,
+        1846.905,
+        -18909.711
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-006-no.-2-shaft": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-headframe",
+      "position": [
+        -7518.62,
+        1845.932,
+        -18863.375
+      ],
+      "rotation": [
+        0.0,
+        259.757,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-007-no.-2-dump": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-dump",
+      "position": [
+        -7519.442,
+        1846.177,
+        -18845.893
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-007-no.-2-dump-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 20.5,
+      "sizeZ": 29.5,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7511.162,
+        1846.127,
+        -18844.753
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-008-no.-3-shaft": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-headframe",
+      "position": [
+        -7526.241,
+        1848.504,
+        -18798.701
+      ],
+      "rotation": [
+        0.0,
+        259.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-009-no.-3-dump": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-gilsonite-dump",
+      "position": [
+        -7518.874,
+        1848.117,
+        -18784.041
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
+    },
+    "lt-gli-009-no.-3-dump-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 20.5,
+      "sizeZ": 29.5,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -7510.595,
+        1848.067,
+        -18782.901
+      ],
+      "rotation": [
+        0.0,
+        79.758,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gli-gilsonite draw mine"
     }
   },
   "narrowGauge": {
@@ -919709,8 +920064,8 @@
             "usesContract": true,
             "trackSpans": {
               "load": [
-                "S-sd-gilsonite-house-cf22-002|a|3.362",
-                "S-sd-gilsonite-house-c4c9-006|b|3.912"
+                "S-sd-gilsonite-house-ca44-001|a|16.696",
+                "S-sd-gilsonite-house-a517-005|b|6.447"
               ]
             },
             "components": {
@@ -922785,13 +923140,6 @@
     "Fdy": {
       "name": "Dyer (Mount Royal Copper)"
     },
-    "Flt-gli": {
-      "name": "Gilsonite Draw Mine"
-    },
-    "Flt-gli-gilsonite draw mine": {
-      "name": "Gilsonite Draw Mine",
-      "parent": "Flt-gli"
-    },
     "Flt-roi": {
       "name": "Roosevelt freight and wool"
     },
@@ -923209,6 +923557,17 @@
     "Flt-lghu-north fork landing": {
       "name": "North Fork Landing",
       "parent": "Flt-lghu"
+    },
+    "Flt-gli": {
+      "name": "Gilsonite Draw Mine"
+    },
+    "Flt-gli-streets": {
+      "name": "Streets",
+      "parent": "Flt-gli"
+    },
+    "Flt-gli-gilsonite draw mine": {
+      "name": "Gilsonite Draw Mine",
+      "parent": "Flt-gli"
     }
   }
 }

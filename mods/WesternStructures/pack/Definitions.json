@@ -818,6 +818,102 @@
      }
     }
    }
+  },
+  {
+   "identifier": "dibujaron/ws-gilsonite-headframe",
+   "metadata": {
+    "name": "Gilsonite Headframe",
+    "description": "A small four-post timber headframe over a cribbed shaft collar, sheave and bucket, back-braced to a plank hoist shed. Origin on the ground at the shaft's centre; the hoist shed is along -Z (to 11 m). 9.5 m high.",
+    "tags": [
+     "western",
+     "mining"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./gilsonite-headframe",
+    "cullingRadius": 150,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       5.0,
+       13.0
+      ],
+      "order": 1,
+      "falloff": 3.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -4.8
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-gilsonite-dump",
+   "metadata": {
+    "name": "Mine Waste Dump",
+    "description": "A flat-topped dump of pale waste rock trammed out from a shaft: 4 m high, about 16 x 29 m, with a plank runway and a wheelbarrow on top. Origin at the shaft end of the top; the dump runs along +Z. The skirt reaches 1.5 m below the origin, so it sits into a slope; no levelling.",
+    "tags": [
+     "western",
+     "mining"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./gilsonite-dump",
+    "cullingRadius": 300,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       14.0,
+       22.0
+      ],
+      "order": 1,
+      "falloff": 3.0,
+      "enableObjectMask": true,
+      "enableSetHeight": false,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        8.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-gilsonite-wagon",
+   "metadata": {
+    "name": "Ore Wagon",
+    "description": "A freight wagon with sacked gilsonite, tongue along -X. Origin on the ground at its middle.",
+    "tags": [
+     "western",
+     "mining"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./gilsonite-wagon",
+    "cullingRadius": 40,
+    "components": {}
+   }
   }
  ]
 }

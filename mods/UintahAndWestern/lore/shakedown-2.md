@@ -28,6 +28,8 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 ## 4. Main line and Vernal Sub
 - [ ] **29** Nine Mile Gravel Pit is now a milestone (`uw-gravel-pit`, $750). At the start its track, equipment and industry are hidden, but the dug pit ground shows. MoW builds it, and the industry comes on when it's finished.
 
+- [ ] **39**: `/tp gilsonite`. The mine's house track across the main from the depot is single-ended: one switch at the Wellington end and a 100 m stub, so the old far switch is gone and the main runs plain there. Behind the sacking house, three shafts stand along one vein, each a timber headframe (sheave, bucket, plank hoist shed) with a pale waste dump beside it. There's also a mine road along the vein, a freight wagon of ore sacks by the sacking house, the mine shed and the office. Check that nothing floats: the dumps sit into the slope with no pad, and the No. 3 dump has the most fall under it (3.2 m). Cars still load at the sacking house.
+
 ## 5. Dyer
 - [ ] **22** Mine line: an Industrial Railways 0-4-0 Porter and five loaded ore cars (MRC) on the contour. They're not the player's: off the roster and braked. Without Industrial Railways installed they're skipped, with one log line.
 

@@ -2,7 +2,7 @@
   "site": "gl",
   "area": "uw-tp-gilsonite",
   "prefix": "S-sd-gilsonite-house-",
-  "_doc": "Gilsonite's industry on its house track (tools/siding_to_map.py --name gilsonite-house --km 109.36 109.6 --side right: double-ended, right of the main facing Myton, across from the depot and town; the main's one near-level stretch here, +0.6%), written by tools/industry_to_map.py --site gl. Not a milestone: open from the start. Gilsonite in sacks by boxcar (lore/premise.md, Gilsonite), our own load dibujaron/uw-gilsonite (Definitions.json). Rate: lore/progression.md, First cut (the floor). Loads ordered away: they leave over the Wellington interchange.",
+  "_doc": "Gilsonite's industry on its house track (tools/siding_to_map.py --name gilsonite-house --km 109.36 109.6 --side right --stub a --stub-length 100: single-ended since 2026-12-14 (punchlist 39), switch at the Wellington end, right of the main facing Myton, across from the depot and town; the main's one near-level stretch here, +0.6%), written by tools/industry_to_map.py --site gl. Not a milestone: open from the start. Gilsonite in sacks by boxcar (lore/premise.md, Gilsonite), our own load dibujaron/uw-gilsonite (Definitions.json). Rate: lore/progression.md, First cut (the floor). Loads ordered away: they leave over the Wellington interchange.",
   "industries": {
     "uw-gilsonite-mine": {
       "name": "Gilsonite Draw Mine",
@@ -14,8 +14,8 @@
       "spans": {
         "load": [
           "rail:rail-sd-gilsonite-house-00",
-          50,
-          150
+          40,
+          140
         ]
       },
       "components": {

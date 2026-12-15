@@ -54,6 +54,10 @@ MATERIALS = {
     "bark": dict(src="pine_bark", tint=None, tile=1.6, metal=0.0, wear=0.2, size=1024),
     "endgrain": dict(colour=(0.50, 0.36, 0.20), rough=0.85, metal=0.0, wear=0.2),
     "rust_iron": dict(src="worn_corrugated_iron", tint=(0.42, 0.30, 0.24), chroma=0.4, tile=1.8, metal=0.4, wear=0.3),
+    # gilsonite mine: pale Uinta country rock on the dumps, the black glassy ore itself, burlap ore sacks
+    "waste": dict(src="rock_ground", tint=(0.62, 0.56, 0.48), chroma=0.35, tile=4.0, metal=0.0, wear=0.1),
+    "gilsonite": dict(colour=(0.014, 0.013, 0.012), rough=0.2, metal=0.1, wear=0.0),
+    "burlap": dict(colour=(0.20, 0.145, 0.085), rough=0.95, metal=0.0, wear=0.15),
 }
 
 

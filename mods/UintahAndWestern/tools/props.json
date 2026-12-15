@@ -1369,6 +1369,48 @@
    "height": 13.0,
    "foundation": true,
    "note": "gin-pole log loader: mast at the origin, boom out 7.5 m along +z (over the track: stand the mast ~4 m from the track centre), steam donkey on a sled behind along -z; guys reach 8 m around (not in this footprint)"
+  },
+  "dibujaron/ws-gilsonite-headframe": {
+   "front": "+z",
+   "min": [
+    -2.1,
+    -11.4
+   ],
+   "max": [
+    2.1,
+    1.6
+   ],
+   "height": 10.2,
+   "foundation": true,
+   "note": "gilsonite headframe over its shaft at the origin, hoist shed behind along -z; levels a 5 x 13 m pad (prefab bounds from the build log, 2026-12-14)"
+  },
+  "dibujaron/ws-gilsonite-dump": {
+   "front": "-z",
+   "min": [
+    -9.4,
+    -5.9
+   ],
+   "max": [
+    10.1,
+    22.6
+   ],
+   "height": 5.0,
+   "foundation": false,
+   "note": "mine waste dump, 4 m high: origin at its shaft end, runs along +z (front -z: the shaft end faces the way it's turned, the dump runs away); skirt 1.5 m below the origin, no levelling"
+  },
+  "dibujaron/ws-gilsonite-wagon": {
+   "front": "+z",
+   "min": [
+    -4.6,
+    -1.02
+   ],
+   "max": [
+    2.06,
+    1.02
+   ],
+   "height": 1.8,
+   "foundation": false,
+   "note": "freight wagon with sacked gilsonite, tongue along -x; front +z: broadside to the way it's turned"
   }
  }
 }

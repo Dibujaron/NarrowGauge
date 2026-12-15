@@ -368,12 +368,29 @@ if want('nu'):
         if hq: ranch(S, F.P(hq[0], hq[1]), F.toward_track(sd, hq[0]), rng, label='Nutter ranch', folder='Ranch', barns=2)
     else: S.problems.append('Nutter ranch: no bench found')
 
-if want('gli'):                                          # Gilsonite Draw Mine: sacking house on the track, the shaft's sheds behind
-    beside_house('gli', 'Gilsonite Draw Mine', 'gilsonite-house', 'ml', [
-        (100, 10, 'rr/freight-house-general', 'Sacking house'),
-        (75, 38, N_ + 'wp-y-carcross-maintenance-shed', 'Hoist house'),
-        (125, 40, N_ + 'wp-y-carcross-shed', 'Mine shed'),
-        (150, 30, 'rr/utility-shed', 'Mine office')], 1903)
+if want('gli'):                                          # Gilsonite Draw Mine (punchlist 39, 2026-12-14: "doesn't look like a mine")
+    # Gilsonite lies in near-vertical veins: shafts sunk along one vein, each with its headframe and hoist shed, the
+    # waste trammed out onto a dump beside it; the ore sacked by the track and hauled down by wagon. A road along the
+    # vein from the sacking house to the shafts. (WS blender/gilsonite.py)
+    WSG = 'dibujaron/ws-gilsonite-'
+    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-gilsonite-house-00.npy'))[:, :2]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
+    c = r[len(r) // 2]; S = place('gli', 'Gilsonite Draw Mine', box_around(c, 350)); F = Frame(S, c, 'ml')
+    rng = random.Random(1903); sd = 1 if local(F, *c)[1] >= 0 else -1
+    def at(m, back):
+        x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z); return s, o + sd * back
+    for m, back, ident, label, relief in [
+            (95, 10, 'rr/freight-house-general', 'Sacking house', 3.5),
+            (122, 9, WSG + 'wagon', 'Ore wagon', 2.0),
+            (125, 32, N_ + 'wp-y-carcross-shed', 'Mine shed', 3.5),
+            (60, 30, 'rr/utility-shed', 'Mine office', 3.5),
+            (10, 60, WSG + 'headframe', 'No. 1 shaft', 3.0), (27, 58, WSG + 'dump', 'No. 1 dump', 4.0),
+            (75, 64, WSG + 'headframe', 'No. 2 shaft', 3.0), (92, 62, WSG + 'dump', 'No. 2 dump', 4.0),
+            (140, 68, WSG + 'headframe', 'No. 3 shaft', 3.0), (157, 66, WSG + 'dump', 'No. 3 dump', 4.0)]:
+        s, o = at(m, back)
+        place_free(S, ident, F.P(s, o), F.toward_track(sd, s), label=label, folder='Gilsonite Draw Mine', rng=rng, clear=4.0, max_relief=relief)
+    (s0, o0), (s1, o1) = at(-10, 46), at(150, 50)
+    S.street('road', 'Mine road', [tuple(F.P(s0 + (s1 - s0) * f, o0 + (o1 - o0) * f)) for f in np.linspace(0, 1, 7)], 5.0, ends=(6.0, 6.0))
 if want('roi'):                                            # Roosevelt: freight house and the wool warehouse east of the main
     beside_house('roi', 'Roosevelt freight and wool', 'roosevelt-house', 'vs', [
         (100, 12, 'rr/freight-house-general', 'Roosevelt freight house'),
