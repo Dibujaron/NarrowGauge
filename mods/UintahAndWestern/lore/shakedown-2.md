@@ -7,6 +7,8 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 ## 0. Anywhere
 - [ ] **38**: `/tp` alone lists the new one-word names. Town aliases: minnie, minniemaud, fortduchesne, duchesne, fort, mountainhome, moonlake, lakefork, soldier, soldiersummit, gate, gatesummit. Sites: wells, wellsdraw, smelter, slag, docks, ewing, pit, ninemile, gravelpit, coalmine, tavaputs, mine, tiecamp, pens. Each lands on its track.
 
+- [ ] **30**: car tags (restart; for cars already waybilled, the colour comes from the destination). Main-line towns run from red (Wellington) through orange to gold (Myton); the Tabiona Branch towns are blues, the Mountain Home Branch towns teals, and the Vernal Sub towns purples to pink. Look at a few cars bound for different towns in the car inspector or on the tags over the cars, and say if any two are hard to tell apart.
+
 ## 1. Loading an old save
 - [ ] **ewh-steam**: load an existing U&W save. The log has no `Failed to find setup: ewh-steam`.
 - [ ] **29**: an old save that had the Nine Mile pit open loses the pit's track until its milestone is built. This is expected.
