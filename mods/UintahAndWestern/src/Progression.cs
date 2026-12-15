@@ -667,9 +667,11 @@ namespace UintahAndWestern
                     // Myton MoW track 2 (95 m, stub): the work train.
                     Placement(go.transform, "S-yd-my-65f0-0392|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
                     // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
-                    // a switch): the Gn-16 inside the enginehouse (doors 24 m from the stub end; the cut runs from the marker toward
-                    // the stub, 2-23 m), tender toward the bumper, facing out.
-                    Placement(go.transform, "S-yd-we-127a-0383|b|23.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
+                    // a switch): the Gn-16 nosing out of the enginehouse so a new player sees it (author, 2026-12-14): the cut
+                    // runs from the marker toward the stub, 12-33 m; the doors are at 24 m, so the engine stands outside and
+                    // the tender inside. Tender toward the bumper, facing out. (33.3 m segment: a marker past it would land on
+                    // the next segment and the fit check would flip the cut.)
+                    Placement(go.transform, "S-yd-we-127a-0383|b|33.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
                     // Wellington Yard 1 (301 m clear between its ladders): seven boxcars and a flat, mid-track (2026-12-14: from 2 m
                     // off the east ladder they fouled its switches), the cut's east end 73 m in.
                     Placement(go.transform, "S-yd-we-27d9-0290|b|30.0",
