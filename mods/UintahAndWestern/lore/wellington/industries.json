@@ -88,6 +88,15 @@
           "trackSpans": [
             "dock-liquid"
           ]
+        },
+        "repair-parts": {
+          "kind": "InterchangedIndustryLoader",
+          "name": "Ewing Locomotive Works (repair parts)",
+          "loadId": "rr/repair-parts",
+          "ledgerCategory": "RepairSupplies",
+          "trackSpans": [
+            "dock-general"
+          ]
         }
       }
     },
@@ -389,6 +398,49 @@
             "dock"
           ],
           "carTypeFilter": "XM*"
+        }
+      }
+    },
+    "uw-wellington-enginehouse": {
+      "name": "Wellington Enginehouse",
+      "at": "Enginehouse (2 stalls; room for 2 more)",
+      "usesContract": false,
+      "spans": {
+        "eh1": [
+          "Engine service track (ash pit, coal, water, sand)",
+          160,
+          200
+        ],
+        "eh2": [
+          "Enginehouse track 2",
+          95,
+          137
+        ]
+      },
+      "components": {
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Wellington Enginehouse",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": false,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "eh1",
+            "eh2"
+          ]
+        },
+        "parts": {
+          "kind": "IndustryUnloader",
+          "name": "Wellington Enginehouse (parts)",
+          "loadId": "rr/repair-parts",
+          "carUnloadRate": 200000.0,
+          "storageConsumptionRate": 0.0,
+          "maxStorage": 200000.0,
+          "orderAwayEmpties": false,
+          "orderLoads": false,
+          "trackSpans": [
+            "eh2"
+          ]
         }
       }
     }

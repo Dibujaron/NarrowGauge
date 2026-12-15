@@ -59,7 +59,7 @@
    "name": "Myton",
    "area": "uw-tp-myton",
    "population": 40,
-   "depot": "Myton Depot (U&W headquarters)",
+   "depot": "Myton Depot",
    "span": {
     "plan": "lore/myton/plan.json",
     "track": "Station track (passenger train)",
@@ -72,7 +72,7 @@
    "name": "Lake Fork Jct",
    "area": "uw-tp-myton",
    "population": 2,
-   "depot": "Lake Fork Jct (flag stop)",
+   "depot": "Lake Fork Jct",
    "span": {
     "plan": "lore/myton/plan.json",
     "track": "Vernal Subdivision (to Roosevelt, Fort Duchesne, Vernal)",

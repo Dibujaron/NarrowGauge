@@ -196,6 +196,14 @@ The author chose the **home fleet** (Narrow Gauge README, "Home fleet"; decision
 
 **Two rules in Narrow Gauge 0.9.3** (`HomeFleet.ShipsOn`): a load the company bought for itself (an interchange purchase or an industry seller: coal for the towers, ballast and ties) is never handed to an order; and no load goes back into the industry that loaded it (the coal dock both brings coal in and ships the line's coal out).
 
+## Repairs (2026-12-14)
+
+The author: engine repair at Myton and Wellington. As the base map's engine services (a `RepairTrack` and a repair-parts unloader on the same tracks; parts bought from a locomotive works at the interchange):
+
+- **Myton Shops** (`lore/myton/industries.json`): the back shop, the three roundhouse stalls and the two car shop tracks. **Overhauls** here; Myton is the road's shop town. Parts unload on the back shop and car shop tracks (400,000 lb).
+- **Wellington Enginehouse** (`lore/wellington/industries.json`): the last ~40 m of the engine service track and enginehouse track 2. Running repairs only, no overhauls (as the base map's McClain). Parts on track 2 (200,000 lb). The enginehouse itself is not built yet (punchlist item 26).
+- **Repair parts** are bought from **Ewing Locomotive Works** at the Wellington interchange, on the general transfer dock (ledger: repair supplies). Under the home fleet a bought load stays put until the player moves it.
+
 ## Open
 
 - [x] The line to Dyer: open at the start (author, 2026-12-07).

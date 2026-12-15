@@ -914190,6 +914190,15 @@
                 "trackSpans": [
                   "dock-liquid"
                 ]
+              },
+              "repair-parts": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Ewing Locomotive Works (repair parts)",
+                "loadId": "rr/repair-parts",
+                "ledgerCategory": "RepairSupplies",
+                "trackSpans": [
+                  "dock-general"
+                ]
               }
             }
           },
@@ -914625,6 +914634,51 @@
                 "carTypeFilter": "XM*"
               }
             }
+          },
+          "uw-wellington-enginehouse": {
+            "name": "Wellington Enginehouse",
+            "position": [
+              -56821.9,
+              1646.82,
+              -72622.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "eh1": [
+                "S-yd-we-494a-0378|a|4.895",
+                "S-yd-we-494a-0378|b|1.236"
+              ],
+              "eh2": [
+                "S-yd-we-2caa-0382|a|23.486",
+                "S-yd-we-127a-0383|b|0.883"
+              ]
+            },
+            "components": {
+              "repair": {
+                "kind": "RepairTrack",
+                "name": "Wellington Enginehouse",
+                "repairPartsLoadId": "rr/repair-parts",
+                "canOverhaul": false,
+                "carTypeFilter": "*",
+                "trackSpans": [
+                  "eh1",
+                  "eh2"
+                ]
+              },
+              "parts": {
+                "kind": "IndustryUnloader",
+                "name": "Wellington Enginehouse (parts)",
+                "loadId": "rr/repair-parts",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 200000.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "trackSpans": [
+                  "eh2"
+                ]
+              }
+            }
           }
         },
         "order": 100
@@ -914800,7 +914854,7 @@
             }
           },
           "uw-myton-depot": {
-            "name": "Myton Depot (U&W headquarters)",
+            "name": "Myton Depot",
             "position": [
               -29.11,
               1550.39,
@@ -914811,7 +914865,7 @@
             "components": {}
           },
           "uw-lake-fork-jct-depot": {
-            "name": "Lake Fork Jct (flag stop)",
+            "name": "Lake Fork Jct",
             "position": [
               65.92,
               1547.13,
@@ -914904,6 +914958,73 @@
                   "site"
                 ],
                 "carTypeFilter": "*"
+              }
+            }
+          },
+          "uw-myton-shops": {
+            "name": "Myton Shops",
+            "position": [
+              -282.3,
+              1552.81,
+              -541.6
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "backshop": [
+                "S-yd-my-30c1-0372|a|11.990",
+                "S-yd-my-6f3b-0375|b|0.010"
+              ],
+              "stall1": [
+                "S-yd-my-0238-0364|a|0.662",
+                "S-yd-my-0238-0364|b|0.663"
+              ],
+              "stall2": [
+                "S-yd-my-96e8-0365|a|0.662",
+                "S-yd-my-96e8-0365|b|0.331"
+              ],
+              "stall3": [
+                "S-yd-my-8c74-0366|a|0.662",
+                "S-yd-my-8c74-0366|b|0.662"
+              ],
+              "carshop1": [
+                "S-yd-my-8f09-0381|a|10.093",
+                "S-yd-my-8e1b-0383|b|0.010"
+              ],
+              "carshop2": [
+                "S-yd-my-17b3-0384|a|10.093",
+                "S-yd-my-e3e1-0386|b|0.010"
+              ]
+            },
+            "components": {
+              "repair": {
+                "kind": "RepairTrack",
+                "name": "Myton Shops",
+                "repairPartsLoadId": "rr/repair-parts",
+                "canOverhaul": true,
+                "carTypeFilter": "*",
+                "trackSpans": [
+                  "backshop",
+                  "stall1",
+                  "stall2",
+                  "stall3",
+                  "carshop1",
+                  "carshop2"
+                ]
+              },
+              "parts": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Shops (parts)",
+                "loadId": "rr/repair-parts",
+                "carUnloadRate": 400000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 400000.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "trackSpans": [
+                  "backshop",
+                  "carshop1",
+                  "carshop2"
+                ]
               }
             }
           }
@@ -915813,7 +915934,7 @@
             "name": "Dyer Depot",
             "position": [
               41927.43,
-              2982.0,
+              2982.06,
               60148.65
             ],
             "usesContract": false,
@@ -916406,8 +916527,8 @@
           "industry": "uw-dyer-depot",
           "trackSpans": {
             "dyer-platform": [
-              "S-yd-dy-3bfa-0000|a|15.036",
-              "S-yd-dy-99c2-0002|b|9.990"
+              "S-yd-dy-3bfa-0000|a|15.037",
+              "S-yd-dy-4355-0003|b|11.136"
             ]
           },
           "basePopulation": 15

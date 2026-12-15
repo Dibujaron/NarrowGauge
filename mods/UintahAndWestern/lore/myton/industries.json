@@ -45,6 +45,23 @@
           {"tag": "e", "export": false, "loadId": "rr/building-supplies", "loadingTime": 2.0, "carTypeFilter": "XM"}],
           "trackSpans": ["fr1"], "carTypeFilter": "XM*,FM*"}
       }
+    },
+    "uw-myton-shops": {
+      "name": "Myton Shops",
+      "at": "Back shop",
+      "usesContract": false,
+      "spans": {
+        "backshop": ["Back shop track", 0, 70],
+        "stall1": ["Roundhouse stall 1", 0.5, 24.5],
+        "stall2": ["Roundhouse stall 2", 0.5, 24.5],
+        "stall3": ["Roundhouse stall 3", 0.5, 24.5],
+        "carshop1": ["Car shop track 1", 10, 70.7],
+        "carshop2": ["Car shop track 2", 10, 70.7]
+      },
+      "components": {
+        "repair": {"kind": "RepairTrack", "name": "Myton Shops", "repairPartsLoadId": "rr/repair-parts", "canOverhaul": true, "carTypeFilter": "*", "trackSpans": ["backshop", "stall1", "stall2", "stall3", "carshop1", "carshop2"]},
+        "parts": {"kind": "IndustryUnloader", "name": "Myton Shops (parts)", "loadId": "rr/repair-parts", "carUnloadRate": 400000.0, "storageConsumptionRate": 0.0, "maxStorage": 400000.0, "orderAwayEmpties": false, "orderLoads": false, "trackSpans": ["backshop", "carshop1", "carshop2"]}
+      }
     }
   }
 }
