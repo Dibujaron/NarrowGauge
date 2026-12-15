@@ -47,6 +47,15 @@ namespace UintahAndWestern
         // first anchors (author, 2026-12-13: thunderstorming in game). At 0.05 the noise saturates ~3% of the time.
         private const float PressureAmplitude = 0.05f;
 
+        // Every new game started in a thunderstorm (author, 2026-12-13). The field is deterministic: the noise is sampled
+        // at the camera's game position plus the wind's drift since day 0, and a new game always starts at day 0, 07:00
+        // (WorldStore.CreateEmptyWorld) with the camera at our Myton spawn (about 0, 0). With the game's seeds (asset
+        // values: seedX 1000, seedY 2000, noiseScale 1e-4, wind 240 deg at 8 m/s) the noise there and then is 1.0, the storm
+        // anchor. A different seed only shifts the field, so the year's mix is unchanged (simulated: clear 37%, partly 25%,
+        // mostly cloudy 18%, overcast 12%, light rain 4%, storm 5% either way). At seedX 1049.5 a new game at Myton is clear
+        // to 08:30, partly to mostly cloudy after, and dry for the first three hours.
+        private const float SeedX = 1049.5f;
+
         private static WeatherProfile _original, _desert;
         private static readonly AccessTools.FieldRef<WeatherSystem, WeatherProfile> ProfileRef =
             AccessTools.FieldRefAccess<WeatherSystem, WeatherProfile>("profile");
@@ -74,6 +83,7 @@ namespace UintahAndWestern
                 _desert.severityAnchors = anchors;
                 _desert.pressureAmplitude = PressureAmplitude;   // fewer pressure-driven storms
                 _desert.windDirectionDegrees = 240f;          // prevailing west-south-westerly, as the base game's SW
+                _desert.seedX = SeedX;                        // a clear start at Myton (see SeedX)
                 ProfileRef(system) = _desert;
                 Loader.Log("Weather: high-desert profile (no fog, mostly clear, storms at the top end)");
             }
