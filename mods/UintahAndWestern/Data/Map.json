@@ -916124,7 +916124,7 @@
             "components": {
               "ballast": {
                 "kind": "IndustryLoader",
-                "name": "Nine Mile Gravel Pit",
+                "name": "Nine Mile Gravel Pit T1/T2/T3",
                 "carLoadRate": 1500000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/ballast",
@@ -916140,12 +916140,14 @@
               },
               "ballast-seller": {
                 "kind": "IndustrySeller",
-                "name": "Nine Mile Gravel Pit T4",
+                "name": "Nine Mile Gravel Pit T1/T2/T3",
                 "loadId": "rr/ballast",
                 "carLoadRate": 1500000.0,
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
-                  "t4"
+                  "t1",
+                  "t2",
+                  "t3"
                 ]
               },
               "concrete": {
