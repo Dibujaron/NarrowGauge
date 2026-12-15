@@ -1,0 +1,20 @@
+{
+ "paints": [
+  {
+   "name": "Front Street (street and frontage)",
+   "class": 80,
+   "half": 6.5,
+   "fuzz": 1.5,
+   "line": [
+    [
+     -57475.82,
+     -72398.85
+    ],
+    [
+     -57613.79,
+     -72351.09
+    ]
+   ]
+  }
+ ]
+}

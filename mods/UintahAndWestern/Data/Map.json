@@ -232549,9 +232549,9 @@
       "kind": "Builtin",
       "builtinId": "road",
       "position": [
-        -57473.366,
-        1650.765,
-        -72391.765
+        -57475.984,
+        1650.769,
+        -72399.325
       ],
       "rotation": [
         0.0,
@@ -232567,12 +232567,12 @@
         "points": {
           "p000": {
             "position": [
-              -0.0,
               0.0,
-              -0.0
+              0.0,
+              0.0
             ],
             "rotation": [
-              359.485,
+              359.595,
               289.095,
               0.0
             ],
@@ -232580,12 +232580,12 @@
           },
           "p001": {
             "position": [
-              -23.625,
-              0.353,
-              8.178
+              -23.624,
+              0.263,
+              8.179
             ],
             "rotation": [
-              359.129,
+              359.132,
               289.095,
               0.0
             ],
@@ -232593,12 +232593,12 @@
           },
           "p002": {
             "position": [
-              -47.249,
-              0.694,
+              -47.248,
+              0.622,
               16.357
             ],
             "rotation": [
-              359.433,
+              359.222,
               289.095,
               0.0
             ],
@@ -232606,12 +232606,12 @@
           },
           "p003": {
             "position": [
-              -70.874,
-              1.048,
+              -70.873,
+              1.089,
               24.535
             ],
             "rotation": [
-              358.756,
+              359.049,
               289.095,
               0.0
             ],
@@ -232619,12 +232619,12 @@
           },
           "p004": {
             "position": [
-              -94.498,
-              1.732,
+              -94.497,
+              1.587,
               32.714
             ],
             "rotation": [
-              358.359,
+              359.201,
               289.095,
               0.0
             ],
@@ -232632,12 +232632,12 @@
           },
           "p005": {
             "position": [
-              -118.123,
-              2.263,
+              -118.122,
+              1.828,
               40.892
             ],
             "rotation": [
-              359.024,
+              359.341,
               289.095,
               0.0
             ],
@@ -232645,12 +232645,12 @@
           },
           "p006": {
             "position": [
-              -137.967,
-              2.527,
+              -137.966,
+              2.288,
               47.762
             ],
             "rotation": [
-              359.097,
+              358.311,
               289.095,
               0.0
             ],
@@ -236745,9 +236745,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
       "position": [
-        -57484.017,
-        1651.11,
-        -72372.215
+        -57487.288,
+        1651.0,
+        -72381.665
       ],
       "rotation": [
         0.0,
@@ -236765,9 +236765,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
       "position": [
-        -57484.017,
-        1651.11,
-        -72372.215
+        -57487.288,
+        1651.0,
+        -72381.665
       ],
       "rotation": [
         0.0,
@@ -236785,9 +236785,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
       "position": [
-        -57484.017,
-        1654.6,
-        -72372.215
+        -57487.288,
+        1654.49,
+        -72381.665
       ],
       "rotation": [
         0.0,
@@ -236805,9 +236805,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
       "position": [
-        -57484.017,
-        1654.7,
-        -72372.215
+        -57487.288,
+        1654.59,
+        -72381.665
       ],
       "rotation": [
         0.0,
@@ -236834,9 +236834,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57484.247,
-        1651.06,
-        -72372.252
+        -57487.518,
+        1650.95,
+        -72381.702
       ],
       "rotation": [
         0.0,
@@ -236854,9 +236854,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
       "position": [
-        -57489.432,
-        1651.238,
-        -72370.341
+        -57492.703,
+        1651.128,
+        -72379.79
       ],
       "rotation": [
         0.0,
@@ -236883,9 +236883,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57490.97,
-        1651.188,
-        -72369.925
+        -57494.242,
+        1651.078,
+        -72379.374
       ],
       "rotation": [
         0.0,
@@ -236903,9 +236903,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green",
       "position": [
-        -57497.473,
-        1651.373,
-        -72367.557
+        -57500.745,
+        1651.313,
+        -72377.007
       ],
       "rotation": [
         0.0,
@@ -236932,9 +236932,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57497.509,
-        1651.323,
-        -72367.661
+        -57500.781,
+        1651.263,
+        -72377.11
       ],
       "rotation": [
         0.0,
@@ -236952,9 +236952,9 @@
       "kind": "Prop",
       "identifier": "rr/frontier-store-front-02",
       "position": [
-        -57508.13,
-        1651.487,
-        -72364.164
+        -57511.401,
+        1651.438,
+        -72373.614
       ],
       "rotation": [
         0.0,
@@ -236972,9 +236972,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
       "position": [
-        -57518.603,
-        1651.732,
-        -72360.242
+        -57521.875,
+        1651.566,
+        -72369.692
       ],
       "rotation": [
         0.0,
@@ -236992,9 +236992,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
       "position": [
-        -57518.603,
-        1651.732,
-        -72360.242
+        -57521.875,
+        1651.566,
+        -72369.692
       ],
       "rotation": [
         0.0,
@@ -237012,9 +237012,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
       "position": [
-        -57518.603,
-        1655.222,
-        -72360.242
+        -57521.875,
+        1655.056,
+        -72369.692
       ],
       "rotation": [
         0.0,
@@ -237032,9 +237032,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
       "position": [
-        -57518.603,
-        1655.322,
-        -72360.242
+        -57521.875,
+        1655.156,
+        -72369.692
       ],
       "rotation": [
         0.0,
@@ -237061,9 +237061,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57518.833,
-        1651.682,
-        -72360.279
+        -57522.104,
+        1651.516,
+        -72369.729
       ],
       "rotation": [
         0.0,
@@ -237081,9 +237081,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
       "position": [
-        -57525.52,
-        1651.783,
-        -72357.847
+        -57528.792,
+        1651.625,
+        -72367.297
       ],
       "rotation": [
         0.0,
@@ -237101,9 +237101,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
       "position": [
-        -57525.52,
-        1651.783,
-        -72357.847
+        -57528.792,
+        1651.625,
+        -72367.297
       ],
       "rotation": [
         0.0,
@@ -237121,9 +237121,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
       "position": [
-        -57525.52,
-        1655.273,
-        -72357.847
+        -57528.792,
+        1655.115,
+        -72367.297
       ],
       "rotation": [
         0.0,
@@ -237141,9 +237141,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
       "position": [
-        -57525.52,
-        1655.373,
-        -72357.847
+        -57528.792,
+        1655.215,
+        -72367.297
       ],
       "rotation": [
         0.0,
@@ -237170,9 +237170,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57525.75,
-        1651.733,
-        -72357.884
+        -57529.021,
+        1651.575,
+        -72367.334
       ],
       "rotation": [
         0.0,
@@ -237190,9 +237190,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
       "position": [
-        -57534.88,
-        1651.759,
-        -72358.258
+        -57538.151,
+        1651.686,
+        -72367.708
       ],
       "rotation": [
         0.0,
@@ -237219,9 +237219,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57534.88,
-        1651.709,
-        -72358.258
+        -57538.151,
+        1651.636,
+        -72367.708
       ],
       "rotation": [
         0.0,
@@ -237239,9 +237239,9 @@
       "kind": "Prop",
       "identifier": "rr/frontier-store-front-01",
       "position": [
-        -57547.344,
-        1652.114,
-        -72354.218
+        -57550.615,
+        1651.933,
+        -72363.668
       ],
       "rotation": [
         0.0,
@@ -237259,9 +237259,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
       "position": [
-        -57563.994,
-        1652.639,
-        -72346.772
+        -57567.265,
+        1652.536,
+        -72356.221
       ],
       "rotation": [
         0.0,
@@ -237288,9 +237288,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57563.963,
-        1652.589,
-        -72346.682
+        -57567.234,
+        1652.486,
+        -72356.132
       ],
       "rotation": [
         0.0,
@@ -237308,9 +237308,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
       "position": [
-        -57583.739,
-        1653.125,
-        -72338.942
+        -57584.412,
+        1653.001,
+        -72349.291
       ],
       "rotation": [
         0.0,
@@ -237337,9 +237337,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57583.544,
-        1653.075,
-        -72338.379
+        -57584.217,
+        1652.951,
+        -72348.729
       ],
       "rotation": [
         0.0,
@@ -242746,6 +242746,981 @@
       "rotation": [
         0.0,
         180.983,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-206-town-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/town-house-01",
+      "position": [
+        -56907.21,
+        1653.015,
+        -72067.655
+      ],
+      "rotation": [
+        0.0,
+        267.202,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-207-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56911.035,
+        1652.726,
+        -72084.119
+      ],
+      "rotation": [
+        0.0,
+        265.655,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-207-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56912.884,
+        1652.676,
+        -72084.26
+      ],
+      "rotation": [
+        0.0,
+        265.655,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-208-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -56879.604,
+        1652.811,
+        -72066.556
+      ],
+      "rotation": [
+        0.0,
+        89.535,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-209-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56880.919,
+        1652.629,
+        -72080.541
+      ],
+      "rotation": [
+        0.0,
+        263.736,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-209-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56882.763,
+        1652.579,
+        -72080.743
+      ],
+      "rotation": [
+        0.0,
+        263.736,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-210-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -56851.751,
+        1652.989,
+        -72064.423
+      ],
+      "rotation": [
+        0.0,
+        358.169,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-211-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56849.019,
+        1652.738,
+        -72075.705
+      ],
+      "rotation": [
+        0.0,
+        271.64,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-211-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56850.873,
+        1652.688,
+        -72075.651
+      ],
+      "rotation": [
+        0.0,
+        271.64,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-212-bungalow-01": {
+      "kind": "Prop",
+      "identifier": "rr/bungalow-01",
+      "position": [
+        -57166.531,
+        1653.371,
+        -72150.824
+      ],
+      "rotation": [
+        0.0,
+        273.394,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-213-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57171.602,
+        1653.5,
+        -72134.714
+      ],
+      "rotation": [
+        0.0,
+        87.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-213-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57169.749,
+        1653.45,
+        -72134.626
+      ],
+      "rotation": [
+        0.0,
+        87.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-214-1860s-farm-house": {
+      "kind": "Prop",
+      "identifier": "rr/1860s-farm-house",
+      "position": [
+        -57137.406,
+        1653.072,
+        -72155.487
+      ],
+      "rotation": [
+        0.0,
+        182.66,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-215-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -57132.439,
+        1653.132,
+        -72139.555
+      ],
+      "rotation": [
+        0.0,
+        5.418,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-215-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57132.125,
+        1653.082,
+        -72141.011
+      ],
+      "rotation": [
+        0.0,
+        5.418,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-216-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -57110.263,
+        1653.188,
+        -72151.821
+      ],
+      "rotation": [
+        0.0,
+        85.606,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-216-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57108.827,
+        1653.138,
+        -72151.716
+      ],
+      "rotation": [
+        0.0,
+        85.606,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-217-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -57106.092,
+        1653.228,
+        -72127.583
+      ],
+      "rotation": [
+        0.0,
+        350.375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-217-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57105.411,
+        1653.178,
+        -72128.908
+      ],
+      "rotation": [
+        0.0,
+        350.375,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-218-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -57080.331,
+        1652.977,
+        -72152.162
+      ],
+      "rotation": [
+        0.0,
+        89.051,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-218-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57078.891,
+        1652.927,
+        -72152.143
+      ],
+      "rotation": [
+        0.0,
+        89.051,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-219-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57081.803,
+        1653.066,
+        -72136.289
+      ],
+      "rotation": [
+        0.0,
+        94.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-219-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57079.954,
+        1653.016,
+        -72136.432
+      ],
+      "rotation": [
+        0.0,
+        94.407,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-220-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -57343.921,
+        1651.0,
+        -72354.868
+      ],
+      "rotation": [
+        0.0,
+        180.311,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-221-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -57359.098,
+        1650.987,
+        -72354.154
+      ],
+      "rotation": [
+        0.0,
+        346.998,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-221-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57359.515,
+        1650.937,
+        -72352.346
+      ],
+      "rotation": [
+        0.0,
+        346.998,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-222-farm-house-02": {
+      "kind": "Prop",
+      "identifier": "rr/farm-house-02",
+      "position": [
+        -57342.166,
+        1651.349,
+        -72320.223
+      ],
+      "rotation": [
+        0.0,
+        92.3,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-223-cass-company-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
+      "position": [
+        -56643.025,
+        1648.099,
+        -72371.264
+      ],
+      "rotation": [
+        0.0,
+        178.864,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-223-cass-company-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56643.001,
+        1648.049,
+        -72372.704
+      ],
+      "rotation": [
+        0.0,
+        178.864,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-224-wp-y-carcross-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -56625.027,
+        1647.991,
+        -72371.882
+      ],
+      "rotation": [
+        0.0,
+        174.237,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-224-wp-y-carcross-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56624.841,
+        1647.941,
+        -72373.728
+      ],
+      "rotation": [
+        0.0,
+        174.237,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-225-suburban-cottage-01": {
+      "kind": "Prop",
+      "identifier": "rr/suburban-cottage-01",
+      "position": [
+        -56645.388,
+        1648.5,
+        -72331.611
+      ],
+      "rotation": [
+        0.0,
+        355.694,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-226-town-house-01": {
+      "kind": "Prop",
+      "identifier": "rr/town-house-01",
+      "position": [
+        -56905.47,
+        1648.795,
+        -72474.936
+      ],
+      "rotation": [
+        0.0,
+        181.097,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-227-house-sunbeam": {
+      "kind": "Prop",
+      "identifier": "rr/house-sunbeam",
+      "position": [
+        -56905.395,
+        1648.549,
+        -72502.021
+      ],
+      "rotation": [
+        0.0,
+        267.814,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-228-rex-am-barn": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
+      "position": [
+        -56886.337,
+        1648.25,
+        -72506.861
+      ],
+      "rotation": [
+        0.0,
+        97.974,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-228-rex-am-barn-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 8.96,
+      "sizeZ": 10.54,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56887.805,
+        1648.2,
+        -72507.11
+      ],
+      "rotation": [
+        0.0,
+        97.974,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-229-house-sunbeam": {
+      "kind": "Prop",
+      "identifier": "rr/house-sunbeam",
+      "position": [
+        -56949.195,
+        1649.033,
+        -72474.292
+      ],
+      "rotation": [
+        0.0,
+        94.116,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-230-cass-company-house-red-trim": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+      "position": [
+        -56949.876,
+        1648.885,
+        -72503.887
+      ],
+      "rotation": [
+        0.0,
+        358.866,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-230-cass-company-house-red-trim-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 17.89,
+      "sizeZ": 12.42,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56949.899,
+        1648.835,
+        -72502.447
+      ],
+      "rotation": [
+        0.0,
+        358.866,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-231-wellington-school": {
+      "kind": "Prop",
+      "identifier": "rr/school-01",
+      "position": [
+        -56872.3,
+        1651.875,
+        -72148.41
+      ],
+      "rotation": [
+        0.0,
+        270.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-232-st.-anthonys-mission": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+      "position": [
+        -56915.08,
+        1651.528,
+        -72194.81
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-town"
+    },
+    "we-town-232-st.-anthonys-mission-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 7.84,
+      "sizeZ": 16.87,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -56915.08,
+        1651.478,
+        -72194.935
+      ],
+      "rotation": [
+        0.0,
+        0.0,
         0.0
       ],
       "scale": [
@@ -255443,981 +256418,6 @@
       ],
       "folder": "Fwe-town-trees"
     },
-    "we-town-206-town-house-01": {
-      "kind": "Prop",
-      "identifier": "rr/town-house-01",
-      "position": [
-        -56907.21,
-        1653.015,
-        -72067.655
-      ],
-      "rotation": [
-        0.0,
-        267.202,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-207-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56911.035,
-        1652.726,
-        -72084.119
-      ],
-      "rotation": [
-        0.0,
-        265.655,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-207-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56912.884,
-        1652.676,
-        -72084.26
-      ],
-      "rotation": [
-        0.0,
-        265.655,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-208-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -56879.604,
-        1652.811,
-        -72066.556
-      ],
-      "rotation": [
-        0.0,
-        89.535,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-209-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56880.919,
-        1652.629,
-        -72080.541
-      ],
-      "rotation": [
-        0.0,
-        263.736,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-209-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56882.763,
-        1652.579,
-        -72080.743
-      ],
-      "rotation": [
-        0.0,
-        263.736,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-210-1860s-farm-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -56851.751,
-        1652.989,
-        -72064.423
-      ],
-      "rotation": [
-        0.0,
-        358.169,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-211-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56849.019,
-        1652.738,
-        -72075.705
-      ],
-      "rotation": [
-        0.0,
-        271.64,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-211-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56850.873,
-        1652.688,
-        -72075.651
-      ],
-      "rotation": [
-        0.0,
-        271.64,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-212-bungalow-01": {
-      "kind": "Prop",
-      "identifier": "rr/bungalow-01",
-      "position": [
-        -57166.531,
-        1653.371,
-        -72150.824
-      ],
-      "rotation": [
-        0.0,
-        273.394,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-213-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57171.602,
-        1653.5,
-        -72134.714
-      ],
-      "rotation": [
-        0.0,
-        87.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-213-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57169.749,
-        1653.45,
-        -72134.626
-      ],
-      "rotation": [
-        0.0,
-        87.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-214-1860s-farm-house": {
-      "kind": "Prop",
-      "identifier": "rr/1860s-farm-house",
-      "position": [
-        -57137.406,
-        1653.072,
-        -72155.487
-      ],
-      "rotation": [
-        0.0,
-        182.66,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-215-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -57132.439,
-        1653.132,
-        -72139.555
-      ],
-      "rotation": [
-        0.0,
-        5.418,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-215-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57132.125,
-        1653.082,
-        -72141.011
-      ],
-      "rotation": [
-        0.0,
-        5.418,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-216-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -57110.263,
-        1653.188,
-        -72151.821
-      ],
-      "rotation": [
-        0.0,
-        85.606,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-216-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57108.827,
-        1653.138,
-        -72151.716
-      ],
-      "rotation": [
-        0.0,
-        85.606,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-217-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -57106.092,
-        1653.228,
-        -72127.583
-      ],
-      "rotation": [
-        0.0,
-        350.375,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-217-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57105.411,
-        1653.178,
-        -72128.908
-      ],
-      "rotation": [
-        0.0,
-        350.375,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-218-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -57080.331,
-        1652.977,
-        -72152.162
-      ],
-      "rotation": [
-        0.0,
-        89.051,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-218-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57078.891,
-        1652.927,
-        -72152.143
-      ],
-      "rotation": [
-        0.0,
-        89.051,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-219-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57081.803,
-        1653.066,
-        -72136.289
-      ],
-      "rotation": [
-        0.0,
-        94.407,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-219-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57079.954,
-        1653.016,
-        -72136.432
-      ],
-      "rotation": [
-        0.0,
-        94.407,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-220-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -57343.921,
-        1651.0,
-        -72354.868
-      ],
-      "rotation": [
-        0.0,
-        180.311,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-221-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -57359.098,
-        1650.987,
-        -72354.154
-      ],
-      "rotation": [
-        0.0,
-        346.998,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-221-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57359.515,
-        1650.937,
-        -72352.346
-      ],
-      "rotation": [
-        0.0,
-        346.998,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-222-farm-house-02": {
-      "kind": "Prop",
-      "identifier": "rr/farm-house-02",
-      "position": [
-        -57342.166,
-        1651.349,
-        -72320.223
-      ],
-      "rotation": [
-        0.0,
-        92.3,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-223-cass-company-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house",
-      "position": [
-        -56643.025,
-        1648.099,
-        -72371.264
-      ],
-      "rotation": [
-        0.0,
-        178.864,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-223-cass-company-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56643.001,
-        1648.049,
-        -72372.704
-      ],
-      "rotation": [
-        0.0,
-        178.864,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-224-wp-y-carcross-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -56625.027,
-        1647.991,
-        -72371.882
-      ],
-      "rotation": [
-        0.0,
-        174.237,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-224-wp-y-carcross-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56624.841,
-        1647.941,
-        -72373.728
-      ],
-      "rotation": [
-        0.0,
-        174.237,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-225-suburban-cottage-01": {
-      "kind": "Prop",
-      "identifier": "rr/suburban-cottage-01",
-      "position": [
-        -56645.388,
-        1648.5,
-        -72331.611
-      ],
-      "rotation": [
-        0.0,
-        355.694,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-226-town-house-01": {
-      "kind": "Prop",
-      "identifier": "rr/town-house-01",
-      "position": [
-        -56905.47,
-        1648.795,
-        -72474.936
-      ],
-      "rotation": [
-        0.0,
-        181.097,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-227-house-sunbeam": {
-      "kind": "Prop",
-      "identifier": "rr/house-sunbeam",
-      "position": [
-        -56905.395,
-        1648.549,
-        -72502.021
-      ],
-      "rotation": [
-        0.0,
-        267.814,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-228-rex-am-barn": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.rex-house-pack4/rex-am-barn",
-      "position": [
-        -56886.337,
-        1648.25,
-        -72506.861
-      ],
-      "rotation": [
-        0.0,
-        97.974,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-228-rex-am-barn-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 8.96,
-      "sizeZ": 10.54,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56887.805,
-        1648.2,
-        -72507.11
-      ],
-      "rotation": [
-        0.0,
-        97.974,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-229-house-sunbeam": {
-      "kind": "Prop",
-      "identifier": "rr/house-sunbeam",
-      "position": [
-        -56949.195,
-        1649.033,
-        -72474.292
-      ],
-      "rotation": [
-        0.0,
-        94.116,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-230-cass-company-house-red-trim": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
-      "position": [
-        -56949.876,
-        1648.885,
-        -72503.887
-      ],
-      "rotation": [
-        0.0,
-        358.866,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-230-cass-company-house-red-trim-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 17.89,
-      "sizeZ": 12.42,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56949.899,
-        1648.835,
-        -72502.447
-      ],
-      "rotation": [
-        0.0,
-        358.866,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-231-wellington-school": {
-      "kind": "Prop",
-      "identifier": "rr/school-01",
-      "position": [
-        -56872.3,
-        1651.875,
-        -72148.41
-      ],
-      "rotation": [
-        0.0,
-        270.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-232-st.-anthonys-mission": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
-      "position": [
-        -56915.08,
-        1651.528,
-        -72194.81
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
-    "we-town-232-st.-anthonys-mission-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 7.84,
-      "sizeZ": 16.87,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -56915.08,
-        1651.478,
-        -72194.935
-      ],
-      "rotation": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-town"
-    },
     "we-town-tr-488": {
       "kind": "RectangleMask",
       "sizeX": 3.0,
@@ -256599,32 +256599,6 @@
         1.0
       ],
       "folder": "Fwe-town-trees"
-    },
-    "we-town-tr-495": {
-      "kind": "RectangleMask",
-      "sizeX": 16.0,
-      "sizeZ": 146.0,
-      "order": 4,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": false,
-      "biomeClass": 80,
-      "position": [
-        -57542.35,
-        1651.738,
-        -72367.884
-      ],
-      "rotation": [
-        0.0,
-        289.095,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-streets"
     },
     "my-town-st-main": {
       "kind": "Builtin",
@@ -917369,33 +917343,6 @@
       "name": "Trees",
       "parent": "Flt-farm-av"
     },
-    "Fwe-town": {
-      "name": "Wellington"
-    },
-    "Fwe-town-depot": {
-      "name": "Depot",
-      "parent": "Fwe-town"
-    },
-    "Fwe-town-streets": {
-      "name": "Streets",
-      "parent": "Fwe-town"
-    },
-    "Fwe-town-town": {
-      "name": "Town",
-      "parent": "Fwe-town"
-    },
-    "Fwe-town-wye park": {
-      "name": "Wye park",
-      "parent": "Fwe-town"
-    },
-    "Fwe-town-yards": {
-      "name": "Yards",
-      "parent": "Fwe-town"
-    },
-    "Fwe-town-trees": {
-      "name": "Trees",
-      "parent": "Fwe-town"
-    },
     "Fdy": {
       "name": "Dyer (Mount Royal Copper)"
     },
@@ -917761,6 +917708,33 @@
     "Flt-gfi-grasshopper flat tie camp": {
       "name": "Grasshopper Flat Tie Camp",
       "parent": "Flt-gfi"
+    },
+    "Fwe-town": {
+      "name": "Wellington"
+    },
+    "Fwe-town-depot": {
+      "name": "Depot",
+      "parent": "Fwe-town"
+    },
+    "Fwe-town-streets": {
+      "name": "Streets",
+      "parent": "Fwe-town"
+    },
+    "Fwe-town-town": {
+      "name": "Town",
+      "parent": "Fwe-town"
+    },
+    "Fwe-town-wye park": {
+      "name": "Wye park",
+      "parent": "Fwe-town"
+    },
+    "Fwe-town-yards": {
+      "name": "Yards",
+      "parent": "Fwe-town"
+    },
+    "Fwe-town-trees": {
+      "name": "Trees",
+      "parent": "Fwe-town"
     }
   }
 }

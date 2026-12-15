@@ -99,7 +99,9 @@ S.street('wye', 'Wye Street', wye_pts, 10.0, running=True)
 # Front Street: west from the depot square along the north side of the tracks
 # Dirt, not the game's road mesh: tried 2026-12-11, it is asphalt and clips the ground. Land cover can't set streets
 # apart either (Dirt, Bare and Built all draw the same base ground slot; a desert.json tint on one slot moved nothing).
-S.street('front', 'Front Street', [P(651, -67.5), P(505, -67.5)], 10.0, ends=(0.0, 2.0))
+# Brought 8 m toward the tracks (2026-12-14, author: "a wide bare strip between it and the tracks"; was off -67.5, its edge
+# 16 m from the nearest track): now its edge is 8 m from it, and the row's fronts stand 1 m off the street (setback 6).
+S.street('front', 'Front Street', [P(651, -59.5), P(505, -59.5)], 10.0, ends=(0.0, 2.0))
 for key, nm, x, z1 in (('100e', '100 East', X100E, Z300N), ('200e', '200 East', X200E, Z300N),
                        ):
     S.street(key, nm, [(x, zM(x)), (x, z1)], 8.0)
@@ -182,8 +184,8 @@ S.row('front', 'R', 13.0, [FF('Silver Dollar saloon', v=1), 0.4, {'id': T_ + 'te
       FF('Chop house', v=2), 0.4, FF('Saloon', 'mow21-terrah-first-floor-offset-door', v=3), 3.0,
       {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Laundry'}, 3.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Freight forwarder'}, 3.0,
-      {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Trainmen\'s bunkhouse'}], 8.0)
-S.row('front', 'R', S.s_of('front', x=-57578), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Wellington Commercial Co.'}], 8.0)
+      {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Trainmen\'s bunkhouse'}], 6.0)
+S.row('front', 'R', S.s_of('front', x=-57578), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Wellington Commercial Co.'}], 6.0)
 # 200 West and 100 West, the blocks north of the square and Main: business giving way to houses
 S.row('200w', 'L', 30.0, [FF('Assay office', v=2), 2.0, {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Telegraph office'}, 3.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0)
@@ -327,12 +329,16 @@ for key in ('100n', '100n-e', '200n', '300n', '100e', '200e', '300e', '400e', '4
 # brush along both ditches (land cover Shrub: sage ground and bushes) shows where it runs (2026-12-13)
 for side in ('L', 'R'):
     S.street_trees('smelter', side, 0.0, S.streets['smelter']['s'][-1], width=3.0, label='Smelter Road brush', biome=40)
-# Front Street: the fetched land cover's Built (the real town's footprint, which the game draws as light town ground)
-# stops at x -57500, and west of it the street's Dirt drew the same as the bare desert, so Front Street looked missing
-# in front of its row (author, 2026-12-13, screenshot). Built under it, as the pads have, over the road's Dirt (order 4).
-# Wide enough to cover the road's own Dirt, which fades out 2.5 m past its edge, with a soft 3 m edge of its own: the
-# first band (street + 2 m, 1 m falloff) left a hard line along the street (author, 2026-12-13, screenshot).
-S.trees(S.streets['front']['P'], S.streets['front']['width'] + 6.0, 'Front Street ground', folder='Streets', clear=0.0, biome=80, order=4, falloff=3.0)
+# Front Street's ground: the fetched land cover's Built (the real town's footprint, which the game draws as light town
+# ground) stops at x -57500, and west of it the street's Dirt drew the same as the bare desert, so Front Street looked
+# missing (author, 2026-12-13, screenshots). A Built mask band (biome 80, 2026-12-13) didn't show in game: only the
+# tiles' own land cover draws that light ground. So the street and its frontage are painted Built into the tiles
+# themselves: lore/wellington/town/cover.json, tools/cover_paint.py (2026-12-14), written from here.
+# The band: from 1 m past the street's track-side edge (off -59.5 + 6) to 1 m behind the row's fronts (setback 6):
+# half 6.5 on a line 0.5 m north of the street's centreline, the last 1.5 m dithered.
+json.dump({'paints': [{'name': 'Front Street (street and frontage)', 'class': 80, 'half': 6.5, 'fuzz': 1.5,
+                       'line': [[round(float(v), 2) for v in P(s_, -60.0)] for s_ in (651.0, 505.0)]}]},
+          open(os.path.join(HERE, 'cover.json'), 'w'), indent=1)
 
 # ---- check, draw, write -------------------------------------------------------------------------------------------
 probs = S.check()
