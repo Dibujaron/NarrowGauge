@@ -11,6 +11,12 @@ keeps area industries). Its platform span is either on a plan track ({"plan", "t
 line around the town's area position ({"line": "ml", "half": 80}, or around "km" on the line: the line's track from 80 m before to 80 m after the
 point nearest the area). Running times: track distance between the stations at --speed.
 
+Station agents (2026-12-14): the base map's way to see a stop's passengers is a `station-agent` builtin at each depot
+(an invisible box; hover: "N passengers waiting", click: the station window). One per station, id <depot object id>-agent (so a branch town's agent is hidden and shown with its town, src/Progression.cs
+BranchTowns' prefixes), or agent-<id> with no depot: on the
+platform side of the station track, 3 m from the rail toward the station's depot building (the nearest object with
+"depot" in its id within 300 m of the platform's middle, not a pad or road), facing it; with no depot found, 3.5 m off the platform's middle.
+
 usage: python tools/stations_to_map.py [--write]
 """
 import argparse, json, math, os, sys
@@ -110,11 +116,45 @@ for lid, ln in spec['lines'].items():
         keys['bcdefghijklmnopqrstuvwxyz'[k]] = e   # the game's entry keys: lowercase letters, not ending in 'a' (FractionalIndex)
     lines[lid] = {'name': ln['name'], 'order': ln.get('order', 100), 'stations': keys}
     print(f"  line {lid}: " + ' - '.join(ln['stations']))
+OBJ = M.setdefault('objects', {})
+DEPOTS = [(k, np.array(v['position'], dtype=float)) for k, v in OBJ.items()
+          if 'depot' in k and v.get('kind') == 'Prop' and not k.endswith('-pad') and 'saloon' not in k]
+agents = {}
+for sid, st in stations.items():
+    locs = st['passengerStop']['trackSpans'][f'{sid}-platform']
+    pref = locs[0].split('|')[0].rsplit('-', 2)[0] + '-'          # S-yd-we- or S-ml-
+    mx, mz = where[sid]
+    near = [(np.hypot(q[0] - mx, q[2] - mz), k, q) for k, q in DEPOTS]
+    near = [t for t in near if t[0] < 300]
+    target = min(near, key=lambda t: t[0])[2] if near else None
+    tx, tz = (target[0], target[2]) if target is not None else (mx, mz)
+    best = None                                                   # the track point nearest the depot (or the platform's middle)
+    for k in S:
+        if not k.startswith(pref): continue
+        P, _ = curve(k)
+        if np.hypot(P[0, 0] - mx, P[0, 2] - mz) > 400: continue
+        e = np.hypot(P[:, 0] - tx, P[:, 2] - tz); i = int(np.argmin(e))
+        if best is None or e[i] < best[0]: best = (e[i], P[i], P[max(i - 1, 0)], P[min(i + 1, len(P) - 1)])
+    _, q, q0, q1 = best
+    if target is not None and best[0] > 1.0:
+        u = np.array([tx - q[0], tz - q[2]]); u /= np.linalg.norm(u)
+    else:                                                         # no depot: off the track's left side
+        t = np.array([q1[0] - q0[0], q1[2] - q0[2]]); t /= np.linalg.norm(t); u = np.array([-t[1], t[0]])
+    off = 3.0 if target is not None else 3.5
+    x, z = q[0] + u[0] * off, q[2] + u[1] * off
+    yaw = math.degrees(math.atan2(u[0], u[1])) % 360
+    aid = (min(near, key=lambda t: t[0])[1] + '-agent') if near else f'agent-{sid}'
+    agents[aid] = {'kind': 'Builtin', 'builtinId': 'station-agent', 'params': {'station': sid},
+                              'position': [round(float(x), 3), round(float(q[1]) + 0.5, 3), round(float(z), 3)],
+                              'rotation': [0.0, round(yaw, 2), 0.0], 'scale': [3.0, 3.5, 1.0]}
+    print(f"  {sid:14s} {aid}  (track {best[0]:.0f} m from {'the depot' if near else 'the platform middle'})")
 if not a.write: sys.exit(0)
+for k in [k for k, v in OBJ.items() if v.get('builtinId') == 'station-agent' and v.get('params', {}).get('station') in spec['stations']]: del OBJ[k]
+OBJ.update(agents)
 ops = M['ops']
 ops['stations'] = {k: v for k, v in ops.get('stations', {}).items() if k not in spec['stations']} | stations
 ops['lines'] = lines   # the spec holds every line (one main, branches each on their own junction): old ids go
 for (area, dep), ind in depots.items(): AREAS[area].setdefault('industries', {})[dep] = ind
 import span_orient; span_orient.orient(M)   # spans point inward, as the game reads them
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
-print(f'{mp}: wrote {len(stations)} stations, {len(lines)} lines')
+print(f'{mp}: wrote {len(stations)} stations, {len(agents)} station agents, {len(lines)} lines')

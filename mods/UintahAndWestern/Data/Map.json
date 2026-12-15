@@ -913106,6 +913106,402 @@
         "extendStart": false,
         "extendEnd": false
       }
+    },
+    "we-town-007-union-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "wellington"
+      },
+      "position": [
+        -57502.711,
+        1652.274,
+        -72430.814
+      ],
+      "rotation": [
+        0.0,
+        19.59,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-mm-000-minnie-maud-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "minnie-maud"
+      },
+      "position": [
+        -37969.425,
+        2107.322,
+        -46541.379
+      ],
+      "rotation": [
+        0.0,
+        176.5,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-ha-000-harper-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "harper"
+      },
+      "position": [
+        -24311.465,
+        1861.006,
+        -43695.534
+      ],
+      "rotation": [
+        0.0,
+        226.15,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-du-000-dutch-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "dutch"
+      },
+      "position": [
+        -18033.632,
+        1780.661,
+        -42752.342
+      ],
+      "rotation": [
+        0.0,
+        45.91,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-gl-000-gilsonite-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "gilsonite"
+      },
+      "position": [
+        -7564.408,
+        1857.192,
+        -19021.079
+      ],
+      "rotation": [
+        0.0,
+        260.87,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "my-bldg-000-myton-depot-and-general-offices-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "myton"
+      },
+      "position": [
+        -19.963,
+        1550.815,
+        -55.832
+      ],
+      "rotation": [
+        0.0,
+        294.28,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "agent-lake-fork-jct": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "lake-fork-jct"
+      },
+      "position": [
+        62.945,
+        1547.627,
+        1331.59
+      ],
+      "rotation": [
+        0.0,
+        306.26,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-ro-000-roosevelt-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "roosevelt"
+      },
+      "position": [
+        6232.568,
+        1555.045,
+        11678.302
+      ],
+      "rotation": [
+        0.0,
+        293.14,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-fd-000-fort-duchesne-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "fort-duchesne"
+      },
+      "position": [
+        17580.604,
+        1523.023,
+        10436.61
+      ],
+      "rotation": [
+        0.0,
+        171.48,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "ve-town-000-vernal-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "vernal"
+      },
+      "position": [
+        44978.47,
+        1630.149,
+        29033.29
+      ],
+      "rotation": [
+        0.0,
+        269.81,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "agent-dyer": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "dyer"
+      },
+      "position": [
+        41925.51,
+        2982.565,
+        60145.714
+      ],
+      "rotation": [
+        0.0,
+        217.25,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-th-000-theodore-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "theodore"
+      },
+      "position": [
+        -28715.156,
+        1681.726,
+        -3561.277
+      ],
+      "rotation": [
+        0.0,
+        203.77,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-tbn-000-tabiona-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "tabiona"
+      },
+      "position": [
+        -55034.978,
+        1990.756,
+        17797.608
+      ],
+      "rotation": [
+        0.0,
+        60.0,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-hn-000-hanna-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "hanna"
+      },
+      "position": [
+        -59467.777,
+        2057.917,
+        23122.015
+      ],
+      "rotation": [
+        0.0,
+        42.46,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-up-000-upalco-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "upalco"
+      },
+      "position": [
+        -13382.261,
+        1756.109,
+        9117.891
+      ],
+      "rotation": [
+        0.0,
+        193.2,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-al-000-altamont-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "altamont"
+      },
+      "position": [
+        -19068.02,
+        1946.74,
+        18326.418
+      ],
+      "rotation": [
+        0.0,
+        56.6,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-mth-000-mountain-home-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "mountain-home"
+      },
+      "position": [
+        -27730.785,
+        2136.014,
+        22748.051
+      ],
+      "rotation": [
+        0.0,
+        290.64,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
+    },
+    "lt-ml-000-moon-lake-depot-agent": {
+      "kind": "Builtin",
+      "builtinId": "station-agent",
+      "params": {
+        "station": "moon-lake"
+      },
+      "position": [
+        -36403.959,
+        2471.896,
+        40663.193
+      ],
+      "rotation": [
+        0.0,
+        58.36,
+        0.0
+      ],
+      "scale": [
+        3.0,
+        3.5,
+        1.0
+      ]
     }
   },
   "narrowGauge": {

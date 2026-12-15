@@ -589,14 +589,15 @@ namespace UintahAndWestern
                     // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
                     // a switch): the Gn-16 near the bumper, tender toward it, facing out.
                     Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
-                    // Wellington Yard 1 (341 m between its ladders): ten boxcars and two flats, from the east end.
-                    Placement(go.transform, "S-yd-we-d97a-0291|b|2.0",
+                    // Wellington Yard 1 (301 m clear between its ladders): ten boxcars and two flats, mid-track (2026-12-14: from 2 m
+                    // off the east ladder they fouled its switches), the cut's east end 73 m in.
+                    Placement(go.transform, "S-yd-we-27d9-0290|b|30.0",
                         new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Flatcar, Flatcar },
                         WellingtonYard1, 12 * 13f),
                     // Myton Yard 3 (304 m), mid-track: six ore hoppers for Dyer.
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 6).ToArray(), MytonYard3, 6 * 10f),
                     // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
-                    Placement(go.transform, "S-yd-we-e443-0298|b|2.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
+                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
                         WellingtonYard2, 2 * 13f + 3 * 12f),
                 }.Where(p => p != null).ToArray();
                 if (missing.Count > 0)
