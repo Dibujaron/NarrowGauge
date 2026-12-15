@@ -165,7 +165,7 @@ namespace NarrowGauge
                 Order order = orders[i];
                 while (!order.Quantity.IsZero() && free.Count > 0)
                 {
-                    Car car = Nearest(free.Where(c => Fits(c, order)), order.Destination);
+                    Car car = Nearest(MostSpecialized(free.Where(c => Fits(c, order))), order.Destination);
                     if (car == null) break;
                     if (!Wanted(order, car, orders)) break;
                     free.Remove(car);
@@ -245,6 +245,30 @@ namespace NarrowGauge
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// The fitting cars that can carry the fewest kinds of load (author, 2026-12-14): a hopper or a tank car
+        /// before a boxcar, which can take almost anything and is wanted for that. The nearest of these is chosen.
+        /// </summary>
+        private static IEnumerable<Car> MostSpecialized(IEnumerable<Car> cars)
+        {
+            List<Car> list = cars.ToList();
+            if (list.Count < 2) return list;
+            int least = list.Min(Versatility);
+            return list.Where(c => Versatility(c) == least);
+        }
+
+        private static readonly Dictionary<string, int> VersatilityCache = new Dictionary<string, int>();
+
+        /// <summary>How many of the game's loads a car's definition can carry (cached per definition).</summary>
+        private static int Versatility(Car car)
+        {
+            string id = car.DefinitionInfo.Identifier;
+            if (VersatilityCache.TryGetValue(id, out int n)) return n;
+            n = CarLoadLibrary.AllLoads.Count(l => l != null && car.Definition.TryGetLoadSlotIndex(l, out _));
+            VersatilityCache[id] = n;
+            return n;
         }
 
         private static Car Nearest(IEnumerable<Car> cars, OpsCarPosition destination)
