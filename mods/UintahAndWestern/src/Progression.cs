@@ -496,6 +496,23 @@ namespace UintahAndWestern
         private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
         private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
 
+        // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
+        // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
+        // work gondolas, bought together for ore and ballast, a darker brown-red. The game would otherwise pick at random.
+        private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
+        {
+            [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
+            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red",
+        };
+
+        private static void SetPaint(Car car, string styleId)
+        {
+            Value old = car.KeyValueObject["style"];
+            var style = old.Type == KeyValue.Runtime.ValueType.Dictionary ? old.DictionaryValue.ToDictionary(kv => kv.Key, kv => kv.Value) : new Dictionary<string, Value>();
+            style["id"] = Value.String(styleId); // keeps any inline overrides (the lettering)
+            car.KeyValueObject["style"] = Value.Dictionary(style);
+        }
+
         /// <summary>
         /// Wear per car, in placement order for each identifier (an engine and its tender share a row):
         /// condition, and overhaul intervals run since the last overhaul. Each full interval takes 10% off the
@@ -710,6 +727,7 @@ namespace UintahAndWestern
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
                 car.SetHandbrake(true); // CompanyModeSetup places cuts with no handbrakes; the yards are not dead level
+                if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
                 if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }

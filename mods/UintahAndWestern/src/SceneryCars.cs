@@ -26,26 +26,33 @@ namespace UintahAndWestern
     internal static class SceneryCars
     {
         private const string Hopper = "rr/hm-hopper02", Boxcar = "rr/xm-boxcar05", Tank = "rr/tm-tankcar02";
-        private const string MineralRed = "rr/style-mineral-red", Tuscan = "rr/style-tuscan";
+        // Paint: the browns and reds of the day, one car to the next (each road its own, and each car its own age).
+        private const string MineralRed = "rr/style-mineral-red", Tuscan = "rr/style-tuscan", OxideRed = "rr/style-oxide-red",
+            DarkBrown = "rr/style-dark-brown", BrownRed = "rr/style-oxide-brown-red", Muddy = "rr/style-muddy-brown",
+            NearBlack = "rr/style-near-black", TankBlack = "rr/style-tank-black";
 
+        // Roads (author, 2026-12-14: not all Rio Grande; some interchanged from nearby roads). The D&RG is the connection,
+        // so most cars are its own, some still lettered RGW (merged 1908); the rest came on through Salt Lake City or Carbon
+        // County: Union Pacific and its Oregon Short Line, the Southern Pacific, the Western Pacific (1910), the Utah Railway
+        // (1914, Carbon County coal), and the tank lines (tank cars were private: UTLX, GATX).
         private static readonly (string def, string mark, string style, string segment, float distance, bool endIsA)[] Cars =
         {
-            (Hopper, "RGW", MineralRed, "S-yd-sm-52ce-0072", 19.270f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-sm-52ce-0072", 8.098f, false),
-            (Hopper, "RGW", MineralRed, "S-yd-sm-5946-0073", 18.237f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-sm-5946-0073", 7.065f, false),
-            (Boxcar, "RGW", Tuscan, "S-yd-sm-ad70-0069", 6.358f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-sm-52ce-0072", 19.270f, false),   // smelter siding: coal in, matte out
+            (Hopper, "UTAH", NearBlack, "S-yd-sm-52ce-0072", 8.098f, false),
+            (Hopper, "RGW", BrownRed, "S-yd-sm-5946-0073", 18.237f, false),
+            (Hopper, "D&RG", Muddy, "S-yd-sm-5946-0073", 7.065f, false),
+            (Boxcar, "UP", OxideRed, "S-yd-sm-ad70-0069", 6.358f, false),
             (Boxcar, "D&RG", Tuscan, "S-yd-sm-1341-0070", 15.054f, false),
             // Wellington transfer docks, standard-gauge stubs (from the bumper back)
-            (Boxcar, "D&RG", Tuscan, "S-yd-we-35ce-0338", 8f, false),          // general transfer dock
-            (Boxcar, "RGW", Tuscan, "S-yd-we-35ce-0338", 22f, false),
-            (Boxcar, "D&RG", Tuscan, "S-yd-we-3e0e-0337", 2.666f, false),
-            (Tank, "D&RG", null, "S-yd-we-7f4a-0348", 8f, false),            // liquid transfer
-            (Tank, "D&RG", null, "S-yd-we-7f4a-0348", 21f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 7f, false),   // coal transload
-            (Hopper, "RGW", MineralRed, "S-yd-we-1e22-0360", 18f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 29f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 40f, false),
+            (Boxcar, "D&RG", MineralRed, "S-yd-we-35ce-0338", 8f, false),      // general transfer dock
+            (Boxcar, "OSL", DarkBrown, "S-yd-we-35ce-0338", 22f, false),
+            (Boxcar, "SP", BrownRed, "S-yd-we-3e0e-0337", 2.666f, false),
+            (Tank, "UTLX", TankBlack, "S-yd-we-7f4a-0348", 8f, false),        // liquid transfer
+            (Tank, "GATX", TankBlack, "S-yd-we-7f4a-0348", 21f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 7f, false),    // coal transload
+            (Hopper, "UTAH", NearBlack, "S-yd-we-1e22-0360", 18f, false),
+            (Hopper, "D&RG", Muddy, "S-yd-we-1e22-0360", 29f, false),
+            (Hopper, "UTAH", NearBlack, "S-yd-we-1e22-0360", 40f, false),
         };
 
         internal static void Place()
