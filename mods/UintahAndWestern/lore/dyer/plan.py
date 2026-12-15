@@ -69,7 +69,7 @@ ore = [t for t in tracks if t.name.startswith('Ore track')][0]
 # beside the last of the Vernal Sub, fed by a stub trailing off the terminal's first straight: an engine off the train
 # runs back down the main, through the switch and onto the table. One track on the table (it turns end for end).
 # Last in the plan so the ids of the tracks before it stay put (the main's split at the switch aside).
-TT_R, TT_STOPS, TT_OFF, TT_SW = 15.0, 36, -21.0, 70.0          # pit radius (fixed), stops, offset (left), switch (m along the main)
+TT_R, TT_STOPS, TT_OFF, TT_SW = 15.0, 36, -32.0, 70.0          # pit radius (fixed), stops, offset (left), switch (m along the main)
 TTK = T(turnout_to_offset(M, TT_SW, TT_OFF, 0.0, R=40.0, frog=25.0, name='Turntable track', kind='engine', reverse=True))
 TTK.straight(10.0)                                              # onto the table's rim, square to it
 (xr, zr), br = TTK.end, TTK.b
@@ -80,7 +80,7 @@ features.append(('Turntable (30 m)', xt, zt, br, 2 * TT_R, 2 * TT_R))
 # its pad (tools/pit_dig.py, plan.json "pit"): level 0.6 m under the rim (the rim's node height, from yard_to_map's
 # report: the formation, as roadbed.py puts it under the rail), 17 m round the centre: cut on the uphill side, filled
 # on the downhill side at the angle of repose. Rerun pit_dig.py if the table moves or the rim height changes.
-TT_RIM = 2982.09
+TT_RIM = 2981.99   # yard_to_map report, 2026-12-14 (table moved to 32 m off the main)
 PIT = {'face': 1.5, 'top': 12, 'parts': [
     {'kind': 'floor', 'name': 'Turntable pad', 'h': round(TT_RIM - 0.6, 2), 'radius': 17.0, 'lines': [[[round(xt, 2), round(zt, 2)], [round(xt + 0.5, 2), round(zt, 2)]]]},
     {'kind': 'heap', 'name': 'Turntable pad fill', 'half': 17.0, 'face': 0.7, 'noise': 0.0, 'seed': 1,

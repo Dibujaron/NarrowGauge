@@ -67,6 +67,15 @@ class Track:
             t = np.linspace(0, 1, max(2, int(m) + 1))[:, None]
             C = (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
             pts.append(C); sid += [k] * len(C)
+        # Turntable pits count as track: the game's pit model reaches 18.3 m from the centre (sharedassets5, Pit_LOD0),
+        # so a prop's clearance from track keeps it out of the pit too (2026-12-14: a Dyer cabin landed in the moved pit).
+        for k, t in (M['graph'].get('turntables') or {}).items():
+            c = np.array(t['position'], float)
+            if not (x0 - pad < c[0] < x1 + pad and z0 - pad < c[2] < z1 + pad): continue
+            g = np.arange(-18.0, 18.01, 1.0)
+            gx, gz = np.meshgrid(g, g); m = gx ** 2 + gz ** 2 <= 18.3 ** 2
+            C = np.c_[c[0] + gx[m], np.full(m.sum(), c[1]), c[2] + gz[m]]
+            pts.append(C); sid += [k] * len(C)
         self.P = np.vstack(pts); self.sid = np.array(sid)
         self.tree = cKDTree(self.P[:, [0, 2]])
     def dist(self, xz):
