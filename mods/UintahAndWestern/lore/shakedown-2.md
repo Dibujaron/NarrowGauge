@@ -30,6 +30,8 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 
 - [ ] **39**: `/tp gilsonite`. The mine's house track across the main from the depot is single-ended: one switch at the Wellington end and a 100 m stub, so the old far switch is gone and the main runs plain there. Behind the sacking house, three shafts stand along one vein, each a timber headframe (sheave, bucket, plank hoist shed) with a pale waste dump beside it. There's also a mine road along the vein, a freight wagon of ore sacks by the sacking house, the mine shed and the office. Check that nothing floats: the dumps sit into the slope with no pad, and the No. 3 dump has the most fall under it (3.2 m). Cars still load at the sacking house.
 
+- [ ] **37**: `/tp wells`. The pens sit on their pad. The wool house now stands level with the house track on a built-up pad about 3.4 m high, so its dock is at car-floor height. Check that the pad's fill looks like an embankment and not a cliff, and that the building isn't floating or buried at the downhill end.
+
 ## 5. Dyer
 - [ ] **22** Mine line: an Industrial Railways 0-4-0 Porter and five loaded ore cars (MRC) on the contour. They're not the player's: off the roster and braked. Without Industrial Railways installed they're skipped, with one log line.
 

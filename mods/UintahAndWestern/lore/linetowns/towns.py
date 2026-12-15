@@ -201,7 +201,13 @@ if want('wd'):
     so = outer_off(S, F, 0, sd, 20); n = F.toward_track(sd, 0)
     place_free(S, N_ + 'stockyard-pens', F.P(-25, sd * (so + 24)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
     place_free(S, 'rr/barn', F.P(25, sd * (so + 14)), n, label='Shearing shed', folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.5)
-    place_free(S, 'rr/freight-house-general', F.P(75, sd * (so + 10)), n, label='Wool house', folder='Shearing pens', rng=rng, clear=4.0, max_relief=4.5)
+    # the wool house at the house track's level (punchlist 37, 2026-12-14: it stood 4.5 m downhill of the track, the
+    # bales to be trucked up to the cars). The ground falls away on that side the whole length of the track (no bench
+    # within 2.4 m of the rail), so its foundation pad is built up to the rail instead, as a freight house's fill.
+    rw = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-wells-draw-00.npy'))
+    C_ = F.P(75, sd * (so + 10)); y_ = float(rw[int(np.argmin(np.hypot(rw[:, 0] - C_[0], rw[:, 1] - C_[1]))), 2]) - 0.6
+    print(f'   wool house pad at {y_:.1f} m, {y_ - S.ground.h(*C_):+.1f} m above the ground')
+    place_free(S, 'rr/freight-house-general', C_, n, label='Wool house', folder='Shearing pens', rng=rng, clear=4.0, max_relief=5.0, y=y_)
     S.street('road', 'Wells Draw road', frame_lines(F, 'road', -150, 140, sd * (so + 85)), 6.0, ends=(6.0, 6.0))
     place_free(S, 'rr/rural-house-01', F.P(25, sd * (so + 102)), n, label="Herder's house", folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.0)
     place_free(S, 'rr/utility-shed', F.P(45, sd * (so + 104)), n, label='Shed', folder='Shearing pens', rng=rng, clear=4.0, max_relief=3.0)
