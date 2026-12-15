@@ -44,7 +44,7 @@ Z_FLOOR = Z_SILL1 + 0.05       # top of the floor planks
 Z_TOP = 1.08                   # top of the sides (iron band)
 T_PLANK = 0.05                 # side and end planks
 Z_COUPLER = 0.50               # about 20 in, at the floor line; the Porter's is 0.62 and the link tilts
-BUMPER_OUT = 0.10              # bumper block past the end planks
+BUMPER_OUT = 0.07              # bumper block past the end planks
 HEAD = HL + BUMPER_OUT         # the bumper face, from the centre
 
 

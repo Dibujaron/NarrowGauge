@@ -15,8 +15,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -37,7 +37,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -2195,8 +2195,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -2217,7 +2217,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -4375,8 +4375,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -4397,7 +4397,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -6555,8 +6555,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -6577,7 +6577,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -8735,8 +8735,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -8757,7 +8757,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -10915,8 +10915,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -10937,7 +10937,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -13095,8 +13095,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -13117,7 +13117,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -15275,8 +15275,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -15297,7 +15297,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -17455,8 +17455,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -2.284,
+        "positionHead": 2.194,
+        "positionTail": -2.194,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -17477,7 +17477,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 4.567,
+        "length": 4.387,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -19633,8 +19633,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -19669,7 +19669,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -21909,8 +21909,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -21945,7 +21945,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -24185,8 +24185,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -24221,7 +24221,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -26461,8 +26461,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -26497,7 +26497,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -28737,8 +28737,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -28773,7 +28773,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -31013,8 +31013,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -31049,7 +31049,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -33289,8 +33289,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -33325,7 +33325,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -35565,8 +35565,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -35601,7 +35601,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -37841,8 +37841,8 @@
       "definition": {
         "kind": "SteamLocomotive",
         "publishedTractiveEffort": 4680,
-        "positionHead": 2.284,
-        "positionTail": -4.034,
+        "positionHead": 2.194,
+        "positionTail": -3.944,
         "mainDriverIndex": 0,
         "wheelsets": [
           {
@@ -37877,7 +37877,7 @@
         "maximumBoilerPressure": 160.0,
         "totalHeatingSurface": 210.0,
         "weightOnDrivers": 21600.0,
-        "length": 6.317,
+        "length": 6.137,
         "styles": {
           "Renderer.body": {
             "color": "353535",
@@ -40276,7 +40276,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -40642,7 +40642,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -41008,7 +41008,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -41374,7 +41374,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -41740,7 +41740,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -42106,7 +42106,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -42472,7 +42472,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -42838,7 +42838,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
@@ -43204,7 +43204,7 @@
           }
         ],
         "truckSeparation": 1.0,
-        "length": 2.6,
+        "length": 2.36,
         "couplerHeight": 0.5,
         "airHosePosition": [
           0.25,
