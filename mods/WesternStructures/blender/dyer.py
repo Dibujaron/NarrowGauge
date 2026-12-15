@@ -36,6 +36,7 @@ def args():
     p.add_argument("--tier", type=float, default=10.0, help="mill: depth of each tier up the hill (m)")
     p.add_argument("--sink", type=float, default=7.0)
     p.add_argument("--render")
+    p.add_argument("--cam", help="custom view: tx,ty,tz,dist,azimuth,elevation")
     p.add_argument("--fbx")
     return p.parse_args(argv)
 
@@ -148,7 +149,21 @@ def build_mill(o):
     hf = floors[-1] + 2.8
     xa, xb = x, x + 10.0
     E = hf + 9.0
-    b.box("siding", xa, xb, -hy * 0.7, hy * 0.7, hf - sink, E)
+    # the mine line runs in through an open door in the north-west gable (Blender -Y) to a bumper 5 m inside (U&W punchlist
+    # 44, 2026-12-14): the body is built around a 6 m vestibule, so the doorway's sides, head and back are the faces of the
+    # wall pieces around it, lined dark; a plank floor under the ties.
+    DX0, DX1, DH, DD = 52.8, 55.2, 2.9, 6.0                  # door x span, height over the floor, vestibule depth
+    gy0 = -hy * 0.7
+    b.box("siding", xa, xb, gy0 + DD, hy * 0.7, hf - sink, E)                # behind the vestibule
+    b.box("siding", xa, DX0, gy0, gy0 + DD, hf - sink, E)                   # beside it
+    b.box("siding", DX1, xb, gy0, gy0 + DD, hf - sink, E)
+    b.box("siding", DX0, DX1, gy0, gy0 + DD, hf + DH, E)                    # over it
+    b.box("stone", DX0, DX1, gy0, gy0 + DD, hf - sink, hf - 0.5)            # under its floor
+    b.box("deck", DX0, DX1, gy0 - 0.6, gy0 + DD, hf - 0.5, hf - 0.3)        # plank floor (the old sill, carried in)
+    b.box("window_dark", DX0, DX1, gy0 + DD - 0.04, gy0 + DD, hf - 0.3, hf + DH)   # back, sides and head in shadow
+    for xx0, xx1 in ((DX0, DX0 + 0.03), (DX1 - 0.03, DX1)):
+        b.box("window_dark", xx0, xx1, gy0 + 0.25, gy0 + DD - 0.04, hf - 0.3, hf + DH)
+    b.box("window_dark", DX0 + 0.03, DX1 - 0.03, gy0 + 0.25, gy0 + DD - 0.04, hf + DH - 0.03, hf + DH)
     r = gable_roof(b, "roof", (xa + xb) / 2, 5.0, E, 32, -hy * 0.7, hy * 0.7)
     for ey, d in ((-hy * 0.7, -0.1), (hy * 0.7, 0.1)):
         ya, yb = sorted((ey, ey + d))
@@ -159,11 +174,9 @@ def build_mill(o):
     # -Y, Unity +Z: the track's direction), floor level; the 2 ft track ends at it. Ore enters at the top of the mill.
     # (Until 2026-12-14 an aerial-tram terminal stood here; with no rope or towers it read as a broken deck.)
     gy = -hy * 0.7 - 0.1
-    b.box("window_dark", 52.8, 55.2, gy - 0.06, gy, hf, hf + 2.9)
     for xx in (52.6, 55.4):
         b.box("timber", xx - 0.2, xx + 0.2, gy - 0.2, gy, hf - 0.2, hf + 3.1)
     b.box("timber", 52.4, 55.6, gy - 0.22, gy, hf + 2.9, hf + 3.2)
-    b.box("deck", 52.2, 55.8, gy - 0.6, gy, hf - 0.5, hf - 0.3)                # sill under the track end's ties
     # boiler house stack beside the head house (steam for the crushers and rolls)
     b.cylinder("iron", xa - 2.5, hy * 0.7 + 2.0, floors[-1], floors[-1] + 22.0, 0.55, seg=14)
     return b.finish("dyer_mill")
@@ -207,10 +220,22 @@ def build_portal(o):
     b.box("flue_stone", -6.0, -W / 2 - 0.3, -2.0, 0.0, -sink, H + 2.2)
     b.box("flue_stone", W / 2 + 0.3, 6.0, -2.0, 0.0, -sink, H + 2.2)
     b.box("flue_stone", -W / 2 - 0.3, W / 2 + 0.3, -2.0, 0.0, H + 0.6, H + 2.2)
-    b.box("window_dark", -W / 2, W / 2, -1.9, -0.3, -0.05, H)               # the adit: a dark recess inside the collar (on a 30% slope the hill covers little behind it)
-    for s in (-1, 1):                                                        # timber set: posts and cap
-        b.box("timber", s * W / 2 - 0.15, s * W / 2 + 0.15, -0.6, 0.0, -0.2, H + 0.3)
-    b.box("timber", -W / 2 - 0.4, W / 2 + 0.4, -0.6, 0.0, H + 0.3, H + 0.62)
+    # the adit (U&W punchlist 44, 2026-12-14): open for 2.7 m, the 2 ft track running in on the carved floor (the map's
+    # rail runs 2.5 m past the collar's face), lined with lagging between timber sets that fade into a dark back.
+    # Its walls and roof run back past the collar to hide the carve's cut faces; the hill closes over the roof.
+    DEEP = 2.7
+    for s in (-1, 1):
+        x0_, x1_ = sorted((s * (W / 2 + 0.05), s * (W / 2 + 0.6)))
+        b.box("flue_stone", x0_, x1_, -DEEP - 0.6, -2.0, -sink, H + 1.0)     # rock beyond the collar
+        x0_, x1_ = sorted((s * (W / 2), s * (W / 2 + 0.05)))
+        b.box("window_dark", x0_, x1_, -DEEP, -0.6, -0.3, H)                 # lagging in shadow
+    b.box("flue_stone", -W / 2 - 0.6, W / 2 + 0.6, -DEEP - 0.6, -2.0, H + 0.6, H + 1.0)   # roof beyond the collar
+    b.box("window_dark", -W / 2, W / 2, -DEEP - 0.6, -DEEP, -0.6, H + 0.6)   # the dark back
+    b.box("window_dark", -W / 2, W / 2, -DEEP, -0.6, H, H + 0.05)            # lagging overhead
+    for y0, tm in ((-0.6, "timber"), (-1.5, "timber"), (-2.4, "window_dark")):   # timber sets, the last lost in the dark
+        for s in (-1, 1):
+            b.box(tm, s * W / 2 - 0.15, s * W / 2 + 0.15, y0, y0 + 0.3 if y0 < -0.6 else 0.0, -0.2, H + 0.3)
+        b.box(tm, -W / 2 - 0.4, W / 2 + 0.4, y0, y0 + 0.3 if y0 < -0.6 else 0.0, H + 0.3, H + 0.62)
     b.box("deck", -6.0, 6.0, -2.0, 0.3, H + 2.2, H + 2.35)                 # cap on the collar
     # (until 2026-12-14 a mine-car track ran out on a trestle to an ore house: now real 2 ft game track runs from the
     # adit to the mill, lore/dyer/mineline.py; the trestle was overgrown and the ore house's chute hung in the air)
@@ -229,6 +254,9 @@ def main():
         cam = {"mill": dict(target=(26, 0, 12), dist=95, azimuth=-150, elevation=20),
                "supply": dict(target=(5, 0, 4), dist=32, azimuth=-130, elevation=15),
                "portal": dict(target=(0, 6, 1), dist=30, azimuth=-60, elevation=22)}[o.kind]
+        if o.cam:
+            v = [float(c) for c in o.cam.split(",")]
+            cam = dict(target=tuple(v[:3]), dist=v[3], azimuth=v[4], elevation=v[5])
         kit.preview(o.render, **cam)
 
 
