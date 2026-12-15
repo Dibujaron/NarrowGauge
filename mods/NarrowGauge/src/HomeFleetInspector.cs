@@ -1,4 +1,5 @@
 using System.Linq;
+using HarmonyLib;
 using Model;
 using UI.Builder;
 using UI.Extensions;
@@ -20,6 +21,18 @@ namespace NarrowGauge
         internal static void Register()
         {
             UIExtensionRegistry.RegisterExtension<Car>("carInspector.operations", "narrowgauge.homefleet", null, 100, Build);
+        }
+
+        /// <summary>
+        /// The game clears every UI extension when a map loads or unloads (GlobalGameManager.ClearModRegistries,
+        /// StateManager on unload) and only re-runs the Main.rl scripts, so an extension registered once at mod load
+        /// is gone in game (2026-12-14: no Home Fleet section in the first test). Register again after each clear;
+        /// the registry replaces an entry with the same id.
+        /// </summary>
+        [HarmonyPatch(typeof(UIExtensionRegistry), nameof(UIExtensionRegistry.Clear))]
+        private static class ReRegister
+        {
+            private static void Postfix() => Register();
         }
 
         private static void Build(UIPanelBuilder builder, Car car)
