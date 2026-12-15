@@ -167,6 +167,7 @@ namespace NarrowGauge
                 {
                     Car car = Nearest(free.Where(c => Fits(c, order)), order.Destination);
                     if (car == null) break;
+                    if (!Wanted(order, car, orders)) break;
                     free.Remove(car);
                     Assign(car, order, interchange, null);
                     assigned++;
@@ -180,6 +181,51 @@ namespace NarrowGauge
         }
 
         /// <summary>
+        /// An empty is sent to a loader only while someone wants what it loads (2026-12-14, the first service in
+        /// game: a transfer dock's loaders order empties on their own production, and took every free boxcar for
+        /// freight nobody on the line had ordered). Under the base game an inbound load exists only because a
+        /// consignee ordered it; here the demand is the open load orders for the loader's load, at any home-fleet
+        /// interchange and not into the loader's own industry, counted in cars of this one's capacity, less what
+        /// already answers them: free cars loaded with it, and empties claimed for (or being loaded at) a loader
+        /// of it. Empty orders at anything but an IndustryLoader (an unloader's empties) are not gated.
+        /// </summary>
+        internal static bool Wanted(Order order, Car car, IEnumerable<Order> pending)
+        {
+            if (!order.Criteria.IsEmpty || order.Criteria.Load == null) return true;
+            if (!(ComponentFor(order.Destination.Identifier) is IndustryLoader loader)) return true;
+            Load load = order.Criteria.Load;
+            float capacity = Mathf.Max(1f, new OpsCarAdapter(car, Ops).QuantityOfLoad(load).capacity);
+            IEnumerable<Order> open = All.SelectMany(i => i.Orders.OfType<Order>()).Concat(pending ?? Enumerable.Empty<Order>());
+            int demand = 0;
+            foreach (Order o in open)
+            {
+                if (o.Criteria.IsEmpty || o.Criteria.Load?.id != load.id || o.Quantity.IsZero()) continue;
+                IndustryComponent to = ComponentFor(o.Destination.Identifier);
+                if (to != null && loader.Industry != null && to.Industry == loader.Industry) continue;
+                demand += o.Quantity.QuantityType == OrderQuantityType.CarCount
+                    ? o.Quantity.Count
+                    : Mathf.CeilToInt(o.Quantity.Amount / capacity);
+            }
+            if (demand == 0) return false;
+            int supply = 0;
+            foreach (Car c in TrainController.Shared.Cars)
+            {
+                if (!c.IsOwnedByPlayer) continue;
+                Value claim = c.KeyValueObject[KeyClaim];
+                if (!claim.IsNull && claim["load"].StringValue == load.id && c.Waybill.HasValue
+                    && c.Waybill.Value.Destination.Identifier == claim["destination"].StringValue)
+                {
+                    supply++; // on its way empty, or being loaded
+                    continue;
+                }
+                if (!IsFree(c)) continue;
+                CarLoadInfo? info = c.GetLoadInfo(load.id, out _);
+                if (info.HasValue && info.Value.Quantity > 0.001f && ShipsOn(info.Value.OriginId, order.Destination)) supply++;
+            }
+            return supply < demand;
+        }
+
+        /// <summary>
         /// A car an industry has just released: give it the oldest open order it can fill, on any home-fleet
         /// interchange. Returns false if none fits; the car stays free until the next service.
         /// </summary>
@@ -190,7 +236,7 @@ namespace NarrowGauge
                 List<IOrder> orders = interchange.Orders;
                 for (int i = 0; i < orders.Count; i++)
                 {
-                    if (!(orders[i] is Order order) || order.Quantity.IsZero() || !Fits(car, order)) continue;
+                    if (!(orders[i] is Order order) || order.Quantity.IsZero() || !Fits(car, order) || !Wanted(order, car, null)) continue;
                     Assign(car, order, interchange, releasedAt);
                     order.Quantity = order.Quantity.Subtracting(Share(car, order)).ClampAbove0();
                     if (order.Quantity.IsZero()) orders.RemoveAt(i);
