@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Game.Messages;
 using KeyValue.Runtime;
 using Model;
 using Model.Database;
+using Model.Ops;
+using Model.Ops.Definition;
 using Track;
 
 namespace UintahAndWestern
@@ -96,6 +99,103 @@ namespace UintahAndWestern
                 placed++;
             }
             Loader.Log($"Scenery cars: {placed} of {Cars.Length} on the Rio Grande's smelter siding and the docks' standard-gauge stubs, not the player's");
+            foreach (var t in Trains) PlaceTrain(t);
+        }
+
+        /// <summary>
+        /// Staged trains, not the player's (no "owned"), standing for the look of the place:
+        /// - The 2 ft lines worked (author, 2026-12-14, punchlist 22): Industrial Railways Porters and mine cars on the Dyer
+        ///   mine line (copper ore) and on a slag bank tipping track (coal standing in for slag: the game has no slag load).
+        ///   Industrial Railways is optional: without it these are skipped with one log line.
+        /// - A Rio Grande passenger train on the union depot's standard-gauge track at Wellington (punchlist 34): a base-game
+        ///   4-6-0 (there is no base-game 4-4-0) and three wooden coaches, the engine at the depot's west end.
+        /// The first car stands at the marker and the cut trails behind it, toward the far segments listed; a marker is
+        /// (segment, metres from the end named). Track ids from Data/Map.json (lore/dyer/mineline.py, the smelter's
+        /// plan.py, lore/wellington/plan.py).
+        /// </summary>
+        private static readonly (string name, string mark, (string def, string style, string load)[] cars, string segment, float distance, bool fromA, string[] far)[] Trains =
+        {
+            // Mount Royal Copper Co. owns both 2 ft lines (MRC). Dyer mine line (S-yd-dm-*): from the head house door (segment 0000's A end) to the portal. The dinky on the
+            // contour 2 m past the R 25 curve's head-house side, five loaded cars trailing toward the portal.
+            ("Dyer mine line", "MRC", new[]
+                {
+                    ("dibujaron/ir-porter-2ft", (string)null, (string)null),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-oxide", "rr/copper-ore"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-weathered", "rr/copper-ore"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-faded", "rr/copper-ore"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-oxide", "rr/copper-ore"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-weathered", "rr/copper-ore"),
+                },
+                "S-yd-dm-4ab7-0002", 2f, true, new[] { "S-yd-dm-4ab7-0002", "S-yd-dm-7f5c-0003" }),
+            // Wellington slag bank (S-yd-sm-*, noroadbed.json): the 60 m tipping track 0085, from the fan switch (A) to the
+            // bank's edge (B). Four loaded slag cars at the edge, the 0-4-2T behind them.
+            ("slag bank", "MRC", new[]
+                {
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-weathered", "rr/coal"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-faded", "rr/coal"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-weathered", "rr/coal"),
+                    ("dibujaron/ir-minecar-2ft", "dibujaron/ir-minecar-style-oiled", "rr/coal"),
+                    ("dibujaron/ir-porter042-2ft", (string)null, (string)null),
+                },
+                "S-yd-sm-377b-0085", 4f, false, new[] { "S-yd-sm-377b-0085" }),
+            // Wellington union depot, Rio Grande depot track (S-yd-we-0393..0405, s 390 on): the depot's centre is near 250 m
+            // along it, its porch and the plank crossing toward 268. The engine faces west at ~190 m, the coaches trail east.
+            ("D&RG passenger train", "D&RG", new[]
+                {
+                    ("rr/ls-460-t17", (string)null, (string)null),
+                    ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
+                    ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
+                    ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
+                },
+                "S-yd-we-e13a-0398", 7.6f, true, new[] { "S-yd-we-4999-0399", "S-yd-we-02fb-0400" }),
+        };
+
+        private static void PlaceTrain((string name, string mark, (string def, string style, string load)[] cars, string segment, float distance, bool fromA, string[] far) t)
+        {
+            try
+            {
+                var tc = TrainController.Shared;
+                var library = tc.ContentLibrary;
+                var missing = t.cars.Select(c => c.def).Where(d => library.CarDefinitionInfoForIdentifier(d) == null).Distinct().ToList();
+                if (missing.Count > 0) { Loader.Log($"Scenery train ({t.name}): skipped, not installed: {string.Join(", ", missing)}"); return; }
+                TrackSegment segment = Graph.Shared.GetSegment(t.segment);
+                if (segment == null) { Loader.LogError($"Scenery train ({t.name}): segment {t.segment} not found"); return; }
+
+                var descriptors = new List<CarDescriptor>();
+                foreach (var c in t.cars)
+                {
+                    var info = library.CarDefinitionInfoForIdentifier(c.def);
+                    var properties = new Dictionary<string, Value>();
+                    if (c.style != null) properties["style"] = Value.Dictionary(new Dictionary<string, Value> { ["id"] = Value.String(c.style) });
+                    if (c.load != null && CarLoadLibrary.TryGetLoad(c.load, out Load load) && info.Definition.TryGetLoadSlotIndex(load, out int slot))
+                    {
+                        float max = info.Definition.LoadSlots[slot].CalculateMaximumCapacity(load, info.Definition);
+                        var (key, value) = CarOpsExtensions.KeyValueForLoadInfo(slot, new CarLoadInfo(load.id, max));
+                        properties[key] = value;
+                    }
+                    else if (c.load != null) Loader.LogError($"Scenery train ({t.name}): {c.def} takes no {c.load}; placed empty");
+                    CarSpawning.AddCarSmart(descriptors, new CarDescriptor(info, new CarIdent(t.mark, null), properties: properties), library,
+                        tender => new CarDescriptor(tender, new CarIdent(t.mark, null), properties: new Dictionary<string, Value>()));
+                }
+                float length = descriptors.Sum(d => d.DefinitionInfo.Definition.Length + 1f);
+
+                var loc = new Location(segment, t.distance, t.fromA ? TrackSegment.End.A : TrackSegment.End.B);
+                Location? chosen = null;
+                foreach (Location candidate in new[] { loc, loc.Flipped() })
+                {
+                    try
+                    {
+                        Location farEnd = Graph.Shared.LocationByMoving(candidate, -length);
+                        if (farEnd.IsValid && farEnd.segment != null && t.far.Contains(farEnd.segment.id)) { chosen = candidate; break; }
+                    }
+                    catch (Exception) { /* ran off the end of the track */ }
+                }
+                if (chosen == null) { Loader.LogError($"Scenery train ({t.name}): {length:0} m doesn't fit at {t.segment} {t.distance:0.0} m"); return; }
+                tc.PlaceTrain(chosen.Value, descriptors, null, 1f, PlaceTrainHandbrakes.Automatic);
+                foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) car.SetHandbrake(true);
+                Loader.Log($"Scenery train ({t.name}): {descriptors.Count} cars, {length:0} m, not the player's");
+            }
+            catch (Exception ex) { Loader.LogError($"Scenery train ({t.name}) failed: {ex.Message}"); }
         }
     }
 }

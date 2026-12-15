@@ -111,8 +111,11 @@ namespace UintahAndWestern
             ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-" }),     // Theodore, Bridgeland
             ("uw-tabiona-2", new[] { "lt-tbn-", "lt-hn-" }),   // Tabiona, Hanna (not lt-tb-: farms are lt-farm-tb-)
             ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-" }),   // Upalco, Altamont, Mountain Home
-            ("uw-mtnhome-2", new[] { "lt-ml-" }),               // the Moon Lake dam camp
+            // Moon Lake: only the depot, its pad and its station agent wait for the stage (author, 2026-12-14: the dam camp
+            // was there before the railroad and works by wagon road until the rails come; the rest of lt-ml-* shows always).
+            ("uw-mtnhome-2", MoonLakeDepot),
         };
+        private static readonly string[] MoonLakeDepot = { "lt-ml-000-moon-lake-depot" }; // the depot, its -pad and -agent
         // Branch towns' ops areas (uw-tp-<town>: depot, and any mill or freight house in it): on at the stage's completion.
         // A passenger stop is gated only through its area (MapFeatureManager: includeIndustryIds sets the industry, not its
         // PassengerStop), so without this the branch depots would draw passengers before their track exists.
@@ -161,6 +164,17 @@ namespace UintahAndWestern
             // Objects: lore/coalmine/scenery.py.
             ("uw-coal-mine", "S-yd-cm-", new[] { "uw-soldier-mine" }, new[] { "cm-tipple", "cm-mine-head", "cm-supply-house", "cm-office", "cm-powder-house" }, "Tavaputs No. 2 Mine",
                 "Nine Mile Subdivision, km 29: open the road's own coal mine where the seams cross the line at the Soldier Creek horseshoe. A short spur up the draw to a two-track tipple. Coal for the basin, loaded on the narrow gauge.",
+                750),
+            // lore/ninemile: the gravel pit in the Sheep Canyon fan, a milestone like the coal mine (author, 2026-12-14). Until
+            // it's built the company buys ballast from Price River Gravel Co. at the Wellington Bulk Transload, so the pit
+            // pays for itself in cheaper ballast near the line, and an outbound load. The dug pit is ground (the tiles), so
+            // it shows from the start, as a gravel bank before the railroad; the track, the equipment and the industry wait.
+            // Objects: lore/ninemile/scenery.py.
+            ("uw-gravel-pit", "S-yd-nm-", new[] { "uw-ninemile-pit" },   // not uw-ninemile-pit: that is the industry and its area
+                new[] { "nm-conveyor-hole", "nm-conveyor-mid", "nm-loading-bin", "nm-pile-bench", "nm-pile-hole", "nm-pit-office", "nm-section-house",
+                        "nm-tractor-upper", "nm-truck-hole-1", "nm-truck-hole-2", "nm-truck-mid", "nm-truck-ramp", "nm-truck-scale" },
+                "Nine Mile Gravel Pit",
+                "Nine Mile Subdivision, km 56: open a gravel pit in the Sheep Canyon fan, across from the Sheep Canyon siding. A lead, a run-around and four loading tracks on a bench beside the pit. Ballast and concrete for the road and for sale, without hauling it from Wellington.",
                 750),
         };
 
@@ -499,6 +513,9 @@ namespace UintahAndWestern
         // one; the rest of the ~30 (lore/progression.md) are bought as the mine grows. Captive: give them auto
         // destinations, Dyer empty and the Wellington smelter loaded.
         private const string OreHopper = "dibujaron/hma-hopper-u18-n3";
+        // Coaches for the An-17s' mixed and passenger trains (author, 2026-12-14): the short (42 ft, 12-window) Kitbash
+        // Pullman. Kitbash has no 3 ft combine or baggage car yet.
+        private const string Coach = "dibujaron/pb-pullman-lw-wood-19xx-n3";
 
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
@@ -529,6 +546,7 @@ namespace UintahAndWestern
             ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
             ["Work coach"] = new[] { (0.55f, 1.20f) },
             ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
+            ["Coach"] = new[] { (0.72f, 0.90f), (0.60f, 1.40f) },
             ["Freight"] = new[] { (0.74f, 0.80f), (0.58f, 1.30f), (0.66f, 1.10f), (0.49f, 2.10f), (0.81f, 0.60f), (0.61f, 1.60f) },
         };
 
@@ -539,10 +557,16 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
+            [Coach] = "Coach",
             [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreHopper] = "Freight",
         };
 
-        internal static void EnsureSetup()
+        internal static void EnsureSetup() => EnsureSetup(true);
+
+        /// <param name="fleet">false when a saved game looks the setup up (StateManager.GetSetupDescriptor, only for
+        /// showTutorial): the setup's object must exist, or the game logs "Failed to find setup: ewh-steam", but nothing
+        /// is placed, so it gets no placements (no track lookups) and no fallback note.</param>
+        internal static void EnsureSetup(bool fleet)
         {
             if (!Active) return;
             if (UnityEngine.Object.FindObjectsByType<SetupDescriptor>(FindObjectsSortMode.None).Any(s => s.identifier == SetupId)) return;
@@ -572,6 +596,12 @@ namespace UintahAndWestern
                     string[] have = InstalledCars(cars, ref credit, missing);
                     return have.Length == 0 ? null : UwProgression.Placement(p, location, have, track, length);
                 }
+                if (!fleet)
+                {
+                    setup.placements = Array.Empty<SetupDescriptor.CarPlacement>();
+                    Loader.Log($"Setup {SetupId} added for a saved game (no placements)");
+                    return;
+                }
                 setup.placements = new[]
                 {
                     // Myton ready track (103 m between switches; the turntable is off the far end): the two engines
@@ -589,11 +619,16 @@ namespace UintahAndWestern
                     // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
                     // a switch): the Gn-16 near the bumper, tender toward it, facing out.
                     Placement(go.transform, "S-yd-we-127a-0383|b|27.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
-                    // Wellington Yard 1 (301 m clear between its ladders): ten boxcars and two flats, mid-track (2026-12-14: from 2 m
+                    // Wellington Yard 1 (301 m clear between its ladders): seven boxcars and a flat, mid-track (2026-12-14: from 2 m
                     // off the east ladder they fouled its switches), the cut's east end 73 m in.
                     Placement(go.transform, "S-yd-we-27d9-0290|b|30.0",
-                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Flatcar, Flatcar },
-                        WellingtonYard1, 12 * 13f),
+                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Flatcar },
+                        WellingtonYard1, 8 * 13f),
+                    // Myton Yard 2 (358 m), mid-track (author, 2026-12-14: so the first train can leave Myton with cars): three
+                    // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder.
+                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar }, MytonYard2, 4 * 13f),
+                    // Myton station track (181 m, switch to switch), by the depot: two coaches for the An-17s (author, 2026-12-14).
+                    Placement(go.transform, "S-yd-my-0b25-0261|b|5.0", new[] { Coach, Coach }, MytonStation, 2 * 14f),
                     // Myton Yard 3 (304 m), mid-track: six ore hoppers for Dyer.
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 6).ToArray(), MytonYard3, 6 * 10f),
                     // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
@@ -622,7 +657,7 @@ namespace UintahAndWestern
             [Gn16[0]] = new[] { "rr/ls-262-g16", "rr/lt-262-g16" },
             [Gn24[0]] = new[] { "rr/ls-260-g24", "rr/lt-260-g24" },
             [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
-            [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" },
+            [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" }, [Coach] = new[] { "rr/pb-pullman-lw-wood-19xx" },
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
             [Hopper] = new[] { "rr/hm-hopper02" }, [OreHopper] = new[] { "rr/hma-hopper-u18" },
@@ -667,6 +702,8 @@ namespace UintahAndWestern
         private static readonly string[] WellingtonYard1 = { "S-yd-we-48f1-0285", "S-yd-we-71d8-0286", "S-yd-we-815f-0287", "S-yd-we-ea04-0288", "S-yd-we-0b76-0289", "S-yd-we-27d9-0290", "S-yd-we-d97a-0291" };
         private static readonly string[] WellingtonYard2 = { "S-yd-we-41fc-0294", "S-yd-we-1ef2-0295", "S-yd-we-a0fe-0296", "S-yd-we-738f-0297", "S-yd-we-e443-0298" };
         private static readonly string[] MytonYard3 = { "S-yd-my-f966-0233", "S-yd-my-37d5-0234", "S-yd-my-2932-0235", "S-yd-my-55e1-0236", "S-yd-my-ab6a-0237", "S-yd-my-216d-0238" };
+        private static readonly string[] MytonYard2 = { "S-yd-my-455b-0225", "S-yd-my-ab40-0226", "S-yd-my-bd5e-0227" };
+        private static readonly string[] MytonStation = { "S-yd-my-0b25-0261", "S-yd-my-dfb1-0262" };
         private static readonly string[] MowTrack2 = { "S-yd-my-afbe-0380", "S-yd-my-3303-0390", "S-yd-my-7c40-0391", "S-yd-my-65f0-0392" };
 
         private static SetupDescriptor.CarPlacement Placement(Transform parent, string location, string[] cars, string[] track, float length)
@@ -716,6 +753,52 @@ namespace UintahAndWestern
         /// odometer run since the last overhaul (RepairTrack.RepairCapForKilometersSinceOverhaul), set relative
         /// to the player's overhaul interval.
         /// </summary>
+        /// <summary>
+        /// Road numbers (author, 2026-12-14): neighbouring numbers within a class, with gaps for what the road owned and
+        /// lost before. Nos. 1-3 were the construction engines, long gone; the An-17s (4, 5) came first for the mixed, the
+        /// Gn-24s (6, 7) with the ore traffic, the Gn-16 (10) later and secondhand as the Wellington switcher. Cars in
+        /// blocks by type. The tender takes the engine's number + "T" (TrainController.TrySetIdent). Renumbering releases
+        /// the old number and reserves the new one, so later purchases (owned cars count up from their series' start) skip
+        /// these; they may fill the gaps (1-3, 8, 9).
+        /// </summary>
+        private static readonly Dictionary<string, string[]> RoadNumbers = new Dictionary<string, string[]>
+        {
+            ["An-17"] = new[] { "4", "5" },
+            ["Gn-24"] = new[] { "6", "7" },
+            ["Gn-16"] = new[] { "10" },
+            ["Work coach"] = new[] { "W1" },
+            ["Gondola"] = new[] { "401", "402", "403", "404" },
+            ["Coach"] = new[] { "20", "21" },
+        };
+        // Freight by type, numbered in placement order per identifier: 35 ft boxcars 101-, 36 ft boxcars 151-, flats 301-,
+        // coal hoppers 501-, ore hoppers 601-.
+        private static readonly Dictionary<string, int> FreightBlock = new Dictionary<string, int>
+        {
+            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [Hopper] = 501, [OreHopper] = 601,
+        };
+
+        // The work train starts part loaded (author, 2026-12-14), one row per gondola in placement order: load, share full.
+        private static readonly (string load, float share)[] WorkLoads =
+        {
+            (null, 0f), ("rr/ballast", 0.55f), ("rr/rails", 0.40f), ("rr/ties", 0.65f),
+        };
+
+        private static void Renumber(Car car, string number)
+        {
+            if (!TrainController.Shared.TrySetIdent(car.id, new CarIdent(car.Ident.ReportingMark, number), out string error))
+                Loader.LogError($"Setup: couldn't number {car.DisplayName} {number}: {error}");
+        }
+
+        private static void LoadWorkCar(Car car, (string load, float share) w)
+        {
+            if (w.load == null) return;
+            if (!Model.Ops.Definition.CarLoadLibrary.TryGetLoad(w.load, out var load)) { Loader.LogError($"Setup: no load {w.load}"); return; }
+            var def = car.Definition;
+            if (!def.TryGetLoadSlotIndex(load, out int slot)) { Loader.LogError($"Setup: {car.DisplayName} takes no {w.load}"); return; }
+            float max = def.LoadSlots[slot].CalculateMaximumCapacity(load, def);
+            car.SetLoadInfo(slot, new CarLoadInfo(load.id, max * w.share));
+        }
+
         internal static void WearFleet()
         {
             if (!Active) return;
@@ -729,12 +812,19 @@ namespace UintahAndWestern
                 if (!WearClass.TryGetValue(id, out string cls)) continue;
                 seen.TryGetValue(id, out int i);
                 seen[id] = i + 1;
+                if (FreightBlock.TryGetValue(id, out int block)) Renumber(car, (block + i).ToString());
                 var rows = Wear[cls];
                 var (condition, intervals) = rows[Math.Min(i, rows.Length - 1)];
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
-                car.SetHandbrake(true); // CompanyModeSetup places cuts with no handbrakes; the yards are not dead level
+                // CompanyModeSetup places cuts with no handbrakes and the yards are not dead level, so the cars get theirs;
+                // the engines hold on their own brakes (author, 2026-12-14: no handbrakes on engines).
+                bool engine = car.IsLocomotive || car.Definition.CarType.IsTender;
+                if (!engine) car.SetHandbrake(true);
+                if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
+                    Renumber(car, numbers[i]);
+                if (cls == "Gondola" && i < WorkLoads.Length) LoadWorkCar(car, WorkLoads[i]);
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
                 if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
@@ -809,6 +899,13 @@ namespace UintahAndWestern
             }
             catch (Exception ex) { Loader.LogError($"Grouping the milestones failed: {ex}"); }
         }
+    }
+
+    // Loading a U&W save: the game looks its setup up by id (for showTutorial) and logged "Failed to find setup" twice.
+    [HarmonyPatch(typeof(StateManager), "GetSetupDescriptor")]
+    internal static class SetupLookupPatch
+    {
+        private static void Prefix() => UwProgression.EnsureSetup(false);
     }
 
     [HarmonyPatch(typeof(StateManager), nameof(StateManager.ApplyNewGameSetup))]
