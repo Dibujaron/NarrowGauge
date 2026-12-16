@@ -14,9 +14,10 @@ mill:   a gravity concentrator stepping down the hill, the classic western mill.
 supply: the mine's supply house, two storeys against the cut: a dock at car-floor height on the track side (Blender -X)
         and the upper floor's door on the hill side. Origin at rail head on the supplies track's centreline, mid-length;
         the house on +X.
-portal: the mine adit's timbered portal in a stone collar. Origin at the portal floor (the 2 ft line's rail head) on
-        its centreline; the adit runs into the hill toward -Y (Unity +Z: a prop placed with yaw = the line's bearing
-        into the adit). The line itself is real game track (U&W lore/dyer/mineline.py).
+portal: the portal house over the adit, built into the portal cut, bents inside and the adit a dark pocket behind a
+        bulkhead. Origin at rail head on the centreline at the bulkhead (the adit's face); the house runs out
+        toward +Y and the adit into the hill toward -Y (Unity +Z: a prop placed with yaw = the line's bearing into
+        the adit). The line itself is real game track (U&W lore/dyer/mineline.py).
 """
 import argparse
 import math
@@ -213,32 +214,72 @@ def build_supply(o):
 
 
 def build_portal(o):
+    """The portal house (author 2026-12-15, after the open collar read as a wall in a crater): a timber house built
+    into the end of the portal cut over the 2 ft line, bents inside, the adit itself a dark timbered pocket behind a
+    lagged bulkhead at its back, so the track (and its bumper) run on out of sight. Origin at rail head on the
+    centreline at the bulkhead's face; the house runs out toward +Y (Unity -Z, back down the line), the adit and the
+    back wall toward -Y. The carve's flat bench reaches the back wall (U&W yard_to_map rail_trim for dm); the cut's
+    faces stand at its sides and the hill rises behind it."""
     b = kit.Builder()
-    sink = o.sink
-    # stone collar: a retaining face into the hill, the adit through it
-    W, H = 3.2, 3.4
-    b.box("flue_stone", -6.0, -W / 2 - 0.3, -2.0, 0.0, -sink, H + 2.2)
-    b.box("flue_stone", W / 2 + 0.3, 6.0, -2.0, 0.0, -sink, H + 2.2)
-    b.box("flue_stone", -W / 2 - 0.3, W / 2 + 0.3, -2.0, 0.0, H + 0.6, H + 2.2)
-    # the adit (U&W punchlist 44, 2026-12-14): open for 2.7 m, the 2 ft track running in on the carved floor (the map's
-    # rail runs 2.5 m past the collar's face), lined with lagging between timber sets that fade into a dark back.
-    # Its walls and roof run back past the collar to hide the carve's cut faces; the hill closes over the roof.
-    DEEP = 2.7
+    FRONT, BACK = 10.8, -3.4          # gable ends: front over the line, back wall against the cut's end face
+    HX, E, PITCH, SINK = 3.0, 4.2, 30, 1.6
+    t = 0.15
+    # walls, each its own board so the inside is open
     for s in (-1, 1):
-        x0_, x1_ = sorted((s * (W / 2 + 0.05), s * (W / 2 + 0.6)))
-        b.box("flue_stone", x0_, x1_, -DEEP - 0.6, -2.0, -sink, H + 1.0)     # rock beyond the collar
-        x0_, x1_ = sorted((s * (W / 2), s * (W / 2 + 0.05)))
-        b.box("window_dark", x0_, x1_, -DEEP, -0.6, -0.3, H)                 # lagging in shadow
-    b.box("flue_stone", -W / 2 - 0.6, W / 2 + 0.6, -DEEP - 0.6, -2.0, H + 0.6, H + 1.0)   # roof beyond the collar
-    b.box("window_dark", -W / 2, W / 2, -DEEP - 0.6, -DEEP, -0.6, H + 0.6)   # the dark back
-    b.box("window_dark", -W / 2, W / 2, -DEEP, -0.6, H, H + 0.05)            # lagging overhead
-    for y0, tm in ((-0.6, "timber"), (-1.5, "timber"), (-2.4, "window_dark")):   # timber sets, the last lost in the dark
+        xa, xb = sorted((s * HX, s * (HX - t)))
+        b.box("siding", xa, xb, BACK, FRONT, -SINK, E)
+        xa, xb = sorted((s * (HX + 0.02), s * (HX - t - 0.02)))
+        for y in (BACK, FRONT - 0.12):
+            b.box("trim", xa, xb, y, y + 0.12, -0.3, E)                      # corner boards
+    b.box("siding", -HX, HX, BACK, BACK + t, -SINK, E)                       # back wall
+    tan = math.tan(math.radians(PITCH)); ridge = E + HX * tan
+    for y0, y1 in ((BACK, BACK + t), (FRONT - t, FRONT)):
+        b.prism("siding", [(-HX, E), (HX, E), (0, ridge)], (0, y0, 0), (0, y1, 0))   # gables
+    gable_roof(b, "roof", 0, HX, E, PITCH, BACK, FRONT, oh=0.4)
+    # front: the doorway over the track, both doors swung back flat against the wall
+    DW, DH = 1.5, 3.4
+    for s in (-1, 1):
+        xa, xb = sorted((s * DW, s * HX))
+        b.box("siding", xa, xb, FRONT - t, FRONT, -SINK, E)
+        xa, xb = sorted((s * DW, s * (DW + 1.45)))
+        b.box("door", xa, xb, FRONT, FRONT + 0.08, 0.05, DH - 0.05)
+        xa, xb = sorted((s * (DW - 0.12), s * (DW + 0.02)))
+        b.box("trim", xa, xb, FRONT - 0.02, FRONT + 0.1, -0.3, DH + 0.12)    # jambs
+    b.box("siding", -DW, DW, FRONT - t, FRONT, DH, E)
+    b.box("trim", -DW - 0.12, DW + 0.12, FRONT - 0.02, FRONT + 0.1, DH, DH + 0.15)  # head
+    b.box("window_dark", -0.5, 0.5, FRONT + 0.0, FRONT + 0.04, E + 0.2, E + 1.0)   # loft vent
+    for s in (-1, 1):                                                         # small windows down each side
+        windows_x(b, s * HX, 1.5, FRONT - 1.0, 1.4, 2.3, every=3.0, w=0.8, face=s)
+    # bents: posts, caps and knee braces every 2 m, the line running through them
+    PX = HX - 0.45
+    y = FRONT - 1.0
+    while y > 0.6:
         for s in (-1, 1):
-            b.box(tm, s * W / 2 - 0.15, s * W / 2 + 0.15, y0, y0 + 0.3 if y0 < -0.6 else 0.0, -0.2, H + 0.3)
-        b.box(tm, -W / 2 - 0.4, W / 2 + 0.4, y0, y0 + 0.3 if y0 < -0.6 else 0.0, H + 0.3, H + 0.62)
-    b.box("deck", -6.0, 6.0, -2.0, 0.3, H + 2.2, H + 2.35)                 # cap on the collar
-    # (until 2026-12-14 a mine-car track ran out on a trestle to an ore house: now real 2 ft game track runs from the
-    # adit to the mill, lore/dyer/mineline.py; the trestle was overgrown and the ore house's chute hung in the air)
+            b.box("timber", s * PX - 0.13, s * PX + 0.13, y - 0.13, y + 0.13, -0.4, E - 0.3)
+            strut(b, "timber", (s * PX, y, E - 1.3), (s * (PX - 0.9), y, E - 0.4), s=0.08)
+        b.box("timber", -HX + 0.15, HX - 0.15, y - 0.14, y + 0.14, E - 0.3, E)
+        y -= 2.0
+    b.box("timber", -0.1, 0.1, BACK, FRONT, ridge - 0.45, ridge - 0.25)     # ridge beam
+    # the bulkhead: lagging across the house at the adit's face, the adit's timber set framing the opening
+    AW, AH, DEEP = 1.1, 2.6, 2.8
+    for s in (-1, 1):
+        xa, xb = sorted((s * AW, s * (HX - t)))
+        b.box("timber", xa, xb, -0.1, 0.0, -0.4, E)
+    b.box("timber", -AW, AW, -0.1, 0.0, AH, E)
+    b.prism("timber", [(-HX + t, E), (HX - t, E), (0, ridge - 0.05)], (0, -0.1, 0), (0, 0.0, 0))
+    for s in (-1, 1):
+        b.box("timber", s * AW - 0.12 if s > 0 else -AW - 0.12, s * AW + 0.12 if s > 0 else -AW + 0.12, 0.0, 0.25, -0.3, AH)
+    b.box("timber", -AW - 0.35, AW + 0.35, 0.0, 0.25, AH, AH + 0.3)          # cap
+    # the adit: a dark pocket (matte, so it holds no reflection), lagged, the track running on into it (rail ends 2.2 m in)
+    for s in (-1, 1):
+        xa, xb = sorted((s * AW, s * (AW + 0.05)))
+        b.box("cinders", xa, xb, -DEEP, -0.1, -0.35, AH)
+    b.box("cinders", -AW, AW, -DEEP, -0.1, AH, AH + 0.05)
+    b.box("cinders", -AW, AW, -DEEP - 0.05, -DEEP, -0.35, AH)
+    b.box("cinders", -AW, AW, -DEEP, -0.1, -0.33, -0.29)                  # floor, under the ties
+    b.box("timber", -AW + 0.02, AW - 0.02, -1.2, -0.95, AH - 0.28, AH)       # one more set, just in the light
+    for s in (-1, 1):
+        b.box("timber", s * AW - 0.2 if s > 0 else -AW, s * AW if s > 0 else -AW + 0.2, -1.2, -0.95, -0.3, AH)
     return b.finish("dyer_portal")
 
 
@@ -253,7 +294,7 @@ def main():
     if o.render:
         cam = {"mill": dict(target=(26, 0, 12), dist=95, azimuth=-150, elevation=20),
                "supply": dict(target=(5, 0, 4), dist=32, azimuth=-130, elevation=15),
-               "portal": dict(target=(0, 6, 1), dist=30, azimuth=-60, elevation=22)}[o.kind]
+               "portal": dict(target=(0, 4, 2), dist=28, azimuth=-150, elevation=18)}[o.kind]
         if o.cam:
             v = [float(c) for c in o.cam.split(",")]
             cam = dict(target=tuple(v[:3]), dist=v[3], azimuth=v[4], elevation=v[5])

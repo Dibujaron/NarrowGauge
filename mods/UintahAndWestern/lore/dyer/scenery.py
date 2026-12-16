@@ -49,11 +49,10 @@ def prop(key, ident, x, z, y, yaw):
 
 x, z, b = at(track('Ore track'), 160.0); prop('mill', 'dibujaron/ws-dyer-mill', x, z, rail(x, z), b)
 x, z, b = at(track('Supplies track'), 61.0); prop('supply-house', 'dibujaron/ws-dyer-supply', x, z, rail(x, z), b)
-# the adit at the 2 ft mine line's end (mineline.json, lore/dyer/mineline.py), facing back down the line; its origin
-# 0.3 m short of the track's end, so the rails run on into the dark of the adit (the carve's flat stops about
-# there: yard_to_map's rail_trim)
+# the portal house at the 2 ft mine line's end (mineline.json, lore/dyer/mineline.py): its origin at the adit's
+# bulkhead, 2.2 m short of the track's end; the house runs back down the line over the end of the portal cut
 pt = json.load(open(os.path.join(HERE, 'mineline.json')))['portal']
-r = math.radians(pt['bearing']); px, pz = pt['x'] - 0.3 * math.sin(r), pt['z'] - 0.3 * math.cos(r)
+px, pz = pt['x'], pt['z']
 prop('portal', 'dibujaron/ws-dyer-portal', px, pz, pt['y'], pt['bearing'])
 
 # report: the ground under each model's key points, against its floors (positive: ground above)
@@ -68,12 +67,20 @@ for k, o in objs:
                           ('tier 4 front', -39, 0, 15.8), ('head house', -49, 0, 18.6), ('mine line door', -54, 10.6, 18.6),
                           ('tier 1 front, -Z end', -9, -15, 7.6), ('tier 1 front, +Z end', -9, 15, 7.6), ('head house +Z', -49, 10, 18.6)],
               'dy-supply-house': [('dock face', -2.4, 0, 1.1), ('back wall', -9.4, 0, 7.0), ('back, ends', -9.4, 9, 7.0)],
-              'dy-portal': [('collar', 0, 0, 0), ('behind collar', 0, 2.5, 0), ('collar ends', -6, 0, 0), ('collar ends', 6, 0, 0)]}[k]
+              'dy-portal': [('bulkhead', 0, 0, 0), ('back wall', 0, 3.4, 0), ('back corner', -3, 3.4, 0), ('back corner', 3, 3.4, 0),
+                            ('front door', 0, -10.8, 0), ('front corner', -3, -10.8, 0), ('front corner', 3, -10.8, 0), ('mid side', -3, -5, 0), ('mid side', 3, -5, 0)]}[k]
     for name, lx, lz, fl in checks:
         gx, gz = local(o, lx, lz); g = ground(gx, gz) - y0
         print(f"    {name:22s} ground {g:+6.1f} m vs floor {fl:+5.1f} ({'buried' if g > fl + 0.3 else 'floating' if g < fl - 7 else 'ok'})")
 
 if '--write' in sys.argv:
+    # the portal house's pad for tools/roadbed.py (a flat floor under it, the hill back at its back and sides; its
+    # floor 0.30 m under the rail, as the mine line's carve: roadbed.py BELOW). Rerun roadbed.py --only 'rail-yd-dm-*'.
+    pp = os.path.join(HERE, '..', 'terrain-survey', 'pads.json')
+    pads = json.load(open(pp)) if os.path.exists(pp) else {}
+    pads[PREFIX + 'portal'] = {'x': px, 'z': pz, 'bearing': pt['bearing'], 'floor': round(pt['y'] - 0.30, 3),
+                               'back': 3.8, 'front': 10.8, 'half': 3.7, 'face': 4.0}   # the house's footprint and a grid cell (~2 m) more at its sides (the back's corners are in the closed space behind the bulkhead); a rock face, so its floor is flat to the walls
+    json.dump(pads, open(pp, 'w'), indent=1)
     M = json.load(open(mp, encoding='utf-8'))             # fresh, just before writing (other sessions write it too)
     M['objects'] = {k: v for k, v in M['objects'].items() if not k.startswith(PREFIX)}
     M['objects'].update(dict(objs))

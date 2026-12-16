@@ -151,6 +151,32 @@ for line in [l_ for l_ in _wl if l_ and os.path.exists(l_)]:
         _W.append((Wx, Wn, Ws))
 if _W:
     Wx, Wn, Ws = (np.concatenate([w_[i] for w_ in _W]) for i in range(3)); W_tree = cKDTree(Wx)
+# Pads (2026-12-15, the Dyer portal house): a building standing in a cut at a track's end, its footprint a flat floor
+# and the hill back at its back and sides. Without one the cut ran on past the building as a pit (the "crater" behind
+# the old adit collar). lore/terrain-survey/pads.json, written by the scenery scripts: per pad the point (x, z) on the
+# track's centreline at the building, the bearing into the hill, the floor height, the footprint along the bearing
+# (back: metres into the hill, front: metres back down the line) and across (half), and face (rise per metre of the
+# hill coming back from the footprint's edge). Inside: the floor. Beside and behind: the ground is put back up to the
+# face where the line's cut took more (fading out over the front 4 m, so the cut runs out of the doors as cut).
+_pp = os.path.join(ROOT, 'lore', 'terrain-survey', 'pads.json')
+PADS = list(json.load(open(_pp)).values()) if os.path.exists(_pp) else []
+def pad(pd, H, H0, X, Z, c):
+    sb, cb = np.sin(np.radians(pd['bearing'])), np.cos(np.radians(pd['bearing']))
+    dx, dz = X - pd['x'], Z - pd['z']
+    m = (np.abs(dx) < pd['front'] + pd['back'] + 40) & (np.abs(dz) < pd['front'] + pd['back'] + 40)
+    if not m.any(): return H
+    H = H.copy(); acc = np.zeros(m.sum()); ins = np.zeros(m.sum())
+    for ox, oz in [(i * 0.33 * c, j * 0.33 * c) for i in (-1, 0, 1) for j in (-1, 0, 1)]:
+        s_ = (dx[m] + ox) * sb + (dz[m] + oz) * cb; l_ = (dx[m] + ox) * cb - (dz[m] + oz) * sb
+        ds = np.maximum(0, np.maximum(s_ - pd['back'], -pd['front'] - s_)); dl = np.maximum(0, np.abs(l_) - pd['half'])
+        acc += pd['floor'] + pd['face'] * np.hypot(ds, dl); ins += (ds == 0) & (dl == 0)
+    cone = acc / 9; s0 = dx[m] * sb + dz[m] * cb
+    hm = H[m]; wgt = np.clip((s0 + pd['front']) / 4.0, 0, 1)
+    hm = hm + wgt * (np.maximum(hm, np.minimum(H0[m], cone)) - hm)         # the hill back beside and behind
+    hm = np.where(ins > 4, np.minimum(hm, cone), hm)                       # the floor (cone = floor inside)
+    hm = np.where(ins > 4, cone, hm)
+    H[m] = hm
+    return H
 reach = 70.0                                  # metres from the line that can change (a 66 m cut slope)
 fmt = lambda v: ('-%03d' % -v) if v < 0 else '%03d' % v
 man_path = os.path.join(terrain, 'Terrain.json'); man = json.load(open(man_path))
@@ -250,7 +276,9 @@ for (tx, ty) in sorted(tiles):
         H[near] = acc / len(offs)
     rock = np.zeros(n * n, bool)
     if near.any(): rock[near] = rock_acc / len(offs) > 0.5
-    H = H.reshape(n, n); delta = H - H0; rock = rock.reshape(n, n)
+    H = H.reshape(n, n); rock = rock.reshape(n, n)
+    for pd in PADS: H = pad(pd, H, H0.reshape(n, n), X, Z, c)
+    delta = H - H0
     # Copy land cover from the pre-carve tile, marking moved ground as Dirt.
     sb = open(src, 'rb').read(); i, _ = chunks(sb)[b'RBIO']; bw, bh = struct.unpack('<II', sb[i+12:i+20])
     bio = np.frombuffer(sb[i+20:i+20+bw*bh], 'u1').reshape(bh, bw).copy()

@@ -125138,114 +125138,6 @@
           0.0
         ]
       },
-      "N-yd-dm-f659-0010": {
-        "position": [
-          41688.285,
-          2996.985,
-          60549.679
-        ],
-        "rotation": [
-          -0.0,
-          347.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-3875-0007": {
-        "position": [
-          41682.768,
-          2996.985,
-          60574.063
-        ],
-        "rotation": [
-          -0.0,
-          347.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-8760-0006": {
-        "position": [
-          41679.58,
-          2996.985,
-          60584.024
-        ],
-        "rotation": [
-          -0.0,
-          337.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-281a-0005": {
-        "position": [
-          41667.979,
-          2996.985,
-          60611.69
-        ],
-        "rotation": [
-          -0.0,
-          337.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-3cd9-0004": {
-        "position": [
-          41656.378,
-          2996.985,
-          60639.356
-        ],
-        "rotation": [
-          -0.0,
-          337.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-bb71-0003": {
-        "position": [
-          41651.682,
-          2996.985,
-          60646.659
-        ],
-        "rotation": [
-          -0.0,
-          317.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-2a8e-0002": {
-        "position": [
-          41644.77,
-          2996.985,
-          60651.914
-        ],
-        "rotation": [
-          -0.0,
-          297.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-2702-0001": {
-        "position": [
-          41636.479,
-          2996.985,
-          60654.489
-        ],
-        "rotation": [
-          -0.0,
-          277.251,
-          0.0
-        ]
-      },
-      "N-yd-dm-d456-0009": {
-        "position": [
-          41624.079,
-          2996.985,
-          60656.067
-        ],
-        "rotation": [
-          -0.0,
-          277.251,
-          0.0
-        ]
-      },
       "N-lgh1-7104-000050": {
         "position": [
           -59738.152,
@@ -131387,6 +131279,114 @@
         "rotation": [
           0.256,
           109.095,
+          0.0
+        ]
+      },
+      "N-yd-dm-f659-0010": {
+        "position": [
+          41688.285,
+          2996.985,
+          60549.679
+        ],
+        "rotation": [
+          -0.0,
+          347.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-3875-0007": {
+        "position": [
+          41682.768,
+          2996.985,
+          60574.063
+        ],
+        "rotation": [
+          -0.0,
+          347.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-8760-0006": {
+        "position": [
+          41679.58,
+          2996.985,
+          60584.024
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-281a-0005": {
+        "position": [
+          41667.979,
+          2996.985,
+          60611.69
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-3cd9-0004": {
+        "position": [
+          41656.378,
+          2996.985,
+          60639.356
+        ],
+        "rotation": [
+          -0.0,
+          337.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-bb71-0003": {
+        "position": [
+          41651.682,
+          2996.985,
+          60646.659
+        ],
+        "rotation": [
+          -0.0,
+          317.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-2a8e-0002": {
+        "position": [
+          41644.77,
+          2996.985,
+          60651.914
+        ],
+        "rotation": [
+          -0.0,
+          297.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-2702-0001": {
+        "position": [
+          41636.479,
+          2996.985,
+          60654.489
+        ],
+        "rotation": [
+          -0.0,
+          277.251,
+          0.0
+        ]
+      },
+      "N-yd-dm-492d-0011": {
+        "position": [
+          41622.591,
+          2996.985,
+          60656.256
+        ],
+        "rotation": [
+          -0.0,
+          277.251,
           0.0
         ]
       }
@@ -172933,38 +172933,6 @@
         "a": "N-sd-lgm-upper-2227-004",
         "b": "N-sd-lgm-upper-94ab-005"
       },
-      "S-yd-dm-0ec9-0008": {
-        "a": "N-yd-dm-f659-0010",
-        "b": "N-yd-dm-3875-0007"
-      },
-      "S-yd-dm-1d57-0001": {
-        "a": "N-yd-dm-3875-0007",
-        "b": "N-yd-dm-8760-0006"
-      },
-      "S-yd-dm-4ab7-0002": {
-        "a": "N-yd-dm-8760-0006",
-        "b": "N-yd-dm-281a-0005"
-      },
-      "S-yd-dm-7f5c-0003": {
-        "a": "N-yd-dm-281a-0005",
-        "b": "N-yd-dm-3cd9-0004"
-      },
-      "S-yd-dm-0be8-0004": {
-        "a": "N-yd-dm-3cd9-0004",
-        "b": "N-yd-dm-bb71-0003"
-      },
-      "S-yd-dm-a5d5-0005": {
-        "a": "N-yd-dm-bb71-0003",
-        "b": "N-yd-dm-2a8e-0002"
-      },
-      "S-yd-dm-4c57-0006": {
-        "a": "N-yd-dm-2a8e-0002",
-        "b": "N-yd-dm-2702-0001"
-      },
-      "S-yd-dm-e300-0009": {
-        "a": "N-yd-dm-2702-0001",
-        "b": "N-yd-dm-d456-0009"
-      },
       "S-lgh1-cfcd-000000": {
         "a": "N-rv-adaa-075569",
         "b": "N-lgh1-7104-000050"
@@ -175049,6 +175017,38 @@
       "S-yd-we-127a-0383": {
         "a": "N-yd-we-43dc-0411",
         "b": "N-yd-we-d73c-0412"
+      },
+      "S-yd-dm-0ec9-0008": {
+        "a": "N-yd-dm-f659-0010",
+        "b": "N-yd-dm-3875-0007"
+      },
+      "S-yd-dm-1d57-0001": {
+        "a": "N-yd-dm-3875-0007",
+        "b": "N-yd-dm-8760-0006"
+      },
+      "S-yd-dm-4ab7-0002": {
+        "a": "N-yd-dm-8760-0006",
+        "b": "N-yd-dm-281a-0005"
+      },
+      "S-yd-dm-7f5c-0003": {
+        "a": "N-yd-dm-281a-0005",
+        "b": "N-yd-dm-3cd9-0004"
+      },
+      "S-yd-dm-0be8-0004": {
+        "a": "N-yd-dm-3cd9-0004",
+        "b": "N-yd-dm-bb71-0003"
+      },
+      "S-yd-dm-a5d5-0005": {
+        "a": "N-yd-dm-bb71-0003",
+        "b": "N-yd-dm-2a8e-0002"
+      },
+      "S-yd-dm-4c57-0006": {
+        "a": "N-yd-dm-2a8e-0002",
+        "b": "N-yd-dm-2702-0001"
+      },
+      "S-yd-dm-ca6f-0010": {
+        "a": "N-yd-dm-2702-0001",
+        "b": "N-yd-dm-492d-0011"
       }
     },
     "turntables": {
@@ -909781,66 +909781,6 @@
       ],
       "folder": "Flt-gfi-grasshopper flat tie camp"
     },
-    "dy-mill": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-mill",
-      "position": [
-        41742.234,
-        2978.385,
-        60555.939
-      ],
-      "rotation": [
-        0.0,
-        347.251,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
-    "dy-supply-house": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-supply",
-      "position": [
-        41753.776,
-        2978.949,
-        60484.615
-      ],
-      "rotation": [
-        0.0,
-        347.276,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
-    "dy-portal": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-dyer-portal",
-      "position": [
-        41626.858,
-        2996.985,
-        60655.712
-      ],
-      "rotation": [
-        0.0,
-        277.25,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fdy"
-    },
     "bcreek-212adb5c34": {
       "kind": "Builtin",
       "builtinId": "river",
@@ -918058,6 +917998,66 @@
         1.0
       ],
       "folder": "Flt-veo-continental oil co."
+    },
+    "dy-mill": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-mill",
+      "position": [
+        41742.234,
+        2978.385,
+        60555.939
+      ],
+      "rotation": [
+        0.0,
+        347.251,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-supply-house": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-supply",
+      "position": [
+        41753.776,
+        2978.949,
+        60484.615
+      ],
+      "rotation": [
+        0.0,
+        347.276,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
+    },
+    "dy-portal": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-dyer-portal",
+      "position": [
+        41624.77,
+        2996.985,
+        60655.98
+      ],
+      "rotation": [
+        0.0,
+        277.25,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fdy"
     }
   },
   "narrowGauge": {
@@ -918100,14 +918100,6 @@
       "S-yd-sm-40af-0093": "2ft",
       "S-yd-sm-1dce-0094": "2ft",
       "S-yd-sm-ab07-0095": "2ft",
-      "S-yd-dm-0ec9-0008": "2ft",
-      "S-yd-dm-1d57-0001": "2ft",
-      "S-yd-dm-4ab7-0002": "2ft",
-      "S-yd-dm-7f5c-0003": "2ft",
-      "S-yd-dm-0be8-0004": "2ft",
-      "S-yd-dm-a5d5-0005": "2ft",
-      "S-yd-dm-4c57-0006": "2ft",
-      "S-yd-dm-e300-0009": "2ft",
       "S-yd-we-5532-0000": "standard",
       "S-yd-we-8a30-0001": "standard",
       "S-yd-we-187f-0002": "standard",
@@ -918344,7 +918336,15 @@
       "S-yd-we-a054-0409": "standard",
       "S-yd-we-56c0-0410": "standard",
       "S-yd-we-3b9d-0411": "standard",
-      "S-yd-we-8ed2-0412": "standard"
+      "S-yd-we-8ed2-0412": "standard",
+      "S-yd-dm-0ec9-0008": "2ft",
+      "S-yd-dm-1d57-0001": "2ft",
+      "S-yd-dm-4ab7-0002": "2ft",
+      "S-yd-dm-7f5c-0003": "2ft",
+      "S-yd-dm-0be8-0004": "2ft",
+      "S-yd-dm-a5d5-0005": "2ft",
+      "S-yd-dm-4c57-0006": "2ft",
+      "S-yd-dm-ca6f-0010": "2ft"
     },
     "ballastSegments": {
       "S-yd-cm-4f02-0000": "full",
@@ -918631,14 +918631,6 @@
       "S-yd-dy-76c5-0047": "full",
       "S-yd-dy-595f-0048": "full",
       "S-yd-dy-e42e-0049": "full",
-      "S-yd-dm-0ec9-0008": "none",
-      "S-yd-dm-1d57-0001": "none",
-      "S-yd-dm-4ab7-0002": "none",
-      "S-yd-dm-7f5c-0003": "none",
-      "S-yd-dm-0be8-0004": "none",
-      "S-yd-dm-a5d5-0005": "none",
-      "S-yd-dm-4c57-0006": "none",
-      "S-yd-dm-e300-0009": "none",
       "S-yd-we-5532-0000": "full",
       "S-yd-we-8a30-0001": "full",
       "S-yd-we-187f-0002": "full",
@@ -919010,7 +919002,15 @@
       "S-yd-we-56c0-0410": "full",
       "S-yd-we-3b9d-0411": "full",
       "S-yd-we-8ed2-0412": "full",
-      "S-yd-we-127a-0383": "full"
+      "S-yd-we-127a-0383": "full",
+      "S-yd-dm-0ec9-0008": "minimal",
+      "S-yd-dm-1d57-0001": "minimal",
+      "S-yd-dm-4ab7-0002": "minimal",
+      "S-yd-dm-7f5c-0003": "minimal",
+      "S-yd-dm-0be8-0004": "minimal",
+      "S-yd-dm-a5d5-0005": "minimal",
+      "S-yd-dm-4c57-0006": "minimal",
+      "S-yd-dm-ca6f-0010": "minimal"
     },
     "tieSpacing": 0.55,
     "tieSpacingSegments": {
@@ -919043,7 +919043,7 @@
       "S-yd-dm-0be8-0004": 0.85,
       "S-yd-dm-a5d5-0005": 0.85,
       "S-yd-dm-4c57-0006": 0.85,
-      "S-yd-dm-e300-0009": 0.85
+      "S-yd-dm-ca6f-0010": 0.85
     },
     "homeFleet": [
       "uw-wellington-interchange.interchange"

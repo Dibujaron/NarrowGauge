@@ -12,7 +12,8 @@ Where it runs: ore enters a gravity mill at the top, so the line comes in level 
 +2.8). That contour runs north-west from the head house's north-west gable 55-65 m up the hill from the ore track. The
 line leaves the gable, follows the contour, then turns into the hill and runs on in a cut until the hill stands ~5 m over the rail at the
 collar (its headwall is 5.6 m), rising gently toward it if the ground asks (loads run downhill). Chosen by a small search over straight / curve / straight / curve-into-the-hill on the pre-carve ground.
-The portal (ws-dyer-portal) moves to the line's end: scenery.py reads "portal" from mineline.json.
+The portal (ws-dyer-portal) moves to the line's end: scenery.py reads "portal" from mineline.json. Since 2026-12-15 it is a
+portal house over the end of the cut (the open collar stood in a crater), the track running 13 m into it.
 """
 import sys, os, json, math, itertools
 import numpy as np
@@ -33,8 +34,11 @@ HEAD_LX, HEAD_GABLE = -54.0, 10.5                              # its centreline 
 START = W(HEAD_LX, HEAD_GABLE + 0.3)                           # the bumper just outside the gable's door
 R1, R2 = 60.0, 25.0
 INSIDE = 5.0                                                   # metres of track inside the head house (punchlist 44, 2026-12-14: into the building through its open door; ws-dyer-mill's vestibule is 6 m deep)
-ADIT = 2.5                                                     # and on into the adit past the collar's face (the portal's recess is 2.7 m deep;
-                                                               # yard_to_map's rail_trim for dm keeps the carve where it was)
+ADIT = 4.0                                                     # and on past the portal cut's end, into the portal house's adit (2026-12-15)
+BULKHEAD = 2.2                                                 # ws-dyer-portal's origin (the adit's face) this far short of the track's end:
+                                                               # its house runs 10.8 m back down the line, its adit pocket 3 m on past the face,
+                                                               # so the bumper stands in the dark; yard_to_map's rail_trim (2.1) ends the carve's
+                                                               # flat bench at the house's back wall
 HILL = 5.0                                                     # the hill 3 m behind the collar, over the rail (the collar is 5.6 m tall)
 
 def build(a1, t1, a2, t2, inh, inside=0.0):
@@ -66,17 +70,20 @@ if __name__ == '__main__':
     print(f'straight {a1}, left {t1} (R {R1:.0f}), straight {a2}, left {t2} into the hill (R {R2:.0f}), {inh} m into the portal cut; grade {gd * 100:.1f}% up to the adit; {d[-1]:.0f} m; cost {c:.2f}')
     print('ground - rail every ~10 m: ' + ' '.join(f'{v:+.1f}' for v in (gr - rail)[::2]))
     print(f'hill 3 m behind the collar: {ahead:+.1f} m over the rail')
-    ex, ez = p.end                                             # the collar's face: the portal stands here
+    ex, ez = p.end                                             # the portal cut's end
     y_portal = Y0 + HEAD_FLOOR + gd * float(d[-1])
     # the track as laid: INSIDE m more at the head house end, ADIT m more into the adit (level there)
     p = build(a1, t1, a2, t2, inh + ADIT, inside=INSIDE)
     L = p.length()
     prof = [[0.0, round(Y0 + HEAD_FLOOR, 3)], [round(INSIDE + float(d[-1]), 2), round(y_portal, 3)], [round(L, 2), round(y_portal, 3)]]
     if gd == 0: prof = [prof[0], prof[-1]]
-    json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'ballast': 'none', 'profile': prof,
+    bx, bz = p.end; rb = math.radians(p.b)                     # the bulkhead: the portal prop's origin
+    bx, bz = bx - BULKHEAD * math.sin(rb), bz - BULKHEAD * math.cos(rb)
+    # ballast 'minimal' (author 2026-12-15: slight ballast, the lowest setting above none)
+    json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'ballast': 'minimal', 'profile': prof,
                            'points': [[round(a, 2), round(c_, 2)] for a, c_ in p.pts],
                            'verts': [[round(a, 3), round(c_, 3), round(b % 360, 4)] for a, c_, b in p.verts]}],
                'turntables': [], 'features': [],
-               'portal': {'x': round(ex, 2), 'z': round(ez, 2), 'y': round(y_portal, 3), 'bearing': round(p.b % 360, 2)}},
+               'portal': {'x': round(bx, 2), 'z': round(bz, 2), 'y': round(y_portal, 3), 'bearing': round(p.b % 360, 2)}},
               open(os.path.join(HERE, 'mineline.json'), 'w'), indent=1)
-    print(f'wrote mineline.json: portal at ({ex:.1f}, {ez:.1f}), rail {prof[-1][1]:.2f}, facing {(p.b + 180) % 360:.0f}')
+    print(f'wrote mineline.json: portal cut ends at ({ex:.1f}, {ez:.1f}), bulkhead ({bx:.1f}, {bz:.1f}), rail {prof[-1][1]:.2f}, facing {(p.b + 180) % 360:.0f}')

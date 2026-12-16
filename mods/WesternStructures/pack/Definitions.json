@@ -721,15 +721,14 @@
   {
    "identifier": "dibujaron/ws-dyer-portal",
    "metadata": {
-    "name": "Mine Portal and Ore House",
-    "description": "Timbered adit portal in a stone collar, a mine-car track on a short trestle out to a small frame ore house. Origin at the portal floor on its centreline; the adit runs into the hill toward +Z, the ore house stands 8-16 m out toward -Z.",
+    "name": "Mine Portal House",
+    "description": "Timber portal house built into the end of a portal cut over a 2 ft mine track: open doors, bents inside, and at its back a lagged bulkhead with the adit's timber set, a dark pocket beyond. Origin at rail head on the centreline at the bulkhead; the house runs 10.8 m out toward -Z, the adit 2.8 m on toward +Z, the back wall at +3.4 m.",
     "tags": [
      "western",
      "industry",
      "mine",
      "portal",
-     "wood",
-     "stone"
+     "wood"
     ],
     "credits": "dibujaron; textures Poly Haven (CC0)"
    },
