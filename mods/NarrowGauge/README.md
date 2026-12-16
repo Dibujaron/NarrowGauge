@@ -26,6 +26,7 @@ The mod doesn't touch saves or multiplayer. Gauge is map data, and every client 
 - **Turntable inspector**: the **Gauge** dropdown sets the bridge's gauge (it follows the map gauge unless set). The bridge model's rails are redrawn at that gauge.
 - **Ballast**: the Track panel's **Narrow Gauge Ballast** sets the map's level for narrow-gauge track, and the segment inspector's **Ballast** sets selected segments. Choosing what a segment would get anyway clears its override. New track keeps the ballast of the track it joins, and subdivided or dissolved track keeps its own. Undoable.
 - **Tie spacing**: the Track panel's **Narrow Gauge Tie Spacing** sets the distance between tie centres on the map's narrow-gauge track (**By gauge**, the default, or one spacing for all of it), and the segment inspector's **Tie Spacing** sets selected segments: 0.55 m (the game's), 0.6, 0.65, 0.75 or 0.9 m. It is inherited and cleared the same way as ballast. Undoable.
+- **Tie width** (0.9.4): the Track panel's **Narrow Gauge Tie Width** sets how wide the ties are along the track on the map's narrow-gauge track (**By gauge**, the default, or one width for all of it), and the segment inspector's **Tie Width** sets selected segments: 6, 7, 8, 9 (the game's), 10 or 12 in. Switch timbers and headblock ties take the widest ties of the track they join. Inherited and cleared the same way as ballast. Undoable.
 - **New track takes the gauge of the track it joins.** That covers Create Segment and Extrude. Subdivide keeps the segment's gauge on both halves. Dissolve gives the merged segment the gauge of the first segment, the same way it takes that segment's other settings.
 
 Every gauge edit can be undone and is saved with the map.
@@ -50,6 +51,8 @@ A top-level `narrowGauge` section:
 - **ballastSegments**: per-segment ballast, by segment id, any gauge: `{ "S1a2b3c": "minimal" }`.
 - **tieSpacing**: distance between tie centres on narrow-gauge plain track, in metres, unless a segment says otherwise (0.3–1.5). Leave it out to go by gauge: Cape and wider 0.55 m, 3 ft 0.6 m, 2 ft and narrower 0.65 m, linear in between. The game lays all track at 0.55 m. Real narrow gauge was tied about as closely (White Pass: over 3,000 ties per mile, about 0.54 m; Maine two-footers: reportedly 21–24 in, 0.53–0.61 m); what looked lighter was the smaller ties, which the mod now draws narrower (see How it works). The by-gauge default suits a line of its period; 0.75–0.9 m suits a scrappy branch or logging line. Standard-gauge track without an override keeps 0.55 m. Switches and diamonds take the closest spacing of the track they join, for their long timbers and leg ties alike. Bridges keep the game's 0.33 m: open-deck bridges were close-tied anyway. The Base Map's four maps use the by-gauge default.
 - **tieSpacingSegments**: per-segment tie spacing, by segment id, any gauge: `{ "S1a2b3c": 0.9 }`.
+- **tieWidth**: width of each tie along the track on narrow-gauge track, in metres, unless a segment says otherwise (0.1–0.4). Leave it out to go by gauge, scaled like the tie's length: Cape 0.195 m, 3 ft 0.18 m, 2 ft 0.15 m. The game's tie is 0.23 m (9 in); give a line that laid big ties `0.23` or more. Standard-gauge track without an override keeps 0.23 m. Switches, diamonds and switch stands' headblock ties take the widest of the track they join.
+- **tieWidthSegments**: per-segment tie width, by segment id, any gauge: `{ "S1a2b3c": 0.2 }`.
 - **No section** means all standard gauge. The editor doesn't write a section for an all-standard map, so maps that never use this mod are left unchanged.
 - **Layered maps**: the section works in a map's own `Map.json` on top of `mapLayers`. [Narrow Gauge Base Map](../NarrowGaugeBaseMap) is the vanilla base map with `"default": "3ft"`, rebuilt from the current base map on every load.
 
@@ -96,7 +99,9 @@ Reference `NarrowGauge.dll`, and add `dibujaron/narrow-gauge >=0.3.0` to the dep
 
 ## How it works
 
-The game's track builders read `Gauge.Standard` directly. Harmony transpilers redirect those reads to the gauge of whatever is being built: a segment, a switch, a bumper or a diamond. Ties are scaled by the game's own rule, tie length = gauge + 1 m, and their width along the track by the same factor, since narrow gauge used smaller ties (standard 9 in; NZR sleepers 8 in; Maine two-footers 5–6 in): Cape 0.195 m, 3 ft 0.18 m, 2 ft 0.15 m. Switch timbers and tie plates narrow with them. Thickness is unchanged.
+The game's track builders read `Gauge.Standard` directly. Harmony transpilers redirect those reads to the gauge of whatever is being built: a segment, a switch, a bumper or a diamond. Ties are scaled by the game's own rule, tie length = gauge + 1 m, and by default their width along the track by the same factor, since narrow gauge mostly used smaller ties (standard 9 in; NZR sleepers 8 in; Maine two-footers 5–6 in): Cape 0.195 m, 3 ft 0.18 m, 2 ft 0.15 m. The map or a segment can set another width (`tieWidth`). Switch timbers and tie plates follow the width. Thickness is unchanged.
+
+The switch stand is a prefab modelled around the standard-gauge centreline. On other gauges it is moved in by half the difference in gauge, so it stands as far from its rail as on standard gauge, and its headblock ties are shortened by the whole difference (issue #11).
 
 The rail head and rail height stay standard, so cars ride at the same height.
 

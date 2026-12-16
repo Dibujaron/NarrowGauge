@@ -60,11 +60,17 @@ namespace NarrowGauge
         }
 
         /// <summary>
-        /// Tie width along the track relative to standard (0.23 m, 9 in). Narrow gauge used smaller ties: NZR
-        /// sleepers were 8 in wide, Maine two-footers 5-6 in. Scaling the width like the length gives Cape 7.7 in,
-        /// 3 ft 7 in, 2 ft 6 in. Thickness is left alone: it sets where the tie top sits under the rail.
+        /// Tie width along the track relative to standard (0.23 m, 9 in): the width of what is being built
+        /// (<see cref="TieWidth"/>, set per segment or map), else by the current gauge. Narrow gauge mostly used
+        /// smaller ties (NZR sleepers 8 in, Maine two-footers 5-6 in), so by gauge the width scales like the length:
+        /// Cape 7.7 in, 3 ft 7 in, 2 ft 6 in. Thickness is left alone: it sets where the tie top sits under the rail.
         /// </summary>
-        internal static float TieWidthScale() => TieLengthScale();
+        internal static float TieWidthScale()
+        {
+            float w = TieWidth.Current;
+            if (w <= 0f) w = TieWidth.ByGauge(Current().Inside);
+            return w / TieWidth.Game;
+        }
 
         /// <summary>
         /// Replacement for the <c>Vector3.one</c> scale of plain-track tie instances. The tie mesh's local x runs
