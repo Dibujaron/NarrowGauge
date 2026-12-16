@@ -52,6 +52,7 @@ Western Structures `ws-logging-deck` (a cold deck of 10 m pine logs) and `ws-log
 
 - `lore/logging/lines.json`: each line's PIs (hand-laid from a fixed-grade trace), ruling grade and start height.
 - `lore/logging/locate_lines.py NAME`: hand.py, then locate.py on game ground (sliding the PIs if `steps`), giving `lines/NAME.json` for `tools/mainline_to_map.py --line ... --tag NAME --join-start`. A line that starts at another's end must start on that line's **last node** (not its last survey point, which can be a few metres past it).
+- `tools/switch_check.py` after joining a line (`--join-start`): the game lays out a switch only if the two legs' rails meet within 2 cm in height at the frog, so a branch climbing off a falling main fails ("Switch tracks do not intersect" in the log; the Moraine Spur and Ridge Switchback switches, 2026-12-15). `--fix NODE LEG` splits the branch's first segment 24 m out, matching the other leg's profile through the frog.
 - Landings: `tools/siding_to_map.py --line <tag> --km A B --stub a --stub-length 80 --radius 50 --offset 5`. Industries: `tools/industry_to_map.py --site lgm|lgh`.
 
 ## Open
