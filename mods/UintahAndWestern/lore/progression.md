@@ -64,13 +64,13 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | Tavaputs No. 2 (milestone) | `rr/mining-supplies` in | Dyer's supply house, scaled down | | **40,000** | 1 boxcar every 2–3 days | |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |
-| **Gilsonite Draw Mine** | `dibujaron/uw-gilsonite` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Black Dragon Asphaltum Co.** (Gilsonite Draw) | `dibujaron/uw-gilsonite` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/mining-supplies` in | Tavaputs No. 2's supply house | | **40,000** | 1 boxcar every 2 days | |
-| **Uinta Basin Wool & Hide** (Roosevelt) | `dibujaron/uw-wool` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Uintah Wool Growers' Assn.** (Roosevelt) | `dibujaron/uw-wool` out (sacked, boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/hides` out | none | | **45,500** | 0.6 | 0.5 |
-| **Wells Draw Shearing Pens** (Gate plateau) | `dibujaron/uw-wool` out | none | | **91,000** (floor) | 1.1 | 1 |
+| **Etcheverry Shearing Corrals** (Wells Draw) (Gate plateau) | `dibujaron/uw-wool` out | none | | **91,000** (floor) | 1.1 | 1 |
 | | `dibujaron/uw-livestock` out (sheep) | none | | **91,000** (floor) | 1.1 | 1 |
-| **Hanna Lumber Co.**, **Mountain Home Lumber Co.** (each, with its branch stage) | `rr/lumber-dimensional` out | a base-game sawmill, halved | | **182,000** | 2.3 | 2 |
+| **Hanna Lumber Co.**, **Rhoades Lumber Co.** (Mountain Home) (each, with its branch stage) | `rr/lumber-dimensional` out | a base-game sawmill, halved | | **182,000** | 2.3 | 2 |
 | | `rr/boxcar-generic` in (supplies) | | | **91,000** (floor) | 1.1 | 1 |
 | **Fort Duchesne Quartermaster** (post and agency) | `rr/boxcar-generic` in (stores) | none | | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in (forage) | none | | **91,000** (floor) | 1.1 | 1 |

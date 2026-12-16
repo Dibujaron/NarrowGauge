@@ -4,7 +4,7 @@
   "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The stockyard waits: the game has no livestock load, and it may move to Minnie Maud. The MoW yard is a storage industry like the base game's at Bryson and East Whittier (StorageUnloader + StorageLoader): loaded ballast, tie and rail cars billed there unload into its stock (8 carloads of each), empties billed there are filled from it.",
   "industries": {
     "uw-myton-mill": {
-      "name": "Myton Flour Mill & Elevator",
+      "name": "Bridgeton Roller Mills",
       "at": "Flour mill and elevator",
       "usesContract": true,
       "spans": {
@@ -17,7 +17,7 @@
       "components": {
         "grain": {
           "kind": "IndustryLoader",
-          "name": "Myton Elevator",
+          "name": "Bridgeton Roller Mills",
           "carLoadRate": 500000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/grain",
@@ -31,7 +31,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Myton Flour Mill",
+          "name": "Bridgeton Roller Mills",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 91000.0,
@@ -46,7 +46,7 @@
       }
     },
     "uw-myton-fuel": {
-      "name": "Myton Coal, Oil & Lumber",
+      "name": "Corona Supply Co.",
       "at": "Lumber and coal",
       "usesContract": true,
       "spans": {
@@ -59,7 +59,7 @@
       "components": {
         "oil": {
           "kind": "IndustryUnloader",
-          "name": "Myton Coal, Oil & Lumber",
+          "name": "Corona Supply Co.",
           "loadId": "rr/oil",
           "carUnloadRate": 64000.0,
           "storageConsumptionRate": 5000.0,
@@ -73,7 +73,7 @@
         },
         "coal": {
           "kind": "IndustryUnloader",
-          "name": "Myton Coal Yard",
+          "name": "Corona Supply Co.",
           "loadId": "rr/coal",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 133000.0,
@@ -86,7 +86,7 @@
         },
         "lumber": {
           "kind": "IndustryUnloader",
-          "name": "Myton Lumber Yard",
+          "name": "Corona Supply Co.",
           "loadId": "rr/lumber-dimensional",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 91000.0,

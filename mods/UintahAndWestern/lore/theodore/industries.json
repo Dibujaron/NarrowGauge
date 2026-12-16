@@ -61,7 +61,7 @@
       }
     },
     "uw-theodore-mill": {
-      "name": "Duchesne Valley Mill & Elevator",
+      "name": "Strawberry Mills",
       "at": [
         -28912.5,
         -3488.2
@@ -77,7 +77,7 @@
       "components": {
         "grain": {
           "kind": "IndustryLoader",
-          "name": "Duchesne Valley Elevator",
+          "name": "Strawberry Mills",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/grain",
@@ -91,7 +91,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Duchesne Valley Mill",
+          "name": "Strawberry Mills",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,

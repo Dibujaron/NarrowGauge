@@ -5,7 +5,7 @@
   "_doc": "Vernal's industries on the house track (tools/siding_to_map.py --name vernal-house --line vs --km 70.9 71.15: double-ended, left of the main, 4.5 m centres, clear of the main 35-215 m from its Myton end), written by tools/industry_to_map.py --site ve. Rates: lore/progression.md, First cut. Components after the base game's Ela Farm Supply and Bryson Freight House. Oil (2026-12-15): Continental Oil Co.'s bulk plant (one tank car spot, 104-122 m; the freight house's team track now starts at 126), oil by tank car from the Wellington liquid transfer, 10,000 gal/day (base game: 10,000-20,000).",
   "industries": {
     "uw-vernal-farm": {
-      "name": "Ashley Valley Farm Supply",
+      "name": "Ashley Co-op",
       "at": [
         44820.0,
         28770.0
@@ -21,7 +21,7 @@
       "components": {
         "machinery": {
           "kind": "IndustryUnloader",
-          "name": "Ashley Valley Farm Supply",
+          "name": "Ashley Co-op",
           "loadId": "rr/farming-machinery",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 91000.0,
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Ashley Valley Farm Supply",
+          "name": "Ashley Co-op",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 100000.0,

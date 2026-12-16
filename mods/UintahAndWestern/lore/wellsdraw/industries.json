@@ -15,7 +15,7 @@
   "_doc": "Sheep shearing pens and a wool siding on the Gate plateau, in Wells Draw (lore/nine-mile-route.md, the emptiest stretch: km 76-112), on a house track open from the start (tools/siding_to_map.py --name wells-draw --km 101.68 101.93 --side right: the flattest 250 m between Fivemile and Gilsonite, -1.2%), written by tools/industry_to_map.py --site wd; buildings from lore/linetowns/towns.py --only wd. Wool (our load dibujaron/uw-wool) and sheep (dibujaron/uw-livestock) out by boxcar. Rates: lore/progression.md, First cut.",
   "industries": {
     "uw-wells-draw-pens": {
-      "name": "Wells Draw Shearing Pens",
+      "name": "Etcheverry Shearing Corrals",
       "at": [
         -7717.5,
         -25470.0
@@ -31,7 +31,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Wells Draw Pens",
+          "name": "Etcheverry Shearing Corrals",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -45,7 +45,7 @@
         },
         "sheep": {
           "kind": "IndustryLoader",
-          "name": "Wells Draw Pens",
+          "name": "Etcheverry Shearing Corrals",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-livestock",

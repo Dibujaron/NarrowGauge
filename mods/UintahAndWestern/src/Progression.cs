@@ -75,7 +75,7 @@ namespace UintahAndWestern
             ("upper-gate", "Gate Canyon Siding", "Nine Mile Subdivision, km 78: a passing siding halfway up the Gate Canyon climb."),
             ("fivemile", "Fivemile Canyon Siding", "Nine Mile Subdivision, km 94: a passing siding on the way down from Gate Summit."),
             ("gilsonite", "Gilsonite Siding", "Nine Mile Subdivision, km 110: a passing siding at Gilsonite, where the desert straight begins."),
-            ("myton-bench", "Myton Bench Siding", "Nine Mile Subdivision, km 121: a passing siding on the bench above Myton."),
+            ("myton-bench", "Shannon Siding", "Nine Mile Subdivision, km 121: a passing siding on the bench above Myton, named for the road's first chief dispatcher, who ran the line by telegraph from the Myton office."),
             ("roosevelt", "Roosevelt Siding", "Vernal Subdivision, km 13: a passing siding at Roosevelt."),
             ("fort-duchesne", "Fort Duchesne Siding", "Vernal Subdivision, km 27: a passing siding at Fort Duchesne, the army post and the agency."),
             ("asphalt", "Asphalt Siding", "Vernal Subdivision, km 42: a passing siding between Fort Duchesne and Asphalt Ridge."),

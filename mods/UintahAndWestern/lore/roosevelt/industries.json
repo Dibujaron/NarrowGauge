@@ -68,7 +68,7 @@
       }
     },
     "uw-roosevelt-wool": {
-      "name": "Uinta Basin Wool & Hide",
+      "name": "Uintah Wool Growers' Assn.",
       "at": [
         6451.6,
         11988.4
@@ -84,7 +84,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Uinta Basin Wool & Hide",
+          "name": "Uintah Wool Growers' Assn.",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -98,7 +98,7 @@
         },
         "hides": {
           "kind": "IndustryLoader",
-          "name": "Uinta Basin Wool & Hide",
+          "name": "Uintah Wool Growers' Assn.",
           "carLoadRate": 182000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/hides",
