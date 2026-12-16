@@ -334,9 +334,9 @@ def louvres(m, pitch=0.055, depth=0.045):
             nrm = (q[1] - q[0]).cross(q[3] - q[0])
             q = q if nrm.dot(d) > 0 else q[::-1]
             if kind == "louvre":
-                body.append(q)
+                body += S.slat_faces(q)
             else:
-                polys += [q, q[::-1]]
+                polys += S.slat_faces(q)
     m.faces("grille", polys)
     m.faces("body", body)
 
@@ -377,7 +377,7 @@ def build_body(m):
     # bulkhead behind the cab so the windows don't look down the whole hood
     yb = Y_CAB_R
     pts = [(x, yb, z) for x, z in section_arch(HW_LONG - SHELL - 0.01, Z_DECK + 0.01, Z_HOOD - SHELL - 0.01, LONG_ARCH)]
-    m.faces("interior", [pts])
+    m.faces("interior", S.two_sided(pts))
     glazing(m)
     louvres(m)
     return parts + m.finish("glazing", MATS, recalc=False)

@@ -246,7 +246,15 @@ class Mesh:
     def prism(self, mat, outline, c, u, v, d, back, front):
         """Closed prism: a 2D outline in the (u, v) plane at c, extruded along d."""
         c, u, v, d = Vector(c), Vector(u), Vector(v), Vector(d)
-        ra = [c + a * u + b * v - back * d for a, b in outline]
+        # Wound outward whatever the frame: a counter-clockwise outline in a
+        # right-handed (u, v, d). Mirrored frames (left and right cab sides)
+        # turned the prism inside out, a hole in game where finish() does
+        # not recalc (glazing).
+        outline = [tuple(p) for p in outline]
+        area = sum(a0 * b1 - a1 * b0 for (a0, b0), (a1, b1) in zip(outline, outline[1:] + outline[:1]))
+        if (area < 0) != (u.cross(v).dot(d) < 0):
+            outline = list(reversed(outline))
+        ra =[c + a * u + b * v - back * d for a, b in outline]
         rb = [c + a * u + b * v + front * d for a, b in outline]
         self.loft(mat, [ra, rb])
         self.faces(mat, [list(reversed(ra)), rb])
@@ -459,6 +467,30 @@ def glazing(m):
     m.faces("glass", polys)
 
 
+def two_sided(pts, t=0.01):
+    """A flat wall seen from both sides: pts and, t behind it, the same
+    outline reversed (own vertices, so faces() keeps both). A one-sided
+    bulkhead was a hole in game, seen from behind through the louvres."""
+    pts = [Vector(p) for p in pts]
+    n = Vector((0, 0, 0))
+    for a, b in zip(pts, pts[1:] + pts[:1]):          # Newell normal
+        n += Vector(((a.y - b.y) * (a.z + b.z), (a.z - b.z) * (a.x + b.x), (a.x - b.x) * (a.y + b.y)))
+    n = n.normalized() * t
+    return [pts, [p - n for p in pts][::-1]]
+
+
+def slat_faces(q, t=0.003):
+    """A slat as a closed slab t thick, wound outward (the cab mesh is not
+    recalculated), q facing out and p = q moved back by t.
+    Before, the slat was q plus q reversed: faces() shares points by value,
+    so bmesh refused the reversed quad as a duplicate, and the slat was one
+    face, its upper side missing (a hole in game, where back faces are
+    culled). A lone open face is no better: recalc may flip it."""
+    n = (q[1] - q[0]).cross(q[3] - q[0]).normalized() * t
+    p = [x - n for x in q]
+    return [q, p[::-1]] + [[q[i], p[i], p[(i + 1) % 4], q[(i + 1) % 4]] for i in range(4)]
+
+
 def louvres(m, pitch=0.055, depth=0.045):
     """Angled slats across each louvre opening, shedding rain outward and
     down, set back in the shell; the dark interior shows between them."""
@@ -476,7 +508,7 @@ def louvres(m, pitch=0.055, depth=0.045):
             q = [top_out + a0 * u, top_out + a1 * u, bot_in + a1 * u, bot_in + a0 * u]
             nrm = (q[1] - q[0]).cross(q[3] - q[0])
             q = q if nrm.dot(d) > 0 else q[::-1]
-            polys += [q, q[::-1]]           # both faces: seen from outside and inside
+            polys += slat_faces(q)
     m.faces("grille", polys)
 
 
@@ -527,7 +559,7 @@ def build_body(m, mats):
     hw, top, r = HW - SHELL - 0.01, H_ROOF - SHELL - 0.01, R_ROOF - SHELL
     pts = [(x, yb, z) for x, z in perimeter(hw, top, r)]
     pts = [(x, y, max(z, Z_SILL_BOT + SHELL)) for x, y, z in pts]
-    m.faces("interior", [pts])                                  # faces the cab
+    m.faces("interior", two_sided(pts))                         # faces the cab, and the engine room
     glazing(m)
     louvres(m)
     return parts + m.finish("cab", mats, recalc=False)
@@ -782,7 +814,8 @@ def headlight(m, front, r=0.17, aim=1, housing=0.50):
     def ring(rr, yy):
         """A ring at depth yf - yy along the aim (yy measured back from the face)."""
         return _ring_y(rr, yf - aim * (yf - yy), x, z)
-    depth, ra = 0.15, 0.035
+    depth, ra = min(0.15, housing / 2), 0.035      # a short housing (DL-535E twins, 0.10) takes a shallower
+                                                    # reflector: at 0.15 it came out through the back, inside out
     ri = r - 0.012                                  # reflector mouth / bezel inside
     # housing: revolved closed profile (radius, y), from the back centre round the
     # outside, over the lip, in to the bezel, back down the reflector's outside
