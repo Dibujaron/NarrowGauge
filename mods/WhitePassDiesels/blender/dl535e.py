@@ -812,7 +812,8 @@ def exhaust_stack(m, top, a=0.17, b=0.22):
     m.faces("interior", [floor])
 
 
-BOX_A = (Y_CAB_R - 0.75, Y_CAB_R + 0.22)      # 108, 110: short fore and aft, its front over the back of the cab roof
+BOX_A = (Y_CAB_R - 0.985, Y_CAB_R - 0.015)   # 108, 104: short fore and aft, its front just behind the cab's back wall
+                                              # (0.22 m further forward it stood inside the cab, 2026-12-16)
 BOX_A_WALL = Z_HOOD + 0.28                    # walls about 0.7 m above the hood's shoulders (104, 108, 110)
 BOX_A_RIDGE = BOX_A_WALL + 0.08               # a shallow hipped cap over them, with eaves
 BOX_A_HW = HW_LONG + 0.012                    # as wide as the hood, its sides just proud of the hood's
@@ -825,8 +826,8 @@ def rect_ring(hw, y0, y1, z):
 
 def topside_wp(m):
     """White Pass (104, 108, 110, model photo of 106): behind the cab a box the
-    hood's full width but only about 0.8 m fore and aft, its front over the back
-    of the cab roof, standing about 0.6 m above the hood's shoulders, with a
+    hood's full width but only about 1 m fore and aft, its front just behind
+    the cab's back wall, standing about 0.6 m above the hood's shoulders, with a
     shallow hipped cap and eaves; a screen on its left side (108), louvres on
     its right. The stack a third of the way back with a horizontal vent beside it."""
     y0, y1 = BOX_A
