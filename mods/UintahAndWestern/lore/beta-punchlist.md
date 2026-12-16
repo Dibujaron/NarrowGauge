@@ -271,3 +271,7 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
   - [ ] How much one engine lifts on 3% and 4%, with the game's heavy ore hoppers.
   - [ ] Every industry gets the cars it asks for.
   - [ ] Load time and memory on a map this size; holes or seams at tile edges; teleport to every area.
+
+## After v1 (ideas)
+
+- [ ] **A second MoW yard as a milestone** (author, 2026-12-15; not for v1). The base game has two storage yards (Bryson, East Whittier); the U&W starts with one, Myton MoW Yard (a7352c8: StorageUnloader + StorageLoader for ballast, ties, rails). A second one would be built as a milestone, e.g. at Wellington beside the bulk transload where ballast, ties and rail come in, or out on a branch to stock materials nearer the work.

@@ -10,13 +10,12 @@
       "at": [39445.0, 55740.0],
       "usesContract": true,
       "spans": {
-        "ties": ["rail:rail-sd-gf-tiecamp-00", 40, 90],
-        "lumber": ["rail:rail-sd-gf-tiecamp-00", 95, 140]
+        "camp": ["rail:rail-sd-gf-tiecamp-00", 40, 140]
       },
       "components": {
-        "ties": {"kind": "IndustryLoader", "name": "Grasshopper Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["ties"]},
-        "ties-company": {"kind": "IndustrySeller", "name": "Grasshopper Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["ties"]},
-        "lumber": {"kind": "IndustryLoader", "name": "Grasshopper Tie Camp", "loadId": "rr/lumber-dimensional", "carTypeFilter": "XM*,FM*", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["lumber"]}
+        "ties": {"kind": "IndustryLoader", "name": "Grasshopper Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]},
+        "ties-company": {"kind": "IndustrySeller", "name": "Grasshopper Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["camp"]},
+        "lumber": {"kind": "IndustryLoader", "name": "Grasshopper Tie Camp", "loadId": "rr/lumber-dimensional", "carTypeFilter": "XM*,FM*", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]}
       }
     }
   }

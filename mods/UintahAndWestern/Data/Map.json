@@ -919543,6 +919543,7 @@
                 "orderAwayEmpties": false,
                 "orderLoads": false,
                 "trackSpans": [
+                  "eh1",
                   "eh2"
                 ]
               }
@@ -919687,30 +919688,12 @@
             ],
             "usesContract": true,
             "trackSpans": {
-              "supplies": [
+              "mill": [
                 "S-yd-my-ae2b-0396|a|7.634",
-                "S-yd-my-ae2b-0396|b|9.232"
-              ],
-              "grain": [
-                "S-yd-my-ae2b-0396|a|38.106",
                 "S-yd-my-d5eb-0397|b|8.168"
               ]
             },
             "components": {
-              "supplies": {
-                "kind": "IndustryUnloader",
-                "name": "Myton Flour Mill",
-                "loadId": "rr/farming-supplies",
-                "carUnloadRate": 200000.0,
-                "storageConsumptionRate": 91000.0,
-                "maxStorage": 200000.0,
-                "orderAwayEmpties": true,
-                "orderLoads": true,
-                "trackSpans": [
-                  "supplies"
-                ],
-                "carTypeFilter": "XM"
-              },
               "grain": {
                 "kind": "IndustryLoader",
                 "name": "Myton Elevator",
@@ -919721,9 +919704,23 @@
                 "maxStorage": 400000.0,
                 "orderEmpties": true,
                 "trackSpans": [
-                  "grain"
+                  "mill"
                 ],
                 "carTypeFilter": "XM*,HMR*"
+              },
+              "supplies": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Flour Mill",
+                "loadId": "rr/farming-supplies",
+                "carUnloadRate": 200000.0,
+                "storageConsumptionRate": 91000.0,
+                "maxStorage": 200000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "mill"
+                ],
+                "carTypeFilter": "XM"
               }
             }
           },
@@ -919736,16 +919733,26 @@
             ],
             "usesContract": true,
             "trackSpans": {
-              "coal": [
+              "yard": [
                 "S-yd-my-c133-0269|a|35.104",
-                "S-yd-my-ea57-0270|b|5.710"
-              ],
-              "lumber": [
-                "S-yd-my-ea57-0270|a|12.211",
                 "S-yd-my-e680-0271|b|31.104"
               ]
             },
             "components": {
+              "oil": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Coal, Oil & Lumber",
+                "loadId": "rr/oil",
+                "carUnloadRate": 64000.0,
+                "storageConsumptionRate": 5000.0,
+                "maxStorage": 10000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "yard"
+                ],
+                "carTypeFilter": "TM*"
+              },
               "coal": {
                 "kind": "IndustryUnloader",
                 "name": "Myton Coal Yard",
@@ -919756,7 +919763,7 @@
                 "orderAwayEmpties": true,
                 "orderLoads": true,
                 "trackSpans": [
-                  "coal"
+                  "yard"
                 ]
               },
               "lumber": {
@@ -919769,23 +919776,9 @@
                 "orderAwayEmpties": true,
                 "orderLoads": true,
                 "trackSpans": [
-                  "lumber"
+                  "yard"
                 ],
                 "carTypeFilter": "XM"
-              },
-              "oil": {
-                "kind": "IndustryUnloader",
-                "name": "Myton Coal, Oil & Lumber",
-                "loadId": "rr/oil",
-                "carUnloadRate": 64000.0,
-                "storageConsumptionRate": 5000.0,
-                "maxStorage": 10000.0,
-                "orderAwayEmpties": true,
-                "orderLoads": true,
-                "trackSpans": [
-                  "coal"
-                ],
-                "carTypeFilter": "TM*"
               }
             }
           },
@@ -919806,7 +919799,7 @@
             "components": {
               "fr1": {
                 "kind": "TeamTrack",
-                "name": "Myton Freight House & Team Track",
+                "name": "Myton Freight House",
                 "idealCars": 2.0,
                 "profileEntries": [
                   {
@@ -919935,6 +919928,9 @@
                 "orderLoads": false,
                 "trackSpans": [
                   "backshop",
+                  "stall1",
+                  "stall2",
+                  "stall3",
                   "carshop1",
                   "carshop2"
                 ]
@@ -920352,7 +920348,7 @@
             "components": {
               "fr1": {
                 "kind": "TeamTrack",
-                "name": "Theodore Freight House & Team Track",
+                "name": "Theodore Freight House",
                 "idealCars": 2.0,
                 "profileEntries": [
                   {
@@ -920597,7 +920593,7 @@
             "components": {
               "fr1": {
                 "kind": "TeamTrack",
-                "name": "Roosevelt Freight House & Team Track",
+                "name": "Roosevelt Freight House",
                 "idealCars": 2.0,
                 "profileEntries": [
                   {
@@ -920857,7 +920853,7 @@
             "components": {
               "fr1": {
                 "kind": "TeamTrack",
-                "name": "Vernal Freight House & Team Track",
+                "name": "Vernal Freight House",
                 "idealCars": 2.0,
                 "profileEntries": [
                   {
@@ -921254,7 +921250,7 @@
             "components": {
               "ballast": {
                 "kind": "IndustryLoader",
-                "name": "Nine Mile Gravel Pit T1/T2/T3",
+                "name": "Nine Mile Ballast Tracks",
                 "carLoadRate": 1500000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/ballast",
@@ -921270,7 +921266,7 @@
               },
               "ballast-seller": {
                 "kind": "IndustrySeller",
-                "name": "Nine Mile Gravel Pit T1/T2/T3",
+                "name": "Nine Mile Ballast Tracks",
                 "loadId": "rr/ballast",
                 "carLoadRate": 1500000.0,
                 "ledgerCategory": "MaintenanceOfWay",
@@ -921282,7 +921278,7 @@
               },
               "concrete": {
                 "kind": "IndustryLoader",
-                "name": "Nine Mile Gravel Pit T4",
+                "name": "Nine Mile Concrete Track",
                 "carLoadRate": 1000000.0,
                 "orderAwayLoaded": true,
                 "loadId": "rr/concrete",
@@ -921295,7 +921291,7 @@
               },
               "concrete-seller": {
                 "kind": "IndustrySeller",
-                "name": "Nine Mile Gravel Pit T4",
+                "name": "Nine Mile Concrete Track",
                 "loadId": "rr/concrete",
                 "carLoadRate": 1000000.0,
                 "ledgerCategory": "MaintenanceOfWay",
@@ -921400,12 +921396,8 @@
             ],
             "usesContract": true,
             "trackSpans": {
-              "ties": [
+              "camp": [
                 "S-sd-gf-tiecamp-4a87-002|a|6.814",
-                "S-sd-gf-tiecamp-2945-004|b|9.779"
-              ],
-              "lumber": [
-                "S-sd-gf-tiecamp-2945-004|a|17.163",
                 "S-sd-gf-tiecamp-a3b6-006|b|4.003"
               ]
             },
@@ -921420,7 +921412,7 @@
                 "orderEmpties": true,
                 "orderAwayLoaded": true,
                 "trackSpans": [
-                  "ties"
+                  "camp"
                 ]
               },
               "ties-company": {
@@ -921430,7 +921422,7 @@
                 "carLoadRate": 400000.0,
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [
-                  "ties"
+                  "camp"
                 ]
               },
               "lumber": {
@@ -921444,7 +921436,7 @@
                 "orderEmpties": true,
                 "orderAwayLoaded": true,
                 "trackSpans": [
-                  "lumber"
+                  "camp"
                 ]
               }
             }

@@ -104,6 +104,32 @@ for iid, ind in spec['industries'].items():
     for cid, c in ind['components'].items():
         for sp in c.get('trackSpans', []) + c.get('inputSpans', []) + c.get('outputSpans', []):
             if sp not in spans: problems.append(f'{iid}.{cid}: span "{sp}" not defined')
+def short_name(text, name):
+    """IndustryTrackDisplayableExtensions.ShortName: a component's label in the Company window's Locations > Tracks list,
+    its name less the whole words it shares with the industry's name (when that leaves something)."""
+    if text == name or text[:1] != name[:1]: return text
+    n = 0
+    for x, y in zip(name.split(' '), text.split(' ')):
+        if x != y: break
+        n += 1 + len(x)
+    return text[n:] if 3 < n < len(text) else text
+# The Tracks list (LocationsPanelBuilder.AddTracksSection) has one entry per distinct set of track spans, labelled by its
+# component's short name; span-less components (formulas) don't show. So: components on the same track share one span
+# (else one track shows twice), and each name reads alone after the industry's words are taken off (not "& Team Track").
+for iid, ind in spec['industries'].items():
+    groups = {}
+    for c in ind['components'].values():
+        if c.get('trackSpans'): groups.setdefault(tuple(c['trackSpans']), []).append(c)
+    labels = [short_name(cs[0].get('name', ''), ind['name']) for cs in groups.values()]
+    print(f'  {iid} Tracks list: {" | ".join(labels)}')
+    if len(set(labels)) < len(labels): problems.append(f'{iid}: the Tracks list repeats a name ({labels}): give the components the same spans, or names of their own')
+    for l in labels:
+        if not l[:1].isalnum(): problems.append(f'{iid}: Tracks list entry "{l}": a component name reads as the industry name plus "{l}"')
+    on = {}
+    for key in groups:
+        for t in {ind['spans'][sp][0] for sp in key if sp in ind['spans']}: on.setdefault(t, set()).add(key)
+    for t, keys in on.items():
+        if len(keys) > 1: problems.append(f'{iid}: "{t}" shows as {len(keys)} Tracks entries: give its components one span')
 if problems:
     print(f'{len(problems)} problems'); [print('  ' + p) for p in problems]; sys.exit(1)
 areas = M.setdefault('ops', {}).setdefault('areas', {})

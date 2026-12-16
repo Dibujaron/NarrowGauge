@@ -21,7 +21,7 @@
       "components": {
         "fr1": {
           "kind": "TeamTrack",
-          "name": "Roosevelt Freight House & Team Track",
+          "name": "Roosevelt Freight House",
           "idealCars": 2.0,
           "profileEntries": [
             {

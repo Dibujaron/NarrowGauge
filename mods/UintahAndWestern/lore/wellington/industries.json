@@ -439,6 +439,7 @@
           "orderAwayEmpties": false,
           "orderLoads": false,
           "trackSpans": [
+            "eh1",
             "eh2"
           ]
         }
