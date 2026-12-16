@@ -2,6 +2,7 @@
 # Build the Industrial Railways pack headless: export from Blender, write definitions,
 # copy pack/ into the ADK, run Unity, install to ModDev/IndustrialRailways.
 # Usage: tools/build.sh [--no-blender]
+#        tools/build.sh --install   (install the last staged build only, once the game is closed)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ADK="${ADK:-/c/Users/dibuj/dev/railroader-adk}"
@@ -13,12 +14,14 @@ DEST="$ADK/Assets/AssetPacks/$DIR"
 
 # Unity builds into a staging folder, then the files are swapped into ModDev. A running game
 # holds the old Bundle open and reads it lazily: rewriting it in place crashes the game on its
-# next load ("Archive file was modified while it was opened"). Renaming an open file is allowed,
-# so each old file is moved aside (the game keeps reading it) and the new one is put in its place.
-# The game picks up the new build on its next launch.
+# next load ("Archive file was modified while it was opened"). Moving it aside is NOT enough either
+# (Western Structures crashed a running game that way, 2026-12-15): while Railroader.exe runs the
+# build stays staged; tools/build.sh --install puts it in once the game is closed.
 STAGE="$HERE/build/stage"
 OLD="$MODDEV/../.ir-old"
 
+INSTALL_ONLY=0; [ "${1:-}" = "--install" ] && INSTALL_ONLY=1
+if [ $INSTALL_ONLY = 0 ]; then
 if [ "${1:-}" != "--no-blender" ]; then
   rm -f "$HERE"/pack/Models/*.fbx "$HERE"/pack/Models/*-clips.json
   for g in sg 3ft 2ft metre cape 800mm 2ft6in 2ft3in 600mm; do
@@ -53,6 +56,13 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
   -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|material |porter |minecar |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
 grep -q "HEADLESS BUILD OK" "$LOG"
+fi
+
+[ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }
+if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
+  echo "NOT INSTALLED: Railroader is running (installing now would crash it). Close the game, then: tools/build.sh --install"
+  exit 0
+fi
 
 # install: clear out files set aside by earlier installs (any still open are left for next time),
 # move the live files aside, copy the new ones in, and drop files the new build no longer has

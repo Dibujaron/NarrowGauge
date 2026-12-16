@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # Build the Western Structures pack headless: copy pack/ into the ADK, run Unity, install to ModDev.
 # Usage: tools/build.sh   (after blender/*.py exports and tools/pack_textures.py)
+#        tools/build.sh --install   (install the last staged build only, once the game is closed)
 set -euo pipefail
+INSTALL_ONLY=0; [ "${1:-}" = "--install" ] && INSTALL_ONLY=1
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ADK="${ADK:-/c/Users/dibuj/dev/railroader-adk}"
 UNITY="${UNITY:-/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe}"
 MODDEV="${MODDEV:-$USERPROFILE/Documents/Railroader/ModDev}"
 DIR=WesternStructures
 DEST="$ADK/Assets/AssetPacks/$DIR"
-# Unity builds into a staging folder, then the files are swapped into ModDev: a running game holds the old Bundle
-# open and reads it lazily, so rewriting it in place crashes the game on its next load. Renaming an open file is
-# allowed: each old file is moved aside and the new one put in its place (as Industrial Railways' build.sh).
+# Unity builds into a staging folder, then the files are swapped into ModDev. A running game must not see the swap:
+# moving the open Bundle aside is not enough. Unity notices the file at the path changed and the next asset load
+# crashes ("Archive file was modified while it was opened", then "Size overflow in allocator": the crash of
+# 2026-12-15 22:16, a game started 21:50, the oil plant build installed 22:03, a U&W game loaded 22:13). So while
+# Railroader.exe runs, the build stays staged and is installed by tools/build.sh --install after the game closes.
 STAGE="$HERE/build/stage"
 OLD="$MODDEV/../.ws-old"
+if [ $INSTALL_ONLY = 0 ]; then
 mkdir -p "$DEST"
 # payload only; keep Unity's .meta files and generated Materials/prefabs in the ADK copy
 cp "$HERE"/pack/*.json "$DEST/"
@@ -28,6 +33,13 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
   -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|prefab |material )|error CS|OVER BUDGET|Within Budget|  Prop  " "$LOG" | head -80
 grep -q "HEADLESS BUILD OK" "$LOG"
+fi
+
+[ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }
+if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
+  echo "NOT INSTALLED: Railroader is running (installing now would crash it). Close the game, then: tools/build.sh --install"
+  exit 0
+fi
 
 # install: clear out files set aside earlier (any still open stay for next time), move changed live files aside,
 # copy the new ones in, drop files the new build no longer has
