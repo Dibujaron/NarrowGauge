@@ -8,25 +8,106 @@
       "at": "Flour mill and elevator",
       "usesContract": true,
       "spans": {
-        "supplies": ["Elevator track (flour mill and elevator)", 55, 80],
-        "grain": ["Elevator track (flour mill and elevator)", 85, 123]
+        "supplies": [
+          "Elevator track (flour mill and elevator)",
+          55,
+          80
+        ],
+        "grain": [
+          "Elevator track (flour mill and elevator)",
+          85,
+          123
+        ]
       },
       "components": {
-        "supplies": {"kind": "IndustryUnloader", "name": "Myton Flour Mill", "loadId": "rr/farming-supplies", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["supplies"], "carTypeFilter": "XM"},
-        "grain": {"kind": "IndustryLoader", "name": "Myton Elevator", "carLoadRate": 500000.0, "orderAwayLoaded": true, "loadId": "rr/grain", "productionRate": 200000.0, "maxStorage": 400000.0, "orderEmpties": true, "trackSpans": ["grain"], "carTypeFilter": "XM*,HMR*"}
+        "supplies": {
+          "kind": "IndustryUnloader",
+          "name": "Myton Flour Mill",
+          "loadId": "rr/farming-supplies",
+          "carUnloadRate": 200000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 200000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "supplies"
+          ],
+          "carTypeFilter": "XM"
+        },
+        "grain": {
+          "kind": "IndustryLoader",
+          "name": "Myton Elevator",
+          "carLoadRate": 500000.0,
+          "orderAwayLoaded": true,
+          "loadId": "rr/grain",
+          "productionRate": 200000.0,
+          "maxStorage": 400000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "grain"
+          ],
+          "carTypeFilter": "XM*,HMR*"
+        }
       }
     },
     "uw-myton-fuel": {
-      "name": "Myton Lumber & Coal",
+      "name": "Myton Coal, Oil & Lumber",
       "at": "Lumber and coal",
       "usesContract": true,
       "spans": {
-        "coal": ["House track (freight house, team track, lumber and coal; double-ended)", 198, 222],
-        "lumber": ["House track (freight house, team track, lumber and coal; double-ended)", 225, 245]
+        "coal": [
+          "House track (freight house, team track, lumber and coal; double-ended)",
+          198,
+          222
+        ],
+        "lumber": [
+          "House track (freight house, team track, lumber and coal; double-ended)",
+          225,
+          245
+        ]
       },
       "components": {
-        "coal": {"kind": "IndustryUnloader", "name": "Myton Coal Yard", "loadId": "rr/coal", "carUnloadRate": 400000.0, "storageConsumptionRate": 133000.0, "maxStorage": 200000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["coal"]},
-        "lumber": {"kind": "IndustryUnloader", "name": "Myton Lumber Yard", "loadId": "rr/lumber-dimensional", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 150000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["lumber"], "carTypeFilter": "XM"}
+        "coal": {
+          "kind": "IndustryUnloader",
+          "name": "Myton Coal Yard",
+          "loadId": "rr/coal",
+          "carUnloadRate": 400000.0,
+          "storageConsumptionRate": 133000.0,
+          "maxStorage": 200000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "coal"
+          ]
+        },
+        "lumber": {
+          "kind": "IndustryUnloader",
+          "name": "Myton Lumber Yard",
+          "loadId": "rr/lumber-dimensional",
+          "carUnloadRate": 200000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 150000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "lumber"
+          ],
+          "carTypeFilter": "XM"
+        },
+        "oil": {
+          "kind": "IndustryUnloader",
+          "name": "Myton Coal, Oil & Lumber",
+          "loadId": "rr/oil",
+          "carUnloadRate": 64000.0,
+          "storageConsumptionRate": 5000.0,
+          "maxStorage": 10000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "coal"
+          ],
+          "carTypeFilter": "TM*"
+        }
       }
     },
     "uw-myton-freight": {
@@ -34,16 +115,59 @@
       "at": "Freight house",
       "usesContract": false,
       "spans": {
-        "fr1": ["House track (freight house, team track, lumber and coal; double-ended)", 36, 130]
+        "fr1": [
+          "House track (freight house, team track, lumber and coal; double-ended)",
+          36,
+          130
+        ]
       },
       "components": {
-        "fr1": {"kind": "TeamTrack", "name": "Myton Freight House & Team Track", "idealCars": 2.0, "profileEntries": [
-          {"tag": "a", "export": false, "loadId": "rr/boxcar-parts", "loadingTime": 1.0, "carTypeFilter": "FM"},
-          {"tag": "b", "export": false, "loadId": "rr/lumber-dimensional", "loadingTime": 0.5, "carTypeFilter": "XM"},
-          {"tag": "c", "export": true, "loadId": "rr/boxcar-generic", "loadingTime": 1.5, "carTypeFilter": "XM"},
-          {"tag": "d", "export": false, "loadId": "rr/boxcar-generic", "loadingTime": 0.75, "carTypeFilter": "XM"},
-          {"tag": "e", "export": false, "loadId": "rr/building-supplies", "loadingTime": 2.0, "carTypeFilter": "XM"}],
-          "trackSpans": ["fr1"], "carTypeFilter": "XM*,FM*"}
+        "fr1": {
+          "kind": "TeamTrack",
+          "name": "Myton Freight House & Team Track",
+          "idealCars": 2.0,
+          "profileEntries": [
+            {
+              "tag": "a",
+              "export": false,
+              "loadId": "rr/boxcar-parts",
+              "loadingTime": 1.0,
+              "carTypeFilter": "FM"
+            },
+            {
+              "tag": "b",
+              "export": false,
+              "loadId": "rr/lumber-dimensional",
+              "loadingTime": 0.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "c",
+              "export": true,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 1.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "d",
+              "export": false,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 0.75,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "e",
+              "export": false,
+              "loadId": "rr/building-supplies",
+              "loadingTime": 2.0,
+              "carTypeFilter": "XM"
+            }
+          ],
+          "trackSpans": [
+            "fr1"
+          ],
+          "carTypeFilter": "XM*,FM*"
+        }
       }
     },
     "uw-myton-shops": {
@@ -51,16 +175,68 @@
       "at": "Back shop",
       "usesContract": false,
       "spans": {
-        "backshop": ["Back shop track", 0, 70],
-        "stall1": ["Roundhouse stall 1", 0.5, 24.5],
-        "stall2": ["Roundhouse stall 2", 0.5, 24.5],
-        "stall3": ["Roundhouse stall 3", 0.5, 24.5],
-        "carshop1": ["Car shop track 1", 10, 70.7],
-        "carshop2": ["Car shop track 2", 10, 70.7]
+        "backshop": [
+          "Back shop track",
+          0,
+          70
+        ],
+        "stall1": [
+          "Roundhouse stall 1",
+          0.5,
+          24.5
+        ],
+        "stall2": [
+          "Roundhouse stall 2",
+          0.5,
+          24.5
+        ],
+        "stall3": [
+          "Roundhouse stall 3",
+          0.5,
+          24.5
+        ],
+        "carshop1": [
+          "Car shop track 1",
+          10,
+          70.7
+        ],
+        "carshop2": [
+          "Car shop track 2",
+          10,
+          70.7
+        ]
       },
       "components": {
-        "repair": {"kind": "RepairTrack", "name": "Myton Shops", "repairPartsLoadId": "rr/repair-parts", "canOverhaul": true, "carTypeFilter": "*", "trackSpans": ["backshop", "stall1", "stall2", "stall3", "carshop1", "carshop2"]},
-        "parts": {"kind": "IndustryUnloader", "name": "Myton Shops", "loadId": "rr/repair-parts", "carUnloadRate": 400000.0, "storageConsumptionRate": 0.0, "maxStorage": 400000.0, "orderAwayEmpties": false, "orderLoads": false, "trackSpans": ["backshop", "carshop1", "carshop2"]}
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Myton Shops",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": true,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "backshop",
+            "stall1",
+            "stall2",
+            "stall3",
+            "carshop1",
+            "carshop2"
+          ]
+        },
+        "parts": {
+          "kind": "IndustryUnloader",
+          "name": "Myton Shops",
+          "loadId": "rr/repair-parts",
+          "carUnloadRate": 400000.0,
+          "storageConsumptionRate": 0.0,
+          "maxStorage": 400000.0,
+          "orderAwayEmpties": false,
+          "orderLoads": false,
+          "trackSpans": [
+            "backshop",
+            "carshop1",
+            "carshop2"
+          ]
+        }
       }
     }
   }

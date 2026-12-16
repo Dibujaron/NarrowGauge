@@ -1004,6 +1004,45 @@
     "cullingRadius": 350,
     "components": {}
    }
+  },
+  {
+   "identifier": "dibujaron/ws-oilplant",
+   "metadata": {
+    "name": "Oil Bulk Plant",
+    "description": "An oil company's bulk plant beside a house track: two horizontal storage tanks on saddles with a catwalk, a frame oil house with a barrel platform, the unloading riser at the track. Origin on the ground at the riser, ~3.5 m from the track centre; front (+z) toward the track; the plant runs back 11 m along -Z.",
+    "tags": [
+     "western",
+     "industry"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./oilplant",
+    "cullingRadius": 200,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       17.5,
+       12.0
+      ],
+      "order": 1,
+      "falloff": 3.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        2.85,
+        -0.05,
+        -5.35
+       ]
+      }
+     }
+    }
+   }
   }
  ]
 }

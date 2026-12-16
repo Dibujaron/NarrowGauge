@@ -78,6 +78,10 @@ for i, s_ in enumerate((207.0, 213.0, 219.0, 225.0)):
     put(N_ + 'wp-y-carcross-coal-bin', p + away(s_) * 4.2, (brg(*away(s_)) + 0.0) % 360, f'Coal bin {i + 1}', own=[HT.name], clear=2.1, group='coal')
 p, u, r = HT.frame(216.0)
 put('rr/coal-dealer-shed', p + away(216.0) * 10.5, brg(*away(216.0)), 'Myton Lumber & Coal office and scale', own=[HT.name])
+# oil (2026-12-15): the coal dealer is also the oil agent (as the base game's Andrews Coal & Oil); its bulk plant at the
+# coal spot, set back behind the coal bins and office (the only room clear of Main Street and the main), piped to the car.
+s_oil = 215.0; p, u, r = HT.frame(s_oil); yaw_o = brg(*(-away(s_oil)))    # behind the coal dealer's yard, piped from a riser at the track
+put(WS + 'oilplant', p + away(s_oil) * 17.0, yaw_o, 'Myton oil bulk plant', y=rail(p) - 0.6, own=[HT.name], clear=1.5)
 for i, s_ in enumerate((231.0, 238.0)):
     p, u, r = HT.frame(s_)
     put(A_ + 'lumber-planks', p + away(s_) * 4.2, brg(*u), f'Lumber stack {i + 1}', own=[HT.name], clear=2.4, group='lumber')

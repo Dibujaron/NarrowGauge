@@ -300444,567 +300444,6 @@
       ],
       "folder": "Fmy-bldg-myton buildings"
     },
-    "my-bldg-007-lumber-stack-1": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
-      "position": [
-        41.17,
-        1549.449,
-        55.021
-      ],
-      "rotation": [
-        0.0,
-        11.149,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-007-lumber-stack-1-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 3.89,
-      "sizeZ": 7.1,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        41.157,
-        1549.399,
-        55.034
-      ],
-      "rotation": [
-        0.0,
-        11.149,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-008-lumber-stack-2": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
-      "position": [
-        42.524,
-        1549.338,
-        61.889
-      ],
-      "rotation": [
-        0.0,
-        11.149,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-008-lumber-stack-2-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 3.89,
-      "sizeZ": 7.1,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        42.511,
-        1549.288,
-        61.901
-      ],
-      "rotation": [
-        0.0,
-        11.149,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-009-lumber-shed": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
-      "position": [
-        49.285,
-        1549.333,
-        63.633
-      ],
-      "rotation": [
-        0.0,
-        191.048,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-009-lumber-shed-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 6.88,
-      "sizeZ": 15.07,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        49.215,
-        1549.283,
-        63.539
-      ],
-      "rotation": [
-        0.0,
-        191.048,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-010-myton-flour-mill-&-elevator": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-flourmill",
-      "position": [
-        -313.261,
-        1551.744,
-        -231.842
-      ],
-      "rotation": [
-        0.0,
-        110.556,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-011-stock-pens": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/stockyard-2",
-      "position": [
-        -426.124,
-        1551.559,
-        -207.993
-      ],
-      "rotation": [
-        0.0,
-        290.556,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-011-stock-pens-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 41.37,
-      "sizeZ": 28.52,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -426.122,
-        1551.509,
-        -207.989
-      ],
-      "rotation": [
-        0.0,
-        290.556,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-012-roundhouse": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-roundhouse-3",
-      "position": [
-        -255.56,
-        1552.472,
-        -584.079
-      ],
-      "rotation": [
-        0.0,
-        190.602,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-013-back-shop": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-backshop-1",
-      "position": [
-        -283.078,
-        1552.814,
-        -549.284
-      ],
-      "rotation": [
-        0.0,
-        200.61,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-014-car-shop": {
-      "kind": "Prop",
-      "identifier": "dibujaron/ws-carshop-2",
-      "position": [
-        -277.402,
-        1552.752,
-        -495.819
-      ],
-      "rotation": [
-        0.0,
-        200.61,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-015-sand-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
-      "position": [
-        -294.682,
-        1552.919,
-        -676.208
-      ],
-      "rotation": [
-        0.0,
-        20.609,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-015-sand-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 4.46,
-      "sizeZ": 8.57,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -294.029,
-        1552.869,
-        -674.472
-      ],
-      "rotation": [
-        0.0,
-        20.609,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-016-mow-tool-house": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
-      "position": [
-        -270.806,
-        1551.344,
-        -424.005
-      ],
-      "rotation": [
-        0.0,
-        20.502,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-016-mow-tool-house-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 6.88,
-      "sizeZ": 15.07,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -270.723,
-        1551.294,
-        -423.924
-      ],
-      "rotation": [
-        0.0,
-        20.502,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-017-master-mechanics-office": {
-      "kind": "Prop",
-      "identifier": "rr/junction-section-house",
-      "position": [
-        -300.442,
-        1551.693,
-        -549.463
-      ],
-      "rotation": [
-        0.0,
-        99.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-018-shop-storehouse": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
-      "position": [
-        -306.462,
-        1551.961,
-        -579.165
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-018-shop-storehouse-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 6.88,
-      "sizeZ": 15.07,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -306.528,
-        1551.911,
-        -579.26
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-019-oil-house": {
-      "kind": "Prop",
-      "identifier": "rr/utility-shed",
-      "position": [
-        -310.893,
-        1552.339,
-        -604.205
-      ],
-      "rotation": [
-        0.0,
-        99.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-020-car-shop-lumber-1": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
-      "position": [
-        -295.312,
-        1551.5,
-        -501.048
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-020-car-shop-lumber-1-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 3.89,
-      "sizeZ": 7.1,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -295.299,
-        1551.45,
-        -501.06
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-021-car-shop-lumber-2": {
-      "kind": "Prop",
-      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
-      "position": [
-        -296.759,
-        1551.5,
-        -510.048
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
-    "my-bldg-021-car-shop-lumber-2-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 3.89,
-      "sizeZ": 7.1,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -296.745,
-        1551.45,
-        -510.06
-      ],
-      "rotation": [
-        0.0,
-        189.133,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fmy-bldg-myton buildings"
-    },
     "my-bldg-tr-000": {
       "kind": "RectangleMask",
       "sizeX": 36.0,
@@ -301906,6 +301345,587 @@
       "rotation": [
         0.0,
         0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-007-myton-oil-bulk-plant": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-oilplant",
+      "position": [
+        49.175,
+        1549.254,
+        35.037
+      ],
+      "rotation": [
+        0.0,
+        288.265,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-008-lumber-stack-1": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        41.17,
+        1549.449,
+        55.021
+      ],
+      "rotation": [
+        0.0,
+        11.149,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-008-lumber-stack-1-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        41.157,
+        1549.399,
+        55.034
+      ],
+      "rotation": [
+        0.0,
+        11.149,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-009-lumber-stack-2": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        42.524,
+        1549.338,
+        61.889
+      ],
+      "rotation": [
+        0.0,
+        11.149,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-009-lumber-stack-2-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        42.511,
+        1549.288,
+        61.901
+      ],
+      "rotation": [
+        0.0,
+        11.149,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-010-lumber-shed": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        49.285,
+        1549.333,
+        63.633
+      ],
+      "rotation": [
+        0.0,
+        191.048,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-010-lumber-shed-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        49.215,
+        1549.283,
+        63.539
+      ],
+      "rotation": [
+        0.0,
+        191.048,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-011-myton-flour-mill-&-elevator": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-flourmill",
+      "position": [
+        -313.261,
+        1551.744,
+        -231.842
+      ],
+      "rotation": [
+        0.0,
+        110.556,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-012-stock-pens": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/stockyard-2",
+      "position": [
+        -426.124,
+        1551.559,
+        -207.993
+      ],
+      "rotation": [
+        0.0,
+        290.556,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-012-stock-pens-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 41.37,
+      "sizeZ": 28.52,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -426.122,
+        1551.509,
+        -207.989
+      ],
+      "rotation": [
+        0.0,
+        290.556,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-013-roundhouse": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-roundhouse-3",
+      "position": [
+        -255.56,
+        1552.472,
+        -584.079
+      ],
+      "rotation": [
+        0.0,
+        190.602,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-014-back-shop": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-backshop-1",
+      "position": [
+        -283.078,
+        1552.814,
+        -549.284
+      ],
+      "rotation": [
+        0.0,
+        200.61,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-015-car-shop": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-carshop-2",
+      "position": [
+        -277.402,
+        1552.752,
+        -495.819
+      ],
+      "rotation": [
+        0.0,
+        200.61,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-016-sand-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+      "position": [
+        -294.682,
+        1552.919,
+        -676.208
+      ],
+      "rotation": [
+        0.0,
+        20.609,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-016-sand-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 4.46,
+      "sizeZ": 8.57,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -294.029,
+        1552.869,
+        -674.472
+      ],
+      "rotation": [
+        0.0,
+        20.609,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-017-mow-tool-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -270.806,
+        1551.344,
+        -424.005
+      ],
+      "rotation": [
+        0.0,
+        20.502,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-017-mow-tool-house-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -270.723,
+        1551.294,
+        -423.924
+      ],
+      "rotation": [
+        0.0,
+        20.502,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-018-master-mechanics-office": {
+      "kind": "Prop",
+      "identifier": "rr/junction-section-house",
+      "position": [
+        -300.442,
+        1551.693,
+        -549.463
+      ],
+      "rotation": [
+        0.0,
+        99.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-019-shop-storehouse": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+      "position": [
+        -306.462,
+        1551.961,
+        -579.165
+      ],
+      "rotation": [
+        0.0,
+        189.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-019-shop-storehouse-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 6.88,
+      "sizeZ": 15.07,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -306.528,
+        1551.911,
+        -579.26
+      ],
+      "rotation": [
+        0.0,
+        189.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-020-oil-house": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -310.893,
+        1552.339,
+        -604.205
+      ],
+      "rotation": [
+        0.0,
+        99.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-021-car-shop-lumber-1": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        -295.312,
+        1551.5,
+        -501.048
+      ],
+      "rotation": [
+        0.0,
+        189.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-021-car-shop-lumber-1-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -295.299,
+        1551.45,
+        -501.06
+      ],
+      "rotation": [
+        0.0,
+        189.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-022-car-shop-lumber-2": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.aggregate-lumber-pack/lumber-planks",
+      "position": [
+        -296.759,
+        1551.5,
+        -510.048
+      ],
+      "rotation": [
+        0.0,
+        189.133,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
+    },
+    "my-bldg-022-car-shop-lumber-2-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 3.89,
+      "sizeZ": 7.1,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -296.745,
+        1551.45,
+        -510.06
+      ],
+      "rotation": [
+        0.0,
+        189.133,
         0.0
       ],
       "scale": [
@@ -912778,28 +912798,6 @@
         1.0
       ]
     },
-    "my-bldg-000-myton-depot-and-general-offices-agent": {
-      "kind": "Builtin",
-      "builtinId": "station-agent",
-      "params": {
-        "station": "myton"
-      },
-      "position": [
-        -19.963,
-        1550.815,
-        -55.832
-      ],
-      "rotation": [
-        0.0,
-        294.28,
-        0.0
-      ],
-      "scale": [
-        3.0,
-        3.5,
-        1.0
-      ]
-    },
     "agent-lake-fork-jct": {
       "kind": "Builtin",
       "builtinId": "station-agent",
@@ -918040,6 +918038,26 @@
         1.0
       ],
       "folder": "Flt-mth-sawmill"
+    },
+    "lt-veo-000-continental-oil-co.-bulk-plant": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-oilplant",
+      "position": [
+        44844.995,
+        1629.882,
+        28816.814
+      ],
+      "rotation": [
+        0.0,
+        133.659,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-veo-continental oil co."
     }
   },
   "narrowGauge": {
@@ -919615,6 +919633,37 @@
                 "carTypeFilter": "*"
               }
             }
+          },
+          "uw-wellington-liquid-dock": {
+            "name": "Wellington Liquid Transfer",
+            "position": [
+              -56699.9,
+              1645.6,
+              -72713.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "dock": [
+                "S-yd-we-b4c9-0341|a|10.085",
+                "S-yd-we-3a1d-0343|b|1.977"
+              ]
+            },
+            "components": {
+              "in-oil": {
+                "kind": "IndustryLoader",
+                "name": "Wellington Liquid Transfer",
+                "loadId": "rr/oil",
+                "carLoadRate": 64000.0,
+                "productionRate": 40000.0,
+                "maxStorage": 20000.0,
+                "orderEmpties": true,
+                "orderAwayLoaded": true,
+                "trackSpans": [
+                  "dock"
+                ],
+                "carTypeFilter": "TM*"
+              }
+            }
           }
         },
         "order": 100
@@ -919679,7 +919728,7 @@
             }
           },
           "uw-myton-fuel": {
-            "name": "Myton Lumber & Coal",
+            "name": "Myton Coal, Oil & Lumber",
             "position": [
               58.4,
               1549.72,
@@ -919723,6 +919772,20 @@
                   "lumber"
                 ],
                 "carTypeFilter": "XM"
+              },
+              "oil": {
+                "kind": "IndustryUnloader",
+                "name": "Myton Coal, Oil & Lumber",
+                "loadId": "rr/oil",
+                "carUnloadRate": 64000.0,
+                "storageConsumptionRate": 5000.0,
+                "maxStorage": 10000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "coal"
+                ],
+                "carTypeFilter": "TM*"
               }
             }
           },
@@ -920719,7 +920782,7 @@
             "usesContract": false,
             "trackSpans": {
               "fr1": [
-                "S-sd-vernal-house-430c-004|a|18.406",
+                "S-sd-vernal-house-ba07-005|a|11.944",
                 "S-sd-vernal-house-46c4-009|b|17.280"
               ]
             },
@@ -920800,6 +920863,37 @@
                 "trackSpans": [
                   "vernal-coal"
                 ]
+              }
+            }
+          },
+          "uw-vernal-oil": {
+            "name": "Continental Oil Co.",
+            "position": [
+              44860.0,
+              1631.59,
+              28810.0
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "oil": [
+                "S-sd-vernal-house-430c-004|a|12.499",
+                "S-sd-vernal-house-ba07-005|b|14.450"
+              ]
+            },
+            "components": {
+              "oil": {
+                "kind": "IndustryUnloader",
+                "name": "Continental Oil Co.",
+                "loadId": "rr/oil",
+                "carUnloadRate": 64000.0,
+                "storageConsumptionRate": 10000.0,
+                "maxStorage": 10000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "trackSpans": [
+                  "oil"
+                ],
+                "carTypeFilter": "TM*"
               }
             }
           }
@@ -923404,13 +923498,6 @@
       "name": "Mount Royal smelter",
       "parent": "Fwe-smelter"
     },
-    "Fmy-bldg": {
-      "name": "Myton buildings"
-    },
-    "Fmy-bldg-myton buildings": {
-      "name": "Myton buildings",
-      "parent": "Fmy-bldg"
-    },
     "Flt-ha": {
       "name": "Harper"
     },
@@ -923632,6 +923719,20 @@
     "Flt-mth-sawmill": {
       "name": "Sawmill",
       "parent": "Flt-mth"
+    },
+    "Fmy-bldg": {
+      "name": "Myton buildings"
+    },
+    "Fmy-bldg-myton buildings": {
+      "name": "Myton buildings",
+      "parent": "Fmy-bldg"
+    },
+    "Flt-veo": {
+      "name": "Continental Oil Co."
+    },
+    "Flt-veo-continental oil co.": {
+      "name": "Continental Oil Co.",
+      "parent": "Flt-veo"
     }
   }
 }

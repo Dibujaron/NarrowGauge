@@ -2,31 +2,145 @@
   "site": "ve",
   "area": "uw-tp-vernal",
   "prefix": "S-sd-vernal-house-",
-  "_doc": "Vernal's industries on the house track (tools/siding_to_map.py --name vernal-house --line vs --km 70.9 71.15: double-ended, left of the main, 4.5 m centres, clear of the main 35-215 m from its Myton end), written by tools/industry_to_map.py --site ve. Rates: lore/progression.md, First cut. Components after the base game's Ela Farm Supply and Bryson Freight House.",
+  "_doc": "Vernal's industries on the house track (tools/siding_to_map.py --name vernal-house --line vs --km 70.9 71.15: double-ended, left of the main, 4.5 m centres, clear of the main 35-215 m from its Myton end), written by tools/industry_to_map.py --site ve. Rates: lore/progression.md, First cut. Components after the base game's Ela Farm Supply and Bryson Freight House. Oil (2026-12-15): Continental Oil Co.'s bulk plant (one tank car spot, 104-122 m; the freight house's team track now starts at 126), oil by tank car from the Wellington liquid transfer, 10,000 gal/day (base game: 10,000-20,000).",
   "industries": {
     "uw-vernal-farm": {
       "name": "Ashley Valley Farm Supply",
-      "at": [44820.0, 28770.0],
+      "at": [
+        44820.0,
+        28770.0
+      ],
       "usesContract": true,
-      "spans": {"farm": ["rail:rail-sd-vernal-house-00", 40, 100]},
+      "spans": {
+        "farm": [
+          "rail:rail-sd-vernal-house-00",
+          40,
+          100
+        ]
+      },
       "components": {
-        "machinery": {"kind": "IndustryUnloader", "name": "Ashley Valley Farm Supply", "loadId": "rr/farming-machinery", "carUnloadRate": 200000.0, "storageConsumptionRate": 91000.0, "maxStorage": 120000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["farm"], "carTypeFilter": "XM"},
-        "supplies": {"kind": "IndustryUnloader", "name": "Ashley Valley Farm Supply", "loadId": "rr/farming-supplies", "carUnloadRate": 400000.0, "storageConsumptionRate": 100000.0, "maxStorage": 100000.0, "orderAwayEmpties": true, "orderLoads": true, "trackSpans": ["farm"], "carTypeFilter": "XM"}
+        "machinery": {
+          "kind": "IndustryUnloader",
+          "name": "Ashley Valley Farm Supply",
+          "loadId": "rr/farming-machinery",
+          "carUnloadRate": 200000.0,
+          "storageConsumptionRate": 91000.0,
+          "maxStorage": 120000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "farm"
+          ],
+          "carTypeFilter": "XM"
+        },
+        "supplies": {
+          "kind": "IndustryUnloader",
+          "name": "Ashley Valley Farm Supply",
+          "loadId": "rr/farming-supplies",
+          "carUnloadRate": 400000.0,
+          "storageConsumptionRate": 100000.0,
+          "maxStorage": 100000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "farm"
+          ],
+          "carTypeFilter": "XM"
+        }
       }
     },
     "uw-vernal-freight": {
       "name": "Vernal Freight House",
-      "at": [44890.0, 28850.0],
+      "at": [
+        44890.0,
+        28850.0
+      ],
       "usesContract": false,
-      "spans": {"fr1": ["rail:rail-sd-vernal-house-00", 110, 210]},
+      "spans": {
+        "fr1": [
+          "rail:rail-sd-vernal-house-00",
+          126,
+          210
+        ]
+      },
       "components": {
-        "fr1": {"kind": "TeamTrack", "name": "Vernal Freight House & Team Track", "idealCars": 2.0, "profileEntries": [
-          {"tag": "a", "export": false, "loadId": "rr/boxcar-parts", "loadingTime": 1.0, "carTypeFilter": "FM"},
-          {"tag": "b", "export": false, "loadId": "rr/lumber-dimensional", "loadingTime": 0.5, "carTypeFilter": "XM"},
-          {"tag": "c", "export": true, "loadId": "rr/boxcar-generic", "loadingTime": 1.5, "carTypeFilter": "XM"},
-          {"tag": "d", "export": false, "loadId": "rr/boxcar-generic", "loadingTime": 0.75, "carTypeFilter": "XM"},
-          {"tag": "e", "export": false, "loadId": "rr/building-supplies", "loadingTime": 2.0, "carTypeFilter": "XM"}],
-          "trackSpans": ["fr1"], "carTypeFilter": "XM*,FM*"}
+        "fr1": {
+          "kind": "TeamTrack",
+          "name": "Vernal Freight House & Team Track",
+          "idealCars": 2.0,
+          "profileEntries": [
+            {
+              "tag": "a",
+              "export": false,
+              "loadId": "rr/boxcar-parts",
+              "loadingTime": 1.0,
+              "carTypeFilter": "FM"
+            },
+            {
+              "tag": "b",
+              "export": false,
+              "loadId": "rr/lumber-dimensional",
+              "loadingTime": 0.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "c",
+              "export": true,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 1.5,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "d",
+              "export": false,
+              "loadId": "rr/boxcar-generic",
+              "loadingTime": 0.75,
+              "carTypeFilter": "XM"
+            },
+            {
+              "tag": "e",
+              "export": false,
+              "loadId": "rr/building-supplies",
+              "loadingTime": 2.0,
+              "carTypeFilter": "XM"
+            }
+          ],
+          "trackSpans": [
+            "fr1"
+          ],
+          "carTypeFilter": "XM*,FM*"
+        }
+      }
+    },
+    "uw-vernal-oil": {
+      "name": "Continental Oil Co.",
+      "at": [
+        44860.0,
+        28810.0
+      ],
+      "usesContract": true,
+      "spans": {
+        "oil": [
+          "rail:rail-sd-vernal-house-00",
+          104,
+          122
+        ]
+      },
+      "components": {
+        "oil": {
+          "kind": "IndustryUnloader",
+          "name": "Continental Oil Co.",
+          "loadId": "rr/oil",
+          "carUnloadRate": 64000.0,
+          "storageConsumptionRate": 10000.0,
+          "maxStorage": 10000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": [
+            "oil"
+          ],
+          "carTypeFilter": "TM*"
+        }
       }
     }
   }

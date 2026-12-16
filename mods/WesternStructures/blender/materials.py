@@ -65,6 +65,8 @@ MATERIALS = {
     "crate": dict(src="weathered_planks", tint=(0.66, 0.60, 0.52), chroma=0.25, tile=3.2, metal=0.0, wear=0.2),
     "barrel": dict(colour=(0.16, 0.09, 0.05), rough=0.8, metal=0.0, wear=0.2),
     "straw": dict(src="rock_ground", tint=(0.62, 0.52, 0.36), chroma=0.5, tile=3.0, metal=0.0, wear=0.1),
+    # oil bulk plants: aluminium-painted steel tanks
+    "tank": dict(colour=(0.50, 0.50, 0.48), rough=0.45, metal=0.5, wear=0.25),
     "burlap": dict(colour=(0.20, 0.145, 0.085), rough=0.95, metal=0.0, wear=0.15),
 }
 

@@ -1411,6 +1411,20 @@
    "height": 1.8,
    "foundation": false,
    "note": "freight wagon with sacked gilsonite, tongue along -x; front +z: broadside to the way it's turned"
+  },
+  "dibujaron/ws-oilplant": {
+   "front": "+z",
+   "min": [
+    -5.28,
+    -11.2
+   ],
+   "max": [
+    11.55,
+    1.61
+   ],
+   "height": 5.5,
+   "foundation": true,
+   "note": "oil bulk plant: origin at the unloading riser, ~3.5 m from the track centre; tanks back along -z, oil house toward +x (prefab bounds, 2026-12-15)"
   }
  }
 }

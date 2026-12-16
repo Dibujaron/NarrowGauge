@@ -400,6 +400,8 @@ if want('gli'):                                          # Gilsonite Draw Mine (
         place_free(S, ident, F.P(s, o), F.toward_track(sd, s), label=label, folder='Gilsonite Draw Mine', rng=rng, clear=4.0, max_relief=relief)
     (s0, o0), (s1, o1) = at(-10, 46), at(150, 50)
     S.street('road', 'Mine road', [tuple(F.P(s0 + (s1 - s0) * f, o0 + (o1 - o0) * f)) for f in np.linspace(0, 1, 7)], 5.0, ends=(6.0, 6.0))
+if want('veo'):                                            # Vernal: Continental Oil Co.'s bulk plant (oil dealer, 2026-12-15)
+    beside_house('veo', 'Continental Oil Co.', 'vernal-house', 'vs', [(113, 2.2, 'dibujaron/ws-oilplant', 'Continental Oil Co. bulk plant')], 1912)
 if want('roi'):                                            # Roosevelt: freight house and the wool warehouse east of the main
     beside_house('roi', 'Roosevelt freight and wool', 'roosevelt-house', 'vs', [
         (100, 12, 'rr/freight-house-general', 'Roosevelt freight house'),
