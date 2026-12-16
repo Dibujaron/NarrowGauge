@@ -23,15 +23,31 @@ OLD="$MODDEV/../.ir-old"
 INSTALL_ONLY=0; [ "${1:-}" = "--install" ] && INSTALL_ONLY=1
 if [ $INSTALL_ONLY = 0 ]; then
 if [ "${1:-}" != "--no-blender" ]; then
+  # surface textures (blender/texbake*.py): one set per material, baked on 3 ft, UVs cached in
+  # build/uv for the exports. Rebaked when a model or texture script is newer than the cache
+  # (about 15 min for the Porters), or always with BAKE=1.
+  for kit in porter minecar; do
+    cache="$HERE/build/uv/$kit-uv.npz"
+    if [ "$kit" = porter ]; then srcs="porter*.py geom.py texrules.py texbake.py"; script=texbake.py
+    else srcs="minecar.py geom.py texrules.py texbake.py texbake_minecar.py"; script=texbake_minecar.py; fi
+    stale=${BAKE:-0}
+    [ -e "$cache" ] || stale=1
+    for s in $srcs; do for f in "$HERE"/blender/$s; do [ "$f" -nt "$cache" ] && stale=1; done; done
+    if [ "$stale" = 1 ]; then
+      echo "baking $kit textures"
+      "$BLENDER" -b --factory-startup --python "$HERE/blender/$script" -- --pack "$HERE/pack" 2>&1 \
+        | grep -E "^[a-z]+:|rules|done|Error|Traceback" || true
+    fi
+  done
   rm -f "$HERE"/pack/Models/*.fbx "$HERE"/pack/Models/*-clips.json
   for g in sg 3ft 2ft metre cape 800mm 2ft6in 2ft3in 600mm; do
     extra=""; [ "$g" = sg ] && extra="--stacks"     # stacks are the same for every gauge
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" $extra 2>&1 \
-      | grep -E "^fbx|Error|Traceback" || true ) &
+      | grep -E "^fbx|UV MISMATCH|Error|Traceback" || true ) &
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export.py" -- --pack "$HERE/pack" --gauge "$g" --arr 042 2>&1 \
-      | grep -E "^fbx|Error|Traceback" || true ) &
+      | grep -E "^fbx|UV MISMATCH|Error|Traceback" || true ) &
     ( "$BLENDER" -b --factory-startup --python "$HERE/blender/export_minecar.py" -- --pack "$HERE/pack" --gauge "$g" 2>&1 \
-      | grep -E "^fbx|Error|Traceback" || true ) &
+      | grep -E "^fbx|UV MISMATCH|Error|Traceback" || true ) &
   done
   wait
 fi

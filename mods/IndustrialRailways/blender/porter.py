@@ -141,7 +141,9 @@ def planes(gauge):
     return {
         "wheel_in": xi, "wheel_out": xo,
         "side_rod": gauge / 2 + 0.12,
-        "main_rod": gauge / 2 + 0.17,
+        # the main rod hangs outside the crosshead on its wrist pin, clear of the guide bars
+        # (in the crosshead's own plane it passed through the lower bar)
+        "main_rod": gauge / 2 + 0.255,
         "cyl": gauge / 2 + 0.17,
         "frame_out": xi - 0.05, "frame_in": xi - 0.085,
     }
@@ -189,7 +191,7 @@ def make_materials():
 
 # --- running gear (each part built in its own pivot space) --------------------
 
-def wheelset(m, gauge, crank_sign):
+def wheelset(m, gauge, crank_sign, main=True):
     """Two spoked drivers and the axle, axle along X at the origin. crank_sign: which way the
     left crank points (the right one leads by 90 degrees). Crank pins at angle 0 point +Y."""
     p = planes(gauge)
@@ -234,7 +236,9 @@ def wheelset(m, gauge, crank_sign):
         bx0, bx1 = xi + 0.02, xo + 0.015
         m.lathe("wheel", (s * bx0, cy, cz), "x", [(s * t, r) for t, r in
                 ((0.0, 0.0), (0.0, 0.08), (bx1 - bx0 - 0.01, 0.08), (bx1 - bx0, 0.07), (bx1 - bx0, 0.0))], seg=20)
-        pin_out = p["main_rod"] + 0.035
+        # only the rear (main) pins reach out to the main rod; the front ones end at the side
+        # rod, or the main rod swept through their collars
+        pin_out = (p["main_rod"] if main else p["side_rod"]) + 0.035
         m.cyl("steel", (s * (bx1 + pin_out) / 2, cy, cz), "x", 0.034, pin_out - bx1, seg=12)
         m.cyl("steel", (s * (pin_out + 0.008), cy, cz), "x", 0.052, 0.016, seg=16)   # collar
         m.lathe("steel", (s * (pin_out + 0.016), cy, cz), "x", [(s * t, r) for t, r in
@@ -269,7 +273,7 @@ def side_rod(m, gauge, s):
     bar(m, "steel", (-half + 0.25, 0), (half - 0.25, 0), 0.085, 0.028, x)    # I-section web flanges
     for y in (-half, half):
         m.cyl("steel", (x, y, 0), "x", 0.078, 0.048, seg=20)                 # bosses
-        m.cyl("brass", (x, y, 0), "x", 0.045, 0.052, seg=16)                 # bushing
+        m.cyl("brass", (x, y, 0), "x", 0.045, 0.046, seg=16)                 # bushing (clear of the guide bars)
         oil_cup(m, x, y, 0.075)
 
 
@@ -288,7 +292,7 @@ def main_rod(m, gauge, s):
     # small end with its strap and oil cup
     m.box("steel", x - 0.024, x + 0.024, MAIN_ROD - 0.09, MAIN_ROD + 0.05, -0.055, 0.055)
     m.cyl("brass", (x, MAIN_ROD, 0), "x", 0.028, 0.054, seg=12)
-    oil_cup(m, x, MAIN_ROD - 0.02, 0.055, 0.04)
+    # (no oil cup on the small end: it works between the guide bars; the crosshead has one)
 
 
 def crosshead(m, gauge, s):
@@ -299,23 +303,28 @@ def crosshead(m, gauge, s):
     m.box("steel", x - 0.065, x + 0.065, -0.10, 0.10, -0.10, -0.07)
     m.box("steel", x - 0.03, x + 0.03, -0.08, 0.08, 0.055, 0.07)
     m.box("steel", x - 0.03, x + 0.03, -0.08, 0.08, -0.07, -0.055)
-    m.cyl("steel", (x + s * 0.055, 0, 0), "x", 0.03, 0.02, seg=6)          # wrist-pin nut
+    xm = s * planes(gauge)["main_rod"]
+    m.cyl("steel", ((x + xm) / 2 + s * 0.01, 0, 0), "x", 0.026, abs(xm - x) + 0.06, seg=12)   # wrist pin
+    m.cyl("steel", (xm + s * 0.04, 0, 0), "x", 0.03, 0.016, seg=6)          # its nut
     m.cyl("steel", (x, 0.30, 0), "y", 0.025, 0.42, seg=10)                  # piston rod
     m.cyl("steel", (x, 0.10, 0), "y", 0.04, 0.04, seg=10)                   # piston-rod nut
     oil_cup(m, x, -0.03, 0.10, 0.04)
 
 
-# outside valve motion: the inside Stephenson gear works a rocker beside the guide yoke, whose
-# upper arm drives the valve rod forward into the steam-chest gland
+# outside valve motion: the inside Stephenson gear works a rocker whose shaft crosses over the
+# front driver, above its splasher and under the tank; the outside arm hangs down to the valve
+# rod, which runs forward over the guides into the steam-chest gland. (It first stood beside the
+# guide yoke in the crosshead's plane, its shaft through the front wheel: the crosshead, main
+# rod and spokes all passed through it.)
 Z_VALVE = Z_CYL + BORE / 2 + 0.06 + 0.07     # valve-rod line (gland on the steam chest back)
-Y_ROCKER = Y_AXF + 0.13
-Z_ROCKER = Z_VALVE - 0.17                    # rocker shaft
+Y_ROCKER = Y_AXF
+Z_ROCKER = Z_VALVE + 0.12                    # rocker shaft, over the splasher top (ZA + R + 0.11)
 ROCKER_ARM = Z_VALVE - Z_ROCKER
 VALVE_TRAVEL = 0.032                         # half travel at full gear (visual)
 
 
 def rocker(m, gauge, s):
-    """Rocker for side s, pivot at its shaft; the arm points up to the valve-rod pin."""
+    """Rocker for side s, pivot at its shaft; the arm hangs down to the valve-rod pin."""
     p = planes(gauge)
     x = s * p["cyl"]
     bar(m, "steel", (0, 0), (0, ROCKER_ARM), 0.05, 0.03, x)
@@ -399,7 +408,7 @@ def splashers(m, gauge):
     tyre, a flat face plate above the crank throw, brass beading round the arc."""
     p = planes(gauge)
     rs = R + 0.10                                   # sheet radius about the axle (No. 26 stands well clear)
-    zcut = 0.24                                     # face plate stops above the crank pins
+    zcut = 0.34                                     # face plate stops above the side-rod oil cups
     a0 = math.asin(zcut / rs)
     for sgn in (1, -1):
         xa = p["frame_out"]
@@ -464,12 +473,22 @@ def cylinders(m, gauge):
         m.box("body", x - 0.10, x + 0.10, Y_CYL0 + 0.05, Y_CYL1 - 0.05, Z_CYL + rc - 0.03, Z_CYL + rc + 0.17)
         m.box("body", x - 0.115, x + 0.115, Y_CYL0 + 0.03, Y_CYL1 - 0.03, Z_CYL + rc + 0.17, Z_CYL + rc + 0.20)
         m.cyl("steel", (x, Y_CYL0 - 0.02, Z_CYL + rc + 0.07), "y", 0.035, 0.05, seg=10)     # valve-rod gland
-        # two-bar guides back to the yoke
-        y_yoke = Y_AXF + 0.05
+        # two-bar guides back to the yoke. The yoke is a bridge: a cross-bar from the frame over
+        # the front splasher (under the tank, behind the rocker shaft) and a hanger down outside
+        # the bars, between them and the main rod. (A plate across from the frame stood in the
+        # side rod's path and the front crank pin passed through it.)
+        y_yoke = Y_AXF + 0.07
         for dz in (0.085, -0.085):
             m.box("steel", x - 0.025, x + 0.025, y_yoke, Y_CYL0, Z_CYL + dz - 0.015, Z_CYL + dz + 0.015)
-        xa, xb = sorted((s * p["frame_out"], s * (xc + 0.03)))
-        m.box("body", xa, xb, y_yoke - 0.04, y_yoke, Z_CYL - 0.12, Z_CYL + 0.14)
+        xh0, xh1 = xc + 0.038, xc + 0.058
+        zt0, zt1 = ZA + R + 0.13, ZA + R + 0.17           # over the splasher bead (ZA + R + 0.11)
+        y0, y1 = y_yoke, y_yoke + 0.04
+        m.box("body", *sorted((s * p["frame_out"], s * xh1)), y0, y1, zt0, zt1)      # cross-bar
+        m.box("body", *sorted((s * xh0, s * xh1)), y0, y1, Z_CYL - 0.115, zt0)       # hanger
+        for dz in (0.085, -0.085):                                                 # lugs to the bars
+            m.box("body", *sorted((s * (xc + 0.025), s * xh0)), y0, y1, Z_CYL + dz - 0.02, Z_CYL + dz + 0.02)
+        xa, xb = sorted((s * p["frame_out"], s * (p["frame_out"] + 0.03)))
+        m.box("body", xa, xb, y0 - 0.03, y1 + 0.03, 0.70, zt1)                       # foot on the frame
     # saddle between the cylinders, carrying the smokebox
     m.box("body", -xc + 0.06, xc - 0.06, Y_CYL0 + 0.03, Y_CYL1 - 0.03, Z_CYL - 0.12, ZB - R_SMOKEBOX + 0.08)
 
@@ -516,12 +535,12 @@ def saddle_tank(m):
     for u, inset in zip(us, ins):
         sec = tank_section(inset)
         rings.append([(x, tank_end(z, False) + (tank_end(z, True) - tank_end(z, False)) * u, z) for x, z in sec])
-    m.loft("body", rings)
+    ends = []
     for ring, front in ((rings[0], False), (rings[-1], True)):
         c = (0.0, tank_end(Z_TANK_MID, front) + (-0.01 if front else 0.01), Z_TANK_MID)
         n = len(ring)
-        tri = [[c, ring[(k + 1) % n], ring[k]] if front else [c, ring[k], ring[(k + 1) % n]] for k in range(n)]
-        m.faces("body", tri)
+        ends += [[c, ring[(k + 1) % n], ring[k]] if front else [c, ring[k], ring[(k + 1) % n]] for k in range(n)]
+    m.loft("body", rings, caps=ends)                  # one closed piece (see Mesh.loft)
     # bottom angle along each side
     for s in (-1, 1):
         x0, x1 = sorted((s * (R_TANK - 0.01), s * (R_TANK + 0.015)))
@@ -765,9 +784,10 @@ def steps_and_rails(m, gauge_name):
             pts.append((s * (0.20 + (r * math.cos(a) - 0.20) * min(1, i / 3)), Y_DOME - 0.20 - 0.03 * i,
                         ZB + r * math.sin(a) if i >= 2 else Z_TANK_TOP + 0.05))
         xi, yi, zi = porter_details.injector_pos(hw)
-        pts.append((s * (R_TANK + 0.03), Y_CAB0 + 0.04, Z_TANK_BOT - 0.04))
-        pts.append((s * xi, yi - 0.06, zi + 0.16))
-        pts.append((s * xi, yi - 0.06, zi + 0.09))
+        ys = yi + 0.08 if ARR == "042" else yi - 0.06      # the branch it feeds (see plumbing)
+        pts.append((s * (R_TANK + 0.03), ys if ARR == "042" else Y_CAB0 + 0.04, Z_TANK_BOT - 0.04))
+        pts.append((s * xi, ys, zi + 0.16))
+        pts.append((s * xi, ys, zi + 0.09))
         tube(m, "brass", pts, 0.02)
         # sand pipes ahead of the front wheels
         tube(m, "body", [(s * planes(gauge)["frame_out"], Y_AXF + 0.30, 0.70),
@@ -815,7 +835,7 @@ def build(gauge_name, stack, theta, mats, with_rails=False, cab="wood", front="s
     body += m.finish("axleboxes", mats)
     moving = {}
     for name in ("wheels_f", "wheels_r"):
-        wheelset(m, g, CRANK_SIGN)
+        wheelset(m, g, CRANK_SIGN, main=(name == "wheels_r"))
         if name == "wheels_f":
             eccentrics(m, g, CRANK_SIGN)
         moving[name] = m.finish(name, mats)
@@ -896,13 +916,21 @@ def main():
     p.add_argument("--theta", type=float, default=30.0)
     p.add_argument("--arr", default="040", choices=["040", "042"])
     p.add_argument("--cam", default="-128,9,8.5,0.0,1.25", help="azimuth,elevation,dist,target y,target z")
+    p.add_argument("--tex", action="store_true", help="dress with the baked textures (texbake.py)")
+    p.add_argument("--size", default="1600,1000")
+    p.add_argument("--lens", type=float, default=50)
     o = p.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
     objs, extra = build(o.gauge, o.stack, o.theta, mats, with_rails=True, cab=o.cab, front=o.front_end,
                         rear=o.rear, arr=o.arr)
+    if o.tex:
+        import texbake
+        texbake.dress(objs, o.arr, o.rear, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pack", "Textures"))
     if o.render:
-        preview(o.render, view=tuple(float(v) for v in o.cam.split(",")))
+        preview(o.render, view=tuple(float(v) for v in o.cam.split(",")),
+                size=tuple(int(v) for v in o.size.split(",")), lens=o.lens,
+                hdri="courtyard.exr" if o.tex else None)
     if o.side:
         for ob in extra:
             ob.hide_render = True

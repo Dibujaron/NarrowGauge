@@ -76,6 +76,14 @@ namespace AssetPack.Editor
                 ti.wrapMode = TextureWrapMode.Clamp;
                 if (normal && !file.StartsWith("flat"))
                     ti.maxTextureSize = 4096;      // seams and rivets need the texels
+                if (file.StartsWith("ir-") || file.StartsWith("mgs_ir-"))
+                {
+                    // baked surface textures (blender/texbake.py): crunched, or the Bundle grows
+                    // past 120 MB; the mask (AO, metallic, smoothness) is soft and needs half the texels
+                    ti.crunchedCompression = true;
+                    ti.compressionQuality = 70;
+                    ti.maxTextureSize = file.StartsWith("mgs_") ? 1024 : 4096;
+                }
                 if (file.Contains("paintmap"))
                 {
                     // zone edges must stay crisp: no block compression smearing

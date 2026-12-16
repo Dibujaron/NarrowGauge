@@ -18,6 +18,11 @@ def beam_hw(gauge):
     return P.planes(gauge)["cyl"] + 0.16
 
 
+def ref_span(inset):
+    """Width across the end between the insets on 3 ft, for spaced(ref=...)."""
+    return 2 * (beam_hw(P.GAUGES["3ft"]) - 0.02 - inset)
+
+
 def slab(m, mat, p0, p1, wdir, w, t):
     """A box along p0 -> p1, w wide along wdir (made square to the run), t thick."""
     p0, p1 = Vector(p0), Vector(p1)
@@ -57,7 +62,7 @@ def footboard(m, gauge):
     for xh in (-hw + 0.06, -0.24, 0.24, hw - 0.06):
         m.box("body", xh - 0.03, xh + 0.03, y0 + 0.02, y0 + 0.032, zs, P.Z_BEAM0 + 0.05)    # hangers
         tube(m, "body", [(xh, y0 + 0.03, zs + 0.02), (xh, y1 - 0.02, zs + 0.02)], 0.01, seg=6)
-    for xx in D.spaced(-hw + 0.05, hw - 0.05, 0.08):
+    for xx in D.spaced(-hw + 0.05, hw - 0.05, 0.08, ref=ref_span(0.05)):
         m.box("steel", xx - 0.004, xx + 0.004, y0 + 0.01, y1 - 0.01, zs + 0.045, zs + 0.05)
     # hand-rail: two posts on the beam top, the rail across between them
     zt = P.Z_BEAM1 + 0.01
@@ -85,7 +90,7 @@ def wood_pilot(m, gauge):
     hw, y_top, y_bot = _pilot_lines(gauge)
     zt, zb = P.Z_BEAM0, Z_PILOT_BOT
     m.box("pilot", -hw, hw, y_top - 0.10, y_top + 0.01, zt - 0.07, zt)           # header
-    for x in D.spaced(-hw + 0.03, hw - 0.03, 0.085):
+    for x in D.spaced(-hw + 0.03, hw - 0.03, 0.085, ref=ref_span(0.03)):
         slab(m, "pilot", (x, y_top - 0.01, zt - 0.06), (x, y_bot(x) - 0.01, zb + 0.03), (1, 0, 0), 0.05, 0.035)
     # sill: two timbers meeting at the nose, iron shoe on the bottom
     for s in (-1, 1):
@@ -106,7 +111,7 @@ def iron_pilot(m, gauge):
     hw, y_top, y_bot = _pilot_lines(gauge)
     zt, zb = P.Z_BEAM0, Z_PILOT_BOT
     m.box("pilot", -hw, hw, y_top - 0.06, y_top + 0.01, zt - 0.05, zt)
-    for x in D.spaced(-hw + 0.03, hw - 0.03, 0.065):
+    for x in D.spaced(-hw + 0.03, hw - 0.03, 0.065, ref=ref_span(0.03)):
         tube(m, "pilot", [(x, y_top - 0.01, zt - 0.04), (x, y_bot(x) - 0.01, zb + 0.03)], 0.014, seg=6)
     for s in (-1, 1):
         slab(m, "pilot", (0, y_bot(0), zb + 0.03), (s * hw, y_bot(hw), zb + 0.03), (0, 0, 1), 0.06, 0.016)

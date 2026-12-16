@@ -42,8 +42,7 @@ class Mesh:
                 ring.append({"x": (cx + s, cy + u, cz + v), "y": (cx + u, cy + s, cz + v),
                              "z": (cx + u, cy + v, cz + s)}[axis])
             rings.append(ring)
-        self.loft(mat, rings)
-        self.faces(mat, [rings[0][::-1], rings[1]])
+        self.loft(mat, rings, caps=[rings[0][::-1], rings[1]])
 
     def faces(self, mat, polys):
         """Faces from point lists; points shared by value become one vertex."""
@@ -66,19 +65,20 @@ class Mesh:
                 except ValueError:
                     pass
 
-    def loft(self, mat, rings, closed=True):
+    def loft(self, mat, rings, closed=True, caps=()):
+        """Quads between successive rings; caps (end polygons) go in the same faces() call, so
+        they share the side's vertices and finish() can orient the closed piece as a whole."""
         n = len(rings[0])
         last = n if closed else n - 1
         self.faces(mat, [[a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]]
-                         for a, b in zip(rings, rings[1:]) for i in range(last)])
+                         for a, b in zip(rings, rings[1:]) for i in range(last)] + list(caps))
 
     def prism(self, mat, outline, c, u, v, d, back, front):
         """Closed prism: a 2D outline in the (u, v) plane at c, extruded along d."""
         c, u, v, d = Vector(c), Vector(u), Vector(v), Vector(d)
         ra = [c + a * u + b * v - back * d for a, b in outline]
         rb = [c + a * u + b * v + front * d for a, b in outline]
-        self.loft(mat, [ra, rb])
-        self.faces(mat, [list(reversed(ra)), rb])
+        self.loft(mat, [ra, rb], caps=[list(reversed(ra)), rb])
 
     def xprism(self, mat, outline_yz, x0, x1):
         """Prism of a (y, z) outline between x0 and x1 (side-view shapes)."""
@@ -99,16 +99,18 @@ class Mesh:
                 ring.append({"x": (cx + t, cy + u, cz + v), "y": (cx + u, cy + t, cz + v),
                              "z": (cx + u, cy + v, cz + t)}[axis])
             rings.append(ring)
-        self.loft(mat, rings, closed=full)
-        if cap and full:
-            self.faces(mat, [rings[0][::-1], rings[-1]])
+        self.loft(mat, rings, closed=full, caps=[rings[0][::-1], rings[-1]] if cap and full else ())
 
     def finish(self, name, mats, recalc=True):
         objs = []
         for mat, bm in self.parts.items():
-            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+            # normals first, while each primitive is still its own closed piece: merged into its
+            # neighbours (boxes touching at a corner or overlapping), a piece is no longer
+            # closed and recalc_face_normals turned some inside out (dark squares in the
+            # renders; the game culls their back faces, so they would vanish there)
             if recalc and mat != "glass":
                 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
             me = bpy.data.meshes.new(f"{name}_{mat}")
             bm.to_mesh(me)
             bm.free()
@@ -139,9 +141,7 @@ def tube(m, mat, pts, r, seg=8, caps=True):
         b = t.cross(a)
         rings.append([p + r * (math.cos(2 * math.pi * k / seg) * a + math.sin(2 * math.pi * k / seg) * b)
                       for k in range(seg)])
-    m.loft(mat, rings)
-    if caps:
-        m.faces(mat, [rings[0][::-1], rings[-1]])
+    m.loft(mat, rings, caps=[rings[0][::-1], rings[-1]] if caps else ())
 
 
 def frame_of(n):
@@ -158,9 +158,7 @@ def revolve(m, mat, base, axis, profile, seg=12, cap=True):
     u, v = frame_of(n)
     rings = [[base + n * t + r * (math.cos(2 * math.pi * k / seg) * u + math.sin(2 * math.pi * k / seg) * v)
               for k in range(seg)] for t, r in profile]
-    m.loft(mat, rings)
-    if cap:
-        m.faces(mat, [rings[0][::-1], rings[-1]])
+    m.loft(mat, rings, caps=[rings[0][::-1], rings[-1]] if cap else ())
 
 
 def rivet(m, mat, p, n, r=0.011):
@@ -207,10 +205,10 @@ def smooth(objs, deg=35):
         ob.data.set_sharp_from_angle(angle=math.radians(deg))
 
 
-def preview(path, side=False, size=(1600, 1000), view=(-125, 12, 9, 0.0, 1.4), ortho=6.0, lens=50):
+def preview(path, side=False, size=(1600, 1000), view=(-125, 12, 9, 0.0, 1.4), ortho=6.0, lens=50, hdri=None):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.cycles.samples = 48
+    sc.cycles.samples = 96 if hdri else 48
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = size
     world = bpy.data.worlds.get("sky") or bpy.data.worlds.new("sky")
@@ -219,6 +217,15 @@ def preview(path, side=False, size=(1600, 1000), view=(-125, 12, 9, 0.0, 1.4), o
     bg = world.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (0.75, 0.8, 0.88, 1)
     bg.inputs[1].default_value = 0.7
+    if hdri and "hdri" not in world:
+        # an outdoor light probe from Blender's own studio lights, for honest reflections
+        import os
+        probe = os.path.join(bpy.utils.system_resource("DATAFILES"), "studiolights", "world", hdri)
+        env = world.node_tree.nodes.new("ShaderNodeTexEnvironment")
+        env.image = bpy.data.images.load(probe)
+        world.node_tree.links.new(env.outputs["Color"], bg.inputs[0])
+        bg.inputs[1].default_value = 0.9
+        world["hdri"] = True
     if "sun" not in bpy.data.objects:
         sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
         sun.data.energy = 3.5
@@ -242,7 +249,7 @@ def preview(path, side=False, size=(1600, 1000), view=(-125, 12, 9, 0.0, 1.4), o
         az, el = math.radians(az), math.radians(el)
         cam.location = t + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
         cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
-    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.view_transform = "AgX" if hdri else "Standard"
     sc.render.film_transparent = side
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)

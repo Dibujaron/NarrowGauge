@@ -147,7 +147,7 @@ def bunker(m, gname):
         for y in D.spaced(yr + 0.08, yf - 0.08, 0.09):
             for z in (z0 + 0.03, Z_BK - 0.03):
                 rivet(m, "body", (sx * bw, y, z), (sx, 0, 0), r=0.009)
-    for x in D.spaced(-bw + 0.08, bw - 0.08, 0.09):
+    for x in D.spaced(-bw + 0.08, bw - 0.08, 0.09, ref=2 * (bunker_hw("3ft") - 0.08)):
         for z in (z0 + 0.03, Z_BK - 0.03):
             rivet(m, "body", (x, yr, z), (0, -1, 0), r=0.009)
     # a lamp bracket and a pair of grab irons on the back, a step on the beam top under them

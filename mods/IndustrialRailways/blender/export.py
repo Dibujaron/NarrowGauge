@@ -38,6 +38,7 @@ import porter as P  # noqa: E402
 import porter_cab as PC  # noqa: E402
 import porter_details as D  # noqa: E402
 import porter_ends as PE  # noqa: E402
+import texbake  # noqa: E402
 from geom import smooth  # noqa: E402
 
 DRIVER_SAMPLES = 72
@@ -117,6 +118,13 @@ def write_fbx(path, objs):
     return tris
 
 
+def uv_check(bad, gauge, model):
+    """The baked textures' UVs (texbake.py, made on 3 ft) are copied by loop index: an object
+    whose topology differs on this gauge keeps no UVs and would show its texture scrambled."""
+    if bad:
+        print(f"UV MISMATCH {model} {gauge}: {', '.join(bad)} (keep counts gauge-independent: spaced(ref=))")
+
+
 def export(pack_dir, gauge, stacks, arr="040"):
     """The engine without its swappable parts, then the parts: cabs and end equipment for
     this gauge, and (with stacks) the stacks, which are the same for every gauge. The 0-4-2
@@ -128,6 +136,8 @@ def export(pack_dir, gauge, stacks, arr="040"):
     models = os.path.join(pack_dir, "Models")
     os.makedirs(models, exist_ok=True)
     objs, _ = P.build(gauge, None, 0.0, mats, cab=None, front=None, rear=None, arr=arr)
+    uvs = texbake.load_uv_cache()
+    uv_check(texbake.apply_uvs(objs, "engine" + arr, uvs), gauge, "engine" + arr)
     name = model_name(gauge, arr)
     write_fbx(os.path.join(models, name + ".fbx"), objs)
     with open(os.path.join(models, name + "-clips.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -141,6 +151,7 @@ def export(pack_dir, gauge, stacks, arr="040"):
     for kind, choice in parts:
         objs = P.part(kind, choice, gauge, mats)
         smooth(objs)
+        uv_check(texbake.apply_uvs(objs, f"{kind}-{choice}", uvs), gauge, f"{kind}-{choice}")
         write_fbx(os.path.join(models, P.part_model(kind, choice, gauge) + ".fbx"), objs)
 
 

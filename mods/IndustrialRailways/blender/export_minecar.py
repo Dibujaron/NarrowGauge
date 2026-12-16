@@ -23,6 +23,7 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 import minecar as MC  # noqa: E402
+import texbake_minecar as TBM  # noqa: E402
 
 MAT_PREFIX = "minecar-"
 
@@ -49,6 +50,11 @@ def write_fbx(path, objs, part_of):
     print(f"fbx {path} ({len(objs)} objects, {tris} triangles)")
 
 
+def uv_check(bad, gauge, model):
+    if bad:
+        print(f"UV MISMATCH {model} {gauge}: {', '.join(bad)}")
+
+
 def clear():
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
@@ -63,10 +69,12 @@ def export(pack_dir, gauge):
     os.makedirs(models, exist_ok=True)
 
     body = MC.build_body(gauge, mats)
+    uv_check(TBM.apply_uvs(body, "body"), gauge, "minecar body")
     write_fbx(os.path.join(models, f"ir-minecar-{gauge}.fbx"), body, lambda ob: "body")
     clear()
 
     turning, fixed = MC.build_axle(gauge, mats)
+    uv_check(TBM.apply_uvs(turning + fixed, "axle"), gauge, "minecar axle")
     for ob in turning:
         # origin on the axle centre, so the game spins it in place
         ob.data.transform(Matrix.Translation(Vector((0, 0, -MC.R))))

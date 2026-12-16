@@ -61,21 +61,23 @@ def sash_x(m, s, hw, a0, a1, b0, b1, d0=-0.06, d1=-0.035, w=0.035):
     """Window sash in a side opening a0..a1 (y), b0..b1 (z), set back into the wall: two tall
     panes with a vertical bar, no meeting rail (No. 26)."""
     a0, a1 = sorted((a0, a1))
-    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w), (a0, a1, b1 - w, b1), (a0, a0 + w, b0, b1),
-                               (a1 - w, a1, b0, b1)):
+    # stiles between the rails: overlapping boxes at the corners merged into dark, flipped faces
+    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w), (a0, a1, b1 - w, b1), (a0, a0 + w, b0 + w, b1 - w),
+                               (a1 - w, a1, b0 + w, b1 - w)):
         xbox(m, "trim", s, hw, d0, d1, pa0, pa1, pb0, pb1)
     mid = (a0 + a1) / 2
-    xbox(m, "trim", s, hw, d0, d1, mid - 0.013, mid + 0.013, b0, b1)
+    xbox(m, "trim", s, hw, d0, d1, mid - 0.013, mid + 0.013, b0 + w, b1 - w)
     xbox(m, "glass", s, hw, (d0 + d1) / 2 - 0.002, (d0 + d1) / 2 + 0.002, a0, a1, b0, b1)
 
 
 def sash_y(m, ye, out, a0, a1, b0, b1, d0=-0.06, d1=-0.035, w=0.035):
     a0, a1 = sorted((a0, a1))
-    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w), (a0, a1, b1 - w, b1), (a0, a0 + w, b0, b1),
-                               (a1 - w, a1, b0, b1)):
+    # stiles between the rails: overlapping boxes at the corners merged into dark, flipped faces
+    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w), (a0, a1, b1 - w, b1), (a0, a0 + w, b0 + w, b1 - w),
+                               (a1 - w, a1, b0 + w, b1 - w)):
         ybox(m, "trim", ye, out, d0, d1, pa0, pa1, pb0, pb1)
     mid = (a0 + a1) / 2
-    ybox(m, "trim", ye, out, d0, d1, mid - 0.013, mid + 0.013, b0, b1)
+    ybox(m, "trim", ye, out, d0, d1, mid - 0.013, mid + 0.013, b0 + w, b1 - w)
     ybox(m, "glass", ye, out, (d0 + d1) / 2 - 0.002, (d0 + d1) / 2 + 0.002, a0, a1, b0, b1)
 
 
@@ -128,8 +130,8 @@ def panel_moulding(m, box, a0, a1, b0, b1, w=0.03):
     # a quirk bead just inside it
     w2 = 0.012
     a0, a1, b0, b1 = a0 + w + 0.015, a1 - w - 0.015, b0 + w + 0.015, b1 - w - 0.015
-    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w2), (a0, a1, b1 - w2, b1), (a0, a0 + w2, b0, b1),
-                               (a1 - w2, a1, b0, b1)):
+    for pa0, pa1, pb0, pb1 in ((a0, a1, b0, b0 + w2), (a0, a1, b1 - w2, b1), (a0, a0 + w2, b0 + w2, b1 - w2),
+                               (a1 - w2, a1, b0 + w2, b1 - w2)):
         box("trim", -PANEL, -PANEL + 0.008, pa0, pa1, pb0, pb1)
 
 

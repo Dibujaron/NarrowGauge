@@ -324,22 +324,35 @@ def main():
     p.add_argument("--end")
     p.add_argument("--loaded", action="store_true")
     p.add_argument("--cam", default="-130,16,5.2,0.0,0.6")
+    p.add_argument("--tex", action="store_true", help="dress with the baked textures (texbake_minecar.py)")
     o = p.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
     g = GAUGES[o.gauge]
-    build_body(o.gauge, mats)
+    body = build_body(o.gauge, mats)
+    axles = []
     for ya in (-Y_AX, Y_AX):
         turning, fixed = build_axle(o.gauge, mats)
         for ob in turning + fixed:
             ob.location.y = ya
+        axles.append(turning + fixed)
+    if o.tex:
+        import texbake as TB
+        import texbake_minecar as TBM
+        TBM.apply_uvs(body, "body")
+        for a in axles:
+            TBM.apply_uvs(a, "axle")
+        TB.PREFIX = "ir-minecar-"
+        tex = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pack", "Textures")
+        TB.dress_materials({ob.data.materials[0] for ob in body + sum(axles, [])}, tex)
     m = Mesh()
     rails(m, g)
     if o.loaded:
         coal_heap(m, g)
     m.finish("extra", mats)
     if o.render:
-        preview(o.render, view=tuple(float(v) for v in o.cam.split(",")), size=(1400, 1000))
+        preview(o.render, view=tuple(float(v) for v in o.cam.split(",")), size=(1400, 1000),
+                hdri="courtyard.exr" if o.tex else None)
     if o.side:
         preview(o.side, view=(-90, 2, 7, 0.0, 0.55), size=(1600, 800), lens=60)
     if o.end:

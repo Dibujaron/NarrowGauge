@@ -83,7 +83,11 @@ def write_materials():
              " [| albedo texture [| normal map]]   (or SHARED:<path>)"]
     for key, (rgb, rough, metal) in MATERIALS.items():
         hexc = "".join(f"{srgb(c):02X}" for c in rgb)
-        lines.append(f"porter-{key}|{hexc}|{'mgs_metal' if metal else 'mgs_dielectric'}|{1 - rough:.2f}")
+        if os.path.exists(os.path.join(PACK, "Textures", f"ir-{key}-albedo.png")):
+            # baked by blender/texbake.py: the mask carries metallic, occlusion and smoothness
+            lines.append(f"porter-{key}|{hexc}|mgs_ir-{key}|1.00|ir-{key}-albedo|ir-{key}-normal")
+        else:
+            lines.append(f"porter-{key}|{hexc}|{'mgs_metal' if metal else 'mgs_dielectric'}|{1 - rough:.2f}")
     lines.append("porter-glass|SHARED:Window/Railroader Window Glass (Shared)||")
     lines += minecar_definitions.material_lines()
     with open(os.path.join(PACK, "Textures", "materials.txt"), "w", encoding="utf-8", newline="\n") as f:

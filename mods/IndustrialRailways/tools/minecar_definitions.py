@@ -5,6 +5,8 @@ pack/Definitions.json and the materials to pack/Textures/materials.txt.
 Positions are Unity car space: X right, Y up from the rail head, Z forward; a minecar.py
 point (x, y, z) is (x, z, y) here.
 """
+import os
+
 IN = 0.0254
 
 # --- blender/minecar.py numbers (keep in step) ---
@@ -59,8 +61,14 @@ def hexc(rgb):
 
 
 def material_lines():
-    return [f"minecar-{k}|{hexc(rgb)}|{'mgs_metal' if metal else 'mgs_dielectric'}|{1 - rough:.2f}"
-            for k, (rgb, rough, metal) in MATERIALS.items()]
+    tex = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pack", "Textures")
+    out = []
+    for k, (rgb, rough, metal) in MATERIALS.items():
+        if os.path.exists(os.path.join(tex, f"ir-minecar-{k}-albedo.png")):     # blender/texbake_minecar.py
+            out.append(f"minecar-{k}|{hexc(rgb)}|mgs_ir-minecar-{k}|1.00|ir-minecar-{k}-albedo|ir-minecar-{k}-normal")
+        else:
+            out.append(f"minecar-{k}|{hexc(rgb)}|{'mgs_metal' if metal else 'mgs_dielectric'}|{1 - rough:.2f}")
+    return out
 
 
 def tf(pos=(0, 0, 0), rot=(0, 0, 0, 1)):

@@ -15,9 +15,11 @@ import porter_coal
 
 # --- helpers ---------------------------------------------------------------------
 
-def spaced(a, b, step):
-    """Points from a to b (scalars) at about step apart, ends included."""
-    n = max(1, round(abs(b - a) / step))
+def spaced(a, b, step, ref=None):
+    """Points from a to b (scalars) at about step apart, ends included. With ref (the same span
+    on 3 ft gauge) the count is ref's, so a row across the engine has as many items on every
+    gauge: the gauges share one UV layout (texbake.py) and need the same topology."""
+    n = max(1, round(abs(b - a if ref is None else ref) / step))
     return [a + (b - a) * i / n for i in range(n + 1)]
 
 
@@ -164,8 +166,12 @@ def cylinder_details(m, g, pl):
                              (x + s * 0.02, P.Y_CYL1 + 0.10, 0.24)], 0.012, seg=6)
         tube(m, "steel", [(x + s * 0.03, P.Y_CYL0 + 0.05, zcock - 0.03), (x + s * 0.03, P.Y_CYL1 - 0.05, zcock - 0.03)],
              0.008, seg=6)
-        tube(m, "steel", [(x + s * 0.03, P.Y_CYL0 + 0.05, zcock - 0.03), (s * pl["frame_out"], P.Y_AXF + 0.25, 0.42),
-                          (s * pl["frame_out"], P.Y_CAB0, 0.42)], 0.008, seg=6)
+        # the operating rod goes in to the frame at the cylinder's back, under the guides and ahead
+        # of the front crank's sweep (it first ran back diagonally through it), then along the frame
+        xf = s * (pl["frame_out"] + 0.012)
+        tube(m, "steel", [(x + s * 0.03, P.Y_CYL0 + 0.05, zcock - 0.03), (x + s * 0.03, P.Y_CYL0 - 0.02, zcock - 0.03),
+                          (xf, P.Y_CYL0 - 0.02, zcock - 0.03), (xf, P.Y_AXF + P.R + 0.12, 0.62),
+                          (xf, P.Y_CAB0, 0.62)], 0.008, seg=6)
         # oil cup on the steam-chest lid, fed by the lubricator line from the cab
         revolve(m, "brass", (x, P.Y_CYL0 + 0.15, zl), (0, 0, 1),
                 [(0, 0.02), (0.05, 0.02), (0.06, 0.035), (0.11, 0.032), (0.125, 0.0)], seg=10)
@@ -179,8 +185,12 @@ def cylinder_details(m, g, pl):
             nut(m, "steel", (x, P.Y_CYL0 - 0.04, P.Z_CYL + dz + math.copysign(0.03, dz)), (0, 0, math.copysign(1, dz)),
                 r=0.012, h=0.01)
         # rocker bearing bracket on the frame
-        xa, xb = sorted((s * pl["frame_out"], s * (pl["frame_out"] + 0.05)))
-        m.box("body", xa, xb, P.Y_ROCKER - 0.06, P.Y_ROCKER + 0.06, P.Z_ROCKER - 0.07, P.Z_ROCKER + 0.06)
+        # (the shaft crosses over the front driver: a bearing on a pedestal from the frame top,
+        # inside the splasher)
+        xa, xb = sorted((s * (pl["frame_in"] + 0.005), s * pl["frame_out"]))
+        m.box("body", xa, xb, P.Y_ROCKER - 0.05, P.Y_ROCKER + 0.05, 0.78, P.Z_ROCKER - 0.03)
+        m.cyl("body", (s * (pl["frame_in"] + pl["frame_out"]) / 2, P.Y_ROCKER, P.Z_ROCKER), "x", 0.05,
+              pl["frame_out"] - pl["frame_in"], seg=14)
     # saddle bolts
     for s in (-1, 1):
         for y in spaced(P.Y_CYL0 + 0.07, P.Y_CYL1 - 0.07, 0.11):
@@ -286,7 +296,9 @@ def beam_details(m, pl, hw_cab):
 # --- plumbing -------------------------------------------------------------------------------
 
 def injector_pos(hw):
-    return min(0.66, hw - 0.14), P.Y_CAB0 - 0.16, 0.80
+    # between the drivers on both arrangements: on the 0-4-2 the cab is further back, and under its
+    # front the injector stood over the rear crank, in the main rod's sweep
+    return min(0.66, hw - 0.14), P.Y_CAB0_040 - 0.16, 0.80
 
 
 def plumbing(m, g, pl, hw):
@@ -307,7 +319,10 @@ def plumbing(m, g, pl, hw):
                 [(0, 0.05), (0.03, 0.05), (0.03, 0.035), (0.09, 0.035), (0.10, 0.045), (0.12, 0.045),
                  (0.13, 0.0)], seg=10)
         revolve(m, "brass", (s * 0.51, ycv, zcv), (0, 0, 1), [(0, 0.03), (0.07, 0.03), (0.07, 0.0)], seg=8)
-        tube(m, "brass", [(xi, yi + 0.08, zi + 0.09), (xi, yi + 0.10, zi + 0.20),
+        # (on the 0-4-2 the injector is ahead of the cab, under the tank's back: delivery from its
+        # rear branch straight up the gap, the steam pipe into the front one)
+        yd = yi - 0.06 if P.ARR == "042" else yi + 0.08
+        tube(m, "brass", [(xi, yd, zi + 0.09), (xi, yd + 0.02, zi + 0.20),
                           (s * 0.53, ycv, zcv - 0.10), (s * 0.53, ycv, zcv - 0.03)], 0.016)
         # water from the tank: tank valve under the tank, pipe back to the injector
         ytv = P.Y_TANK0 + P.TANK_BULGE + 0.15
