@@ -13,9 +13,9 @@
         "camp": ["rail:rail-sd-gf-tiecamp-00", 40, 140]
       },
       "components": {
-        "ties": {"kind": "IndustryLoader", "name": "Olsen's Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]},
-        "ties-company": {"kind": "IndustrySeller", "name": "Olsen's Tie Camp", "loadId": "rr/ties", "carLoadRate": 400000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["camp"]},
-        "lumber": {"kind": "IndustryLoader", "name": "Olsen's Tie Camp", "loadId": "rr/lumber-dimensional", "carTypeFilter": "XM*,FM*", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]}
+        "ties": {"kind": "IndustryLoader", "name": "Olsen's Tie Camp L1", "loadId": "rr/ties", "carLoadRate": 400000.0, "productionRate": 160000.0, "maxStorage": 320000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]},
+        "ties-company": {"kind": "IndustrySeller", "name": "Olsen's Tie Camp L1", "loadId": "rr/ties", "carLoadRate": 400000.0, "ledgerCategory": "MaintenanceOfWay", "trackSpans": ["camp"]},
+        "lumber": {"kind": "IndustryLoader", "name": "Olsen's Tie Camp L1", "loadId": "rr/lumber-dimensional", "carTypeFilter": "XM*,FM*", "carLoadRate": 200000.0, "productionRate": 91000.0, "maxStorage": 182000.0, "orderEmpties": true, "orderAwayLoaded": true, "trackSpans": ["camp"]}
       }
     }
   }

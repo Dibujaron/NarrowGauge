@@ -21,7 +21,7 @@
       "components": {
         "fr1": {
           "kind": "TeamTrack",
-          "name": "Theodore Freight House",
+          "name": "Theodore Freight House FR1",
           "idealCars": 2.0,
           "profileEntries": [
             {
@@ -77,7 +77,7 @@
       "components": {
         "grain": {
           "kind": "IndustryLoader",
-          "name": "Strawberry Mills",
+          "name": "Strawberry Mills M1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/grain",
@@ -91,7 +91,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Strawberry Mills",
+          "name": "Strawberry Mills M1",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 364000.0,
           "storageConsumptionRate": 91000.0,

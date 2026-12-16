@@ -31,7 +31,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Etcheverry Shearing Corrals",
+          "name": "Etcheverry Shearing Corrals L1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -45,7 +45,7 @@
         },
         "sheep": {
           "kind": "IndustryLoader",
-          "name": "Etcheverry Shearing Corrals",
+          "name": "Etcheverry Shearing Corrals L1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-livestock",

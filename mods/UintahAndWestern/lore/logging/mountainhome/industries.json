@@ -11,7 +11,7 @@
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgm-lower-00", 25, 110]},
       "components": {
-        "logs": {"kind": "IndustryLoader", "name": "Moraine Spur Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+        "logs": {"kind": "IndustryLoader", "name": "Moraine Spur Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     },
     "uw-lgm-upper": {
@@ -20,7 +20,7 @@
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgm-upper-00", 25, 108]},
       "components": {
-        "logs": {"kind": "IndustryLoader", "name": "Ridge Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+        "logs": {"kind": "IndustryLoader", "name": "Ridge Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     }
   }

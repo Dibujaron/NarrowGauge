@@ -117,7 +117,7 @@
       "components": {
         "in-merchandise": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/boxcar-generic",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -131,7 +131,7 @@
         },
         "in-parts": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/boxcar-parts",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -145,7 +145,7 @@
         },
         "in-building": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/building-supplies",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -159,7 +159,7 @@
         },
         "in-farm": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/farming-supplies",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -173,7 +173,7 @@
         },
         "in-machinery": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/farming-machinery",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -187,7 +187,7 @@
         },
         "in-mining": {
           "kind": "IndustryLoader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/mining-supplies",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -201,7 +201,7 @@
         },
         "out-merchandise": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/boxcar-generic",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -215,7 +215,7 @@
         },
         "out-grain": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/grain",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -229,7 +229,7 @@
         },
         "out-gilsonite": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "dibujaron/uw-gilsonite",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -243,7 +243,7 @@
         },
         "out-wool": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "dibujaron/uw-wool",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -257,7 +257,7 @@
         },
         "out-hides": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/hides",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -271,7 +271,7 @@
         },
         "out-lumber": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/lumber-dimensional",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -285,7 +285,7 @@
         },
         "out-ties": {
           "kind": "IndustryUnloader",
-          "name": "Wellington General Dock",
+          "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/ties",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -315,7 +315,7 @@
       "components": {
         "in-coal": {
           "kind": "IndustryLoader",
-          "name": "Wellington Bulk Dock",
+          "name": "Wellington Bulk Transload D1",
           "loadId": "rr/coal",
           "carLoadRate": 1500000.0,
           "productionRate": 1000000.0,
@@ -329,7 +329,7 @@
         },
         "out-coal": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Bulk Dock",
+          "name": "Wellington Bulk Transload D1",
           "loadId": "rr/coal",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -343,7 +343,7 @@
         },
         "out-ballast": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Bulk Dock",
+          "name": "Wellington Bulk Transload D1",
           "loadId": "rr/ballast",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -357,7 +357,7 @@
         },
         "out-concrete": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Bulk Dock",
+          "name": "Wellington Bulk Transload D1",
           "loadId": "rr/concrete",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -387,7 +387,7 @@
       "components": {
         "out-livestock": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Stock Dock",
+          "name": "Wellington Livestock Transfer D1",
           "loadId": "dibujaron/uw-livestock",
           "carUnloadRate": 1500000.0,
           "storageConsumptionRate": 1000000.0,
@@ -420,7 +420,7 @@
       "components": {
         "repair": {
           "kind": "RepairTrack",
-          "name": "Wellington Repair Track",
+          "name": "Wellington Repair Track EH1/EH2",
           "repairPartsLoadId": "rr/repair-parts",
           "canOverhaul": false,
           "carTypeFilter": "*",
@@ -431,7 +431,7 @@
         },
         "parts": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Repair Track",
+          "name": "Wellington Repair Track EH1/EH2",
           "loadId": "rr/repair-parts",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 0.0,
@@ -459,7 +459,7 @@
       "components": {
         "in-oil": {
           "kind": "IndustryLoader",
-          "name": "Wellington Liquid Transfer",
+          "name": "Wellington Liquid Transfer D1",
           "loadId": "rr/oil",
           "carLoadRate": 64000.0,
           "productionRate": 40000.0,

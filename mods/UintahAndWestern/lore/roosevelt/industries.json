@@ -21,7 +21,7 @@
       "components": {
         "fr1": {
           "kind": "TeamTrack",
-          "name": "Roosevelt Freight House",
+          "name": "Roosevelt Freight House FR1",
           "idealCars": 2.0,
           "profileEntries": [
             {
@@ -84,7 +84,7 @@
       "components": {
         "wool": {
           "kind": "IndustryLoader",
-          "name": "Uintah Wool Growers' Assn.",
+          "name": "Uintah Wool Growers' Assn. L1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-wool",
@@ -98,7 +98,7 @@
         },
         "hides": {
           "kind": "IndustryLoader",
-          "name": "Uintah Wool Growers' Assn.",
+          "name": "Uintah Wool Growers' Assn. L1",
           "carLoadRate": 182000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/hides",

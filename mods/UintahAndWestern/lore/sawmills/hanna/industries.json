@@ -21,7 +21,7 @@
       "components": {
         "lumber": {
           "kind": "IndustryLoader",
-          "name": "Hanna Lumber Co.",
+          "name": "Hanna Lumber Co. M1",
           "carLoadRate": 728000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/lumber-dimensional",
@@ -35,7 +35,7 @@
         },
         "logs": {
           "kind": "IndustryUnloader",
-          "name": "Hanna Lumber Co. Log Track",
+          "name": "Hanna Lumber Co. M1",
           "loadId": "rr/logs",
           "carUnloadRate": 72000000.0,
           "storageConsumptionRate": 0.0,

@@ -21,7 +21,7 @@
       "components": {
         "gilsonite": {
           "kind": "IndustryLoader",
-          "name": "Black Dragon Asphaltum Co.",
+          "name": "Black Dragon Asphaltum Co. L1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-gilsonite",
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Black Dragon Asphaltum Co.",
+          "name": "Black Dragon Asphaltum Co. L1",
           "loadId": "rr/mining-supplies",
           "carUnloadRate": 160000.0,
           "storageConsumptionRate": 40000.0,

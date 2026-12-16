@@ -11,7 +11,7 @@
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgh-lower-00", 25, 108]},
       "components": {
-        "logs": {"kind": "IndustryLoader", "name": "Hanna Draw Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+        "logs": {"kind": "IndustryLoader", "name": "Hanna Draw Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     },
     "uw-lgh-upper": {
@@ -20,7 +20,7 @@
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgh-upper-00", 25, 108]},
       "components": {
-        "logs": {"kind": "IndustryLoader", "name": "North Fork Landing", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+        "logs": {"kind": "IndustryLoader", "name": "North Fork Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     }
   }

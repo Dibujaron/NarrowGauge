@@ -28,7 +28,7 @@
       "components": {
         "coal": {
           "kind": "IndustryLoader",
-          "name": "Tavaputs No. 2 Tipple",
+          "name": "Tavaputs Fuel Co. L1",
           "loadId": "rr/coal",
           "carLoadRate": 800000.0,
           "productionRate": 400000.0,
@@ -42,7 +42,7 @@
         },
         "company": {
           "kind": "IndustrySeller",
-          "name": "Tavaputs No. 2 Tipple",
+          "name": "Tavaputs Fuel Co. L1",
           "loadId": "rr/coal",
           "carLoadRate": 800000.0,
           "ledgerCategory": "Fuel",
@@ -53,7 +53,7 @@
         },
         "sup": {
           "kind": "IndustryUnloader",
-          "name": "Tavaputs No. 2 Supply House",
+          "name": "Tavaputs Fuel Co. S1",
           "loadId": "rr/mining-supplies",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 40000.0,

@@ -21,7 +21,7 @@
       "components": {
         "livestock": {
           "kind": "IndustryLoader",
-          "name": "Minnie Maud Stock Pens",
+          "name": "Minnie Maud Stock Pens SP1",
           "carLoadRate": 364000.0,
           "orderAwayLoaded": true,
           "loadId": "dibujaron/uw-livestock",

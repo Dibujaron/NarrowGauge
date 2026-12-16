@@ -39,7 +39,7 @@
         },
         "ore": {
           "kind": "IndustryLoader",
-          "name": "Mount Royal Ore Bins",
+          "name": "Mount Royal Copper Co. L1",
           "loadId": "rr/copper-ore",
           "carLoadRate": 4600000.0,
           "productionRate": 0.0,
@@ -53,7 +53,7 @@
         },
         "sup": {
           "kind": "IndustryUnloader",
-          "name": "Mount Royal Supply House",
+          "name": "Mount Royal Copper Co. S1",
           "loadId": "rr/mining-supplies",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 0.0,

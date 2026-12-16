@@ -22,7 +22,7 @@
       "components": {
         "ore": {
           "kind": "IndustryUnloader",
-          "name": "Mount Royal Ore Bins",
+          "name": "Mount Royal Smelter R1",
           "loadId": "rr/copper-ore",
           "carUnloadRate": 5000000.0,
           "storageConsumptionRate": 4600000.0,

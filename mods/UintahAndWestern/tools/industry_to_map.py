@@ -123,8 +123,13 @@ for iid, ind in spec['industries'].items():
     labels = [short_name(cs[0].get('name', ''), ind['name']) for cs in groups.values()]
     print(f'  {iid} Tracks list: {" | ".join(labels)}')
     if len(set(labels)) < len(labels): problems.append(f'{iid}: the Tracks list repeats a name ({labels}): give the components the same spans, or names of their own')
-    for l in labels:
+    for l, cs in zip(labels, groups.values()):
         if not l[:1].isalnum(): problems.append(f'{iid}: Tracks list entry "{l}": a component name reads as the industry name plus "{l}"')
+        # the base game's convention (nc-bryson-terrain Map.json): "<industry name> <track code>", e.g. "Bryson Freight
+        # House FR1", "Rock Products T1/T2/T3": the list shows the code, the waybill the whole name. Interchanges keep
+        # their own and their suppliers' names, as the base game's do.
+        if l == ind['name'] and not any(c.get('kind') in ('Interchange', 'InterchangedIndustryLoader') for c in cs):
+            problems.append(f'{iid}: Tracks list entry is the whole industry name: name the component "{ind["name"]} <track code>" (R1, L1, FR1, ...)')
     on = {}
     for key in groups:
         for t in {ind['spans'][sp][0] for sp in key if sp in ind['spans']}: on.setdefault(t, set()).add(key)

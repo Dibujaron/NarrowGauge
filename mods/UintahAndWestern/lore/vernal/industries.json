@@ -21,7 +21,7 @@
       "components": {
         "machinery": {
           "kind": "IndustryUnloader",
-          "name": "Ashley Co-op",
+          "name": "Ashley Co-op R1",
           "loadId": "rr/farming-machinery",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 91000.0,
@@ -35,7 +35,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Ashley Co-op",
+          "name": "Ashley Co-op R1",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 400000.0,
           "storageConsumptionRate": 100000.0,
@@ -66,7 +66,7 @@
       "components": {
         "fr1": {
           "kind": "TeamTrack",
-          "name": "Vernal Freight House",
+          "name": "Vernal Freight House FR1",
           "idealCars": 2.0,
           "profileEntries": [
             {
@@ -129,7 +129,7 @@
       "components": {
         "oil": {
           "kind": "IndustryUnloader",
-          "name": "Continental Oil Co.",
+          "name": "Continental Oil Co. R1",
           "loadId": "rr/oil",
           "carUnloadRate": 64000.0,
           "storageConsumptionRate": 10000.0,
