@@ -920026,6 +920026,74 @@
                 "carTypeFilter": "*"
               }
             }
+          },
+          "uw-myton-mow": {
+            "name": "Myton MoW Yard",
+            "position": [
+              -260.6,
+              1552.66,
+              -412.9
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "mow1": [
+                "S-yd-my-b471-0387|a|10.093",
+                "S-yd-my-e7df-0389|b|0.398"
+              ],
+              "mow2": [
+                "S-yd-my-3303-0390|a|10.094",
+                "S-yd-my-65f0-0392|b|0.398"
+              ]
+            },
+            "components": {
+              "store": {
+                "kind": "StorageUnloader",
+                "name": "Myton MoW Yard",
+                "loads": [
+                  {
+                    "loadId": "rr/ballast",
+                    "storage": 8,
+                    "unloadRate": 4
+                  },
+                  {
+                    "loadId": "rr/ties",
+                    "storage": 8,
+                    "unloadRate": 4
+                  },
+                  {
+                    "loadId": "rr/rails",
+                    "storage": 8,
+                    "unloadRate": 4
+                  }
+                ],
+                "trackSpans": [
+                  "mow1",
+                  "mow2"
+                ]
+              },
+              "issue": {
+                "kind": "StorageLoader",
+                "name": "Myton MoW Yard",
+                "loads": [
+                  {
+                    "loadId": "rr/ballast",
+                    "carLoadRate": 4
+                  },
+                  {
+                    "loadId": "rr/ties",
+                    "carLoadRate": 4
+                  },
+                  {
+                    "loadId": "rr/rails",
+                    "carLoadRate": 4
+                  }
+                ],
+                "trackSpans": [
+                  "mow1",
+                  "mow2"
+                ]
+              }
+            }
           }
         },
         "order": 101

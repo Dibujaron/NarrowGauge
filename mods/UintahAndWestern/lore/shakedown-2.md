@@ -2,7 +2,6 @@
 
 Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026-12-14). They're in the order you'd come to them in a **new Company game**, unless an item says otherwise. Restart the game first (the DLLs changed). Results go in [`beta-punchlist.md`](beta-punchlist.md) under the item number given.
 
-**Note from the code side:** the game's code has no "MoW yard" (item 24). Nothing marks a yard as one, so there's nothing to set up.
 
 ## 0. Anywhere
 - [ ] **38**: `/tp` alone lists the new one-word names. Town aliases: minnie, minniemaud, fortduchesne, duchesne, fort, mountainhome, moonlake, lakefork, soldier, soldiersummit, gate, gatesummit. Sites: wells, wellsdraw, smelter, slag, docks, ewing, pit, ninemile, gravelpit, coalmine, tavaputs, mine, tiecamp, pens. Each lands on its track.
@@ -18,6 +17,7 @@ Things built since the first shakedown run ([`shakedown.md`](shakedown.md), 2026
 - [ ] **35**: the engines start with their handbrakes off. The freight cars and the work train are still braked.
 - [ ] **23** Road numbers: An-17s are Nos. 4 and 5, Gn-24s 6 and 7, the Gn-16 is 10 (tenders 4T and so on). Boxcars are numbered from 101 and 151, flats from 301, hoppers from 501, ore hoppers from 601. Gondolas are 401–404, the work coach W1, the coaches 20–21. Buy an engine afterwards: its number doesn't collide with these (it may take 1–3, 8 or 9).
 - [ ] **24** Work gondolas on Myton MoW track 2: one empty, one ballast at about 55%, one rails at about 40%, one ties at about 65%.
+- [ ] **24b** Myton MoW Yard (restart): the MoW tracks are now a storage yard, like the base game's at Bryson and East Whittier (a StorageUnloader and StorageLoader for ballast, ties and rails, 8 carloads of each). The industry shows in the Company window. In the car inspector, a loaded ballast, tie or rail gondola offers Myton MoW Yard as an unload-to-storage destination; spotted on either MoW track it unloads into the yard's stock. An empty gondola offers it as a stock destination and is filled from what's stored. The work train standing there at the start keeps its loads (it isn't billed to the yard).
 - [ ] **27**: three boxcars and a flat in Myton Yard 2. Wellington Yard 1 now has seven boxcars and a flat.
 - [ ] **28**: two 42 ft coaches on the Myton station track by the depot. Kitbash has no 3 ft combine or baggage car.
 

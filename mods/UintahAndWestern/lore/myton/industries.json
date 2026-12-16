@@ -1,7 +1,7 @@
 {
   "site": "my",
   "area": "uw-tp-myton",
-  "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The stockyard waits: the game has no livestock load, and it may move to Minnie Maud.",
+  "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The stockyard waits: the game has no livestock load, and it may move to Minnie Maud. The MoW yard is a storage industry like the base game's at Bryson and East Whittier (StorageUnloader + StorageLoader): loaded ballast, tie and rail cars billed there unload into its stock (8 carloads of each), empties billed there are filled from it.",
   "industries": {
     "uw-myton-mill": {
       "name": "Myton Flour Mill & Elevator",
@@ -235,6 +235,72 @@
             "backshop",
             "carshop1",
             "carshop2"
+          ]
+        }
+      }
+    },
+    "uw-myton-mow": {
+      "name": "Myton MoW Yard",
+      "at": "MoW tracks (2 x 5 cars)",
+      "usesContract": false,
+      "spans": {
+        "mow1": [
+          "MoW track 1 (about 5 cars)",
+          10,
+          75.5
+        ],
+        "mow2": [
+          "MoW track 2 (about 5 cars)",
+          10,
+          75.5
+        ]
+      },
+      "components": {
+        "store": {
+          "kind": "StorageUnloader",
+          "name": "Myton MoW Yard",
+          "loads": [
+            {
+              "loadId": "rr/ballast",
+              "storage": 8,
+              "unloadRate": 4
+            },
+            {
+              "loadId": "rr/ties",
+              "storage": 8,
+              "unloadRate": 4
+            },
+            {
+              "loadId": "rr/rails",
+              "storage": 8,
+              "unloadRate": 4
+            }
+          ],
+          "trackSpans": [
+            "mow1",
+            "mow2"
+          ]
+        },
+        "issue": {
+          "kind": "StorageLoader",
+          "name": "Myton MoW Yard",
+          "loads": [
+            {
+              "loadId": "rr/ballast",
+              "carLoadRate": 4
+            },
+            {
+              "loadId": "rr/ties",
+              "carLoadRate": 4
+            },
+            {
+              "loadId": "rr/rails",
+              "carLoadRate": 4
+            }
+          ],
+          "trackSpans": [
+            "mow1",
+            "mow2"
           ]
         }
       }
