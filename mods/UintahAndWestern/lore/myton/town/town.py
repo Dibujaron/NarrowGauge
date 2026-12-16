@@ -4,7 +4,7 @@ Checks the layout against the track, draws town.jpg, and with --write puts it in
 (folder Myton). Tools: tools/scenery.py; prop footprints and fronts: tools/props.json. Site: site.py, osm-streets.json.
 
 The story on the ground. The railroad came first: rails reached "the Bridge" in 1889, on reservation land, so the
-first settlement grew on the company's station grounds: a street of saloons, boarding houses and the company's own
+first settlement (Bridgeton until 1905) grew on the company's station grounds: a street of saloons, boarding houses and the company's own
 buildings facing the depot, parallel to the track (Front Street), and the shop men's cottages toward the shops (Shop
 Row). In 1905 the reservation opened and the General Land Office platted the Myton townsite on the cardinal grid (the
 real town's streets, from OSM: Main Street east-west, Center Street, 100-300 West, 100-400 East, 100 South to 300

@@ -53,7 +53,7 @@ So the road is chartered by the Utah company in 1888, and its stock passes to th
 
 ## Why it exists
 
-- **The Army road showed the way.** In 1886 the 9th Cavalry built the Nine Mile Road from the railhead at Price to the new Fort Duchesne, through Nine Mile and Gate Canyons to "the Bridge" (later Myton) **(real)**. Until about 1905 nearly all the basin's stage, mail, freight and telegraph traffic used it **(real)**. A railroad on the same line was the obvious next step, and the Rio Grande, whose railhead it was, was the obvious builder.
+- **The Army road showed the way.** In 1886 the 9th Cavalry built the Nine Mile Road from the railhead at Price to the new Fort Duchesne, through Nine Mile and Gate Canyons to "the Bridge" **(real)**, where our Bridgeton (later Myton) grows. Until about 1905 nearly all the basin's stage, mail, freight and telegraph traffic used it **(real)**. A railroad on the same line was the obvious next step, and the Rio Grande, whose railhead it was, was the obvious builder.
 - **Founding traffic:**
   - Army supply for Fort Duchesne, garrisoned until 1912 **(real)**.
   - Freight for the Indian agencies.
@@ -92,7 +92,7 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | 1886 | Fort Duchesne established. The 9th Cavalry builds the Nine Mile Road from Price **(real)**. |
 | 1887 | Copper found in the eastern Uintas north of Vernal: the Dyer mines **(real)**. |
 | 1888 | The Denver & Rio Grande Western Railway (Utah, 3 ft) charters the road as a subsidiary and surveys it along the Army road. |
-| 1888–89 | Construction. 4% grades up Soldier Creek and the Gate Canyon wall, with the Gate Canyon horseshoe. Rails reach the Bridge (later Myton) in 1889. |
+| 1888–89 | Construction. 4% grades up Soldier Creek and the Gate Canyon wall, with the Gate Canyon horseshoe. Rails reach the Bridge in 1889; the town that grows there is Bridgeton (Myton from 1905). |
 | 1889 | The parent is reorganised as the **Rio Grande Western** **(real)**. The road's stock goes with it. |
 | 1890 | The RGW standard-gauges its main line **(real)**. The road stays 3 ft, and the Wellington transload dock is built. Its first power is surplus Rio Grande 3 ft engines left over from the conversion. |
 | 1890s | Modest years: army and agency freight, wool, stock. The Dyer mines start shipping in 1897 **(real)**, by wagon to the railhead. |
