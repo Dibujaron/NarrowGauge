@@ -1,10 +1,16 @@
 using System;
+using HarmonyLib;
 using System.Collections.Generic;
 using System.Linq;
+using UI.EngineRoster;
+using System.Reflection;
 using Game.Messages;
 using KeyValue.Runtime;
 using Model;
 using Model.Database;
+using Model.Definition.Data;
+using Model.Definition.Components;
+using Model.Definition;
 using Model.Ops;
 using Model.Ops.Definition;
 using Track;
@@ -24,7 +30,9 @@ namespace UintahAndWestern
     /// stub's bumper: three boxcars at the general transfer dock, two tank cars at the liquid transfer, four hoppers at
     /// the coal transload. The livestock transfer's stub stays empty (no base-game stock car). They never move; the
     /// docks' standard-gauge side is scenery until the Home Fleet docks are built. Spots computed from Data/Map.json
-    /// (segment, metres from its B end); a yard re-run of --site we renumbers S-yd-we-*: recompute them.
+    /// (segment, metres from its B end); a yard re-run of --site we renumbers S-yd-we-*: recompute them. Recomputed
+    /// 2026-12-17 (the log: "segment ... not found" for all eight): the docks' standard-gauge stubs had been lengthened
+    /// (60-120 m now), so each car keeps its old spot, now part way along its stub (within 2 m of where it stood).
     /// </summary>
     internal static class SceneryCars
     {
@@ -47,14 +55,14 @@ namespace UintahAndWestern
             (Boxcar, "UP", OxideRed, "S-yd-sm-ad70-0069", 6.358f, false),
             (Boxcar, "D&RG", Tuscan, "S-yd-sm-1341-0070", 15.054f, false),
             // Wellington transfer docks, standard-gauge stubs (from the bumper back)
-            (Boxcar, "D&RG", MineralRed, "S-yd-we-35ce-0338", 8f, false),      // general transfer dock
-            (Boxcar, "OSL", DarkBrown, "S-yd-we-35ce-0338", 22f, false),
-            (Boxcar, "SP", BrownRed, "S-yd-we-3e0e-0337", 2.666f, false),
-            (Tank, "UTLX", TankBlack, "S-yd-we-7f4a-0348", 8f, false),        // liquid transfer
-            (Tank, "GATX", TankBlack, "S-yd-we-7f4a-0348", 21f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-we-1e22-0360", 7f, false),    // coal transload
-            (Hopper, "UTAH", NearBlack, "S-yd-we-1e22-0360", 18f, false),
-            (Hopper, "D&RG", Muddy, "S-yd-we-1e22-0360", 29f, false),
+            (Boxcar, "D&RG", MineralRed, "S-yd-we-08f7-0463", 25.397f, false),      // general transfer dock
+            (Boxcar, "OSL", DarkBrown, "S-yd-we-c741-0462", 9.361f, false),
+            (Boxcar, "SP", BrownRed, "S-yd-we-c741-0462", 23.307f, false),
+            (Tank, "UTLX", TankBlack, "S-yd-we-d9f9-0474", 35.397f, false),        // liquid transfer
+            (Tank, "GATX", TankBlack, "S-yd-we-4b62-0473", 8.366f, false),
+            (Hopper, "D&RG", MineralRed, "S-yd-we-863e-0485", 44.398f, false),    // coal transload
+            (Hopper, "UTAH", NearBlack, "S-yd-we-e080-0484", 5.377f, false),
+            (Hopper, "D&RG", Muddy, "S-yd-we-e080-0484", 16.335f, false),
         };
 
         internal static void Place()
@@ -95,7 +103,7 @@ namespace UintahAndWestern
                     Loader.LogError($"Scenery car {c.mark} {c.def} at {c.segment} {c.distance:0.0} m: not enough track either way");
                     continue;
                 }
-                foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) car.SetHandbrake(true);
+                foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) NotOurs(car);
                 placed++;
             }
             Loader.Log($"Scenery cars: {placed} of {Cars.Length} on the Rio Grande's smelter siding and the docks' standard-gauge stubs, not the player's");
@@ -108,7 +116,7 @@ namespace UintahAndWestern
         ///   mine line (copper ore) and on a slag bank tipping track (coal standing in for slag: the game has no slag load).
         ///   Industrial Railways is optional: without it these are skipped with one log line.
         /// - A Rio Grande passenger train on the union depot's standard-gauge track at Wellington (punchlist 34): a base-game
-        ///   4-6-0 (there is no base-game 4-4-0) and three wooden coaches, the engine at the depot's west end.
+        ///   4-6-0, the big T-21 (there is no base-game 4-4-0) and three wooden coaches, the engine at the depot's west end.
         /// The first car stands at the marker and the cut trails behind it, toward the far segments listed; a marker is
         /// (segment, metres from the end named). Track ids from Data/Map.json (lore/dyer/mineline.py, the smelter's
         /// plan.py, lore/wellington/plan.py).
@@ -142,13 +150,65 @@ namespace UintahAndWestern
             // along it, its porch and the plank crossing toward 268. The engine faces west at ~190 m, the coaches trail east.
             ("D&RG passenger train", "D&RG", new[]
                 {
-                    ("rr/ls-460-t17", (string)null, (string)null),
+                    ("rr/ls-460-t21", (string)null, (string)null),   // the T-21, the base game's biggest ten-wheeler: the Rio Grande's
+                                                                      // standard-gauge power outclasses the U&W's An-17s (author, 2026-12-17)
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
                 },
                 "S-yd-we-e13a-0398", 7.6f, true, new[] { "S-yd-we-4999-0399", "S-yd-we-02fb-0400" }),
         };
+
+        // Braked, and explicitly not the player's (author, 2026-12-17: the D&RG passenger train came out owned, "D&RG #1
+        // should not be owned by my railroad"; its descriptors carry no "owned", so set it false outright).
+        private static void NotOurs(Car car)
+        {
+            car.SetHandbrake(true);
+            car.KeyValueObject[Car.KeyOwned] = Value.Bool(false);
+            car.KeyValueObject[KeyScenery] = Value.Bool(true);
+            SceneryOffMapPatch.Update(car);     // the engine's map icon was set up before the tag
+        }
+
+        internal const string KeyScenery = "uw.scenery";
+
+        /// <summary>A scenery car: tagged at placement, or (saves from before the tag, 2026-12-17) a car of one of the
+        /// scenery roads that the player doesn't own.</summary>
+        internal static bool IsScenery(Car car) =>
+            car != null && (car.KeyValueObject[KeyScenery].BoolValue ||
+                            (!car.IsOwnedByPlayer && car.Ident.ReportingMark != null && Lettering.ContainsKey(car.Ident.ReportingMark)));
+
+        // The name painted on a car whose lettering is the railroad's name (decal content "RailroadName"): the game paints
+        // the player's company name there unless the car's style sets the text (DecalComponentBuilder.GetStyleText), so
+        // the D&RG's engine and coaches came out lettered Uintah & Western (author, 2026-12-17). The base game's cars
+        // give that decal the class railroadName; the Industrial Railways Porters only "lettering" (shared with the road
+        // number), so theirs are set by decal id.
+        private static readonly Dictionary<string, string> Lettering = new Dictionary<string, string>
+        {
+            ["D&RG"] = "Denver & Rio Grande",
+            ["MRC"] = "M. R. C. Co.",
+        };
+
+        private static Value Style(string mark, string styleId, CarDefinition definition)
+        {
+            var style = new Dictionary<string, Value>();
+            if (styleId != null) style["id"] = Value.String(styleId);
+            if (Lettering.TryGetValue(mark, out string name))
+            {
+                // Only selectors that match a decal on this car (the game warns about each one that matches nothing,
+                // 2026-12-17: the mine cars have no name decal, the D&RG's cars no decal ids of the Porters')
+                var text = Value.Dictionary(new Dictionary<string, Value> { ["text"] = Value.String(name) });
+                var styles = new Dictionary<string, Value>();
+                if (definition.Components != null)
+                foreach (var entry in definition.Components)
+                {
+                    if (!(entry.Value is DecalComponent decal) || decal.Content.Value != "RailroadName") continue;
+                    bool byClass = (decal.ComputedStyleClass ?? "").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Contains("railroadName");
+                    styles[byClass ? "Decal.railroadName" : "Decal#" + entry.Key] = text;
+                }
+                if (styles.Count > 0) style["styles"] = Value.Dictionary(styles);
+            }
+            return style.Count > 0 ? Value.Dictionary(style) : Value.Null();
+        }
 
         private static void PlaceTrain((string name, string mark, (string def, string style, string load)[] cars, string segment, float distance, bool fromA, string[] far) t)
         {
@@ -166,7 +226,8 @@ namespace UintahAndWestern
                 {
                     var info = library.CarDefinitionInfoForIdentifier(c.def);
                     var properties = new Dictionary<string, Value>();
-                    if (c.style != null) properties["style"] = Value.Dictionary(new Dictionary<string, Value> { ["id"] = Value.String(c.style) });
+                    Value style = Style(t.mark, c.style, info.Definition);
+                    if (style.Type != KeyValue.Runtime.ValueType.Null) properties["style"] = style;
                     if (c.load != null && CarLoadLibrary.TryGetLoad(c.load, out Load load) && info.Definition.TryGetLoadSlotIndex(load, out int slot))
                     {
                         float max = info.Definition.LoadSlots[slot].CalculateMaximumCapacity(load, info.Definition);
@@ -192,10 +253,72 @@ namespace UintahAndWestern
                 }
                 if (chosen == null) { Loader.LogError($"Scenery train ({t.name}): {length:0} m doesn't fit at {t.segment} {t.distance:0.0} m"); return; }
                 tc.PlaceTrain(chosen.Value, descriptors, null, 1f, PlaceTrainHandbrakes.Automatic);
-                foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) car.SetHandbrake(true);
+                foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) NotOurs(car);
                 Loader.Log($"Scenery train ({t.name}): {descriptors.Count} cars, {length:0} m, not the player's");
             }
             catch (Exception ex) { Loader.LogError($"Scenery train ({t.name}) failed: {ex.Message}"); }
+        }
+    }
+
+    // Scenery engines stand for the look of the place, the D&RG's train and Mount Royal Copper's Porters: the player
+    // can't take control of one (author, 2026-12-17: "it's still controllable by me"). The game has no ownership gate
+    // on engine control (every engine was the player's until now), so a scenery engine can't become the selected car.
+    [HarmonyPatch(typeof(TrainController), nameof(TrainController.SelectedCar), MethodType.Setter)]
+    internal static class SceneryNotSelectablePatch
+    {
+        private static bool Prefix(Car value) => !(value is BaseLocomotive && SceneryCars.IsScenery(value));
+    }
+
+    [HarmonyPatch(typeof(TrainController), nameof(TrainController.SelectedLocomotive), MethodType.Getter)]
+    internal static class SceneryNotSelectedPatch
+    {
+        private static void Postfix(ref BaseLocomotive __result)
+        {
+            if (__result != null && SceneryCars.IsScenery(__result)) __result = null;
+        }
+    }
+
+    // ... nor see one in the Engine Roster (author, 2026-12-17: "That's what bothers me most"). The roster lists every
+    // engine on the map (EngineRosterPanel.Rebuild: TrainController.Cars, locomotives not in bardo), so the car list it
+    // reads is filtered.
+    [HarmonyPatch(typeof(EngineRosterPanel), "Rebuild")]
+    internal static class SceneryNotInRosterPatch
+    {
+        private static readonly MethodInfo Cars = AccessTools.PropertyGetter(typeof(TrainController), nameof(TrainController.Cars));
+
+        internal static IReadOnlyCollection<Car> WithoutScenery(IReadOnlyCollection<Car> cars) =>
+            cars.Where(c => !(c is BaseLocomotive) || !SceneryCars.IsScenery(c)).ToList();
+
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            bool found = false;
+            foreach (CodeInstruction ins in instructions)
+            {
+                yield return ins;
+                if (ins.Calls(Cars))
+                {
+                    yield return CodeInstruction.Call(typeof(SceneryNotInRosterPatch), nameof(WithoutScenery));
+                    found = true;
+                }
+            }
+            if (!found) Loader.LogError("Engine Roster: car list not found; scenery engines will show in it");
+        }
+    }
+
+    // ... nor on the map as an engine icon (author, 2026-12-17). Car.UpdateMapIconActive shows the icon of any engine not
+    // in bardo; a scenery engine's is hidden.
+    [HarmonyPatch(typeof(Car), "UpdateMapIconActive")]
+    internal static class SceneryOffMapPatch
+    {
+        private static readonly AccessTools.FieldRef<Car, UI.Map.MapIcon> Icon = AccessTools.FieldRefAccess<Car, UI.Map.MapIcon>("MapIcon");
+        private static readonly MethodInfo UpdateActive = AccessTools.Method(typeof(Car), "UpdateMapIconActive");
+
+        internal static void Update(Car car) => UpdateActive.Invoke(car, null);
+
+        private static void Postfix(Car __instance)
+        {
+            var icon = Icon(__instance);
+            if (icon != null && SceneryCars.IsScenery(__instance)) icon.gameObject.SetActive(false);
         }
     }
 }

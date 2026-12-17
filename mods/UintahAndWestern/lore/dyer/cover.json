@@ -1,0 +1,21 @@
+{
+  "_doc": "Ground for Mount Royal Copper's buildings at Dyer, so no trees stand in them (punchlist 84, author 2026-12-17: trees growing through the concentrator). Dirt (22) has no vegetation. The concentrator (dy-mill, origin at the ore track's rail head, yaw 347.25) runs 30 m along the track (prop Z) and climbs about 70 m toward its -X: a line along its local X axis from 11 m on the track side to 76 m uphill, 18 m each side. Rerun tools/cover_paint.py --write after the mill moves.",
+  "paints": [
+    {
+      "name": "dyer-mill",
+      "class": 22,
+      "half": 18.0,
+      "fuzz": 1.5,
+      "line": [
+        [
+          41753.0,
+          60558.4
+        ],
+        [
+          41668.1,
+          60539.2
+        ]
+      ]
+    }
+  ]
+}

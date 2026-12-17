@@ -361,7 +361,12 @@ namespace UintahAndWestern
                 int dash = id.IndexOf('-', 2);
                 if (dash < 0) continue;
                 string tag = id.Substring(2, dash - 2);
-                if (!int.TryParse(id.Substring(id.LastIndexOf('-') + 1), out int station)) continue;
+                // the station is the last part's digits: tools/split_curves.py names a curve's pieces <station>x<n>
+                // (2026-12-17: 81 such pieces on the Tabiona and Mountain Home branches had no group and stood on the map
+                // as stray stretches of track before the branch was built)
+                string last = id.Substring(id.LastIndexOf('-') + 1);
+                int x = last.IndexOf('x');
+                if (!int.TryParse(x < 0 ? last : last.Substring(0, x), out int station)) continue;
                 foreach (var g in LineGroups)
                 {
                     if (g.tag != tag || station < g.from || station >= g.to) continue;
@@ -808,6 +813,17 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
                         WellingtonYard2, 2 * 13f + 3 * 12f),
                 }.Where(p => p != null).ToArray();
+                // The MoW yard starts with some stock (author, 2026-12-17: "six carloads ballast, three carloads ties, two
+                // carloads rails, one carload concrete, a bit of explosives, one carload wooden bridge timbers ... randomize it
+                // plus or minus a bit so it's not round"): each within about 15% of that, a new draw each new game, in tenths
+                // of a carload. The storage the yard's StorageUnloader ("store") fills and its StorageLoader issues from.
+                var rng = new System.Random();
+                setup.initialIndustryStorage = MowStock.Select(s => new SetupDescriptor.InitialIndustryStorage
+                {
+                    componentId = "uw-myton-mow.store", loadId = s.load,
+                    carLoads = (float)Math.Round(s.carLoads * (0.85 + 0.3 * rng.NextDouble()), 1),
+                }).ToArray();
+                Loader.Log("Setup: MoW yard stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.loadId} {s.carLoads:0.0}")));
                 if (missing.Count > 0)
                 {
                     setup.initialMoney += credit;
@@ -834,6 +850,10 @@ namespace UintahAndWestern
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
             [Hopper] = new[] { "rr/hm-hopper02" }, [OreHopper] = new[] { "rr/hma-hopper-u18" },
+        };
+        private static readonly (string load, float carLoads)[] MowStock =
+        {
+            ("rr/ballast", 6f), ("rr/ties", 3f), ("rr/rails", 2f), ("rr/concrete", 1f), ("rr/explosives", 0.5f), ("rr/bridge-parts-wood", 1f),
         };
         private const int UnknownCarCredit = 5000; // a car with no stock source on record
 
@@ -979,13 +999,14 @@ namespace UintahAndWestern
             float intervalKm = Mathf.Max(1, Car.OverhaulMiles) * 1.609344f;
             var seen = new Dictionary<string, int>(); // per identifier, so an engine and its tender share a row
             var log = new List<string>();
+            var numbering = new List<(Car car, string number)>();
             foreach (Car car in TrainController.Shared.Cars)
             {
                 string id = car.DefinitionInfo.Identifier;
                 if (!WearClass.TryGetValue(id, out string cls)) continue;
                 seen.TryGetValue(id, out int i);
                 seen[id] = i + 1;
-                if (FreightBlock.TryGetValue(id, out int block)) Renumber(car, (block + i).ToString());
+                if (FreightBlock.TryGetValue(id, out int block)) numbering.Add((car, (block + i).ToString()));
                 var rows = Wear[cls];
                 var (condition, intervals) = rows[Math.Min(i, rows.Length - 1)];
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
@@ -996,12 +1017,17 @@ namespace UintahAndWestern
                 // they're on a grade"; reverses 2026-12-14's no handbrakes on engines).
                 car.SetHandbrake(true);
                 if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
-                    Renumber(car, numbers[i]);
+                    numbering.Add((car, numbers[i]));
                 if (cls == "Gondola" && i < WorkLoads.Length) LoadWorkCar(car, WorkLoads[i]);
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
                 if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }
+            // Numbers in two passes: the game numbered the fleet in placement order (UW 1, 2, ...), so a car's new number
+            // can still be another's (2026-12-17 log: "couldn't number UW 4 5: Already in use"); each first takes a
+            // number nobody has.
+            foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, "z" + car.id);
+            foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, number);
             Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");
         }
     }

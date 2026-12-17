@@ -15,6 +15,23 @@
      -72351.09
     ]
    ]
+  },
+  {
+   "name": "union-depot-platform",
+   "class": 22,
+   "half": 8.0,
+   "fuzz": 0.5,
+   "line": [
+    [
+     -57564.9,
+     -72402.4
+    ],
+    [
+     -57469.5,
+     -72435.4
+    ]
+   ]
   }
- ]
+ ],
+ "_doc": " Union depot platform (punchlist 87, author 2026-12-17: weeds growing up through the planks): Dirt (22, no vegetation) under the five island platforms (we-town-002..006, ws-platform-island-20, 20 m by 15.8 m on bearing 109.09), 8 m each side of their centreline, 0.5 m past each end."
 }

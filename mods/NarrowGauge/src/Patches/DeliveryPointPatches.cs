@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using Game.MapEditor;
 using HarmonyLib;
 using Model;
@@ -107,6 +108,34 @@ namespace NarrowGauge.Patches
             editor.UndoManager.RegisterUndo(() => Set(editor, id, old), "Change Interchange Use " + id);
             DeliveryPoints.Set(id, value == Use.EquipmentOnly);
             HomeFleet.Interchanges.Set(id, value == Use.HomeFleet);
+        }
+    }
+
+    /// <summary>
+    /// A delivery point's section in the Company window's industry panel reads "Equipment Delivery", not "Interchange"
+    /// (U&amp;W author, 2026-12-17: Ewing Locomotive Works showed as an interchange, so nothing said it is delivery
+    /// only). Interchange.BuildPanel names the section with a literal; the title goes through Title.
+    /// </summary>
+    [HarmonyPatch(typeof(Interchange), nameof(Interchange.BuildPanel))]
+    internal static class DeliveryPointPanelTitle
+    {
+        internal static string Title(string title, Interchange interchange) =>
+            DeliveryPoints.IsDeliveryOnly(interchange.Identifier) ? "Equipment Delivery" : title;
+
+        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            bool found = false;
+            foreach (CodeInstruction ins in instructions)
+            {
+                yield return ins;
+                if (!found && ins.opcode == OpCodes.Ldstr && (ins.operand as string) == "Interchange")
+                {
+                    yield return new CodeInstruction(OpCodes.Ldarg_0);
+                    yield return CodeInstruction.Call(typeof(DeliveryPointPanelTitle), nameof(Title));
+                    found = true;
+                }
+            }
+            if (!found) Loader.LogError("Interchange.BuildPanel: section title not found; delivery points show as Interchange");
         }
     }
 

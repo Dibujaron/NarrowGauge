@@ -229,8 +229,10 @@ def build_portal(o):
         xa, xb = sorted((s * HX, s * (HX - t)))
         b.box("siding", xa, xb, BACK, FRONT, -SINK, E)
         xa, xb = sorted((s * (HX + 0.02), s * (HX - t - 0.02)))
-        for y in (BACK, FRONT - 0.12):
-            b.box("trim", xa, xb, y, y + 0.12, -0.3, E)                      # corner boards
+        # corner boards, 2 cm proud of the gable walls too (author 2026-12-17: z-fighting at the portal; their faces lay in
+        # the front wall's plane)
+        for y0, y1 in ((BACK - 0.02, BACK + 0.12), (FRONT - 0.12, FRONT + 0.02)):
+            b.box("trim", xa, xb, y0, y1, -0.3, E)
     b.box("siding", -HX, HX, BACK, BACK + t, -SINK, E)                       # back wall
     tan = math.tan(math.radians(PITCH)); ridge = E + HX * tan
     for y0, y1 in ((BACK, BACK + t), (FRONT - t, FRONT)):

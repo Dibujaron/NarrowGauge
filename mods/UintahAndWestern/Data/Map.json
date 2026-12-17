@@ -977203,7 +977203,7 @@
               },
               "repair-parts": {
                 "kind": "InterchangedIndustryLoader",
-                "name": "Ewing Locomotive Works",
+                "name": "Baldwin Locomotive Works",
                 "loadId": "rr/repair-parts",
                 "ledgerCategory": "RepairSupplies",
                 "trackSpans": [
@@ -977654,6 +977654,16 @@
               "delivery": {
                 "kind": "Interchange",
                 "name": "Ewing Locomotive Works",
+                "trackSpans": [
+                  "shop-3ft"
+                ]
+              },
+              "repair-parts": {
+                "kind": "IndustrySeller",
+                "name": "Ewing Locomotive Works",
+                "loadId": "rr/repair-parts",
+                "carLoadRate": 400000.0,
+                "ledgerCategory": "RepairSupplies",
                 "trackSpans": [
                   "shop-3ft"
                 ]

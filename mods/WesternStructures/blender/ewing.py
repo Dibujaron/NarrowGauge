@@ -35,7 +35,11 @@ Y_ER, Y_END = 72.0, 122.0           # erecting shop | car shop | east wall
 E_ER, E_CS = 10.6, 7.2              # eaves
 PITCH = 0.42
 T = 0.45                            # brick wall thickness
-FOOT = -1.8                         # footings, buried by the ground
+FOOT = -3.6                         # footings, buried by the ground (-1.8 until 2026-12-17: the south wall stands over the
+                                    # standard gauge's ditch, ground 2.2-3.4 m down, and its footings showed)
+# Ground under the yard's loose things, below rail head at the door (sampled from the live tiles 2026-12-17, in this
+# frame with --grade/--cross taken out): they stood at rail head and floated (U&W punchlist 86).
+APRON_Z = -1.15                     # between the tracks in front of the doors (the two roadbeds' low ground)
 
 
 def args():
@@ -80,7 +84,9 @@ def erecting_shop(b):
         P.corbel(b, "brick", "x", plane_x, out, 0.0, Y_ER, E_ER - 0.45, courses=4, step=0.06, h=0.11)
     # --- west gable: two tall arched doors, a sign board, a round window in the peak
     doors = [(X_NG - 2.2, X_NG + 2.2, 0.0, 6.0), (X_SG - 2.55, X_SG + 2.55, 0.0, 6.9)]
-    P.wall(b, "brick", "y", 0.0, -1, XN, XS, FOOT, E_ER, doors, t=T)
+    # the doorways open down through the foundation, where the tracks run in (2026-12-17: the wall under the doors and
+    # the water table across them stood up to 0.55 m above rail head, and the tracks ran through them)
+    P.wall(b, "brick", "y", 0.0, -1, XN, XS, FOOT, E_ER, [(lo, hi, -1.0, zh) for lo, hi, zl, zh in doors], t=T)
     P.gable_wall(b, "brick", "y", 0.0, -1, XN, XS, E_ER, rise, t=T)
     for lo, hi, zl, zh in doors:
         P.arch_ring(b, "brick", "y", 0.0, -1, (lo + hi) / 2, zh, hi - lo, 0.55, band=0.45)
@@ -90,7 +96,9 @@ def erecting_shop(b):
         P.put(b, "stone", "y", 0.0, -1, lo - 0.35, lo, 0.0, 0.2, 0.0, 0.6)
         P.put(b, "stone", "y", 0.0, -1, hi, hi + 0.35, 0.0, 0.2, 0.0, 0.6)
     P.piers(b, "brick", "y", 0.0, -1, [XN + 0.35, -2.4, 2.4, XS - 0.35], FOOT, E_ER - 0.2, w=0.7, n1=0.18, cap=None)
-    P.put(b, "stone", "y", 0.0, -1, XN, XS, 0.0, 0.22, FOOT, 0.55)
+    edges = [XN] + [v for lo, hi, zl, zh in doors for v in (lo - 0.35, hi + 0.35)] + [XS]
+    for a0, a1 in zip(edges[::2], edges[1::2]):                              # water table, broken at the doorways
+        P.put(b, "stone", "y", 0.0, -1, a0, a1, 0.0, 0.22, FOOT, 0.55)
     P.corbel(b, "brick", "y", 0.0, -1, XN, XS, E_ER - 0.45, courses=4, step=0.06, h=0.11)
     # the sign across the gable, below the eave line
     P.sign_board(b, "EWING LOCOMOTIVE WORKS", (0.0, -0.2, 8.7), (1, 0, 0), (0, 0, 1), 19.0, 1.45, size=0.95)
@@ -197,10 +205,10 @@ def north_side(b, rng):
     for x in (bx0,):
         b.prism("brick", [(-hw, 0.0), (hw, 0.0), (0.0, r2 - 0.1)], (x - 0.45, cy, E), (x, cy, E))
     P.corbel(b, "brick", "x", bx0, -1, by0, by1, E - 0.35, courses=3, step=0.05, h=0.1)
-    P.brick_stack(b, bx0 - 4.5, cy, 0.0, 32.0, r0=1.25, r1=0.78, plinth=3.4, plinth_h=4.5)
+    P.brick_stack(b, bx0 - 4.5, cy, -1.1, 33.1, r0=1.25, r1=0.78, plinth=3.4, plinth_h=4.5)
     strut(b, (bx0 - 0.1, cy, 4.2), (bx0 - 3.0, cy, 4.2), 0.5)                # breeching to the stack
     # water tank beyond the boiler house
-    P.water_tank(b, XN - 6.5, 69.0, 0.0, legs_h=7.5, r=2.9, h=4.0)
+    P.water_tank(b, XN - 6.5, 69.0, -0.65, legs_h=8.15, r=2.9, h=4.0)
     # office: a two-storey frame block at the west corner, its front on the gable line
     import enginehouse as EH
     ox0, ox1, oy0, oy1 = XN - 8.5, XN - 0.6, -2.5, 4.5
@@ -221,25 +229,26 @@ def north_side(b, rng):
     iron_chimney = (ox0 + 5.5, oy0 + 3.5)
     P.iron_stack(b, iron_chimney[0], iron_chimney[1], E2 + 1.0, 1.6, r=0.14)
     # the yard north of the shops: wheelsets, a boiler shell, a scrap heap, a lamp
-    for k in range(5):
-        P.wheelset(b, XN - 12.0, 12.0 + k * 2.0, 0.0, 1.435 if k < 3 else 0.914, r=0.72 if k < 3 else 0.46, axis="x")
-    P.boiler(b, XN - 14.5, 30.0, 0.0, length=6.0, r=0.72)
+    for k, zg in enumerate((-0.31, -0.37, -0.5, -0.7, -0.9)):                 # the ground falls away north-east
+        P.wheelset(b, XN - 12.0, 12.0 + k * 2.0, zg, 1.435 if k < 3 else 0.914, r=0.72 if k < 3 else 0.46, axis="x")
+    P.boiler(b, XN - 14.5, 30.0, -1.27, length=6.0, r=0.72)
     for _ in range(18):                                                      # scrap: plates, bars, a tender truck frame
         x, y = XN - 16.5 + rng.uniform(-1.6, 1.6), 46.0 + rng.uniform(-2.5, 2.5)
-        z = rng.uniform(0, 0.5)
+        z = -1.2 + rng.uniform(0, 0.5)
         b.box("rust_iron", x - rng.uniform(0.2, 0.9), x + rng.uniform(0.2, 0.9), y - rng.uniform(0.1, 0.5), y + rng.uniform(0.1, 0.5), z, z + rng.uniform(0.05, 0.35))
-    P.lamp(b, XN - 4.0, -3.0, 0.0, h=5.0, arm=0.9, toward=(1, 0))
+    P.lamp(b, XN - 4.0, -3.0, -0.46, h=5.0, arm=0.9, toward=(1, 0))
 
 
 def west_apron(b, rng):
     """Between the tracks in front of the doors: a tyre heater's fire pit, wheelsets waiting, a lamp."""
     for k in range(3):
-        P.wheelset(b, 0.0, -6.0 - k * 1.9, 0.0, 1.435, r=0.78, axis="x")
-    P.lamp(b, 0.0, -1.5, 0.0, h=5.2, arm=0.01)
-    b.box("stone", -1.2, 1.2, -14.5, -12.1, -0.3, 0.25)
+        P.wheelset(b, 0.0, -6.0 - k * 1.9, APRON_Z, 1.435, r=0.78, axis="x")
+    P.lamp(b, 0.0, -1.5, APRON_Z, h=5.2, arm=0.01)
+    z0 = APRON_Z + 0.2                                                       # the fire pit's stone curb top
+    b.box("stone", -1.2, 1.2, -14.5, -12.1, z0 - 0.55, z0)
     for i in range(3):
-        P.frustum(b, "pot_iron", 0.0, -13.3, 0.25 + i * 0.15, 0.4 + i * 0.15, 0.95, 0.95, seg=16, cap=False)
-    P.barrels(b, -3.6, -2.5, 0.0, n=2, along="y")
+        P.frustum(b, "pot_iron", 0.0, -13.3, z0 + i * 0.15, 0.4 + i * 0.15, 0.95, 0.95, seg=16, cap=False)
+    P.barrels(b, -3.6, -2.5, -1.0, n=2, along="y")
 
 
 def strut(b, a, c, s):
