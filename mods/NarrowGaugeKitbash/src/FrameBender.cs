@@ -11,7 +11,8 @@ namespace NarrowGaugeKitbash
     /// the frame plates are nearly an outside frame already. Until 0.5.0 they were squeezed in behind the wheels
     /// and a generated outside frame added, which made the engines double-framed (author 2026-12-17). Now, in
     /// body space, inside the drivers' span (the zone, with ramps in z and y as before):
-    ///   pieces (connected islands) that stay below the wheel tops:  the frame and what hangs on it
+    ///   pieces (connected islands) that stay below the wheel tops, or lie on one side within the frame band
+    ///   (springs and hangers rising above the wheels):  the frame and what hangs on it
     ///     |x| < cut          -> [InnerX, new wheel back - Gap] (cross ties and what lies between the plates)
     ///     |x| in [cut, ti]   -> [new wheel face + OuterGap, crank hub - CrankGap]   (the outside frame)
     ///     |x| beyond ti      -> blends back to untouched
@@ -250,11 +251,24 @@ namespace NarrowGaugeKitbash
                     }
                 }
 
-                // Islands on the stock mesh: a piece reaching above the wheel tops is squeezed in, the rest bend out.
+                // Islands on the stock mesh. A piece bends out if it stays below the wheel tops (the frame and what
+                // hangs on it) or lies on one side within the frame band (springs, hangers and equalizers that rise
+                // above the wheels, as on the G-24); the rest (firebox, ash pan, boiler) is squeezed in.
                 int[] isl = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
-                var islandTop = new Dictionary<int, float>();
+                var stats = new Dictionary<int, (float top, float xMin, float xMax)>();
                 for (int v = 0; v < n0; v++)
-                    islandTop[isl[v]] = islandTop.TryGetValue(isl[v], out float t0) ? Mathf.Max(t0, pos[v].y) : pos[v].y;
+                {
+                    Vector3 p = pos[v];
+                    stats[isl[v]] = stats.TryGetValue(isl[v], out var st) ? (Mathf.Max(st.top, p.y), Mathf.Min(st.xMin, p.x), Mathf.Max(st.xMax, p.x)) : (p.y, p.x, p.x);
+                }
+                var bendsOut = new Dictionary<int, bool>();
+                foreach (var kv in stats)
+                {
+                    var (top, xMin, xMax) = kv.Value;
+                    bool oneSide = xMin > 0f || xMax < 0f;
+                    float aMin = oneSide ? Mathf.Min(Mathf.Abs(xMin), Mathf.Abs(xMax)) : 0f, aMax = Mathf.Max(Mathf.Abs(xMin), Mathf.Abs(xMax));
+                    bendsOut[kv.Key] = top < z.WheelTop - TopMargin || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
+                }
                 var island = new List<int>(isl);
                 var onCut = new List<bool>(new bool[n0]);
                 var recipes = new List<(int a, int b, float t)>();
@@ -315,7 +329,7 @@ namespace NarrowGaugeKitbash
                     float ax = Mathf.Abs(p.x), w = weight[v], nx = ax;
                     if (w > 0f)
                     {
-                        bool bendOut = islandTop[island[v]] < z.WheelTop - TopMargin;
+                        bool bendOut = bendsOut[island[v]];
                         float target = !bendOut ? MapIn(ax, z) : (!forceIn[v] && (onCut[v] || ax >= z.Cut)) ? MapOuter(ax, z) : MapInner(ax, z);
                         nx = Mathf.Lerp(ax, target, w);
                     }

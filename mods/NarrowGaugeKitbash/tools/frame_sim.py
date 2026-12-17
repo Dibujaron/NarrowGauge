@@ -5,6 +5,7 @@ and reports how much non-wheel surface ends up inside the narrowed wheels. Optio
     python tools/frame_sim.py ls-280-c25 ls-282-k35 ...          (stock pack names)
     python tools/frame_sim.py --old ls-282-k35                    (also the pre-bend squeeze, for comparison)
     python tools/frame_sim.py --render OUTDIR ls-282-k35          (side, three-quarter and section PNGs)
+    python tools/frame_sim.py --lod 1 ls-260-g24                  (a lower-detail model; the game bends every LOD)
 
 Needs UnityPy, numpy, scipy; rendering needs numba and Pillow. Keep the constants in step with FrameBender.cs.
 The wheel faces are estimated from the tyre vertices, so the frame band can differ from the game's by a few mm
@@ -56,7 +57,7 @@ def load(pack):
             except Exception: pass
         if t is None: continue
         p=path(t)
-        if re.search(r'LOD[123]',p) or 'collision' in p.lower() or not p.startswith('ls-'): continue
+        if (re.search(r'LOD[123]',p) if LOD == 0 else not re.search(f'LOD{LOD}',p)) or 'collision' in p.lower() or not p.startswith('ls-'): continue
         try: txt=mesh.export(); assert isinstance(txt,str)
         except Exception: continue
         V=[];F=[]
@@ -85,6 +86,7 @@ def sample(W,F,step=0.02):
 INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
 RZ, RY, ABOVE, TOP_MARGIN, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.05, 0.03, 1e-5
 MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
+LOD = 0
 BRAKES = r'/(Brake Rig[^/]*|[^/]*Brakes)/'
 
 def islands(W, F):
@@ -155,7 +157,11 @@ def split(V, F, s, isl, oncut, cutplane, near):
     return np.array(V), np.array(out, dtype=np.int64), np.array(isl), np.array(oncut)
 
 def bend(W, F, z):
-    lab = islands(W, F); top = np.full(lab.max() + 1, -9.0); np.maximum.at(top, lab, W[:, 1])
+    lab = islands(W, F); n = lab.max() + 1
+    top = np.full(n, -9.0); np.maximum.at(top, lab, W[:, 1])
+    xmin = np.full(n, 9.0); np.minimum.at(xmin, lab, W[:, 0]); xmax = np.full(n, -9.0); np.maximum.at(xmax, lab, W[:, 0])
+    one = (xmin > 0) | (xmax < 0); amin = np.where(one, np.minimum(np.abs(xmin), np.abs(xmax)), 0); amax = np.maximum(np.abs(xmin), np.abs(xmax))
+    goes_out = (top < z['wtop'] - TOP_MARGIN) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
     V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
     planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
     planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]
@@ -180,7 +186,7 @@ def bend(W, F, z):
     if extra:
         e = np.array(extra); V = np.vstack([V, V[e]]); w = np.r_[w, w[e]]; isl = np.r_[isl, isl[e]]
         oncut = np.r_[oncut, oncut[e]]; forcein = np.r_[forcein, np.ones(len(e), bool)]
-    ax = np.abs(V[:, 0]); out = top[isl] < z['wtop'] - TOP_MARGIN
+    ax = np.abs(V[:, 0]); out = goes_out[isl]
     hi = ~forcein & (oncut | (ax >= z['cut']))
     nx = np.where(out, np.where(hi, map_outer(ax, z), map_inner(ax, z)), map_in(ax, z))
     V = V.copy(); V[:, 0] = np.sign(V[:, 0]) * (ax + (nx - ax) * w)
@@ -263,6 +269,7 @@ def render_views(z, res, prefix):
 if __name__ == '__main__':
     args = sys.argv[1:]; old = '--old' in args; outdir = None
     if '--render' in args: i = args.index('--render'); outdir = args[i + 1]; del args[i:i + 2]
+    if '--lod' in args: i = args.index('--lod'); LOD = int(args[i + 1]); del args[i:i + 2]
     args = [a for a in args if a != '--old']
     np.random.seed(1)
     for pack in args:
