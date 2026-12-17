@@ -71,6 +71,33 @@
             "dock-general"
           ]
         },
+        "bridge-parts-wood": {
+          "kind": "InterchangedIndustryLoader",
+          "name": "Wasatch Tie Co.",
+          "loadId": "rr/bridge-parts-wood",
+          "ledgerCategory": "MaintenanceOfWay",
+          "trackSpans": [
+            "dock-general"
+          ]
+        },
+        "bridge-parts-steel": {
+          "kind": "InterchangedIndustryLoader",
+          "name": "Pueblo Steel Works",
+          "loadId": "rr/bridge-parts-steel",
+          "ledgerCategory": "MaintenanceOfWay",
+          "trackSpans": [
+            "dock-general"
+          ]
+        },
+        "explosives": {
+          "kind": "InterchangedIndustryLoader",
+          "name": "Wasatch Powder Co.",
+          "loadId": "rr/explosives",
+          "ledgerCategory": "MaintenanceOfWay",
+          "trackSpans": [
+            "dock-general"
+          ]
+        },
         "coal": {
           "kind": "InterchangedIndustryLoader",
           "name": "Carbon County Fuel Co.",

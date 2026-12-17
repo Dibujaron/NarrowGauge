@@ -977156,6 +977156,33 @@
                   "dock-general"
                 ]
               },
+              "bridge-parts-wood": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wasatch Tie Co.",
+                "loadId": "rr/bridge-parts-wood",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "bridge-parts-steel": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Pueblo Steel Works",
+                "loadId": "rr/bridge-parts-steel",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
+              "explosives": {
+                "kind": "InterchangedIndustryLoader",
+                "name": "Wasatch Powder Co.",
+                "loadId": "rr/explosives",
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "dock-general"
+                ]
+              },
               "coal": {
                 "kind": "InterchangedIndustryLoader",
                 "name": "Carbon County Fuel Co.",
@@ -978015,24 +978042,45 @@
                 "loads": [
                   {
                     "loadId": "rr/ballast",
-                    "storage": 8,
-                    "unloadRate": 4
+                    "storage": 25,
+                    "unloadRate": 430
                   },
                   {
                     "loadId": "rr/ties",
-                    "storage": 8,
-                    "unloadRate": 4
+                    "storage": 15,
+                    "unloadRate": 220
                   },
                   {
                     "loadId": "rr/rails",
-                    "storage": 8,
-                    "unloadRate": 4
+                    "storage": 15,
+                    "unloadRate": 240
+                  },
+                  {
+                    "loadId": "rr/concrete",
+                    "storage": 20,
+                    "unloadRate": 220
+                  },
+                  {
+                    "loadId": "rr/explosives",
+                    "storage": 4,
+                    "unloadRate": 120
+                  },
+                  {
+                    "loadId": "rr/bridge-parts-steel",
+                    "storage": 10,
+                    "unloadRate": 140
+                  },
+                  {
+                    "loadId": "rr/bridge-parts-wood",
+                    "storage": 10,
+                    "unloadRate": 290
                   }
                 ],
                 "trackSpans": [
                   "mow1",
                   "mow2"
-                ]
+                ],
+                "carTypeFilter": "FL*,GB*,XM*,HM*,HT*,GS*"
               },
               "issue": {
                 "kind": "StorageLoader",
@@ -978040,21 +978088,38 @@
                 "loads": [
                   {
                     "loadId": "rr/ballast",
-                    "carLoadRate": 4
+                    "carLoadRate": 430
                   },
                   {
                     "loadId": "rr/ties",
-                    "carLoadRate": 4
+                    "carLoadRate": 220
                   },
                   {
                     "loadId": "rr/rails",
-                    "carLoadRate": 4
+                    "carLoadRate": 240
+                  },
+                  {
+                    "loadId": "rr/concrete",
+                    "carLoadRate": 220
+                  },
+                  {
+                    "loadId": "rr/explosives",
+                    "carLoadRate": 120
+                  },
+                  {
+                    "loadId": "rr/bridge-parts-steel",
+                    "carLoadRate": 140
+                  },
+                  {
+                    "loadId": "rr/bridge-parts-wood",
+                    "carLoadRate": 290
                   }
                 ],
                 "trackSpans": [
                   "mow1",
                   "mow2"
-                ]
+                ],
+                "carTypeFilter": "FL*,GB*,XM*,HM*,HT*,GS*"
               }
             }
           },
@@ -979527,6 +979592,16 @@
                 "kind": "IndustrySeller",
                 "name": "Olsen's Tie Camp L1",
                 "loadId": "rr/ties",
+                "carLoadRate": 400000.0,
+                "ledgerCategory": "MaintenanceOfWay",
+                "trackSpans": [
+                  "camp"
+                ]
+              },
+              "bridge-timbers-company": {
+                "kind": "IndustrySeller",
+                "name": "Olsen's Tie Camp L1",
+                "loadId": "rr/bridge-parts-wood",
                 "carLoadRate": 400000.0,
                 "ledgerCategory": "MaintenanceOfWay",
                 "trackSpans": [

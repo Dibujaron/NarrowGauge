@@ -255,24 +255,45 @@
           "loads": [
             {
               "loadId": "rr/ballast",
-              "storage": 8,
-              "unloadRate": 4
+              "storage": 25,
+              "unloadRate": 430
             },
             {
               "loadId": "rr/ties",
-              "storage": 8,
-              "unloadRate": 4
+              "storage": 15,
+              "unloadRate": 220
             },
             {
               "loadId": "rr/rails",
-              "storage": 8,
-              "unloadRate": 4
+              "storage": 15,
+              "unloadRate": 240
+            },
+            {
+              "loadId": "rr/concrete",
+              "storage": 20,
+              "unloadRate": 220
+            },
+            {
+              "loadId": "rr/explosives",
+              "storage": 4,
+              "unloadRate": 120
+            },
+            {
+              "loadId": "rr/bridge-parts-steel",
+              "storage": 10,
+              "unloadRate": 140
+            },
+            {
+              "loadId": "rr/bridge-parts-wood",
+              "storage": 10,
+              "unloadRate": 290
             }
           ],
           "trackSpans": [
             "mow1",
             "mow2"
-          ]
+          ],
+          "carTypeFilter": "FL*,GB*,XM*,HM*,HT*,GS*"
         },
         "issue": {
           "kind": "StorageLoader",
@@ -280,23 +301,41 @@
           "loads": [
             {
               "loadId": "rr/ballast",
-              "carLoadRate": 4
+              "carLoadRate": 430
             },
             {
               "loadId": "rr/ties",
-              "carLoadRate": 4
+              "carLoadRate": 220
             },
             {
               "loadId": "rr/rails",
-              "carLoadRate": 4
+              "carLoadRate": 240
+            },
+            {
+              "loadId": "rr/concrete",
+              "carLoadRate": 220
+            },
+            {
+              "loadId": "rr/explosives",
+              "carLoadRate": 120
+            },
+            {
+              "loadId": "rr/bridge-parts-steel",
+              "carLoadRate": 140
+            },
+            {
+              "loadId": "rr/bridge-parts-wood",
+              "carLoadRate": 290
             }
           ],
           "trackSpans": [
             "mow1",
             "mow2"
-          ]
+          ],
+          "carTypeFilter": "FL*,GB*,XM*,HM*,HT*,GS*"
         }
-      }
+      },
+      "_doc": "Stocks and rates as the base game's East Whittier and Bryson MoW yards (nc-bryson-terrain ewh-mow, author 2026-12-17: 'more types of materials. Look at what East Whittier MoW yard stores'): ballast 25, concrete 20, ties 15, rails 15, steel and wooden bridge parts 10 each, explosives 4 carloads; their load and unload rates and car type filter."
     }
   }
 }

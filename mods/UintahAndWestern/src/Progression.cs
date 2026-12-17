@@ -690,6 +690,9 @@ namespace UintahAndWestern
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
             [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreHopper] = "rr/style-ore-burnt",
+            // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
+            // (car-styles pack, filter P*) work on the Kitbash coach too
+            [Coach] = "rr/style-passenger-maroon",
         };
 
         private static void SetPaint(Car car, string styleId)
@@ -988,10 +991,10 @@ namespace UintahAndWestern
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
-                // CompanyModeSetup places cuts with no handbrakes and the yards are not dead level, so the cars get theirs;
-                // the engines hold on their own brakes (author, 2026-12-14: no handbrakes on engines).
-                bool engine = car.IsLocomotive || car.Definition.CarType.IsTender;
-                if (!engine) car.SetHandbrake(true);
+                // CompanyModeSetup places cuts with no handbrakes and the yards are not dead level, so every car gets its
+                // handbrake, the engines and tenders too (author, 2026-12-17: "the initial locos do need their handbrakes ...
+                // they're on a grade"; reverses 2026-12-14's no handbrakes on engines).
+                car.SetHandbrake(true);
                 if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
                     Renumber(car, numbers[i]);
                 if (cls == "Gondola" && i < WorkLoads.Length) LoadWorkCar(car, WorkLoads[i]);
