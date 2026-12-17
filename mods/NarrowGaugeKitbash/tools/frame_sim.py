@@ -84,7 +84,7 @@ def sample(W,F,step=0.02):
 
 # FrameBender.cs constants
 INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
-RZ, RY, ABOVE, TOP_MARGIN, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.05, 0.03, 1e-5
+RZ, RY, ABOVE, BODY_ABOVE, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.50, 0.03, 1e-5
 MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
 LOD = 0
 BRAKES = r'/(Brake Rig[^/]*|[^/]*Brakes)/'
@@ -161,7 +161,7 @@ def bend(W, F, z):
     top = np.full(n, -9.0); np.maximum.at(top, lab, W[:, 1])
     xmin = np.full(n, 9.0); np.minimum.at(xmin, lab, W[:, 0]); xmax = np.full(n, -9.0); np.maximum.at(xmax, lab, W[:, 0])
     one = (xmin > 0) | (xmax < 0); amin = np.where(one, np.minimum(np.abs(xmin), np.abs(xmax)), 0); amax = np.maximum(np.abs(xmin), np.abs(xmax))
-    goes_out = (top < z['wtop'] - TOP_MARGIN) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
+    goes_out = (top < z['wtop'] + BODY_ABOVE) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
     V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
     planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
     planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]
@@ -262,6 +262,7 @@ def render_views(z, res, prefix):
         Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(f'{prefix}_{name}.png')
     ax = z['axles']; y = ax[0][0]; r = ax[0][2]; zc = np.mean([a[1] for a in ax]); z1 = ax[1][1]
     shot(lambda c: (c[:, 0] > 0) & (np.abs(c[:, 0]) < 0.8) & (c[:, 1] < y + r + 0.8), (14, y + 0.6, zc + 3), (0, y + 0.2, zc), 26, 1400, 600, 'side')
+    shot(lambda c: (c[:, 0] < 0) & (np.abs(c[:, 0]) < 0.8) & (c[:, 1] < y + r + 0.8), (-14, y + 0.6, zc + 3), (0, y + 0.2, zc), 26, 1400, 600, 'side_other')
     shot(lambda c: c[:, 1] < 3.0, (3.2, y + 0.6, z1 + 2.4), (0.5, y + 0.2, z1), 40, 1100, 750, 'quarter')
     for i, zs in enumerate([z1, (ax[0][1] + z1) / 2]):
         shot(lambda c: (np.abs(c[:, 2] - zs) < 0.12) & (c[:, 1] < y + r + 0.6), (0, y + 0.2, zs + 25), (0, y + 0.2, zs), 6, 1100, 700, ['section_axle', 'section_between'][i])

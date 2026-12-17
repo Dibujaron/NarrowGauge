@@ -11,12 +11,12 @@ namespace NarrowGaugeKitbash
     /// the frame plates are nearly an outside frame already. Until 0.5.0 they were squeezed in behind the wheels
     /// and a generated outside frame added, which made the engines double-framed (author 2026-12-17). Now, in
     /// body space, inside the drivers' span (the zone, with ramps in z and y as before):
-    ///   pieces (connected islands) that stay below the wheel tops, or lie on one side within the frame band
-    ///   (springs and hangers rising above the wheels):  the frame and what hangs on it
+    ///   pieces (connected islands) that stay below 0.5 m above the wheel tops, or lie on one side within the
+    ///   frame band:  the frame and what hangs on it
     ///     |x| < cut          -> [InnerX, new wheel back - Gap] (cross ties and what lies between the plates)
     ///     |x| in [cut, ti]   -> [new wheel face + OuterGap, crank hub - CrankGap]   (the outside frame)
     ///     |x| beyond ti      -> blends back to untouched
-    ///   pieces reaching above the wheel tops (firebox, ash pan, boiler, running boards): squeezed in as before.
+    ///   pieces reaching higher (firebox, boiler, cab): squeezed in as before.
     /// The cut is the emptiest 5 mm of |x| near the plates' inner face (searched per model). Meshes are sliced
     /// before mapping, along the cut and at the zone's and the wheels' ends in z and y, so long faces bend where
     /// the map changes instead of twisting through the wheels. Faces crossing the cut tear apart where they
@@ -34,7 +34,7 @@ namespace NarrowGaugeKitbash
         private const float RampZ = 0.35f;
         private const float RampY = 0.20f;
         private const float AboveWheel = 0.15f; // full effect this far above the wheel tops (hanger and equalizer posts)
-        private const float TopMargin = 0.05f;  // a piece reaching above (wheel top - this) is squeezed in, not bent out
+        private const float BodyAbove = 0.50f;  // a piece reaching this far above the wheel tops is body (firebox, boiler, cab): squeezed in
         private const float DiscMargin = 0.03f;
         private const float CutBin = 0.005f;
         private const float Eps = 1e-5f;
@@ -251,9 +251,10 @@ namespace NarrowGaugeKitbash
                     }
                 }
 
-                // Islands on the stock mesh. A piece bends out if it stays below the wheel tops (the frame and what
-                // hangs on it) or lies on one side within the frame band (springs, hangers and equalizers that rise
-                // above the wheels, as on the G-24); the rest (firebox, ash pan, boiler) is squeezed in.
+                // Islands on the stock mesh. A piece bends out unless it reaches well above the wheel tops (firebox,
+                // boiler, cab: squeezed in) and is not a one-sided piece within the frame band. The G-24's left frame
+                // plate is welded into a structure spanning both sides up to 0.28 m above the wheel tops, and its
+                // springs and hangers rise above them too, so the bar is not the wheel tops themselves.
                 int[] isl = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
                 var stats = new Dictionary<int, (float top, float xMin, float xMax)>();
                 for (int v = 0; v < n0; v++)
@@ -267,7 +268,7 @@ namespace NarrowGaugeKitbash
                     var (top, xMin, xMax) = kv.Value;
                     bool oneSide = xMin > 0f || xMax < 0f;
                     float aMin = oneSide ? Mathf.Min(Mathf.Abs(xMin), Mathf.Abs(xMax)) : 0f, aMax = Mathf.Max(Mathf.Abs(xMin), Mathf.Abs(xMax));
-                    bendsOut[kv.Key] = top < z.WheelTop - TopMargin || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
+                    bendsOut[kv.Key] = top < z.WheelTop + BodyAbove || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
                 }
                 var island = new List<int>(isl);
                 var onCut = new List<bool>(new bool[n0]);
