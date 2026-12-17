@@ -8,9 +8,9 @@ Quality pass, started 2026-12-16 (plan agreed with the author).
 4. [ ] Quality pass on the outside-frame equipment (author: don't forget it)
    - [~] **Stock frame clips the narrowed drivers on every engine** (found 2026-12-16 in the author's stills: An-17, Cn-25, Pn-20, Kn-35, Dn-46; Gn-16's is hidden by its generated frame). `tools/clip_check.py`: 6–21 m² of frame inside the wheels per engine. `FrameSqueezer.cs` pulls the stock frame in behind the wheel backs; the check gives 0 after, except G-24 (~270 cm²) and D-46 (~760 cm²) from the blend band. Built, untested in game.: bolt rows, spring hangers/equalizers, shaped frame ends, better Hartford cranks and counterweights. Judged from the author's stills.
    - [~] Outside frame and cranks look like flat black boxes (author 2026-12-17). All of it built 2026-12-17, untested in game (checked offline: harness renders of the frame mesh and textures). Needs stills: frame side close-up in sun, crank close-up turning, and the log line "Frame material from ..." (which texture slots the shader took):
-     - [~] a. Texture: map generated faces onto a patch of the stock frame plate's UVs (grime, wear, normal map), not one texel
+     - [~] a. Texture: own generated textures on a clone of the stock frame material. A stock-plate UV patch was tried offline and dropped: the stock frame albedo is pure black (0–10 of 255) and its AO would bake in shadows of parts that aren't there
      - [~] b. Frame: pedestal jaws + binders, journal boxes with lids, bolt-head rows, stepped/tapered ends, bevelled edges
-     - [~] c. Cranks: axle keeper nut, crank-pin nut, counterweight with rim and bolts
+     - [~] c. Cranks: hub keeper nut, arm stepped behind it, counterweight rim + bolts. No crank-pin nut: the side rods sit outboard of the crank face
      - [~] d. Springs/equalizers over the journal boxes
      - [~] e. Grime: darker oil streaks below the box lids, darker undersides
 5. [ ] Dn-46: built and working (d834bb5), taken out of 0.5.0 by the author until it has good photos (three-quarter front and rear in light, low driver close-up, in a train). New top engine: Dn-46 chosen. Maybe narrow its 3.58 m cab.: Dn-46 (or Cn-40), 30° curves, priced above the Kn-35.
