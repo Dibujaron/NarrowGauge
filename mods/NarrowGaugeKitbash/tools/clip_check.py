@@ -1,6 +1,8 @@
 """Clip check for the kitbash locos: how much non-wheel geometry (frame plates, springs, equalizers) sits inside
 the narrowed drivers, before and after FrameSqueezer's map. Reads the stock models from the game's asset bundles.
 Keep INNER, GAP, BLEND, RZ, RY and the 0.15 above the wheel tops (AboveWheel) in step with src/FrameSqueezer.cs.
+Not modelled here: FrameSqueezer moves whole islands that lie inside the old wheel slab in by Delta instead of
+mapping them (they were between the wheels, so they stay clear of them).
 
     python tools/clip_check.py ls-280-c25 ls-282-k35 ...     (stock pack names; needs UnityPy and numpy)
 

@@ -45,8 +45,10 @@ namespace NarrowGaugeKitbash
                     else Oil(seed, u, row, out r, out g, out b, out smooth, out ao, out bump);
                     int i = (row * W + x) * 4;
                     Put(m.Albedo, i, ToSrgb(r), ToSrgb(g), ToSrgb(b), 1f);
-                    float spec = 0.2f; // the stock frames' specular colour
-                    Put(m.Spec, i, ToSrgb(spec), ToSrgb(spec), ToSrgb(spec), smooth);
+                    // Specular as stored bytes, like the stock frames' maps (~55 of 255). Not gamma-encoded: 0.2 through
+                    // ToSrgb gave 124, about twice the specular, and turned the black paint shiny grey in game (2026-12-17).
+                    float spec = 55f / 255f;
+                    Put(m.Spec, i, spec, spec, spec, smooth);
                     Put(m.Occlusion, i, ao, ao, ao, 1f);
                     height[row * W + x] = bump;
                 }
@@ -81,7 +83,7 @@ namespace NarrowGaugeKitbash
             dust = Clamp01(dust * (0.85f + 0.3f * fine));
 
             // Paint: near black, slightly warm, faintly mottled (the stock frames' albedo is 0..10 of 255).
-            float pr = 0.012f, pg = 0.011f, pb = 0.010f;
+            float pr = 0.006f, pg = 0.0055f, pb = 0.005f;
             float pm = 0.8f + 0.4f * mottle;
             pr *= pm; pg *= pm; pb *= pm;
             // Road dust colour (linear): Uinta Basin tan-grey.

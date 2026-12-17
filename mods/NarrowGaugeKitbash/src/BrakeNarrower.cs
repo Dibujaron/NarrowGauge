@@ -8,8 +8,9 @@ namespace NarrowGaugeKitbash
     /// are touched: "Brake Rig..." on most models, "... Brakes" on the L-27 ("Rear Brakes", "Front Brakes"). Per island, in body space:
     ///   entirely within the old wheel slab        -> move in by Delta
     ///   spans both sides, stays within the slab   -> continuous map (like the axle)
-    ///   anything else (hangers reaching outboard,
-    ///   rigging inboard, levers up top)           -> untouched
+    ///   starts in the slab, reaches outboard      -> move in by Delta (K-35 hangers at |x| 0.83-0.89 stood loose
+    ///                                                outside the generated frame, in the counterweights' path)
+    ///   anything else (rigging inboard, levers)   -> untouched
     internal static class BrakeNarrower
     {
         private const float Slack = 0.02f;
@@ -64,8 +65,8 @@ namespace NarrowGaugeKitbash
                 for (int i = 0; i < n; i++)
                 {
                     int k = island[i];
-                    if (hi[k] > so + Slack) continue;
                     bool spans = both[k].neg && both[k].pos;
+                    if (hi[k] > so + Slack && (spans || lo[k] < ti - Slack || lo[k] > so + Slack)) continue;
                     float ax = Mathf.Abs(pos[i].x), newAx;
                     if (spans) { newAx = WheelsetNarrower.VertexMap(ax, ti, so); mapped++; }
                     else if (lo[k] >= ti - Slack) { newAx = ax - WheelsetNarrower.Delta; moved++; }

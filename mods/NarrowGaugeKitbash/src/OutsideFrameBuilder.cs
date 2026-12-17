@@ -52,8 +52,8 @@ namespace NarrowGaugeKitbash
                     float x0 = outer - CrankThickness, x1 = outer - 0.002f;
                     float pinDist = cs.PinCentre.magnitude;
                     float pinAngle = Mathf.Atan2(cs.PinCentre.y, cs.PinCentre.x) * Mathf.Rad2Deg;
-                    // Axle end, out through the frame to the crank's outer face (steel).
-                    AddCylinder(pb, sign, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 1);
+                    // Axle end, out through the frame to the crank's outer face (oily; the steel texel read as a hole).
+                    AddCylinder(pb, sign, res.NewOuterFace - 0.01f, outer + 0.008f, 0f, 0f, JournalRadius, 0);
                     // Hub boss pressed on the axle, from the frame out nearly to the crank's outer plane, and the
                     // keeper nut on its face.
                     AddCylinder(pb, sign, res.OutboardLimit, x1 - 0.012f, 0f, 0f, HubRadius, 0);
