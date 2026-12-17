@@ -77,7 +77,12 @@ namespace NarrowGaugeKitbash
             }
             Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes, {companions} companion meshes");
             if (dropFrontDriver) FrontDriverRemover.Apply(body, allDrivers, lod0);
-            OutsideFrameBuilder.Build(body, lod0);
+            // Everything the wheelset narrowing made (wheels and their parts, "_narrow") stays out of the frame squeeze.
+            var wheelMeshes = new HashSet<Mesh>();
+            foreach (MeshFilter mf in filters)
+                if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
+            FrameSqueezer.FramePaint framePaint = FrameSqueezer.Apply(body, carIdentifier, allDrivers, wheelMeshes);
+            OutsideFrameBuilder.Build(body, lod0, framePaint);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
 

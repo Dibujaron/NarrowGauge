@@ -14,7 +14,9 @@ namespace NarrowGaugeKitbash
         private const float ArmHalfWidth = 0.09f;
         private const float JournalRadius = 0.085f;
 
-        public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels)
+        /// paint: the stock frame's paint (FrameSqueezer), used for the frame and the cranks' painted parts.
+        /// Without it they take the wheel's own paint sample, which on some models (G-16) is a bare-steel texel.
+        public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels, FrameSqueezer.FramePaint paint = null)
         {
             if (wheels.Count == 0) return;
 
@@ -38,7 +40,7 @@ namespace NarrowGaugeKitbash
             // Cranks: children of each wheelset's LOD0 transform, so they rotate with the wheel.
             foreach (var (mf, res) in wheels)
             {
-                var pb = new PartBuilder(res.PaintUV, res.SteelUV);
+                var pb = new PartBuilder(paint?.UV ?? res.PaintUV, res.SteelUV);
                 for (int side = 0; side < 2; side++)
                 {
                     CrankSide cs = res.Sides[side];
@@ -73,7 +75,7 @@ namespace NarrowGaugeKitbash
                 }
                 // Place the crank in axle space (body-aligned, origin on the axle) but parented to the
                 // rotating wheelset so it turns with the wheel.
-                GameObject crank = Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res);
+                GameObject crank = Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res, paint);
                 // Fixed in the wheel mesh's frame as measured, so it stays in phase whatever pose the wheel is in now.
                 crank.transform.localPosition = res.AxleLocal;
                 crank.transform.localRotation = res.MeshFromAxle.rotation;
@@ -94,7 +96,7 @@ namespace NarrowGaugeKitbash
             float y = ySum / wheels.Count;
             float reach = 0.85f * r0.RMax;
 
-            var frame = new PartBuilder(r0.PaintUV, r0.SteelUV);
+            var frame = new PartBuilder(paint?.UV ?? r0.PaintUV, r0.SteelUV);
             foreach (float side in new[] { -1f, 1f })
             {
                 // Main bar.
@@ -103,7 +105,7 @@ namespace NarrowGaugeKitbash
                 foreach (Vector3 a in axles)
                     AddBox(frame, side, frameIn - 0.006f, frameOut + 0.004f, a.y - 0.24f, a.y + 0.30f, a.z - 0.16f, a.z + 0.16f);
             }
-            Attach(body, frame.ToMesh("NarrowGauge_OutsideFrame"), wheels[0].mf, r0);
+            Attach(body, frame.ToMesh("NarrowGauge_OutsideFrame"), wheels[0].mf, r0, paint);
 
             Loader.Log($"Built outside frame: {axles.Count} axles, z [{zMin:F2},{zMax:F2}], axle y {y:F2}, frame |x| [{frameIn:F3},{frameOut:F3}]");
         }
@@ -164,7 +166,7 @@ namespace NarrowGaugeKitbash
 
         /// Adds a renderer for the generated mesh under `parent`, borrowing materials, layer and
         /// rendering settings from the wheelset renderer.
-        private static GameObject Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res)
+        private static GameObject Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res, FrameSqueezer.FramePaint paint)
         {
             var go = new GameObject(PartName);
             go.layer = source.gameObject.layer;
@@ -176,7 +178,7 @@ namespace NarrowGaugeKitbash
             {
                 Material[] mats = srcRenderer.sharedMaterials;
                 Material Pick(int i) => mats.Length == 0 ? null : mats[Mathf.Clamp(i, 0, mats.Length - 1)];
-                mr.sharedMaterials = new[] { Pick(res.PaintSub), Pick(res.SteelSub) };
+                mr.sharedMaterials = new[] { paint?.Material ?? Pick(res.PaintSub), Pick(res.SteelSub) };
                 mr.shadowCastingMode = srcRenderer.shadowCastingMode;
                 mr.receiveShadows = srcRenderer.receiveShadows;
                 mr.renderingLayerMask = srcRenderer.renderingLayerMask;

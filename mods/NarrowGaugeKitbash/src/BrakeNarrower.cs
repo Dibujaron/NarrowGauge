@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace NarrowGaugeKitbash
 {
-    /// Moves brake shoes (and the beams between them) in with the wheels. Only meshes under a transform
-    /// named "Brake Rig..." are touched. Per island, in body space:
+    /// Moves brake shoes (and the beams between them) in with the wheels. Only meshes under a brake transform
+    /// are touched: "Brake Rig..." on most models, "... Brakes" on the L-27 ("Rear Brakes", "Front Brakes"). Per island, in body space:
     ///   entirely within the old wheel slab        -> move in by Delta
     ///   spans both sides, stays within the slab   -> continuous map (like the axle)
     ///   anything else (hangers reaching outboard,
@@ -15,12 +15,15 @@ namespace NarrowGaugeKitbash
         private const float Slack = 0.02f;
         private static readonly Dictionary<(Mesh, float), Mesh> Cache = new Dictionary<(Mesh, float), Mesh>();
 
+        internal static bool IsBrakeNode(string name) =>
+            name.StartsWith("Brake Rig", StringComparison.OrdinalIgnoreCase) || name.EndsWith("Brakes", StringComparison.OrdinalIgnoreCase);
+
         public static void Apply(Transform body, float tyreInner, float slabOuter)
         {
             int replaced = 0;
             foreach (Transform t in body.GetComponentsInChildren<Transform>(includeInactive: true))
             {
-                if (!t.name.StartsWith("Brake Rig", StringComparison.OrdinalIgnoreCase)) continue;
+                if (!IsBrakeNode(t.name)) continue;
                 foreach (MeshFilter mf in t.GetComponentsInChildren<MeshFilter>(includeInactive: true))
                 {
                     Mesh src = mf.sharedMesh;

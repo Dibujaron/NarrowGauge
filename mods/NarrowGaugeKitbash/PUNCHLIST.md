@@ -1,0 +1,21 @@
+# Kitbash punchlist
+
+Quality pass, started 2026-12-16 (plan agreed with the author).
+
+1. [x] Measure D-46, C-40, K-28T meshes (stack/cab height above rail, boiler centreline, rigid wheelbase, drivers). Pick C-40 vs D-46: the lower, more realistic one.
+2. [x] K-28T: is the boiler modelled under the saddle tank? Decides whether a tender K-28 ("K-28 as a real engine") is practical.
+3. [x] ~~Narrower tenders and cabs~~ dropped (author agreed 2026-12-16): the stock bodies are 2.64–3.06 m wide over the cab (D-46 3.58 m). A K-37 is about 3.2 m wide and 4.26 m tall (Accucraft 1:20.3 model). Width is not the problem; height is (+0.45 m). Only the D-46 cab might need it.
+4. [ ] Quality pass on the outside-frame equipment (author: don't forget it)
+   - [~] **Stock frame clips the narrowed drivers on every engine** (found 2026-12-16 in the author's stills: An-17, Cn-25, Pn-20, Kn-35, Dn-46; Gn-16's is hidden by its generated frame). `tools/clip_check.py`: 6–21 m² of frame inside the wheels per engine. `FrameSqueezer.cs` pulls the stock frame in behind the wheel backs; the check gives 0 after, except G-24 (~270 cm²) and D-46 (~760 cm²) from the blend band. Built, untested in game.: bolt rows, spring hangers/equalizers, shaped frame ends, better Hartford cranks and counterweights. Judged from the author's stills.
+5. [~] (order: 6, then 5, then 4) Dn-46 built 2026-12-16, untested. New top engine: Dn-46 chosen. Maybe narrow its 3.58 m cab.: Dn-46 (or Cn-40), 30° curves, priced above the Kn-35.
+6. [x] ~~Tender K-28~~ dropped 2026-12-16 after an in-game try: the saddle stayed and the tender joint looked bad; hooking a tank engine to a tender is too much surgery.
+7. [ ] Ask the author for stills once item 3 is built: three-quarter front and rear and end-on, both ends, for every engine; low close-ups of the Kn-35 and Cn-25 drivers; cab interior from the engineer's seat.
+8. [ ] Release Kitbash 0.5.0.
+
+Dropped: T-21/T-22 (too high-stepping for outside frame), K-28T as a tank engine, G-25, F-71, A-23/A-26 inside-frame. Pn-20 stays as it is.
+
+## Measurements (2026-12-16, world bounds from the bundles)
+- Height (top of engine): K-35 4.73, D-46 4.74, C-40 4.78, K-28T 4.43 with headlight / cab roof 4.07.
+- Drivers over the flange: D-46 1.47 m ×5 at 1.5 m (rigid 6.0 m); C-40 1.46 m ×4 (rigid 4.7 m); K-35 1.28 m (rigid ~3.9 m); K-28T 1.155 m (rigid ~4.0 m).
+- Width over the cab: G-16 2.64, C-25 2.96, K-35 3.06, K-28T 2.90, C-40 3.3, D-46 3.58. Tenders: G-16 2.66, C-25 2.92, K-35 3.0, D-46 3.16, C-40 3.2 (top 4.62 m: tall).
+- K-28T: full 360° boiler barrel under the tank (`Boiler jacket`). Hiding `Tank`, `Cube.011` and the water hatch exposes it. The safety valve and whistle stand on the tank (top 4.11) and would float about 0.45 m above the boiler. `Cab Body.001` runs back over the trailing truck (the bunker is in the same mesh).

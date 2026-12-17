@@ -11,7 +11,7 @@ namespace NarrowGaugeKitbash
     /// Paint schemes match on car type, which the copies keep, so they already apply. But some stock packs'
     /// Main.rl scripts bind options to the exact stock identifier: ui.registerStyleProperty("rr/ls-262-g16", ...)
     /// (the per-part colour editors) and ui.extend(...).matching({"identifier": "rr/ls-262-g16"}) (the
-    /// Configurations panel: stack, headlight, pilot). As of 2026-12 that is the G-16, G-24 and L-27 and
+    /// Configurations panel: stack, headlight, pilot). As of 2026-12 that is the G-16, G-24, L-27 and D-46 and
     /// their tenders. Whenever such a registration names a stock identifier, it is repeated for the copies.
     internal static class StockOptionSharing
     {
