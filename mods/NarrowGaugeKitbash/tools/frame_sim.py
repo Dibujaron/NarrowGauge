@@ -1,0 +1,276 @@
+"""Offline simulation of FrameBender (src/FrameBender.cs) on the stock locos: reads the models from the game's
+asset bundles, narrows the wheels roughly, bends (or, with --old, squeezes) the frame the way the mod does,
+and reports how much non-wheel surface ends up inside the narrowed wheels. Optionally renders views.
+
+    python tools/frame_sim.py ls-280-c25 ls-282-k35 ...          (stock pack names)
+    python tools/frame_sim.py --old ls-282-k35                    (also the pre-bend squeeze, for comparison)
+    python tools/frame_sim.py --render OUTDIR ls-282-k35          (side, three-quarter and section PNGs)
+
+Needs UnityPy, numpy, scipy; rendering needs numba and Pillow. Keep the constants in step with FrameBender.cs.
+The wheel faces are estimated from the tyre vertices, so the frame band can differ from the game's by a few mm
+(the game log's "frame bend" line has the real numbers). Clipping is measured on the mapped vertices (faces
+twisted between moved and unmoved vertices count), unlike the old tools/clip_check.py, which mapped sample
+points and so missed them. Area is sampled at 2 cm, so tens of cm2 are noise.
+"""
+import sys, re, json, os, UnityPy, numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+def quat(q):
+    x,y,z,w=q.x,q.y,q.z,q.w
+    return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
+def local(t):
+    M=np.eye(4); R=quat(t.m_LocalRotation); S=np.diag([t.m_LocalScale.x,t.m_LocalScale.y,t.m_LocalScale.z])
+    M[:3,:3]=R@S; M[:3,3]=[t.m_LocalPosition.x,t.m_LocalPosition.y,t.m_LocalPosition.z]; return M
+def world(t):
+    M=local(t)
+    p=t.m_Father
+    while p and p.path_id in tr:
+        t=tr[p.path_id]; M=local(t)@M; p=t.m_Father
+    return M
+def path(t):
+    n=[]
+    while t:
+        n.append(t.m_GameObject.read().m_Name)
+        p=t.m_Father; t=tr.get(p.path_id) if p else None
+    return "/".join(reversed(n))
+
+AP="D:/SteamLibrary/steamapps/common/Railroader/Railroader_Data/StreamingAssets/AssetPacks/"
+DELTA=(1.435-0.9144)/2
+INNER,GAP,BLEND,RZ,RY=0.15,0.03,0.10,0.35,0.20
+def load(pack):
+    env=UnityPy.load(AP+pack+"/Bundle")
+    global tr
+    tr={o.path_id:o.read() for o in env.objects if o.type.name=="Transform"}
+    out=[]
+    for o in env.objects:
+        if o.type.name!="MeshFilter":continue
+        mf=o.read()
+        try: mesh=mf.m_Mesh.read(); go=mf.m_GameObject.read()
+        except Exception: continue
+        t=None
+        for c in go.m_Component:
+            cc=c.component if hasattr(c,'component') else c
+            try:
+                r=cc.read()
+                if r.object_reader.type.name=="Transform": t=r;break
+            except Exception: pass
+        if t is None: continue
+        p=path(t)
+        if re.search(r'LOD[123]',p) or 'collision' in p.lower() or not p.startswith('ls-'): continue
+        try: txt=mesh.export(); assert isinstance(txt,str)
+        except Exception: continue
+        V=[];F=[]
+        for l in txt.splitlines():
+            if l.startswith('v '): V.append(list(map(float,l.split()[1:4])))
+            elif l.startswith('f '): F.append([int(x.split('/')[0])-1 for x in l.split()[1:4]])
+        if not V or not F: continue
+        V=np.array(V);V[:,0]*=-1
+        W=(world(t)@np.c_[V,np.ones(len(V))].T).T[:,:3]
+        par=t.m_Father.path_id if t.m_Father else None
+        out.append((p,W,np.array(F),par))
+    return out
+def wheelish(W,dia):
+    lo,hi=W.min(0),W.max(0); s=hi-lo; c=(lo+hi)/2
+    return abs(s[1]-dia)<0.12*dia and abs(s[2]-dia)<0.12*dia and lo[0]<-0.6 and hi[0]>0.6 and abs(c[0])<0.15 and abs(c[1]-dia/2)<0.15
+def sample(W,F,step=0.02):
+    a,b,c=W[F[:,0]],W[F[:,1]],W[F[:,2]]
+    area=np.linalg.norm(np.cross(b-a,c-a),axis=1)/2
+    n=np.clip((area/(step*step)).astype(int),1,400)
+    idx=np.repeat(np.arange(len(F)),n)
+    u=np.random.rand(len(idx),2); m=u.sum(1)>1; u[m]=1-u[m]
+    pts=a[idx]+u[:,:1]*(b[idx]-a[idx])+u[:,1:]*(c[idx]-a[idx])
+    return pts,(area/n)[idx]
+
+# FrameBender.cs constants
+INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
+RZ, RY, ABOVE, TOP_MARGIN, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.05, 0.03, 1e-5
+MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
+BRAKES = r'/(Brake Rig[^/]*|[^/]*Brakes)/'
+
+def islands(W, F):
+    n = len(W); key = np.round(W * 1e4).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel()
+    r = np.r_[F[:, 0], F[:, 1], np.arange(n)]; c = np.r_[F[:, 1], F[:, 2], n + inv]
+    M = coo_matrix((np.ones(len(r)), (r, c)), shape=(n + inv.max() + 1,) * 2)
+    return connected_components(M, directed=False)[1][:n]
+
+def setup(pack):
+    d = json.load(open(AP + pack + "/Definitions.json", encoding='utf-8-sig'))['objects'][0]['definition']
+    dia = d['wheelsets'][d['mainDriverIndex']]['diameter']
+    meshes = load(pack)
+    drv = [m for m in meshes if wheelish(m[1], dia)]
+    axles = []; ti = 9; to = 0
+    for p, W, F, par in drv:
+        lo, hi = W.min(0), W.max(0); ay, az = (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2; r = (hi[1] - lo[1]) / 2
+        rad = np.hypot(W[:, 1] - ay, W[:, 2] - az); ax = np.abs(W[:, 0]); tyre = ax[rad > 0.95 * r]
+        ti = min(ti, tyre.min()); to = max(to, tyre[tyre < tyre.min() + 0.3].max())
+        axles.append((ay, az, r))
+    axles = sorted(set((round(a, 2), round(b, 2), round(c, 3)) for a, b, c in axles))
+    face = to + SLAB_SLACK_OUT - DELTA
+    z = dict(meshes=meshes, wheelpar={m[3] for m in drv}, axles=axles, dia=dia, ti=ti, to=to,
+             z0=min(a[1] - a[2] for a in axles), z1=max(a[1] + a[2] for a in axles),
+             wtop=max(a[0] + a[2] for a in axles), face=face, hub=face + MIN_FRAME_SPACE)
+    z['ytop'] = z['wtop'] + ABOVE; z['inT'] = ti - DELTA - GAP
+    z['out0'] = face + OUTER_GAP; z['out1'] = z['hub'] - CRANK_GAP; z['outEnd'] = max(ti + 0.10, z['out1'] + 0.06)
+    # The cut: emptiest 5 mm of |x| in [ti-0.29, ti-0.21], nearest ti-0.25 on a tie.
+    xs = [np.abs(W[weight(W, z) > 0, 0]) for p, W, F, par in frame_meshes(z)]
+    lo = ti - 0.29; h = np.zeros(16, int)
+    for x in xs:
+        b = np.floor((x - lo) / 0.005).astype(int); b = b[(b >= 0) & (b < 16)]; np.add.at(h, b, 1)
+    best = min(range(16), key=lambda i: (h[i], abs(lo + (i + 0.5) * 0.005 - (ti - 0.25))))
+    z['cut'] = lo + (best + 0.5) * 0.005
+    return z
+
+def frame_meshes(z):
+    return [m for m in z['meshes'] if not (m[3] in z['wheelpar'] or wheelish(m[1], z['dia']) or re.search(BRAKES, m[0]))]
+
+def weight(P, z):
+    wz = np.where(P[:, 2] < z['z0'], 1 - (z['z0'] - P[:, 2]) / RZ, np.where(P[:, 2] > z['z1'], 1 - (P[:, 2] - z['z1']) / RZ, 1))
+    wy = np.where(P[:, 1] > z['ytop'], 1 - (P[:, 1] - z['ytop']) / RY, 1)
+    return np.clip(wz, 0, 1) * np.clip(wy, 0, 1)
+
+def map_in(ax, z):
+    ti = z['ti']; return np.interp(ax, [0, INNER, ti, ti + IN_BLEND, 9], [0, INNER, z['inT'], ti + IN_BLEND, 9])
+def map_inner(ax, z):
+    return np.interp(ax, [0, INNER, z['cut'], 9], [0, INNER, z['inT'], z['inT']])
+def map_outer(ax, z):
+    return np.interp(ax, [0, z['cut'], z['ti'], z['outEnd'], 9], [z['out0'], z['out0'], z['out1'], z['outEnd'], 9])
+
+def split(V, F, s, isl, oncut, cutplane, near):
+    V = list(V); s = list(s); isl = list(isl); oncut = list(oncut); out = []; cache = {}
+    def cut(i, j):
+        a, b = min(i, j), max(i, j)
+        if (a, b) in cache: return cache[(a, b)]
+        t = s[a] / (s[a] - s[b]); V.append(V[a] + (V[b] - V[a]) * t); s.append(0.0); isl.append(isl[a]); oncut.append(cutplane)
+        cache[(a, b)] = len(V) - 1; return len(V) - 1
+    for k, tri in enumerate(F):
+        c = [0 if (not near[k] or abs(s[v]) <= EPS) else (1 if s[v] > 0 else -1) for v in tri]
+        if not (1 in c and -1 in c): out.append(tuple(tri)); continue
+        if 0 in c:
+            q = c.index(0); a, b, cc = tri[q], tri[(q + 1) % 3], tri[(q + 2) % 3]; m = cut(b, cc); out += [(a, b, m), (a, m, cc)]
+        else:
+            r = next(r for r in range(3) if c[r] != c[(r + 1) % 3] and c[r] != c[(r + 2) % 3])
+            a, b, cc = tri[r], tri[(r + 1) % 3], tri[(r + 2) % 3]; p = cut(a, b); q = cut(cc, a)
+            out += [(a, p, q), (p, b, cc), (p, cc, q)]
+    return np.array(V), np.array(out, dtype=np.int64), np.array(isl), np.array(oncut)
+
+def bend(W, F, z):
+    lab = islands(W, F); top = np.full(lab.max() + 1, -9.0); np.maximum.at(top, lab, W[:, 1])
+    V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
+    planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
+    planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]
+    for axis, val, sg in planes:
+        T = V[F]; near = (T[:, :, 2].max(1) >= z['z0'] - RZ - 0.01) & (T[:, :, 2].min(1) <= z['z1'] + RZ + 0.01) & (T[:, :, 1].min(1) <= z['ytop'] + RY + 0.01)
+        V, F, isl, oncut = split(V, F, sg * V[:, axis] - val, isl, oncut, axis == 0, near)
+    w = weight(V, z); forcein = np.zeros(len(V), bool); dup = {}; extra = []
+    F = F.copy()
+    for t in np.where(oncut[F].any(1))[0]:
+        tri = F[t]; T = V[tri]
+        if abs(T[:, 0].mean()) >= z['cut'] or w[tri].min() < 1: continue
+        hit = False
+        for ay, az, r in z['axles']:
+            dy = max(T[:, 1].min() - ay, 0, ay - T[:, 1].max()); dz = max(T[:, 2].min() - az, 0, az - T[:, 2].max())
+            hit |= dy * dy + dz * dz < (r + DISC_MARGIN) ** 2
+        if not hit: continue
+        for k in range(3):
+            v = tri[k]
+            if oncut[v]:
+                if v not in dup: dup[v] = len(V) + len(extra); extra.append(v)
+                F[t, k] = dup[v]
+    if extra:
+        e = np.array(extra); V = np.vstack([V, V[e]]); w = np.r_[w, w[e]]; isl = np.r_[isl, isl[e]]
+        oncut = np.r_[oncut, oncut[e]]; forcein = np.r_[forcein, np.ones(len(e), bool)]
+    ax = np.abs(V[:, 0]); out = top[isl] < z['wtop'] - TOP_MARGIN
+    hi = ~forcein & (oncut | (ax >= z['cut']))
+    nx = np.where(out, np.where(hi, map_outer(ax, z), map_inner(ax, z)), map_in(ax, z))
+    V = V.copy(); V[:, 0] = np.sign(V[:, 0]) * (ax + (nx - ax) * w)
+    return V, F
+
+def wheel_map(ax, z):
+    ti, so = z['ti'], z['to'] + SLAB_SLACK_OUT
+    return np.interp(ax, [0, ti - 0.02, ti - 0.02 + 1e-4, so, so + 1e-4, so + 0.15, 9],
+                     [0, (ti - 0.02) * (ti - DELTA) / ti, ti - 0.02 - DELTA, z['face'], z['hub'], so + 0.15, 9])
+
+def apply(z, old=False):
+    res = []
+    for p, W, F, par in z['meshes']:
+        V = W.copy(); ax = np.abs(V[:, 0]); kind = 'other'
+        if par in z['wheelpar'] or wheelish(W, z['dia']): V[:, 0] = np.sign(V[:, 0]) * wheel_map(ax, z); kind = 'wheel'
+        elif re.search(BRAKES, p):
+            m = (ax > z['ti'] - 0.04) & (ax < z['to'] + 0.05); V[m, 0] -= np.sign(V[m, 0]) * DELTA; kind = 'brake'
+        elif (weight(W, z) > 0).any():
+            kind = 'frame'
+            if old: w = weight(W, z); V[:, 0] = np.sign(V[:, 0]) * (ax + (map_in(ax, z) - ax) * w)
+            else: V, F = bend(W, F, z)
+        res.append((p, V, F, kind))
+    return res
+
+def clipping(z, res):
+    nwb = z['ti'] - DELTA; tot = 0; worst = {}
+    for p, V, F, kind in res:
+        if kind != 'frame': continue
+        P, A = sample(V, F); ax = np.abs(P[:, 0]); h = np.zeros(len(P), bool)
+        for ay, az, r in z['axles']: h |= (np.hypot(P[:, 1] - ay, P[:, 2] - az) < r * 0.98) & (ax > nwb + 0.005) & (ax < z['face'] - 0.035)
+        a = A[h].sum(); tot += a
+        if a > 0.001: worst[p.split('/')[-1]] = round(a * 1e4)
+    return tot, worst
+
+COLOURS = {'wheel': (0.55, 0.55, 0.58), 'brake': (0.6, 0.45, 0.3), 'frame': (0.75, 0.25, 0.2), 'other': (0.35, 0.4, 0.35)}
+def render_views(z, res, prefix):
+    import numba
+    from PIL import Image
+    @numba.njit(cache=True)
+    def raster(P2, Z, F, col, W, H):
+        zb = np.full((H, W), 1e9); img = np.zeros((H, W, 3)) + np.array([0.75, 0.82, 0.9])
+        for t in range(F.shape[0]):
+            a, b, c = F[t, 0], F[t, 1], F[t, 2]
+            x0, y0, x1, y1, x2, y2 = P2[a, 0], P2[a, 1], P2[b, 0], P2[b, 1], P2[c, 0], P2[c, 1]
+            d = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+            if abs(d) < 1e-12: continue
+            for py in range(max(0, int(min(y0, y1, y2))), min(H - 1, int(max(y0, y1, y2)) + 1) + 1):
+                for px in range(max(0, int(min(x0, x1, x2))), min(W - 1, int(max(x0, x1, x2)) + 1) + 1):
+                    l0 = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) / d
+                    l1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) / d
+                    l2 = 1 - l0 - l1
+                    if l0 < 0 or l1 < 0 or l2 < 0: continue
+                    zz = l0 * Z[a] + l1 * Z[b] + l2 * Z[c]
+                    if zz < zb[py, px]:
+                        zb[py, px] = zz
+                        for k in range(3): img[py, px, k] = col[t, k]
+        return img
+    def shot(sel, eye, target, fov, W, H, name):
+        Vs, Fs, Cs, o = [], [], [], 0
+        for p, V, F, kind in res:
+            m = sel(V[F].mean(1))
+            if not m.any(): continue
+            Vs.append(V); Fs.append(F[m] + o); Cs.append(np.tile(COLOURS[kind], (m.sum(), 1))); o += len(V)
+        V, F, C = np.vstack(Vs), np.vstack(Fs), np.vstack(Cs)
+        eye, target = np.array(eye, float), np.array(target, float)
+        f = target - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
+        Q = V - eye; zc = Q @ f; s = (W / 2) / np.tan(np.radians(fov / 2))
+        P2 = np.c_[W / 2 + s * (Q @ r) / np.maximum(zc, 1e-3), H / 2 - s * (Q @ u) / np.maximum(zc, 1e-3)]
+        n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+        L = np.array([0.5, 0.8, 0.35]); L /= np.linalg.norm(L)
+        keep = zc[F].min(1) > 0.05
+        img = raster(P2, zc, F[keep], (C * (0.35 + 0.65 * np.abs(n @ L))[:, None])[keep], W, H)
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(f'{prefix}_{name}.png')
+    ax = z['axles']; y = ax[0][0]; r = ax[0][2]; zc = np.mean([a[1] for a in ax]); z1 = ax[1][1]
+    shot(lambda c: (c[:, 0] > 0) & (np.abs(c[:, 0]) < 0.8) & (c[:, 1] < y + r + 0.8), (14, y + 0.6, zc + 3), (0, y + 0.2, zc), 26, 1400, 600, 'side')
+    shot(lambda c: c[:, 1] < 3.0, (3.2, y + 0.6, z1 + 2.4), (0.5, y + 0.2, z1), 40, 1100, 750, 'quarter')
+    for i, zs in enumerate([z1, (ax[0][1] + z1) / 2]):
+        shot(lambda c: (np.abs(c[:, 2] - zs) < 0.12) & (c[:, 1] < y + r + 0.6), (0, y + 0.2, zs + 25), (0, y + 0.2, zs), 6, 1100, 700, ['section_axle', 'section_between'][i])
+
+if __name__ == '__main__':
+    args = sys.argv[1:]; old = '--old' in args; outdir = None
+    if '--render' in args: i = args.index('--render'); outdir = args[i + 1]; del args[i:i + 2]
+    args = [a for a in args if a != '--old']
+    np.random.seed(1)
+    for pack in args:
+        z = setup(pack)
+        print(f"{pack}: old wheel back {z['ti']:.3f}, moved wheel {z['ti'] - DELTA:.3f}..{z['face']:.3f}, cut {z['cut']:.3f}; "
+              f"inside -> [{INNER},{z['inT']:.3f}], frame -> [{z['out0']:.3f},{z['out1']:.3f}]")
+        for label, o in ([('old squeeze', True)] if old else []) + [('bend', False)]:
+            res = apply(z, o); t, w = clipping(z, res)
+            print(f"  {label}: {t * 1e4:.0f} cm2 inside the wheels {dict(sorted(w.items(), key=lambda kv: -kv[1])[:5])}")
+            if outdir and not o:
+                os.makedirs(outdir, exist_ok=True); render_views(z, res, os.path.join(outdir, pack))

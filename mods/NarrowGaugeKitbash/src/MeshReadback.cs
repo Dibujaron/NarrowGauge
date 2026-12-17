@@ -173,8 +173,156 @@ namespace NarrowGaugeKitbash
             return removed;
         }
 
-        /// keepReadable: leave a CPU copy (MeshCollider needs one).
-        public Mesh ToMesh(string name, bool keepReadable = false)
+        /// Triangle vertex indices (absolute) per submesh; null for a submesh that is not triangles.
+        public System.Collections.Generic.List<int>[] GetSubMeshTriangles()
+        {
+            bool wide = IndexFormat == IndexFormat.UInt32;
+            var result = new System.Collections.Generic.List<int>[SubMeshes.Length];
+            for (int si = 0; si < SubMeshes.Length; si++)
+            {
+                SubMeshDescriptor sm = SubMeshes[si];
+                if (sm.topology != MeshTopology.Triangles) continue;
+                var list = new System.Collections.Generic.List<int>(sm.indexCount);
+                for (int i = sm.indexStart; i < sm.indexStart + sm.indexCount; i++)
+                    list.Add((wide ? (int)BitConverter.ToUInt32(IndexBytes, i * 4) : BitConverter.ToUInt16(IndexBytes, i * 2)) + sm.baseVertex);
+                result[si] = list;
+            }
+            return result;
+        }
+
+        /// Appends vertices, each interpolated between two existing ones (a + (b - a) * t) in every attribute.
+        /// Recipes may name vertices appended earlier in the same list. Float and normalized formats are
+        /// interpolated; integer formats (bone indices and the like) are copied from the nearer end.
+        public void AppendVertices(System.Collections.Generic.List<(int a, int b, float t)> recipes)
+        {
+            if (recipes.Count == 0) return;
+            int n = VertexCount + recipes.Count;
+            var streams = new byte[VertexStreams.Length][];
+            for (int s = 0; s < streams.Length; s++)
+            {
+                streams[s] = new byte[n * Strides[s]];
+                Buffer.BlockCopy(VertexStreams[s], 0, streams[s], 0, Math.Min(VertexStreams[s].Length, VertexCount * Strides[s]));
+            }
+            var offsets = new int[Attributes.Length];
+            for (int k = 0; k < Attributes.Length; k++) offsets[k] = Source.GetVertexAttributeOffset(Attributes[k].attribute);
+            for (int r = 0; r < recipes.Count; r++)
+            {
+                var (a, b, t) = recipes[r];
+                int v = VertexCount + r;
+                for (int k = 0; k < Attributes.Length; k++)
+                {
+                    VertexAttributeDescriptor d = Attributes[k];
+                    int stride = Strides[d.stream];
+                    byte[] buf = streams[d.stream];
+                    int size = FormatSize(d.format);
+                    for (int c = 0; c < d.dimension; c++)
+                    {
+                        int oa = a * stride + offsets[k] + c * size, ob = b * stride + offsets[k] + c * size, ov = v * stride + offsets[k] + c * size;
+                        if (!Lerp(d.format, buf, oa, ob, ov, t))
+                            Buffer.BlockCopy(buf, t < 0.5f ? oa : ob, buf, ov, size);
+                    }
+                }
+            }
+            VertexStreams = streams;
+            VertexCount = n;
+        }
+
+        private static int FormatSize(VertexAttributeFormat f)
+        {
+            switch (f)
+            {
+                case VertexAttributeFormat.Float32: case VertexAttributeFormat.UInt32: case VertexAttributeFormat.SInt32: return 4;
+                case VertexAttributeFormat.Float16: case VertexAttributeFormat.UNorm16: case VertexAttributeFormat.SNorm16:
+                case VertexAttributeFormat.UInt16: case VertexAttributeFormat.SInt16: return 2;
+                default: return 1;
+            }
+        }
+
+        private static bool Lerp(VertexAttributeFormat f, byte[] b, int oa, int ob, int ov, float t)
+        {
+            switch (f)
+            {
+                case VertexAttributeFormat.Float32:
+                {
+                    float x = Mathf.LerpUnclamped(BitConverter.ToSingle(b, oa), BitConverter.ToSingle(b, ob), t);
+                    Buffer.BlockCopy(BitConverter.GetBytes(x), 0, b, ov, 4);
+                    return true;
+                }
+                case VertexAttributeFormat.Float16:
+                {
+                    float x = Mathf.LerpUnclamped(Mathf.HalfToFloat(BitConverter.ToUInt16(b, oa)), Mathf.HalfToFloat(BitConverter.ToUInt16(b, ob)), t);
+                    Buffer.BlockCopy(BitConverter.GetBytes(Mathf.FloatToHalf(x)), 0, b, ov, 2);
+                    return true;
+                }
+                case VertexAttributeFormat.UNorm16:
+                {
+                    float x = Mathf.LerpUnclamped(BitConverter.ToUInt16(b, oa), BitConverter.ToUInt16(b, ob), t);
+                    Buffer.BlockCopy(BitConverter.GetBytes((ushort)Mathf.Clamp(Mathf.RoundToInt(x), 0, 65535)), 0, b, ov, 2);
+                    return true;
+                }
+                case VertexAttributeFormat.SNorm16:
+                {
+                    float x = Mathf.LerpUnclamped(BitConverter.ToInt16(b, oa), BitConverter.ToInt16(b, ob), t);
+                    Buffer.BlockCopy(BitConverter.GetBytes((short)Mathf.Clamp(Mathf.RoundToInt(x), -32768, 32767)), 0, b, ov, 2);
+                    return true;
+                }
+                case VertexAttributeFormat.UNorm8:
+                    b[ov] = (byte)Mathf.Clamp(Mathf.RoundToInt(Mathf.LerpUnclamped(b[oa], b[ob], t)), 0, 255);
+                    return true;
+                case VertexAttributeFormat.SNorm8:
+                    b[ov] = (byte)(sbyte)Mathf.Clamp(Mathf.RoundToInt(Mathf.LerpUnclamped((sbyte)b[oa], (sbyte)b[ob], t)), -128, 127);
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// Replaces the index buffer: one absolute triangle list per submesh (null keeps a non-triangle
+        /// submesh's indices as they were). Switches to 32-bit indices when the vertex count needs it.
+        public void SetSubMeshTriangles(System.Collections.Generic.List<int>[] perSubMesh)
+        {
+            bool oldWide = IndexFormat == IndexFormat.UInt32;
+            if (VertexCount > 65535) IndexFormat = IndexFormat.UInt32;
+            bool wide = IndexFormat == IndexFormat.UInt32;
+            int size = wide ? 4 : 2;
+            int total = 0;
+            for (int si = 0; si < SubMeshes.Length; si++) total += perSubMesh[si]?.Count ?? SubMeshes[si].indexCount;
+            var outBytes = new byte[total * size];
+            int written = 0;
+            for (int si = 0; si < SubMeshes.Length; si++)
+            {
+                SubMeshDescriptor sm = SubMeshes[si];
+                var list = perSubMesh[si];
+                int start = written;
+                if (list == null)
+                {
+                    for (int i = sm.indexStart; i < sm.indexStart + sm.indexCount; i++)
+                    {
+                        int idx = (oldWide ? (int)BitConverter.ToUInt32(IndexBytes, i * 4) : BitConverter.ToUInt16(IndexBytes, i * 2)) + sm.baseVertex;
+                        WriteIndex(outBytes, written++, idx, wide);
+                    }
+                }
+                else
+                    foreach (int idx in list) WriteIndex(outBytes, written++, idx, wide);
+                sm.indexStart = start;
+                sm.indexCount = written - start;
+                sm.baseVertex = 0;
+                sm.firstVertex = 0;
+                sm.vertexCount = VertexCount;
+                SubMeshes[si] = sm;
+            }
+            IndexBytes = outBytes;
+            IndexCount = written;
+        }
+
+        private static void WriteIndex(byte[] b, int i, int idx, bool wide)
+        {
+            if (wide) Buffer.BlockCopy(BitConverter.GetBytes((uint)idx), 0, b, i * 4, 4);
+            else Buffer.BlockCopy(BitConverter.GetBytes((ushort)idx), 0, b, i * 2, 2);
+        }
+
+        /// keepReadable: leave a CPU copy (MeshCollider needs one). bounds: when the vertices moved past the source's.
+        public Mesh ToMesh(string name, bool keepReadable = false, Bounds? bounds = null)
         {
             const MeshUpdateFlags flags = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontNotifyMeshUsers;
             var m = new Mesh { name = name };
@@ -185,7 +333,7 @@ namespace NarrowGaugeKitbash
             m.SetIndexBufferData(IndexBytes, 0, 0, IndexBytes.Length, flags);
             m.subMeshCount = SubMeshes.Length;
             for (int i = 0; i < SubMeshes.Length; i++) m.SetSubMesh(i, SubMeshes[i], flags);
-            m.bounds = Source.bounds;
+            m.bounds = bounds ?? Source.bounds;
             m.UploadMeshData(markNoLongerReadable: !keepReadable);
             return m;
         }

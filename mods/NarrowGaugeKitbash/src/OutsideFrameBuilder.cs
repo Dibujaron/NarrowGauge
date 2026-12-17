@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace NarrowGaugeKitbash
 {
-    /// Generates the outside frame (one bar per side with a journal box at each driving axle) and the
-    /// cranks (on each axle end, turning with the wheel: hub boss + crank web in the counterweight's outer
-    /// plane: an arm from the counterweight through the hub to the crank pin, Hartford style).
+    /// Generates the cranks on each axle end, turning with the wheel: hub boss + crank web in the counterweight's
+    /// outer plane, an arm from the counterweight through the hub to the crank pin, Hartford style. The outside
+    /// frame itself is the stock one, bent out by FrameBender (a generated frame was used until 0.5.0).
     internal static class OutsideFrameBuilder
     {
         private const string PartName = "NarrowGauge_Generated";
@@ -14,9 +14,9 @@ namespace NarrowGaugeKitbash
         private const float ArmHalfWidth = 0.09f;
         private const float JournalRadius = 0.085f;
 
-        /// paint: the stock frame's paint (FrameSqueezer), used for the frame and the cranks' painted parts.
+        /// paint: the stock frame's paint (FrameBender), used for the cranks' painted parts.
         /// Without it they take the wheel's own paint sample, which on some models (G-16) is a bare-steel texel.
-        public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels, FrameSqueezer.FramePaint paint = null)
+        public static void Build(Transform body, List<(MeshFilter mf, NarrowResult res)> wheels, FrameBender.FramePaint paint = null)
         {
             if (wheels.Count == 0) return;
 
@@ -99,131 +99,10 @@ namespace NarrowGaugeKitbash
                 crank.transform.localScale = res.MeshFromAxle.lossyScale;
             }
 
-            // Frame: in body space, spanning all driving axles.
-            NarrowResult r0 = wheels[0].res;
-            float frameIn = r0.NewOuterFace + 0.012f, frameOut = r0.OutboardLimit - 0.006f;
-            float zMin = float.MaxValue, zMax = float.MinValue, ySum = 0f;
-            var axles = new List<Vector3>();
-            foreach (var (mf, res) in wheels)
-            {
-                Vector3 p = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal));
-                axles.Add(p);
-                zMin = Mathf.Min(zMin, p.z); zMax = Mathf.Max(zMax, p.z); ySum += p.y;
-            }
-            axles.Sort((a, b) => a.z.CompareTo(b.z));
-            float y = ySum / wheels.Count;
-            float reach = 0.85f * r0.RMax;
-
-            var frame = new PartBuilder(paint?.UV ?? r0.PaintUV, r0.SteelUV, FrameTextures.Enabled, y - r0.RMax);
-            foreach (float side in new[] { -1f, 1f })
-                BuildFrameSide(frame, side, frameIn, frameOut, y, zMin, zMax, reach, axles);
-            Attach(body, frame.ToMesh("NarrowGauge_OutsideFrame"), wheels[0].mf, r0, paint);
-
-            Loader.Log($"Built outside frame: {axles.Count} axles, z [{zMin:F2},{zMax:F2}], axle y {y:F2}, frame |x| [{frameIn:F3},{frameOut:F3}], textures {(FrameTextures.Enabled ? "generated" : "stock texel")}");
-        }
-
-        /// One side of the frame. |x| layers, out from the wheel: the web is recessed between the flanges; flanges,
-        /// pedestal jaws and springs come out to xFl; journal boxes, binders and covers nearly to frameOut; bolt
-        /// heads at most 4 mm past it (the stock counterweights turn from frameOut + 6 mm).
-        private static void BuildFrameSide(PartBuilder pb, float side, float xIn, float xOut, float y, float zMin, float zMax, float reach, List<Vector3> axles)
-        {
-            float xFl = xOut - 0.008f;
-            float xWeb = Mathf.Max(xIn + 0.02f, xOut - 0.025f);
-            float zEnd0 = zMin - reach, zEnd1 = zMax + reach;
-            float tz0 = Mathf.Max(zMin - 0.30f, zEnd0 + 0.05f);
-            float tz1 = Mathf.Min(zMax + 0.30f, zEnd1 - 0.05f);
-            const float Bev = 0.01f;
-
-            pb.Surface = FrameTextures.Surface.Paint;
-            // Web, top and bottom flanges between the tapered ends.
-            Bevel(pb, side, xIn, xWeb, y - 0.08f, y + 0.20f, tz0, tz1, 0.006f);
-            Bevel(pb, side, xIn, xFl, y + 0.20f, y + 0.26f, tz0, tz1, Bev);
-            Bevel(pb, side, xIn, xFl, y - 0.13f, y - 0.08f, tz0, tz1, Bev);
-            // Ends: the bottom sweeps up to the end of the frame.
-            Prism(pb, side, xIn, xFl, new[] { new Vector2(tz1, y - 0.13f), new Vector2(zEnd1, y + 0.08f), new Vector2(zEnd1, y + 0.26f), new Vector2(tz1, y + 0.26f) });
-            Prism(pb, side, xIn, xFl, new[] { new Vector2(tz0, y - 0.13f), new Vector2(tz0, y + 0.26f), new Vector2(zEnd0, y + 0.26f), new Vector2(zEnd0, y + 0.08f) });
-
-            // Bolt rows along the flanges (the bottom one stops at the pedestals).
-            for (float z = tz0 + 0.06f; z <= tz1 - 0.06f + 1e-4f; z += 0.16f)
-            {
-                Bolt(pb, side, xFl - 0.002f, xFl + 0.010f, y + 0.23f, z, 0.016f);
-                bool clear = true;
-                foreach (Vector3 a in axles) if (Mathf.Abs(z - a.z) < 0.30f) clear = false;
-                if (clear) Bolt(pb, side, xFl - 0.002f, xFl + 0.010f, y - 0.105f, z, 0.016f);
-            }
-
-            foreach (Vector3 a in axles)
-            {
-                pb.Surface = FrameTextures.Surface.Paint;
-                // Pedestal jaws either side of the journal box, two bolts each.
-                foreach (float s in new[] { -1f, 1f })
-                {
-                    float z0 = a.z + s * 0.17f, z1 = a.z + s * 0.24f;
-                    Bevel(pb, side, xIn, xFl, a.y - 0.31f, y - 0.08f, Mathf.Min(z0, z1), Mathf.Max(z0, z1), 0.008f);
-                    foreach (float by in new[] { a.y - 0.24f, a.y - 0.12f })
-                        Bolt(pb, side, xFl - 0.002f, xFl + 0.008f, by, a.z + s * 0.205f, 0.012f);
-                }
-                // Pedestal binder across the bottom of the jaws.
-                Bevel(pb, side, xIn, xOut - 0.004f, a.y - 0.36f, a.y - 0.30f, a.z - 0.27f, a.z + 0.27f, 0.008f);
-                foreach (float s in new[] { -1f, 1f })
-                    Bolt(pb, side, xOut - 0.006f, xOut + 0.003f, a.y - 0.33f, a.z + s * 0.205f, 0.02f);
-
-                // Journal box, its bolted cover (the axle comes through it to the crank) and the oil lid on top.
-                pb.Surface = FrameTextures.Surface.Oily;
-                Bevel(pb, side, xIn + 0.005f, xOut - 0.004f, a.y - 0.26f, a.y + 0.17f, a.z - 0.155f, a.z + 0.155f, 0.012f);
-                Bevel(pb, side, xOut - 0.008f, xOut + 0.001f, a.y - 0.22f, a.y + 0.13f, a.z - 0.125f, a.z + 0.125f, 0.005f);
-                foreach (float by in new[] { a.y - 0.19f, a.y + 0.10f })
-                    foreach (float s in new[] { -1f, 1f })
-                        Bolt(pb, side, xOut, xOut + 0.004f, by, a.z + s * 0.10f, 0.014f);
-                Bevel(pb, side, xIn + 0.02f, xOut - 0.012f, a.y + 0.17f, a.y + 0.20f, a.z - 0.06f, a.z + 0.06f, 0.008f);
-            }
-
-            // Leaf springs over the frame at each axle, hung at the ends, with equalizers between neighbours.
-            pb.Surface = FrameTextures.Surface.Paint;
-            float spacing = float.MaxValue;
-            for (int i = 1; i < axles.Count; i++) spacing = Mathf.Min(spacing, axles[i].z - axles[i - 1].z);
-            float len = Mathf.Min(0.80f, axles.Count > 1 ? 0.70f * spacing : 0.80f);
-            const int Leaves = 6; const float LeafT = 0.013f;
-            float sx0 = xIn + 0.012f, sx1 = xFl - 0.010f;
-            float leafBase = y + 0.265f;
-            foreach (Vector3 a in axles)
-            {
-                for (int k = 0; k < Leaves; k++)
-                {
-                    float l = len * (1f - k * 0.13f) * 0.5f;
-                    float yb = leafBase + (Leaves - 1 - k) * LeafT; // longest on top
-                    Bevel(pb, side, sx0, sx1, yb, yb + LeafT - 0.001f, a.z - l, a.z + l, 0.003f);
-                }
-                Bevel(pb, side, sx0 - 0.006f, sx1 + 0.006f, leafBase - 0.008f, leafBase + Leaves * LeafT + 0.012f, a.z - 0.05f, a.z + 0.05f, 0.006f);
-                foreach (float s in new[] { -1f, 1f })
-                {
-                    float zh = a.z + s * (len * 0.5f - 0.02f);
-                    Bevel(pb, side, sx0 + 0.008f, sx1 - 0.008f, y + 0.24f, leafBase + Leaves * LeafT + 0.015f, zh - 0.012f, zh + 0.012f, 0.004f);
-                }
-            }
-            for (int i = 1; i < axles.Count; i++)
-            {
-                float zs = axles[i - 1].z + len * 0.5f - 0.04f, ze = axles[i].z - len * 0.5f + 0.04f;
-                if (ze <= zs) continue;
-                Bevel(pb, side, sx0 + 0.004f, sx1 - 0.004f, y + 0.268f, y + 0.30f, zs, ze, 0.006f);
-                float mid = 0.5f * (zs + ze);
-                Bevel(pb, side, sx0 + 0.008f, sx1 - 0.008f, y + 0.25f, y + 0.31f, mid - 0.03f, mid + 0.03f, 0.005f);
-            }
+            Loader.Log($"Built cranks on {wheels.Count} driver meshes (the stock frame is bent out to |x| < {wheels[0].res.OutboardLimit:F3}), textures {(FrameTextures.Enabled ? "generated" : "stock texel")}");
         }
 
         private static (float, float) Span(float side, float absX0, float absX1) => side > 0 ? (absX0, absX1) : (-absX1, -absX0);
-
-        private static void Bevel(PartBuilder pb, float side, float absX0, float absX1, float y0, float y1, float z0, float z1, float bevel)
-        {
-            var (x0, x1) = Span(side, absX0, absX1);
-            pb.AddBevelBox(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1), bevel, 0);
-        }
-
-        private static void Prism(PartBuilder pb, float side, float absX0, float absX1, Vector2[] zy)
-        {
-            var (x0, x1) = Span(side, absX0, absX1);
-            pb.AddPrismX(x0, x1, zy, 0);
-        }
 
         /// Hex bolt head (or nut) along X: at (y, z) in the frame, or at radius r and angle deg about the axle
         /// (crank parts, angle from +Y towards +Z).
@@ -291,7 +170,7 @@ namespace NarrowGaugeKitbash
 
         /// Adds a renderer for the generated mesh under `parent`, borrowing materials, layer and
         /// rendering settings from the wheelset renderer.
-        private static GameObject Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res, FrameSqueezer.FramePaint paint)
+        private static GameObject Attach(Transform parent, Mesh mesh, MeshFilter source, NarrowResult res, FrameBender.FramePaint paint)
         {
             var go = new GameObject(PartName);
             go.layer = source.gameObject.layer;

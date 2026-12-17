@@ -27,7 +27,7 @@ namespace NarrowGaugeKitbash
         internal static float Delta { get; private set; } = (StandardGauge - GaugeRegistration.ThreeFoot) / 2f;
 
         internal static void UseGauge(float gauge) => Delta = (StandardGauge - gauge) / 2f;
-        private const float MinFrameSpace = 0.10f;  // room between the moved wheel and the outboard parts
+        private const float MinFrameSpace = 0.14f;  // room between the moved wheel and the outboard parts: the stock frame bends out into it
         private const float SlabSlackIn = 0.02f;
         private const float SlabSlackOut = 0.03f;   // hub bosses sit slightly proud of the tyre
         private const float Blend = 0.05f;          // stretch zone for welded pieces beyond the slab
@@ -36,7 +36,7 @@ namespace NarrowGaugeKitbash
         // while sitting differently in their own bodies (body "body" vs engine set "front").
         private static readonly Dictionary<(Mesh, string, float), NarrowResult> Cache = new Dictionary<(Mesh, string, float), NarrowResult>();
 
-        /// Narrows driver wheelsets (with generated outside frame and cranks) and other wheelsets
+        /// Narrows driver wheelsets (with the stock frame bent out and generated cranks) and other wheelsets
         /// (pony/trailing trucks: wheels only).
         public static void Apply(Transform body, string carIdentifier, float driverDiameter, float[] otherDiameters, bool dropFrontDriver)
         {
@@ -77,11 +77,11 @@ namespace NarrowGaugeKitbash
             }
             Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes, {companions} companion meshes");
             if (dropFrontDriver) FrontDriverRemover.Apply(body, allDrivers, lod0);
-            // Everything the wheelset narrowing made (wheels and their parts, "_narrow") stays out of the frame squeeze.
+            // Everything the wheelset narrowing made (wheels and their parts, "_narrow") stays out of the frame bend.
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
-            FrameSqueezer.FramePaint framePaint = FrameSqueezer.Apply(body, carIdentifier, allDrivers, wheelMeshes);
+            FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, wheelMeshes);
             OutsideFrameBuilder.Build(body, lod0, framePaint);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
