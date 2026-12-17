@@ -20,7 +20,7 @@ Quality pass, started 2026-12-16 (plan agreed with the author).
 5. [ ] Dn-46: built and working (d834bb5), taken out of 0.5.0 by the author until it has good photos (three-quarter front and rear in light, low driver close-up, in a train). New top engine: Dn-46 chosen. Maybe narrow its 3.58 m cab.: Dn-46 (or Cn-40), 30° curves, priced above the Kn-35.
 6. [x] ~~Tender K-28~~ dropped 2026-12-16 after an in-game try: the saddle stayed and the tender joint looked bad; hooking a tank engine to a tender is too much surgery.
 7. [ ] Ask the author for stills once item 3 is built: three-quarter front and rear and end-on, both ends, for every engine; low close-ups of the Kn-35 and Cn-25 drivers; cab interior from the engineer's seat.
-8. [ ] Release Kitbash 0.5.0.
+8. [~] Release Kitbash 0.6.0 (0.5.0 went to Nexus 2026-12-16): zipped 2026-12-17 with the bent frame and crank detail; new stills of all seven engines (author's numbers: #1 An-17, #2 Gn-16, #3 Gn-24, #10 Cn-25, #11 Kn-35, #100 Ln-27, #101 Pn-20) to replace the per-engine gallery shots.
 
 Dropped: T-21/T-22 (too high-stepping for outside frame), K-28T as a tank engine, G-25, F-71, A-23/A-26 inside-frame. Pn-20 stays as it is.
 
