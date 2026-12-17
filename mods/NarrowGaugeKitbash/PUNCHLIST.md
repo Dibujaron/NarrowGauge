@@ -7,6 +7,12 @@ Quality pass, started 2026-12-16 (plan agreed with the author).
 3. [x] ~~Narrower tenders and cabs~~ dropped (author agreed 2026-12-16): the stock bodies are 2.64–3.06 m wide over the cab (D-46 3.58 m). A K-37 is about 3.2 m wide and 4.26 m tall (Accucraft 1:20.3 model). Width is not the problem; height is (+0.45 m). Only the D-46 cab might need it.
 4. [ ] Quality pass on the outside-frame equipment (author: don't forget it)
    - [~] **Stock frame clips the narrowed drivers on every engine** (found 2026-12-16 in the author's stills: An-17, Cn-25, Pn-20, Kn-35, Dn-46; Gn-16's is hidden by its generated frame). `tools/clip_check.py`: 6–21 m² of frame inside the wheels per engine. `FrameSqueezer.cs` pulls the stock frame in behind the wheel backs; the check gives 0 after, except G-24 (~270 cm²) and D-46 (~760 cm²) from the blend band. Built, untested in game.: bolt rows, spring hangers/equalizers, shaped frame ends, better Hartford cranks and counterweights. Judged from the author's stills.
+   - [~] Outside frame and cranks look like flat black boxes (author 2026-12-17). All of it built 2026-12-17, untested in game (checked offline: harness renders of the frame mesh and textures). Needs stills: frame side close-up in sun, crank close-up turning, and the log line "Frame material from ..." (which texture slots the shader took):
+     - [~] a. Texture: map generated faces onto a patch of the stock frame plate's UVs (grime, wear, normal map), not one texel
+     - [~] b. Frame: pedestal jaws + binders, journal boxes with lids, bolt-head rows, stepped/tapered ends, bevelled edges
+     - [~] c. Cranks: axle keeper nut, crank-pin nut, counterweight with rim and bolts
+     - [~] d. Springs/equalizers over the journal boxes
+     - [~] e. Grime: darker oil streaks below the box lids, darker undersides
 5. [ ] Dn-46: built and working (d834bb5), taken out of 0.5.0 by the author until it has good photos (three-quarter front and rear in light, low driver close-up, in a train). New top engine: Dn-46 chosen. Maybe narrow its 3.58 m cab.: Dn-46 (or Cn-40), 30° curves, priced above the Kn-35.
 6. [x] ~~Tender K-28~~ dropped 2026-12-16 after an in-game try: the saddle stayed and the tender joint looked bad; hooking a tank engine to a tender is too much surgery.
 7. [ ] Ask the author for stills once item 3 is built: three-quarter front and rear and end-on, both ends, for every engine; low close-ups of the Kn-35 and Cn-25 drivers; cab interior from the engineer's seat.
