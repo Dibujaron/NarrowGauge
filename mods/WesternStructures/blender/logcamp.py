@@ -64,8 +64,10 @@ def jammer(b, rng):
     b.prism("timber", circle(0.24, 10), (0, 0, -0.5), (0, 0, H * 0.55))
     b.prism("timber", circle(0.19, 10), (0, 0, H * 0.55), (0, 0, H))
     b.box("timber", -0.6, 0.6, -0.6, 0.6, -0.3, 0.25)
-    # four guy lines to stumps (thin iron rods read as wire rope at a distance)
-    for ang in (45, 135, 225, 315):
+    # four guy lines to stumps (thin iron rods read as wire rope at a distance), all on the side away from the track:
+    # two out along the track's line, two behind, against the boom's pull (2026-12-16, author: the guys to the -Y
+    # stumps crossed the landing track and the one beyond it)
+    for ang in (5, 65, 115, 175):
         a = math.radians(ang); d = 11.0
         gx, gy = d * math.cos(a), d * math.sin(a)
         b.prism("iron", circle(0.025, 4), (0, 0, H - 0.3), (gx, gy, 0.4))

@@ -40,5 +40,5 @@ Recorded 2026-12-09. Order not chosen.
 - [x] **Soldier Creek coal mine**: the base game's Robinson Gap tipple and mine head, a mine office and a powder house, no camp (2026-12-12, `coalmine/scenery.py`). Site and track done 2026-12-12 at the km 29 horseshoe ([`coalmine/`](coalmine/README.md)). A milestone, so the spur and site are planned but not built at the start ([route](nine-mile-route.md#more-along-the-line-options)).
 - [ ] **The towns themselves**: Wellington done (2026-12-11, [town](wellington/README.md#the-town-2026-12-11)). Next Myton, then Vernal and Roosevelt. Needs the false-front kit (bespoke item 4) for the main streets; base-game storefronts and farmhouses as filler.
 - [ ] Line-side interest from the [options list](nine-mile-route.md#more-along-the-line-options): section houses every 12–15 km, the Nine Mile gravel pit, telegraph line and wagon road, rock art, shearing pens.
-- [ ] Industry scenery: Mount Royal smelter extras (stacks, ore trestle, slag dump), Dyer mine and concentrator, Ewing works.
-- [ ] Set-piece bridges (bespoke item 5).
+- [ ] Industry scenery: Mount Royal smelter extras (stacks, ore trestle, slag dump), Dyer mine and concentrator, Ewing works. (Ewing done 2026-12-16: WS `ewing.py`.)
+- [x] Set-piece bridges (bespoke item 5): dropped (author, 2026-12-16); the game's timber trestles stay.

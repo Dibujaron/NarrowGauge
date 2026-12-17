@@ -42,6 +42,15 @@ def curve_from(sid, nid):
     s = SEGS[sid]; A, B = (s['a'], s['b']) if s['a'] == nid else (s['b'], s['a'])
     pa, pb = np.array(NODES[A]['position']), np.array(NODES[B]['position'])
     return bezier(pa, pb, fwd(NODES[A]['rotation']), fwd(NODES[B]['rotation']))
+def chain_from(sid, nid, L=40.0):
+    """The leg's curve on past its first segment through plain (two-segment) nodes, to L m: a yard turnout's first
+    segment is 5-7 m, short of its frog (~14 m out), and the game lays the switch's legs out along the track."""
+    c = curve_from(sid, nid); prev, cur = nid, (SEGS[sid]['b'] if SEGS[sid]['a'] == nid else SEGS[sid]['a'])
+    while arclen(c)[-1] < L:
+        nxt = [k for k in segs_at.get(cur, []) if k != sid]
+        if len(segs_at.get(cur, [])) != 2 or not nxt: break
+        sid = nxt[0]; c = np.vstack([c, curve_from(sid, cur)[1:]]); prev, cur = cur, (SEGS[sid]['b'] if SEGS[sid]['a'] == cur else SEGS[sid]['a'])
+    return c
 def rails(c3, h=1.435 / 2):
     """Rail lines of the 3D centre curve: (left, right), each (x, z, y)."""
     c = c3[:, [0, 2]]; d = np.gradient(c, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; left = np.c_[-d[:, 1], d[:, 0]]
@@ -121,7 +130,7 @@ for nid, ss in segs_at.items():
     side = {k: np.dot((curve_from(k, nid)[5] - P)[[0, 2]], f[[0, 2]]) > 0 for k in ss}
     legs = [k for k in ss if list(side.values()).count(side[k]) == 2]
     if len(legs) != 2: print(f'{nid}: odd switch, sides {side}'); continue
-    ca, cb = curve_from(legs[0], nid), curve_from(legs[1], nid)
+    ca, cb = chain_from(legs[0], nid), chain_from(legs[1], nid)
     al, ar = rails(ca); bl, br = rails(cb)
     hit = cross(al, br) or cross(ar, bl)
     ok = bool(hit) and hit[1] <= 0.02

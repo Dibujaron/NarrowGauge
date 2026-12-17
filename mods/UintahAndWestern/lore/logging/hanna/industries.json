@@ -3,11 +3,11 @@
   "area": "uw-hanna-woods",
   "prefix": "S-sd-lgh-",
   "areaDef": {"name": "Hanna Woods", "at": [-59700.0, 25200.0], "radius": 900.0, "tagColor": "6b8e23ff", "order": 176},
-  "_doc": "Hanna Lumber Co.'s woods up the draw north of Hanna (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower off the Hanna Draw line (lgh1 km 1.70), the upper off the North Fork line (lgh2 km 1.00). Logs are captive, as at Mountain Home and the base game's Walker. Rates: 116,000 lb/day each at T5 (about 2-3 log cars), together what the Hanna mill saws (lore/sawmills/hanna).",
+  "_doc": "Hanna Lumber Co.'s woods up the draw north of Hanna (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower off the Hanna Draw line (lgh1 km 1.70), the upper off the North Fork line (lgh2 km 1.00). Logs are captive, as at Mountain Home and the base game's Walker. Rates: 116,000 lb/day each at T5 (about 2-3 log cars), together what the Hanna mill saws (lore/sawmills/hanna). Low-yield stages 3 and 4 (punchlist 66, 2026-12-17; author: \"a fan of low-yield timber routes ... with some forks\"): Mesa Spur Landing (58,000 lb/day, stub off lgh), Mesa Point Landing (58,000 lb/day, stub off lgh), half an early landing each; traced by lore/logging/trace.py, located by locate_lines.py. Punchlist 78 (author, 2026-12-17: \"2-3x as much logging track ... about 1.5x as many camps total, spread out\"): six landings, each at the end of its line (the North Fork Landing moved to the extended lgh2's end); Pine Bench (lgh5, on from the South Slope Spur's end) and Wolf Creek (lgh6, off lgh1 east along the bench) added at the low-yield rate. 'at' is each landing stub's middle.",
   "industries": {
     "uw-lgh-lower": {
       "name": "Hanna Draw Landing",
-      "at": [-59950.0, 25000.0],
+      "at": [-59977.0, 24965.3],
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgh-lower-00", 25, 108]},
       "components": {
@@ -16,11 +16,47 @@
     },
     "uw-lgh-upper": {
       "name": "North Fork Landing",
-      "at": [-58900.0, 26300.0],
+      "at": [-58005.1, 27018.4],
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgh-upper-00", 25, 108]},
       "components": {
         "logs": {"kind": "IndustryLoader", "name": "North Fork Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 348000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgh-mesa": {
+      "name": "Mesa Spur Landing",
+      "at": [-55341.9, 21046.1],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-mesa-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Mesa Spur Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 58000.0, "maxStorage": 116000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgh-point": {
+      "name": "South Slope Landing",
+      "at": [-58049.2, 20191.9],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-point-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "South Slope Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 58000.0, "maxStorage": 116000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgh-pine": {
+      "name": "Pine Bench Landing",
+      "at": [-56790.6, 18819.0],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-pine-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Pine Bench Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 58000.0, "maxStorage": 116000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgh-wolf": {
+      "name": "Wolf Creek Landing",
+      "at": [-57912.6, 23838.5],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgh-wolf-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Wolf Creek Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 58000.0, "maxStorage": 116000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     }
   }

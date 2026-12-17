@@ -1,5 +1,5 @@
 {
- "note": "no game roadbed (src/NoRoadbed.cs). The slag bank by tools/bank_heights.py; other 2 ft track (the Dyer mine line) by hand, kept on a rerun",
+ "note": "no game roadbed (src/NoRoadbed.cs). The slag bank by tools/bank_heights.py; other 2 ft track (the Dyer mine line) by hand, kept on a rerun. \"prefixes\"/\"nodePrefixes\": whole lines by id (the logging lines and their landing stubs, punchlist 65: ties on the dirt; tools/roadbed.py carves them 0.30 m under the rail)",
  "segments": [
   "S-yd-dm-0be8-0004",
   "S-yd-dm-0ec9-0008",
@@ -27,5 +27,13 @@
  "nodes": [
   "N-yd-sm-1be7-0008",
   "N-yd-sm-9935-0006"
+ ],
+ "prefixes": [
+  "S-lg",
+  "S-sd-lg"
+ ],
+ "nodePrefixes": [
+  "N-lg",
+  "N-sd-lg"
  ]
 }

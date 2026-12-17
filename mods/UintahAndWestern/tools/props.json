@@ -1425,6 +1425,314 @@
    "height": 5.5,
    "foundation": true,
    "note": "oil bulk plant: origin at the unloading riser, ~3.5 m from the track centre; tanks back along -z, oil house toward +x (prefab bounds, 2026-12-15)"
+  },
+  "dibujaron/ws-ewing-works": {
+   "front": "+z",
+   "min": [
+    -13.83,
+    -122.5
+   ],
+   "max": [
+    31.21,
+    14.5
+   ],
+   "height": 31.2,
+   "foundation": true,
+   "note": "Ewing Locomotive Works (U&W Wellington, lore/wellington/ewing.py): origin at rail head on the shop centreline at the west door face; shops along -Z, the north-side buildings and stack toward +X (prefab bounds, 2026-12-16)"
+  },
+  "dibujaron/ws-waterstop-windmill": {
+   "front": "+z",
+   "min": [
+    -6.5,
+    -3.6
+   ],
+   "max": [
+    2.0,
+    2.0
+   ],
+   "height": 14.6,
+   "foundation": true,
+   "note": "steel windmill over a well at the origin, wheel toward +z, vane -z, discharge pipe along -x into the ground (from waterstop.py, 2026-12-16)"
+  },
+  "dibujaron/ws-waterstop-pumphouse": {
+   "front": "+z",
+   "min": [
+    -7.6,
+    -2.9
+   ],
+   "max": [
+    2.9,
+    4.1
+   ],
+   "height": 7.3,
+   "foundation": true,
+   "note": "pump house, door +z, suction pipe +x, discharge -x into the ground, origin at the floor centre (from waterstop.py, 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-buggy": {
+   "front": "-x",
+   "min": [
+    -3.31,
+    -0.79
+   ],
+   "max": [
+    1.35,
+    0.82
+   ],
+   "height": 2.45,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-farmwagon": {
+   "front": "-x",
+   "min": [
+    -4.46,
+    -0.8
+   ],
+   "max": [
+    1.78,
+    0.83
+   ],
+   "height": 2.26,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-freightwagon": {
+   "front": "-x",
+   "min": [
+    -4.76,
+    -0.89
+   ],
+   "max": [
+    2.37,
+    0.92
+   ],
+   "height": 3.53,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-haywagon": {
+   "front": "-x",
+   "min": [
+    -4.46,
+    -1.15
+   ],
+   "max": [
+    2.35,
+    1.15
+   ],
+   "height": 2.52,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-modelt": {
+   "front": "-x",
+   "min": [
+    -1.69,
+    -0.86
+   ],
+   "max": [
+    2.12,
+    0.86
+   ],
+   "height": 2.0,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-vehicle-modeltt": {
+   "front": "-x",
+   "min": [
+    -1.99,
+    -0.89
+   ],
+   "max": [
+    2.85,
+    0.89
+   ],
+   "height": 2.06,
+   "foundation": false,
+   "note": "parked road vehicle, front -x (wagons' tongue/buggy shafts on the ground there), origin under the middle of the wheelbase (vehicles.py, build log 2026-12-16)"
+  },
+  "dibujaron/ws-enginehouse-1": {
+   "front": "+z",
+   "min": [
+    -3.5,
+    -24.0
+   ],
+   "max": [
+    3.5,
+    0.0
+   ],
+   "height": 8.0,
+   "foundation": true,
+   "note": "origin at rail head on the track centreline at the door face; into the building along -Z"
+  },
+  "dibujaron/ws-sawmill-mill": {
+   "front": "+x",
+   "min": [
+    -13.0,
+    -26.0
+   ],
+   "max": [
+    29.0,
+    18.0
+   ],
+   "height": 16.0,
+   "foundation": true,
+   "note": "origin on the ground at the mill body centre; body X -7..7, Z -25.5..18 (green chain deck to Z -25.5); jack ladder out along +X to X 29, its foot 1.5 m under the ground (in the pond); boiler house on -X (X -13..-7, Z -16..-6)"
+  },
+  "dibujaron/ws-sawmill-burner": {
+   "front": "+z",
+   "min": [
+    -4.9,
+    -4.9
+   ],
+   "max": [
+    4.9,
+    13.9
+   ],
+   "height": 13.4,
+   "foundation": true,
+   "note": "origin on the ground at the centre; conveyor stub out along +Z"
+  },
+  "dibujaron/ws-sawmill-shed": {
+   "front": "+x",
+   "min": [
+    -5.6,
+    -15.0
+   ],
+   "max": [
+    6.4,
+    15.0
+   ],
+   "height": 7.3,
+   "foundation": true,
+   "note": "origin on the ground at the centre; long along Z; loading platform at 3 ft car-floor height along +X, its edge at X 6.4: the track at X ~7.9"
+  },
+  "dibujaron/ws-boathouse": {
+   "front": "-z",
+   "min": [
+    -4.0,
+    -20.0
+   ],
+   "max": [
+    4.0,
+    2.7
+   ],
+   "height": 8.0,
+   "foundation": false,
+   "note": "origin at the shoreline under the middle of the shore wall, at the water level; the house over the water along -Z (z 0..-13.5), its dock on to z -20 on the +X side; shore steps to z +2.7"
+  },
+  "dibujaron/ws-resort-hotel": {
+   "front": "+x",
+   "min": [
+    -26.8,
+    -18.8
+   ],
+   "max": [
+    4.8,
+    18.8
+   ],
+   "height": 24.5,
+   "foundation": true,
+   "note": "origin at ground level under the middle of the front wall; the veranda and steps to x +4.8, the service wing to x -24, its loading dock to -26.5 and the dock roof (4.9 m up) to -26.8"
+  },
+  "dibujaron/ws-road-bridge-28": {
+   "front": "+z",
+   "min": [
+    -3.68,
+    -16.1
+   ],
+   "max": [
+    3.68,
+    16.1
+   ],
+   "height": 1.14,
+   "foundation": false,
+   "note": "timber wagon-road bridge, 6 m deck, 28 m span between the end bents (local z), plank wings 2 m further back into each bank; origin at the deck top mid-span; piles 7 m below the deck (blender/road_bridge.py --length 28 --sink 7, 2026-12-17)"
+  },
+  "dibujaron/ws-road-bridge-42": {
+   "front": "+z",
+   "min": [
+    -3.68,
+    -23.1
+   ],
+   "max": [
+    3.68,
+    23.1
+   ],
+   "height": 1.14,
+   "foundation": false,
+   "note": "timber wagon-road bridge, 6 m deck, 42 m span between the end bents (local z), plank wings 2 m further back into each bank; origin at the deck top mid-span; piles 7 m below the deck (blender/road_bridge.py --length 42 --sink 7, 2026-12-17)"
+  },
+  "dibujaron/ws-road-bridge-56": {
+   "front": "+z",
+   "min": [
+    -3.68,
+    -30.1
+   ],
+   "max": [
+    3.68,
+    30.1
+   ],
+   "height": 1.14,
+   "foundation": false,
+   "note": "timber wagon-road bridge, 6 m deck, 56 m span between the end bents (local z), plank wings 2 m further back into each bank; origin at the deck top mid-span; piles 7 m below the deck (blender/road_bridge.py --length 56 --sink 7, 2026-12-17)"
+  },
+  "dibujaron/ws-sawmill-mill-small": {
+   "front": "+x",
+   "min": [
+    -13.0,
+    -21.0
+   ],
+   "max": [
+    29.0,
+    13
+   ],
+   "height": 16.0,
+   "foundation": true,
+   "note": "sawmill.py --kind mill --hl 13: origin on the ground at the mill body centre; body X -7..7, Z -13..13 (green chain deck to Z -20.5); jack ladder out along +X to X 29 on the +Z half (Z ~10), its foot 1.5 m under the ground; boiler house on -X"
+  },
+  "dibujaron/ws-sawmill-mill-large": {
+   "front": "+x",
+   "min": [
+    -13.0,
+    -32.0
+   ],
+   "max": [
+    29.0,
+    24
+   ],
+   "height": 16.0,
+   "foundation": true,
+   "note": "sawmill.py --kind mill --hl 24: origin on the ground at the mill body centre; body X -7..7, Z -24..24 (green chain deck to Z -31.5); jack ladder out along +X to X 29 on the +Z half (Z ~10), its foot 1.5 m under the ground; boiler house on -X"
+  },
+  "dibujaron/ws-sawmill-chipbin": {
+   "front": "+z",
+   "min": [
+    -9.8,
+    -2.6
+   ],
+   "max": [
+    2.8,
+    2.6
+   ],
+   "height": 11.8,
+   "foundation": false,
+   "note": "sawmill.py --kind chipbin --pipe 9.5: chip bin on four legs straddling a track along Z at X 0 (legs at X +-2.35, Z +-2.2), origin at rail-head level on the track centre; bin floor 6.6 m up; the blower pipe runs to X -9.5 (toward the mill), 10.4-11.6 m up"
+  },
+  "dibujaron/ws-road-bridge-70": {
+   "front": "+z",
+   "min": [
+    -3.68,
+    -37.1
+   ],
+   "max": [
+    3.68,
+    37.1
+   ],
+   "height": 1.14,
+   "foundation": false,
+   "note": "timber wagon-road bridge, 6 m deck, 70 m between the end bents, for the Duchesne at Myton (punchlist 74); origin at the deck top mid-span; piles 8 m below (road_bridge.py --length 70 --sink 8)"
   }
  }
 }

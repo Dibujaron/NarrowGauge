@@ -76,6 +76,8 @@ if __name__ == '__main__':
     ap.add_argument('--riparian', type=float, help='keep Trees only this many metres or less above the valley bottom')
     ap.add_argument('--riparian-window', type=float, default=200)
     ap.add_argument('--upland', type=float, help='with --riparian: also keep Trees at or above this ground height (m): the montane forest')
+    ap.add_argument('--upland-box', action='append', default=[], metavar='X0,Z0,X1,Z1,H',
+                    help='with --riparian: in this world box keep Trees from H m up instead of --upland (repeatable): a district whose woods stand lower (Hanna, punchlist 73)')
     ap.add_argument('--only', default='', help='only these tiles, "tx,ty;tx,ty" (an incremental build, tools/build_terrain_tiles.py)')
     a = ap.parse_args()
     def _name(s):
@@ -103,6 +105,14 @@ if __name__ == '__main__':
             ix = np.ix_(rows.round().astype(int), cols.round().astype(int))
             valley = rel[ix] <= a.riparian
             if a.upland is not None: valley |= H[ix] >= a.upland
+            if a.upland_box:
+                import re as _re
+                tx_, ty_ = [int(v) for v in _re.findall(r'-?\d+', os.path.basename(p))[:2]]; size_ = 500.0
+                wx = tx_ * size_ + (np.arange(w) + .5) / w * size_; wz = ty_ * size_ + (np.arange(h) + .5) / h * size_
+                WX, WZ = np.meshgrid(wx, wz)
+                for bx in a.upland_box:
+                    x0_, z0_, x1_, z1_, hb = [float(v) for v in bx.split(',')]
+                    valley |= (WX >= x0_) & (WX <= x1_) & (WZ >= z0_) & (WZ <= z1_) & (H[ix] >= hb)
         # seeded by the tile's name, not its place in the list: a tile comes out the same however
         # many others were fetched (2026-12-09: the index seed reshuffled every tile on a new fetch)
         new = remap(bio, np.random.default_rng(zlib.crc32(os.path.basename(p).encode())), a.keep_grass, a.keep_shrub, a.dirt, not a.no_trees, valley)

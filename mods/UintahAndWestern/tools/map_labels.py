@@ -44,7 +44,7 @@ for name, title in titles.items():
     labels.append({'text': text, 'style': 'siding', 'x': round(float(x), 1), 'y': round(float(y), 1), 'z': round(float(z), 1)})
 
 for text, line, km, off in FEATURES:
-    nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-')))
+    nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-') and n.rsplit('-', 1)[1].isdigit()))   # station nodes only (split_curves.py adds '<station>x<i>' nodes between them)
     if not nodes: print(f'  {text}: no {line} line'); continue
     st = np.array([s for s, _ in nodes]); j = int(np.clip(np.searchsorted(st, km * 1000), 1, len(st) - 1))
     p0, p1 = np.array(N[nodes[j - 1][1]]['position']), np.array(N[nodes[j][1]]['position'])

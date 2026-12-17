@@ -3,11 +3,11 @@
   "area": "uw-lake-fork-woods",
   "prefix": "S-sd-lgm-",
   "areaDef": {"name": "Lake Fork Woods", "at": [-32700.0, 35200.0], "radius": 900.0, "tagColor": "3f6b3aff", "order": 175},
-  "_doc": "Mountain Home Lumber Co.'s woods on the moraines west of the Moon Lake line (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower landing off the Moraine Spur (lgm1 km 1.40), the upper off the Ridge Switchback (lgm2 km 0.75). Logs are captive, as the base game's Walker and Connelly Creek: loaders that order no empties and leave loads unwaybilled; the player's own log cars take them by auto destination to the Mountain Home mill's log unloader. Rates: each landing 232,000 lb/day at T5 (about five 49,500 lb log cars), together what the mill saws (lore/sawmills/mountainhome).",
+  "_doc": "Mountain Home Lumber Co.'s woods on the moraines west of the Moon Lake line (punchlist items 3, 41; lore/logging/README.md). Two landings on single-ended stubs (tools/siding_to_map.py --stub a --stub-length 80 --radius 50 --offset 5): the lower landing off the Moraine Spur (lgm1 km 1.40), the upper off the Ridge Switchback (lgm2 km 0.75). Logs are captive, as the base game's Walker and Connelly Creek: loaders that order no empties and leave loads unwaybilled; the player's own log cars take them by auto destination to the Mountain Home mill's log unloader. Rates: each landing 232,000 lb/day at T5 (about five 49,500 lb log cars), together what the mill saws (lore/sawmills/mountainhome). Low-yield stages 3 and 4 (punchlist 66, 2026-12-17; author: \"a fan of low-yield timber routes ... with some forks\"): Upper Moraine Landing (116,000 lb/day, stub off lgm), Ridge End Landing (116,000 lb/day, stub off lgm), half an early landing each; traced by lore/logging/trace.py, located by locate_lines.py. Punchlist 78: Brown Duck (lgm5) and Yellowstone (lgm6) added, both off the Moon Lake line north-east of it, at the low-yield rate; Upper Moraine and Ridge End re-traced and their landings moved to their lines' ends. 'at' is each landing stub's middle.",
   "industries": {
     "uw-lgm-lower": {
       "name": "Moraine Spur Landing",
-      "at": [-32450.0, 34800.0],
+      "at": [-32443.8, 34807.0],
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgm-lower-00", 25, 110]},
       "components": {
@@ -16,11 +16,47 @@
     },
     "uw-lgm-upper": {
       "name": "Ridge Landing",
-      "at": [-33150.0, 35150.0],
+      "at": [-33172.3, 35088.7],
       "usesContract": false,
       "spans": {"logs": ["rail:rail-sd-lgm-upper-00", 25, 108]},
       "components": {
         "logs": {"kind": "IndustryLoader", "name": "Ridge Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 232000.0, "maxStorage": 464000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgm-upmor": {
+      "name": "Upper Moraine Landing",
+      "at": [-33687.8, 36521.9],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-upmor-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Upper Moraine Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 232000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgm-ridgend": {
+      "name": "Ridge End Landing",
+      "at": [-32191.9, 33873.6],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-ridgend-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Ridge End Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 232000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgm-brownduck": {
+      "name": "Brown Duck Landing",
+      "at": [-34188.0, 37983.7],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-brownduck-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Brown Duck Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 232000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
+      }
+    },
+    "uw-lgm-yellowstone": {
+      "name": "Yellowstone Landing",
+      "at": [-32234.1, 36865.8],
+      "usesContract": false,
+      "spans": {"logs": ["rail:rail-sd-lgm-yellowstone-00", 25, 105]},
+      "components": {
+        "logs": {"kind": "IndustryLoader", "name": "Yellowstone Landing L1", "loadId": "rr/logs", "carLoadRate": 3000000.0, "productionRate": 116000.0, "maxStorage": 232000.0, "orderEmpties": false, "orderAwayLoaded": false, "sharedStorage": false, "trackSpans": ["logs"]}
       }
     }
   }

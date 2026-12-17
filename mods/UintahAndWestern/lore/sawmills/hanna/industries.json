@@ -1,49 +1,56 @@
 {
   "site": "ha",
   "area": "uw-tp-hanna",
-  "prefix": "S-sd-hanna-mill-",
-  "_doc": "The Hanna Lumber Co. sawmill (punchlist 3 and 41; lore/logging/README.md), on its house track (tools/siding_to_map.py, see 'prefix'), written by tools/industry_to_map.py. Set up as the base game's Whittier mill (author, 2026-12-14: contract-based, captive logs, no mill service until the logging is built): it saws only the logs its landings send (captive: the landings order no empties and send no waybills, the log cars' auto destination is this unloader), a formula at Whittier's ratio, 232,000 lb/day of logs to 182,000 lb of lumber, shipped out on the contract (lumber loader with no production of its own). No supplies in, no baseline. The mill, its house track and its buildings (lt-hnm-*) come with the first logging milestone, uw-log-hanna (src/Progression.cs).",
+  "prefix": "S-yd-ha-",
+  "_doc": "The Hanna Lumber Co. sawmill (punchlist 3 and 41; lore/logging/README.md), on its own tracks as East Whittier's mill (lore/sawmills/plan.py, yard site ha, 2026-12-16): logs in on R1 beside the pond, lumber out on SO1 and SO2 at the sheds, written by tools/industry_to_map.py. Set up as the base game's Whittier mill (author, 2026-12-14: contract-based, captive logs, no mill service until the logging is built): it saws only the logs its landings send (captive: the landings order no empties and send no waybills, the log cars' auto destination is this unloader), a formula at Whittier's ratio, 232,000 lb/day of logs to 182,000 lb of lumber, shipped out on the contract (lumber loader with no production of its own). No supplies in, no baseline. The mill, its tracks and its buildings (lt-hnm-*) come with the first logging milestone, uw-log-hanna (src/Progression.cs). Wood chips (punchlist 71d, 2026-12-17: \"Woodchip traffic is interesting in the base game, I feel like people will want it\"): as the base game's Whittier mill, the formula also makes rr/gondola-woodchips at Whittier's ratio (480,000 lb of chips to 2,376,000 of logs), 46,900 lb/day here, loaded into GB* gondolas under the chip bin on C1 and shipped out on the contract. Spans re-cut for the 2026-12-17 plan (the lumber on SO1 at the sheds, the chips at C1's end, the logs along the pond on R1). Formula raised 232,000 -> 348,000 lb of logs a day for the low-yield landings of punchlist 66 (outputs and storage x1.50). Chip and log tracks joined into one through track R1 (punchlist 72a, 2026-12-17: full chip gondolas had nowhere to go): one span from the chip bin to the track's far end, shared by the chip loader and the log unloader (the game's Tracks list shows one entry per span set). Chips and logs split again (punchlist 75a and 77, author 2026-12-17: \"Should be SO1, R1, and C1\", \"can be separate ends of same track\"): C1 is the through track's end under the chip bin (three gondolas), R1 its end along the pond; component names are the bare track codes (\"All tracks should be shortnames\"). Formula raised x4/3 for punchlist 78's two more low-yield landings per district (inputs, outputs and storage).",
   "industries": {
     "uw-hanna-mill": {
       "name": "Hanna Lumber Co.",
-      "at": [
-        -59030.5,
-        22712.3
-      ],
+      "at": "Hanna mill: mill",
       "usesContract": true,
       "spans": {
-        "mill": [
-          "rail:rail-sd-hanna-mill-00",
-          50,
-          200
+        "c1": [
+          "Hanna mill: chip and log track R1",
+          68,
+          104
+        ],
+        "r1": [
+          "Hanna mill: chip and log track R1",
+          114,
+          240
+        ],
+        "so1": [
+          "Hanna mill: lumber track SO1",
+          15,
+          57
         ]
       },
       "components": {
         "lumber": {
           "kind": "IndustryLoader",
-          "name": "Hanna Lumber Co. M1",
+          "name": "Hanna Lumber Co. SO1",
           "carLoadRate": 728000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/lumber-dimensional",
           "productionRate": 0.0,
-          "maxStorage": 910000.0,
+          "maxStorage": 1820000.0,
           "orderEmpties": true,
           "trackSpans": [
-            "mill"
+            "so1"
           ],
           "carTypeFilter": "XM*,FM*"
         },
         "logs": {
           "kind": "IndustryUnloader",
-          "name": "Hanna Lumber Co. M1",
+          "name": "Hanna Lumber Co. R1",
           "loadId": "rr/logs",
           "carUnloadRate": 72000000.0,
           "storageConsumptionRate": 0.0,
-          "maxStorage": 464000.0,
+          "maxStorage": 928000.0,
           "orderAwayEmpties": false,
           "orderLoads": false,
           "trackSpans": [
-            "mill"
+            "r1"
           ]
         },
         "formula": {
@@ -52,18 +59,37 @@
           "inputTerms": [
             {
               "loadId": "rr/logs",
-              "unitsPerDay": 232000.0
+              "unitsPerDay": 464000.0
             }
           ],
           "outputTerms": [
             {
               "loadId": "rr/lumber-dimensional",
-              "unitsPerDay": 182000.0
+              "unitsPerDay": 364000.0
+            },
+            {
+              "loadId": "rr/gondola-woodchips",
+              "unitsPerDay": 93900.0
             }
           ],
           "trackSpans": []
+        },
+        "chips": {
+          "kind": "IndustryLoader",
+          "name": "Hanna Lumber Co. C1",
+          "carLoadRate": 105000.0,
+          "orderAwayLoaded": true,
+          "loadId": "rr/gondola-woodchips",
+          "productionRate": 0.0,
+          "maxStorage": 188000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "c1"
+          ],
+          "carTypeFilter": "GB*"
         }
-      }
+      },
+      "_doc": ""
     }
   }
 }

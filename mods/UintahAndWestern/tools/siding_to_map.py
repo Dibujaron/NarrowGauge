@@ -68,7 +68,10 @@ R, off = a.radius, a.offset
 th = math.acos(1 - off / (2 * R)); T = 2 * R * math.sin(th); th_d = math.degrees(th)   # reverse curve to the offset
 
 # ---- the line: its nodes in station order, and its game curve ----------------------------------------------------------
-def station(nid): return int(nid.rsplit('-', 1)[1])
+def station(nid):
+    t = nid.rsplit('-', 1)[1]                                # split_curves.py's '<station>x<i>' nodes sit just past <station>
+    if 'x' in t: s_, i_ = t.split('x'); return int(s_) + 0.01 * int(i_)
+    return int(t)
 if a.parent:                                                 # a siding as the parent: its chain, stationed in metres
     _own = re.compile(re.escape(a.parent) + r'[0-9a-f]{4}-\d{3}$')
     line_segs = {k: v for k, v in SEGS.items() if _own.match(k)}

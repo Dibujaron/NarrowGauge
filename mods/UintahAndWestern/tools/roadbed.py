@@ -56,7 +56,7 @@ ap.add_argument('--bench-dirt', type=float, default=1.5, help='Dirt this far bey
 ap.add_argument('--slope-green', type=float, default=0.6, help='share of bare cut/fill slope that takes grass or shrub')
 ap.add_argument('--fill-half', type=float, default=T_['fill_half'])
 ap.add_argument('--fill-slope', type=float, default=T_['fill_slope'], help='rise per metre (1.5:1)')
-ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre)')
+ap.add_argument('--wall-slope', type=float, default=1 / T_['wall_batter'], help='face of a dry wall holding the low side of a fill on steep sidehill (rise per metre). Approved 2026-12-09/10; kept (author, 2026-12-16: "fix mistake, but don\'t change things that were approved before")')
 ap.add_argument('--earth-fixed', action='store_true', help='--earth and --cut-slope everywhere (the old way), not from the ground slope')
 ap.add_argument('--no-wall', default='', help='km ranges of the main line with no wall, comma separated (hand fixes)')
 ap.add_argument('--wall-min', type=int, default=3, help='walled runs shorter than this many stations are drawn as fill (2026-12-10: was 2; two-station walls at km 78.93 and 85.96 read as odd-man-out, author)')
@@ -64,6 +64,9 @@ ap.add_argument('--wall-gap', type=int, default=4, help='stations (25 m) of fill
 ap.add_argument('--line', help="optimize.py line JSON with the walled sides (wside); default: the one mainline/A.json was split from")
 ap.add_argument('--dirt-over', type=float, default=0.3, help='mark Dirt where the ground moved more than this (m)')
 ap.add_argument('--tiles', default='', help='carve only these tiles, "tx,ty;tx,ty", and restore nothing (tests: set UW_TERRAIN to a scratch folder holding Terrain.json and those tiles)')
+ap.add_argument('--wall-spill', type=float, default=28.0, help='a fill whose slope would run out further than this (m) before meeting the ground is held by a wall (0 = off). 2026-12-16: 12 walled ordinary high fills that land within 20 m too ("too steep now"); 28 keeps it to the long sidehill tongues')
+ap.add_argument('--list-wall-tiles', action='store_true', help='print the tiles the walls by the ground touch, and stop')
+ap.add_argument('--wall-all', default='', help='km ranges (comma separated) of the main line where every fill is held by a dry wall (author, 2026-12-16: the canyon above Dutch)')
 ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersample offsets, in grid cells (0 = off)')
 a = ap.parse_args()
 
@@ -83,7 +86,7 @@ _Rs = [np.load(f).astype(np.float64) for f in _rails]
 # the ground is then what the map's tiles say, so carve it just under the ties. The Dyer mine line (2 ft, no ballast;
 # punchlist 43, 2026-12-14): under the game's roadbed (0.217 m under the rail head, ties ~3 cm proud of it, a few cm of
 # ground noise) its ties were buried. Done by raising the file's rail by the difference from --below.
-BELOW = {'rail-yd-dm-*': 0.30}
+BELOW = {'rail-yd-dm-*': 0.30, 'rail-lg*': 0.30, 'rail-sd-lg*': 0.30}   # + the logging lines and their landings (noroadbed.json prefixes, punchlist 65)
 import fnmatch as _fn
 for _i, _f in enumerate(_rails):
     for _g, _b in BELOW.items():
@@ -100,7 +103,13 @@ _n = np.c_[-_hd[:, 1], _hd[:, 0]]
 _gl, _gr = _G(R[:, 0] + 20 * _n[:, 0], R[:, 1] + 20 * _n[:, 1]), _G(R[:, 0] - 20 * _n[:, 0], R[:, 1] - 20 * _n[:, 1])
 EA, RS = _cost.soil(np.nan_to_num(np.degrees(np.arctan(np.abs(_gl - _gr) / 40.0))))
 if a.earth_fixed: EA = np.full(len(R), a.earth); RS = np.full(len(R), a.cut_slope)
+# Logging lines and their landings (author, 2026-12-17, Hanna spurs: "unrealistic walls"): earth only, no rock faces in
+# their cuts and no dry walls on their fills; a logging railroad's grading was a few men and a team, not masonry.
+EARTHONLY = ('rail-lg*', 'rail-sd-lg*')
+LG = np.concatenate([np.full(len(r_), any(_fn.fnmatch(os.path.basename(f_), g_) for g_ in EARTHONLY)) for f_, r_ in zip(_rails, _Rs)])
+EA = np.where(LG, 1e9, EA)                                       # all earth: the cut is an earth slope from the ditch up
 R_fill = R[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]                 # track that stands on ground (not trestle)
+LG_fill = LG[(R[:, 3] < 0.5) | (R[:, 3] > 1.5)]
 tree_fill = cKDTree(R_fill[:, :2])
 # Under a short trestle (under 30 m: the wash openings) the end banks spill only over its outer quarters:
 # from 8 m up at the fill slope the two spills met mid-span and buried a 12 m opening (2026-12-10, author
@@ -119,6 +128,7 @@ if not line:
     try: line = os.path.join(ROOT, 'lore', 'terrain-survey', json.load(open(os.path.join(ROOT, 'lore', 'terrain-survey', 'mainline', 'A.json')))['params']['from'])
     except Exception: line = None
 W_tree = None
+_nowall = []                                   # stations under a --no-wall hand fix
 _wl = [line] + [json.load(open(f[:-4] + '.json')).get('line') for f in _rails[1:] if os.path.exists(f[:-4] + '.json')]
 _W = []
 for line in [l_ for l_ in _wl if l_ and os.path.exists(l_)]:
@@ -143,14 +153,54 @@ for line in [l_ for l_ in _wl if l_ and os.path.exists(l_)]:
                 for p_, q_ in zip(st_, en_):
                     if q_ - p_ < a.wall_min: Ws[p_:q_] &= ~bit
         # hand fixes (author, 2026-12-10: "satisfied with hand-tweaks"): no wall over these km of this line
+        # and walls everywhere on these km (2026-12-16, author above Dutch, km 69-88: sidehill fills on the canyon's
+        # bluffs ran 10-20 m down the face as tongues ending sideways in cliffs; a canyon line holds them with walls)
+        if a.wall_all and line == _wl[0]:
+            kmw = np.array(Lj['km'])
+            for r_ in a.wall_all.split(','):
+                k0, k1 = (float(v) for v in r_.split('-')); Ws[(kmw >= k0) & (kmw <= k1)] = 3
         if a.no_wall and line == _wl[0]:
             kmw = np.array(Lj['km'])
             for r_ in a.no_wall.split(','):
-                k0, k1 = (float(v) for v in r_.split('-')); Ws[(kmw >= k0) & (kmw <= k1)] = 0
+                k0, k1 = (float(v) for v in r_.split('-')); Ws[(kmw >= k0) & (kmw <= k1)] = 0; _nowall.append(Wx[(kmw >= k0) & (kmw <= k1)])
         print(f'walls from {line}: {np.sum(Ws > 0)} stations')
         _W.append((Wx, Wn, Ws))
+# Walls by the ground (2026-12-16, author: the Dutch fix must generalize): along every track on the ground, every 2 m, on a
+# side where the fill's slope would still stand above the ground --wall-spill m out from the formation's edge (sidehill
+# falling about as fast as the fill slope, the rim of a bluff, a gully's fall), the fill is held by a dry wall at the
+# formation's edge. Drawn as fill those spilled 10-20 m down the face as tongues ending sideways in cliffs (above
+# Dutch, km 69-75).
+if a.wall_spill > 0:
+    _k = np.flatnonzero(R[:, 3] < 0.5)[::2]
+    _k = _k[(_k > _lo[_k]) & (_k < _hi[_k])]
+    _hd = R[_k + 1, :2] - R[_k - 1, :2]; _hd /= np.maximum(np.linalg.norm(_hd, axis=1), 1e-9)[:, None]
+    _n = np.c_[-_hd[:, 1], _hd[:, 0]]; _top = R[_k, 2] - a.below
+    _bits = np.zeros(len(_k), int)
+    for bit, sg in ((1, 1.0), (2, -1.0)):
+        d_ = a.fill_half + a.wall_spill
+        far = _G(R[_k, 0] + sg * _n[:, 0] * d_, R[_k, 1] + sg * _n[:, 1] * d_)
+        _bits |= np.where(_top - a.wall_spill * a.fill_slope > far + 0.3, bit, 0)
+    print(f'walls by the ground: {int((_bits > 0).sum())} points of track ({2 * int((_bits > 0).sum()) / 1000:.1f} km)')
+    # every track point carries its walls (so a cell takes the walls of the track nearest it), with the optimizer's own
+    # walls of the nearest station OR-ed in, and none under a --no-wall hand fix
+    if _W:
+        Wx0, Wn0, Ws0 = (np.concatenate([w_[i] for w_ in _W]) for i in range(3))
+        d0_, i0_ = cKDTree(Wx0).query(R[_k, :2])
+        side0 = np.where(((R[_k, 0] - Wx0[i0_, 0]) * 0 + _n[:, 0] * Wn0[i0_, 0] + _n[:, 1] * Wn0[i0_, 1]) >= 0, Ws0[i0_], ((Ws0[i0_] & 1) << 1) | ((Ws0[i0_] & 2) >> 1))
+        _bits |= np.where(d0_ < 15.0, side0, 0)
+    if _nowall:
+        dn_, _ = cKDTree(np.vstack(_nowall)).query(R[_k, :2]); _bits[dn_ < 15.0] = 0
+    _bits[LG[_k]] = 0                                             # no walls on the logging lines (EARTHONLY)
+    _W = [(R[_k, :2], _n, _bits)]
+    if a.list_wall_tiles:                                     # the tiles a wall touches, the optimizer's too (to carve only those)
+        _wp = R[_k][_bits > 0]
+        print('WALL_TILES ' + ';'.join(sorted({f'{int((x + dx) // 500)},{int((z + dz) // 500)}' for x, z in _wp[:, :2] for dx in (-70, 0, 70) for dz in (-70, 0, 70)})))
+        sys.exit(0)
 if _W:
     Wx, Wn, Ws = (np.concatenate([w_[i] for w_ in _W]) for i in range(3)); W_tree = cKDTree(Wx)
+    # per side, the walled points alone: a fill beside a walled stretch ends along the line in a fill slope, not in the
+    # wall's sideways face (2026-12-16, author above Dutch: "too steep now")
+    W_side = [(cKDTree(Wx[(Ws & b_) > 0]), np.flatnonzero((Ws & b_) > 0), b_) for b_ in (1, 2) if ((Ws & b_) > 0).any()]
 # Pads (2026-12-15, the Dyer portal house): a building standing in a cut at a track's end, its footprint a flat floor
 # and the hill back at its back and sides. Without one the cut ran on past the building as a pit (the "crater" behind
 # the old adit collar). lore/terrain-survey/pads.json, written by the scenery scripts: per pad the point (x, z) on the
@@ -263,13 +313,18 @@ for (tx, ty) in sorted(tiles):
             if W_tree is not None:
                 _, iw = W_tree.query(np.c_[xs + ox, zs + oz])
                 side = np.where(((xs + ox - Wx[iw, 0]) * Wn[iw, 0] + (zs + oz - Wx[iw, 1]) * Wn[iw, 1]) >= 0, 1, 2)
-                walled = (Ws[iw] & side) > 0
+                walled = ((Ws[iw] & side) > 0) & ~LG_fill[jn]
                 wall = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
                 rock_acc += walled & (dn > a.fill_half) & (wall > g + 0.3)
+                for t_, ix_, b_ in W_side:                     # taper: from the nearest wall on this side, along the line
+                    dw_, j_ = t_.query(np.c_[xs + ox, zs + oz]); j_ = ix_[j_]
+                    on_ = np.where(((xs + ox - Wx[j_, 0]) * Wn[j_, 0] + (zs + oz - Wx[j_, 1]) * Wn[j_, 1]) >= 0, 1, 2) == b_
+                    along_ = np.sqrt(np.maximum(0, dw_ ** 2 - dn ** 2))
+                    fill = np.where(~walled & on_, np.minimum(fill, wall + along_ * a.fill_slope), fill)
                 fill = np.where(walled, wall, fill)
             wallc = R_fill[jn, 2] - a.below - np.maximum(0, dn - a.fill_half) * a.wall_slope
-            rock_acc += ~landed & (dn > a.fill_half) & (wallc > g + 0.3)
-            fill = np.where(landed, fill, np.minimum(fill, wallc))
+            rock_acc += ~landed & ~LG_fill[jn] & (dn > a.fill_half) & (wallc > g + 0.3)
+            fill = np.where(landed | LG_fill[jn], fill, np.minimum(fill, wallc))
             fill = np.where(open_mid[ii], -np.inf, fill)            # a short trestle's middle stays open ground
             cut = np.where(c_ok, cut, np.inf); fill = np.where(f_ok, fill, -np.inf)
             acc += np.maximum(np.minimum(g, cut), fill)

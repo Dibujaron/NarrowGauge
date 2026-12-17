@@ -101,6 +101,8 @@ Superseded by [the smelter on the bluff](#the-smelter-on-the-bluff-2026-12-12): 
 
 **In line with the docks** (author, 2026-12-09), at the end of the 3 ft main between it and the Rio Grande siding. Standard-gauge engines and cars come in off the siding on their own wheels. They leave on 3 ft trucks along the main, whose east end runs into the erecting shop. Each gauge has its own track into the shop, with a crane between them: **no dual-gauge track** (author, 2026-12-09). The 3 ft track is the equipment delivery point.
 
+**Built 2026-12-16.** The main ran on to s 2432 (it stopped at s 2330, so the planned shop had both tracks for ~30 m); both tracks now run parallel 16.5 m apart through the shop, s 2318-2440 (3 ft at offset -46.5, standard gauge at -30). Industry `uw-ewing-works` (`industries.json`): one Interchange on the 3 ft track in the shop, Narrow Gauge Equipment Only. Building: Western Structures `ws-ewing-works` (`blender/ewing.py`), placed and fitted by [`ewing.py`](ewing.py) (prints the `--grade`/`--cross` to build it with).
+
 ### Notes
 
 - **The transfers are small in game.** Each is a loader or unloader with a few car spots on the 3 ft side. The standard-gauge side is scenery for now. So the narrow-gauge tracks are what need to fit, not two full yards.
@@ -193,7 +195,7 @@ Changes from the first sketch: real No. 6 ladders for the yard (one lead each en
 - **Front Street's ground** (2026-12-14): the railroad district isn't greened, and west of x -57500 the fetched land cover is Bare, so Front Street read as desert; a Built mask band (biome 80) over it didn't show in game. Only the tiles' own Built draws as the light town ground seen east of it, so the street and its frontage are painted Built into the tiles (`town/cover.json`, written by town.py; `tools/cover_paint.py`, also a step of `tools/build_world_terrain.py`). The street moved 8 m toward the tracks (its edge 8 m from the nearest track, was 16) and the row's fronts to 1 m off it.
 - **Off square**: houses turned up to ±4.5° and outbuildings up to ±14° from their street (author: "feels like SimCity 2000"); the butted brick rows stay square.
 - **Platform**: the five island-platform segments are tilted to the track's 0.8% grade, so they no longer step 16 cm each; the depot stays level.
-- Still open: the enginehouse (track 2 spacing), fences, docks, Ewing's works.
+- Still open: the enginehouse (track 2 spacing), fences, docks, Ewing's works. (2026-12-16: enginehouse, docks and Ewing done; fences left.)
 
 ## Steps
 

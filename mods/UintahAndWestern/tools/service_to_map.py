@@ -18,7 +18,9 @@ under the structure) and an IndustryUnloader there in its source industry, as th
 (Bryson, Dillsboro: carUnloadRate 10,000,000, no consumption, no orders; the player buys coal or diesel fuel at the
 Wellington interchange and waybills the car to the unloader). "snap": "<segment prefix>" stands the structure on
 another track found from the line's km (a tower on a passing siding, 8 m tolerance), and "away_from": "<prefix>" puts
-its body on the side away from that track. "on": "<segment prefix>" in "unload" puts the span on another
+its body on the side away from that track; "away_from_track": "<track name>" the same for a track of the item's own plan (a
+coal conveyor's arm, +z, out over its coal spur, as the base game's). "on_track": "<track name>" in "unload" puts the span
+on that track of the item's own plan, beside the item's +-half m. "on": "<segment prefix>" in "unload" puts the span on another
 track beside the structure (a coal track or passing siding, so the hopper doesn't stand on the main), at the points
 nearest the structure's own +-half m. "site": "<industry id>" adds a milestone's delivery site,
 a ProgressionIndustryComponent over +-12 m (src/Progression.cs names it as <industry id>.site). Industries named in the
@@ -76,7 +78,7 @@ for v in S.values():
 SW = np.array([pos(n)[[0, 2]] for n, d in deg.items() if d >= 3])
 
 def km_point(line, km):
-    nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-')))
+    nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-') and n.rsplit('-', 1)[1].isdigit()))   # station nodes only (split_curves.py adds '<station>x<i>' nodes between them)
     st = np.array([s for s, _ in nodes]); target = km * 1000
     if not st[0] <= target <= st[-1]: sys.exit(f'{line} km {km}: off the line ({st[0] / 1000:.2f} .. {st[-1] / 1000:.2f})')
     i = int(np.clip(np.searchsorted(st, target), 1, len(st) - 1)); f = (target - st[i - 1]) / (st[i] - st[i - 1])
@@ -87,8 +89,17 @@ def plan_point(planfile, track, m):
     t = [t for t in plan['tracks'] if t['name'] == track]
     if not t: sys.exit(f'{planfile}: no track "{track}"')
     P = np.array(t[0]['points']); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
-    site = {'lore/wellington/plan.json': 'we', 'lore/myton/plan.json': 'my', 'lore/dyer/plan.json': 'dy'}[planfile]
+    site = {'lore/wellington/plan.json': 'we', 'lore/myton/plan.json': 'my', 'lore/dyer/plan.json': 'dy', 'lore/sawmills/hanna/engine.json': 'he', 'lore/sawmills/mountainhome/engine.json': 'me'}.get(planfile) \
+        or os.path.splitext(os.path.basename(planfile))[0]          # lore/wyes/<site>.json: the yard_to_map site
     return float(np.interp(m, d, P[:, 0])), float(np.interp(m, d, P[:, 1])), f'S-yd-{site}-'
+
+def plan_track(planfile, track):
+    t = [t for t in json.load(open(os.path.join(ROOT, planfile), encoding='utf-8'))['tracks'] if t['name'] == track]
+    if not t: sys.exit(f'{planfile}: no track "{track}"')
+    return np.array(t[0]['points'], dtype=float)
+def densify(P, step=0.5):
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; ss = np.arange(0, d[-1], step)
+    return np.c_[np.interp(ss, d, P[:, 0]), np.interp(ss, d, P[:, 1])]
 
 def item_point(item, dm=0.0):
     return km_point(item['line'], item['km'] + dm / 1000) if 'line' in item else plan_point(item['plan'], item['track'], item['m'] + dm)
@@ -110,7 +121,7 @@ for item in spec['objects']:
     if e > (8.0 if 'snap' in item else 2.0): problems.append(f'{oid}: nearest {pref}* track is {e:.1f} m away'); continue
     P, d = curve(seg); p = P[i]; j0, j1 = max(i - 1, 0), min(i + 1, len(P) - 1)
     tan = P[j1] - P[j0]; yaw_ab = math.degrees(math.atan2(tan[0], tan[2])) % 360
-    if len(SW) and np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])) < a.switch:
+    if len(SW) and np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])) < a.switch and not item.get('near_switch'):   # "near_switch": true, placed and seen before the check
         problems.append(f'{oid}: {np.min(np.hypot(SW[:, 0] - p[0], SW[:, 1] - p[2])):.0f} m from a switch'); continue
     # side: right of a -> b is +90 from yaw_ab. Body on the right <=> forward (+z) points left <=> yaw = yaw_ab - 90.
     def blocked(side):                                       # side +1 right, -1 left of a -> b
@@ -122,6 +133,11 @@ for item in spec['objects']:
             hit += int(m_.any())
         return hit
     if item.get('side') in ('left', 'right'): side = 1 if item['side'] == 'right' else -1
+    elif item.get('away_from_track'):                        # body away from a track of the item's own plan (a coal
+        # conveyor: the base game's has its body over the engine track and its arm, +z, out to the hopper track)
+        TP = plan_track(item['plan'], item['away_from_track']); q_ = np.array([p[0], p[2]])
+        v_ = TP[int(np.argmin(np.hypot(*(TP - q_).T)))] - q_; r_ = math.radians(yaw_ab + 90)
+        side = -1 if v_ @ np.array([math.sin(r_), math.cos(r_)]) > 0 else 1
     elif item.get('away_from'):                              # body on the side away from that track (the main, for a tower on a siding)
         r_ = math.radians(yaw_ab + 90); u_ = np.array([math.sin(r_), math.cos(r_)]); q_ = np.array([p[0], p[2]])
         near = [k for k in S if k.startswith(item['away_from']) and min(np.hypot(*(pos(S[k][e_])[[0, 2]] - q_)) for e_ in ('a', 'b')) < 80]
@@ -146,9 +162,13 @@ for item in spec['objects']:
     if item.get('unload'):
         src = item.get('source')
         if src not in inds: problems.append(f'{oid}: "unload" needs a "source" listed in the spec\'s industries'); continue
-        u = dict(item['unload']); half = u.pop('half', 10.0); on = u.pop('on', None); locs = []
+        u = dict(item['unload']); half = u.pop('half', 10.0); on = u.pop('on', None); on_track = u.pop('on_track', None); locs = []
         for dm in (-half, half):
-            ex, ez, _ = item_point(item, dm); b = snap(ex, ez, on or pref)
+            ex, ez, _ = item_point(item, dm)
+            if on_track:                                     # the point of that plan track beside it, then its segment
+                TP = plan_track(item['plan'], on_track); ex, ez = TP[int(np.argmin(np.hypot(TP[:, 0] - ex, TP[:, 1] - ez)))]
+                TP2 = densify(TP); ex, ez = TP2[int(np.argmin(np.hypot(TP2[:, 0] - ex, TP2[:, 1] - ez)))]
+            b = snap(ex, ez, on or pref)
             if b is None: problems.append(f'{oid}: no {on or pref}* track in the map'); break
             if b[0] > (18.0 if on else 2.0): problems.append(f'{oid}: span end {dm:+.0f} m is {b[0]:.1f} m off the track'); break
             P2, d2 = curve(b[1]); locs.append(f'{b[1]}|a|{d2[b[2]]:.3f}')
@@ -181,7 +201,10 @@ if problems:
     print(f'{len(problems)} problems'); [print('  ' + q) for q in problems]; sys.exit(1)
 if not a.write: sys.exit(0)
 objs = M['objects']
-for k in [k for k in objs if k.startswith('uw-svc-')]: del objs[k]
+# not the sawmills' enginehouses (lore/sawmills/scenery.py places uw-svc-<town>-enginehouse; the engine milestones show
+# them): deleting them here lost both houses on the 2026-12-17 water-tower re-run ("unlocks map object ... not in this map")
+KEEP = ('-enginehouse',)
+for k in [k for k in objs if k.startswith('uw-svc-') and not k.endswith(KEEP)]: del objs[k]
 objs.update(out)
 for ar in M['ops']['areas'].values():
     for k in [k for k in ar.get('industries', {}) if k.startswith('uw-svc-') or k in inds]: del ar['industries'][k]

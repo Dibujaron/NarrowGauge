@@ -40,15 +40,29 @@ namespace UintahAndWestern
         // Track groups. The graph in Map.json has none; we add them while it is deserialized. Line track is
         // picked by tag and station: mainline_to_map.py names segments S-<tag>-<hash>-<station m>, the station
         // counted from the line's start (Myton for every branch), and keeps those ids across re-runs.
+        private const int MoonLakeFrom = 16100;
         private static readonly (string group, string tag, int from, int to)[] LineGroups =
         {
             // Tabiona Branch (S-rv), in two stages (lore/branches.md): to Theodore ~1906, on to Hanna later.
             // Theodore's town tangent is centred near station 28,000; the split is the first node past it.
             ("uw-tabiona-1", "rv", 0, 28439),
             ("uw-tabiona-2", "rv", 28439, int.MaxValue),
-            // Mountain Home Branch: S-mh runs Lake Fork Jct - Mountain Home, S-mu on to Moon Lake.
+            // Mountain Home Branch: S-mh runs Lake Fork Jct - Mountain Home, S-mu on to Moon Lake. The second stage ends at
+            // the Lake Fork Mill (100 m past its highest switch, the engine track's at station 16,000); the last 8 km at up
+            // to 4% are the Moon Lake Resort milestone (author, 2026-12-17: the line ends at the mill until the resort is built).
             ("uw-mtnhome-1", "mh", 0, int.MaxValue),
-            ("uw-mtnhome-2", "mu", 0, int.MaxValue),
+            ("uw-mtnhome-2", "mu", 0, MoonLakeFrom),
+            ("uw-moonlake", "mu", MoonLakeFrom, int.MaxValue),
+        };
+
+        // Branch wyes (lore/wyes/plan.py, punchlist 48): the turning facility at a branch's end comes with the stage that
+        // reaches it (tools/yard_to_map.py sites hw, mw).
+        private static readonly (string group, string prefix)[] BranchWyes =
+        {
+            ("uw-tabiona-2", "S-yd-hw-"),   // Hanna
+            ("uw-mtnhome-1", "S-yd-mw-"),   // Mountain Home: the passenger end (author, 2026-12-17: Moon Lake's 4% makes it a poor one)
+            ("uw-moonlake", "S-yd-ml-"),    // Moon Lake: a turntable off the end of track and a runaround below the depot (punchlist 67)
+            // (the Vernal wye, S-yd-vw-, is on the main line: open from the start)
         };
 
         // Each branch's yard lead: from the branch's first node back to the first switch (AddTrackGroups).
@@ -108,18 +122,22 @@ namespace UintahAndWestern
         // Branch towns (props and streets, by map-object key prefix): hidden until their branch stage is complete, shown by
         // the stage's "<stage>-works" feature (as its house-track industries). Map objects only exist once the map loads,
         // after the features are made, so the keys are collected as the MapObjectManager is built (MapObjectsPatch).
+        // (declared before BranchTowns: static initializers run in text order, and after it this was still null there,
+        // so "Branch towns failed: ArgumentNullException" and nothing from Moon Lake on was gated; found 2026-12-16)
+        private static readonly string[] MoonLakeDepot = { "lt-ml-000-moon-lake-depot" }; // the depot, its -pad and -agent
         private static readonly (string stage, string[] prefixes)[] BranchTowns =
         {
             ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-" }),     // Theodore, Bridgeland
-            ("uw-tabiona-2", new[] { "lt-tbn-", "lt-hn-" }),   // Tabiona, Hanna (not lt-tb-: farms are lt-farm-tb-)
-            ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-" }),   // Upalco, Altamont, Mountain Home
-            // Moon Lake: only the depot, its pad and its station agent wait for the stage (author, 2026-12-14: the dam camp
+            ("uw-tabiona-2", new[] { "lt-tbn-", "lt-hn-", "uw-svc-hanna-water" }),   // Tabiona, Hanna (not lt-tb-: farms are lt-farm-tb-), Hanna's water tower on the main
+            ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-", "uw-svc-mountain-home-water" }),   // Upalco, Altamont, Mountain Home (and its water: the branch's only water until the mill, so with the branch, not the engine milestone)
+            // Moon Lake: only the depot, its pad and its station agent wait for the resort (author, 2026-12-14: the dam camp
             // was there before the railroad and works by wagon road until the rails come; the rest of lt-ml-* shows always).
-            ("uw-mtnhome-2", MoonLakeDepot),
-            ("uw-log-hanna", new[] { "lt-hnm-" }),             // the Hanna sawmill's buildings
-            ("uw-log-moraine", new[] { "lt-mthm-" }),          // the Mountain Home sawmill's buildings
+            ("uw-moonlake", MoonLakeDepot),
+            ("uw-mtnhome-2", new[] { "uw-svc-mountain-home-mill-water" }),   // the water tower beside the line at the mill (mu 15.82)
+            ("uw-moonlake", new[] { "lt-mlr-" }),   // the Moon Lake resort: hotel, cabins, boathouse, its road (lore/moonlake/resort.py, punchlist 64)
+            ("uw-log-hanna", new[] { "lt-hnm-", "lake-hanna-pond-" }),   // the Hanna sawmill's buildings and log pond
+            ("uw-log-moraine", new[] { "lt-mthm-", "lake-mountain-home-pond-" }),   // the Mountain Home sawmill's buildings and log pond
         };
-        private static readonly string[] MoonLakeDepot = { "lt-ml-000-moon-lake-depot" }; // the depot, its -pad and -agent
         // Branch towns' ops areas (uw-tp-<town>: depot, and any mill or freight house in it): on at the stage's completion.
         // A passenger stop is gated only through its area (MapFeatureManager: includeIndustryIds sets the industry, not its
         // PassengerStop), so without this the branch depots would draw passengers before their track exists.
@@ -128,7 +146,7 @@ namespace UintahAndWestern
             ("uw-tabiona-1", new[] { "uw-tp-theodore" }),                                   // Bridgeland has no station
             ("uw-tabiona-2", new[] { "uw-tp-tabiona", "uw-tp-hanna" }),
             ("uw-mtnhome-1", new[] { "uw-tp-upalco", "uw-tp-altamont", "uw-tp-mountain-home" }),
-            ("uw-mtnhome-2", new[] { "uw-tp-moon-lake" }),
+            ("uw-moonlake", new[] { "uw-tp-moon-lake" }),
         };
         // Logging milestones make their own -works feature (with their mills' industries), so they're left out here.
         private static IEnumerable<string> WorksStages =>
@@ -193,21 +211,62 @@ namespace UintahAndWestern
             string[] industries, string[] objectPrefixes, string[] areas)[] LoggingSpurs =
         {
             ("uw-log-moraine", "Moraine Spur",
-                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp, and the Mountain Home sawmill and its track.",
-                750, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-" },
-                new[] { "uw-lgm-lower" }, new[] { "lt-lgml-" }, new[] { "uw-lake-fork-woods" }),
+                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp, and the Rhoades Lumber Co. mill up the line in the timber, with its log deck, its yard and its log, lumber and chip tracks.",
+                750, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-", "S-yd-mt-", "S-yd-me-" },   // S-yd-mt/me: the mill's yard and engine track (lore/sawmills)
+                new[] { "uw-lgm-lower" }, new[] { "lt-lgml-" }, new[] { "uw-lake-fork-woods", "uw-lake-fork-mill" }),
             ("uw-log-ridge", "Ridge Switchback",
                 "Mountain Home Branch: from the Moraine Spur's switchback, 1 km on up the ridge to the Ridge Landing.",
                 500, "uw-log-moraine", new[] { "S-lgm2-", "S-sd-lgm-upper-" },
                 new[] { "uw-lgm-upper" }, new[] { "lt-lgmu-" }, Array.Empty<string>()),
             ("uw-log-hanna", "Hanna Draw",
-                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing, and the Hanna sawmill and its track.",
-                750, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-" },
+                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing, and the Hanna sawmill by the creek with its log pond and millrace, its yard and its log, lumber and chip tracks.",
+                750, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-", "S-yd-ha-", "S-yd-he-" },   // S-yd-ha/he: the mill's yard and engine track (lore/sawmills)
                 new[] { "uw-lgh-lower" }, new[] { "lt-lghl-" }, new[] { "uw-hanna-woods" }),
             ("uw-log-northfork", "North Fork",
-                "Tabiona Branch: 1.25 km on up the north fork to the North Fork Landing and the Hanna woods camp.",
+                "Tabiona Branch: 2.2 km on up the north fork, past the old camp ground and on into the timber at its head, to the North Fork Landing and the Hanna woods camp.",
                 500, "uw-log-hanna", new[] { "S-lgh2-", "S-sd-lgh-upper-" },
                 new[] { "uw-lgh-upper" }, new[] { "lt-lghu-" }, Array.Empty<string>()),
+            // The low-yield fan (punchlist 66; author, 2026-12-17: "a fan of low-yield timber routes. Ideally not just one
+            // long stretch, but with some forks"): short spurs into the nearest timber, each half an early landing's logs,
+            // $400 (a little under Walker's $500). Traced on the ground by lore/logging/trace.py.
+            // (punchlist 73, author 2026-12-17: the first two were "in completely not-forested land and very close to the
+            // mainline and each other") re-traced into the timber on opposite sides of the line, the Hanna woods kept
+            // down to 2,040 m; the second keeps the id uw-log-mesapoint (stable ids) under its new name.
+            ("uw-log-mesa", "Mesa Spur",
+                "Tabiona Branch: a logging spur off the line below Hanna (km 72.3), 2.2 km east across the flat and on along the mesa's timbered foot to the Mesa Spur Landing.",
+                400, "uw-log-hanna", new[] { "S-lgh3-", "S-sd-lgh-mesa-" },
+                new[] { "uw-lgh-mesa" }, new[] { "lt-lgmesa-" }, Array.Empty<string>()),
+            ("uw-log-mesapoint", "South Slope Spur",
+                "Tabiona Branch: a logging spur off the line below Hanna (km 73.3), 1.7 km south-west across the creek and up onto the timbered bench under the south slope to the South Slope Landing.",
+                400, "uw-log-hanna", new[] { "S-lgh4-", "S-sd-lgh-point-" },
+                new[] { "uw-lgh-point" }, new[] { "lt-lgpoint-" }, Array.Empty<string>()),
+            ("uw-log-upmoraine", "Upper Moraine",
+                "Mountain Home Branch: on from the end of the Moraine Spur's switchback tail, 0.95 km up the trough to the Upper Moraine Landing.",
+                400, "uw-log-moraine", new[] { "S-lgm3-", "S-sd-lgm-upmor-" },
+                new[] { "uw-lgm-upmor" }, new[] { "lt-lgupmor-" }, Array.Empty<string>()),
+            ("uw-log-ridgeend", "Ridge End",
+                "Mountain Home Branch: 1.5 km on from the Ridge Switchback's end, down the trough south-east into the timber to the Ridge End Landing.",
+                400, "uw-log-ridge", new[] { "S-lgm4-", "S-sd-lgm-ridgend-" },
+                new[] { "uw-lgm-ridgend" }, new[] { "lt-lgrend-" }, Array.Empty<string>()),
+            // Punchlist 78 (author, 2026-12-17: "I'd like 2-3x as much logging track as there is now, with about 1.5x as many
+            // camps total, spread out"): six landings a district, each at its line's end, the lines given flowing curves
+            // (lore/logging/smooth.py). Two more low-yield spurs per district.
+            ("uw-log-pinebench", "Pine Bench",
+                "Tabiona Branch: 1.9 km on from the South Slope Landing, south-east along the timbered bench to the Pine Bench Landing.",
+                400, "uw-log-mesapoint", new[] { "S-lgh5-", "S-sd-lgh-pine-" },
+                new[] { "uw-lgh-pine" }, new[] { "lt-lgpine-" }, Array.Empty<string>()),
+            ("uw-log-wolfcreek", "Wolf Creek Spur",
+                "Tabiona Branch: a logging spur off the Hanna Draw line above Hanna, 2.1 km east along the bench north of the town to the Wolf Creek Landing in the pines.",
+                400, "uw-log-hanna", new[] { "S-lgh6-", "S-sd-lgh-wolf-" },
+                new[] { "uw-lgh-wolf" }, new[] { "lt-lgwolf-" }, Array.Empty<string>()),
+            ("uw-log-brownduck", "Brown Duck Spur",
+                "Mountain Home Branch: a logging spur off the Moon Lake line (km 18.75), 1.3 km north into the timber to the Brown Duck Landing.",
+                400, "uw-log-moraine", new[] { "S-lgm5-", "S-sd-lgm-brownduck-" },
+                new[] { "uw-lgm-brownduck" }, new[] { "lt-lgbduck-" }, Array.Empty<string>()),
+            ("uw-log-yellowstone", "Yellowstone Spur",
+                "Mountain Home Branch: a logging spur off the Moon Lake line (km 17.25), 1 km north across a draw to the Yellowstone Landing.",
+                400, "uw-log-moraine", new[] { "S-lgm6-", "S-sd-lgm-yellowstone-" },
+                new[] { "uw-lgm-yellowstone" }, new[] { "lt-lgyell-" }, Array.Empty<string>()),
         };
 
         // Diesel stands as milestones (author, 2026-12-13), for the White Pass diesels or any 3 ft diesel. A
@@ -223,6 +282,23 @@ namespace UintahAndWestern
             ("uw-diesel-myton", "uw-svc-myton-diesel", "uw-svc-myton-diesel", "Myton Diesel Stand",
                 "Myton engine terminal: a fuel stand on the inbound engine service track, so diesels can work the basin end without running back to Wellington.",
                 500),
+        };
+        // The sawmills' engine service (author, 2026-12-16: "milestones. Relatively cheap, relatively small", in proportion to
+        // the base game's engine service milestones: McClain engine shed $2,500, Dillsboro up to $10,000). For the logging
+        // engines: a coaling tower and a water tower on the wye's tail and an enginehouse over its end
+        // (lore/engine-service.json, lore/wyes/enginehouse.py). Same kind as the diesel stands: deliveries to the site on the
+        // tail, then a feature enables the objects and the coal industry.
+        // Hanna (2026-12-16, punchlist 49/62): at the mill, on its own engine track (built with the mill, so the deliveries
+        // have track to stand on): a coal conveyor and a one-stall house; its water is the tower beside the main (with the
+        // branch). After the logging stage that builds the mill (prerequisite).
+        private static readonly (string id, string town, string title, string description, int cost, string prerequisite, string[] objects)[] SawmillEngineService =
+        {
+            ("uw-engine-hanna", "hanna", "Hanna Engine Service",
+                "Hanna, the Tabiona Branch's mill town: a one-stall enginehouse and a coal conveyor on the engine track at the sawmill, so the logging engines stay up the valley.",
+                1000, "uw-log-hanna", new[] { "uw-svc-hanna-coal", "uw-svc-hanna-enginehouse" }),
+            ("uw-engine-mountain-home", "mountain-home", "Mountain Home Engine Service",
+                "Rhoades Lumber Co.: a one-stall enginehouse and a coal conveyor on the engine track at the mill up the Moon Lake line, for the Shays and rod engines of the logging spurs.",
+                1000, "uw-log-moraine", new[] { "uw-svc-mountain-home-coal", "uw-svc-mountain-home-enginehouse" }),
         };
         private const string DieselStandLoad = "rr/building-supplies";
         private const int DieselStandCars = 2;
@@ -248,6 +324,13 @@ namespace UintahAndWestern
                 {
                     pair.Value.groupId = log.id;
                     counts[log.id]++;
+                    continue;
+                }
+                var wye = BranchWyes.FirstOrDefault(w => id.StartsWith(w.prefix));
+                if (wye.group != null)
+                {
+                    pair.Value.groupId = wye.group;
+                    counts[wye.group]++;
                     continue;
                 }
                 var spur = IndustrySpurs.FirstOrDefault(sp => id.StartsWith(sp.prefix));
@@ -335,7 +418,8 @@ namespace UintahAndWestern
                 Feature("uw-tabiona-1", "Tabiona Branch: Myton - Theodore", new[] { "uw-tabiona-1" });
                 Feature("uw-tabiona-2", "Tabiona Branch: Theodore - Hanna", new[] { "uw-tabiona-2" });
                 Feature("uw-mtnhome-1", "Mountain Home Branch: Lake Fork Jct - Mountain Home", new[] { "uw-mtnhome-1" });
-                Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Moon Lake", new[] { "uw-mtnhome-2" });
+                Feature("uw-mtnhome-2", "Mountain Home Branch: Mountain Home - Lake Fork Mill", new[] { "uw-mtnhome-2" });
+                Feature("uw-moonlake", "Mountain Home Branch: Moon Lake Resort", new[] { "uw-moonlake" });
                 foreach (var sd in Sidings)
                 {
                     Feature("uw-sd-" + sd.name, sd.title, new[] { "uw-sd-" + sd.name });
@@ -361,6 +445,12 @@ namespace UintahAndWestern
                     var works = Feature(stage + "-works", stage + " (industries, towns)", Array.Empty<string>());
                     works.includeIndustryIds = BranchHouseTracks.Where(h => h.stage == stage).SelectMany(h => h.industries).ToArray();
                     works.areaIdsEnableOnUnlock = BranchAreas.Where(a => a.stage == stage).SelectMany(a => a.areas).ToArray();
+                }
+                foreach (var es in SawmillEngineService)
+                {
+                    var f = Feature(es.id, es.title, Array.Empty<string>());
+                    f.includeIndustryIds = new[] { "uw-svc-" + es.town + "-engine" };
+                    f.mapObjectsEnableOnUnlock = es.objects;
                 }
                 foreach (var ds in DieselStands)
                 {
@@ -432,9 +522,12 @@ namespace UintahAndWestern
                 var mh1 = TrackMilestone(go.transform, "uw-mtnhome-1", "Lake Fork Jct - Mountain Home",
                     "Mountain Home Branch, first stage: up the Lake Fork farmland past Upalco and Altamont to Mountain Home, 42 km. The homesteads want lumber.",
                     1000, "uw-mtnhome-1", null);
-                TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Moon Lake",
-                    "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats to Moon Lake, 24 km. Log landings, and summer tourists.",
+                var mh2 = TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Lake Fork Mill",
+                    "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats into the timber, 16 km, to the end of track at the Lake Fork Mill site. Log landings beyond.",
                     1500, "uw-mtnhome-2", mh1);
+                TrackMilestone(go.transform, "uw-moonlake", "Moon Lake Resort",
+                    "Mountain Home Branch: the last 8 km up from the mill to Moon Lake, the steepest on the branch at 4%, with a turntable at the end of track and a runaround below the depot. Opens the resort hotel and cabins on the lake shore and the Moon Lake depot to summer passengers.",
+                    1500, "uw-moonlake", mh2);
 
                 // Branch stages' house-track industries: on when the stage completes.
                 foreach (var stage in WorksStages)
@@ -473,6 +566,22 @@ namespace UintahAndWestern
                     var works = FindFeature(l.id + "-works");
                     if (works != null) m.enableFeaturesOnComplete.Add(works);
                     else Loader.LogError($"Milestone {l.id}: feature {l.id}-works not found");
+                }
+
+                // The sawmills' engine service: deliveries to the site on the wye's tail, then the house, towers and coal come on.
+                foreach (var es in SawmillEngineService)
+                {
+                    var m = DeliveryFor(go.transform, es.id, es.title, es.description, es.cost, "uw-svc-" + es.town + "-engine-site.site",
+                        DieselStandLoad, DieselStandCars);
+                    var f = FindFeature(es.id);
+                    if (f != null) m.enableFeaturesOnComplete.Add(f);
+                    else Loader.LogError($"Milestone {es.id}: feature not found");
+                    if (es.prerequisite != null)
+                    {
+                        var pre = go.GetComponentsInChildren<Milestone>(true).FirstOrDefault(x => x.Identifier == es.prerequisite);
+                        if (pre == null) Loader.LogError($"Milestone {es.id}: prerequisite {es.prerequisite} not found");
+                        else AccessTools.Field(typeof(Milestone), "prerequisites").SetValue(m, new List<Milestone> { pre });
+                    }
                 }
 
                 // Diesel stands: deliveries to the site, then the stand and its fuel industry come on.
@@ -689,8 +798,9 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar }, MytonYard2, 4 * 13f),
                     // Myton station track (181 m, switch to switch), by the depot: two coaches for the An-17s (author, 2026-12-14).
                     Placement(go.transform, "S-yd-my-0b25-0261|b|5.0", new[] { Coach, Coach }, MytonStation, 2 * 14f),
-                    // Myton Yard 3 (304 m), mid-track: six ore hoppers for Dyer.
-                    Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 6).ToArray(), MytonYard3, 6 * 10f),
+                    // Myton Yard 3 (265 m clear): eight ore hoppers for Dyer, two trains of four (author, 2026-12-16: one
+                    // loading at Dyer while the other is on the road). The cut runs 80 m back from the marker.
+                    Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 8).ToArray(), MytonYard3, 8 * 10f),
                     // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
                     Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
                         WellingtonYard2, 2 * 13f + 3 * 12f),

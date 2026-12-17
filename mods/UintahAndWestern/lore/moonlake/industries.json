@@ -1,0 +1,41 @@
+{
+  "site": "ml",
+  "area": "uw-tp-moon-lake",
+  "_doc": "The Moon Lake Hotel (punchlist 64/67; author, 2026-12-17: Moon Lake must draw healthy summer traffic to justify the resort milestone and the 4%). The game adds a stop's passengers from the employees of contract industries in its area (OpsController.RebuildPopulations), so the hotel is a contract industry: merchandise and coal in by boxcar and hopper on the hotel track, a level radial off the turntable (lore/moonlake/terminal.py, yard site ml). Comes with the Moon Lake Resort milestone (its area is gated there, src/Progression.cs BranchAreas).",
+  "industries": {
+    "uw-moon-lake-hotel": {
+      "name": "Moon Lake Hotel",
+      "at": [-36550.0, 40830.0],
+      "usesContract": true,
+      "spans": {
+        "h1": ["Moon Lake hotel track", 66, 120]
+      },
+      "components": {
+        "goods": {
+          "kind": "IndustryUnloader",
+          "name": "Moon Lake Hotel H1",
+          "loadId": "rr/boxcar-generic",
+          "carUnloadRate": 182000.0,
+          "storageConsumptionRate": 45500.0,
+          "maxStorage": 136500.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": ["h1"],
+          "carTypeFilter": "XM*"
+        },
+        "coal": {
+          "kind": "IndustryUnloader",
+          "name": "Moon Lake Hotel H1 (coal)",
+          "loadId": "rr/coal",
+          "carUnloadRate": 182000.0,
+          "storageConsumptionRate": 30000.0,
+          "maxStorage": 120000.0,
+          "orderAwayEmpties": true,
+          "orderLoads": true,
+          "trackSpans": ["h1"],
+          "carTypeFilter": "HM,HMA,HT*,GB*,GS*"
+        }
+      }
+    }
+  }
+}

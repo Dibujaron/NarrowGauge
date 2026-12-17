@@ -22,6 +22,11 @@ namespace UintahAndWestern
     internal static class NoRoadbed
     {
         private static HashSet<string> _segments, _nodes;
+        // whole lines by id prefix (2026-12-16, punchlist 65: the logging lines, "too well built ... should feel shoddy":
+        // ties on the dirt, no ballast): "prefixes" for segments, "nodePrefixes" for their switches
+        private static List<string> _segPrefixes = new List<string>(), _nodePrefixes = new List<string>();
+        private static bool SegmentListed(string id) => _segments.Contains(id) || _segPrefixes.Exists(id.StartsWith);
+        private static bool NodeListed(string id) => _nodes.Contains(id) || _nodePrefixes.Exists(id.StartsWith);
         [ThreadStatic] private static bool _skip;
 
         private static void Load()
@@ -35,7 +40,9 @@ namespace UintahAndWestern
                 JObject o = JObject.Parse(File.ReadAllText(path));
                 foreach (JToken t in (JArray)o["segments"] ?? new JArray()) _segments.Add((string)t);
                 foreach (JToken t in (JArray)o["nodes"] ?? new JArray()) _nodes.Add((string)t);
-                Loader.Log($"No game roadbed under {_segments.Count} segment(s) and {_nodes.Count} switch(es) (noroadbed.json)");
+                foreach (JToken t in (JArray)o["prefixes"] ?? new JArray()) _segPrefixes.Add((string)t);
+                foreach (JToken t in (JArray)o["nodePrefixes"] ?? new JArray()) _nodePrefixes.Add((string)t);
+                Loader.Log($"No game roadbed under {_segments.Count} segment(s) and {_nodes.Count} switch(es), and segments starting {string.Join(", ", _segPrefixes)} (noroadbed.json)");
             }
             catch (Exception ex) { Loader.LogError($"noroadbed.json: {ex.Message}"); }
         }
@@ -43,14 +50,14 @@ namespace UintahAndWestern
         [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateSegmentMasks))]
         private static class SegmentMasks
         {
-            private static void Prefix(SegmentProxy proxy) { Load(); _skip = proxy.Segment != null && _segments.Contains(proxy.Segment.id); }
+            private static void Prefix(SegmentProxy proxy) { Load(); _skip = proxy.Segment != null && SegmentListed(proxy.Segment.id); }
             private static void Postfix() => _skip = false;
         }
 
         [HarmonyPatch(typeof(TrackObjectBuilder), nameof(TrackObjectBuilder.CreateSwitchMasks))]
         private static class SwitchMasks
         {
-            private static void Prefix(TrackNode node) { Load(); _skip = node != null && _nodes.Contains(node.id); }
+            private static void Prefix(TrackNode node) { Load(); _skip = node != null && NodeListed(node.id); }
             private static void Postfix() => _skip = false;
         }
 

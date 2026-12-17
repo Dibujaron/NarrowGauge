@@ -1,6 +1,47 @@
 {
  "objects": [
   {
+   "identifier": "dibujaron/ws-enginehouse-1",
+   "metadata": {
+    "name": "Frame Enginehouse, 1 Stall",
+    "description": "Board-and-batten one-stall enginehouse and repair shop, 7 x 24 m, corrugated roof. Origin at rail head on the track centreline at the door face; the track runs into the building along -Z (doors at Z = 0).",
+    "tags": [
+     "western",
+     "railway",
+     "enginehouse",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./enginehouse-1",
+    "cullingRadius": 35,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       8.0,
+       25.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -12.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
    "identifier": "dibujaron/ws-enginehouse-2",
    "metadata": {
     "name": "Frame Enginehouse, 2 Stalls",
@@ -936,7 +977,7 @@
    "identifier": "dibujaron/ws-transload-dock",
    "metadata": {
     "name": "Transfer Dock",
-    "description": "Wellington docks (U&W): general transfer: a plank platform at car-floor height between a 3 ft and a standard-gauge track 14 m apart, an open transfer shed over it, freight on the floor. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "description": "Wellington docks (U&W): general transfer: a car-floor platform between a 3 ft and a standard-gauge track 14 m apart, a board-and-batten transfer house over its middle with a sliding door at every car spot on both sides and deep eaves over the car roofs, the freight agent's office, a derrick, freight on the open platform, ramps at both ends. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
     "tags": [
      "western",
      "railroad"
@@ -954,7 +995,7 @@
    "identifier": "dibujaron/ws-transload-liquid",
    "metadata": {
     "name": "Liquid Transfer",
-    "description": "Wellington docks (U&W): pump house between the tracks, pipe headers and standpipes with spouts over both tracks. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "description": "Wellington docks (U&W): oil transfer: a brick pump house with its steam pump's stack, two receiving tanks, a raised catwalk along each track at dome height with fold-up gangways and swinging spouts, the headers, fire barrels, oil-stained ground. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
     "tags": [
      "western",
      "railroad"
@@ -972,7 +1013,7 @@
    "identifier": "dibujaron/ws-transload-coal",
    "metadata": {
     "name": "Coal Transload",
-    "description": "Wellington docks (U&W): track-hopper house over the standard-gauge track, conveyor gallery up across to a timber bin on bents over the 3 ft track. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "description": "Wellington docks (U&W): bulk transload: a track-hopper house over the standard-gauge track and its drive house, an enclosed conveyor gallery on braced trestle bents up across to a timber bin on braced bents over the 3 ft track, apron chutes with counterweights, walkway, spilled and stocked coal. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
     "tags": [
      "western",
      "railroad"
@@ -990,7 +1031,7 @@
    "identifier": "dibujaron/ws-transload-stock",
    "metadata": {
     "name": "Stock Transfer",
-    "description": "Wellington docks (U&W): a row of plank pens between the tracks and loading chutes up to the car doors on both. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
+    "description": "Wellington docks (U&W): livestock transfer: plank pens with gates and an alley between a 3 ft and a standard-gauge track, an open feed shed, troughs and feed racks, a windmill and tank, a haystack, and cleated loading chutes up to the car doors on both tracks. Origin at rail head midway between the tracks; the 3 ft track 7 m to the prop's -X, the standard gauge 7 m to +X; built on its dock's grade. Made for its dock (lore/wellington/transloads.py).",
     "tags": [
      "western",
      "railroad"
@@ -1041,6 +1082,647 @@
       }
      }
     }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-ewing-works",
+   "metadata": {
+    "name": "Ewing Locomotive Works",
+    "description": "Wellington (U&W): a locomotive works where standard-gauge engines and cars are rebuilt to 3 ft: a 72 m brick erecting shop (piers, arched windows, clerestory, travelling cranes, the works' name across the gable) and a 50 m frame car shop over two tracks 16.5 m apart, with a blacksmith shop, boiler house and stack, water tank, office and yard clutter on the north side. Origin at rail head on the building's centreline at the west door face; it runs along -Z, the 3 ft track 8.375 m to +X and the standard gauge 8.125 m to -X; built on its tracks' grade and cross-slope. Made for its site (lore/wellington/ewing.py).",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./ewing-works",
+    "cullingRadius": 600,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-waterstop-windmill",
+   "metadata": {
+    "name": "Windmill",
+    "description": "A steel windmill tower (12 m) over a well, pump stand, discharge pipe along +X. Origin on the ground at the tower centre.",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./waterstop-windmill",
+    "cullingRadius": 600,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       4.5,
+       4.5
+      ],
+      "order": 1,
+      "falloff": 2.0,
+      "enableObjectMask": true,
+      "enableSetHeight": false,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-waterstop-pumphouse",
+   "metadata": {
+    "name": "Pump House",
+    "description": "Board-and-batten pump house for a water tank, 4.2 x 5.5 m, iron stack, suction pipe -X, discharge +X, door -Y. Origin on the ground at the floor centre.",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./waterstop-pumphouse",
+    "cullingRadius": 400,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       5.0,
+       8.0
+      ],
+      "order": 1,
+      "falloff": 2.0,
+      "enableObjectMask": true,
+      "enableSetHeight": false,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        -0.6
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-farmwagon",
+   "metadata": {
+    "name": "Farm Wagon",
+    "description": "A farm wagon, green box and top box on red running gear, spring seat, tongue down on the ground. Parked, unhitched. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-farmwagon",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-haywagon",
+   "metadata": {
+    "name": "Hay Wagon",
+    "description": "A farm wagon with a hay rack, half loaded, tongue down. Parked, unhitched. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-haywagon",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-freightwagon",
+   "metadata": {
+    "name": "Freighter's Wagon",
+    "description": "A high-sided freight wagon with bows and a canvas sheet, tongue down. Parked, unhitched. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-freightwagon",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-buggy",
+   "metadata": {
+    "name": "Top Buggy",
+    "description": "A black top buggy, top up, shafts down on the ground. Parked. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-buggy",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-modelt",
+   "metadata": {
+    "name": "Touring Car (1920s)",
+    "description": "A 1920s touring car, black, top up. Parked. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-modelt",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-vehicle-modeltt",
+   "metadata": {
+    "name": "One-Ton Stake Truck (1920s)",
+    "description": "A 1920s one-ton truck, open cab, stake bed. Parked. Front toward -X (Unity), origin on the ground under the middle of the wheelbase.",
+    "tags": [
+     "western",
+     "vehicle"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./vehicle-modeltt",
+    "cullingRadius": 150
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-telegraph-pole",
+   "metadata": {
+    "name": "Telegraph Pole",
+    "description": "Cedar telegraph pole, 8.2 m, crossarm across the line along X with four insulators; wires at x +0.75, +0.3, -0.75 (Unity), 7.8 m up. Origin on the ground.",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./telegraph-pole",
+    "cullingRadius": 250
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-telegraph-wire",
+   "metadata": {
+    "name": "Telegraph Wire Span",
+    "description": "Three telegraph wires, 1 m along +Z, sagging 0.35 m at mid-span; origin at the wire height of the near pole. Scale Z to the span's length and pitch to the next pole.",
+    "tags": [
+     "western",
+     "railroad"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./telegraph-wire",
+    "cullingRadius": 200
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-fremont-panel-1",
+   "metadata": {
+    "name": "Fremont Rock Art Panel 1",
+    "description": "Desert-varnished sandstone face, ~5 x 3.2 m, with Fremont petroglyphs pecked through it; face toward +Z, 1.5 m of rock behind (-Z) to bury in a cliff. Origin at the face's foot, mid-width.",
+    "tags": [
+     "western",
+     "landscape"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./fremont-panel-1",
+    "cullingRadius": 300
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-fremont-panel-2",
+   "metadata": {
+    "name": "Fremont Rock Art Panel 2",
+    "description": "Desert-varnished sandstone face, ~5 x 3.2 m, with Fremont petroglyphs pecked through it; face toward +Z, 1.5 m of rock behind (-Z) to bury in a cliff. Origin at the face's foot, mid-width.",
+    "tags": [
+     "western",
+     "landscape"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./fremont-panel-2",
+    "cullingRadius": 300
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-fremont-panel-3",
+   "metadata": {
+    "name": "Fremont Rock Art Panel 3",
+    "description": "Desert-varnished sandstone face, ~5 x 3.2 m, with Fremont petroglyphs pecked through it; face toward +Z, 1.5 m of rock behind (-Z) to bury in a cliff. Origin at the face's foot, mid-width.",
+    "tags": [
+     "western",
+     "landscape"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./fremont-panel-3",
+    "cullingRadius": 300
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-fremont-granary",
+   "metadata": {
+    "name": "Fremont Granary",
+    "description": "Dry-laid stone granary, 1.7 x 1.2 m, door toward +Z, mud-and-slab roof; walls 0.4 m below the origin to sit on a ledge.",
+    "tags": [
+     "western",
+     "landscape"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./fremont-granary",
+    "cullingRadius": 250
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-mill",
+   "metadata": {
+    "name": "Sawmill",
+    "description": "Two-storey frame sawmill, 14 x 36 m, with its jack ladder from the log pond, boiler house and stack, and the green chain deck. Origin on the ground at the mill body centre; long along Z; jack ladder out along +X to X = 29 (its foot in the pond), boiler house on -X.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-mill",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       21.0,
+       44.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        -3.0,
+        -0.05,
+        -3.75
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-burner",
+   "metadata": {
+    "name": "Wigwam Burner",
+    "description": "Sheet-iron wigwam burner, 9 m across and 13 m high, on a brick ring, with a conveyor stub. Origin on the ground at its centre.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-burner",
+    "cullingRadius": 40,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       10.0,
+       10.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-shed",
+   "metadata": {
+    "name": "Lumber Shed",
+    "description": "Open lumber shed, 10 x 30 m along Z, stacked lumber, a loading platform at 3 ft car-floor height along +X (its edge at X = 6.4; the track at X ~ 7.9). Origin on the ground at the shed centre.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-shed",
+    "cullingRadius": 40,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       12.5,
+       31.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        0.4,
+        -0.05,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-boathouse",
+   "metadata": {
+    "name": "Lake Boathouse",
+    "description": "Frame boathouse on piles, 7 x 13.5 m, with a slip, a rowboat in it and one at its dock. Origin at the shoreline under the middle of the shore wall, at the water level; the house runs out over the water along -Z (the shore end on the bank).",
+    "tags": [
+     "western",
+     "lake",
+     "resort",
+     "boathouse"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./boathouse",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-resort-hotel",
+   "metadata": {
+    "name": "Resort Hotel",
+    "description": "Three-storey frame summer resort hotel, 36 x 12 m, with an entrance tower, a two-storey veranda along the front and a two-storey service wing with a loading dock out the back. Origin at ground level under the middle of the front wall; the front (veranda) faces +X, the service wing runs out to -X (to -24 m).",
+    "tags": [
+     "western",
+     "resort",
+     "hotel",
+     "town"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./hotel",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-road-bridge-28",
+   "metadata": {
+    "name": "Timber Road Bridge, 28 m",
+    "description": "Timber wagon-road bridge over a river: plank deck 6 m wide, 28 m between the end bents on pile bents every ~7 m, plank bulkheads and wings at the banks, post-and-rail. Origin at the deck top mid-span; piles 7 m below the deck.",
+    "tags": [
+     "western",
+     "road",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./road-bridge-28",
+    "cullingRadius": 28
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-road-bridge-42",
+   "metadata": {
+    "name": "Timber Road Bridge, 42 m",
+    "description": "Timber wagon-road bridge over a river: plank deck 6 m wide, 42 m between the end bents on pile bents every ~7 m, plank bulkheads and wings at the banks, post-and-rail. Origin at the deck top mid-span; piles 7 m below the deck.",
+    "tags": [
+     "western",
+     "road",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./road-bridge-42",
+    "cullingRadius": 42
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-road-bridge-56",
+   "metadata": {
+    "name": "Timber Road Bridge, 56 m",
+    "description": "Timber wagon-road bridge over a river: plank deck 6 m wide, 56 m between the end bents on pile bents every ~7 m, plank bulkheads and wings at the banks, post-and-rail. Origin at the deck top mid-span; piles 7 m below the deck.",
+    "tags": [
+     "western",
+     "road",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./road-bridge-56",
+    "cullingRadius": 56
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-mill-small",
+   "metadata": {
+    "name": "Sawmill, Small",
+    "description": "A small two-storey frame sawmill, 26 m long: saws upstairs over an open ground floor, a monitor roof, a jack ladder out of one side into the pond, a brick boiler house with its stack, the green chain at the far end.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-mill-small",
+    "cullingRadius": 40,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       21.0,
+       34.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        -3.0,
+        -0.05,
+        -3.75
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-mill-large",
+   "metadata": {
+    "name": "Sawmill, Large",
+    "description": "A large two-storey frame sawmill, 48 m long: saws upstairs over an open ground floor, a monitor roof, a jack ladder out of one side to the log deck, a brick boiler house with its stack, the green chain at the far end.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-mill-large",
+    "cullingRadius": 50,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       21.0,
+       56.0
+      ],
+      "order": 1,
+      "falloff": 1.5,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        -3.0,
+        -0.05,
+        -3.75
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-sawmill-chipbin",
+   "metadata": {
+    "name": "Sawmill Chip Bin",
+    "description": "A board chip bin on four legs straddling the chip track, the mill's blower pipe coming in over its roof; a gate and spout drop chips into a gondola below.",
+    "tags": [
+     "western",
+     "industry",
+     "sawmill",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./sawmill-chipbin",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-road-bridge-70",
+   "metadata": {
+    "name": "Timber Road Bridge, 70 m",
+    "description": "Timber wagon-road bridge over a river: plank deck 6 m wide, 70 m between the end bents on pile bents every ~7 m, plank bulkheads and wings at the banks, post-and-rail. Origin at the deck top mid-span; piles 8 m below the deck.",
+    "tags": [
+     "western",
+     "road",
+     "timber",
+     "bridge"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./road-bridge-70",
+    "cullingRadius": 70
    }
   }
  ]

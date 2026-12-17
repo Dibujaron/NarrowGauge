@@ -65,15 +65,28 @@ def riprap(b, s):
     S = s.S; top, lake = S["crest_y"] - 0.05, S["lake"]
     xw, xe = s.cx[0] + 2.0, s.cx[-1]
     H = s.H
+    # (2026-12-17, punchlist 76a: still checkered on the dam's rough west half. The game's ground has its own vertices
+    # ~0.98 m apart, between this 1 m grid's, and on that bumpy face (curvature to 0.5 m per metre) its peaks rose
+    # through a skin 0.3 m over the bilinear samples, cell by cell. The skin now drapes over the highest ground within a
+    # metre above the face's local plane (the 3 x 3 neighbours' rise over the slope's own run), so no game vertex between
+    # the samples stands above it while on a smooth face it stays 0.3 m up.)
+    P = np.pad(H, 1, mode="edge")
+    gz, gx = np.gradient(H)
+    def nb(di, dj): return P[1 + di:P.shape[0] - 1 + di, 1 + dj:P.shape[1] - 1 + dj]
+    Hs = H + np.maximum(0.0, np.max([nb(di, dj) - H - gx * dj - gz * di for di in (-1, 0, 1) for dj in (-1, 0, 1)], axis=0))
     def ok(x, z, y):
-        return z - s.crest_z(x) >= 3.6 and lake - 0.9 <= y <= top and xw <= x <= xe
+        return z - s.crest_z(x) >= 3.6 and lake - 0.9 <= y <= top + 0.3 and xw <= x <= xe
+    # (2026-12-16, punchlist 63: "a checkered riprap patch along the crest": a cell was dropped when any of its corners
+    # failed the test, and near the crest the ground's noise flipped corners cell by cell. The cell's centre decides now,
+    # and the skin is clamped to the crest's height there, so the top edge is one clean line.)
     for i in range(H.shape[0] - 1):
         for j in range(H.shape[1] - 1):
             q = [(j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1)]
             pts = [(s.x0 + a, s.z0 + c_, float(H[c_, a])) for a, c_ in q]
-            if not all(ok(x, z, y) for x, z, y in pts):
+            cx_, cz_, cy_ = (sum(p[k] for p in pts) / 4 for k in range(3))
+            if not ok(cx_, cz_, cy_):
                 continue
-            b.poly("riprap", [s.W(x, z, y + 0.22) for x, z, y in pts])
+            b.poly("riprap", [s.W(x, z, min(float(Hs[c_, a]), top) + 0.3) for (a, c_), (x, z, _y) in zip(q, pts)])
 
 
 def ribbon(b, s, mat, pts, half, y_of, lift=0.0, t=None):
@@ -114,8 +127,16 @@ def crest(b, s):
                 prev = (bx, by, bz)
 
 
+# The spillway as an earth channel (U&W punchlist 69d, author 2026-12-17: "the spillway would look better as dirt than
+# with these attempted concrete panels"): the ground is carved to a plain channel (lore/moonlake/spillway_carve.py) and
+# only the weir sill, its piers and the crest road's bridge are built here. False: the concrete chute over the notch.
+EARTH = True
+
+
 def spillway(b, s):
     S = s.S; sp = S["spillway"]; P = np.array(sp["line"], float); half = sp["width"] / 2; wall = sp["wall"]
+    if EARTH:
+        half = 4.0                                   # U&W lore/moonlake/spillway_carve.py's 8 m bottom
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     # resample the line at 4 m for a smooth floor
     dense = []
@@ -133,13 +154,24 @@ def spillway(b, s):
         dx, dz = c_[0] - a_[0], c_[1] - a_[1]; Ls = math.hypot(dx, dz); nx, nz = -dz / Ls, dx / Ls
         g = [s.h(dense[k][0] + nx * o_, dense[k][1] + nz * o_) for o_ in np.linspace(-half - 0.5, half + 0.5, 9)]
         hi.append(max(g) + 0.12); lo.append(min(g) - 0.6)
-    fl = np.minimum.accumulate(np.array(hi))
-    for k in range(1, len(fl) - 1):
-        fl[k] = max(fl[k], min(hi[k], fl[k - 1]))
+    # (2026-12-16, punchlist 63: the running minimum made flat plateaus and sudden drops, "a row of separate stepped
+    # blocks". Now the upper concave hull of the highest-ground profile: never under the ground across the cut, and a
+    # few straight grades that steepen downstream, as a chute below its weir; where it stands over a dip the walls
+    # reach down to the ground.)
+    hi = np.array(hi); hull = [0]
+    for k in range(1, len(Ld)):
+        while len(hull) >= 2:
+            i0, i1 = hull[-2], hull[-1]
+            if (hi[i1] - hi[i0]) * (Ld[k] - Ld[i0]) <= (hi[k] - hi[i0]) * (Ld[i1] - Ld[i0]): hull.pop()
+            else: break
+        hull.append(k)
+    fl = np.interp(Ld, Ld[hull], hi[hull])
     fl = np.minimum.accumulate(fl)
+    if EARTH:                                        # the ground is the channel: the spec's straight grade, as carved
+        fl = sp["floor"][0] + (sp["floor"][1] - sp["floor"][0]) * Ld / Ld[-1]
     fy = lambda d: float(np.interp(d, Ld, fl))
     lo = np.array(lo)
-    for k in range(len(dense) - 1):
+    for k in ([] if EARTH else range(len(dense) - 1)):   # the concrete chute (not with an earth channel)
         (xa, za), (xb, zb) = dense[k], dense[k + 1]
         dx, dz = xb - xa, zb - za; Ls = math.hypot(dx, dz); nx, nz = -dz / Ls, dx / Ls
         ya, yb = fy(Ld[k]), fy(Ld[k + 1])
@@ -227,11 +259,27 @@ def outlet(b, s):
     px, pz = o["pipe_to"]; ux, uz = px - x, pz - z; L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
     dx_, dy_, _ = s.W(x + ux * 2.55, z + uz * 2.55, g)
     b.box("door", dx_ - 0.6, dx_ + 0.6, dy_ - 0.6, dy_ + 0.6, bz, bz + 2.2)
-    # the outlet pipe from the house to the pool, with its discharge on a concrete apron
-    a = s.W(x + ux * 2.5 + uz * 1.8, z + uz * 2.5 - ux * 1.8, g + 0.6); c = s.W(px, pz, s.h(px, pz) + 0.7)
-    b.prism("rust_iron", [(0.55 * math.cos(2 * math.pi * k / 12), 0.55 * math.sin(2 * math.pi * k / 12)) for k in range(12)], a, c)
-    cx_, cy_, cz_ = s.W(px, pz, s.h(px, pz))
-    b.box("concrete", cx_ - 2.0, cx_ + 2.0, cy_ - 2.0, cy_ + 2.0, cz_ - 0.6, cz_ + 0.15)
+    # the outlet pipe from the house to the pool, laid down the slope on concrete saddles every 3 m (2026-12-16, punchlist
+    # 63: one straight pipe "hanging on the slope" over the concave ground), into a stilling basin at its foot: a concrete
+    # box with water standing in it, its lip on the downstream side lower so the flow goes on down the canyon
+    ring = [(0.55 * math.cos(2 * math.pi * k / 12), 0.55 * math.sin(2 * math.pi * k / 12)) for k in range(12)]
+    sx, sz = x + ux * 2.5 + uz * 1.8, z + uz * 2.5 - ux * 1.8
+    Lp = math.hypot(px - sx, pz - sz); n = max(2, int(Lp // 3))
+    pts = [(sx + (px - sx) * k / n, sz + (pz - sz) * k / n) for k in range(n + 1)]
+    ys = [s.h(xx, zz) + 0.75 for xx, zz in pts]
+    for k in range(n):
+        b.prism("rust_iron", ring, s.W(*pts[k], ys[k]), s.W(*pts[k + 1], ys[k + 1]))
+        if 0 < k:
+            cx_, cy_, cz_ = s.W(*pts[k], ys[k] - 0.75)
+            b.box("concrete", cx_ - 0.5, cx_ + 0.5, cy_ - 0.5, cy_ + 0.5, cz_ - 0.4, cz_ + 0.35)
+    gb = s.h(px, pz); cx_, cy_, cz_ = s.W(px + ux * 3.0, pz + uz * 3.0, gb)
+    bw, bl = 3.0, 4.0                                   # the basin's half width and half length (along the flow)
+    b.box("concrete", cx_ - bw - 0.4, cx_ + bw + 0.4, cy_ - bl - 0.4, cy_ + bl + 0.4, cz_ - 1.6, cz_ - 1.2)   # floor
+    for sx_ in (-1, 1):
+        b.box("concrete", cx_ + sx_ * bw, cx_ + sx_ * (bw + 0.4), cy_ - bl - 0.4, cy_ + bl + 0.4, cz_ - 1.6, cz_ + 0.4)
+    for sy_, top_ in ((-1, 0.4), (1, 0.0)):
+        b.box("concrete", cx_ - bw, cx_ + bw, cy_ + sy_ * bl, cy_ + sy_ * (bl + 0.4), cz_ - 1.6, cz_ + top_)
+    b.box("window_dark", cx_ - bw, cx_ + bw, cy_ - bl, cy_ + bl, cz_ - 1.25, cz_ - 0.1)   # still dark water
 
 
 def main():

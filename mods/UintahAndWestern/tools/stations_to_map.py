@@ -61,7 +61,7 @@ def locate(x, z, pref):
     return f'{best[1]}|a|{best[2]:.3f}'
 
 def line_nodes(tag):
-    return [n for _, n in sorted((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{tag}-'))]
+    return [n for _, n in sorted((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{tag}-') and n.rsplit('-', 1)[1].isdigit())]
 def along_line(tag, x, z, ds):
     """The point ds metres along line `tag` (by station) from the point nearest (x, z); and that point's station."""
     nodes = line_nodes(tag); st = np.array([int(n.rsplit('-', 1)[1]) for n in nodes]); P = np.array([pos(n)[[0, 2]] for n in nodes])
@@ -152,6 +152,11 @@ if not a.write: sys.exit(0)
 for k in [k for k, v in OBJ.items() if v.get('builtinId') == 'station-agent' and v.get('params', {}).get('station') in spec['stations']]: del OBJ[k]
 OBJ.update(agents)
 ops = M['ops']
+# stations taken out of service (spec "dropped": id -> why): the stop, its agent and its depot industry go
+for sid in spec.get('dropped', {}):
+    ops.get('stations', {}).pop(sid, None)
+    for k in [k for k, v in OBJ.items() if v.get('builtinId') == 'station-agent' and v.get('params', {}).get('station') == sid]: del OBJ[k]
+    for ar in ops.get('areas', {}).values(): ar.get('industries', {}).pop(f'uw-{sid}-depot', None)
 ops['stations'] = {k: v for k, v in ops.get('stations', {}).items() if k not in spec['stations']} | stations
 ops['lines'] = lines   # the spec holds every line (one main, branches each on their own junction): old ids go
 for (area, dep), ind in depots.items(): AREAS[area].setdefault('industries', {})[dep] = ind

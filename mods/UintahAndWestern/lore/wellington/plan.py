@@ -91,10 +91,11 @@ x0 = END_NODE                                                              # the
 M = Path(*x0, B_V, 'Main line (new end: onto the strip)', 'main')
 M.straight(np.hypot(*(q - x0)) - t_th).mark('Throat PC').curve(R_THROAT, d_th)
 # East along the strip past the yard and the docks to its end in Ewing's shop.
-S_YE, S_EWE = 2050.0, 2330.0                                               # east yard throat; the main's end, in Ewing's shop
+S_YE, S_EWE = 2050.0, 2432.0                                               # east yard throat; the main's end, in Ewing's shop
+# (2026-12-16: 2330 -> 2432, so the 3 ft and standard-gauge tracks run parallel through the whole shop)
 # (2026-12-10: 400 m further east than the first sketch: real No. 6 ladders take ~110 m at each end of the yard,
 # and the docks are 60 m apart so each stub's turnout clears the next stub)
-M.straight(S_EWE - s_pt).mark('Ewing works (bumper)')
+M.straight(2330.0 - s_pt).straight(S_EWE - 2330.0).mark('Ewing works (bumper)')   # split at the old end (s 2330): its node ids stay
 T(M)
 MR = along(0, 3100, OFF_MAIN, '', 'main')                                  # the main on the strip, as a frame (eastward)
 s_thpc = chain(M, *dict((l, p) for l, p, b in M.marks)['Throat PC'])
@@ -136,16 +137,23 @@ YW.name, YE.name = 'Yard ladder (west)', 'Yard ladder (east)'
 for p_ in (YW, YE, *YT, DLp): T(p_)
 # The docks, west to east: general merchandise, liquids, coal, and livestock at the east end (downwind of town). Each is
 # a 3 ft stub off the dock lead and a standard-gauge stub off the Rio Grande siding, with the dock between them.
-s0d = S_W + 130                                                            # past the west ladder
+s0d = S_W + 102                                                            # past the west ladder (2026-12-16: 130 -> 102, so the livestock 3 ft switch clears the dock lead's curve and no switch lands within 10 m of a straight's split node: yard_to_map --max-straight 50)
 DOCKS = [('General transfer dock (platform between the gauges)', 90, 9), ('Liquid transfer (pump house; tank cars only)', 50, 6),
          ('Coal transload (standard-gauge hopper pit, conveyor, bin over the 3 ft track)', 110, 7),
          ('Livestock transfer (pens and chutes, both gauges)', 90, 22)]
+# Both tracks are straight the whole length of the dock and M_DOCK beyond each end (2026-12-16: the turnouts were 25 m
+# out, but their reverse curves take 42 m (3 ft, R 100 No. 12 frog... 12 deg) and 55 m (standard gauge), so each track
+# was still curving under one end of its dock). Each turnout's run is measured, and the switch put that far out.
+M_DOCK = 5.0
+def run_(p): return float((np.array(p.end) - np.array(p.pts[0])) @ U) * (1 if p.b % 360 < 180 else -1)
 for name, L, w in DOCKS:
     s0, s1 = s0d, s0d + L; s0d = s1 + 60
     short = name.split(' (')[0]
-    T(turnout_to_offset(DLp, chain(DLp, *P(s1 + 25, -28.5)), 4.5, 0, R=100, frog=12, name=f'{short}: 3 ft track', kind='spur', reverse=True).straight(s1 - s0 + 10))
-    T(turnout_to_offset(SID, s0 - 25, -5.0, 0, R=150, frog=10, name=f'{short}: standard-gauge track', kind='sg').straight(s1 - s0 + 10))
-    F(name, *P((s0 + s1) / 2 + 5, -17), BRG, L, w)
+    r3 = abs(run_(turnout_to_offset(DLp, chain(DLp, *P(s1, -28.5)), 4.5, 0, R=100, frog=12, reverse=True)))
+    rs = abs(run_(turnout_to_offset(SID, s0, -5.0, 0, R=150, frog=10)))
+    T(turnout_to_offset(DLp, chain(DLp, *P(s1 + M_DOCK + r3, -28.5)), 4.5, 0, R=100, frog=12, name=f'{short}: 3 ft track', kind='spur', reverse=True).straight(L + 2 * M_DOCK))
+    T(turnout_to_offset(SID, s0 - M_DOCK - rs, -5.0, 0, R=150, frog=10, name=f'{short}: standard-gauge track', kind='sg').straight(L + 2 * M_DOCK))
+    F(name, *P((s0 + s1) / 2, -17), BRG, L, w)
 
 # ---- engine servicing: north of the A-D track, at the west end by the wye --------------------------------------------
 # Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
@@ -244,10 +252,16 @@ F('Depot square: west end of Main Street', *P(S_DEP + 40, -66), BRG, 50, 30)
 # In line with the docks (author, 2026-12-09). Standard-gauge engines and cars come in off the Rio Grande siding on their
 # own wheels and leave on 3 ft trucks out along the main: two separate tracks into the erecting shop, a crane between
 # them (no dual-gauge track, author 2026-12-09). The main's east end is Ewing's 3 ft track: the equipment delivery point.
-S_EW0, S_EW1 = S_EWE - 110, S_EWE
-T(turnout_to_offset(SID, S_EW0 - 45, -25.0, S_EW1 - S_EW0 + 25, R=100, frog=14,
+# The standard-gauge track leaves the siding at s 2175 and runs parallel at offset -30 from s 2300 to its end at s 2435
+# (as laid 2026-12-10; its arguments are fixed here so its node ids stay put). The 3 ft main (offset -46.5) runs on to
+# s 2432 (2026-12-16; it stopped at s 2330, so only ~30 m of shop had both tracks). The shop spans both tracks where
+# they are parallel, 16.5 m apart: the 3 ft track 4.75 m inside the north wall, the standard gauge 5 m inside the south.
+T(turnout_to_offset(SID, 2175.0, -25.0, 135.0, R=100, frog=14,
                     name='Ewing works: standard-gauge track in', kind='sg'))
-F('Ewing Locomotive Works: erecting shop, car shop', *P((S_EW0 + S_EW1) / 2 + 5, -38), BRG, S_EW1 - S_EW0, 26)
+S_EW0, S_EW1 = 2318.0, 2440.0                                              # the shop's west (door) and east walls
+OFF_EW_N, OFF_EW_S = OFF_MAIN - 4.75, -30.0 + 5.0                          # its north and south walls
+F('Ewing Locomotive Works: erecting shop, car shop', *P((S_EW0 + S_EW1) / 2, (OFF_EW_N + OFF_EW_S) / 2), BRG,
+  S_EW1 - S_EW0, OFF_EW_S - OFF_EW_N)
 
 for path in (M, SP):
     for label, (x, z), b in path.marks:

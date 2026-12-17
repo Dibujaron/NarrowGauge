@@ -71,6 +71,21 @@ SITES = {
                bridges=[]),
     # Soldier Creek coal mine (lore/coalmine/plan.py): the spur runs straight on from the main's through node at km
     # 29.079, where the main turns into the horseshoe. A milestone: src/Progression.cs makes S-yd-cm-* its track group.
+    # Branch wyes (lore/wyes/plan.py, punchlist 48): each leg leaves a through node of the branch (a switch there), as the
+    # pit lead does. Milestones with their branch's last stage (src/Progression.cs).
+    'hw': dict(plan='lore/wyes/hw.json', main='Hanna wye: leg 1 and tail', anchors={}, bridges=[]),
+    'vw': dict(plan='lore/wyes/vw.json', main='Vernal wye: leg 1 and tail', anchors={}, bridges=[]),   # main line, open from the start
+    'mw': dict(plan='lore/wyes/mw.json', main='Mountain Home wye: leg 1 and tail', anchors={}, bridges=[]),
+    # Moon Lake terminal (lore/moonlake/terminal.py, punchlist 67): the branch's turntable off the end of track, and a
+    # runaround below the depot. With the Mountain Home - Moon Lake stage (src/Progression.cs BranchWyes).
+    'ml': dict(plan='lore/moonlake/plan.json', main='Moon Lake turntable lead',
+               anchors={'N-mu-dcc4-023927': ([-36533.506, 2476.353, 40762.9], [-1.577, 302.96, 0.0])}, bridges=[]),
+    # The sawmill terminals (lore/sawmills/plan.py, punchlist 61/62): the mill's yard and tracks, and its engine track as
+    # a site of its own (the engine-service milestone builds it, the first logging stage the mill).
+    'ha': dict(plan='lore/sawmills/hanna/plan.json', main='Hanna mill: ladder (down)', anchors={}, bridges=[]),
+    'he': dict(plan='lore/sawmills/hanna/engine.json', main='Hanna engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),
+    'mt': dict(plan='lore/sawmills/mountainhome/plan.json', main='Mountain Home mill: ladder (down)', anchors={}, bridges=[]),
+    'me': dict(plan='lore/sawmills/mountainhome/engine.json', main='Mountain Home engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),
     'cm': dict(plan='lore/coalmine/plan.json', main='Mine spur (tipple track 1)',
                anchors={'N-ml-fd31-029079': ([-46771.808, 2056.727, -55969.883], [-1.296, 302.192, 0.0])},
                bridges=[]),
@@ -93,13 +108,16 @@ a = ap.parse_args()
 S = SITES[a.site]
 if a.smooth is None: a.smooth = S.get('smooth', 120.0)
 # anchors as they are in Map.json now (the other session's tool writes them); the table above is the fallback
-_live = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('graph', {}).get('nodes', {})
+_liveG = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('graph', {})
+_live = _liveG.get('nodes', {}); _liveS = _liveG.get('segments', {})
 for _id in list(S['anchors']):
     if _id in _live:
         _p, _r = S['anchors'][_id]
         S['anchors'][_id] = (_live[_id]['position'], _live[_id]['rotation'] if _r is not None else None)
     else: print(f'warning: anchor {_id} is not in Map.json; using the planned position')
 plan = json.load(open(os.path.join(ROOT, S['plan'])))
+for _id in plan.get('switches', []):                       # a plan may name its anchors (lore/wyes): through nodes of a line
+    if _id in _live and _id not in S['anchors']: S['anchors'][_id] = (_live[_id]['position'], _live[_id]['rotation'])
 sys.path.insert(0, os.path.dirname(__file__)); import rrterrain as rt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import terrain_paths as tp   # tile set paths, one place
 PRECARVE = tp.PRECARVE
@@ -441,6 +459,52 @@ for zone in ([] if a.no_plane else _cl.values()):
         if not nodes[k]['anchor']:
             y_new = float(coef[0] + coef[1] * nodes[k]['x'] + coef[2] * nodes[k]['z']); _moved.append(abs(y_new - H[k])); H[k] = y_new
         PLANE[k] = coef
+# Switches on a line's through node (lore/wyes, the sawmills, Moon Lake: an anchor with line segments on both sides).
+# The plane above runs through the anchor on its pitch, but the main's leg is the line's own 50 m segment, a Bezier
+# between the anchor and the next line node on their pitches: where the line is on a vertical curve it leaves the
+# plane, and at the frog (~14 m out) the two legs' rails stood 3-18 cm apart in height: 7 switches failed in game
+# (2026-12-17: the Hanna, Vernal and Mountain Home wyes, the Mountain Home mill's ladders). So the branch's nodes within
+# MAIN_FOLLOW m of such a switch take the main curve's height at their plan position (level across, as rails stand)
+# and its grade along their own yaw.
+MAIN_FOLLOW = 30.0
+def _bz(A, B, fa, fb, n=120):
+    v = B - A; mm = np.linalg.norm(v); u = v / mm
+    ta = fa if np.dot(fa, v) >= 0 else -fa; tb = fb if np.dot(fb, -v) >= 0 else -fb
+    def _ang(p_, q_): return math.degrees(math.acos(np.clip(np.dot(p_, q_) / np.linalg.norm(p_) / np.linalg.norm(q_), -1, 1)))
+    n1, n2 = _ang(ta, u), _ang(tb, -u); n3 = n1 + n2
+    lo = 0.35 + (0.41 - 0.35) * np.clip((n3 - 45) / 45, 0, 1); c = math.cos(math.radians(n3 * 0.25)); f = max(lo, 1 / (3 * c * c))
+    skew = 0.1 * (n1 - n2) / n3 if n3 > 3 else 0
+    p1 = A + ta * mm * (f + skew); p2 = B + tb * mm * (f - skew); t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * B
+def _fw(r): p, y = math.radians(r[0]), math.radians(r[1]); return np.array([math.sin(y) * math.cos(p), -math.sin(p), math.cos(y) * math.cos(p)])
+FOLLOW = {}                                                  # node key -> grade along its yaw from the main curve
+for k, n in nodes.items():
+    if not n['anchor'] or n['id'] not in _live or n['id'].startswith('N-yd-'): continue
+    mains = [v for sid, v in _liveS.items() if n['id'] in (v['a'], v['b']) and not sid.startswith(f'S-yd-{a.site}-')]
+    if len(mains) < 2: continue                              # an end of line (a lead runs on from it), not a through node
+    C = []
+    for v in mains:
+        o_ = v['b'] if v['a'] == n['id'] else v['a']
+        if o_ not in _live: continue
+        C.append(_bz(np.array(_live[n['id']]['position'], float), np.array(_live[o_]['position'], float), _fw(_live[n['id']]['rotation']), _fw(_live[o_]['rotation'])))
+    C = np.vstack(C)
+    seen, front = {k: 0.0}, [k]                              # the branch's nodes out to MAIN_FOLLOW along its track
+    while front:
+        q = front.pop()
+        for o_ in _nb.get(q, ()):
+            dq = seen[q] + math.dist(_pos(q), _pos(o_))
+            if dq <= MAIN_FOLLOW and (o_ not in seen or dq < seen[o_]) and not nodes[o_]['anchor'] and 'tt' not in nodes[o_] and deg.get(o_, 0) < 3:
+                seen[o_] = dq; front.append(o_)        # not past the site's own switches: they keep their planes
+    for o_ in seen:
+        if o_ == k: continue
+        d2 = (C[:, 0] - nodes[o_]['x']) ** 2 + (C[:, 2] - nodes[o_]['z']) ** 2; i_ = int(np.argmin(d2))
+        _moved.append(abs(float(C[i_, 1]) - H[o_])); H[o_] = float(C[i_, 1])
+        j0, j1 = max(i_ - 1, 0), min(i_ + 1, len(C) - 1); dd = C[j1] - C[j0]
+        if j1 // 120 != j0 // 120: dd = C[min(i_ + 1, len(C) - 1)] - C[i_] if (i_ + 1) // 120 == i_ // 120 else C[i_] - C[i_ - 1]
+        gr = dd[1] / max(np.hypot(dd[0], dd[2]), 1e-6); yr = math.radians(nodes[o_]['yaw'])
+        FOLLOW[o_] = gr * (math.sin(yr) * dd[0] + math.cos(yr) * dd[2]) / max(np.hypot(dd[0], dd[2]), 1e-6)
+        PLANE.pop(o_, None)
+if FOLLOW: print(f'{len(FOLLOW)} nodes near switches on line nodes follow the main curve')
 print(f'{len(_cl)} switch clusters on planes ({len(PLANE)} nodes): heights moved {max(_moved + [0.0]):.2f} m at most, median {np.median(_moved + [0.0]):.2f} m')
 
 # ---- ids, rotations ----------------------------------------------------------------------------------------------------
@@ -478,6 +542,7 @@ for t in tracks:                                             # pitch from the tr
     K = t['K']; d = np.r_[0, np.cumsum([math.dist(t['V'][j][:2], t['V'][j + 1][:2]) for j in range(len(K) - 1)])]
     for j, k in enumerate(K):
         if k in pitch or nodes[k]['anchor'] or 'tt' in nodes[k]: continue
+        if k in FOLLOW: pitch[k] = -math.degrees(math.atan(FOLLOW[k])); continue
         if k in PLANE:                                       # on a switch plane: its slope along the node's yaw
             yr = math.radians(nodes[k]['yaw'])
             pitch[k] = -math.degrees(math.atan(PLANE[k][1] * math.sin(yr) + PLANE[k][2] * math.cos(yr))); continue

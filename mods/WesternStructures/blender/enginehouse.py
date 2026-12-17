@@ -75,16 +75,17 @@ def wall(b, plane, coord, outward, a0, a1, z0, z1, openings, t=0.15, glazed=True
     for k in range(1, n + 1):
         a = a0 + k * (a1 - a0) / (n + 1)
         holes = [(o[2], o[3]) for o in openings
-                 if o[0] - 0.12 < a < o[1] + 0.12]
+                 if o[0] - 0.12 < a < o[1] + 0.12]  # noqa
         for zl, zh in solid_intervals(z0, z1, holes):
             put("siding", a - BATTEN_W / 2, a + BATTEN_W / 2, 0, BATTEN_T, zl, zh)
     # corner boards
     for a in (a0, a1 - 0.16):
         put("trim", a, a + 0.16, 0, 0.04, z0, z1)
-    # casings and glass
-    for lo, hi, zl, zh in openings:
+    # casings and glass (an opening given a fifth element "door" is never glazed, wherever its sill is)
+    for o in openings:
+        lo, hi, zl, zh = o[:4]
         w = 0.12
-        window = glazed and zl > 0.05
+        window = glazed and zl > 0.05 and not (len(o) > 4 and o[4] == "door")
         casing = "sash" if window else "trim"
         put(casing, lo - w, lo, 0, 0.05, zl, zh + w)
         put(casing, hi, hi + w, 0, 0.05, zl, zh + w)

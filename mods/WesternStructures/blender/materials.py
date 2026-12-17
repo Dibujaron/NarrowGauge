@@ -68,6 +68,30 @@ MATERIALS = {
     # oil bulk plants: aluminium-painted steel tanks
     "tank": dict(colour=(0.50, 0.50, 0.48), rough=0.45, metal=0.5, wear=0.25),
     "burlap": dict(colour=(0.20, 0.145, 0.085), rough=0.95, metal=0.0, wear=0.15),
+    # Wellington coal transload: spilled and stocked coal; the oil transfer's stained ground; hay for the stock pens
+    "coal": dict(colour=(0.02, 0.02, 0.021), rough=0.85, metal=0.0, wear=0.0),
+    "oil_stain": dict(colour=(0.035, 0.03, 0.025), rough=0.35, metal=0.0, wear=0.0),
+    "hay": dict(colour=(0.42, 0.33, 0.15), rough=0.95, metal=0.0, wear=0.1),
+    # vehicles (vehicles.py): wagon boxes in the makers' green and running gear red, enamel black, tyres, canvas, leather
+    "wagon_box": dict(src="distressed_painted_planks", tint=(0.20, 0.30, 0.18), chroma=0.0, tile=1.6, metal=0.0, wear=0.3, size=512),
+    "wagon_gear": dict(src="distressed_painted_planks", tint=(0.48, 0.14, 0.09), chroma=0.0, tile=1.6, metal=0.0, wear=0.35, size=512),
+    "enamel": dict(colour=(0.012, 0.012, 0.013), rough=0.25, metal=0.3, wear=0.15),
+    "tyre": dict(colour=(0.03, 0.03, 0.03), rough=0.9, metal=0.0, wear=0.0),
+    "canvas": dict(colour=(0.40, 0.36, 0.28), rough=0.95, metal=0.0, wear=0.3),
+    "fabric": dict(colour=(0.02, 0.02, 0.022), rough=0.8, metal=0.0, wear=0.1),
+    "hay_load": dict(colour=(0.24, 0.19, 0.07), rough=0.95, metal=0.0, wear=0.1),
+    "leather": dict(colour=(0.05, 0.03, 0.02), rough=0.6, metal=0.0, wear=0.1),
+    # telegraph line (telegraph.py): a weathered cedar pole, the arm, green glass insulators, the wire
+    "pole": dict(src="weathered_planks", tint=(0.42, 0.37, 0.31), chroma=0.2, tile=2.0, metal=0.0, wear=0.3, size=512),
+    "crossarm": dict(src="weathered_planks", tint=(0.36, 0.31, 0.26), chroma=0.2, tile=2.0, metal=0.0, wear=0.3, size=512),
+    "insulator": dict(colour=(0.10, 0.28, 0.22), rough=0.1, metal=0.0, wear=0.0),
+    "wire": dict(colour=(0.05, 0.05, 0.05), rough=0.5, metal=0.6, wear=0.0),
+    # Fremont rock art (fremont.py): desert varnish on the face, the paler pecked rock, plain sandstone, granary mud
+    "varnish": dict(src="rock_ground", tint=(0.20, 0.13, 0.09), chroma=0.3, tile=3.0, metal=0.0, wear=0.1),
+    "pecked": dict(src="rock_ground", tint=(0.62, 0.48, 0.34), chroma=0.3, tile=3.0, metal=0.0, wear=0.0),
+    "sandstone": dict(src="rock_ground", tint=(0.55, 0.40, 0.28), chroma=0.3, tile=4.0, metal=0.0, wear=0.1),
+    "adobe": dict(src="rock_ground", tint=(0.50, 0.38, 0.27), chroma=0.2, tile=2.0, metal=0.0, wear=0.1),
+    "brass": dict(colour=(0.55, 0.40, 0.12), rough=0.35, metal=0.9, wear=0.2),
 }
 
 

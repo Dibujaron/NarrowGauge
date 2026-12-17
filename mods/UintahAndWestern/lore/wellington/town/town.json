@@ -347,12 +347,12 @@
    "width": 10.0,
    "points": [
     [
-     -57473.37,
-     -72391.77
+     -57475.98,
+     -72399.32
     ],
     [
-     -57611.33,
-     -72344.0
+     -57613.95,
+     -72351.56
     ]
    ]
   },
@@ -1138,9 +1138,9 @@
   {
    "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
    "label": "Silver Dollar saloon",
-   "x": -57484.02,
-   "z": -72372.22,
-   "y": 1651.11,
+   "x": -57487.29,
+   "z": -72381.66,
+   "y": 1651.0,
    "yaw": 109.1,
    "parts": [
     [
@@ -1160,36 +1160,36 @@
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
    "label": "Rooms",
-   "x": -57489.43,
-   "z": -72370.34,
-   "y": 1651.24,
+   "x": -57492.7,
+   "z": -72379.79,
+   "y": 1651.13,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green",
    "label": "",
-   "x": -57497.47,
-   "z": -72367.56,
-   "y": 1651.37,
+   "x": -57500.74,
+   "z": -72377.01,
+   "y": 1651.31,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rr/frontier-store-front-02",
    "label": "Railroad boarding house",
-   "x": -57508.13,
-   "z": -72364.16,
-   "y": 1651.49,
+   "x": -57511.4,
+   "z": -72373.61,
+   "y": 1651.44,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
    "label": "Chop house",
-   "x": -57518.6,
-   "z": -72360.24,
-   "y": 1651.73,
+   "x": -57521.87,
+   "z": -72369.69,
+   "y": 1651.57,
    "yaw": 109.1,
    "parts": [
     [
@@ -1209,9 +1209,9 @@
   {
    "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
    "label": "Saloon",
-   "x": -57525.52,
-   "z": -72357.85,
-   "y": 1651.78,
+   "x": -57528.79,
+   "z": -72367.3,
+   "y": 1651.62,
    "yaw": 109.1,
    "parts": [
     [
@@ -1231,36 +1231,36 @@
   {
    "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
    "label": "Laundry",
-   "x": -57534.88,
-   "z": -72358.26,
-   "y": 1651.76,
+   "x": -57538.15,
+   "z": -72367.71,
+   "y": 1651.69,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rr/frontier-store-front-01",
    "label": "Freight forwarder",
-   "x": -57547.34,
-   "z": -72354.22,
-   "y": 1652.11,
+   "x": -57550.62,
+   "z": -72363.67,
+   "y": 1651.93,
    "yaw": 19.1,
    "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
    "label": "Trainmen's bunkhouse",
-   "x": -57563.99,
-   "z": -72346.77,
-   "y": 1652.64,
+   "x": -57567.27,
+   "z": -72356.22,
+   "y": 1652.54,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
    "label": "Wellington Commercial Co.",
-   "x": -57583.74,
-   "z": -72338.94,
-   "y": 1653.12,
+   "x": -57584.41,
+   "z": -72349.29,
+   "y": 1653.0,
    "yaw": 109.1,
    "parts": []
   },

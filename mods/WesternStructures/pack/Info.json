@@ -2,7 +2,7 @@
   "identifier": "dibujaron/western-structures",
   "name": "Western Structures",
   "author": "dibujaron",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Parametric western railroad buildings: frame enginehouses and more. Textures CC0 (Poly Haven).",
   "license": "Models and configuration CC0; textures CC0 (Poly Haven)",
   "dependencies": {

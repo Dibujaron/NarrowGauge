@@ -52,8 +52,11 @@ def local(F, x, z):
     d = np.hypot(*(F.xz - (x, z)).T); i = int(np.argmin(d))
     return float(F.ss[i]), float(np.dot((x - F.xz[i, 0], z - F.xz[i, 1]), F.right(F.ss[i])))
 
-def meadow(S, F, s_rng, off_rng, biome=30, label='Hay meadow', margin=6.0):
-    """Land cover over the frame window, clear of track, streets, props and creek beds (fill in 6 m cells)."""
+def meadow(S, F, s_rng, off_rng, biome=71, label='Hay meadow', margin=6.0):
+    """Land cover over the frame window, clear of track, streets, props and creek beds (fill in 6 m cells).
+    Biome 71 (farms.py ALFALFA, 2026-12-16; was 30 Grass): dense plants need ground of their colour under them, or the
+    meadow reads as desert once the plants LoD away (author); 71 is Crops with the green lawn ground (desert.json
+    cropGround), an irrigated hay meadow."""
     corners = [F.P(s, o) for s in s_rng for o in off_rng] + [F.P(sum(s_rng) / 2, o) for o in off_rng]
     xs, zs = zip(*corners); box = (min(xs) - 10, min(zs) - 10, max(xs) + 10, max(zs) + 10)
     SP = [(*S.at(k, v)[0], st['width'] / 2) for k, st in S.streets.items() for v in np.arange(0, st['s'][-1], 2.0)]
@@ -64,7 +67,12 @@ def meadow(S, F, s_rng, off_rng, biome=30, label='Hay meadow', margin=6.0):
         s, o = local(F, x, z)
         if not (s_rng[0] <= s <= s_rng[1] and min(off_rng) <= o <= max(off_rng)): return False
         if S.track.dist([(x, z)])[0][0] < margin + 2: return False
-        if S.creek_gap([(x, z)])[0] < 2.0: return False
+        g = S.creek_gap([(x, z)])[0]
+        if g < 2.0: return False
+        # thinned 2026-12-16 (author, flying Dutch: "the ground here is covered in plants, but they LoD away... probably
+        # don't need that many plants"): a hay strip along the creek, not the whole flat, and in irregular patches
+        if g > 35.0: return False
+        if math.sin(x * 0.045) + math.sin(z * 0.05 + 1.3) + 0.6 * math.sin((x + z) * 0.11) < -0.3: return False
         if len(SP) and (np.hypot(SP[:, 0] - x, SP[:, 1] - z) - SP[:, 2]).min() < 2.0: return False
         return not any(pth.contains_point((x, z), radius=-4.0) or pth.contains_point((x, z), radius=4.0) for pth in polys)
     return S.fill(box, ok, cell=6.0, biome=biome, label=label, folder='Meadows')
@@ -218,14 +226,18 @@ if want('wd'):
 # scenes of their own (lt-gli, lt-roi, lt-fdi), so the towns' own lots stay as they were. Each building stands beside
 # the house track on the side away from the main, at metres along the track's rail file (its industry's span).
 def beside_house(code, name, rail, line, items, seed):
-    r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
+    r3 = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy')); r = r3[:, :2]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
     c = r[len(r) // 2]; S = place(code, name, box_around(c, 350)); F = Frame(S, c, line)
     rng = random.Random(seed)
     sd = 1 if local(F, *c)[1] >= 0 else -1
     for m, back, ident, label in items:                    # m: metres along the house track; back: metres out from it
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
-        place_free(S, ident, F.P(s, o + sd * back), F.toward_track(sd, s), label=label, folder=name, rng=rng, clear=4.0, max_relief=3.5)
+        # the log decks and loader at the landing track's formation, their foundations cutting a bench to it (punchlist
+        # 78b, author 2026-12-17: "some of the logs are on top of the track"; on the ground's height a hillside landing
+        # stood its decks on a raised pad above the rails)
+        kw = dict(y=float(np.interp(m, d, r3[:, 2])) - 0.45, max_relief=99.0) if 'ws-logging' in ident else dict(max_relief=3.5)
+        place_free(S, ident, F.P(s, o + sd * back), F.toward_track(sd, s), label=label, folder=name, rng=rng, clear=4.0, **kw)
 
 # ===================================================================================================================
 # Branch towns (2026-12-13), shown only once their branch stage is built (src/Progression.cs lists each town's
@@ -311,14 +323,12 @@ if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, '
 if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'wp-y-carcross-general-store', (4, 3))
 if want('hn'):
     S, F = small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'wp-y-carcross-general-store-red', (2, 2), road=(-120, 120), radius=950)   # 300 m short of the line's end
-    F = Frame(S, np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-hanna-mill-00.npy'))[125, :2], 'rv')
-    mill_buildings(S, F, 'hanna-mill', 'Hanna Lumber Co.', 1911)
+    # (the Hanna Lumber Co.'s mill is lore/sawmills/scenery.py's now, on its own yard: 2026-12-16)
 if want('up'): small_town('up', 'Upalco', (-13276, 9291), 'mh', 1911, 'wp-y-carcross-general-store-red', (3, 2), first=1, road=(-200, 30))   # stops short of the creek east of the depot
 if want('al'): small_town('al', 'Altamont', (-19052, 18333), 'mh', 1912, 'wp-y-carcross-general-store', (4, 3))
 if want('mth'):
     S, F = small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'wp-y-carcross-general-store-red', (3, 2), radius=950)
-    F = Frame(S, np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-mountain-home-mill-00.npy'))[125, :2], 'mh')
-    mill_buildings(S, F, 'mountain-home-mill', 'Mountain Home Lumber Co.', 1914)
+    # (the Mountain Home Lumber Co.'s mill is lore/sawmills/scenery.py's now, up the Moon Lake line at mu 15.5-16: 2026-12-16)
 
 # Moon Lake: the dam builders' camp at the end of the Mountain Home Branch (second stage), by the dam's west end
 # where the track stops. Was 7 buildings inside 40 m with no depot (author, 2026-12-13). Now: the depot at the station's
@@ -575,6 +585,33 @@ if want('dy'):
 
 
 # ===================================================================================================================
+# What fills each tank (punchlist 50, author 2026-12-16): with a creek within 450 m, a pump house on its bank (the pipe up to the tank is buried), door
+# toward the tank; on a dry bench, a windmill over a well near the tank, its wheel to the west wind.
+def pump_for_tank(S, t, rng):
+    WS = 'dibujaron/ws-waterstop-'
+    def score(pts, size):
+        q = [p + np.array((a, b)) for p in pts for a in (-size / 2, size / 2) for b in (-size / 2, size / 2)]
+        return np.ptp([S.ground.h(*c) for c in q])
+    grid = [t + np.array((dx, dz)) for dx in np.arange(-450, 451, 5.0) for dz in np.arange(-450, 451, 5.0)
+            if 12.0 <= math.hypot(dx, dz) <= 450.0]
+    grid = np.array(grid)
+    gap = S.creek_gap(grid); trk = S.track.dist(grid)[0]
+    bank = grid[(gap >= 4.0) & (gap <= 14.0) & (trk >= 14.0)]
+    if len(bank):
+        cands = sorted(bank, key=lambda c: np.hypot(*(c - t)))[:40]
+        best = min(cands, key=lambda c: score([c], 7.0) + 0.01 * np.hypot(*(c - t)))
+        n = (t - best) / max(np.hypot(*(t - best)), 1e-6)
+        p = place_free(S, WS + 'pumphouse', best, n, label='Pump house', folder='Railroad', rng=rng, clear=12.0, max_relief=2.5)
+        if p: S.notes.append(f'pump house {np.hypot(*(best - t)):.0f} m from the tank, on the creek'); return p
+    near = grid[(np.hypot(*(grid - t).T) <= 45.0) & (trk >= 12.0) & (gap >= 6.0)]
+    if not len(near): S.notes.append('no room for a pump by the tank'); return None
+    best = min(near, key=lambda c: score([c], 4.5) + 0.02 * np.hypot(*(c - t)))
+    p = place_free(S, WS + 'windmill', best, np.array((-1.0, 0.0)), label='Windmill', folder='Railroad', rng=rng, clear=10.0, max_relief=2.0)
+    if p: S.notes.append(f'windmill {np.hypot(*(best - t)):.0f} m from the tank (no creek within 450 m)')
+    return p
+
+
+# ===================================================================================================================
 # Camps at the water stops without a town: a section house and a tool house beside the tank, facing the track; at
 # the summits a bunkhouse for the snow crew too. Placed on the best level ground within 120 m of the tank.
 CAMPS = {'sc-foot': ('Foot of Soldier Creek', False), 'sc-summit': ('Soldier Summit', True), 'gc-summit': ('Gate Summit', True),
@@ -583,7 +620,7 @@ CAMPS = {'sc-foot': ('Foot of Soldier Creek', False), 'sc-summit': ('Soldier Sum
 for code, (name, summit) in CAMPS.items():
     if not want('c-' + code) and not want('camps'): continue
     t = SV[f'{code}-water'][[0, 2]]
-    S = place('c-' + code, f'{name} section camp', box_around(t, 300)); line = line_of(M, t); F = Frame(S, t, line)
+    S = place('c-' + code, f'{name} section camp', box_around(t, 460)); line = line_of(M, t); F = Frame(S, t, line)
     rng = random.Random(zlib.crc32(code.encode()))
     side = 1 if local(F, *t)[1] >= 0 else -1                # the tank's side
     best = None
@@ -600,6 +637,7 @@ for code, (name, summit) in CAMPS.items():
     if summit:
         place_free(S, N_ + 'wp-y-cowley-section-house', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
     place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
+    pump_for_tank(S, t, rng)
 
 
 # ===================================================================================================================

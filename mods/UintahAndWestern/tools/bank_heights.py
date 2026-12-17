@@ -94,8 +94,8 @@ _nrp = os.path.join(ROOT, 'noroadbed.json')
 _nr = json.load(open(_nrp)) if os.path.exists(_nrp) else {}
 _kept_s = [x for x in _nr.get('segments', []) if not x.startswith('S-yd-sm-')]
 _kept_n = [x for x in _nr.get('nodes', []) if not x.startswith('N-yd-sm-')]
-json.dump({'note': 'no game roadbed (src/NoRoadbed.cs). The slag bank by tools/bank_heights.py; other 2 ft track (the Dyer mine line) by hand, kept on a rerun',
-           'segments': sorted(set(segs) | set(_kept_s)), 'nodes': sorted(set(nodes) | set(_kept_n))}, open(_nrp, 'w'), indent=1)
+json.dump({**_nr, 'note': _nr.get('note', 'no game roadbed (src/NoRoadbed.cs). The slag bank by tools/bank_heights.py; other 2 ft track (the Dyer mine line) by hand, kept on a rerun'),
+           'segments': sorted(set(segs) | set(_kept_s)), 'nodes': sorted(set(nodes) | set(_kept_n))}, open(_nrp, 'w'), indent=1)   # other keys (prefixes) kept
 T = np.full(H.shape, np.nan); TF = np.zeros(H.shape, bool); RB = np.zeros((0, 3)); RI = np.zeros(0, int)
 if tp_:
     TP, NR = np.vstack(tp_), np.concatenate(nr_); dt, it = cKDTree(TP[:, [0, 2]]).query(np.c_[X.ravel(), Z.ravel()])

@@ -12,7 +12,8 @@ industries.json:
                            "components": {<the game's own component JSON, as in the base map's Map.json>}}}}
 
 Optional "homeFleet": ["<industry>.<component>", ...]: Interchange components of this site's industries to run as Narrow
-Gauge home-fleet interchanges (Map.json narrowGauge.homeFleet; that list's other entries are kept).
+Gauge home-fleet interchanges (Map.json narrowGauge.homeFleet; that list's other entries are kept). Optional
+"deliveryOnly" likewise: Interchange components that only receive bought equipment (narrowGauge.deliveryOnly).
 
 A span's track may also be "rail:<name>", a rail file in lore/terrain-survey (e.g. rail:rail-sd-vernal-house-00, from
 siding_to_map.py), metres from its first point; give "prefix" then for its segments. "at" may be [x, z].
@@ -26,7 +27,7 @@ import argparse, json, math, os, sys
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SITE_DIRS = {'dy': 'lore/dyer', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal', 'sm': 'lore/wellington/smelter', 'nm': 'lore/ninemile', 'cm': 'lore/coalmine', 'gl': 'lore/gilsonite', 'ro': 'lore/roosevelt', 'fd': 'lore/fortduchesne', 'mm': 'lore/minniemaud', 'gf': 'lore/grasshopper', 'wd': 'lore/wellsdraw', 'th': 'lore/theodore', 'ha': 'lore/sawmills/hanna', 'mh': 'lore/sawmills/mountainhome', 'lgm': 'lore/logging/mountainhome', 'lgh': 'lore/logging/hanna'}
+SITE_DIRS = {'dy': 'lore/dyer', 'ml': 'lore/moonlake', 'we': 'lore/wellington', 'my': 'lore/myton', 've': 'lore/vernal', 'sm': 'lore/wellington/smelter', 'nm': 'lore/ninemile', 'cm': 'lore/coalmine', 'gl': 'lore/gilsonite', 'ro': 'lore/roosevelt', 'fd': 'lore/fortduchesne', 'mm': 'lore/minniemaud', 'gf': 'lore/grasshopper', 'wd': 'lore/wellsdraw', 'th': 'lore/theodore', 'ha': 'lore/sawmills/hanna', 'mh': 'lore/sawmills/mountainhome', 'lgm': 'lore/logging/mountainhome', 'lgh': 'lore/logging/hanna'}
 ap = argparse.ArgumentParser()
 ap.add_argument('--site', required=True, choices=list(SITE_DIRS))
 ap.add_argument('--write', action='store_true')
@@ -130,11 +131,14 @@ for iid, ind in spec['industries'].items():
         # their own and their suppliers' names, as the base game's do.
         if l == ind['name'] and not any(c.get('kind') in ('Interchange', 'InterchangedIndustryLoader') for c in cs):
             problems.append(f'{iid}: Tracks list entry is the whole industry name: name the component "{ind["name"]} <track code>" (R1, L1, FR1, ...)')
-    on = {}
+    # Two span sets on one track show as two entries: fine when they are named apart (the mills' C1 and R1 at the two ends
+    # of one through track, punchlist 77b: "can be separate ends of same track"), not when one track reads twice.
+    on = {}; lab = dict(zip(groups, labels))
     for key in groups:
         for t in {ind['spans'][sp][0] for sp in key if sp in ind['spans']}: on.setdefault(t, set()).add(key)
     for t, keys in on.items():
-        if len(keys) > 1: problems.append(f'{iid}: "{t}" shows as {len(keys)} Tracks entries: give its components one span')
+        ls = [lab[k] for k in keys]
+        if len(set(ls)) < len(ls): problems.append(f'{iid}: "{t}" shows as {len(keys)} Tracks entries named alike ({ls}): give its components one span')
 if problems:
     print(f'{len(problems)} problems'); [print('  ' + p) for p in problems]; sys.exit(1)
 areas = M.setdefault('ops', {}).setdefault('areas', {})
@@ -153,5 +157,9 @@ if 'homeFleet' in spec:                     # Narrow Gauge home-fleet interchang
     ng = M.setdefault('narrowGauge', {})
     hf = [h for h in ng.get('homeFleet', []) if h.split('.')[0] not in spec['industries']] + spec['homeFleet']
     ng['homeFleet'] = hf; print(f'narrowGauge.homeFleet: {hf}')
+if 'deliveryOnly' in spec:                  # Narrow Gauge delivery points: equipment only, no freight
+    ng = M.setdefault('narrowGauge', {})
+    do = [h for h in ng.get('deliveryOnly', []) if h.split('.')[0] not in spec['industries']] + spec['deliveryOnly']
+    ng['deliveryOnly'] = do; print(f'narrowGauge.deliveryOnly: {do}')
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 print(f'{mp}: wrote')

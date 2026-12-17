@@ -1,9 +1,9 @@
 {
     "identifier": "dibujaron/uintah-and-western",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "name": "Uintah & Western",
     "author": "dibujaron",
-    "description": "The Uintah & Western: a freelance 3 ft railroad on real terrain in Utah's Uinta Basin, from the Rio Grande at Wellington over Soldier Creek, Nine Mile Canyon and Gate Canyon to the hub at Myton, then on through Vernal and up the Uinta front to the Dyer copper mine. Company mode starts with a worn fleet and a bare road to build back up: sidings and branches are milestones. Beta. Requires Narrow Gauge; Narrow Gauge - Kitbashed Equipment recommended (3 ft engines and cars).",
+    "description": "The Uintah & Western: a freelance 3 ft railroad on real terrain in Utah's Uinta Basin, from the Rio Grande at Wellington over Soldier Creek, Nine Mile Canyon and Gate Canyon to the hub at Myton, then on through Vernal and up the Uinta front to the Dyer copper mine, with branches to Hanna and Mountain Home and their sawmills and logging lines. Company mode starts with a worn fleet and a bare road to build back up: sidings, branches and logging spurs are milestones. Alpha. Requires Narrow Gauge; Narrow Gauge - Kitbashed Equipment recommended (3 ft engines and cars).",
     "assemblies": [
         "UintahAndWestern.dll"
     ],
@@ -12,7 +12,7 @@
             "rr/game >=0.6.3",
             "dibujaron/narrow-gauge >=0.9.3",
             "rtm.mow/asset-pack >=6.8.3",
-            "dibujaron/western-structures >=0.0.1"
+            "dibujaron/western-structures >=0.1.0"
         ]
     }
 }

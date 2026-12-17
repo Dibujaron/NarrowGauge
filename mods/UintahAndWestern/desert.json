@@ -87,22 +87,22 @@
   {
    "match": "Prefab_Forest_pine_03",
    "alt": [
-    2150,
-    2300
+    2030,
+    2110
    ]
   },
   {
    "match": "Prefab_Forest_pine_09",
    "alt": [
-    2150,
-    2300
+    2030,
+    2110
    ]
   },
   {
    "match": "Prefab_Forest_pine_10_dead",
    "alt": [
-    2150,
-    2300
+    2030,
+    2110
    ]
   }
  ],
@@ -262,5 +262,5 @@
    }
   }
  ],
- "_conifers": "Montane forest (2026-12-14, the logging districts, lore/logging/README.md): desertify.py keeps Trees land cover at 2,250 m and up. 'alt': [from, to] replaces a plant's Altitude Band with a smoothstep of world height (from < to grows above, from > to below): the beech cottonwoods fade out from 2,150 to 2,300 m, and the game's firs and forest pines (dead ones included) fade in over the same range. The game's own bands all end below 940 m, under our whole map."
+ "_conifers": "Montane forest (2026-12-14, the logging districts, lore/logging/README.md): desertify.py keeps Trees land cover at 2,250 m and up. 'alt': [from, to] replaces a plant's Altitude Band with a smoothstep of world height (from < to grows above, from > to below): the beech cottonwoods fade out from 2,150 to 2,300 m, and the game's firs and forest pines (dead ones included) fade in over the same range. 2026-12-17 (punchlist 73, author at Hanna: \"bring the forest lower here; even the camps above Hanna aren't really in the treeline\"): the forest pines (ponderosa) fade in lower, 2,030 to 2,110 m, the firs keeping 2,150 to 2,300; desertify.py keeps Trees from 2,040 m in the Hanna district (build_terrain_args.py, --upland-box), so its timbered slopes are pine woods. Elsewhere, below 2,250 m, Trees stay only in valley bottoms, which between 2,030 and 2,300 m now grow pines among the cottonwoods. The game's own bands all end below 940 m, under our whole map."
 }
