@@ -691,9 +691,10 @@ namespace UintahAndWestern
         // Coaches for the An-17s' mixed and passenger trains (author, 2026-12-14): the short (42 ft, 12-window) Kitbash
         // Pullman. Kitbash has no 3 ft combine or baggage car yet.
         private const string Coach = "dibujaron/pb-pullman-lw-wood-19xx-n3";
-        // Two cabooses at Myton (author, 2026-12-17: "a couple of cabooses at myton. They should look the same. Probably the
-        // early wooden"): the Kitbash 3 ft version of the base game's early wooden caboose, one order, one paint.
-        private const string Caboose = "dibujaron/ne-caboose01-n3";
+        // Two cabooses at Myton (author, 2026-12-17: "a couple of cabooses at myton. They should look the same"), one order,
+        // one paint: the Kitbash 3 ft version of the base game's late wooden caboose (author, later the same day: "late
+        // wooden, not early wooden, my bad. painted brown"; was the early wooden).
+        private const string Caboose = "dibujaron/ne-caboose03-n3";
 
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
@@ -705,7 +706,7 @@ namespace UintahAndWestern
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
             [Coach] = "rr/style-passenger-maroon",
-            [Caboose] = "rr/style-caboose-red",
+            [Caboose] = "rr/style-caboose-oxide",   // Caboose Oxide Red, the brown of the game's caboose paints
         };
 
         private static void SetPaint(Car car, string styleId)
@@ -818,9 +819,12 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-0b25-0261|b|5.0", new[] { Coach, Coach }, MytonStation, 2 * 14f),
                     // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
                     Placement(go.transform, "S-yd-my-9e0c-0243|b|8.0", new[] { Caboose, Caboose }, new[] { "S-yd-my-9e0c-0243" }, 2 * 10f),
-                    // Myton Yard 3 (265 m clear): eight ore hoppers for Dyer, two trains of four (author, 2026-12-16: one
-                    // loading at Dyer while the other is on the road). The cut runs 80 m back from the marker.
-                    Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 8).ToArray(), MytonYard3, 8 * 10f),
+                    // Eight ore hoppers, two trains of four (author, 2026-12-16: one loading at Dyer while the other is on the
+                    // road). Four in Myton Yard 3 (265 m clear), empty, for the first ore train; four on the mine's loading track
+                    // at Dyer, under the bins, loaded (author, 2026-12-17: "spotted on the loading track such that they're
+                    // already loaded when I get there with the first empties train"; WearFleet loads them).
+                    Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 4).ToArray(), MytonYard3, 4 * 10f),
+                    Placement(go.transform, "S-yd-dy-f891-0034|a|35.0", Enumerable.Repeat(OreHopper, 4).ToArray(), DyerBins, 4 * 10f),
                     // Wellington Yard 2 (287 m): two more boxcars and three hoppers.
                     Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
                         WellingtonYard2, 2 * 13f + 3 * 12f),
@@ -868,7 +872,7 @@ namespace UintahAndWestern
             [Gn24[0]] = new[] { "rr/ls-260-g24", "rr/lt-260-g24" },
             [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
             [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" }, [Coach] = new[] { "rr/pb-pullman-lw-wood-19xx" },
-            [Caboose] = new[] { "rr/ne-caboose01" },
+            [Caboose] = new[] { "rr/ne-caboose03" },
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
             [Hopper] = new[] { "rr/hm-hopper02" }, [OreHopper] = new[] { "rr/hma-hopper-u18" },
@@ -922,6 +926,8 @@ namespace UintahAndWestern
         private static readonly string[] Stall1 = { "S-yd-my-0238-0364" };
         private static readonly string[] WellingtonYard1 = { "S-yd-we-48f1-0285", "S-yd-we-71d8-0286", "S-yd-we-815f-0287", "S-yd-we-ea04-0288", "S-yd-we-0b76-0289", "S-yd-we-27d9-0290", "S-yd-we-d97a-0291" };
         private static readonly string[] WellingtonYard2 = { "S-yd-we-41fc-0294", "S-yd-we-1ef2-0295", "S-yd-we-a0fe-0296", "S-yd-we-738f-0297", "S-yd-we-e443-0298" };
+        // Dyer, the mine's loading track under the bins (L1, the ore loader's span; lore/dyer/plan.json), 5 x 40.6 m.
+        private static readonly string[] DyerBins = { "S-yd-dy-8035-0032", "S-yd-dy-d959-0033", "S-yd-dy-f891-0034", "S-yd-dy-6b04-0035", "S-yd-dy-361f-0036" };
         private static readonly string[] MytonYard3 = { "S-yd-my-f966-0233", "S-yd-my-37d5-0234", "S-yd-my-2932-0235", "S-yd-my-55e1-0236", "S-yd-my-ab6a-0237", "S-yd-my-216d-0238" };
         private static readonly string[] MytonYard2 = { "S-yd-my-455b-0225", "S-yd-my-ab40-0226", "S-yd-my-bd5e-0227" };
         private static readonly string[] MytonStation = { "S-yd-my-0b25-0261", "S-yd-my-dfb1-0262" };
@@ -1059,6 +1065,8 @@ namespace UintahAndWestern
                 else if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
                     numbering.Add((car, numbers[i]));
                 if (cls == "Gondola" && i < WorkLoads.Length) LoadWorkCar(car, WorkLoads[i]);
+                if (id == OreHopper && car.LocationA.segment != null && car.LocationA.segment.id.StartsWith("S-yd-dy-"))
+                    LoadWorkCar(car, ("rr/copper-ore", 1f));             // the Dyer four: loaded under the bins
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
                 if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
@@ -1071,6 +1079,12 @@ namespace UintahAndWestern
             foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, (temp++).ToString());
             foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, number);
             Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");
+            // The smelter's ore contract starts at level 1 (author, 2026-12-17: "we should start with an L1 smelter contract";
+            // the consumer holds the contract and the mine at Dyer is free, as the base game's mill and its landings). The
+            // setup has no contract field, so it is set here, once.
+            var smelter = OpsController.Shared.IndustryForId("uw-wellington-smelter");
+            if (smelter == null) Loader.LogError("Setup: no industry uw-wellington-smelter for the starting contract");
+            else if (smelter.Contract == null) { smelter.SetContract(new Contract(1)); Loader.Log("Setup: uw-wellington-smelter contract at level 1"); }
         }
     }
 

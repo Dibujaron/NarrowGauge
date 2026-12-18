@@ -1,12 +1,12 @@
 {
   "site": "sm",
   "area": "uw-tp-wellington",
-  "_doc": "The Mount Royal smelter (punchlist item 5), written by tools/industry_to_map.py --site sm. The line's copper-ore sink, sized for the Dyer mine's T5 output (4,600,000 lb/day, lore/progression.md); no contract, so it always takes ore. Captive, as the base game's sawmills take logs (author, 2026-12-12): it orders nothing and sends no empties away; a hopper arrives on its own auto destination and goes back to Dyer on its empty one. It pays for both legs by distance from where the ore was loaded. Unloader after the base game's high-rate coal unloaders (Snowbird Paper PW1). Unloads through the track-hopper house (author, 2026-12-13: \"cars to unload should be spotted at the upper end of the spur and then teleport through to the lower end\"): loads are spotted on the hopper span (from the bins' north end to the house's exit, its lower end at the exit) and the game's unloader empties them; the mod's TeleportThrough (src/TeleportThrough.cs, teleports.json) then moves each emptied lead car through to the open end of the tail span (house exit to the bumper, its lower end at the bumper), coupled to the empties already there. Spans are written lower end first.",
+  "_doc": "The Mount Royal smelter (punchlist item 5), written by tools/industry_to_map.py --site sm. The line's copper-ore sink, sized for the Dyer mine's T5 output (4,600,000 lb/day, lore/progression.md); on a contract (author, 2026-12-17: the consumer holds it, the mine is free; was the mine's), so it takes ore at its contract level (T1 12.5%, 575,000 lb/day; T5 the mine's full output) and starts at T1 (src/Progression.cs). Captive, as the base game's sawmills take logs (author, 2026-12-12): it orders nothing and sends no empties away; a hopper arrives on its own auto destination and goes back to Dyer on its empty one. It pays for both legs by distance from where the ore was loaded. Unloader after the base game's high-rate coal unloaders (Snowbird Paper PW1). Unloads through the track-hopper house (author, 2026-12-13: \"cars to unload should be spotted at the upper end of the spur and then teleport through to the lower end\"): loads are spotted on the hopper span (from the bins' north end to the house's exit, its lower end at the exit) and the game's unloader empties them; the mod's TeleportThrough (src/TeleportThrough.cs, teleports.json) then moves each emptied lead car through to the open end of the tail span (house exit to the bumper, its lower end at the bumper), coupled to the empties already there. Spans are written lower end first.",
   "industries": {
     "uw-wellington-smelter": {
       "name": "Mount Royal Smelter",
       "at": "Mount Royal smelter: roasters, furnaces, converters (on the flat below the bluff)",
-      "usesContract": false,
+      "usesContract": true,
       "spans": {
         "hopper": [
           "Smelter lead and ore trestle",

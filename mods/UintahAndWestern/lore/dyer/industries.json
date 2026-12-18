@@ -1,12 +1,12 @@
 {
   "site": "dy",
   "area": "uw-tp-dyer",
-  "_doc": "Dyer's mine (punchlist item 11), written by tools/industry_to_map.py --site dy. Ore is captive traffic, as the base game's logs (author, 2026-12-12): the bins load the road's own hoppers where they stand and leave them unwaybilled (orderAwayLoaded off, orderEmpties off); each hopper's auto destinations take it to the Mount Royal smelter at Wellington loaded and back here empty. The formula sets output from the contract; mining supplies still come through the interchange.",
+  "_doc": "Dyer's mine (punchlist item 11), written by tools/industry_to_map.py --site dy. Ore is captive traffic, as the base game's logs (author, 2026-12-12): the bins load the road's own hoppers where they stand and leave them unwaybilled (orderAwayLoaded off, orderEmpties off); each hopper's auto destinations take it to the Mount Royal smelter at Wellington loaded and back here empty. No contract (author, 2026-12-17: \"Usually it's the consumer who has the contract and the providers are just sort of free\"): the contract is the smelter's, as the base game's mill holds it and its landings are free; the formula runs at its full rate (4,600,000 lb/day, T5) into 1,500,000 lb of storage, and the smelter's contract level sets how much it takes. Mining supplies still come through the interchange.",
   "industries": {
     "uw-dyer-mine": {
       "name": "Mount Royal Copper Co.",
       "at": "Concentrator (above the ore bins)",
-      "usesContract": true,
+      "usesContract": false,
       "spans": {
         "bins": [
           "Ore track (loads, then the bins)",
