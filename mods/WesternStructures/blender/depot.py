@@ -315,8 +315,9 @@ def build(o):
         bw, bd = 1.3, 1.0   # half front width, projection
         bh = Ew - 0.8     # cap clears the awning above
         pts = [(x, yc - bw - bd), (x + s * bd, yc - bw), (x + s * bd, yc + bw), (x, yc + bw + bd)]
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
             L = math.hypot(x1 - x0, y1 - y0)
+            dz = 0.006 * i   # the faces' sills and base boards overlap at the corners: stagger their tops
             ux, uy = (x1 - x0) / L, (y1 - y0) / L
             # obox puts thickness to the left of travel; flip so it goes inward
             if (-uy) * s > 0:
@@ -324,7 +325,7 @@ def build(o):
                 ux, uy = -ux, -uy
             nx, ny = uy, -ux   # outward normal (right of travel)
             obox(b, "wainscot", x0, y0, ux, uy, L, 0.15, F, WAIN)
-            obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, WAIN + 0.0, F + 1.25)
+            obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, WAIN + 0.0, F + 1.13)   # up to the sill, not flush with its top
             obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, F + 3.35, bh)
             # window: glass, mullions at the ends, meeting rail
             obox(b, "glass", x0 - nx * 0.08, y0 - ny * 0.08, ux, uy, L, 0.03, F + 1.25, F + 3.35)
@@ -332,8 +333,8 @@ def build(o):
             for f0, f1 in [(0, 0.12), (L - 0.12, L)] + [(L * i / k - 0.05, L * i / k + 0.05) for i in range(1, k)]:
                 obox(b, "sash", x0 + ux * f0 + nx * 0.02, y0 + uy * f0 + ny * 0.02, ux, uy, f1 - f0, 0.2, F + 1.25, F + 3.35)
             obox(b, "sash", x0 + nx * 0.0, y0 + ny * 0.0, ux, uy, L, 0.12, F + 2.47, F + 2.53)
-            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, F + 1.13, F + 1.25)
-            obox(b, "trim", x0 + nx * 0.04, y0 + ny * 0.04, ux, uy, L, 0.2, F, F + 0.2)
+            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, F + 1.13, F + 1.25 + dz)
+            obox(b, "trim", x0 + nx * 0.04, y0 + ny * 0.04, ux, uy, L, 0.2, F, F + 0.2 + dz)
         # stone under the bay
         b.prism("stone", [(px, -py) for px, py in pts], (0, 0, -1.2), (0, 0, F))
         # bay cap

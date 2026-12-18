@@ -680,6 +680,10 @@ namespace UintahAndWestern
         // are a 1930s car; author, 2026-12-14), flats for parts and lumber, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
         private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
         private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
+        // Two gondolas in the home fleet (author, 2026-12-17: "a couple of non-MoW specified gons to the starting fleet"), for
+        // the tie camp's ties and the like: Kitbash's other 3 ft gondola, so they aren't taken for the held work gondolas
+        // (those are known by their identifier).
+        private const string FreeGondola = "dibujaron/gs-gondola06-n3";
         // Ore hoppers (author, 2026-12-14): Dyer is the road's reason to exist, so the first ore train can run on day
         // one; the rest of the ~30 (lore/progression.md) are bought as the mine grows. Captive: give them auto
         // destinations, Dyer empty and the Wellington smelter loaded.
@@ -697,7 +701,7 @@ namespace UintahAndWestern
         private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
-            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreHopper] = "rr/style-ore-burnt",
+            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [FreeGondola] = "rr/style-oxide-brown-red", [OreHopper] = "rr/style-ore-burnt",
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
             [Coach] = "rr/style-passenger-maroon",
@@ -737,6 +741,7 @@ namespace UintahAndWestern
             [Gondola] = "Gondola",
             [Coach] = "Coach", [Caboose] = "Coach",
             [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreHopper] = "Freight",
+            [FreeGondola] = "Freight",
         };
 
         internal static void EnsureSetup() => EnsureSetup(true);
@@ -800,14 +805,15 @@ namespace UintahAndWestern
                     // the tender inside. Tender toward the bumper, facing out. (33.3 m segment: a marker past it would land on
                     // the next segment and the fit check would flip the cut.)
                     Placement(go.transform, "S-yd-we-127a-0383|b|33.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
-                    // Wellington Yard 1 (301 m clear between its ladders): seven boxcars and a flat, mid-track (2026-12-14: from 2 m
+                    // Wellington Yard 1 (301 m clear between its ladders): seven boxcars and two flats (the second, author 2026-12-17), mid-track (2026-12-14: from 2 m
                     // off the east ladder they fouled its switches), the cut's east end 73 m in.
                     Placement(go.transform, "S-yd-we-27d9-0290|b|30.0",
-                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Flatcar },
-                        WellingtonYard1, 8 * 13f),
+                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Flatcar, Flatcar },
+                        WellingtonYard1, 9 * 13f),
                     // Myton Yard 2 (358 m), mid-track (author, 2026-12-14: so the first train can leave Myton with cars): three
-                    // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder.
-                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar }, MytonYard2, 4 * 13f),
+                    // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder; and the two free gondolas (author,
+                    // 2026-12-17), the nearest yard to the tie camp.
+                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar, FreeGondola, FreeGondola }, MytonYard2, 6 * 13f),
                     // Myton station track (181 m, switch to switch), by the depot: two coaches for the An-17s (author, 2026-12-14).
                     Placement(go.transform, "S-yd-my-0b25-0261|b|5.0", new[] { Coach, Coach }, MytonStation, 2 * 14f),
                     // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
@@ -871,7 +877,7 @@ namespace UintahAndWestern
         private static readonly (string component, float maxLb)[] CoalTowers =
         {
             ("uw-svc-wellington-engine.wellington-coal", 300000f), ("uw-svc-myton-engine.myton-coal", 300000f),
-            ("uw-svc-vernal-engine.vernal-coal", 200000f), ("uw-svc-dutch-engine.dutch-coal", 200000f),
+            ("uw-svc-vernal-engine.vernal-coal", 200000f),   // Dutch's tower removed (punchlist 110)
         };
         private static readonly (string load, float carLoads)[] MowStock =
         {
@@ -986,10 +992,10 @@ namespace UintahAndWestern
             ["Coach"] = new[] { "20", "21" },
         };
         // Freight by type, numbered in placement order per identifier: 35 ft boxcars 101-, 36 ft boxcars 151-, flats 301-,
-        // coal hoppers 501-, ore hoppers 601-.
+        // gondolas 451- (the work gondolas are 401-404), coal hoppers 501-, ore hoppers 601-.
         private static readonly Dictionary<string, int> FreightBlock = new Dictionary<string, int>
         {
-            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [Hopper] = 501, [OreHopper] = 601,
+            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [FreeGondola] = 451, [Hopper] = 501, [OreHopper] = 601,
         };
 
         // The work train starts part loaded (author, 2026-12-14), one row per gondola in placement order: load, share full.
@@ -1059,8 +1065,10 @@ namespace UintahAndWestern
             }
             // Numbers in two passes: the game numbered the fleet in placement order (UW 1, 2, ...), so a car's new number
             // can still be another's (2026-12-17 log: "couldn't number UW 4 5: Already in use"); each first takes a
-            // number nobody has.
-            foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, "z" + car.id);
+            // number nobody has: plain digits, high in the 90000s (the game parses road numbers; "z<id>" was refused, "Road
+            // number format not supported", 2026-12-17 log).
+            int temp = 97001;
+            foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, (temp++).ToString());
             foreach (var (car, number) in numbering) if (car.Ident.RoadNumber != number) Renumber(car, number);
             Loader.Log($"Starting fleet worn (overhaul interval {Car.OverhaulMiles} mi): {string.Join(", ", log)}");
         }

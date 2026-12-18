@@ -42,6 +42,20 @@ def depot(S, F, s, side, ident, label):
     p['street_ok'] = True
     return p, off
 
+def lane_to_depot(S, dp, key='lane', margin=4.0):
+    """A depot lane meets the depot at the pad's height (punchlist 109, Gilsonite 2026-12-17: the pad stood 3 m above the
+    town, its fall-off a gravel mound where the lane ended, a truck parked half on it): the lane's end at the depot is
+    held at the pad's height and eased in over the lane's whole length, and the pad reaches back to take in the lane's
+    end, a level yard behind the depot."""
+    st = S.streets[key]; P = st['P']; c = np.array((dp['x'], dp['z']))
+    end = 0 if np.hypot(*(P[0] - c)) < np.hypot(*(P[-1] - c)) else -1
+    st['hold_start' if end == 0 else 'hold_end'] = dp['y'] - 0.05; st['hold_ease'] = max(15.0, float(st['s'][-1]))
+    y = math.radians(dp['yaw']); dx, dz = P[end] - c
+    lx, lz = dx * math.cos(y) - dz * math.sin(y), dx * math.sin(y) + dz * math.cos(y)   # world -> the prop's local frame
+    lo, hi = dp['lo'], dp['hi']
+    dp['pad_lo'] = (min(lo[0], lx - margin), min(lo[1], lz - margin))
+    dp['pad_hi'] = (max(hi[0], lx + margin), max(hi[1], lz + margin))
+
 def frame_lines(F, key, s0, s1, off, step=25.0):
     """Polyline points parallel to the main, off metres to its right, from s0 to s1."""
     ss = np.r_[np.arange(s0, s1, step), s1] if s1 > s0 else np.r_[np.arange(s0, s1, -step), s1]
@@ -103,6 +117,7 @@ if want('mm'):
     dp, doff = depot(S, F, 45, +1, N_ + 'wp-y-summit-station', 'Minnie Maud depot')
     S.street('road', 'Nine Mile Road', frame_lines(F, 'road', 8, 360, 40.0), 8.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(45, doff + 8.5)), tuple(F.P(45, 36.0))], 6.0, ends=(1.0, 0.0))
+    lane_to_depot(S, dp)
     k = lambda sf: ks(S, F, 'road', sf)
     lots(S, rng, 'road', 'R', k(14), 1, lot=34.0)
     s = row_g(S, 'road', 'R', k(52), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Minnie Maud store and post office', 'setback': 9.0}, 6.0,
@@ -165,6 +180,7 @@ if want('du'):
     dp, doff = depot(S, F, 0, -1, N_ + 'wp-y-summit-station', 'Dutch depot')
     S.street('road', 'Nine Mile Road', frame_lines(F, 'road', -320, 250, -46.0), 8.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(-10, -46.0)), tuple(F.P(-10, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
+    lane_to_depot(S, dp)
     k = lambda sf: ks(S, F, 'road', sf)
     n = F.toward_track(-1, -120)
     place_free(S, N_ + 'wp-y-cowley-section-house', F.P(-135, -15), n, label='Crew bunkhouse', folder='Railroad', rng=rng)
@@ -189,6 +205,7 @@ if want('gl'):
     dp, doff = depot(S, F, s_d, -1, N_ + 'wp-y-summit-station', 'Gilsonite depot')
     S.street('road', 'Gilsonite road', frame_lines(F, 'road', s_d - 120, s_d + 120, -38.0), 7.0, ends=(8.0, 8.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, -38.0)), tuple(F.P(s_d, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
+    lane_to_depot(S, dp)
     n = F.toward_track(-1, s_d)
     place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 40, -16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(s_d + 58, -13), n, label='Tool house', folder='Railroad', rng=rng)
@@ -292,6 +309,7 @@ def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, roa
     dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', f'{name} depot')
     S.street('road', f'{name} road', frame_lines(F, 'road', s_d + road[0], s_d + road[1], sd * 40.0), 7.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 40.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
+    lane_to_depot(S, dp)
     side_out = 'R' if sd > 0 else 'L'
     kb = lambda sf: ks(S, F, 'road', sf)
     items = [{'id': N_ + store, 'label': f'{name} store and post office', 'setback': 9.0}]
@@ -347,6 +365,7 @@ if want('ml'):
     road = (s_d - dn * 250, end - dn * 3)                  # back toward Mountain Home past the camp; stops at the end of track
     S.street('road', 'Moon Lake camp road', frame_lines(F, 'road', road[0], road[1], sd * 32.0), 6.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 32.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
+    lane_to_depot(S, dp)
     # the end of track is only ~110 m past the depot, so the camp strings out back along the road from the depot
     camp = [(N_ + 'wp-y-carcross-shed', "Engineer's office", 45), (N_ + 'wp-y-section-house', 'Cook house', -40),
             (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -80), (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -120),
@@ -617,9 +636,12 @@ def pump_for_tank(S, t, rng):
 CAMPS = {'sc-foot': ('Foot of Soldier Creek', False), 'sc-summit': ('Soldier Summit', True), 'gc-summit': ('Gate Summit', True),
          'asphalt': ('Asphalt Ridge', False), 'ashley': ('Ashley', False), 'dry-fork': ('Dry Fork', False), 'gompers': ('Gompers Canyon', False),
          'taylor-mountain': ('Taylor Mountain', True), 'grasshopper': ('Grasshopper Flat', False)}
+# Camps whose water tank was removed (punchlist 110, 2026-12-17): the section camp stays where the tank stood, no pump.
+NO_TANK = {'sc-foot': (-51732.3, -59407.8), 'ashley': (40066.8, 18979.1), 'dry-fork': (46113.3, 39877.4), 'taylor-mountain': (40789.2, 48553.9)}
 for code, (name, summit) in CAMPS.items():
     if not want('c-' + code) and not want('camps'): continue
-    t = SV[f'{code}-water'][[0, 2]]
+    tank = f'{code}-water' in SV
+    t = SV[f'{code}-water'][[0, 2]] if tank else np.array(NO_TANK[code])
     S = place('c-' + code, f'{name} section camp', box_around(t, 460)); line = line_of(M, t); F = Frame(S, t, line)
     rng = random.Random(zlib.crc32(code.encode()))
     side = 1 if local(F, *t)[1] >= 0 else -1                # the tank's side
@@ -637,7 +659,7 @@ for code, (name, summit) in CAMPS.items():
     if summit:
         place_free(S, N_ + 'wp-y-cowley-section-house', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
     place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
-    pump_for_tank(S, t, rng)
+    if tank: pump_for_tank(S, t, rng)
 
 
 # ===================================================================================================================

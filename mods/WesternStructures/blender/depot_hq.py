@@ -74,8 +74,9 @@ def cross_gable(b, x, s, yc, Ec, P, cw=2.8, oh=0.4):
 def bay(b, x, s, yc, F, WAIN, levels, cap, bw=1.4, bd=1.1):
     """Three-sided bay on the wall at x, glazed on each level in `levels` [(zl, zh)], capped at `cap`."""
     pts = [(x, yc - bw - bd), (x + s * bd, yc - bw), (x + s * bd, yc + bw), (x, yc + bw + bd)]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+    for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
         L = math.hypot(x1 - x0, y1 - y0)
+        dz = 0.006 * i   # the faces' sills and base boards overlap at the corners: stagger their tops
         ux, uy = (x1 - x0) / L, (y1 - y0) / L
         if (-uy) * s > 0:
             x0, y0, x1, y1 = x1, y1, x0, y0
@@ -84,21 +85,21 @@ def bay(b, x, s, yc, F, WAIN, levels, cap, bw=1.4, bd=1.1):
         obox(b, "wainscot", x0, y0, ux, uy, L, 0.15, F, WAIN)
         z = WAIN
         for zl, zh in levels:
-            obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, z, zl)
+            obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, z, zl - 0.12)   # up to the sill, not flush with its top
             obox(b, "glass", x0 - nx * 0.08, y0 - ny * 0.08, ux, uy, L, 0.03, zl, zh)
             k = 3 if L > 2 else 1
             for f0, f1 in [(0, 0.12), (L - 0.12, L)] + [(L * i / k - 0.05, L * i / k + 0.05) for i in range(1, k)]:
                 obox(b, "sash", x0 + ux * f0 + nx * 0.02, y0 + uy * f0 + ny * 0.02, ux, uy, f1 - f0, 0.2, zl, zh)
             mz = (zl + zh) / 2
             obox(b, "sash", x0, y0, ux, uy, L, 0.12, mz - 0.03, mz + 0.03)
-            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, zl - 0.12, zl)
+            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, zl - 0.12, zl + dz)
             z = zh
         obox(b, "clapboard", x0, y0, ux, uy, L, 0.15, z, cap)
-        obox(b, "trim", x0 + nx * 0.04, y0 + ny * 0.04, ux, uy, L, 0.2, F, F + 0.2)
+        obox(b, "trim", x0 + nx * 0.04, y0 + ny * 0.04, ux, uy, L, 0.2, F, F + 0.2 + dz)
         # belt course between the storeys
         if len(levels) > 1:
             zb = levels[0][1] + 0.55
-            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, zb - 0.08, zb + 0.08)
+            obox(b, "trim", x0 + nx * 0.05, y0 + ny * 0.05, ux, uy, L, 0.2, zb - 0.08 - dz, zb + 0.08 + dz)
     b.prism("stone", [(px, -py) for px, py in pts], (0, 0, -1.2), (0, 0, F))
     capp = [(x - s * 0.05, yc - bw - bd - 0.25), (x + s * (bd + 0.25), yc - bw - 0.1),
             (x + s * (bd + 0.25), yc + bw + 0.1), (x - s * 0.05, yc + bw + bd + 0.25)]

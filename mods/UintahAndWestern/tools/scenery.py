@@ -189,10 +189,10 @@ class Scene:
                     if a <= v <= b: y[j] = ry if yr is None else yr[j - r[0]]
                     elif a - 12 < v < a: f = (a - v) / 12; y[j] = ya * (1 - f) + y[j] * f
                     elif b < v < b + 12: f = (v - b) / 12; y[j] = yb * (1 - f) + y[j] * f
-        for which, v0 in (('hold_start', 0.0), ('hold_end', L)):          # pinned at a bridge deck, eased over 15 m
+        for which, v0 in (('hold_start', 0.0), ('hold_end', L)):          # pinned at a bridge deck, eased over 15 m (hold_ease)
             if st.get(which) is None: continue
             for j, v in enumerate(ss):
-                f = abs(v - v0) / 15.0
+                f = abs(v - v0) / st.get('hold_ease', 15.0)
                 if f < 1: y[j] = st[which] * (1 - f) + y[j] * f
         st['crossings'] = cross; st['y'] = (ss, y)
         # spline points: polyline vertices, every <= 25 m, and the crossing ramps' ends
@@ -456,7 +456,8 @@ class Scene:
                 objs[f'{key}-{n_}'] = {'kind': 'Prop', 'identifier': pid, 'position': [pos[0], round(p['y'] + dy, 3), pos[2]],
                                        'rotation': [0.0, round(p['yaw'], 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': folder(p['folder'])}
             if p['pad']:                                            # a level, built-over pad for props without a foundation
-                lo, hi = p['lo'], p['hi']; c = rot((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, p['yaw'])
+                lo, hi = p.get('pad_lo', p['lo']), p.get('pad_hi', p['hi'])   # pad_lo/hi: a pad reaching past the footprint (a depot's yard)
+                c = rot((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, p['yaw'])
                 objs[f'{key}-pad'] = {'kind': 'RectangleMask', 'sizeX': round(hi[0] - lo[0] + 1.0, 2), 'sizeZ': round(hi[1] - lo[1] + 1.0, 2),
                                       'order': 1, 'radius': 0.5, 'falloff': 3.0, 'flattenHeightmap': True, 'biomeClass': 80,
                                       'maskTargets': {'cutTrees': 1.0},

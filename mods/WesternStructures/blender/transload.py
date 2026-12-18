@@ -309,10 +309,19 @@ def coal(b, L, rng):
     P.roof_gable(b, x0, x1, hy - hl, hy + hl, E, (x1 - x0) / 2 * 0.5, oh=0.45)
     # the drive house beside it (between the tracks), with its boiler stack
     dx0, dx1, dy0, dy1 = x1 + 0.4, x1 + 4.6, hy - 4.0, hy + 1.0
+    # on a concrete foundation down into the ground: it falls away beside the track and the walls hung in the air (punchlist 106)
+    b.box("concrete", dx0 - 0.05, dx1 + 0.1, dy0 - 0.1, dy1 + 0.1, -2.6, -0.35)
     EH.wall(b, "x", dx1, 1, dy0, dy1, -0.4, 3.4, [(dy0 + 1.6, dy0 + 2.8, 1.2, 2.6)])
     EH.wall(b, "y", dy0, -1, dx0, dx1, -0.4, 3.4, [(dx0 + 1.4, dx0 + 2.6, 0.0, 2.3)], glazed=False)
     EH.wall(b, "y", dy1, 1, dx0, dx1, -0.4, 3.4, [(dx0 + 1.4, dx0 + 2.6, 1.2, 2.6)])
-    P.roof_shed(b, dx0, dx1, dy0, dy1, 4.3, 3.4, oh=0.35)
+    # its own wall on the hopper house's side and a gable roof (author, 2026-12-17: the lean-to roof read wrong on a
+    # house standing clear of its neighbour), the ridge along Y, the gable ends boarded
+    EH.wall(b, "x", dx0, -1, dy0, dy1, -0.4, 3.4, [])
+    gr = (dx1 - dx0) / 2 * 0.5
+    for y, out in ((dy0, -1), (dy1, 1)):
+        b.prism("siding", [(-(dx1 - dx0) / 2, 0.0), ((dx1 - dx0) / 2, 0.0), (0.0, gr)],
+                ((dx0 + dx1) / 2, y, 3.4), ((dx0 + dx1) / 2, y - out * 0.15, 3.4))
+    P.roof_gable(b, dx0, dx1, dy0, dy1, 3.4, gr, oh=0.35)
     P.iron_stack(b, dx1 - 1.0, dy0 + 1.0, 3.6, 6.0, r=0.22, guys=3)
     # the bin over the 3 ft track, on heavy braced bents
     by0, by1 = 4.0, 17.0

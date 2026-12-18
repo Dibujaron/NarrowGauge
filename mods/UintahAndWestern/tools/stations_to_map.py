@@ -91,6 +91,12 @@ for sid, st in spec['stations'].items():
         if 'km' in sp:                                        # a km on the line instead of the area's point
             nodes = line_nodes(sp['line']); st_ = np.array([int(n.rsplit('-', 1)[1]) for n in nodes])
             j = int(np.argmin(np.abs(st_ - sp['km'] * 1000))); ax, az = pos(nodes[j])[[0, 2]]
+        else:                                                 # centred on the depot when the town has one (punchlist 112, Harper
+            near = [(math.hypot(v['position'][0] - ax, v['position'][2] - az), v['position'])   # 2026-12-17: the train stopped
+                    for k, v in M['objects'].items()                                          # 75 m past the depot)
+                    if 'depot' in k and v.get('kind') == 'Prop' and not k.endswith('-pad') and 'saloon' not in k]
+            near = [t for t in near if t[0] < 300]
+            if near: q = min(near, key=lambda t: t[0])[1]; ax, az = q[0], q[2]
         pts = [along_line(sp['line'], ax, az, ds) for ds in (-sp['half'], sp['half'])]
         locs = [locate(x, z, f"S-{sp['line']}-") for x, z, _ in pts]
         mid = along_line(sp['line'], ax, az, 0)[:2]
@@ -119,6 +125,17 @@ for lid, ln in spec['lines'].items():
 OBJ = M.setdefault('objects', {})
 DEPOTS = [(k, np.array(v['position'], dtype=float)) for k, v in OBJ.items()
           if 'depot' in k and v.get('kind') == 'Prop' and not k.endswith('-pad') and 'saloon' not in k]
+# Depots with an operator's bay (author, 2026-12-17: "it should be in the big bay window in each station"): points just
+# outside the bay window, in the prop's Unity local frame (x across, z along; the agent takes the one nearest the
+# track). WS blender/depot*.py (the FBX mirrors X: Blender (x, y) is Unity (-x, -y)); the RTM WP&Y depots measured from
+# the bundle's meshes, the wall's furthest reach at window height (2026-12-17).
+BAYS = {
+    'dibujaron/ws-depot-union': [(5.2, -1.0), (-5.2, -1.0)],                   # one bay on each platform
+    'dibujaron/ws-depot-hq': [(-5.8, 0.0)],
+    'rtm.mow.nick-building-pack/wp-y-summit-station': [(0.95, -3.2)],         # wall x -0.3, bay to 0.72, z -4.0..-2.5
+    'rtm.mow.nick-building-pack/wp-y-whiteshore-station-1': [(5.55, -9.2)],   # wall 4.41, bay to 5.32, z -11.5..-7.0
+    'rtm.mow.nick-building-pack/wp-y-carcross-station': [(3.95, -8.2)],       # wall 2.65, bay to 3.68-3.85, z -10..-6.5
+}
 agents = {}
 for sid, st in stations.items():
     locs = st['passengerStop']['trackSpans'][f'{sid}-platform']
@@ -144,6 +161,15 @@ for sid, st in stations.items():
     x, z = q[0] + u[0] * off, q[2] + u[1] * off
     yaw = math.degrees(math.atan2(u[0], u[1])) % 360
     aid = (min(near, key=lambda t: t[0])[1] + '-agent') if near else f'agent-{sid}'
+    if near:                                                      # a depot with an operator's bay: the agent at the bay window
+        dk = min(near, key=lambda t: t[0])[1]                     # (author, 2026-12-17: "I'd expect to find it by hovering over the bay window")
+        dv = OBJ[dk]
+        if dv.get('identifier') in BAYS:
+            yaw_d = math.radians(dv['rotation'][1]); px, pz = dv['position'][0], dv['position'][2]
+            cands = []
+            for lx, lz in BAYS[dv['identifier']]:                 # local -> world by the prop's yaw
+                cands.append((px + lx * math.cos(yaw_d) + lz * math.sin(yaw_d), pz - lx * math.sin(yaw_d) + lz * math.cos(yaw_d)))
+            x, z = min(cands, key=lambda c: math.hypot(c[0] - x, c[1] - z))
     agents[aid] = {'kind': 'Builtin', 'builtinId': 'station-agent', 'params': {'station': sid},
                               'position': [round(float(x), 3), round(float(q[1]) + 0.5, 3), round(float(z), 3)],
                               'rotation': [0.0, round(yaw, 2), 0.0], 'scale': [3.0, 3.5, 1.0]}
