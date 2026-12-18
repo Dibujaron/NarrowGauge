@@ -1,7 +1,7 @@
 {
   "site": "we",
   "area": "uw-tp-wellington",
-  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases stay on the interchange (an InterchangedIndustryLoader only fills in the Interchange's own industry, decompile Interchange.Loaders) but sit at the dock that fits them: rails, ties and cement at the general dock (by crane and by hand); coal and ballast at the bulk transload (the coal transload until 2026-12-14) (bulk: standard-gauge hoppers dump from the trestle into chutes over the 3 ft cars), diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'. Sellers are named as companies, as the base map's (a waybill reads 'General Transfer Dock to <seller>'): Price River Gravel Co. (ballast), Pueblo Steel Works (rails), Wasatch Tie Co. (ties), Salt Lake Cement Co. (concrete), Carbon County Fuel Co. (coal, diesel), Baldwin Locomotive Works (repair parts; Ewing until 2026-12-17, when the author pointed out Ewing is right here in town); author, 2026-12-14. The interchange component itself is named 'Wellington Interchange' (author, 2026-12-14), so a purchase reads 'Wellington Interchange to <seller>'; the General Dock keeps its own name for freight. Oil (2026-12-15): the liquid transfer's loader pumps Rio Grande oil into your empty tank cars (3 ft tank cars come with Kitbash) for the oil dealers at Myton and Vernal; diesel bought at the interchange still loads there too. Ewing Locomotive Works (2026-12-16): the equipment delivery point the plan always meant it to be. Its own industry with one Interchange on the 3 ft main's end inside the erecting shop (s 2322-2431), marked Narrow Gauge 'Equipment Only' (deliveryOnly below): bought equipment can be delivered there, and industries never order from it or ship to it. The Wellington Interchange on the general dock stays the home-fleet order desk and the MoW purchase point, and still offers delivery too. Repair parts (punchlist 85, author 2026-12-17: \"fill them at Ewing which should be a local industry\"): Ewing sells them on its own shop track (an IndustrySeller, like the tie camp's ties; Equipment Only marks only the Interchange component), and the interchange keeps them, from Baldwin, for when that is easier.",
+  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases are sellers (IndustrySeller) on the interchange's industry, which Narrow Gauge keeps stocked from off the map (0.9.5, SellerPatches): a car billed to one fills where it stands and is charged as it fills (author, 2026-12-17, punchlist 99: interchange purchases, InterchangedIndustryLoader, took the cars off the map at the next service and back a day later, 'Can't have the cars vanish on me'). They sit at the dock that fits them: rails, ties and cement at the general dock (by crane and by hand); coal and ballast at the bulk transload (the coal transload until 2026-12-14) (bulk: standard-gauge hoppers dump from the trestle into chutes over the 3 ft cars), diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'. Sellers are named as companies, as the base map's (a waybill reads 'General Transfer Dock to <seller>'): Price River Gravel Co. (ballast), Pueblo Steel Works (rails), Wasatch Tie Co. (ties), Salt Lake Cement Co. (concrete), Carbon County Fuel Co. (coal, diesel), Baldwin Locomotive Works (repair parts; Ewing until 2026-12-17, when the author pointed out Ewing is right here in town); author, 2026-12-14. The interchange component itself is named 'Wellington Interchange' (author, 2026-12-14), so a purchase reads 'Wellington Interchange to <seller>'; the General Dock keeps its own name for freight. Oil (2026-12-15): the liquid transfer's loader pumps Rio Grande oil into your empty tank cars (3 ft tank cars come with Kitbash) for the oil dealers at Myton and Vernal; diesel bought at the interchange still loads there too. Ewing Locomotive Works (2026-12-16): the equipment delivery point the plan always meant it to be. Its own industry with one Interchange on the 3 ft main's end inside the erecting shop (s 2322-2431), marked Narrow Gauge 'Equipment Only' (deliveryOnly below): bought equipment can be delivered there, and industries never order from it or ship to it. The Wellington Interchange on the general dock stays the home-fleet order desk and the MoW purchase point, and still offers delivery too. Repair parts (punchlist 85, author 2026-12-17: \"fill them at Ewing which should be a local industry\"): Ewing sells them on its own shop track (an IndustrySeller, like the tie camp's ties; Equipment Only marks only the Interchange component), and the interchange keeps them, from Baldwin, for when that is easier.",
   "industries": {
     "uw-wellington-interchange": {
       "name": "Wellington Interchange",
@@ -36,7 +36,8 @@
           ]
         },
         "ballast": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 600000.0,
           "name": "Price River Gravel Co.",
           "loadId": "rr/ballast",
           "ledgerCategory": "MaintenanceOfWay",
@@ -45,7 +46,8 @@
           ]
         },
         "rails": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Pueblo Steel Works",
           "loadId": "rr/rails",
           "ledgerCategory": "MaintenanceOfWay",
@@ -54,7 +56,8 @@
           ]
         },
         "ties": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Wasatch Tie Co.",
           "loadId": "rr/ties",
           "ledgerCategory": "MaintenanceOfWay",
@@ -63,7 +66,8 @@
           ]
         },
         "concrete": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Salt Lake Cement Co.",
           "loadId": "rr/concrete",
           "ledgerCategory": "MaintenanceOfWay",
@@ -72,7 +76,8 @@
           ]
         },
         "bridge-parts-wood": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Wasatch Tie Co.",
           "loadId": "rr/bridge-parts-wood",
           "ledgerCategory": "MaintenanceOfWay",
@@ -81,7 +86,8 @@
           ]
         },
         "bridge-parts-steel": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Pueblo Steel Works",
           "loadId": "rr/bridge-parts-steel",
           "ledgerCategory": "MaintenanceOfWay",
@@ -90,7 +96,8 @@
           ]
         },
         "explosives": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Wasatch Powder Co.",
           "loadId": "rr/explosives",
           "ledgerCategory": "MaintenanceOfWay",
@@ -99,7 +106,8 @@
           ]
         },
         "coal": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 600000.0,
           "name": "Carbon County Fuel Co.",
           "loadId": "rr/coal",
           "ledgerCategory": "Fuel",
@@ -108,7 +116,8 @@
           ]
         },
         "diesel": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 40000.0,
           "name": "Carbon County Fuel Co.",
           "loadId": "rr/diesel-fuel",
           "ledgerCategory": "Fuel",
@@ -117,7 +126,8 @@
           ]
         },
         "repair-parts": {
-          "kind": "InterchangedIndustryLoader",
+          "kind": "IndustrySeller",
+          "carLoadRate": 400000.0,
           "name": "Baldwin Locomotive Works",
           "loadId": "rr/repair-parts",
           "ledgerCategory": "RepairSupplies",

@@ -54,15 +54,20 @@ namespace UintahAndWestern
             (Hopper, "D&RG", Muddy, "S-yd-sm-5946-0073", 7.065f, false),
             (Boxcar, "UP", OxideRed, "S-yd-sm-ad70-0069", 6.358f, false),
             (Boxcar, "D&RG", Tuscan, "S-yd-sm-1341-0070", 15.054f, false),
-            // Wellington transfer docks, standard-gauge stubs (from the bumper back)
-            (Boxcar, "D&RG", MineralRed, "S-yd-we-08f7-0463", 25.397f, false),      // general transfer dock
-            (Boxcar, "OSL", DarkBrown, "S-yd-we-c741-0462", 9.361f, false),
-            (Boxcar, "SP", BrownRed, "S-yd-we-c741-0462", 23.307f, false),
-            (Tank, "UTLX", TankBlack, "S-yd-we-d9f9-0474", 35.397f, false),        // liquid transfer
-            (Tank, "GATX", TankBlack, "S-yd-we-4b62-0473", 8.366f, false),
-            (Hopper, "D&RG", MineralRed, "S-yd-we-863e-0485", 44.398f, false),    // coal transload
-            (Hopper, "UTAH", NearBlack, "S-yd-we-e080-0484", 5.377f, false),
-            (Hopper, "D&RG", Muddy, "S-yd-we-e080-0484", 16.335f, false),
+        };
+
+        // Wellington transfer docks (author, 2026-12-17: the cars fouled a switch, stood at the wrong docks and weren't coupled;
+        // the docks' standard-gauge tracks had been re-laid): one coupled cut per dock on its standard-gauge track (7 m right
+        // of the dock's structure, lore/wellington/transloads.py), centred on the structure, the bumper end east. The marker
+        // is the cut's east end; the cut trails west onto the far segments listed.
+        private static readonly (string name, (string def, string mark, string style, string load)[] cars, string segment, float distance, bool fromA, string[] far)[] DockCuts =
+        {
+            ("general transfer dock", new[] { (Boxcar, "D&RG", MineralRed, (string)null), (Boxcar, "OSL", DarkBrown, (string)null), (Boxcar, "SP", BrownRed, (string)null) },
+                "S-yd-we-01cd-0454", 20.5f, true, new[] { "S-yd-we-5f53-0453", "S-yd-we-01cd-0454" }),
+            ("liquid transfer", new[] { (Tank, "UTLX", TankBlack, (string)null), (Tank, "GATX", TankBlack, (string)null) },
+                "S-yd-we-3282-0464", 12.5f, true, new[] { "S-yd-we-08f7-0463", "S-yd-we-3282-0464" }),
+            ("coal transload", new[] { (Hopper, "D&RG", MineralRed, (string)null), (Hopper, "UTAH", NearBlack, (string)null), (Hopper, "D&RG", Muddy, (string)null) },
+                "S-yd-we-e9a9-0475", 37.5f, true, new[] { "S-yd-we-e9a9-0475", "S-yd-we-d9f9-0474" }),
         };
 
         internal static void Place()
@@ -107,7 +112,8 @@ namespace UintahAndWestern
                 placed++;
             }
             Loader.Log($"Scenery cars: {placed} of {Cars.Length} on the Rio Grande's smelter siding and the docks' standard-gauge stubs, not the player's");
-            foreach (var t in Trains) PlaceTrain(t);
+            foreach (var t in Trains) PlaceCut(t.name, t.cars.Select(c => (c.def, t.mark, c.style, c.load)).ToArray(), t.segment, t.distance, t.fromA, t.far);
+            foreach (var d in DockCuts) PlaceCut(d.name, d.cars, d.segment, d.distance, d.fromA, d.far);
         }
 
         /// <summary>
@@ -148,10 +154,12 @@ namespace UintahAndWestern
                 "S-yd-sm-377b-0085", 4f, false, new[] { "S-yd-sm-377b-0085" }),
             // Wellington union depot, Rio Grande depot track (S-yd-we-0393..0405, s 390 on): the depot's centre is near 250 m
             // along it, its porch and the plank crossing toward 268. The engine faces west at ~190 m, the coaches trail east.
-            ("D&RG passenger train", "D&RG", new[]
+            // Lettered Rio Grande Western (author, 2026-12-17, "I've been told that it and its train should be lettered Rio
+            // Grande Western"), with a T-22 ten-wheeler ("more realistic after looking at some photos"; a T-21 before it):
+            // the Rio Grande's standard-gauge power outclasses the U&W's An-17s.
+            ("RGW passenger train", "RGW", new[]
                 {
-                    ("rr/ls-460-t21", (string)null, (string)null),   // the T-21, the base game's biggest ten-wheeler: the Rio Grande's
-                                                                      // standard-gauge power outclasses the U&W's An-17s (author, 2026-12-17)
+                    ("rr/ls-460-t22", (string)null, (string)null),
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
                     ("rr/pb-pullman-lw-wood-19xx", "rr/style-tuscan", (string)null),
@@ -185,6 +193,7 @@ namespace UintahAndWestern
         private static readonly Dictionary<string, string> Lettering = new Dictionary<string, string>
         {
             ["D&RG"] = "Denver & Rio Grande",
+            ["RGW"] = "Rio Grande Western",
             ["MRC"] = "M. R. C. Co.",
         };
 
@@ -210,23 +219,23 @@ namespace UintahAndWestern
             return style.Count > 0 ? Value.Dictionary(style) : Value.Null();
         }
 
-        private static void PlaceTrain((string name, string mark, (string def, string style, string load)[] cars, string segment, float distance, bool fromA, string[] far) t)
+        private static void PlaceCut(string name, (string def, string mark, string style, string load)[] cars, string segmentId, float distance, bool fromA, string[] far)
         {
             try
             {
                 var tc = TrainController.Shared;
                 var library = tc.ContentLibrary;
-                var missing = t.cars.Select(c => c.def).Where(d => library.CarDefinitionInfoForIdentifier(d) == null).Distinct().ToList();
-                if (missing.Count > 0) { Loader.Log($"Scenery train ({t.name}): skipped, not installed: {string.Join(", ", missing)}"); return; }
-                TrackSegment segment = Graph.Shared.GetSegment(t.segment);
-                if (segment == null) { Loader.LogError($"Scenery train ({t.name}): segment {t.segment} not found"); return; }
+                var missing = cars.Select(c => c.def).Where(d => library.CarDefinitionInfoForIdentifier(d) == null).Distinct().ToList();
+                if (missing.Count > 0) { Loader.Log($"Scenery train ({name}): skipped, not installed: {string.Join(", ", missing)}"); return; }
+                TrackSegment segment = Graph.Shared.GetSegment(segmentId);
+                if (segment == null) { Loader.LogError($"Scenery train ({name}): segment {segmentId} not found"); return; }
 
                 var descriptors = new List<CarDescriptor>();
-                foreach (var c in t.cars)
+                foreach (var c in cars)
                 {
                     var info = library.CarDefinitionInfoForIdentifier(c.def);
                     var properties = new Dictionary<string, Value>();
-                    Value style = Style(t.mark, c.style, info.Definition);
+                    Value style = Style(c.mark, c.style, info.Definition);
                     if (style.Type != KeyValue.Runtime.ValueType.Null) properties["style"] = style;
                     if (c.load != null && CarLoadLibrary.TryGetLoad(c.load, out Load load) && info.Definition.TryGetLoadSlotIndex(load, out int slot))
                     {
@@ -234,29 +243,29 @@ namespace UintahAndWestern
                         var (key, value) = CarOpsExtensions.KeyValueForLoadInfo(slot, new CarLoadInfo(load.id, max));
                         properties[key] = value;
                     }
-                    else if (c.load != null) Loader.LogError($"Scenery train ({t.name}): {c.def} takes no {c.load}; placed empty");
-                    CarSpawning.AddCarSmart(descriptors, new CarDescriptor(info, new CarIdent(t.mark, null), properties: properties), library,
-                        tender => new CarDescriptor(tender, new CarIdent(t.mark, null), properties: new Dictionary<string, Value>()));
+                    else if (c.load != null) Loader.LogError($"Scenery train ({name}): {c.def} takes no {c.load}; placed empty");
+                    CarSpawning.AddCarSmart(descriptors, new CarDescriptor(info, new CarIdent(c.mark, null), properties: properties), library,
+                        tender => new CarDescriptor(tender, new CarIdent(c.mark, null), properties: new Dictionary<string, Value>()));
                 }
                 float length = descriptors.Sum(d => d.DefinitionInfo.Definition.Length + 1f);
 
-                var loc = new Location(segment, t.distance, t.fromA ? TrackSegment.End.A : TrackSegment.End.B);
+                var loc = new Location(segment, distance, fromA ? TrackSegment.End.A : TrackSegment.End.B);
                 Location? chosen = null;
                 foreach (Location candidate in new[] { loc, loc.Flipped() })
                 {
                     try
                     {
                         Location farEnd = Graph.Shared.LocationByMoving(candidate, -length);
-                        if (farEnd.IsValid && farEnd.segment != null && t.far.Contains(farEnd.segment.id)) { chosen = candidate; break; }
+                        if (farEnd.IsValid && farEnd.segment != null && far.Contains(farEnd.segment.id)) { chosen = candidate; break; }
                     }
                     catch (Exception) { /* ran off the end of the track */ }
                 }
-                if (chosen == null) { Loader.LogError($"Scenery train ({t.name}): {length:0} m doesn't fit at {t.segment} {t.distance:0.0} m"); return; }
+                if (chosen == null) { Loader.LogError($"Scenery train ({name}): {length:0} m doesn't fit at {segmentId} {distance:0.0} m"); return; }
                 tc.PlaceTrain(chosen.Value, descriptors, null, 1f, PlaceTrainHandbrakes.Automatic);
                 foreach (Car car in tc.LastPlacedTrain ?? new List<Car>()) NotOurs(car);
-                Loader.Log($"Scenery train ({t.name}): {descriptors.Count} cars, {length:0} m, not the player's");
+                Loader.Log($"Scenery train ({name}): {descriptors.Count} cars, {length:0} m, not the player's");
             }
-            catch (Exception ex) { Loader.LogError($"Scenery train ({t.name}) failed: {ex.Message}"); }
+            catch (Exception ex) { Loader.LogError($"Scenery train ({name}) failed: {ex.Message}"); }
         }
     }
 

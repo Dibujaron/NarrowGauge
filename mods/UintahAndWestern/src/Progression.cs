@@ -687,6 +687,9 @@ namespace UintahAndWestern
         // Coaches for the An-17s' mixed and passenger trains (author, 2026-12-14): the short (42 ft, 12-window) Kitbash
         // Pullman. Kitbash has no 3 ft combine or baggage car yet.
         private const string Coach = "dibujaron/pb-pullman-lw-wood-19xx-n3";
+        // Two cabooses at Myton (author, 2026-12-17: "a couple of cabooses at myton. They should look the same. Probably the
+        // early wooden"): the Kitbash 3 ft version of the base game's early wooden caboose, one order, one paint.
+        private const string Caboose = "dibujaron/ne-caboose01-n3";
 
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
@@ -698,6 +701,7 @@ namespace UintahAndWestern
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
             [Coach] = "rr/style-passenger-maroon",
+            [Caboose] = "rr/style-caboose-red",
         };
 
         private static void SetPaint(Car car, string styleId)
@@ -731,7 +735,7 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
-            [Coach] = "Coach",
+            [Coach] = "Coach", [Caboose] = "Coach",
             [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreHopper] = "Freight",
         };
 
@@ -806,6 +810,8 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar }, MytonYard2, 4 * 13f),
                     // Myton station track (181 m, switch to switch), by the depot: two coaches for the An-17s (author, 2026-12-14).
                     Placement(go.transform, "S-yd-my-0b25-0261|b|5.0", new[] { Coach, Coach }, MytonStation, 2 * 14f),
+                    // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
+                    Placement(go.transform, "S-yd-my-9e0c-0243|b|8.0", new[] { Caboose, Caboose }, new[] { "S-yd-my-9e0c-0243" }, 2 * 10f),
                     // Myton Yard 3 (265 m clear): eight ore hoppers for Dyer, two trains of four (author, 2026-12-16: one
                     // loading at Dyer while the other is on the road). The cut runs 80 m back from the marker.
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreHopper, 8).ToArray(), MytonYard3, 8 * 10f),
@@ -823,7 +829,16 @@ namespace UintahAndWestern
                     componentId = "uw-myton-mow.store", loadId = s.load,
                     carLoads = (float)Math.Round(s.carLoads * (0.85 + 0.3 * rng.NextDouble()), 1),
                 }).ToArray();
-                Loader.Log("Setup: MoW yard stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.loadId} {s.carLoads:0.0}")));
+                // The coaling towers open the game mostly full (author, 2026-12-17: "it takes days for more coal to arrive"):
+                // 75-90% of each tower's storage (lore/engine-service.json maxStorage), in carloads of the coal load's size.
+                if (Model.Ops.Definition.CarLoadLibrary.TryGetLoad("rr/coal", out var coal) && coal.NominalQuantityPerCarLoad > 0)
+                    setup.initialIndustryStorage = setup.initialIndustryStorage.Concat(CoalTowers.Select(c => new SetupDescriptor.InitialIndustryStorage
+                    {
+                        componentId = c.component, loadId = "rr/coal",
+                        carLoads = (float)Math.Round(c.maxLb * (0.75 + 0.15 * rng.NextDouble()) / coal.NominalQuantityPerCarLoad, 2),
+                    })).ToArray();
+                else Loader.LogError("Setup: no rr/coal load; the coaling towers start empty");
+                Loader.Log("Setup: starting stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.componentId} {s.loadId} {s.carLoads:0.00}")));
                 if (missing.Count > 0)
                 {
                     setup.initialMoney += credit;
@@ -847,9 +862,16 @@ namespace UintahAndWestern
             [Gn24[0]] = new[] { "rr/ls-260-g24", "rr/lt-260-g24" },
             [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
             [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" }, [Coach] = new[] { "rr/pb-pullman-lw-wood-19xx" },
+            [Caboose] = new[] { "rr/ne-caboose01" },
             [Gondola] = new[] { "rr/gb-gondola3" },
             [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
             [Hopper] = new[] { "rr/hm-hopper02" }, [OreHopper] = new[] { "rr/hma-hopper-u18" },
+        };
+        // The coaling towers open from the start (Hanna's and Mountain Home's are milestones), and their storage.
+        private static readonly (string component, float maxLb)[] CoalTowers =
+        {
+            ("uw-svc-wellington-engine.wellington-coal", 300000f), ("uw-svc-myton-engine.myton-coal", 300000f),
+            ("uw-svc-vernal-engine.vernal-coal", 200000f), ("uw-svc-dutch-engine.dutch-coal", 200000f),
         };
         private static readonly (string load, float carLoads)[] MowStock =
         {
@@ -1012,11 +1034,23 @@ namespace UintahAndWestern
                 car.KeyValueObject[conditionKey] = Value.Float(condition);
                 car.KeyValueObject["_lastOverhaul"] = Value.Float(0f);
                 car.KeyValueObject["_odosvc"] = Value.Float(intervalKm * intervals);
-                // CompanyModeSetup places cuts with no handbrakes and the yards are not dead level, so every car gets its
-                // handbrake, the engines and tenders too (author, 2026-12-17: "the initial locos do need their handbrakes ...
-                // they're on a grade"; reverses 2026-12-14's no handbrakes on engines).
-                car.SetHandbrake(true);
-                if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
+                // CompanyModeSetup places cuts with no handbrakes and the yards are not dead level, so every car is held: the
+                // cars by their handbrakes, the engines by the independent brake (author, 2026-12-17: "Locomotives should start
+                // with their independent brake set, not the handbrake"; it holds the tender too). Earlier the same day every
+                // car, engines and tenders too, had its handbrake on ("they're on a grade").
+                if (car is BaseLocomotive engine) engine.locomotiveControl.LocomotiveBrakeSetting = 1f;
+                else if (!car.Definition.CarType.IsTender) car.SetHandbrake(true);
+                // Engines and tenders start fueled and watered (author, 2026-12-17: "Assume the guy the night before did good"):
+                // every slot that takes a set load (coal or oil, water, diesel) full. Cars' slots take any load and stay as set.
+                if (car is BaseLocomotive || car.Definition.CarType.IsTender)
+                    for (int s = 0; s < car.Definition.LoadSlots.Count; s++)
+                    {
+                        var slot = car.Definition.LoadSlots[s];
+                        if (!string.IsNullOrEmpty(slot.RequiredLoadIdentifier))
+                            car.SetLoadInfo(s, new CarLoadInfo(slot.RequiredLoadIdentifier, slot.MaximumCapacity));
+                    }
+                if (id == Caboose) { if (i < 2) numbering.Add((car, (51 + i).ToString())); }
+                else if (!car.Definition.CarType.IsTender && RoadNumbers.TryGetValue(cls, out string[] numbers) && i < numbers.Length)
                     numbering.Add((car, numbers[i]));
                 if (cls == "Gondola" && i < WorkLoads.Length) LoadWorkCar(car, WorkLoads[i]);
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);

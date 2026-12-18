@@ -196,6 +196,16 @@ features.append(('MoW tracks (2 x 5 cars)', *mw.end, 0, 0, 0))
 _ev = turnout_to_offset(IS, 195.0, -4.5, 0, R=120, frog=9.5)
 T(turnout_to_offset(IS, 195.0, -4.5, 368.0 - 195.0 - _ev.length(), R=120, frog=9.5, name='Elevator track (flour mill and elevator)', kind='spur'))
 
+# Coal track (author, 2026-12-17: "Myton needs a spur behind the coaling tower where the coal hoppers unload"; they
+# unloaded on the service track itself, in the engines' way): single-ended, off the shop lead's diagonal (east side),
+# turning back parallel to the service track 11 m west of it, behind the tower (west of the service track, its chute over
+# it). As Dutch's and Vernal's coal tracks (10 m off). The branch point: where the shop lead is 11 - R(1 - cos 25) off the
+# service track, so the one curve back lands at 11 m. Hoppers stand on it from about service-track metre 50 to its end at 68.
+_R_CT, _OFF_CT = 50.0, 11.0
+_sl_d = 25.4 + (_OFF_CT - _R_CT * (1 - math.cos(math.radians(25))) - 60.0 * (1 - math.cos(math.radians(25)))) / math.sin(math.radians(25))
+_cx, _cz, _cb = point_on(SL, _sl_d)
+T(Path(_cx, _cz, _cb, 'Coal track (hoppers unload behind the coaling tower)', 'spur').curve(_R_CT, 25).straight(18.0))   # ends ~68 m: the diesel stand (72) and water tower (85) stand on this side too
+
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],

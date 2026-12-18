@@ -392,7 +392,8 @@ def coal(b, L, rng):
         P.cone(b, "coal", x, y, -0.05, rng.uniform(0.08, 0.3), r, seg=8)
     P.cone(b, "coal", NG - 6.6, by1 + 6.0, -0.1, 2.0, 3.2, seg=14)
     P.cone(b, "coal", NG - 5.6, by1 + 9.5, -0.1, 1.3, 2.2, seg=12)
-    b.box("coal", NG - 1.6, NG + 1.6, by0 - 1.0, by1 + 1.0, -0.02, 0.03)
+    # (no dust sheet under the chutes: a 5 cm slab at rail head across the 3 ft track read as a black plate over the
+    # rails in game, U&W punchlist 96, 2026-12-17; dust between the rails would lie below the tie tops, out of sight)
     P.lamp(b, x1 + 1.5, hy + hl + 1.5, 0.0, h=4.5, arm=0.6, toward=(-1, 0))
     P.lamp(b, bx0 - 2.0, by0 - 1.0, 0.0, h=4.5, arm=0.01)
 
@@ -478,6 +479,19 @@ def windmill(b, x, y, z0, h=9.0):
     b.cylinder("iron", x, y, z0, top, 0.03, seg=6)
 
 
+def mound(b, mat, x0, x1, y0, y1, z, foot, run_x, run_y):
+    """A flat-topped earth pad: top x0..x1, y0..y1 at z, sloping out run_x / run_y metres to its foot."""
+    from mathutils import Vector
+    bm = b.bm(mat)
+    top = [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]
+    bot = [(x0 - run_x, y0 - run_y, foot), (x1 + run_x, y0 - run_y, foot), (x1 + run_x, y1 + run_y, foot), (x0 - run_x, y1 + run_y, foot)]
+    vt = [bm.verts.new(Vector(p)) for p in top]; vb = [bm.verts.new(Vector(p)) for p in bot]
+    bm.faces.new(vt); bm.faces.new(list(reversed(vb)))
+    for i in range(4):
+        j = (i + 1) % 4
+        bm.faces.new([vb[i], vb[j], vt[j], vt[i]])
+
+
 def stock(b, L, rng):
     xa, xb = -3.2, 3.2
     Lp = L - 12
@@ -516,18 +530,17 @@ def stock(b, L, rng):
     for y in (-Lp / 4 - 6.0, Lp / 4 + 6.0):
         chute(b, NG, -1, y, NG_FLOOR)
         chute(b, SG, 1, y, SG_FLOOR)
-    # trampled bedding; a haystack and a windmill with its tank at the ends
+    # trampled bedding on an earth pad (U&W punchlist 97, author 2026-12-17: the pens floated; at Wellington the ground
+    # between the dock's tracks is a ditch 1-2.3 m below rail head): flat under the pens and the windmill, sloping
+    # to its foot clear of both tracks' cars. The haystack at the west end went (it read as a beige lump).
+    mound(b, "gravel", xa - 0.3, xb + 0.3, y0 - 1.0, y1 + 6.0, -0.5, -3.0, 1.5, 2.5)
     b.box("straw", xa, xb, y0, y1, -0.55, 0.02)
-    for yh in (y0 - 3.5,):
-        b.prism("hay", [(-2.2, 0.0), (2.2, 0.0), (2.0, 1.8), (1.0, 2.6), (-1.0, 2.6), (-2.0, 1.8)], (0.0, yh - 2.0, 0.0), (0.0, yh + 2.0, 0.0))
-    windmill(b, 0.0, y1 + 3.6, 0.0, h=9.0)
-    P.frustum(b, "siding", -1.4, y1 + 3.6, -0.2, 1.4, 1.5, 1.5, seg=18)
+    windmill(b, 0.0, y1 + 3.6, -0.5, h=9.5)
+    P.frustum(b, "siding", -1.4, y1 + 3.6, -0.5, 1.4, 1.5, 1.5, seg=18)
     for zz in (0.3, 0.9):
         P.frustum(b, "iron", -1.4, y1 + 3.6, zz, zz + 0.05, 1.53, 1.53, seg=18, cap=False)
     b.box("timber", -0.6, 0.6, y1 + 0.2, y1 + 2.0, -0.2, 0.55)                # trough fed from the tank
-    P.sign_board(b, "STOCK YARDS", (0.0, y0 - 0.2, 2.3), (1, 0, 0), (0, 0, 1), 4.6, 0.6, size=0.4)
-    for x in (xa, xb):
-        b.box("timber", x - 0.1, x + 0.1, y0 - 0.3, y0 - 0.1, -0.6, 2.7)
+    # (no "STOCK YARDS" sign: author 2026-12-17, "they don't need to announce themselves")
     P.lamp(b, xa - 0.4, 0.0, 0.0, h=4.2, arm=0.01)
 
 
