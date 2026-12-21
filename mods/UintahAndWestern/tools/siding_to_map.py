@@ -29,6 +29,7 @@ curve (the Bezier the game draws between its nodes), level across, at the line's
 usage: python tools/siding_to_map.py --name sc-foot --km 14.9 15.15 [--write]
        python tools/siding_to_map.py --name harper --near 61.2 [--write]
        python tools/siding_to_map.py --name sc-foot-x --extend-of sc-foot --end b --length 200 [--write]
+       python tools/siding_to_map.py --name vernal-coal --remove [--write]
 """
 import argparse, hashlib, json, math, os, re, sys
 import numpy as np
@@ -55,9 +56,37 @@ ap.add_argument('--min-radius', type=float, default=150.0, help='with --near: sh
 ap.add_argument('--parent', help='lay off this track instead of a line: an exact segment id prefix such as S-sd-dutch- (its own segments only, not S-sd-dutch-x-); --km is then metres/1000 along it from the end nearer the line\'s lower km (author, 2026-12-13: a coal spur off the Dutch passing siding)')
 ap.add_argument('--stub', choices=['a', 'b'], help='single-ended: keep only the switch at end a (lower km) or b; the other end stops at the offset (author, 2026-12-13: switches are expensive and a house track or coal track never uses its rear one)')
 ap.add_argument('--stub-length', type=float, help='with --stub: clear track past the turnout (m); the stub then ends there, not at the other --km node (author, 2026-12-13: a coal track needs room for one car)')
+ap.add_argument('--remove', action='store_true', help='take the siding --name out of the map (its own nodes and segments, its rail file); the line\'s switch nodes stay as through nodes (2026-12-20: the Vernal coal track, its tower gone)')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 if not re.fullmatch(r'[a-z0-9-]+', a.name): sys.exit('--name: lower case, digits and dashes')
+# This siding's own ids only: N-sd-<name>-<hash>-<n>. A plain prefix test would also take other sidings whose names
+# start with this one (--name vernal took vernal-coal and vernal-house).
+OWN = re.compile(r'[NS]-sd-' + re.escape(a.name) + r'-[0-9a-f]{4}-\d{3}$')
+if a.remove:
+    mp = os.path.join(ROOT, 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8')); gr = M['graph']
+    gone_n = [k for k in gr['nodes'] if OWN.match(k)]; gone_s = [k for k in gr['segments'] if OWN.match(k)]
+    if not gone_s: sys.exit(f'no siding {a.name} in the map')
+    used = []
+    for ar in M['ops']['areas'].values():                    # industry spans still on it: refuse (move or drop them first)
+        for ik, ind in ar.get('industries', {}).items():
+            for sp in (ind.get('trackSpans') or {}).values():
+                if any(loc.split('|')[0] in gone_s for loc in sp): used.append(ik)
+    print(f'siding {a.name}: {len(gone_n)} nodes, {len(gone_s)} segments' + (f'; spans on it: {sorted(set(used))}' if used else ''))
+    if not a.write: sys.exit(0)
+    if used: sys.exit('not removed: industries still have spans on it')
+    gr['nodes'] = {k: v for k, v in gr['nodes'].items() if k not in set(gone_n)}
+    gr['segments'] = {k: v for k, v in gr['segments'].items() if k not in set(gone_s)}
+    for key in ('segments', 'ballastSegments', 'tieSpacingSegments'):
+        d = M.get('narrowGauge', {}).get(key)
+        if isinstance(d, dict):
+            for k in [k for k in d if k in set(gone_s)]: del d[k]
+    tmp = mp + '.tmp'; json.dump(M, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    rd = os.path.join(ROOT, 'lore', 'terrain-survey')
+    for f in os.listdir(rd):
+        if re.fullmatch(f'rail-sd-{re.escape(a.name)}-\\d+\\.npy', f): os.remove(os.path.join(rd, f)); print(f'  removed {f}')
+    print(f'{mp}: removed siding {a.name}')
+    sys.exit(0)
 if sum(bool(v) for v in (a.km, a.near is not None, a.extend_of)) != 1: sys.exit('give one of --km, --near, --extend-of')
 if a.extend_of and not a.end: sys.exit('--extend-of needs --end')
 
@@ -307,8 +336,8 @@ if problems: sys.exit('not written: fix the problems first')
 
 # ---- write ----------------------------------------------------------------------------------------------------------------
 pre_n, pre_s = f'N-sd-{a.name}-', f'S-sd-{a.name}-'
-gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not k.startswith(pre_n)}
-gr['segments'] = {k: v for k, v in gr['segments'].items() if not k.startswith(pre_s)}
+gr['nodes'] = {k: v for k, v in gr['nodes'].items() if not OWN.match(k)}
+gr['segments'] = {k: v for k, v in gr['segments'].items() if not OWN.match(k)}
 newk = [k for k in K if not nodes[k]['existing']]
 for i, k in enumerate(newk):
     n = nodes[k]; n['id'] = f"N-sd-{a.name}-{hashlib.md5(f'{a.name}N{i}'.encode()).hexdigest()[:4]}-{i:03d}"
@@ -322,6 +351,6 @@ for j, (ka, kb) in enumerate(segs):
 json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
 rd = os.path.join(ROOT, 'lore', 'terrain-survey')
 for f in os.listdir(rd):
-    if f.startswith(f'rail-sd-{a.name}-') and f.endswith('.npy'): os.remove(os.path.join(rd, f))
+    if re.fullmatch(f'rail-sd-{re.escape(a.name)}-\\d+\\.npy', f): os.remove(os.path.join(rd, f))
 np.save(os.path.join(rd, f'rail-sd-{a.name}-00.npy'), np.vstack(rail).astype(np.float32))
 print(f'{mp}: wrote {len(newk)} nodes, {len(segs)} segments (prefix {pre_s}); rail-sd-{a.name}-00.npy')
