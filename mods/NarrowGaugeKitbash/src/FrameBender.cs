@@ -34,7 +34,8 @@ namespace NarrowGaugeKitbash
         private const float RampZ = 0.35f;
         private const float RampY = 0.20f;
         private const float AboveWheel = 0.15f; // full effect this far above the wheel tops (hanger and equalizer posts)
-        private const float BodyAbove = 0.50f;  // a piece reaching this far above the wheel tops is body (firebox, boiler, cab): squeezed in
+        private const float BodyAbove = 0.50f;  // height above the wheel tops that marks body (firebox, boiler, cab)
+        private const float BodyShare = 0.25f;  // a piece with this share of its vertices above that height is body: squeezed in
         private const float DiscMargin = 0.03f;
         private const float CutBin = 0.005f;
         private const float Eps = 1e-5f;
@@ -251,24 +252,28 @@ namespace NarrowGaugeKitbash
                     }
                 }
 
-                // Islands on the stock mesh. A piece bends out unless it reaches well above the wheel tops (firebox,
-                // boiler, cab: squeezed in) and is not a one-sided piece within the frame band. The G-24's left frame
-                // plate is welded into a structure spanning both sides up to 0.28 m above the wheel tops, and its
-                // springs and hangers rise above them too, so the bar is not the wheel tops themselves.
+                // Islands on the stock mesh. A piece bends out unless a quarter or more of it lies well above the
+                // wheel tops (firebox, boiler, cab: squeezed in) and it is not a one-sided piece within the frame band.
+                // The bar is not the wheel tops themselves: the G-24's left frame plate is welded into a structure
+                // spanning both sides up to 0.28 m above them, and its springs and hangers rise above them too. And it
+                // is a share, not the top: the D-46's frame plates are welded to cross members and firebox supports
+                // that reach 0.67 m above the wheel tops, and squeezing that whole piece in left it in the wheels.
                 int[] isl = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
-                var stats = new Dictionary<int, (float top, float xMin, float xMax)>();
+                float bar = z.WheelTop + BodyAbove;
+                var stats = new Dictionary<int, (int n, int high, float xMin, float xMax)>();
                 for (int v = 0; v < n0; v++)
                 {
                     Vector3 p = pos[v];
-                    stats[isl[v]] = stats.TryGetValue(isl[v], out var st) ? (Mathf.Max(st.top, p.y), Mathf.Min(st.xMin, p.x), Mathf.Max(st.xMax, p.x)) : (p.y, p.x, p.x);
+                    int h = p.y >= bar ? 1 : 0;
+                    stats[isl[v]] = stats.TryGetValue(isl[v], out var st) ? (st.n + 1, st.high + h, Mathf.Min(st.xMin, p.x), Mathf.Max(st.xMax, p.x)) : (1, h, p.x, p.x);
                 }
                 var bendsOut = new Dictionary<int, bool>();
                 foreach (var kv in stats)
                 {
-                    var (top, xMin, xMax) = kv.Value;
+                    var (n, high, xMin, xMax) = kv.Value;
                     bool oneSide = xMin > 0f || xMax < 0f;
                     float aMin = oneSide ? Mathf.Min(Mathf.Abs(xMin), Mathf.Abs(xMax)) : 0f, aMax = Mathf.Max(Mathf.Abs(xMin), Mathf.Abs(xMax));
-                    bendsOut[kv.Key] = top < z.WheelTop + BodyAbove || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
+                    bendsOut[kv.Key] = high < BodyShare * n || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
                 }
                 var island = new List<int>(isl);
                 var onCut = new List<bool>(new bool[n0]);

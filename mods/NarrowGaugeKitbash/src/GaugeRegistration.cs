@@ -38,6 +38,9 @@ namespace NarrowGaugeKitbash
             ("rr/ls-282-k35", "rr/lt-282-k35", "dibujaron/ls-282-kn35", "dibujaron/lt-282-kn35"),
             ("rr/ls-462-p18", "rr/lt-462-p18", "dibujaron/ls-462-pn18", "dibujaron/lt-462-pn18"),
             ("rr/ls-2442-l27", "rr/lt-2442-l27", "dibujaron/ls-2442-ln27", "dibujaron/lt-2442-ln27"),
+            ("rr/ls-2100-d46", "rr/lt-2100-d46", "dibujaron/ls-2100-dn46", "dibujaron/lt-2100-dn46"),
+            ("rr/ls-060-s23", "rr/lt-060-s23", "dibujaron/ls-060-sn23", "dibujaron/lt-060-sn23"),
+            ("rr/ls-282-k28t", null, "dibujaron/ls-282-kn28t", null),  // tank engine
         };
 
         /// Freight cars and cabooses on narrowed trucks: rr/<name> -> dibujaron/<name>-n3, -metre and -3ft6in.
@@ -72,7 +75,7 @@ namespace NarrowGaugeKitbash
             foreach (var l in Locos)
             {
                 Add(l.loco, l.stock, ThreeFoot, null, true);
-                Add(l.tender, l.stockTender, ThreeFoot, null, false);
+                if (l.tender != null) Add(l.tender, l.stockTender, ThreeFoot, null, false);
             }
             foreach (string c in Cars)
             {

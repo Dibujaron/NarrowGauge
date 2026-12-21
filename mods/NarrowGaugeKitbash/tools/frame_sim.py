@@ -85,6 +85,7 @@ def sample(W,F,step=0.02):
 # FrameBender.cs constants
 INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
 RZ, RY, ABOVE, BODY_ABOVE, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.50, 0.03, 1e-5
+BODY_SHARE = 0.25  # share of a piece's vertices above the bar that makes it body (FrameBender.BodyShare)
 MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
 LOD = 0
 BRAKES = r'/(Brake Rig[^/]*|[^/]*Brakes)/'
@@ -159,9 +160,10 @@ def split(V, F, s, isl, oncut, cutplane, near):
 def bend(W, F, z):
     lab = islands(W, F); n = lab.max() + 1
     top = np.full(n, -9.0); np.maximum.at(top, lab, W[:, 1])
+    hi_n = np.bincount(lab, weights=(W[:, 1] >= z['wtop'] + BODY_ABOVE).astype(float), minlength=n); cnt = np.bincount(lab, minlength=n)
     xmin = np.full(n, 9.0); np.minimum.at(xmin, lab, W[:, 0]); xmax = np.full(n, -9.0); np.maximum.at(xmax, lab, W[:, 0])
     one = (xmin > 0) | (xmax < 0); amin = np.where(one, np.minimum(np.abs(xmin), np.abs(xmax)), 0); amax = np.maximum(np.abs(xmin), np.abs(xmax))
-    goes_out = (top < z['wtop'] + BODY_ABOVE) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
+    goes_out = (hi_n < BODY_SHARE * cnt) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
     V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
     planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
     planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]

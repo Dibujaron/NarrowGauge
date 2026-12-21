@@ -277,6 +277,8 @@ func otherLocos(definitions, gauge) {
     tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25", gauge)
     tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35", gauge)
     tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27", gauge)
+    tender(definitions, "rr/lt-2100-d46", "dibujaron/lt-2100-dn46", "Dn-46", gauge)
+    tender(definitions, "rr/lt-060-s23", "dibujaron/lt-060-sn23", "Sn-23", gauge)
 
     definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24" + g, (item) => {
         named(item, "Gn-24 Mogul" + gauge[1], "2-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24)")
@@ -310,6 +312,29 @@ func otherLocos(definitions, gauge) {
     definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
         named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
         retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
+        curveLimit(item, BigLocoCurveDegrees)
+    })
+    // The largest kitbash engine: 212,000 lb, about 13% over a D&RG K-36, on five 56 in drivers; ~46,500 lbf as
+    // stock (24 x 28 in, 190 psi) against the Kn-35's 35,400, and priced above it as stock (22,000). Real US 3 ft
+    // lines ran no Decapods; it's here for drama. Stock wheelbase: 6.0 m rigid, so the big-engine curve limit (the
+    // stock D-46 sets 23°). It takes the Kn-35's tender too.
+    definitions.modifyAs("rr/ls-2100-d46", "dibujaron/ls-2100-dn46" + g, (item) => {
+        named(item, "Dn-46 Decapod" + gauge[1], "2-10-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed D-46)")
+        retender(item, [["rr/lt-2100-d46", "dibujaron/lt-2100-dn46" + g], ["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
+        curveLimit(item, BigLocoCurveDegrees)
+    })
+    // Switcher (release pass, 2026-12-21): the S-23 0-6-0 with its slope-back tender, like the Oahu Railway's
+    // 0-6-0s. Stock weight and cylinders (~23,300 lbf, all 130,500 lb on the drivers); 3.35 m rigid, a short engine.
+    // The S-23's JSON uses the legacy tenderIdentifier, migrated into the tenders map before this runs.
+    definitions.modifyAs("rr/ls-060-s23", "dibujaron/ls-060-sn23" + g, (item) => {
+        named(item, "Sn-23 Switcher" + gauge[1], "0-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed S-23)")
+        retender(item, [["rr/lt-060-s23", "dibujaron/lt-060-sn23" + g]])
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    // Logging tank engine (release pass, 2026-12-21): the K-28T 2-8-2T narrowed as it is (~28,500 lbf as stock).
+    // No tender. Eight coupled drivers on a 4.0 m rigid wheelbase, as the Kn-35, so the big-engine curve limit.
+    definitions.modifyAs("rr/ls-282-k28t", "dibujaron/ls-282-kn28t" + g, (item) => {
+        named(item, "Kn-28T Logging Tank" + gauge[1], "2-8-2T Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-28T)")
         curveLimit(item, BigLocoCurveDegrees)
     })
     // Articulated (2-4-4-2 Mallet): NarrowGaugeKitbash.dll narrows the rear engine (main body) and the front
