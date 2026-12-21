@@ -487,9 +487,9 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] Deferred maintenance in a new game (`src/TrackCondition.cs`): Gate Canyon trestle ml 78.6 and Fort Duchesne bridge vs 27.2 at 10 mph, the Soldier Creek trestle ml 36.6 and Nine Mile ml 54.0–54.7 at 25 mph.
 
 **Grades**
-- [ ] **Grasshopper Flat relocated.** The branch optimizer had applied its 4% ruling grade both ways, so loads climbed 4.05% out of a canyon. Stations 54.35–64.20 of the Uinta line are now 10.32 km of new line, with a 125 m, 33 m high canyon trestle. Loads climb at most 1.44% there, and empties at most 3.93%. The siding, tie camp, water tower, camps, teleports and label were re-placed. Backup and restore steps are in `C:/Users/dibuj/dev/uw-snapshots/grasshopper-2026-12-20/`. Check the trestle, the joins at 54.35 and 64.2, and the tie camp spot.
+- [ ] **Grasshopper Flat regraded.** The branch optimizer had applied its 4% ruling grade both ways, so loads climbed 4.05% out of a canyon. A hand relocation at 1.3% (125 m, 33 m high trestle) lasted a day; since 2026-12-21 the original alignment is back with its grade re-solved for 4% up and 3% down (stations 54.35–64.45, one 75 m trestle). Loads climb at most 2.90% there (curves counted), empties 4.27%. The siding, tie camp, water tower (km 58.60), camps, teleports and labels were re-placed. Backups: `C:/Users/dibuj/dev/uw-snapshots/grasshopper-2026-12-20/` and `vernal-hi-2026-12-21/`. Check the joins at 54.35 and 64.45, the trestle, and the tie camp spot.
 - [ ] Main line, report only: with curves counted, four loaded pitches run 3.05–3.15%: Harper ml 63.5, out of Myton ml 132.7, Soldier Summit ml 39.9 and Sheep Canyon ml 52.6. Each is a raw grade of 2.6–2.96% on a curve. Fix them only if 3.0% should include curves.
-- [ ] A directional grade cost for the optimizer (separate up and down ruling grades, climbing priced by the tons moving each way) is sketched in the grades report, not adopted.
+- [x] A directional grade cost for the optimizer (separate up and down ruling grades, climbing priced by the tons moving each way). Adopted 2026-12-21 (`OPTIMIZER.md`).
 
 **Scenery, terrain, weather, stock**
 - [ ] Transfer house roof z-fighting fixed in WS `parts.roof_gable` (the eaves stood inside the slab). Only the dock has been re-exported; other gable roofs get the fix on their next export.
@@ -500,7 +500,7 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] Rain is rarer (spells of 2–3 days, then dry for a week or two) and less foggy (`src/Weather.cs`).
 - [ ] The late wooden caboose is shortened to 31 ft.
 - [ ] Interactive Fast Forward (separate repo, uncommitted): hides the camera cone on the map view, and follows the grouping closest to where the player stood.
-- [ ] Idea, not built: a Dyer timber camp at vu km ~54–56 (see the terrain report). Its line is now inside the relocated window, so re-check the site.
+- [ ] Idea, not built: a Dyer timber camp at vu km ~54–56 (see the terrain report). Its line is inside the regraded window, so re-check the site.
 
 **Follow-ups (author, 2026-12-21)**
 - [ ] Interactive Fast Forward: commit and push everything pending; "closest" measured from the camera at the start of fast forward, not the player.
@@ -508,7 +508,7 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] Map tools (places_to_map, spawn_aliases, map_labels, vu regeneration): bring their configs up to the hand edits so a re-run changes nothing.
 - [x] The optimizer takes separate up and down ruling grades (`--ruling-up`, `--ruling-down`). Vernal-hi: 4% up, 3% down (the main line's; author: "once it's 3%, might as well be 3%").
 - [x] Ore trains: one Gn-24 takes about 9.7 loaded GBO gondolas over the worst loaded pitch (Harper, 3.15% with curves), 9.2 at condition 0.78. Six is easy; the second Gn-24 goes back to the back shop.
-- [ ] Release build with the new terrain.
+- [ ] Release build with the new terrain. Also on 2026-12-21: Vernal's missing station agent added, the Myton Bench label renamed Shannon, the Vernal label moved to the town.
 
 ## Playtest
 

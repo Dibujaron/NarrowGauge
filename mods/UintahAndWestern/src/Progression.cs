@@ -833,7 +833,7 @@ namespace UintahAndWestern
                     // behind it, so a marker at the yard end of the span with the far end toward the turntable faces
                     // the engine out toward the yard, ready to leave. Engine 1: 24-45 m from the yard switch; engine 2: 58-79 m.
                     // One Gn-24 in good order: it takes a six-car ore train over the loaded ruling grade, ~3.1% on the main
-                    // since the Grasshopper Flat relocation, with room to spare (lore/progression.md). The second was made
+                    // (Grasshopper Flat regraded to 2.9% for loads, 2026-12-21), with room to spare (lore/progression.md). The second was made
                     // good on 2026-12-20 and sent back to the back shop the next day (author, 2026-12-21: "if one Gn-24 can do
                     // the whole job to Wellington, let's go back to only having one serviceable one").
                     Placement(go.transform, "S-yd-my-34ee-0359|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-7a2b-0360" }, EngineLength),

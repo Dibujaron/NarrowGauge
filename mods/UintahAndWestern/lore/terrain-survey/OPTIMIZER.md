@@ -99,7 +99,7 @@ note turned into a rule. The ones that were right come back out of the prices.
 
 The author: "should be able to treat one direction differently". On the Vernal Sub above Vernal the
 empties climb at up to 4%, but the loads coming down must never face 4% (pass 3 put a 4.05% loaded
-climb at Grasshopper Flat, since relocated by hand). The cost now takes a ruling grade per direction.
+climb at Grasshopper Flat). The cost now takes a ruling grade per direction.
 "Up" is increasing chainage (km). A rise up-chainage is climbed by the trains going up, a rise
 down-chainage by the trains coming down. A level curve counts against the lower of the two.
 
@@ -117,12 +117,13 @@ down-chainage by the trains coming down. A level curve counts against the lower 
   same cost and the same rail to the bit as before. With `--ruling-up 0.04 --ruling-down 0.015`
   the loads climb at most 1.45% (compensated) and the empties 4.00%, where the symmetric line had
   4.00% both ways; on that alignment it costs 1.69 M against 0.43 M (26 more trestle stations),
-  which is why the window was relocated rather than regraded.
+  so a 1.5% limit was met on that stretch by a hand relocation (2026-12-20).
 - Vernal-hi runs with `--ruling-up 0.04 --ruling-down 0.03 --rise-by-tons --tons 600,1300`
   (`branches/run-branches.sh`, and `params` in `branches/vernal-hi.json`). The loads' limit is
   the main line's 3%: the ore crosses the main's 3% grades on the way to Wellington anyway, so a
-  lower limit above Vernal buys no tonnage (author, 2026-12-21). It was 1.5% for a day. The
-  relocated Grasshopper window, built to 1.3%, stays as it is.
+  lower limit above Vernal buys no tonnage (author, 2026-12-21). It was 1.5% for a day. At 3%
+  the original alignment regraded was the cheapest Grasshopper window (841 k against 894 k for a
+  window run and 1.37 M for the hand relocation), so it went back in on 2026-12-21 (loads 2.90%).
 
 ## How it searches (`optimize.py`)
 
