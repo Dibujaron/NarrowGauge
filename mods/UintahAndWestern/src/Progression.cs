@@ -789,7 +789,7 @@ namespace UintahAndWestern
 
         /// <param name="fleet">false when a saved game looks the setup up (StateManager.GetSetupDescriptor, only for
         /// showTutorial): the setup's object must exist, or the game logs "Failed to find setup: ewh-steam", but nothing
-        /// is placed, so it gets no placements (no track lookups) and no fallback note.</param>
+        /// is placed, so it gets no placements (no track lookups).</param>
         internal static void EnsureSetup(bool fleet)
         {
             if (!Active) return;
@@ -817,14 +817,6 @@ namespace UintahAndWestern
                 setup.initialMoney = 11850;
                 setup.spawnPoint = spawn;
                 setup.showTutorial = false;
-                _fallback = null;
-                int credit = 0;
-                var missing = new List<string>();
-                SetupDescriptor.CarPlacement Placement(Transform p, string location, string[] cars, string[] track, float length)
-                {
-                    string[] have = InstalledCars(cars, ref credit, missing);
-                    return have.Length == 0 ? null : UwProgression.Placement(p, location, have, track, length);
-                }
                 if (!fleet)
                 {
                     setup.placements = Array.Empty<SetupDescriptor.CarPlacement>();
@@ -913,35 +905,11 @@ namespace UintahAndWestern
                     })).ToArray();
                 else Loader.LogError("Setup: no rr/coal load; the coaling towers start empty");
                 Loader.Log("Setup: starting stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.componentId} {s.loadId} {s.carLoads:0.00}")));
-                if (missing.Count > 0)
-                {
-                    setup.initialMoney += credit;
-                    _fallback = $"U&W: {missing.Count} car(s) of the starting fleet aren't installed (Narrow Gauge Kitbash is recommended), " +
-                        $"so their price, ${credit:N0}, is added to the opening balance. Buy 3 ft equipment in the Company window; " +
-                        "it is delivered to the Wellington Interchange.";
-                    Loader.Log($"Setup: not installed, paid out ${credit}: {string.Join(", ", missing)}");
-                }
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
             catch (Exception ex) { Loader.LogError($"Adding the setup failed: {ex}"); }
         }
 
-        // Stock-engine fallback (beta punchlist): the fleet is Kitbash, which is recommended, not required. A car that
-        // isn't installed would make the game throw ("No car for identifier") and drop the rest of the fleet. So we
-        // leave it out and pay its price into the opening balance, at the price of the base-game car it was narrowed
-        // from (engines with their tenders), so the player can buy whatever 3 ft equipment they have.
-        private static readonly Dictionary<string, string[]> StockSource = new Dictionary<string, string[]>
-        {
-            [Gn16[0]] = new[] { "rr/ls-262-g16", "rr/lt-262-g16" },
-            [Gn24[0]] = new[] { "rr/ls-260-g24", "rr/lt-260-g24" },
-            [An17[0]] = new[] { "rr/ls-460-t17", "rr/lt-460-t17" },
-            [WorkCoach] = new[] { "rr/mwx-pullman-lw-wood-19xx" }, [Coach] = new[] { "rr/pb-pullman-lw-wood-19xx" },
-            [Caboose] = new[] { "rr/ne-caboose03" },
-            [Gondola] = new[] { "rr/gb-gondola3" },
-            [Boxcar40] = new[] { "rr/xm-boxcar05" }, [Boxcar36] = new[] { "rr/xm-sou-class-su-36ft" }, [Flatcar] = new[] { "rr/fm-flatcar03" },
-            [Hopper] = new[] { "rr/hm-hopper02" }, [OreCar] = new[] { "rr/gb-gondola3" },   // the ore gondola's stock car ($750)
-            [FreeGondola] = new[] { "rr/gb-gondola3" },   // its own stock car (gs-gondola06) has no price; was the $5,000 default
-        };
         // The coaling towers open from the start (Hanna's and Mountain Home's are milestones), and their storage. Only
         // Wellington and Myton keep towers (author, 2026-12-20, playthrough 1: "We really only need Welli and Myton for
         // coal"); Vernal's went then, Dutch's earlier (punchlist 110).
@@ -957,39 +925,6 @@ namespace UintahAndWestern
         {
             ("rr/ballast", 6f), ("rr/ties", 3f), ("rr/rails", 2f), ("rr/concrete", 1f), ("rr/explosives", 0.5f), ("rr/bridge-parts-wood", 1f),
         };
-        private const int UnknownCarCredit = 5000; // a car with no stock source on record
-
-        private static string _fallback; // the console message for a fleet paid out, shown once the setup has run
-
-        private static string[] InstalledCars(string[] cars, ref int credit, List<string> missing)
-        {
-            var library = TrainController.Shared.ContentLibrary;
-            var have = new List<string>();
-            foreach (string id in cars)
-            {
-                if (library.CarDefinitionInfoForIdentifier(id) != null) { have.Add(id); continue; }
-                missing.Add(id);
-                int price = 0;
-                bool priced = false;
-                if (StockSource.TryGetValue(id, out string[] stock))
-                    foreach (string s in stock)
-                    {
-                        var info = library.CarDefinitionInfoForIdentifier(s);
-                        if (info == null) continue;
-                        price += info.Definition.BasePrice;
-                        priced = true;
-                    }
-                credit += priced ? price : UnknownCarCredit;
-            }
-            return have.ToArray();
-        }
-
-        internal static void ReportFallback()
-        {
-            if (_fallback == null) return;
-            global::Console.Log(_fallback); // kept: the setup object (and its money) lives on for a second new game
-        }
-
         // Where a cut's far end may land (segment ids): the whole track for stubs, one segment to pin a span.
         private const float EngineLength = 21f; // engine and tender, with slack
         private static readonly string[] BackShop = { "S-yd-my-4abc-0374", "S-yd-my-6f3b-0375" };
@@ -1373,7 +1308,6 @@ namespace UintahAndWestern
             {
                 if (setupDescriptor == null || setupDescriptor.identifier != UwProgression.SetupId) return;
                 UwProgression.WearFleet();
-                UwProgression.ReportFallback();
                 SceneryCars.Place();
             }
             catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }

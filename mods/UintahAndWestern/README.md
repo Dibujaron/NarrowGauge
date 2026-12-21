@@ -16,7 +16,7 @@ This is one of the NarrowGauge project's mods (D13, D18 in [`docs/open-questions
 
 The dependency runs one way: the map needs the base mod's 3 ft track and Kitbash's equipment, but Kitbash stays railroad-neutral and is used on any map. Kitbash was only recommended until 0.2.0. The author made it required on 2026-12-21: the starting fleet, the ore gondolas and the 31 ft caboose are Kitbash cars, and the industries' car filters and rates are sized on them, so making the map work without it would take too much surgery.
 
-`Info.json` requires the base mod (`dibujaron/narrow-gauge` 0.9.6 or later) and Kitbash (`dibujaron/narrow-gauge-kitbash` 0.8.0 or later). `src/Progression.cs` still pays a missing car's price into the opening balance, a leftover from when Kitbash was optional.
+`Info.json` requires the base mod (`dibujaron/narrow-gauge` 0.9.6 or later) and Kitbash (`dibujaron/narrow-gauge-kitbash` 0.8.0 or later).
 
 ## Contents
 
