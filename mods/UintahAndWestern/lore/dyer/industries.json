@@ -1,17 +1,22 @@
 {
   "site": "dy",
   "area": "uw-tp-dyer",
-  "_doc": "Dyer's mine (punchlist item 11), written by tools/industry_to_map.py --site dy. Ore is captive traffic, as the base game's logs (author, 2026-12-12): the bins load the road's own hoppers where they stand and leave them unwaybilled (orderAwayLoaded off, orderEmpties off); each hopper's auto destinations take it to the Mount Royal smelter at Wellington loaded and back here empty. No contract (author, 2026-12-17: \"Usually it's the consumer who has the contract and the providers are just sort of free\"): the contract is the smelter's, as the base game's mill holds it and its landings are free; the formula runs at its full rate (4,600,000 lb/day, T5) into 1,500,000 lb of storage, and the smelter's contract level sets how much it takes. Mining supplies still come through the interchange.",
+  "_doc": "Dyer's mine (punchlist item 11), written by tools/industry_to_map.py --site dy. Ore is captive traffic, as the base game's logs (author, 2026-12-12): each ore car's auto destinations take it to the Mount Royal smelter at Wellington loaded and back here empty. No contract (author, 2026-12-17: \"Usually it's the consumer who has the contract and the providers are just sort of free\"): the contract is the smelter's, as the base game's mill holds it and its landings are free; the formula runs at its full rate into the bins' storage, and the smelter's contract level sets how much it takes. Teleporting since 2026-12-20 (author, playthrough 1: \"I'd like it to be\"; then \"Empties should go *past* the bins, and then (story-wise) are brought to the bins, filled, and then sent past to wait for pickup\"): a TeleportLoadingIndustry as the base game's Alarka mines. The ore track runs from its switch (s 0) past the loads span, under the concentrator's 30 m of bins (s 145-175, round s 160 where lore/dyer/scenery.py stands ws-dyer-mill) to its stub end (s 223). Empties are left past the bins, on the empties span (s 176.5-222, its lower end at the bins: about four 35 ft gondolas or hoppers); the mine crew (offstage) takes the one nearest the bins through them every 10 minutes, and it comes out loaded on the other side of the bins, on the loads span (s 35-138, its upper end at the bins: the first load stands next to the bins and the rest couple on toward the switch, up to nine cars), to wait for pickup. The route from the empties to the loads crosses the bins, so keep the bins clear of cars, and keep the engine and other cars off the loads span while it works. orderEmpties off; the home fleet (Narrow Gauge) keeps the released loads on their auto destination, the smelter. Car types: the 35 ft ore gondola (GBO, Kitbash dibujaron/gb-gondola3-ore-n3, 40,000 lb; author, 2026-12-20: the 80-ton ore hoppers were too heavy and too big) and, as an upgrade and for old saves, the ore hopper (HM, HMA: dibujaron/hma-hopper-u18-n3, 154,000 lb), which simply carries more per car. Rates (2026-12-20): car counts kept from lore/progression.md (30 ore cars a day at T5, about 4 at T1) in gondolas of 40,000 lb (in hoppers, about a quarter as many cars): 1,200,000 lb/day out (was 4,600,000 for the 154,000 lb hopper), 400,000 lb of storage (the game's TeleportLoadingIndustry loads only with at least 100,000 lb in storage, Load.NominalQuantityPerCarLoad). Mining supplies: 91,000 lb/day (the floor) by boxcar through the Wellington General Transfer Dock (orders go out at the interchange's daily service).",
   "industries": {
     "uw-dyer-mine": {
       "name": "Mount Royal Copper Co.",
       "at": "Concentrator (above the ore bins)",
       "usesContract": false,
       "spans": {
-        "bins": [
+        "empties": [
+          "Ore track (loads, then the bins)",
+          176.5,
+          222
+        ],
+        "loads": [
           "Ore track (loads, then the bins)",
           35,
-          218
+          138
         ],
         "supplies": [
           "Supplies track (mining supplies in)",
@@ -32,24 +37,30 @@
           "outputTerms": [
             {
               "loadId": "rr/copper-ore",
-              "unitsPerDay": 4600000.0
+              "unitsPerDay": 1200000.0
             }
           ],
           "trackSpans": []
         },
         "ore": {
-          "kind": "IndustryLoader",
+          "kind": "TeleportLoadingIndustry",
           "name": "Mount Royal Copper Co. L1",
           "loadId": "rr/copper-ore",
-          "carLoadRate": 4600000.0,
-          "productionRate": 0.0,
-          "maxStorage": 1500000.0,
-          "orderEmpties": false,
-          "orderAwayLoaded": false,
-          "trackSpans": [
-            "bins"
+          "carLoadPeriod": 600.0,
+          "inputSpans": [
+            "empties"
           ],
-          "carTypeFilter": "HM,HMA"
+          "outputSpans": [
+            "loads"
+          ],
+          "carLengthFeet": 36.0,
+          "productionRate": 0.0,
+          "maxStorage": 400000.0,
+          "orderEmpties": false,
+          "trackSpans": [
+            "empties"
+          ],
+          "carTypeFilter": "GBO,HM,HMA"
         },
         "sup": {
           "kind": "IndustryUnloader",

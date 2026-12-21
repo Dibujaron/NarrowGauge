@@ -151,6 +151,36 @@ namespace UintahAndWestern
         }
     }
 
+    /// <summary>
+    /// Dyer's bins are a TeleportLoadingIndustry again (author, 2026-12-20, playthrough 1). The game stacks each new
+    /// load against the last one on the loads span only if that car's waybill comes from the bins
+    /// (IsAcceptableAdjacentCutMember: origin == the loader). Under Narrow Gauge's home fleet a released load is not
+    /// waybilled to the interchange: it takes its auto destination (the smelter), whose waybill has no origin, so the
+    /// second load would find no room and the bins would stop after one car. On this map a standing car of the
+    /// loader's car types that carries the loader's load, loaded here (its load's origin), counts as one of its loads.
+    /// </summary>
+    [HarmonyPatch(typeof(TeleportLoadingIndustry), "IsAcceptableAdjacentCutMember")]
+    internal static class TeleportLoadsStack
+    {
+        private static void Postfix(TeleportLoadingIndustry __instance, Car car, ref bool __result)
+        {
+            if (__result || car == null || !Desert.Active) return;
+            try
+            {
+                Load load = __instance.load;
+                if (load == null || Mathf.Abs(car.velocity) >= 0.01f || !__instance.carTypeFilter.Matches(car.CarType)) return;
+                if (!car.Definition.TryGetLoadSlotIndex(load, out int slot)) return;
+                CarLoadInfo? info = car.GetLoadInfo(slot);
+                __result = info.HasValue && info.Value.LoadId == load.id && info.Value.Quantity >= load.ZeroThreshold
+                           && info.Value.OriginId == __instance.Identifier;
+            }
+            catch (Exception ex)
+            {
+                Loader.LogError("teleport loads stack: " + ex.Message);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(IndustryUnloader), nameof(IndustryUnloader.Service))]
     internal static class TeleportThroughPatch
     {

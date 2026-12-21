@@ -1,10 +1,10 @@
 {
   "site": "my",
   "area": "uw-tp-myton",
-  "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The stockyard waits: the game has no livestock load, and it may move to Minnie Maud. The MoW yard is a storage industry like the base game's at Bryson and East Whittier (StorageUnloader + StorageLoader): loaded ballast, tie and rail cars billed there unload into its stock (8 carloads of each), empties billed there are filled from it.",
+  "_doc": "Myton's lineside industries (punchlist item 2), written by tools/industry_to_map.py --site my. Rates: lore/progression.md, First cut (half the base game's at T5, floor 91,000 lb/day). Components after the base game's Tatham Grain & Seed, Bryson Lumber Coal & Supply and Bryson Freight House. The mill and elevator is 'Myton Mill & Elevator' (Bridgeton Roller Mills until 2026-12-20: the author looked for the elevator and found no industry by that name, playthrough 1); grain out, farming supplies in. The stockyard (author, 2026-12-20, playthrough 1: 'Myton elevator and stockyard not set up as industries') ships livestock by boxcar (dibujaron/uw-livestock, as Minnie Maud and Wells Draw) from the RTM pens at the industry spur's far end, the span round the pens' loading ramp (spur s 378-430, past the elevator track's far switch at 368), at the floor rate; there is no livestock source on the line to ship stock in. Myton Shops (author, 2026-12-20, playthrough 1: no repair destination offered): the repair track and its parts unloader are the back shop, the three roundhouse stalls and the two car shop tracks, as the base map's Bryson and Dillsboro repair tracks take their roundhouse stalls. The repair track's component key is 'engine-repair' (was 'repair'): the game loads an industry's components in ordinal key order (IndustryDTO.components is an OrdinalSortedDictionary) and its Repair Destination list keeps only the first component of each display name (Industry.UniqueVisibleComponents, then OfType<RepairTrack>), so with 'parts' sorting before 'repair' the list got the parts unloader and dropped the repair track. The base map's keys ('repair' or 'rip', and 'rip-parts') sort the repair track first. Coal is carried in hoppers and in the 35 ft ore gondola, GBO, which takes any ore or bulk mineral (author, 2026-12-20, playthrough 1); every coal and ballast component names its car types, since the base loads' own filters (rr/coal \"HM,HT\", rr/ballast \"HM,HT,GB,GS\", exact entries) leave out GBO and HMA.",
   "industries": {
     "uw-myton-mill": {
-      "name": "Bridgeton Roller Mills",
+      "name": "Myton Mill & Elevator",
       "at": "Flour mill and elevator",
       "usesContract": true,
       "spans": {
@@ -17,7 +17,7 @@
       "components": {
         "grain": {
           "kind": "IndustryLoader",
-          "name": "Bridgeton Roller Mills M1",
+          "name": "Myton Mill & Elevator M1",
           "carLoadRate": 500000.0,
           "orderAwayLoaded": true,
           "loadId": "rr/grain",
@@ -31,7 +31,7 @@
         },
         "supplies": {
           "kind": "IndustryUnloader",
-          "name": "Bridgeton Roller Mills M1",
+          "name": "Myton Mill & Elevator M1",
           "loadId": "rr/farming-supplies",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 91000.0,
@@ -42,6 +42,34 @@
             "mill"
           ],
           "carTypeFilter": "XM"
+        }
+      }
+    },
+    "uw-myton-stockyard": {
+      "name": "Myton Stockyard",
+      "at": "Stockyard",
+      "usesContract": true,
+      "spans": {
+        "pens": [
+          "Industry spur and yard lead (flour mill, stockyard)",
+          378,
+          430
+        ]
+      },
+      "components": {
+        "livestock": {
+          "kind": "IndustryLoader",
+          "name": "Myton Stockyard SP1",
+          "carLoadRate": 364000.0,
+          "orderAwayLoaded": true,
+          "loadId": "dibujaron/uw-livestock",
+          "productionRate": 91000.0,
+          "maxStorage": 273000.0,
+          "orderEmpties": true,
+          "trackSpans": [
+            "pens"
+          ],
+          "carTypeFilter": "XM*"
         }
       }
     },
@@ -82,7 +110,8 @@
           "orderLoads": true,
           "trackSpans": [
             "yard"
-          ]
+          ],
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "lumber": {
           "kind": "IndustryUnloader",
@@ -197,7 +226,7 @@
         ]
       },
       "components": {
-        "repair": {
+        "engine-repair": {
           "kind": "RepairTrack",
           "name": "Myton Repair Track",
           "repairPartsLoadId": "rr/repair-parts",

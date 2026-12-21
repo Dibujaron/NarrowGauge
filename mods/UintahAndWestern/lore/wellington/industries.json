@@ -1,7 +1,7 @@
 {
   "site": "we",
   "area": "uw-tp-wellington",
-  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases are sellers (IndustrySeller) on the interchange's industry, which Narrow Gauge keeps stocked from off the map (0.9.5, SellerPatches): a car billed to one fills where it stands and is charged as it fills (author, 2026-12-17, punchlist 99: interchange purchases, InterchangedIndustryLoader, took the cars off the map at the next service and back a day later, 'Can't have the cars vanish on me'). They sit at the dock that fits them: rails, ties and cement at the general dock (by crane and by hand); coal and ballast at the bulk transload (the coal transload until 2026-12-14) (bulk: standard-gauge hoppers dump from the trestle into chutes over the 3 ft cars), diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'. Sellers are named as companies, as the base map's (a waybill reads 'General Transfer Dock to <seller>'): Price River Gravel Co. (ballast), Pueblo Steel Works (rails), Wasatch Tie Co. (ties), Salt Lake Cement Co. (concrete), Carbon County Fuel Co. (coal, diesel), Baldwin Locomotive Works (repair parts; Ewing until 2026-12-17, when the author pointed out Ewing is right here in town); author, 2026-12-14. The interchange component itself is named 'Wellington Interchange' (author, 2026-12-14), so a purchase reads 'Wellington Interchange to <seller>'; the General Dock keeps its own name for freight. Oil (2026-12-15): the liquid transfer's loader pumps Rio Grande oil into your empty tank cars (3 ft tank cars come with Kitbash) for the oil dealers at Myton and Vernal; diesel bought at the interchange still loads there too. Ewing Locomotive Works (2026-12-16): the equipment delivery point the plan always meant it to be. Its own industry with one Interchange on the 3 ft main's end inside the erecting shop (s 2322-2431), marked Narrow Gauge 'Equipment Only' (deliveryOnly below): bought equipment can be delivered there, and industries never order from it or ship to it. The Wellington Interchange on the general dock stays the home-fleet order desk and the MoW purchase point, and still offers delivery too. Repair parts (punchlist 85, author 2026-12-17: \"fill them at Ewing which should be a local industry\"): Ewing sells them on its own shop track (an IndustrySeller, like the tie camp's ties; Equipment Only marks only the Interchange component), and the interchange keeps them, from Baldwin, for when that is easier.",
+  "_doc": "Wellington's industries on the yard's plan tracks, written by tools/industry_to_map.py --site we. The line runs a HOME FLEET (author, 2026-12-14; Narrow Gauge README 'Home fleet', decision D20): nothing spawns at the interchange; industry orders are filled by cars the player owns, and loads cross to and from the Rio Grande at the four transfer docks, each an ordinary loader (loads in: it orders your empties, fills them, releases them full to the oldest open order) or unloader (loads out: it orders loads, which the line's loaders' released cars fill). The interchange itself is only the order desk and the equipment delivery spot, on the general dock's 3 ft track ('homeFleet' below goes to Map.json narrowGauge.homeFleet). Company purchases are sellers (IndustrySeller) on the interchange's industry, which Narrow Gauge keeps stocked from off the map (0.9.5, SellerPatches): a car billed to one fills where it stands and is charged as it fills (author, 2026-12-17, punchlist 99: interchange purchases, InterchangedIndustryLoader, took the cars off the map at the next service and back a day later, 'Can't have the cars vanish on me'). They sit at the dock that fits them: rails, ties and cement at the general dock (by crane and by hand); coal and ballast at the bulk transload (the coal transload until 2026-12-14) (bulk: standard-gauge hoppers dump from the trestle into chutes over the 3 ft cars), diesel at the liquid transfer. A load bought this way is never handed to a home-fleet order (Narrow Gauge 0.9.3, HomeFleet.ShipsOn). Docks, west to east (plan.py DOCKS): general, liquid, coal, livestock; their 3 ft tracks are spans from 31.6 m (past the turnout) to the bumper. Lumber has no dock loader: the line makes its own (Grasshopper Flat, the sawmills). Rates: lore/progression.md, 'Wellington transfer docks'. Sellers are named as companies, as the base map's (a waybill reads 'General Transfer Dock to <seller>'): Price River Gravel Co. (ballast), Pueblo Steel Works (rails), Wasatch Tie Co. (ties), Salt Lake Cement Co. (concrete), Carbon County Fuel Co. (coal, diesel), Baldwin Locomotive Works (repair parts; Ewing until 2026-12-17, when the author pointed out Ewing is right here in town); author, 2026-12-14. The interchange component itself is named 'Wellington Interchange' (author, 2026-12-14), so a purchase reads 'Wellington Interchange to <seller>'; the General Dock keeps its own name for freight. Oil (2026-12-15): the liquid transfer's loader pumps Rio Grande oil into your empty tank cars (3 ft tank cars come with Kitbash) for the oil dealers at Myton and Vernal; diesel bought at the interchange still loads there too. Ewing Locomotive Works (2026-12-16): the equipment delivery point the plan always meant it to be. Its own industry with one Interchange on the 3 ft main's end inside the erecting shop (s 2322-2431), marked Narrow Gauge 'Equipment Only' (deliveryOnly below): bought equipment can be delivered there, and industries never order from it or ship to it. The Wellington Interchange on the general dock stays the home-fleet order desk and the MoW purchase point, and still offers delivery too. Repair parts come only from Baldwin Locomotive Works at the interchange (author, 2026-12-20, playthrough 1: the Baldwin and Ewing parts were indistinguishable and the choice pointless; Ewing's shop-track seller, added 2026-12-17 for punchlist 85, is gone, and Ewing keeps only its delivery point). Every seller charges for a car when it starts filling it (Narrow Gauge 0.9.6), so a car pulled away part-full has been paid for. The Interchange components (the order desk and Ewing's delivery point) take any car type ('*', as the base map's interchanges): with no filter the game's Sell Destination list showed none (author, 2026-12-20, playthrough 1). The enginehouse industry is 'Wellington Shops', its repair track 'Wellington Repair Track', to match Myton's (author, 2026-12-20, playthrough 1: the names should match). Interchange loads come on the D&RGW's trains into the General Transfer Dock's warehouse (author, 2026-12-20, playthrough 1; src/InterchangeTrickle.cs): the dock's 'in-*' loaders make nothing (productionRate 0); what the line has on order is ordered from the D&RGW and delivered into their storage (up to 2,000,000 lb of each load, 25 boxcars) at the first interchange service at least 2.5 h later (the game's lead time for an extra service), and the loaders fill cars from it all day. Coal and oil keep their stock and load at once. The repair track's component key is 'engine-repair' (was 'repair') so it sorts before 'parts', as in Myton's industries.json. Coal is carried in hoppers and in the 35 ft ore gondola, GBO, which takes any ore or bulk mineral (author, 2026-12-20, playthrough 1); every coal and ballast component names its car types, since the base loads' own filters (rr/coal \"HM,HT\", rr/ballast \"HM,HT,GB,GS\", exact entries) leave out GBO and HMA.",
   "industries": {
     "uw-wellington-interchange": {
       "name": "Wellington Interchange",
@@ -33,7 +33,8 @@
           "name": "Wellington Interchange",
           "trackSpans": [
             "dock-general"
-          ]
+          ],
+          "carTypeFilter": "*"
         },
         "ballast": {
           "kind": "IndustrySeller",
@@ -43,7 +44,8 @@
           "ledgerCategory": "MaintenanceOfWay",
           "trackSpans": [
             "dock-coal"
-          ]
+          ],
+          "carTypeFilter": "HM,HMA,HT*,GB*,GS*"
         },
         "rails": {
           "kind": "IndustrySeller",
@@ -113,7 +115,8 @@
           "ledgerCategory": "Fuel",
           "trackSpans": [
             "dock-coal"
-          ]
+          ],
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "diesel": {
           "kind": "IndustrySeller",
@@ -157,8 +160,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/boxcar-generic",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -171,8 +174,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/boxcar-parts",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -185,8 +188,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/building-supplies",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -199,8 +202,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/farming-supplies",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -213,8 +216,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/farming-machinery",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -227,8 +230,8 @@
           "name": "Wellington General Transfer Dock D1",
           "loadId": "rr/mining-supplies",
           "carLoadRate": 1500000.0,
-          "productionRate": 1000000.0,
-          "maxStorage": 80000.0,
+          "productionRate": 0.0,
+          "maxStorage": 2000000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -362,7 +365,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "HM,HMA,HT*"
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "out-coal": {
           "kind": "IndustryUnloader",
@@ -376,7 +379,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "HM,HMA,HT*"
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "out-ballast": {
           "kind": "IndustryUnloader",
@@ -439,7 +442,7 @@
       }
     },
     "uw-wellington-enginehouse": {
-      "name": "Wellington Repair Track",
+      "name": "Wellington Shops",
       "at": "Enginehouse (2 stalls; room for 2 more)",
       "usesContract": false,
       "spans": {
@@ -455,9 +458,9 @@
         ]
       },
       "components": {
-        "repair": {
+        "engine-repair": {
           "kind": "RepairTrack",
-          "name": "Wellington Repair Track EH1/EH2",
+          "name": "Wellington Repair Track",
           "repairPartsLoadId": "rr/repair-parts",
           "canOverhaul": false,
           "carTypeFilter": "*",
@@ -468,7 +471,7 @@
         },
         "parts": {
           "kind": "IndustryUnloader",
-          "name": "Wellington Repair Track EH1/EH2",
+          "name": "Wellington Repair Track",
           "loadId": "rr/repair-parts",
           "carUnloadRate": 200000.0,
           "storageConsumptionRate": 0.0,
@@ -527,17 +530,8 @@
           "name": "Ewing Locomotive Works",
           "trackSpans": [
             "shop-3ft"
-          ]
-        },
-        "repair-parts": {
-          "kind": "IndustrySeller",
-          "name": "Ewing Locomotive Works",
-          "loadId": "rr/repair-parts",
-          "carLoadRate": 400000.0,
-          "ledgerCategory": "RepairSupplies",
-          "trackSpans": [
-            "shop-3ft"
-          ]
+          ],
+          "carTypeFilter": "*"
         }
       }
     }

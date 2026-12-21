@@ -7,7 +7,7 @@
     "radius": 200.0,
     "tagColor": "5a5a64ff"
   },
-  "_doc": "Tavaputs No. 2, the road's coal mine (Tavaputs Fuel Co., a U&W subsidiary) at the km 29 horseshoe in Soldier Creek canyon (named 2026-12-13 for the plateau; was Soldier Creek Mine; No. 1 was the contractors' 1889 drift up the same draw, abandoned) (lore/coalmine/plan.py; tools/yard_to_map.py --site cm), written by tools/industry_to_map.py --site cm. A milestone: its track is the S-yd-cm-* group and the industry is in the milestone's map feature (src/Progression.cs), so neither shows until the milestone is bought. Layout v2 (2026-12-13): a gravity tipple. Empties are spotted on track 1 above the tipple (the coal span runs from just below the tipple to near track 1's top end), dropped through it, and run down onto the loads track (no span: loads wait there). Mining supplies come in boxcars to the supply house on the supplies track, a one-car stub (2026-12-13) with the house past its bumper. Rate: lore/progression.md, first cut (400,000 lb/day of coal at T5, about 4 hoppers a day; supplies 40,000 lb/day).",
+  "_doc": "Tavaputs No. 2, the road's coal mine (Tavaputs Fuel Co., a U&W subsidiary) at the km 29 horseshoe in Soldier Creek canyon (named 2026-12-13 for the plateau; was Soldier Creek Mine; No. 1 was the contractors' 1889 drift up the same draw, abandoned) (lore/coalmine/plan.py; tools/yard_to_map.py --site cm), written by tools/industry_to_map.py --site cm. A milestone: its track is the S-yd-cm-* group and the industry is in the milestone's map feature (src/Progression.cs), so neither shows until the milestone is bought. Layout v2 (2026-12-13): a gravity tipple. Empties are spotted on track 1 above the tipple (the coal span runs from just below the tipple to near track 1's top end), dropped through it, and run down onto the loads track (no span: loads wait there). Mining supplies come in boxcars to the supply house on the supplies track, a one-car stub (2026-12-13) with the house past its bumper. Rate: lore/progression.md, first cut (400,000 lb/day of coal at T5, about 4 hoppers a day; supplies 40,000 lb/day). Coal is carried in hoppers and in the 35 ft ore gondola, GBO, which takes any ore or bulk mineral (author, 2026-12-20, playthrough 1); every coal and ballast component names its car types, since the base loads' own filters (rr/coal \"HM,HT\", rr/ballast \"HM,HT,GB,GS\", exact entries) leave out GBO and HMA.",
   "industries": {
     "uw-soldier-mine": {
       "name": "Tavaputs Fuel Co.",
@@ -38,7 +38,7 @@
           "trackSpans": [
             "coal"
           ],
-          "carTypeFilter": "HM,HMA,HT*"
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "company": {
           "kind": "IndustrySeller",
@@ -49,7 +49,7 @@
           "trackSpans": [
             "coal"
           ],
-          "carTypeFilter": "HM,HMA,HT*"
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         },
         "sup": {
           "kind": "IndustryUnloader",

@@ -1,7 +1,7 @@
 {
   "site": "sm",
   "area": "uw-tp-wellington",
-  "_doc": "The Mount Royal smelter (punchlist item 5), written by tools/industry_to_map.py --site sm. The line's copper-ore sink, sized for the Dyer mine's T5 output (4,600,000 lb/day, lore/progression.md); on a contract (author, 2026-12-17: the consumer holds it, the mine is free; was the mine's), so it takes ore at its contract level (T1 12.5%, 575,000 lb/day; T5 the mine's full output) and starts at T1 (src/Progression.cs). Captive, as the base game's sawmills take logs (author, 2026-12-12): it orders nothing and sends no empties away; a hopper arrives on its own auto destination and goes back to Dyer on its empty one. It pays for both legs by distance from where the ore was loaded. Unloader after the base game's high-rate coal unloaders (Snowbird Paper PW1). Unloads through the track-hopper house (author, 2026-12-13: \"cars to unload should be spotted at the upper end of the spur and then teleport through to the lower end\"): loads are spotted on the hopper span (from the bins' north end to the house's exit, its lower end at the exit) and the game's unloader empties them; the mod's TeleportThrough (src/TeleportThrough.cs, teleports.json) then moves each emptied lead car through to the open end of the tail span (house exit to the bumper, its lower end at the bumper), coupled to the empties already there. Spans are written lower end first.",
+  "_doc": "The Mount Royal smelter (punchlist item 5), written by tools/industry_to_map.py --site sm. The line's copper-ore sink, sized for the Dyer mine's T5 output (1,200,000 lb/day since 2026-12-20, 30 ore gondolas of 40,000 lb; 4,600,000 for the 154,000 lb hoppers until then); on a contract (author, 2026-12-17: the consumer holds it, the mine is free; was the mine's), so it takes ore at its contract level (T1 12.5%, 150,000 lb/day, about 4 gondolas; T5 the mine's full output) and starts at T1 (src/Progression.cs). Captive, as the base game's sawmills take logs (author, 2026-12-12): it orders nothing and sends no empties away; a hopper arrives on its own auto destination and goes back to Dyer on its empty one. It pays for both legs by distance from where the ore was loaded. Unloader after the base game's high-rate coal unloaders (Snowbird Paper PW1). Unloads through the track-hopper house (author, 2026-12-13: \"cars to unload should be spotted at the upper end of the spur and then teleport through to the lower end\"): loads are spotted on the hopper span (from the bins' north end to the house's exit, its lower end at the exit) and the game's unloader empties them; the mod's TeleportThrough (src/TeleportThrough.cs, teleports.json) then moves each emptied lead car through to the open end of the tail span (house exit to the bumper, its lower end at the bumper), coupled to the empties already there. Spans are written lower end first. Car types GBO, the 35 ft ore gondola (2026-12-20, playthrough 1: the hoppers were too heavy), and HM/HMA, the ore hopper, kept as an upgrade and for old saves (author, 2026-12-20). The contract's daily ore shows as 'Consumes' in the industry panel (src/InterchangeContractPanel.cs; the game hides it for an importable load such as rr/copper-ore, so the smelter showed no figure, author 2026-12-20, playthrough 1).",
   "industries": {
     "uw-wellington-smelter": {
       "name": "Mount Royal Smelter",
@@ -25,14 +25,14 @@
           "name": "Mount Royal Smelter R1",
           "loadId": "rr/copper-ore",
           "carUnloadRate": 5000000.0,
-          "storageConsumptionRate": 4600000.0,
-          "maxStorage": 2400000.0,
+          "storageConsumptionRate": 1200000.0,
+          "maxStorage": 600000.0,
           "orderAwayEmpties": false,
           "orderLoads": false,
           "trackSpans": [
             "hopper"
           ],
-          "carTypeFilter": "HM,HMA"
+          "carTypeFilter": "GBO,HM,HMA"
         }
       }
     }

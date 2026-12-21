@@ -2,7 +2,7 @@
   "site": "fd",
   "area": "uw-tp-fort-duchesne",
   "prefix": "S-sd-fort-duchesne-house-",
-  "_doc": "Fort Duchesne's industry on its house track (tools/siding_to_map.py --name fort-duchesne-house --line vs --km 26.35 26.6 --side right: double-ended, south of the main toward the post, west of the depot; the Fort Duchesne milestone siding is km 27.30-27.55), written by tools/industry_to_map.py --site fd. Not a milestone. The army post's quartermaster and the Uintah and Ouray agency draw stores and forage. Rates: lore/progression.md, First cut (the floor each).",
+  "_doc": "Fort Duchesne's industry on its house track (tools/siding_to_map.py --name fort-duchesne-house --line vs --km 26.35 26.6 --side right: double-ended, south of the main toward the post, west of the depot; the Fort Duchesne milestone siding is km 27.30-27.55), written by tools/industry_to_map.py --site fd. Not a milestone. The army post's quartermaster and the Uintah and Ouray agency draw stores and forage. Rates: lore/progression.md, First cut (the floor each). Coal is carried in hoppers and in the 35 ft ore gondola, GBO, which takes any ore or bulk mineral (author, 2026-12-20, playthrough 1); every coal and ballast component names its car types, since the base loads' own filters (rr/coal \"HM,HT\", rr/ballast \"HM,HT,GB,GS\", exact entries) leave out GBO and HMA.",
   "industries": {
     "uw-fort-duchesne-qm": {
       "name": "Fort Duchesne Quartermaster",
@@ -59,7 +59,7 @@
           "trackSpans": [
             "qm"
           ],
-          "carTypeFilter": "HM,HMA,HT*"
+          "carTypeFilter": "HM,HMA,HT*,GBO"
         }
       }
     }

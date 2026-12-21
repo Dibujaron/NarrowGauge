@@ -139,6 +139,24 @@ for iid, ind in spec['industries'].items():
     for t, keys in on.items():
         ls = [lab[k] for k in keys]
         if len(set(ls)) < len(ls): problems.append(f'{iid}: "{t}" shows as {len(keys)} Tracks entries named alike ({ls}): give its components one span')
+# The game loads an industry's components in ordinal key order (Model.Ops.Data.IndustryDTO.components is an
+# OrdinalSortedDictionary; IndustryDataLoader adds them in that order) and its Repair and Sell Destination lists keep
+# only the first component of each display name (Industry.UniqueVisibleComponents: group by DisplayName, First(); then
+# BuilderExtensions.AddRepairDestination / AddSellDestination take OfType<RepairTrack> / OfType<Interchange>). A
+# RepairTrack or Interchange that shares its name with a component whose key sorts first is dropped from the list
+# (author, 2026-12-20, playthrough 1: no repair destination; Myton's and Wellington's parts unloaders, key "parts",
+# sorted before their repair tracks, key "repair"; the base map's keys, "repair"/"rip" and "rip-parts", sort the
+# repair track first).
+for iid, ind in spec['industries'].items():
+    first = {}
+    for cid in sorted(ind['components'], key=lambda k: [ord(ch) for ch in k]):
+        c = ind['components'][cid]; first.setdefault(c.get('name', cid), (cid, c.get('kind')))
+    for cid, c in ind['components'].items():
+        if c.get('kind') in ('RepairTrack', 'Interchange') and first[c.get('name', cid)][0] != cid:
+            problems.append(f'{iid}.{cid}: a {c["kind"]} named like {first[c.get("name", cid)][0]}, whose key sorts first: the game lists that one instead and drops this from the Repair/Sell Destination list; give it a key that sorts first')
+    for cid, c in ind['components'].items():   # the game's Interchange and RepairTrack with no filter match no car (CarTypeFilter(""))
+        if c.get('kind') in ('Interchange', 'RepairTrack') and not c.get('carTypeFilter'):
+            problems.append(f'{iid}.{cid}: a {c["kind"]} with no carTypeFilter takes no car at all (no Sell or Repair Destination): give it "*"')
 if problems:
     print(f'{len(problems)} problems'); [print('  ' + p) for p in problems]; sys.exit(1)
 areas = M.setdefault('ops', {}).setdefault('areas', {})
