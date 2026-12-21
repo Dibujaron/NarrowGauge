@@ -498,7 +498,7 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] The trestle over creek-010 at Gate Canyon summit (km 75.94–76.08) is now 134 m long.
 - [ ] Biomes: forest-floor litter and understory, conifer belts with stands and openings, aspen, per-tree size, a pinyon-juniper band at 1,900–2,250 m (`desert.json` `_biomes`). Tune the weights.
 - [ ] Rain is rarer (spells of 2–3 days, then dry for a week or two) and less foggy (`src/Weather.cs`).
-- [ ] The late wooden caboose is shortened to 31 ft.
+- [ ] The late wooden caboose is shortened to 31 ft. Since Kitbash 0.8.0 it has its own id, `ne-caboose03-31ft-n3`; U&W starts with that one (the old id is 34 ft again, for old saves). A save made with internal Kitbash 0.7.0 shows its caboose cut in Lost & Found once; re-place it.
 - [ ] Interactive Fast Forward (separate repo, uncommitted): hides the camera cone on the map view, and follows the grouping closest to where the player stood.
 - [ ] Idea, not built: a Dyer timber camp at vu km ~54–56 (see the terrain report). Its line is inside the regraded window, so re-check the site.
 

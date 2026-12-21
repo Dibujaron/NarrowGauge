@@ -726,8 +726,9 @@ namespace UintahAndWestern
         private const string Coach = "dibujaron/pb-pullman-lw-wood-19xx-n3";
         // Two cabooses at Myton (author, 2026-12-17: "a couple of cabooses at myton. They should look the same"), one order,
         // one paint: the Kitbash 3 ft version of the base game's late wooden caboose (author, later the same day: "late
-        // wooden, not early wooden, my bad. painted brown"; was the early wooden).
-        private const string Caboose = "dibujaron/ne-caboose03-n3";
+        // wooden, not early wooden, my bad. painted brown"; was the early wooden). The 31 ft one since Kitbash 0.8.0
+        // (2026-12-21), which gave it its own id; ne-caboose03-n3 went back to 34 ft so old saves keep their cuts.
+        private const string Caboose = "dibujaron/ne-caboose03-31ft-n3";
 
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
