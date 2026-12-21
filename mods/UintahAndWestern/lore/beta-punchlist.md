@@ -468,7 +468,7 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] The D&RGW warehouse at the general transfer dock (`src/InterchangeTrickle.cs`). Orders placed at least the game's service lead time (2.5 h) before a Wellington service, daily or extra, are delivered into the warehouse at that service, with a console message. Loaders fill empties from it all day. The dock's panel shows a "D&RGW Warehouse" table with Ready, Next train and Later columns. Coal and oil still load at once.
 - [ ] Narrow Gauge 0.9.6: sellers charge for the whole car before loading.
 - [ ] Ewing no longer sells repair parts (Baldwin only).
-- [ ] A new game gets a first interchange service 5 minutes in, so the line's industries (Dyer's supplies included) order on day 1.
+- [x] ~~A new game gets a first interchange service 5 minutes in.~~ Dropped 2026-12-21 (author: the first day stays quiet). The first orders come at the 6:00 service on day 2.
 - [ ] "Myton Mill & Elevator" (was Bridgeton Roller Mills) and a new Myton Stockyard (livestock out). The shops are named "Myton Shops" and "Wellington Shops", their tracks "<Town> Repair Track".
 
 **Passengers and stations**
@@ -501,6 +501,14 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] The late wooden caboose is shortened to 31 ft.
 - [ ] Interactive Fast Forward (separate repo, uncommitted): hides the camera cone on the map view, and follows the grouping closest to where the player stood.
 - [ ] Idea, not built: a Dyer timber camp at vu km ~54–56 (see the terrain report). Its line is now inside the relocated window, so re-check the site.
+
+**Follow-ups (author, 2026-12-21)**
+- [ ] Interactive Fast Forward: commit and push everything pending; "closest" measured from the camera at the start of fast forward, not the player.
+- [x] Drop the day-1 extra interchange service; the first day stays quiet (`InterchangeFirstService.cs` deleted).
+- [ ] Map tools (places_to_map, spawn_aliases, map_labels, vu regeneration): bring their configs up to the hand edits so a re-run changes nothing.
+- [ ] The optimizer takes separate up and down ruling grades.
+- [ ] Ore trains: how many loaded GBO gondolas one Gn-24 takes to Wellington.
+- [ ] Release build with the new terrain.
 
 ## Playtest
 
