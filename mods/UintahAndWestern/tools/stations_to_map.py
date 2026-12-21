@@ -129,13 +129,20 @@ DEPOTS = [(k, np.array(v['position'], dtype=float)) for k, v in OBJ.items()
 # outside the bay window, in the prop's Unity local frame (x across, z along; the agent takes the one nearest the
 # track). WS blender/depot*.py (the FBX mirrors X: Blender (x, y) is Unity (-x, -y)); the RTM WP&Y depots measured from
 # the bundle's meshes, the wall's furthest reach at window height (2026-12-17).
+# Playthrough 1 (author, 2026-12-20: agent windows "not usually in the bay window where I expect"): the box was centred
+# 0.5 m above the rail, so it covered the wall under the bay and the ground, not the glass. The base map centres its
+# agents 1.5-2.6 m above the depot's floor. Now each bay also gives its glass's middle height above the prop's origin
+# (`y`) and the bay's width along the wall (`w`); the box is the glass's size, centred on it, its face along the wall.
+# Glass: WS depots F + 1.25..3.35 with F 0.3 (both scripts); RTM sill ~0.8, head ~2.8 (Summit, Carcross) or 2.7
+# (Whiteshore), from the meshes.
 BAYS = {
-    'dibujaron/ws-depot-union': [(5.2, -1.0), (-5.2, -1.0)],                   # one bay on each platform
-    'dibujaron/ws-depot-hq': [(-5.8, 0.0)],
-    'rtm.mow.nick-building-pack/wp-y-summit-station': [(0.95, -3.2)],         # wall x -0.3, bay to 0.72, z -4.0..-2.5
-    'rtm.mow.nick-building-pack/wp-y-whiteshore-station-1': [(5.55, -9.2)],   # wall 4.41, bay to 5.32, z -11.5..-7.0
-    'rtm.mow.nick-building-pack/wp-y-carcross-station': [(3.95, -8.2)],       # wall 2.65, bay to 3.68-3.85, z -10..-6.5
+    'dibujaron/ws-depot-union': dict(pts=[(5.2, -1.0), (-5.2, -1.0)], y=2.6, w=4.0),   # one bay on each platform
+    'dibujaron/ws-depot-hq': dict(pts=[(-5.8, 0.0)], y=2.6, w=4.2),
+    'rtm.mow.nick-building-pack/wp-y-summit-station': dict(pts=[(0.95, -3.2)], y=1.8, w=2.4),        # wall x -0.3, bay to 0.72, z -4.0..-2.5
+    'rtm.mow.nick-building-pack/wp-y-whiteshore-station-1': dict(pts=[(5.55, -9.2)], y=1.75, w=4.0),  # wall 4.41, bay to 5.32, z -11.5..-7.0
+    'rtm.mow.nick-building-pack/wp-y-carcross-station': dict(pts=[(3.95, -8.2)], y=1.85, w=3.2),     # wall 2.65, bay to 3.68-3.85, z -10..-6.5
 }
+BAY_H = 2.3   # the box's height: the glass (2.0-2.1 m) and its frame
 agents = {}
 for sid, st in stations.items():
     locs = st['passengerStop']['trackSpans'][f'{sid}-platform']
@@ -159,20 +166,31 @@ for sid, st in stations.items():
         t = np.array([q1[0] - q0[0], q1[2] - q0[2]]); t /= np.linalg.norm(t); u = np.array([-t[1], t[0]])
     off = 3.0 if target is not None else 3.5
     x, z = q[0] + u[0] * off, q[2] + u[1] * off
+    y = float(q[1]) + 0.5
     yaw = math.degrees(math.atan2(u[0], u[1])) % 360
+    scale = [3.0, 3.5, 1.0]
     aid = (min(near, key=lambda t: t[0])[1] + '-agent') if near else f'agent-{sid}'
     if near:                                                      # a depot with an operator's bay: the agent at the bay window
         dk = min(near, key=lambda t: t[0])[1]                     # (author, 2026-12-17: "I'd expect to find it by hovering over the bay window")
         dv = OBJ[dk]
-        if dv.get('identifier') in BAYS:
+        bay = BAYS.get(dv.get('identifier'))
+        if bay is None:
+            print(f"  WARNING {sid}: depot {dk} ({dv.get('identifier')}) has no BAYS entry; agent beside the track")
+        else:
             yaw_d = math.radians(dv['rotation'][1]); px, pz = dv['position'][0], dv['position'][2]
             cands = []
-            for lx, lz in BAYS[dv['identifier']]:                 # local -> world by the prop's yaw
+            for lx, lz in bay['pts']:                             # local -> world by the prop's yaw
                 cands.append((px + lx * math.cos(yaw_d) + lz * math.sin(yaw_d), pz - lx * math.sin(yaw_d) + lz * math.cos(yaw_d)))
-            x, z = min(cands, key=lambda c: math.hypot(c[0] - x, c[1] - z))
+            # the bay facing the station's own platform track (playthrough 1: Wellington's union depot has a bay on each
+            # side and the agent took the D&RGW side's, the track nearest the depot), not the nearest track
+            plat = np.vstack([curve(l.split('|')[0])[0] for l in locs] + [np.array([[mx, 0.0, mz]])])
+            x, z = min(cands, key=lambda c: np.hypot(plat[:, 0] - c[0], plat[:, 2] - c[1]).min())
+            y = dv['position'][1] + bay['y'] * dv.get('scale', [1, 1, 1])[1]   # the glass's middle, from the depot's floor
+            yaw = (dv['rotation'][1] + 90.0) % 360                # the box's depth along the bay's normal (local x), its width along the wall
+            scale = [bay['w'], BAY_H, 1.0]
     agents[aid] = {'kind': 'Builtin', 'builtinId': 'station-agent', 'params': {'station': sid},
-                              'position': [round(float(x), 3), round(float(q[1]) + 0.5, 3), round(float(z), 3)],
-                              'rotation': [0.0, round(yaw, 2), 0.0], 'scale': [3.0, 3.5, 1.0]}
+                              'position': [round(float(x), 3), round(float(y), 3), round(float(z), 3)],
+                              'rotation': [0.0, round(yaw, 2), 0.0], 'scale': scale}
     print(f"  {sid:14s} {aid}  (track {best[0]:.0f} m from {'the depot' if near else 'the platform middle'})")
 if not a.write: sys.exit(0)
 for k in [k for k, v in OBJ.items() if v.get('builtinId') == 'station-agent' and v.get('params', {}).get('station') in spec['stations']]: del OBJ[k]

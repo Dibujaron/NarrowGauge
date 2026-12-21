@@ -6,7 +6,8 @@
    "name": "Wellington",
    "area": "uw-tp-wellington",
    "population": 30,
-   "depot": "Wellington Joint Depot",
+   "depot": "Wellington Union Depot",
+   "_note": "Wellington Union Depot, was Wellington Joint Depot (author, 2026-12-20, playthrough 1: \"Wellington Depot or Wellington Union Depot\"; union depot: shared with the D&RGW, and the WS model is ws-depot-union)",
    "span": {
     "plan": "lore/wellington/plan.json",
     "track": "Station track (double-ended, beside the tail)",
