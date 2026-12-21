@@ -1733,6 +1733,20 @@
    "height": 1.14,
    "foundation": false,
    "note": "timber wagon-road bridge, 6 m deck, 70 m between the end bents, for the Duchesne at Myton (punchlist 74); origin at the deck top mid-span; piles 8 m below (road_bridge.py --length 70 --sink 8)"
+  },
+  "dibujaron/ws-farmsupply": {
+   "front": "+x",
+   "min": [
+    -22.2,
+    -29.0
+   ],
+   "max": [
+    -1.65,
+    28.35
+   ],
+   "height": 9.5,
+   "foundation": false,
+   "note": "farm supply co-op (Vernal): origin at rail head on the house track's centreline, mid-length; buildings on -x (dock edge x -1.65), store toward +z; built for a yard 2.2 m under the rail (prefab bounds, 2026-12-20)"
   }
  }
 }

@@ -199,8 +199,15 @@ def ranch(S, C, n, rng, label='Ranch', folder='Ranches', barns=2):
                               rng=rng, turn=rng.uniform(-10, 10)))
     for _ in range(rng.randint(1, 2)):
         Cs = np.asarray(C) - n * rng.uniform(8, 16) + left * rng.choice([-1, 1]) * rng.uniform(12, 20)
-        out.append(place_free(S, rng.choice(['rr/utility-shed', N_ + 'wp-y-carcross-shed', 'rr/coal-dealer-shed']), Cs, n, folder=folder,
-                              rng=rng, turn=rng.uniform(-15, 15)))
+        ident = rng.choice(['rr/utility-shed', N_ + 'wp-y-carcross-shed', 'rr/coal-dealer-shed'])
+        if ident == 'rr/coal-dealer-shed':
+            # the coal dealer's bunker shed was a third of all ranch outbuildings, 276 on the farmland (author, 2026-12-20,
+            # playthrough 1: "we overuse the coal-bunker prop"): one in five keeps it, the rest are another shed or a
+            # wagon parked in the yard. A separate generator, so the ranch's other draws (and the farm layout) stay put.
+            alt = random.Random(int(abs(Cs[0]) * 10 + abs(Cs[1]) * 7))
+            ident = alt.choices(['rr/coal-dealer-shed', 'rr/utility-shed', N_ + 'wp-y-carcross-shed', 'dibujaron/ws-vehicle-farmwagon',
+                                 'dibujaron/ws-vehicle-haywagon'], weights=[2, 2, 2, 2, 2])[0]
+        out.append(place_free(S, ident, Cs, n, folder=folder, rng=rng, turn=rng.uniform(-15, 15)))
     return out
 
 

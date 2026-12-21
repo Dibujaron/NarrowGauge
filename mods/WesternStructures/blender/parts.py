@@ -143,7 +143,11 @@ def corbel(b, mat, plane, coord, outward, a0, a1, z, courses=3, step=0.07, h=0.0
 
 def roof_gable(b, x0, x1, y0, y1, z, rise, oh=0.5, mat="roof", fascia="trim", t=0.07):
     """A gable roof over x0..x1 (ridge along Y) from eave height z, rising `rise`, with eave overhang oh. Fascia boards
-    along the eaves and barge boards on the gables."""
+    along the eaves and barge boards on the gables.
+
+    The fascia boards stand outside the roof slab's edge, not inside it: inside, their outer faces lay in the slab's
+    edge faces and their tops a centimetre under its top, and the big Wellington transfer house's eaves flickered
+    (author, 2026-12-20, playthrough 1: "z-fighting on roof of general interchange shed")."""
     cx = (x0 + x1) / 2
     hw = (x1 - x0) / 2 + oh
     drop = rise * oh / ((x1 - x0) / 2)
@@ -151,10 +155,10 @@ def roof_gable(b, x0, x1, y0, y1, z, rise, oh=0.5, mat="roof", fascia="trim", t=
     if fascia:
         for s in (-1, 1):
             xa = cx + s * hw
-            b.box(fascia, min(xa, xa - s * 0.05), max(xa, xa - s * 0.05), y0 - oh, y1 + oh, z - drop - 0.22, z - drop + t)
-        for y in (y0 - oh, y1 + oh - 0.05):
+            b.box(fascia, min(xa, xa + s * 0.04), max(xa, xa + s * 0.04), y0 - oh, y1 + oh, z - drop - 0.22, z - drop + t)
+        for y in (y0 - oh - 0.03, y1 + oh + 0.03):          # barge boards just outside the gable ends, as the fascia
             for s in (-1, 1):
-                b.prism(fascia, [(-0.03, -0.22), (0.03, -0.22), (0.03, 0.02), (-0.03, 0.02)],
+                b.prism(fascia, [(-0.03, -0.22), (0.03, -0.22), (0.03, t + 0.01), (-0.03, t + 0.01)],
                         (cx + s * hw, y, z - drop), (cx, y, z + rise + 0.02))
 
 

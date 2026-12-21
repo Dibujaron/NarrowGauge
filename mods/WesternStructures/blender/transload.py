@@ -116,6 +116,9 @@ def derrick(b, x, y, z, boom_to):
 
 
 # ---------------------------------------------------------------------------------------------------------- dock ------
+SILL = 0.04     # door thresholds stand over the deck: a sill flush with it lay in the deck's face (z-fighting)
+
+
 def dock(b, L, rng):
     x0, x1 = SG + SG_HALF + 0.05, NG - NG_HALF - 0.05       # deck edges: -5.20 .. 5.40
     z = 1.1
@@ -132,35 +135,40 @@ def dock(b, L, rng):
         ops = []
         for k, y in enumerate(spots):
             if k % 2 == 0:
-                ops.append((y - 1.5, y + 1.5, z, z + 2.9, "door"))
+                ops.append((y - 1.5, y + 1.5, z + SILL, z + 2.9, "door"))
             else:
                 ops.append((y - 0.6, y + 0.6, z + 1.2, z + 2.6))  # window
         EH.wall(b, "x", wx, out, hy0, hy1, -0.9, E, ops, glazed=True)
         for lo, hi, zl, zh, *_ in ops:
-            if zl <= z + 0.01:
-                # sliding door, pushed half open along its track, the track rail over it
-                b.box("door", min(wx, wx + out * 0.12), max(wx, wx + out * 0.12), hi - 0.4, hi + 1.4, zl, zh + 0.1)
+            if zl <= z + SILL + 0.01:
+                # sliding door, pushed half open along its track, the track rail over it; it hangs clear of the
+                # casings (0.05 out) so its back doesn't lie in their faces
+                b.box("door", min(wx + out * 0.06, wx + out * 0.16), max(wx + out * 0.06, wx + out * 0.16), hi - 0.4, hi + 1.4, zl, zh + 0.1)
                 for zz in (zl + 0.5, zh - 0.5):
-                    b.box("door", min(wx + out * 0.12, wx + out * 0.16), max(wx + out * 0.12, wx + out * 0.16), hi - 0.35, hi + 1.35, zz - 0.07, zz + 0.07)
-                b.box("iron", min(wx, wx + out * 0.2), max(wx, wx + out * 0.2), lo - 0.2, hi + 1.8, zh + 0.12, zh + 0.22)
+                    b.box("door", min(wx + out * 0.16, wx + out * 0.2), max(wx + out * 0.16, wx + out * 0.2), hi - 0.35, hi + 1.35, zz - 0.07, zz + 0.07)
+                b.box("iron", min(wx, wx + out * 0.22), max(wx, wx + out * 0.22), lo - 0.2, hi + 1.8, zh + 0.13, zh + 0.23)
     for y, out in ((hy0, -1), (hy1, 1)):
-        EH.wall(b, "y", y, out, wx0, wx1, -0.9, E, [(-1.6, 1.6, z, z + 3.0, "door")])
-        b.box("door", -1.6 - 1.9, -1.6 + 0.0, min(y, y + out * 0.14), max(y, y + out * 0.14), z, z + 3.05)
+        EH.wall(b, "y", y, out, wx0, wx1, -0.9, E, [(-1.6, 1.6, z + SILL, z + 3.0, "door")])
+        b.box("door", -1.6 - 1.9, -1.6 + 0.0, min(y + out * 0.06, y + out * 0.18), max(y + out * 0.06, y + out * 0.18), z + SILL, z + 3.05)
     hw = (wx1 - wx0) / 2
     rise = hw * 0.45
     cx = (wx0 + wx1) / 2
     for y in (hy0, hy1):
         b.prism("siding", [(-hw, 0.0), (hw, 0.0), (0.0, rise)], (cx, y - 0.0, E), (cx, y + (0.15 if y < 0 else -0.15), E))
-    # roof with deep eaves out over the car roofs (eave edge ~5.3 m over the rail at x 6.6 / -6.4)
-    P.roof_gable(b, wx0, wx1, hy0, hy1, E, rise, oh=1.3)
+    # roof with deep eaves out over the car roofs (eave edge ~5.3 m over the rail at x 6.6 / -6.4). A thick slab (0.2):
+    # the wall tops and gable infill end inside it, and at 7 cm under its top they flickered through at a distance
+    # (author, 2026-12-20, playthrough 1: z-fighting on this roof)
+    P.roof_gable(b, wx0, wx1, hy0, hy1, E, rise, oh=1.3, t=0.2)
     for y in [hy0 + 1.0 + 6.0 * i for i in range(int((Lh - 2) // 6) + 1)]:     # eave brackets
         for wx, out in ((wx0, -1), (wx1, 1)):
             P.strut(b, "timber", (wx + out * 0.05, y, E - 1.0), (wx + out * 1.15, y, E - 0.4), 0.06)
     for y in (hy0 + Lh * 0.25, hy0 + Lh * 0.75):                                # ventilators on the ridge
         b.box("siding", cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise - 0.2, E + rise + 0.8)
         P.roof_gable(b, cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise + 0.8, 0.4, oh=0.25, fascia=None)
+    # the house's name on both long walls, under the eave soffit (E - 0.59) between two brackets (y -2 and 4). Until
+    # 2026-12-20 the boards faced the wall (along was (0, -out, 0)) and ran up into the roof slab.
     for wx, out in ((wx0, -1), (wx1, 1)):
-        P.sign_board(b, "TRANSFER HOUSE", (wx + out * 0.16, 0.0, E - 0.55), (0, -out, 0), (0, 0, 1), 9.0, 0.75, size=0.5)
+        P.sign_board(b, "TRANSFER HOUSE", (wx + out * 0.06, 1.0, E - 1.05), (0, out, 0), (0, 0, 1), 5.2, 0.7, size=0.45)
     # the agent's office at the west (+Y) end of the house, on the platform
     oy0, oy1 = hy1, hy1 + 6.0
     EH.wall(b, "x", wx0, -1, oy0, oy1, z, z + 3.2, [(oy0 + 2.0, oy0 + 3.3, z + 1.0, z + 2.4)])
@@ -169,7 +177,8 @@ def dock(b, L, rng):
     b.box("door", cx - 2.6, cx - 1.6, oy1 - 0.05, oy1, z, z + 2.2)
     P.roof_gable(b, wx0, wx1, oy0 + 0.15, oy1, z + 3.2, hw * 0.3, oh=0.35)
     P.iron_stack(b, cx + 1.5, oy0 + 3.0, z + 3.2 + hw * 0.3 - 0.4, 1.6, r=0.12)
-    P.sign_board(b, "U & W  FREIGHT  AGENT", (cx, oy1 + 0.16, z + 2.75), (-1, 0, 0), (0, 0, 1), 6.4, 0.5, size=0.34)
+    # railroad-neutral (author, 2026-12-20, playthrough 1: the player names their own railroad; was "U & W  FREIGHT  AGENT")
+    P.sign_board(b, "FREIGHT  AGENT", (cx, oy1 + 0.16, z + 2.75), (-1, 0, 0), (0, 0, 1), 4.8, 0.5, size=0.34)
     b.box("iron", cx - 3.4, cx - 2.6, oy1 + 0.4, oy1 + 1.4, z, z + 0.15)                    # platform scale
     b.box("iron", cx - 3.3, cx - 3.2, oy1 + 0.4, oy1 + 0.5, z + 0.15, z + 1.3)
     b.box("iron", cx - 3.3, cx - 2.8, oy1 + 0.4, oy1 + 0.5, z + 1.25, z + 1.35)

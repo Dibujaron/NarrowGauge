@@ -637,7 +637,9 @@ CAMPS = {'sc-foot': ('Foot of Soldier Creek', False), 'sc-summit': ('Soldier Sum
          'asphalt': ('Asphalt Ridge', False), 'ashley': ('Ashley', False), 'dry-fork': ('Dry Fork', False), 'gompers': ('Gompers Canyon', False),
          'taylor-mountain': ('Taylor Mountain', True), 'grasshopper': ('Grasshopper Flat', False)}
 # Camps whose water tank was removed (punchlist 110, 2026-12-17): the section camp stays where the tank stood, no pump.
-NO_TANK = {'sc-foot': (-51732.3, -59407.8), 'ashley': (40066.8, 18979.1), 'dry-fork': (46113.3, 39877.4), 'taylor-mountain': (40789.2, 48553.9)}
+# Also, 2026-12-20 (author, playthrough 1: "maybe four water towers total on the mainline"): the two summits, Asphalt Ridge, Gompers.
+NO_TANK = {'sc-foot': (-51732.3, -59407.8), 'ashley': (40066.8, 18979.1), 'dry-fork': (46113.3, 39877.4), 'taylor-mountain': (40789.2, 48553.9),
+           'sc-summit': (-42731.7, -50693.1), 'gc-summit': (-13634.2, -35447.1), 'asphalt': (32402.9, 10628.4), 'gompers': (44289.2, 46542.7)}
 for code, (name, summit) in CAMPS.items():
     if not want('c-' + code) and not want('camps'): continue
     tank = f'{code}-water' in SV
@@ -658,7 +660,11 @@ for code, (name, summit) in CAMPS.items():
     place_free(S, 'rr/utility-shed', F.P(s0 + 16, o0), n, label='Tool house', folder='Railroad', rng=rng, clear=6.0)
     if summit:
         place_free(S, N_ + 'wp-y-cowley-section-house', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
-    place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
+    cb = place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
+    if cb is not None and not summit:
+        # only the summit camps, with a snow crew to keep warm, keep a coal bin (author, 2026-12-20, playthrough 1: "we
+        # overuse the coal-bunker prop"); placed and dropped, so the generator's draws and the rest of the camp stay put
+        S.props.remove(cb)
     if tank: pump_for_tank(S, t, rng)
 
 

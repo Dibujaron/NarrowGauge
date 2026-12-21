@@ -49,7 +49,7 @@ S.street('e1', '100 East', [(XS(1), ZS(-1)), (XS(1), ZS(2))], 10.0, ends=(4.0, 4
 S.street('e2', '200 East', [(XS(2), ZS(-1)), (XS(2), ZS(2))], 10.0, ends=(4.0, 4.0))
 S.street('w1', '100 West', [(X_W, ZM), (X_W, ZS(2))], 10.0, ends=(0.0, 4.0))
 # Depot Street: behind the freight house and the farm supply, up the west side of the line to Main
-S.street('depot', 'Depot Street', [tuple(F.P(330, -34)), tuple(F.P(470, -34)), (XV - 42, 28960), (XV - 40, ZM)], 10.0, ends=(4.0, 0.0))
+S.street('depot', 'Depot Street', [tuple(F.P(270, -34)), tuple(F.P(470, -34)), (XV - 42, 28960), (XV - 40, ZM)], 10.0, ends=(4.0, 0.0))
 
 # ---- the railroad's buildings -------------------------------------------------------------------------------------
 off_d = outer(FN, 0, -1) + 1.9
@@ -57,8 +57,19 @@ S.facing(N_ + 'wp-y-carcross-station', FN.P(0, -off_d), FN.toward_track(-1, 0), 
          y=FN.rail(0) + 0.05)['street_ok'] = False
 off_h = outer(F, 430, -1) + 2.2                                # the freight house's dock on the house track
 S.facing('rr/freight-house-general', F.P(450, -off_h), F.toward_track(-1, 450), label='Vernal freight house', folder='Depot', clear=1.4)
-S.facing(N_ + 'wp-y-carcross-maintenance-shed', F.P(372, -off_h), F.toward_track(-1, 372), label='Ashley Valley Farm Supply warehouse', folder='Depot', clear=1.4)
-S.facing('rr/frontier-store-front-01', F.P(352, -off_h - 3), F.toward_track(-1, 352), label='Ashley Valley Farm Supply', folder='Depot', clear=2.0)
+# Ashley Valley Farm Supply, the Ashley Co-op's buildings, on the co-op's span of the house track (40-100 m of
+# rail-sd-vernal-house-00, lore/vernal/industries.json): Western Structures' farm supply (blender/farmsupply.py), its
+# origin on the house track at 70 m, yaw toward the town end, the store at the town end and the implement shed at the
+# other. Until 2026-12-20 an RTM shed and a store front stood at 130-150 m, beside the freight house's team track, and
+# the co-op's own span was empty (author, 2026-12-20, playthrough 1: "Ashley co-op has no structures").
+HR = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-vernal-house-00.npy'))
+HD = np.r_[0, np.cumsum(np.hypot(*np.diff(HR[:, :2], axis=0).T))]
+def house_at(m):
+    x, z, y = (float(np.interp(m, HD, HR[:, k])) for k in range(3))
+    dx, dz = (float(np.interp(m + 2, HD, HR[:, k]) - np.interp(m - 2, HD, HR[:, k])) for k in range(2))
+    return x, z, y, brg(dx, dz)
+hx, hz, hy, hb = house_at(70.0)
+S.prop('dibujaron/ws-farmsupply', hx, hz, hb, label='Ashley Valley Farm Supply', folder='Depot', clear=1.3, y=hy, pad=False)
 place_free(S, N_ + 'wp-y-section-house', F.P(560, 22), F.toward_track(1, 560), label='Section house', folder='Depot', rng=rng)
 place_free(S, 'rr/utility-shed', F.P(585, 14), F.toward_track(1, 585), label='Tool house', folder='Depot', rng=rng)
 

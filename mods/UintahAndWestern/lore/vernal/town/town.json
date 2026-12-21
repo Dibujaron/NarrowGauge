@@ -15,18 +15,11 @@
    "yaw": 43.66
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
-   "label": "Ashley Valley Farm Supply warehouse",
-   "x": 44871.65,
-   "z": 28842.02,
-   "yaw": 43.66
-  },
-  {
-   "id": "rr/frontier-store-front-01",
+   "id": "dibujaron/ws-farmsupply",
    "label": "Ashley Valley Farm Supply",
-   "x": 44855.53,
-   "z": 28829.9,
-   "yaw": 313.66
+   "x": 44820.56,
+   "z": 28780.24,
+   "yaw": 43.65
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-section-house",

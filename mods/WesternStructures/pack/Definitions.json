@@ -1085,6 +1085,26 @@
    }
   },
   {
+   "identifier": "dibujaron/ws-farmsupply",
+   "metadata": {
+    "name": "Farm Supply House",
+    "description": "A farm supply co-op beside a house track (U&W Vernal, Ashley Valley Farm Supply): a board-and-batten warehouse at car-floor height with a covered dock and three sliding doors, on a stone basement; a two-storey false-front store at one end; an open implement shed with farm machinery at the other; a ramp from the warehouse's back door to the wagon yard, and a yard fence. Origin at rail head on the track's centreline, mid-length; the track runs along Z; the buildings stand on -X (dock edge 1.65 m off the track, 0.9 m over the rail), the store toward +Z. Built for a yard 2.2 m below the rail (a track on a fill); footings reach 2.7 m below the rail.",
+    "tags": [
+     "western",
+     "industry",
+     "warehouse",
+     "farm",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./farmsupply",
+    "cullingRadius": 150
+   }
+  },
+  {
    "identifier": "dibujaron/ws-ewing-works",
    "metadata": {
     "name": "Ewing Locomotive Works",
