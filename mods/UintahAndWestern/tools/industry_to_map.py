@@ -179,5 +179,5 @@ if 'deliveryOnly' in spec:                  # Narrow Gauge delivery points: equi
     ng = M.setdefault('narrowGauge', {})
     do = [h for h in ng.get('deliveryOnly', []) if h.split('.')[0] not in spec['industries']] + spec['deliveryOnly']
     ng['deliveryOnly'] = do; print(f'narrowGauge.deliveryOnly: {do}')
-json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+import mapio; mapio.dump(M, mp)
 print(f'{mp}: wrote')

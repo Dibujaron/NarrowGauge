@@ -11,7 +11,7 @@ import sys, os, json, math, random
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from scenery import Scene, unit, rot, brg, CATALOG
+from scenery import Scene, unit, rot, brg, CATALOG, owned_elsewhere
 
 N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'; RX = 'rtm.mow.rex-house-pack4/'
 

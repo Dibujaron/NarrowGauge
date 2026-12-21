@@ -28,7 +28,6 @@ SITES = {     # name: (segment, what)
     'wells': ('S-sd-wells-draw-1c45-008', 'Wells Draw shearing pens'),
     'smelter': ('S-yd-sm-6714-0046', 'Mount Royal smelter, the ore trestle'),
     'slag': ('S-yd-sm-377b-0085', 'the slag bank, a tipping track'),
-    'docks': ('S-yd-we-f4c0-0330', 'Wellington transfer docks, the general dock'),
     'ewing': ('S-yd-we-f80f-0408', 'Ewing Locomotive Works'),
     'pit': ('S-yd-nm-9183-0024', 'Nine Mile gravel pit'),
     'ninemile': ('S-yd-nm-9183-0024', 'Nine Mile gravel pit'),
@@ -38,6 +37,12 @@ SITES = {     # name: (segment, what)
     'mine': ('S-yd-dm-4ab7-0002', 'the Dyer mine line, by the mill'),
     'tiecamp': ('S-sd-gf-tiecamp-2945-004', 'Grasshopper Flat tie camp'),
     'pens': ('S-sd-mm-pens-0534-001', 'Minnie Maud stock pens'),
+}
+
+# sites whose track segment is gone (renumbered by a yard re-lay), kept where they stand in the map: name: (position, yaw, what).
+# docks stood on S-yd-we-f4c0-0330; it is now about 5 m from the middle of S-yd-we-992a-0447, on the same track.
+FIXED = {
+    'docks': ([-56816.467, 1647.736, -72665.207], 289.1, 'Wellington transfer docks, the general dock'),
 }
 
 out, missing = {}, []
@@ -51,10 +56,16 @@ for k, (sid, what) in SITES.items():
     mid = [(pa[i] + pb[i]) / 2 for i in range(3)]
     yaw = math.degrees(math.atan2(pb[0] - pa[0], pb[2] - pa[2])) % 360
     out[k] = {'position': [round(mid[0], 3), round(mid[1] + 1.0, 3), round(mid[2], 3)], 'rotation': [0.0, round(yaw, 1), 0.0]}
-clash = [k for k in out if k in SP and k not in ALIASES and k not in SITES]
+for k, (pos, yaw, what) in FIXED.items(): out[k] = {'position': list(pos), 'rotation': [0.0, yaw, 0.0]}
+OWN = set(ALIASES) | set(SITES) | set(FIXED)
+clash = [k for k in out if k in SP and k not in OWN]
 print(f'{len(out)} spawns: ' + ' '.join(sorted(out)))
 for m in missing: print('  MISSING', m)
+new = {k: out[k] if k in OWN else v for k, v in SP.items() if k not in OWN or k in out}   # in the map's order: a re-run leaves it as it was
+for k, v in out.items(): new.setdefault(k, v)
+changed = sorted(k for k in set(SP) | set(new) if SP.get(k) != new.get(k))
+print(f'{len(changed)} spawns would change' + (': ' + ' '.join(changed) if changed else ' (the map matches)'))
 if a.write:
-    M['spawns'] = {**{k: v for k, v in SP.items() if k not in ALIASES and k not in SITES}, **out}
-    json.dump(M, open(MP, 'w', encoding='utf-8'), indent=2)
+    M['spawns'] = new
+    import mapio; mapio.dump(M, MP)
     print(f'wrote {MP}: {len(M["spawns"])} spawns in all')

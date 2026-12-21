@@ -195,7 +195,7 @@ if a.write:
         hid = not key.startswith('veh-')
         Ow[key] = {'kind': 'Prop', 'identifier': ident, 'position': [round(x, 3), round(y, 3), round(z, 3)],
                    'rotation': [0.0, round(yaw, 2), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': 'Fveh'}
-    tmp = MP + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, MP)
+    import mapio; mapio.dump(Mw, MP)
     print(f'{MP}: removed {len(gone)}, wrote {len(placed)} vehicles')
 
 if os.environ.get('VEH_PLOT'):                                    # VEH_PLOT=group,out.png: a plan of one place

@@ -213,5 +213,5 @@ for iid, ind in inds.items():
         'name': ind['name'], 'position': ind['at'], 'usesContract': False, 'trackSpans': ind['spans'], 'components': ind['components']}
 span_orient.orient(M)   # spans point inward, as the game reads them
 M.setdefault('folders', {})['Fuw-service'] = {'name': 'Engine service (water, coal)'}
-json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+import mapio; mapio.dump(M, mp)
 print(f'{mp}: wrote')

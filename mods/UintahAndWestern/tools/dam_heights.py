@@ -50,4 +50,4 @@ if a.plot:
 if a.write:
     mp = os.path.join(HERE, '..', 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8'))
     M['objects']['uw-moonlake-dam'] = {'kind': 'Prop', 'identifier': 'dibujaron/ws-moonlake-dam', 'position': S['origin'], 'rotation': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0]}
-    json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2); print(f'{mp}: uw-moonlake-dam at {S["origin"]}')
+    import mapio; mapio.dump(M, mp); print(f'{mp}: uw-moonlake-dam at {S["origin"]}')

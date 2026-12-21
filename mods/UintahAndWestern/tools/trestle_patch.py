@@ -221,7 +221,7 @@ if a.write:
         if sid in merged: S[sid]['b'] = merged[sid][1]
     for sid in drop_s: del S[sid]
     for nid in drop_n: del N[nid]
-    json.dump(M, open(a.map, 'w', encoding='utf-8'), indent=2)
+    import mapio; mapio.dump(M, a.map)
     # rail curve: bridge flag on the points nearest a bridged segment's curve
     R = np.load(rail_path)
     pts = np.vstack([np.c_[info[i]['C'][:, [0, 2]], np.full(len(info[i]['C']), i)] for i in range(len(info))])

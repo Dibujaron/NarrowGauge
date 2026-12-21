@@ -81,7 +81,7 @@ if a.remove:
         d = M.get('narrowGauge', {}).get(key)
         if isinstance(d, dict):
             for k in [k for k in d if k in set(gone_s)]: del d[k]
-    tmp = mp + '.tmp'; json.dump(M, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    import mapio; mapio.dump(M, mp)
     rd = os.path.join(ROOT, 'lore', 'terrain-survey')
     for f in os.listdir(rd):
         if re.fullmatch(f'rail-sd-{re.escape(a.name)}-\\d+\\.npy', f): os.remove(os.path.join(rd, f)); print(f'  removed {f}')
@@ -348,7 +348,7 @@ for j, (ka, kb) in enumerate(segs):
     gr['segments'][sidn] = {'a': nodes[ka]['id'], 'b': nodes[kb]['id']}
     Cs = curve(ka, kb, max(4, int(np.linalg.norm(nodes[kb]['p'] - nodes[ka]['p'])) + 1))
     rail.append(np.c_[Cs[:-1, 0], Cs[:-1, 2], Cs[:-1, 1], np.zeros(len(Cs) - 1)])
-json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+import mapio; mapio.dump(M, mp)
 rd = os.path.join(ROOT, 'lore', 'terrain-survey')
 for f in os.listdir(rd):
     if re.fullmatch(f'rail-sd-{re.escape(a.name)}-\\d+\\.npy', f): os.remove(os.path.join(rd, f))

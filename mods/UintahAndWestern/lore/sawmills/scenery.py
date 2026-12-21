@@ -205,4 +205,4 @@ print(f'{len(out)} objects ({len(old)} old replaced)')
 if a.write:
     for k in old: del M['objects'][k]
     M['objects'].update(out)
-    json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2); print(f'{mp}: wrote')
+    import mapio; mapio.dump(M, mp); print(f'{mp}: wrote')

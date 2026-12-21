@@ -82,7 +82,10 @@ SITES = {
                anchors={'N-mu-dcc4-023927': ([-36533.506, 2476.353, 40762.9], [-1.577, 302.96, 0.0])}, bridges=[]),
     # The sawmill terminals (lore/sawmills/plan.py, punchlist 61/62): the mill's yard and tracks, and its engine track as
     # a site of its own (the engine-service milestone builds it, the first logging stage the mill).
-    'ha': dict(plan='lore/sawmills/hanna/plan.json', main='Hanna mill: ladder (down)', anchors={}, bridges=[]),
+    # dry_water: river objects this site's track is not bridged over. Hanna's mill pond (lake_to_map.py) came after the
+    # yard; the yard track skirts its edge on the ground, as laid and played in 0.1.0 (a re-run made it a one-segment trestle)
+    'ha': dict(plan='lore/sawmills/hanna/plan.json', main='Hanna mill: ladder (down)', anchors={}, bridges=[],
+               dry_water=['lake-hanna-pond-925cc8d295']),
     'he': dict(plan='lore/sawmills/hanna/engine.json', main='Hanna engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),
     'mt': dict(plan='lore/sawmills/mountainhome/plan.json', main='Mountain Home mill: ladder (down)', anchors={}, bridges=[]),
     'me': dict(plan='lore/sawmills/mountainhome/engine.json', main='Mountain Home engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),
@@ -295,8 +298,8 @@ def ground(x, z):
 BANK = 3.0
 def _water():
     W = []
-    for o in json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('objects', {}).values():
-        if o.get('builtinId') != 'river': continue
+    for k_, o in json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')).get('objects', {}).items():
+        if o.get('builtinId') != 'river' or k_ in S.get('dry_water', ()): continue
         pts = list(o['params']['points'].values())
         P_ = np.array([q_['position'] for q_ in pts]); w_ = np.array([q_.get('width', 4.0) for q_ in pts])
         if len(P_) < 2: continue
@@ -752,7 +755,7 @@ for j, (ka, kb, ti) in enumerate(segs):
     C = game_curve(ka, kb, max(4, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]])) + 1))
     rails.setdefault(ti, []).append(np.c_[C[:-1, 0], C[:-1, 2], C[:-1, 1], np.full(len(C) - 1, 1.0 if br else 0.0)])
 print(f'ids: {_kept_s} of {len(segs)} segments keep their id in the map')
-json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+import mapio; mapio.dump(M, mp)
 rd = os.path.join(ROOT, 'lore', 'terrain-survey')
 for f in os.listdir(rd):
     if f.startswith(f'rail-yd-{a.site}-') and f.endswith('.npy'): os.remove(os.path.join(rd, f))

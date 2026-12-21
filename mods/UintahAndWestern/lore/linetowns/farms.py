@@ -285,5 +285,5 @@ if a.write:
         for k in [k for k in Fo if k == f'F{S.prefix}' or k.startswith(f'F{S.prefix}-')]: del Fo[k]
         Fo.update(folders)
     Mw['objects'] = O
-    tmp = mp + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    import mapio; mapio.dump(Mw, mp)
     print(f'{mp}: wrote {n} objects')

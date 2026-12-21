@@ -64,4 +64,4 @@ if a.pad:
     M['objects']['uw-moonlake-turntable-pad'] = {'kind': 'RectangleMask', 'sizeX': 2 * TT_R + 4, 'sizeZ': 2 * TT_R + 4, 'order': 1, 'radius': TT_R + 2, 'falloff': 4.0,
         'flattenHeightmap': True, 'biomeClass': 80, 'maskTargets': {'cutTrees': 1.0},
         'position': [round(tt['x'], 3), round(ey + LEAD_G * (LEAD - LEAD_FLAT) - 0.25, 3), round(tt['z'], 3)], 'rotation': [0.0, round(be % 360, 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': 'Fuw-service'}
-    json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2); print(f'{mp}: pit pad written')
+    import mapio; mapio.dump(M, mp); print(f'{mp}: pit pad written')

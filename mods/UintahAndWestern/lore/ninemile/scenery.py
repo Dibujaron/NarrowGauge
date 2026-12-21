@@ -122,5 +122,5 @@ if '--write' in sys.argv:
     M['objects'] = {k: v for k, v in M['objects'].items() if not k.startswith(PREFIX)}
     M['objects'].update(dict(objs))
     M.setdefault('folders', {})[FOLDER] = {'name': 'Nine Mile Gravel Pit'}
-    tmp = mp + '.tmp'; json.dump(M, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    import mapio; mapio.dump(M, mp)
     print(f'{mp}: wrote {len(objs)} objects')

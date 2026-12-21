@@ -73,4 +73,4 @@ for tag in a.tags:
     print(f'{tag}: {len(todo)} segments, worst {worst:.1f} deg; split {n_split}, {n_new} new nodes' + (f'; skipped (not one arc): {skipped}' if skipped else ''))
     total += n_split
 if a.write and total:
-    json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2); print(f'{mp}: wrote')
+    import mapio; mapio.dump(M, mp); print(f'{mp}: wrote')

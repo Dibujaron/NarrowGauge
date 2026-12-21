@@ -281,5 +281,5 @@ if a.write:
     Ow.update(out); Fo = Mw.setdefault('folders', {})
     for k_ in [k_ for k_ in Fo if k_ == 'Flr' or k_.startswith('Flr-')]: del Fo[k_]
     Fo.update(folders)
-    tmp = MP + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, MP)
+    import mapio; mapio.dump(Mw, MP)
     print(f'{MP}: removed {len(gone)}, wrote {len(out)}')

@@ -155,5 +155,5 @@ if a.write:
     gone = [k for k in Ow if MINE.match(k)]
     for k in gone: del Ow[k]
     Ow.update(objs); Mw.setdefault('folders', {})['Fra'] = {'name': 'Fremont rock art'}
-    tmp = MP + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, MP)
+    import mapio; mapio.dump(Mw, MP)
     print(f'{MP}: removed {len(gone)}, wrote {len(objs)}')

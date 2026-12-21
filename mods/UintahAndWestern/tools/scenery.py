@@ -29,6 +29,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(__file__))
 import rrterrain as rt
 
+
+def owned_elsewhere(obj):
+    """An object under a scene's prefix that another tool writes, so a scene's rewrite keeps it: the station agent
+    (tools/stations_to_map.py keys it '<depot id>-agent' so it hides and shows with a branch town). A town re-run once
+    dropped Vernal's agent this way (playthrough 1, 2026-12-20), and Myton's went the same way on a re-run of its
+    buildings. Parked vehicles and local roads under a town's prefix are still replaced: re-run those tools after a town."""
+    return obj.get('builtinId') == 'station-agent'
+
 CATALOG = json.load(open(os.path.join(ROOT, 'tools', 'props.json')))['props']
 FRONT_BRG = {'+z': 0.0, '+x': 90.0, '-z': 180.0, '-x': 270.0}
 
@@ -477,13 +485,10 @@ class Scene:
         self.prefix_name = name
         objs, folders = self.objects()
         mp = os.path.join(ROOT, 'Data', 'Map.json'); M = json.load(open(mp, encoding='utf-8'))
-        O = M['objects']                                    # replaced in place: kept objects keep their order (small diffs)
-        mine = [k for k in O if k.startswith(self.prefix + '-')]
-        at = list(O).index(mine[0]) if mine else len(O)
-        rest = [(k, v) for k, v in O.items() if not k.startswith(self.prefix + '-')]
-        M['objects'] = dict(rest[:at] + [(k, v) for k, v in objs.items() if k in O] + [(k, v) for k, v in objs.items() if k not in O] + rest[at:])
+        O = M['objects']                                    # mapio.dump puts kept and re-made objects back in their places
+        M['objects'] = {**{k: v for k, v in O.items() if not k.startswith(self.prefix + '-') or owned_elsewhere(v)}, **objs}
         F = M.setdefault('folders', {})
         for k in [k for k in F if k == f'F{self.prefix}' or k.startswith(f'F{self.prefix}-')]: del F[k]
         F.update(folders)
-        json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+        import mapio; mapio.dump(M, mp)
         return mp, len(objs)

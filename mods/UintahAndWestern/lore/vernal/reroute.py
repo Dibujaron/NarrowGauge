@@ -120,7 +120,7 @@ if a.write:
     sp = [round(xN - 6.0, 2), round(y_dep + 1.0, 2), round(DEPOT[1], 2)]
     M['spawns']['vernal'] = {'position': sp, 'rotation': [0.0, 0.0, 0.0]}
     N['vernal'] = {'position': sp, 'rotation': [0.0, 0.0, 0.0]}
-    tmp = mp + '.tmp'; json.dump(M, open(tmp, 'w', encoding='utf-8', newline='\n'), indent=2); os.replace(tmp, mp)
+    import mapio; mapio.dump(M, mp)
     # the rail curves for roadbed.py
     rv = os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-vs.npy'); Rv = np.load(rv)
     k = int(np.hypot(Rv[:, 0] - A[0], Rv[:, 1] - A[2]).argmin())

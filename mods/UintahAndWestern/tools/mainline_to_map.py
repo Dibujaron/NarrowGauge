@@ -57,6 +57,7 @@ ap.add_argument('--tag', default='ml', help='id tag: nodes N-<tag>-..., segments
 ap.add_argument('--join-start', action='store_true', help='start on the existing node of another line within 2 m of the first node (an upper segment on its lower one)')
 ap.add_argument('--water-bank', type=float, default=4.0, help='a trestle reaches this far past the edge of the water it crosses (m)')
 ap.add_argument('--vsmooth', type=float, default=50.0, help='vertical curves: smooth the rail along the line with a Gaussian of this sigma (m; 0 = off). The optimizer prices only the grade limit, not grade changes, and humped the rail 1-2 m every 100 m to save earthwork (author, 2026-12-11: "rollercoaster bumps" at N-mh-ece8-028400). A weighted mean of grades: never steeper than the ruling grade. Ends stay put.')
+ap.add_argument('--station', choices=['auto', 'chainage', 'km'], default='auto', help="node and segment ids from: chainage = metres measured along this file's line from its start; km = the file's km field (the map station, when the file was spliced into the map keeping the ids outside the change: branches/vernal-hi.json, grades 2026-12-20). auto: km when the file's params.hybrid gives map_window_stations, else chainage")
 ap.add_argument('--anywhere', action='store_true', help='also write track where no terrain tile is fetched (the game crashed on that, 2026-12-06)')
 a = ap.parse_args()
 
@@ -66,6 +67,8 @@ x, z, e, g, K = (np.array(m[k], float) for k in ('x', 'z', 'rail', 'ground', 'km
 # then they are built where it put them, and the threshold rules below (--trestle, --toe-max,
 # --trestle-end, --tunnel) stand down.
 ST = np.array(m['state'], int) if 'state' in m else None
+_by_km = a.station == 'km' or (a.station == 'auto' and bool(m.get('params', {}).get('hybrid', {}).get('map_window_stations')))
+if _by_km: print('ids from the km field (map stations), not the chainage')
 L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
 # Resample the survey line every 1 m along a cubic spline through its points. Interpolating
 # its 25-50 m chords linearly gave each node the heading of the chord it fell on, not the
@@ -107,6 +110,16 @@ if _src and os.path.exists(os.path.join(a.root, 'lore', 'terrain-survey', _src))
         from scipy.spatial import cKDTree
         _Km = np.array(m['km'], float)
         _Ko = np.array(_f['km'], float)[cKDTree(np.c_[_f['x'], _f['z']]).query(np.c_[m['x'], m['z']])[1]]
+        if _by_km:   # km is the map station, not the chainage along the PIs: measure that on the layout itself
+            _sd = np.arange(0.0, _lay.length, 0.25); _xd, _zd, _, _ = _lay.at(_sd)
+            _pc = _sd[cKDTree(np.c_[_xd, _zd]).query(np.c_[m['x'], m['z']])[1]]
+            for _ in range(3):                # onto the curve: step along the heading to the foot of the perpendicular
+                _xp, _zp, _hp, _ = _lay.at(_pc); _pc = _pc + (np.array(m['x']) - _xp) * _hp[:, 0] + (np.array(m['z']) - _zp) * _hp[:, 1]
+            # chainage minus station, smoothed: the km field is rounded to 0.1 m; where the two run parallel (before and
+            # past a re-located window) this gives the exact constant offset, so the nodes land where the old run put them
+            from scipy.ndimage import median_filter
+            _off = median_filter(_pc - _s0 - _Km * 1000.0, size=801, mode='nearest')
+            _Ko = (_Km * 1000.0 + _off) / 1000.0
         _sl = _s0 + np.interp(K, _Km, _Ko) * 1000.0
         x, z, _, _ = _lay.at(_sl)
         geo = dict(lay=_lay, s0=_s0, sl=_sl)
@@ -121,6 +134,9 @@ if ST is not None:   # states onto the 1 m line (nearest survey point), spans in
     opt_b = runs_of(STd == 1, L, 0.5); opt_t = runs_of(STd == 2, L, 0.5)
 sel = (K >= a.km[0]) & (K <= a.km[1]); i0, i1 = np.argmax(sel), len(sel) - np.argmax(sel[::-1]) - 1
 q = np.r_[np.arange(L[i0], L[i1], a.step), L[i1]]
+if _by_km:                                # nodes every --step m of station (the map's ids), not of chainage
+    _Kc = np.maximum.accumulate(K * 1000.0)
+    q = np.r_[np.interp(np.arange(_Kc[i0], _Kc[i1], a.step), _Kc, L), L[i1]]
 if len(q) > 2 and q[-1] - q[-2] < a.step / 2: q = np.delete(q, -2)
 if geo is not None:                       # a node at each end of every curve; none within 12 m of one
     ends = np.interp(np.r_[geo['lay'].BC[1:-1], geo['lay'].EC[1:-1]], geo['sl'], L)
@@ -283,8 +299,10 @@ ok = ok[_keep] if len(ok) == len(_keep) else np.array([a.anywhere or on_terrain(
 # pitch: the grade over +-10 m of the grade line, not between neighbouring nodes
 _qa, _qb = np.clip(q - d, q[0], q[-1]), np.clip(q + d, q[0], q[-1])
 pitch = -np.degrees(np.arctan((np.interp(_qb, q, E) - np.interp(_qa, q, E)) / np.maximum(_qb - _qa, 1e-6)))
-# Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95).
-ids = [f"N-{TAG}-{hashlib.md5(('N' + str(int(round(v)))).encode()).hexdigest()[:4]}-{int(round(v)):06d}" for v in q]
+# Ids carry the distance from Wellington in metres (S-ml-<hash>-078950 is km 78.95): the chainage q, or with
+# --station km the file's own km at q, so a line re-located in a window keeps the map's ids past it.
+def station(v): return int(round(float(np.interp(v, L, K)) * 1000.0)) if _by_km else int(round(v))
+ids = [f"N-{TAG}-{hashlib.md5(('N' + str(station(v))).encode()).hexdigest()[:4]}-{station(v):06d}" for v in q]
 bridge = np.zeros(len(q) - 1, bool); wash = np.zeros(len(q) - 1, bool)
 for j in range(len(q) - 1):
     mid = (q[j] + q[j + 1]) / 2
@@ -381,7 +399,7 @@ for i, k in zip(kept[:-1], kept[1:]):
     seg = {'a': ids[i], 'b': ids[k]}
     if bridge[i]: seg['flags'] = 2; nb += 1
     elif tunnel[i]: seg['flags'] = 8; nt += 1
-    gr['segments'][f"S-{TAG}-{hashlib.md5(str(int(round(q[i]))).encode()).hexdigest()[:4]}-{int(round(q[i])):06d}"] = seg
+    gr['segments'][f"S-{TAG}-{hashlib.md5(str(station(q[i])).encode()).hexdigest()[:4]}-{station(q[i]):06d}"] = seg
     nseg += 1
 # The game's track curve every ~1 m, for roadbed.py: x, z, rail height, bridge flag.
 rail = []
@@ -394,7 +412,7 @@ if rail:
     np.save(_rp, np.vstack(rail).astype(np.float32))
     if TAG != 'ml': json.dump({'line': os.path.abspath(a.line) if a.line else None}, open(_rp[:-4] + '.json', 'w'))
 M.setdefault('narrowGauge', {})['default'] = '3ft'
-json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2)
+import mapio; mapio.dump(M, mp)
 if ok.any(): d = (E - G)[ok]; print(f'rail above game ground at the nodes: min {d.min():.1f}, median {np.median(d):.1f}, max {d.max():.1f} m')
 wl = [q[j + 1] - q[j] for j in washes]
 if len(wl): print(f'{len(wl)} wash trestles, {np.median(wl):.0f} m median ({min(wl):.0f}-{max(wl):.0f} m), {sum(wl) / 1000:.1f} km in all')

@@ -101,4 +101,4 @@ if __name__ == '__main__':
     M = json.load(open(mp, encoding='utf-8'))
     n = orient(M); print(f'{n} spans reoriented')
     if '--write' in sys.argv and n:
-        json.dump(M, open(mp, 'w', encoding='utf-8'), indent=2); print('wrote', mp)
+        import mapio; mapio.dump(M, mp); print('wrote', mp)

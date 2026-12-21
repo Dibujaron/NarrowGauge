@@ -694,10 +694,10 @@ if a.write:
     for code, S in SCENES.items():
         objs, folders = S.objects(); pre = S.prefix + '-'
         pres = tuple([pre] + [x + '-' for x in getattr(S, 'extra_prefixes', [])])
-        keep = [(k, v) for k, v in O.items() if not k.startswith(pres)]
+        keep = [(k, v) for k, v in O.items() if not k.startswith(pres) or owned_elsewhere(v)]   # station agents stay
         O = dict(keep + list(objs.items())); n += len(objs)
         for k in [k for k in Fo if k == f'F{S.prefix}' or k.startswith(f'F{S.prefix}-')]: del Fo[k]
         Fo.update(folders)
     Mw['objects'] = O
-    tmp = mp + '.tmp'; json.dump(Mw, open(tmp, 'w', encoding='utf-8'), indent=2); os.replace(tmp, mp)
+    import mapio; mapio.dump(Mw, mp)
     print(f'{mp}: wrote {n} objects for {len(SCENES)} places')
