@@ -61,10 +61,12 @@ namespace NarrowGaugeKitbash
 
         /// Kitbash-only freight cars (own definitions, not the stock car at another gauge): stock, 3 ft id (the family
         /// main), id stem for the other gauges ("<stem>-3ft6in", "<stem>-metre"). The ore gondola: the 35 ft wooden
-        /// gondola lightened, car type GBO (author, 2026-12-20, playthrough 1).
+        /// gondola with drop doors, car type GBO (author, 2026-12-20, playthrough 1), and the late wooden caboose shortened to
+        /// 31 ft (own ids since 0.8.0, so saves with the 34 ft one keep their trains).
         private static readonly (string stock, string threeFoot, string stem)[] OwnCars =
         {
             ("rr/gb-gondola3", "dibujaron/gb-gondola3-ore-n3", "dibujaron/gb-gondola3-ore"),
+            ("rr/ne-caboose03", "dibujaron/ne-caboose03-31ft-n3", "dibujaron/ne-caboose03-31ft"),  // the 31 ft caboose
         };
 
         /// Rolling stock gauges besides 3 ft: id suffix and gauge.

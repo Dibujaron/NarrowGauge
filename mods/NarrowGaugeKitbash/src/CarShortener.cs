@@ -47,9 +47,10 @@ namespace NarrowGaugeKitbash
             // -0.95..-0.05 lies in that pier between the two, so the cupola and stove move rigidly and the windows end up
             // symmetric about the middle. Floor 1.18 is the level fewest faces cross (the sill quads, which stretch the
             // whole body, just shorten); the underframe squeezes inside the trucks (bolsters at +-3.08).
-            ["dibujaron/ne-caboose03-n3"] = Caboose03,
-            ["dibujaron/ne-caboose03-3ft6in"] = Caboose03,
-            ["dibujaron/ne-caboose03-metre"] = Caboose03,
+            // Own ids (the old ne-caboose03-n3 etc. stay 34 ft for saves; see Data.rl's lateCaboose).
+            ["dibujaron/ne-caboose03-31ft-n3"] = Caboose03,
+            ["dibujaron/ne-caboose03-31ft-3ft6in"] = Caboose03,
+            ["dibujaron/ne-caboose03-31ft-metre"] = Caboose03,
         };
 
         private static ShortenSpec Caboose03 => new ShortenSpec { Centre = -0.5f, HalfCut = 0.45f, Floor = 1.18f, SqueezeEnd = 2.6f, Slice = true };

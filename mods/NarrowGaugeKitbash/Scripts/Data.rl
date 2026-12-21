@@ -188,22 +188,28 @@ func shortCaboose(item) {
 
 // The late wooden caboose on narrowed trucks at the three gauges, shortened (shortCaboose above; CarShortener.cs
 // does the model for all three ids).
+// The 31 ft caboose has its own ids (author, 2026-12-21). It first shipped (0.7.0, internal) as a shortened
+// ne-caboose03-n3, but a save checks every coupled cut on load and sends a cut whose car lengths changed to Lost &
+// Found: anyone with the 34 ft 3 ft caboose in a train would have lost the whole train. So ne-caboose03-n3, -3ft6in
+// and -metre stay the stock 34 ft car on narrow trucks (narrowCar's numbers), and the 31 ft one is
+// dibujaron/ne-caboose03-31ft-n3 (family main), -31ft-3ft6in, -31ft-metre.
+func lateCabooseAt(definitions, gauge) {
+    let oldId = gauge[0] == "" ? "dibujaron/ne-caboose03-n3" : "dibujaron/ne-caboose03" + gauge[0]
+    definitions.modifyAs("rr/ne-caboose03", oldId, (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + (gauge[0] == "" ? " (3 ft)" : gauge[1])
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    let shortId = "dibujaron/ne-caboose03-31ft" + (gauge[0] == "" ? "-n3" : gauge[0])
+    definitions.modifyAs("rr/ne-caboose03", shortId, (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + ", 31 ft" + gauge[1]
+        shortCaboose(item)
+        curveLimit(item, NarrowCurveDegrees)
+    })
+}
 func lateCaboose(definitions) {
-    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03-n3", (item) => {
-        item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
-        shortCaboose(item)
-        curveLimit(item, NarrowCurveDegrees)
-    })
-    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03" + Cape[0], (item) => {
-        item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
-        shortCaboose(item)
-        curveLimit(item, NarrowCurveDegrees)
-    })
-    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03" + Metre[0], (item) => {
-        item["metadata"]["name"] = item["metadata"]["name"] + Metre[1]
-        shortCaboose(item)
-        curveLimit(item, NarrowCurveDegrees)
-    })
+    lateCabooseAt(definitions, ThreeFoot)
+    lateCabooseAt(definitions, Cape)
+    lateCabooseAt(definitions, Metre)
 }
 
 // Drop-bottom gondola (U&W playthrough 1, 2026-12-20; renamed and reweighted 2026-12-21, author): the 35 ft wooden
