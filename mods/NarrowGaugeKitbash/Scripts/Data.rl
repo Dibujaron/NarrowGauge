@@ -206,9 +206,10 @@ func lateCaboose(definitions) {
     })
 }
 
-// The early ore car (author, 2026-12-20, playthrough 1: "Ore cars are too heavy and too big! Best solution: 35ft
-// gondolas for early ore cars"). The 35 ft wooden gondola, lightened to 3 ft numbers: 15,000 lb empty (stock 38,500)
-// and 40,000 lb (20 tons) of load (stock 80,000); a D&RGW 3 ft gondola was about 7 tons light, 10-25 tons capacity.
+// Drop-bottom gondola (U&W playthrough 1, 2026-12-20; renamed and reweighted 2026-12-21, author): the 35 ft wooden
+// gondola with drop doors for ore. Same trucks, so the same gross weight on the rail as the stock car (118,500 lb); the
+// door gear (~1,500 lb) comes out of the load: 40,000 lb empty (stock 38,500), 78,500 lb of load (stock 80,000). It
+// was 15,000 + 40,000 lb before release, which made it a different class of car from the plain gondola for no reason.
 // Its own car type, GBO, so industries can ask for ore gondolas without the work-train and pulpwood gondolas (GB);
 // the gondola paint and lettering still apply (the stock styles match G*). Base-game industries that ask for "GB"
 // exactly won't take it; "G*" ones will. Name it in an industry's carTypeFilter: copper ore's own filter is "HM*".
@@ -216,12 +217,12 @@ func lateCaboose(definitions) {
 func oreGondola(definitions, gauge) {
     let id = gauge[0] == "" ? "dibujaron/gb-gondola3-ore-n3" : "dibujaron/gb-gondola3-ore" + gauge[0]
     definitions.modifyAs("rr/gb-gondola3", id, (item) => {
-        named(item, "Drop-bottom Gondola, 35 ft" + gauge[1], "35 ft wooden drop-bottom gondola for ore, 20 tons, " + gauge[2] + " gauge")
+        named(item, "Drop-bottom Gondola, 35 ft" + gauge[1], "35 ft wooden drop-bottom gondola for ore, 39 tons, " + gauge[2] + " gauge")
         let d = item["definition"]
         d["carType"] = "GBO"
-        d["weightEmpty"] = 15000
+        d["weightEmpty"] = 40000
         for slot in d["loadSlots"] ?? [] {
-            slot["maximumCapacity"] = 40000
+            slot["maximumCapacity"] = 78500
         }
         curveLimit(item, NarrowCurveDegrees)
     })
