@@ -37,6 +37,11 @@ namespace NarrowGaugeKitbash
         private const float BodyAbove = 0.50f;  // height above the wheel tops that marks body (firebox, boiler, cab)
         private const float BodyShare = 0.25f;  // a piece with this share of its vertices above that height is body: squeezed in
         private const float DiscMargin = 0.03f;
+        // Sand pipes come down from the sand dome to the old rail just ahead of or behind a tread. Their feet go in with
+        // the rail (by the narrowing), easing in below SandTop, fully in below SandFull, so the pipe turns in under the
+        // frame as on a real outside-frame engine. A sand pipe: one piece rising above the frame band whose lowest point
+        // is at rail level (below SandRail), near the old rail, outside every wheel disc and within SandReach of a tread.
+        private const float SandRail = 0.20f, SandFull = 0.25f, SandTop = 0.55f, SandReach = 0.40f;
         private const float CutBin = 0.005f;
         private const float Eps = 1e-5f;
 
@@ -267,6 +272,29 @@ namespace NarrowGaugeKitbash
                     int h = p.y >= bar ? 1 : 0;
                     stats[isl[v]] = stats.TryGetValue(isl[v], out var st) ? (st.n + 1, st.high + h, Mathf.Min(st.xMin, p.x), Mathf.Max(st.xMax, p.x)) : (1, h, p.x, p.x);
                 }
+                var low = new Dictionary<int, Vector3>();
+                var top = new Dictionary<int, float>();
+                for (int v = 0; v < n0; v++)
+                {
+                    Vector3 p = pos[v];
+                    if (!low.TryGetValue(isl[v], out Vector3 lp) || p.y < lp.y) low[isl[v]] = p;
+                    if (!top.TryGetValue(isl[v], out float tp) || p.y > tp) top[isl[v]] = p.y;
+                }
+                var sand = new HashSet<int>();
+                foreach (var kv in low)
+                {
+                    Vector3 b = kv.Value;
+                    float ab = Mathf.Abs(b.x);
+                    if (b.y > SandRail || top[kv.Key] < z.YTop || ab < z.TyreInner - 0.03f || ab > z.TyreInner + 0.25f) continue;
+                    bool clear = true; float reach = float.MaxValue;
+                    foreach (Vector3 d in z.Discs)
+                    {
+                        float dy = b.y - d.x, dz = b.z - d.y;
+                        if (dy * dy + dz * dz <= (d.z + DiscMargin) * (d.z + DiscMargin)) clear = false;
+                        reach = Mathf.Min(reach, Mathf.Abs(dz) - d.z);
+                    }
+                    if (clear && reach <= SandReach) sand.Add(kv.Key);
+                }
                 var bendsOut = new Dictionary<int, bool>();
                 foreach (var kv in stats)
                 {
@@ -339,6 +367,11 @@ namespace NarrowGaugeKitbash
                         float target = !bendOut ? MapIn(ax, z) : (!forceIn[v] && (onCut[v] || ax >= z.Cut)) ? MapOuter(ax, z) : MapInner(ax, z);
                         nx = Mathf.Lerp(ax, target, w);
                     }
+                    if (p.y < SandTop && sand.Contains(island[v]))
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((SandTop - p.y) / (SandTop - SandFull)));
+                        nx = Mathf.Lerp(nx, ax - WheelsetNarrower.Delta, t);
+                    }
                     Vector3 l = v < n0 ? local[v] : meshFromBody.MultiplyPoint3x4(p);
                     if (Mathf.Abs(nx - ax) >= 1e-5f)
                     {
@@ -351,7 +384,7 @@ namespace NarrowGaugeKitbash
                 if (moved == 0 && recipes.Count == 0) return null;
                 raw.SetSubMeshTriangles(tris);
                 var bounds = new Bounds((lo + hi) / 2f, hi - lo);
-                Loader.Log($"  frame {src.name}: {moved} of {pos.Count} verts moved ({pos.Count - n0} added by slicing, {torn} faces torn at wheels)");
+                Loader.Log($"  frame {src.name}: {moved} of {pos.Count} verts moved ({pos.Count - n0} added by slicing, {torn} faces torn at wheels" + (sand.Count > 0 ? $", {sand.Count} sand pipes" : "") + ")");
                 return raw.ToMesh(src.name + "_frame", bounds: bounds);
             }
             catch (Exception ex)

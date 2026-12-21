@@ -85,6 +85,7 @@ def sample(W,F,step=0.02):
 # FrameBender.cs constants
 INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
 RZ, RY, ABOVE, BODY_ABOVE, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.50, 0.03, 1e-5
+SAND_RAIL, SAND_FULL, SAND_TOP, SAND_REACH = 0.20, 0.25, 0.55, 0.40  # FrameBender.Sand*: sand pipes' feet go in with the rail
 BODY_SHARE = 0.25  # share of a piece's vertices above the bar that makes it body (FrameBender.BodyShare)
 MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
 LOD = 0
@@ -165,6 +166,7 @@ def bend(W, F, z):
     one = (xmin > 0) | (xmax < 0); amin = np.where(one, np.minimum(np.abs(xmin), np.abs(xmax)), 0); amax = np.maximum(np.abs(xmin), np.abs(xmax))
     goes_out = (hi_n < BODY_SHARE * cnt) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
     V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
+    sand = sand_pipes(W, lab, n, z)
     planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
     planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]
     for axis, val, sg in planes:
@@ -191,8 +193,27 @@ def bend(W, F, z):
     ax = np.abs(V[:, 0]); out = goes_out[isl]
     hi = ~forcein & (oncut | (ax >= z['cut']))
     nx = np.where(out, np.where(hi, map_outer(ax, z), map_inner(ax, z)), map_in(ax, z))
-    V = V.copy(); V[:, 0] = np.sign(V[:, 0]) * (ax + (nx - ax) * w)
+    V = V.copy(); nx = ax + (nx - ax) * w
+    sv = sand[isl] & (V[:, 1] < SAND_TOP)
+    if sv.any():
+        t = np.clip((SAND_TOP - V[sv, 1]) / (SAND_TOP - SAND_FULL), 0, 1); t = t * t * (3 - 2 * t)
+        nx[sv] = nx[sv] + (ax[sv] - DELTA - nx[sv]) * t
+    V[:, 0] = np.sign(V[:, 0]) * nx
     return V, F
+
+def sand_pipes(W, lab, n, z):
+    """Islands that come down from well above the frame to rail level near the old rail, ending clear of the treads."""
+    out = np.zeros(n, bool)
+    for i in range(n):
+        m = lab == i
+        if not m.any(): continue
+        Wi = W[m]; k = Wi[:, 1].argmin(); b = Wi[k]
+        if b[1] > SAND_RAIL or Wi[:, 1].max() < z['ytop']: continue
+        if min(abs(b[2] - az) - r for ay, az, r in z['axles']) > SAND_REACH: continue
+        if not (z['ti'] - 0.03 <= abs(b[0]) <= z['ti'] + 0.25): continue
+        clear = all(np.hypot(b[1] - ay, b[2] - az) > r + DISC_MARGIN for ay, az, r in z['axles'])
+        out[i] = clear
+    return out
 
 def wheel_map(ax, z):
     ti, so = z['ti'], z['to'] + SLAB_SLACK_OUT
