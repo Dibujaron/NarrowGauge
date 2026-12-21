@@ -27,6 +27,9 @@ namespace NarrowGaugeKitbash
         public float HalfCut, Floor, SqueezeEnd;
         public float Centre;   // band centre along the car (0 on the Pullmans)
         public bool Slice;     // split faces at the band's planes before remapping
+        // A connected piece reaching this high is body all the way down, so siding that runs below Floor is cut
+        // like the wall above it instead of being squeezed (0 = off).
+        public float BodyIslandTop;
     }
 
     [HarmonyPatch(typeof(Car), "SetupTrucks")]
@@ -46,14 +49,18 @@ namespace NarrowGaugeKitbash
             // plain pier between them under the cupola (z 0.09..1.67, off centre) and the stovepipe (z ~-1.25). The band
             // -0.95..-0.05 lies in that pier between the two, so the cupola and stove move rigidly and the windows end up
             // symmetric about the middle. Floor 1.18 is the level fewest faces cross (the sill quads, which stretch the
-            // whole body, just shorten); the underframe squeezes inside the trucks (bolsters at +-3.08).
+            // whole body, just shorten); the underframe squeezes inside the trucks (bolsters at +-3.08). The wall's lowest
+            // plank course is one quad from y 0.95 to 1.24, the full length of the body, so it straddled that floor and
+            // was only shortened, its planks out of line with the wall's (author, 2026-12-21). BodyIslandTop 2.0 makes
+            // the whole wall shell (one piece, y 0.95..3.39) body, so that quad is sliced too; no face is left half
+            // body inside the squeeze zone (checked on the mesh), so nothing tears.
             // Own ids (the old ne-caboose03-n3 etc. stay 34 ft for saves; see Data.rl's lateCaboose).
             ["dibujaron/ne-caboose03-31ft-n3"] = Caboose03,
             ["dibujaron/ne-caboose03-31ft-3ft6in"] = Caboose03,
             ["dibujaron/ne-caboose03-31ft-metre"] = Caboose03,
         };
 
-        private static ShortenSpec Caboose03 => new ShortenSpec { Centre = -0.5f, HalfCut = 0.45f, Floor = 1.18f, SqueezeEnd = 2.6f, Slice = true };
+        private static ShortenSpec Caboose03 => new ShortenSpec { Centre = -0.5f, HalfCut = 0.45f, Floor = 1.18f, SqueezeEnd = 2.6f, Slice = true, BodyIslandTop = 2.0f };
 
         private static void Prefix(Car __instance)
         {
@@ -142,7 +149,7 @@ namespace NarrowGaugeKitbash
         {
             Mesh src = srcOverride ?? mf.sharedMesh;
             Matrix4x4 bodyFromMesh = WheelsetNarrower.BodyFromMesh(body, mf);
-            string key = src.GetInstanceID() + ":" + readable + ":" + spec.HalfCut + ":" + spec.Centre + ":" + spec.Slice + ":" + bodyFromMesh;
+            string key = src.GetInstanceID() + ":" + readable + ":" + spec.HalfCut + ":" + spec.Centre + ":" + spec.Slice + ":" + spec.BodyIslandTop + ":" + bodyFromMesh;
             if (Cache.TryGetValue(key, out Mesh cached)) return cached;
             Mesh res = null;
             try
@@ -151,13 +158,25 @@ namespace NarrowGaugeKitbash
                 Matrix4x4 meshFromBody = bodyFromMesh.inverse;
                 var pos = new List<Vector3>(raw.VertexCount);
                 for (int v = 0; v < raw.VertexCount; v++) pos.Add(bodyFromMesh.MultiplyPoint3x4(raw.GetPosition(v)));
+                var isBody = new List<bool>(raw.VertexCount);
+                bool[] tall = null;
+                if (spec.BodyIslandTop > 0f)
+                {
+                    int[] isl = WheelsetNarrower.FindIslands(pos.ToArray(), raw.GetTriangles());
+                    var top = new Dictionary<int, float>();
+                    for (int v = 0; v < isl.Length; v++)
+                        top[isl[v]] = top.TryGetValue(isl[v], out float t) ? Mathf.Max(t, pos[v].y) : pos[v].y;
+                    tall = new bool[isl.Length];
+                    for (int v = 0; v < isl.Length; v++) tall[v] = top[isl[v]] >= spec.BodyIslandTop;
+                }
+                for (int v = 0; v < raw.VertexCount; v++) isBody.Add(pos[v].y >= spec.Floor || (tall != null && tall[v]));
                 int added = 0;
                 if (spec.Slice)
                 {
                     List<int>[] tris = raw.GetSubMeshTriangles();
                     var recipes = new List<(int a, int b, float t)>();
-                    SliceAt(tris, pos, recipes, spec.Centre - spec.HalfCut, spec.Floor);
-                    SliceAt(tris, pos, recipes, spec.Centre + spec.HalfCut, spec.Floor);
+                    SliceAt(tris, pos, isBody, recipes, spec.Centre - spec.HalfCut);
+                    SliceAt(tris, pos, isBody, recipes, spec.Centre + spec.HalfCut);
                     if (recipes.Count > 0)
                     {
                         raw.AppendVertices(recipes);
@@ -168,7 +187,7 @@ namespace NarrowGaugeKitbash
                 for (int v = 0; v < raw.VertexCount; v++)
                 {
                     Vector3 p = pos[v];
-                    p.z = p.y < spec.Floor ? UnderZ(p.z, spec) : BodyZ(p.z, spec);
+                    p.z = isBody[v] ? BodyZ(p.z, spec) : UnderZ(p.z, spec);
                     raw.SetPosition(v, meshFromBody.MultiplyPoint3x4(p));
                 }
                 if (added > 0) Loader.Log($"  shorten {src.name}: {added} vertices added by slicing");
@@ -182,9 +201,9 @@ namespace NarrowGaugeKitbash
             return res;
         }
 
-        /// Splits the triangles lying wholly at or above floor that cross the plane z = zc (body space). New vertices
+        /// Splits the triangles lying wholly in the body (body[v]) that cross the plane z = zc (body space). New vertices
         /// on an edge are shared by the triangles on both sides, so the mesh stays joined. Like FrameBender.Split.
-        private static void SliceAt(List<int>[] tris, List<Vector3> pos, List<(int a, int b, float t)> recipes, float zc, float floor)
+        private static void SliceAt(List<int>[] tris, List<Vector3> pos, List<bool> body, List<(int a, int b, float t)> recipes, float zc)
         {
             const float Eps = 1e-5f;
             var cache = new Dictionary<long, int>();
@@ -200,6 +219,7 @@ namespace NarrowGaugeKitbash
                 Vector3 p = Vector3.LerpUnclamped(pos[a], pos[b], t);
                 p.z = zc;
                 pos.Add(p);
+                body.Add(true);
                 recipes.Add((a, b, t));
                 cache[key] = v;
                 return v;
@@ -212,7 +232,7 @@ namespace NarrowGaugeKitbash
                 for (int i = 0; i + 2 < list.Count; i += 3)
                 {
                     int a = list[i], b = list[i + 1], c = list[i + 2];
-                    bool above = pos[a].y >= floor && pos[b].y >= floor && pos[c].y >= floor;
+                    bool above = body[a] && body[b] && body[c];
                     int sa = above ? S(a) : 0, sb = above ? S(b) : 0, sc = above ? S(c) : 0;
                     bool pos1 = sa > 0 || sb > 0 || sc > 0, neg1 = sa < 0 || sb < 0 || sc < 0;
                     if (!(pos1 && neg1)) { output.Add(a); output.Add(b); output.Add(c); continue; }
