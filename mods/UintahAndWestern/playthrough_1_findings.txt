@@ -1,0 +1,63 @@
+Critical:
+
+- Ore cars are too heavy and too big!
+    - Best solution: 35ft gondolas for early ore cars
+    - May not need to be filled all the way to reach NG load-limits
+
+- No valid repair (overhaul) or sell destinations for locomotives.
+    - Dropdown says "None"
+    - Repair does work when parked in the spot, but can't waybill to it
+
+- I don't believe the Mount Royal Smelter contract is working - or it's not telling me how much copper it expects, which is bad. Whittier Sawmill does tell me how many logs it expects
+    - I haven't gotten as far as actually delivering a load to it ( see ore gons problem )
+- didn't really get paid for pax? first run to wellington, had a number of pax, but little pay
+- The Gn-24 is not strong enough initially; it can't take even four loaded ore cars up the Grasshopper Flat reverse grade even in perfect conditon.
+    - What to do about this? Maybe one more of them is in good repair?
+    
+High:
+- z-fighting on roof of general interchange shed
+- ore cars should initially be waybilled for the smelter / mine
+- dutch siding - "the track has changed since the waypoint was set"
+- should not immediately get hotbox; oil the cars. The vibe should be: railroad suddenly brought back into service this week. Long-term problems still problems, but short term we have stuff.
+- less equipment should be needing overhaul. Some should, but maybe 30% as much. Some should be close to needing overhaul.
+    - Vibe: some equipment is here from the 'old days', but some is newly bought for the mine's new expansion? Might need to refactor with this in mind.
+- If possible, Lake Fork Jct shouldn't exist until the junction does
+- If possible, the interchange tracks should "trickle-load" but only after a delay. First the load has to be delivered on the other side, *then* they can load.
+    - coal and oil may be an exception to this, things where there's just generally a stock kept
+- Pax train should possibly be wellington-based, initially?
+    - otherwise you run two day-trains out of Myton, one to each end, but the pax from the second (vernal) run can't reach wellington (4h timeout, can't wait for next day)
+- station agent windows not always findable, not usually in the bay window where I expect
+- waypoints struggle on a map this big; maybe 50mile limit?
+- ore gondolas
+
+Medium:
+- dyer initial ore cars not in the right place? Not under the loader
+- Myton elevator and stockyard not set up as industries
+- vernal coaling tower is way out of town for no reason. Also vernal location
+- either shouldn't have signs on the buidings at wellington, or they should take the player's railroad name ("U & W Freight agent" is hardcoded for U&W)
+- Ashley co-op has no structures
+- too much starting cash - should have maybe 10k, max 15k
+    - I was able to immediately buy two cars of repair parts, two car of coal, two Cn-25, one Pn-20 (which was WAY more costly), and two long pax cars with 5k left over
+- Immersive fast forward: should hide the camera cone while on map view.
+- "Wellington Repair Track" vs "Myton Shops" pick one, these names should match
+- Wellington Joint Depot -> Wellington Depot or Wellington Union Depot
+- Baldwin locomotive works - charges for repair parts when full, but fills before paying; could steal partial load?
+- need a way to distinguish Baldwin and Ewing repair parts - why do we even offer a choice here? I lean towards only keeping Baldwin; loading repair parts on a delivery track is awk
+- immrsive fast forward: when choosing what to follow, when you have to choose, choose the closest of the groupings
+- Should we add a Vernal/Dyer logging? Lots of trees here.
+- forest floor looks wrong; should be... foresty? and the trees are too uniform in the high-altitude forests
+    - In general I think we should put some effort into having several "biomes". Could be: high forest, borderland between high forest and desert, desert (current main biome - maybe two types?), valley floor, river bottom, what else?
+- Dyer: what about mining supplies? There's a track for them but I don't think they get ordered.
+- messed up trestle over creek, west of gate canyon (6:11 pm, 12/20/26 screenshot)
+- is Dyer a teleporting industry? If so, its loading track is too long
+- to help the player out, might want to start one hopper waybilled for myton coal, one for wellington coal, two boxcars waybilled repair parts to myton, and one to wellington repair track
+- passenger cars have non-decimal pax capacities - should match interior seats
+- some track should be in bad conditon. not a ton, but indicating deferred maintenance in trouble spots (bad bridge or three)
+- Shorter caboose? Maybe shorten the late wooden caboose? Bobber is weirdly proportioned, late wooden is better, but it's long
+- Wellington coaling tower's unload is on an important track. Suggest a siding for it. There may be space in the gap beside the tower.
+    - could arguably say this isn't a problem; welli will always have a switcher
+- Definitely still too many water and coaling towers. We really only need Welli and Myton for coal. Maybe four water towers total on the mainline
+- Still a surprising amount of rain, and it's really, like, misty when it happens? Hard to see
+
+Low:
+- we overuse the coal-bunker prop I think
