@@ -981430,8 +981430,8 @@
                 "name": "Mount Royal Smelter R1",
                 "loadId": "rr/copper-ore",
                 "carUnloadRate": 5000000.0,
-                "storageConsumptionRate": 1200000.0,
-                "maxStorage": 600000.0,
+                "storageConsumptionRate": 2400000.0,
+                "maxStorage": 1200000.0,
                 "orderAwayEmpties": false,
                 "orderLoads": false,
                 "trackSpans": [
@@ -983363,7 +983363,7 @@
                 "outputTerms": [
                   {
                     "loadId": "rr/copper-ore",
-                    "unitsPerDay": 1200000.0
+                    "unitsPerDay": 2400000.0
                   }
                 ],
                 "trackSpans": []
@@ -983381,7 +983381,7 @@
                 ],
                 "carLengthFeet": 36.0,
                 "productionRate": 0.0,
-                "maxStorage": 400000.0,
+                "maxStorage": 800000.0,
                 "orderEmpties": false,
                 "trackSpans": [
                   "empties"
