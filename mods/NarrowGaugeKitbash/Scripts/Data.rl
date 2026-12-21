@@ -216,7 +216,7 @@ func lateCaboose(definitions) {
 func oreGondola(definitions, gauge) {
     let id = gauge[0] == "" ? "dibujaron/gb-gondola3-ore-n3" : "dibujaron/gb-gondola3-ore" + gauge[0]
     definitions.modifyAs("rr/gb-gondola3", id, (item) => {
-        named(item, "Ore Gondola, 35 ft" + gauge[1], "35 ft wooden gondola in ore service, 20 tons, " + gauge[2] + " gauge")
+        named(item, "Drop-bottom Gondola, 35 ft" + gauge[1], "35 ft wooden drop-bottom gondola for ore, 20 tons, " + gauge[2] + " gauge")
         let d = item["definition"]
         d["carType"] = "GBO"
         d["weightEmpty"] = 15000
