@@ -49,6 +49,10 @@ SITES = {
     'dy': dict(plan='lore/dyer/plan.json', main='Dyer main (tail)', smooth=400.0,
                anchors={'N-vu-a5a3-076738': ([41971.217, 2981.33, 60115.366], [-1.596, 307.24, 0.0])},
                bridges=[]),
+    # Dyer ore track tail (lore/dyer/plan.py -> tail.json; 2026-12-21, playthrough 2): runs on from the ore track's end
+    # node (the plan's "switches" names it), a milestone (src/Progression.cs uw-sd-dyer-tail, S-yd-dt-*). Heights from
+    # its profile (0.5% down to the bumper). Run --site dy --write and plan.py first.
+    'dt': dict(plan='lore/dyer/tail.json', main='Ore track tail (milestone)', anchors={}, bridges=[]),
     # Dyer mine line (lore/dyer/mineline.py): 2 ft, standing alone from the adit into the mill's head house; its own
     # site so neither re-run renumbers the other. Heights from its profile.
     # rail_trim: the rail file stops this many metres short of the track's free end, so roadbed.py's flat bench (which

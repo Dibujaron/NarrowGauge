@@ -16,7 +16,8 @@ Gauge home-fleet interchanges (Map.json narrowGauge.homeFleet; that list's other
 "deliveryOnly" likewise: Interchange components that only receive bought equipment (narrowGauge.deliveryOnly).
 
 A span's track may also be "rail:<name>", a rail file in lore/terrain-survey (e.g. rail:rail-sd-vernal-house-00, from
-siding_to_map.py), metres from its first point; give "prefix" then for its segments. "at" may be [x, z].
+siding_to_map.py), metres from its first point; give "prefix" then for its segments ("prefix" may be a list: the site's
+own and another's, e.g. Dyer's ore track tail, rail:rail-yd-dt-00 on S-yd-dt-*). "at" may be [x, z].
 
 The area must exist (tools/places_to_map.py makes the uw-tp-* town areas and keeps their industries). Only the industries
 listed are replaced; others in the area are kept.
@@ -39,6 +40,7 @@ plan = json.load(open(os.path.join(here, 'plan.json'), encoding='utf-8')) if os.
 mp = os.path.join(ROOT, 'Data', 'Map.json')
 M = json.load(open(mp, encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
 pref = spec.get('prefix', f'S-yd-{a.site}-')   # a site of siding_to_map tracks gives its own, e.g. S-sd-vernal-house-
+if isinstance(pref, list): pref = tuple(pref)     # several: a site's milestone track of its own (Dyer: S-yd-dy- and the tail, S-yd-dt-)
 segs = {k: v for k, v in S.items() if k.startswith(pref)}
 if not segs: sys.exit(f'no {pref}* segments in Map.json: run yard_to_map.py --site {a.site} --write first')
 

@@ -582,17 +582,18 @@ if want('fd'):
 # ===================================================================================================================
 # Dyer: Mount Royal Copper's camp ("Camp Misery") below the mine, on a ~33% side hill at the top of the Vernal Sub.
 # The concentrator, ore bins, supply house and tram terminal are industry buildings for Western Structures (open,
-# lore/dyer/README.md); this is the camp: company boarding house and bunkhouses, the company store and office, the
-# superintendent's house, the depot's section house, cabins scattered where a bench can be dug. Steep ground: up to
+# lore/dyer/README.md); this is the camp: the mine office, the superintendent's house, the depot's section house,
+# cabins scattered where a bench can be dug. Steep ground: up to
 # 3.5 m of relief under a building is allowed (they stand on cribbed fronts).
 if want('dy'):
     c = np.array([41853.3, 60264.6]); S = place('dy', 'Dyer', box_around(c, 380))
     F = Frame(S, np.array([41925.0, 60150.0]), 'vu', toward=-35.8, half=600); rng = random.Random(1904)
-    camp = [(N_ + 'wp-y-cowley-section-house', 'Company boarding house'), (N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
-            (N_ + 'wp-y-carcross-general-store-red', 'Mount Royal company store'), ('rr/telegraph-office', 'Mine office'),
+    # No boarding house, bunkhouse or company store (2026-12-21, playthrough 2, author: "an awkward row of false-fronts
+    # ... unrealistic"): the three stood shoulder to shoulder facing the track, a main street in a mining camp.
+    camp = [('rr/telegraph-office', 'Mine office'),
             (N_ + 'cass-company-house-green-trim', "Superintendent's house"), (N_ + 'wp-y-section-house', 'Section house'),
             ('rr/utility-shed', 'Powder house'), (N_ + 'wp-y-carcross-coal-bin', 'Coal bin')]
-    for k, (ident, label) in enumerate(camp):
+    for k, (ident, label) in enumerate(camp, start=3):    # from 3: the three dropped kept their slots, the rest keep theirs
         for side in (1, -1):                               # the downhill side first (runaround's side), then above
             sp = spot(S, F, (-60 + 30 * k - 40, -60 + 30 * k + 40), (side * 16, side * 40), clear=6.0, size=12, step=4.0)
             if sp and place_free(S, ident, F.P(*sp), F.toward_track(int(np.sign(sp[1])), sp[0]), label=label, folder='Camp',

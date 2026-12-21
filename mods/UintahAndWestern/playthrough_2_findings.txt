@@ -1,0 +1,26 @@
+- engine #4 is out of place initially; should be in the wellington enginehouse *or* attached to pax train, or maybe just reversed where it is. Probably the latter is what you meant.
+- I meant for some cars to start out waybilled but empty (waybilled to be loaded). they started full instead
+	- and in some cases buried
+	- if they're gonna start full they should start on the loading tracks at least
+	- too much starting cash, if they start loaded
+- Immersive FF view-cone hide didn't work
+- Wellington may need a coach repair track if pax trains layover overnight
+- Ergonomically, some shorter tracks at wellington and myton would be nice. for runarounds. Also random storage tracks are handy.
+- (Screenshot, 4:12pm 12/21): The Wellington yard tracks here are awkwardly sinuous if you're going to the track where the loco is now. Should be a smooth ladder
+- Wellington Interchange shouldn't be a sell destination, only ewing
+- Given the possibility of loan, still too much starting cash. I should have to repair my existing equipment before immediately buying the next upgrade. Start me with like, 2k
+- Some track should be initially damaged to red (in the middle of yellow sections often)
+	- edit: never mind, I see there is some.
+- IFF: I think I just got switched as to which loco I was following, because one moved away from my camera and the other came closer. That choice should be made once, when FF starts
+- The main challenge here seems to be waiting for other equipment to arrive. Overhaul takes longer than ordering new equipment, so it seems like the initial equipment mostly only exists to sell...
+- Top of vernal wye is joined awkwardly
+- Dyer now has an awkward row of false-fronts in it for some reason; unrealistic
+- Dyer water tower requires the engine, before it turns, to back down the main line 3ft, get water, then go forward 3ft, then go turn
+- Dyer's dropoff point may not be long enough for long lategame trains. Could at least extend under the loaders, so the dropoff and pickup points touch.
+	- Alternative: a milestone to extend the tail track a few hundred more feet
+	- I think initially it should support leaving 8 cars, maybe 6 if 8 is too hard; but be extensible to more. 
+		- The smelter's passing siding suggests long trains.
+		- past 12 or 16 cars, we can maybe say you have to leave a shunter up there to deal with it (but where does it fuel, etc)
+- Need a midway crossover from the industry track at wellington to the yard tracks
+- !! Production stopped: mining supplies immediately for copper mine
+- caboose got hotbox immediately; nothing should be unoiled!

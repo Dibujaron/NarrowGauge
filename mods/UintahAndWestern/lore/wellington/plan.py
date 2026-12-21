@@ -123,7 +123,16 @@ F('Tail end', *P(s_wl - L_TAIL - 20, OFF_MAIN))
 # The ground falls ~0.9% west to east (1,651 m at s 700, 1,643 m at s 1700): grade the yard flatter, as at Myton.
 S_W, S_E = s_pt + 80, S_YE - 10                                            # A-D track's ends, yard throats inside them
 def cm(s_): return M.length() - (S_EWE - s_)                               # chainage on M of strip position s
-ADp = T(ladder_track(M, cm(s_pt + 40), cm(S_E), -4.5, R=150, frog=9.5, name='A-D track (double-ended; the run-around)', kind='pass'))
+# The engine ladder (punchlist, playthrough 2, item 10, 2026-12-21: the way into the enginehouse was "awkwardly sinuous",
+# three reverse curves in a row: off the main onto the A-D track, off that onto the service track, off that onto
+# enginehouse track 2). Now one No. 6 lead leaves the main north at the A-D track's old switch, and the A-D track, the
+# service track, enginehouse track 2 and the coach track each leave it on their own switch and curve once back parallel,
+# as the yard ladder does on the south side. The service track and track 2 end where they did (the enginehouse, the
+# coaling tower and the repair spans stand on their straights).
+EL_, EST = ladder(M, cm(s_pt + 40), [-4.5, -13.5, -18.0, -22.5], R=120, frog=9.5)
+EL_.name, EL_.kind = 'Engine ladder', 'engine'
+T(EL_)
+ADp = T(join(EST[0], turnout_to_offset(M, cm(S_E), -4.5, 0, R=150, frog=9.5, reverse=True), 'A-D track (double-ended; the run-around)', 'pass'))
 # Three yard tracks of ~200 m (author, 2026-12-10: "modest"). The dock lead is the west ladder's outermost track; the
 # docks need ~600 m of it, so it runs on east past the yard and returns to the main on its own switch.
 L_YARD = 200.0
@@ -158,8 +167,16 @@ for name, L, w in DOCKS:
 # ---- engine servicing: north of the A-D track, at the west end by the wye --------------------------------------------
 # Myton has the shops; Wellington lays engines over, and fuels the Soldier Creek helpers if they come (author,
 # 2026-12-09). A service track (ash pit, coal, water, sand) and a 2-stall enginehouse, with room for two more stalls.
-ES = T(turnout_to_offset(ADp, chain(ADp, *P(s_pt + 100, -51)), -9.0, 140, R=100, frog=14, name='Engine service track (ash pit, coal, water, sand)', kind='engine'))
-T(turnout_to_offset(ES, 65, -4.5, 100, R=80, frog=14, name='Enginehouse track 2', kind='engine'))   # past ES's own turnout curves (~61 m), so it runs parallel at 4.5 m (punchlist 26: from 60 m it splayed to 7-8.7 m)
+# Off the engine ladder (above; until 2026-12-21 the service track left the A-D track and track 2 the service track).
+# Both end where they always did (s 1399.46 and 1400.64): the enginehouse stands over their ends.
+def to_s(p, s_end):
+    p.straight(s_end - so(*p.end)[0]); return p
+EST[1].name, EST[1].kind = 'Engine service track (ash pit, coal, water, sand)', 'engine'; ES = T(to_s(EST[1], 1399.462))
+EST[2].name, EST[2].kind = 'Enginehouse track 2', 'engine'; T(to_s(EST[2], 1400.637))
+# Coach track (punchlist, playthrough 2, item 11: "Wellington may need a coach repair track if pax trains layover
+# overnight"): the ladder's last track, single-ended, 4.5 m north of track 2, ending 10 m short of the enginehouse's
+# doors (s 1376); room for three coaches on its straight. A repair track for passenger cars (industries.json).
+EST[3].name, EST[3].kind = 'Coach track (coach repair; single-ended)', 'engine'; T(to_s(EST[3], 1366.0))
 F('Ash pit', *P(s_pt + 150, -60)); F('Coal, water, sand', *P(s_pt + 190, -67))
 F('Enginehouse (2 stalls; room for 2 more)', *P(s_pt + 245, -63), BRG, 40, 12)
 
@@ -262,6 +279,26 @@ S_EW0, S_EW1 = 2318.0, 2440.0                                              # the
 OFF_EW_N, OFF_EW_S = OFF_MAIN - 4.75, -30.0 + 5.0                          # its north and south walls
 F('Ewing Locomotive Works: erecting shop, car shop', *P((S_EW0 + S_EW1) / 2, (OFF_EW_N + OFF_EW_S) / 2), BRG,
   S_EW1 - S_EW0, OFF_EW_S - OFF_EW_N)
+
+# ---- playthrough 2 (author, 2026-12-21): a crossover, a short run-around and a storage track ---------------------------
+# Item 13, "a midway crossover from the industry track at wellington to the yard tracks": No. 6, from the dock lead
+# (s 1375, 40 m west of the general dock's switch) back west onto Yard 3 (s 1328), midway along the yard (from s 1360
+# or 1350 the frog's rails stood 5 cm apart in height; the game allows ~3). A cut pulled off the docks heads straight
+# into the yard without running round by the west ladder.
+DLF = along(0, 3100, -28.5, '', '')
+T(turnout_to_offset(DLF, 1375.0, -4.5, 0, R=120, frog=9.5, name='Crossover (dock lead to Yard 3, midway)', kind='yard', reverse=True))
+# Item 12, "some shorter tracks ... for runarounds": a pair of No. 6 crossovers between the main and the A-D track, so
+# a short train runs around on the main between s 1400 and 1527 (127 m switch to switch: an engine and about six cars)
+# instead of over the A-D track's 900 m, as at Myton's mid-yard pair. East of the engine terminal: at s 1210-1342 the
+# A-D track's switches stood 10-25 m from the coaling tower, water column and diesel stand (service_to_map keeps 30 m);
+# from s 1395 the main's switch failed switch_check (frog rails 2 cm apart in height).
+T(turnout_to_offset(M, cm(1400.0), -4.5, 0, R=120, frog=9.5, name='Crossover 1 (main to A-D track: short run-around)', kind='pass'))
+T(turnout_to_offset(M, cm(1527.0), -4.5, 0, R=120, frog=9.5, name='Crossover 2 (main to A-D track: short run-around)', kind='pass', reverse=True))
+# ...and "random storage tracks are handy": a single-ended storage track off the A-D track north of it, east of the
+# enginehouse and the run-around (switch at s 1560, the dock tracks' R 100 turnout), parallel from about s 1605 to its
+# stub at s 1760.
+ST_ = turnout_to_offset(along(0, 3100, -51.0, '', ''), 1560.0, -4.5, 0, R=100, frog=12, name='Storage track (north of the A-D track; single-ended)', kind='spur')
+T(to_s(ST_, 1760.0))
 
 for path in (M, SP):
     for label, (x, z), b in path.marks:

@@ -47,6 +47,10 @@ Changes from the first sketch: the yard comes off the A-D track on real No. 6 la
 
 `tools/yard_to_map.py --site my` lays `plan.json` into `Data/Map.json` as yard track (`N-yd-my-*` / `S-yd-my-*`) and writes one `lore/terrain-survey/rail-yd-my-NN.npy` per track for `tools/roadbed.py` to carve. Without `--write` it only checks. It checks each switch (in the game, any node with three segments: its two diverging segments' rails have to cross within them, or there is no frog), tracks fouling each other without a switch, the steepest grades and the sharpest game curves. Heights follow the game ground (pre-carve copy), smoothed, plus the 0.6 m roadbed lift `mainline_to_map.py` uses. Tracks beside the main take the main's height, so the yard is level crosswise. Yard, passing, engine and spur tracks get full ballast; standard-gauge tracks are marked `standard`.
 
+### Run-around and storage track (2026-12-21)
+
+After playthrough 2 (author: "some shorter tracks at wellington and myton would be nice. for runarounds. Also random storage tracks are handy"), two tracks east of the main, on open ground between the wye and the house track. A **short run-around**, double-ended, 4.5 m east of the main, 150 m switch to switch (an engine and six or seven cars), and past it a **storage track**, single-ended, its switch at the south end (the yard's side), about 125 m of straight ending well short of the house track's switch. They are last in `plan.py`, so no other id changed. The mid-yard crossovers to the A-D track are still there.
+
 ## The town (2026-12-11, in the map)
 
 `python lore/myton/town/town.py [--write]` (from the mod folder) lays out the civilian town the way [Wellington's](../wellington/README.md#the-town-2026-12-11) is done (`tools/scenery.py`), as objects `my-town-*` in the editor folder Myton. [`town/site.jpg`](town/site.jpg) is the site (live terrain, the real town's streets from OSM, our track; `town/site.py`), [`town/town.jpg`](town/town.jpg), [`town/town-centre.jpg`](town/town-centre.jpg) and [`town/town-south.jpg`](town/town-south.jpg) the plan.

@@ -206,6 +206,15 @@ _sl_d = 25.4 + (_OFF_CT - _R_CT * (1 - math.cos(math.radians(25))) - 60.0 * (1 -
 _cx, _cz, _cb = point_on(SL, _sl_d)
 T(Path(_cx, _cz, _cb, 'Coal track (hoppers unload behind the coaling tower)', 'spur').curve(_R_CT, 25).straight(18.0))   # ends ~68 m: the diesel stand (72) and water tower (85) stand on this side too
 
+# Playthrough 2 (author, 2026-12-21, item 12: "some shorter tracks at wellington and myton would be nice. for runarounds.
+# Also random storage tracks are handy"). East of the main, where nothing stood between the wye and the house track:
+# a short run-around (150 m switch to switch: an engine and six or seven cars), and past it a single-ended storage track
+# (switch at its south end, the yard's side; the dock tracks' R 100 turnout at Wellington), ending well short of the
+# house track's switch (sO - 165). Last in the plan, so every id before them stays put.
+T(ladder_track(M, sO - 610, sO - 460, 4.5, R=150, frog=9.5, name='Short run-around (east of the main; double-ended)', kind='pass'))
+_st = turnout_to_offset(M, sO - 430, 4.5, 0, R=100, frog=12)
+T(turnout_to_offset(M, sO - 430, 4.5, 170.0 - _st.length(), R=100, frog=12, name='Storage track (east of the main; single-ended)', kind='spur'))
+
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],

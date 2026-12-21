@@ -53,13 +53,31 @@ lead, starts = ladder(M, LAD, [-4.5, -9.0], R=120, frog=9.5)
 lead.name, lead.kind = 'Mine ladder', 'spur'; T(lead)
 names = ['Ore track (loads, then the bins)', 'Supplies track (mining supplies in)']
 ends = [L - 25, LAD + 150]
-for p_, nm, s_end in zip(starts, names, ends):
+# The ore track runs on 15 m more, to 10 m short of the main's end (2026-12-21, playthrough 2: "the dropoff point may
+# not be long enough"), so the empties span (under the bins and past them) holds eight 35 ft ore gondolas. A straight of
+# its own, so the nodes of the old straight (where the starting loads and the spans stand) keep their places and ids.
+more = [15.0, 0.0]
+for p_, nm, s_end, extra in zip(starts, names, ends, more):
     p_.name, p_.kind = nm, 'spur'
     # run on parallel to the main up to s_end (measured along the main)
     x0, z0, _ = point_on(M, s_end); u = math.radians(p_.b)
     along = (x0 - p_.end[0]) * math.sin(u) + (z0 - p_.end[1]) * math.cos(u)
-    p_.straight(along); T(p_)
+    p_.straight(along)
+    if extra: p_.straight(extra)
+    T(p_)
 ore = [t for t in tracks if t.name.startswith('Ore track')][0]
+
+# Ore track tail, a milestone (playthrough 2, 2026-12-21; author: "a milestone to extend the tail track a few hundred
+# more feet"; eight cars at first, extensible to 12-16). It runs on from the ore track's stub end, ~86 m (280 ft), room
+# for eight more empties. Not part of this plan: its own yard_to_map site 'dt' (lore/dyer/tail.json, ids S-yd-dt-*),
+# so src/Progression.cs can make it a track group (uw-sd-dyer-tail), hidden until built. Straight ahead the ground
+# falls into the draw (16 m under the rail 90 m on); the rail-height contour bends left there, so the tail follows it:
+# 5 m straight, 30 deg left at R 80, 25 m, 10 deg right. Picked by a small grid search on the pre-carve ground
+# (2026-12-21): fills up to ~4.4 m, no cut, falling 0.5% to its end so cars stand toward the bumper. ~57 m below and
+# east of the 2 ft mine line.
+TAIL = Path(*ore.end, ore.b, 'Ore track tail (milestone)', 'spur')
+TAIL.straight(5).curve(80, -30).straight(25).curve(80, 10)
+TAIL_GRADE = -0.005
 
 # Turntable (punchlist, Dyer review, author 2026-12-13: no way to turn at the end of the line; the nearest are Myton's
 # wye and table, 148 km round trip tender-first). The game has one turntable model, a 30 m table (15 m pit radius,
@@ -112,3 +130,25 @@ json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), 
            'features': [{'name': f[0], 'x': round(f[1], 1), 'z': round(f[2], 1), 'bearing': round(f[3], 1), 'w': f[4], 'l': f[5]} for f in features]},
           open(os.path.join(HERE, 'plan.json'), 'w'), indent=1)
 print(f'{len(tracks)} tracks, {sum(p.length() for p in tracks):.0f} m of track; main {L:.0f} m, bearing {M.b % 360:.1f}')
+
+# ---- the tail milestone's own plan (yard_to_map --site dt): it starts on the ore track's end node, which must be in
+# Map.json already (run yard_to_map --site dy --write first, then this again): the anchor and the profile's first height.
+A = TAIL.array(); d = np.r_[0, np.cumsum(np.hypot(*np.diff(A, axis=0).T))]
+y_end_ore = None
+for nid, n in M_['graph']['nodes'].items():
+    if nid.startswith('N-yd-dy-') and math.hypot(n['position'][0] - A[0, 0], n['position'][2] - A[0, 1]) < 0.5:
+        y_end_ore, end_id = n['position'][1], nid
+q = np.arange(0, d[-1] + 1e-6, 10.0)
+rail_t = [(y_end_ore if y_end_ore is not None else y_end + 0.6) - 0.6 + TAIL_GRADE * s for s in q]
+g = [TER.height(float(np.interp(s, d, A[:, 0])), float(np.interp(s, d, A[:, 1]))) - r for s, r in zip(q, rail_t)]
+print(f'{TAIL.name:40s} {d[-1]:6.0f} m  ground-rail: ' + ' '.join(f'{h:5.1f}' for h in g))
+if y_end_ore is None:
+    print('the ore track\'s end node is not in Map.json yet: tail.json not written (yard_to_map --site dy --write, then rerun)')
+else:
+    json.dump({'_doc': 'Dyer ore track tail, a milestone (uw-sd-dyer-tail): written by lore/dyer/plan.py, laid by tools/yard_to_map.py --site dt.',
+               'tracks': [{'name': TAIL.name, 'kind': TAIL.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in TAIL.pts],
+                           'verts': [[round(a, 3), round(c, 3), round(b % 360, 4)] for a, c, b in TAIL.verts],
+                           'profile': [[0.0, round(y_end_ore, 3)], [round(float(d[-1]), 2), round(y_end_ore + TAIL_GRADE * float(d[-1]), 3)]]}],
+               'switches': [end_id], 'features': []},
+              open(os.path.join(HERE, 'tail.json'), 'w'), indent=1)
+    print(f'tail.json: {d[-1]:.0f} m from {end_id}')

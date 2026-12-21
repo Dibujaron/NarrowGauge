@@ -71,7 +71,8 @@ Offsets north of the Rio Grande main:
 | -33, -37.5, -42 | Yard 1–3 (sorting for the docks) |
 | -46.5 | 3 ft main |
 | -51 | A-D track (double-ended) |
-| -60, -64.5 | Engine service track, enginehouse track 2 |
+| -55.5 | Storage track (2026-12-21; s 1605-1760, off the A-D track) |
+| -60, -64.5, -69 | Engine service track, enginehouse track 2, coach track (2026-12-21) |
 
 From west to east:
 
@@ -117,6 +118,16 @@ The main line (the terrain session's `N-ml-*`) now stops at km 0.326 on n3t's va
 Changes from the first sketch: real No. 6 ladders for the yard (one lead each end, a switch about every 27 m; the sketch's tracks crossed each other), and docks 60 m apart so each stub's turnout clears the next. That needed about 400 m more strip, so **Ewing's works moved east to s 2220-2330**. The Rio Grande follows the exact tangent through the strip (s 350-2650), since all its turnouts come off it. Outside that it follows OSM.
 
 `tools/yard_to_map.py --site we` lays `plan.json` into `Data/Map.json` as yard track (`N-yd-we-*` / `S-yd-we-*`) and writes one `lore/terrain-survey/rail-yd-we-NN.npy` per track for `tools/roadbed.py` to carve. Without `--write` it only checks. It checks each switch (in the game, any node with three segments: its two diverging segments' rails have to cross within them, or there is no frog), tracks fouling each other without a switch, the steepest grades and the sharpest game curves. Heights follow the game ground (pre-carve copy), smoothed, plus the 0.6 m roadbed lift `mainline_to_map.py` uses. Tracks beside the main take the main's height, so the yard is level crosswise. Yard, passing, engine and spur tracks get full ballast; standard-gauge tracks are marked `standard`.
+
+### Playthrough 2 changes (2026-12-21)
+
+From the author's second playthrough (`lore/beta-punchlist.md`, items 10-13). Positions are `plan.py`'s s along the Rio Grande tangent.
+
+- **Engine ladder.** The way into the enginehouse was "awkwardly sinuous": the service track left the A-D track and enginehouse track 2 left the service track, so an engine bound for track 2 took three reverse curves in a row. Now one No. 6 lead (R 120) leaves the main north at s 1137, where the A-D track's switch was, and the A-D track, the service track, track 2 and the coach track each leave it on their own switch, as the yard ladder does on the south side. The service track and track 2 end where they did, so the enginehouse, coaling tower, water column, diesel stand and repair spans stand where they stood (their metres along the tracks changed: `industries.json`, `../engine-service.json`).
+- **Coach track** (coach repair): the ladder's last track, single-ended, 4.5 m north of track 2, about 75 m of straight ending 10 m short of the enginehouse doors (s 1366). A second RepairTrack in Wellington Shops, "Wellington Coach Track", for passenger cars (P*).
+- **Short run-around**: a pair of No. 6 crossovers between the main and the A-D track, the main's switches at s 1400 and 1527 (127 m), east of the engine terminal. Nearer it, the A-D track's switches stood within 30 m of the coaling tower and water column.
+- **Storage track**: single-ended, off the A-D track to the north (switch s 1560, R 100), straight from about s 1605 to its stub at s 1760.
+- **Yard crossover**: a No. 6 crossover from the dock lead (s 1375) back west onto Yard 3 (s 1328), midway along the yard, so a cut off the docks goes into the yard without running round by the west ladder. At s 1360 and 1350 its frog's rails stood 5 cm apart in height.
 
 ## The smelter on the bluff (2026-12-12)
 

@@ -42,6 +42,8 @@ ap.add_argument('--frog', type=float, default=10.0, help='apex switch angle (deg
 ap.add_argument('--rmin', type=float, default=55.0, help='smallest leg radius (m); the branches run 3 ft engines')
 ap.add_argument('--grade', type=float, default=0.03, help='steepest grade on the legs and the tail')
 ap.add_argument('--show', action='store_true', help='draw the fit (lore/wyes/<site>.png)')
+ap.add_argument('--tangent-apex', action='store_true', help="leg 2 curves into the apex switch tangent (2026-12-21, Vernal); without it, the old straight run in at the frog angle")
+ap.add_argument('--keep', action='store_true', help="keep the switch pair, side, radius and tail angle of the site's current lore/wyes/<site>.json (re-shape only)")
 a = ap.parse_args()
 S = SITES[a.site]
 M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))
@@ -84,8 +86,17 @@ def build(k1, k2, side, R, tail, th=90.0):
     if abs(np.linalg.det(Mx)) < 1e-6: return None
     t1, t2 = np.linalg.solve(Mx, np.array([x2 - x1, z2 - z1]))
     if t1 < 0 or t2 < 12.0: return None                                      # the apex past leg 1's curve, 12 m of straight on leg 2
-    L1.straight(t1).mark('apex'); L1.straight(tail).mark('tail end')
-    L2.straight(t2)
+    # Leg 2 meets leg 1 tangent, on a curve of the frog angle ending at the apex switch, as a turnout's diverging route
+    # does. It used to run straight into it at the frog angle, and the game, which gives a switch's three segments the
+    # node's one heading, bent that last straight into a reverse kink (author, playthrough 2, 2026-12-21: "top of vernal
+    # wye is joined awkwardly"). The curve's tangent length moves the apex that far on along leg 1.
+    tt = R * math.tan(math.radians(a.frog) / 2)
+    if a.tangent_apex:
+        L1.straight(t1 + tt).mark('apex'); L1.straight(tail).mark('tail end')
+        L2.straight(t2 - tt).curve(R, -side * a.frog)
+    else:
+        L1.straight(t1).mark('apex'); L1.straight(tail).mark('tail end')
+        L2.straight(t2)
     return L1, L2, t1
 
 def price(L1, L2, z1, z2):
@@ -102,7 +113,16 @@ def price(L1, L2, z1, z2):
     return float(np.abs(dev).sum() * 5.0 * 4.0), grade, sum(wet(x, z) for x, z in P), float(np.abs(dev).max())
 
 best = []
-for i, k1 in enumerate(line):
+if a.keep:                          # the current fit's own choices, from its json: only the shape changes
+    _cur = json.load(open(os.path.join(HERE, f'{a.site}.json')))
+    k1, k2 = _cur['switches']; _V = _cur['tracks'][0]['verts']
+    _turn = (_V[-1][2] - _V[0][2] + 180) % 360 - 180; side, th = (1 if _turn > 0 else -1), round(abs(_turn), 6)
+    _d = abs((_V[1][2] - _V[0][2] + 180) % 360 - 180); R = math.dist(_V[0][:2], _V[1][:2]) / (2 * math.sin(math.radians(_d) / 2))
+    r = build(k1, k2, side, R, S['tail'], th)
+    if r is None: sys.exit('--keep: the current fit no longer builds')
+    vol, grade, nw, dmax = price(r[0], r[1], 0, 0)
+    best = [(0.0, vol, grade, nw, dmax, k1, k2, side, R, r[2], th)]
+for i, k1 in ([] if a.keep else enumerate(line)):
     for k2 in line[i + 1:]:
         if deg.get(k1, 0) != 2 or deg.get(k2, 0) != 2: continue
         if abs((N[k1]['rotation'][1] - N[k2]['rotation'][1] + 180) % 360 - 180) > 0.5: continue   # one straight

@@ -216,6 +216,12 @@ namespace UintahAndWestern
                 "Nine Mile Gravel Pit",
                 "Nine Mile Subdivision, km 56: open a gravel pit in the Sheep Canyon fan, across from the Sheep Canyon siding. A lead, a run-around and four loading tracks on a bench beside the pit. Ballast and concrete for the road and for sale, without hauling it from Wellington.",
                 750),
+            // lore/dyer (playthrough 2, 2026-12-21): the ore track's tail, ~85 m on past its stub end along the hill
+            // (yard_to_map site dt, lore/dyer/tail.json). The mine's empties span holds eight ore gondolas; with the tail,
+            // sixteen (its own span, empties-x, in the bins' inputSpans). Id uw-sd-: listed under Mainline Improvements.
+            ("uw-sd-dyer-tail", "S-yd-dt-", Array.Empty<string>(), Array.Empty<string>(), "Dyer Ore Track Extension",
+                "Vernal Subdivision, Dyer: run the mine's ore track on past its bumper along the hillside, about 280 ft, so a long ore train can leave sixteen empties for the bins instead of eight.",
+                SidingCost),
         };
 
         // Logging lines as milestones (the logging session's spec, 2026-12-14; lore/logging): like IndustrySpurs, but the track
@@ -770,7 +776,18 @@ namespace UintahAndWestern
             ["Work coach"] = new[] { (0.55f, 1.20f) },
             ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
             ["Coach"] = new[] { (0.72f, 0.90f), (0.60f, 1.40f) },
-            ["Freight"] = new[] { (0.74f, 0.80f), (0.58f, 1.30f), (0.66f, 1.10f), (0.49f, 2.10f), (0.81f, 0.60f), (0.61f, 1.60f) },
+            // Rolling stock that runs hard from the first day kept clear of the oil trap (playthrough 2, 2026-12-21: "caboose
+            // got hotbox immediately; nothing should be unoiled!"). Every car starts fully oiled; Player.log shows the
+            // caboose (then 0.72, a Coach row) ran 351 km to oil 0, and ore car 604 (then 0.49, a Freight row) burned 71% of
+            // its oil in 85 km. Oil use per mile rises steeply as condition falls (Config.oilUsePerMileForCondition with
+            // serviceDistanceConditionMultiplier): a car at 0.49 is below 50% oil, where hotboxes start, after about 40
+            // miles; at 0.72 after about 80; at 0.85 or better after 95-100, which is one leg, Wellington - Myton or
+            // Myton - Dyer, on one oiling. So the cabooses (kept up: the crews live in them) and the ore cars (bought new
+            // for the mine's expansion) start in good order, and no freight car starts below 0.6 (60 miles). The
+            // overhaul intervals, which make "many things require overhaul soon", are unchanged.
+            ["Caboose"] = new[] { (0.88f, 0.45f), (0.85f, 0.60f) },
+            ["Ore car"] = new[] { (0.93f, 0.15f), (0.91f, 0.20f), (0.92f, 0.10f), (0.90f, 0.25f) },
+            ["Freight"] = new[] { (0.74f, 0.80f), (0.60f, 1.30f), (0.66f, 1.10f), (0.60f, 2.10f), (0.81f, 0.60f), (0.61f, 1.60f) },
         };
 
         private static readonly Dictionary<string, string> WearClass = new Dictionary<string, string>
@@ -780,8 +797,8 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
-            [Coach] = "Coach", [Caboose] = "Coach",
-            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Freight",
+            [Coach] = "Coach", [Caboose] = "Caboose",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Ore car",
             [FreeGondola] = "Freight",
         };
 
@@ -811,10 +828,11 @@ namespace UintahAndWestern
                 setup.identifier = SetupId;
                 // What the old management left in the bank. Was $38,640, which bought two Cn-25s, a Pn-20, two coaches and
                 // four carloads on day one (author, 2026-12-20, playthrough 1: "too much starting cash - should have maybe
-                // 10k, max 15k"). $11,850: one secondhand engine (a Gn-24 is ~$9,200) or a season of sidings ($250), a
-                // branch stage ($1,000-1,500) and carloads of parts and coal, not both. The day's coal and repair parts
-                // are already on the rails, waybilled (WearFleet), so the money is for growing, not for getting going.
-                setup.initialMoney = 11850;
+                // 10k, max 15k"), then $11,850 for a day. $2,000 since playthrough 2 (author, 2026-12-21: "Given the
+                // possibility of loan, still too much starting cash. I should have to repair my existing equipment before
+                // immediately buying the next upgrade. Start me with like, 2k"): enough for the first coal and parts and
+                // the shop crews' wages, not for an engine; a new one means a loan.
+                setup.initialMoney = 2000;
                 setup.spawnPoint = spawn;
                 setup.showTutorial = false;
                 if (!fleet)
@@ -840,24 +858,31 @@ namespace UintahAndWestern
                     // The passenger train is Wellington-based (author, 2026-12-20, playthrough 1: from Myton "the pax from
                     // the second (vernal) run can't reach wellington (4h timeout)"): An-17 4 and the two coaches on the
                     // Wellington station track (278 m between its switches; the platform is 90-215 m from its west switch).
-                    // The coaches on the platform, 171-199 m; the engine 226-247 m (31 m clear of the east switch, on one
-                    // segment either way), its front toward the coaches. Listed first so it is An-17 No. 4 (RoadNumbers).
-                    Placement(go.transform, "S-yd-we-7776-0391|a|2.0", new[] { An17[0] }, new[] { "S-yd-we-7776-0391" }, EngineLength),
-                    Placement(go.transform, "S-yd-we-973c-0389|b|4.0", new[] { Coach, Coach }, new[] { "S-yd-we-973c-0389" }, 2 * 14f),
+                    // One cut, coupled: the engine's front at 230 m, facing east (out toward Myton), its tender against the
+                    // coaches, which stand on the platform at about 186-213 m. Until 2026-12-21 the engine stood apart at
+                    // 226-247 m with its front toward the coaches, so it faced the wrong way for its train (author,
+                    // playthrough 2: "engine #4 is out of place initially ... maybe just reversed where it is"). The cut
+                    // trails west from the marker, so its far end must land on the platform segment (973c). Listed first
+                    // so it is An-17 No. 4 (RoadNumbers).
+                    Placement(go.transform, "S-yd-we-7776-0391|a|6.0", new[] { An17[0], Coach, Coach }, new[] { "S-yd-we-973c-0389" }, EngineLength + 2 * 14f),
                     // The other An-17 in Myton roundhouse stall 1, for the Myton - Vernal mixed.
                     Placement(go.transform, "S-yd-my-0238-0364|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
                     Placement(go.transform, "S-yd-my-65f0-0392|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
-                    // Wellington, enginehouse track 2 (138 m stub; the engine service track was too short and fouled
-                    // a switch): the Gn-16 nosing out of the enginehouse so a new player sees it (author, 2026-12-14): the cut
-                    // runs from the marker toward the stub, 12-33 m; the doors are at 24 m, so the engine stands outside and
-                    // the tender inside. Tender toward the bumper, facing out. (33.3 m segment: a marker past it would land on
-                    // the next segment and the fit check would flip the cut.)
-                    Placement(go.transform, "S-yd-we-127a-0383|b|33.0", new[] { Gn16[0] }, new[] { "S-yd-we-127a-0383" }, EngineLength),
+                    // Wellington, enginehouse track 2 (156 m stub off the engine ladder since 2026-12-21; the engine service
+                    // track was too short and fouled a switch): the Gn-16 nosing out of the enginehouse so a new player sees it
+                    // (author, 2026-12-14): the cut runs from the marker toward the stub, 12-33 m; the doors are at 24 m, so the
+                    // engine stands outside and the tender inside. Tender toward the bumper, facing out. (The last segment,
+                    // 45.4 m since the engine ladder; was 127a-0383, 33.3 m: a marker past it would land on the next segment
+                    // and the fit check would flip the cut.)
+                    Placement(go.transform, "S-yd-we-2a87-0529|b|33.0", new[] { Gn16[0] }, new[] { "S-yd-we-2a87-0529" }, EngineLength),
                     // Wellington Yard 1 (301 m clear between its ladders): seven boxcars and two flats (the second, author 2026-12-17), mid-track (2026-12-14: from 2 m
-                    // off the east ladder they fouled its switches), the cut's east end 73 m in.
+                    // off the east ladder they fouled its switches), the cut's east end 73 m in. The cut trails west from the
+                    // marker, so the first car listed is at the east (ladder) end: the three 35 ft boxcars billed to the dock
+                    // for repair parts (FirstLoads) lead, so they can be pulled without digging (author, 2026-12-21,
+                    // playthrough 2: the first loads were "in some cases buried").
                     Placement(go.transform, "S-yd-we-27d9-0290|b|30.0",
-                        new[] { Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Flatcar, Flatcar },
+                        new[] { Boxcar40, Boxcar40, Boxcar40, Boxcar36, Boxcar40, Boxcar36, Boxcar36, Flatcar, Flatcar },
                         WellingtonYard1, 9 * 13f),
                     // Myton Yard 2 (358 m), mid-track (author, 2026-12-14: so the first train can leave Myton with cars): three
                     // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder; and the two free gondolas (author,
@@ -879,8 +904,9 @@ namespace UintahAndWestern
                     // marker toward the switch (DyerLoads: the far end must land there, not toward the bins).
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), MytonYard3, OreTrainCars * OreCarLength),
                     Placement(go.transform, "S-yd-dy-f891-0034|a|36.5", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), DyerLoads, OreTrainCars * OreCarLength),
-                    // Wellington Yard 2 (287 m): two more boxcars and three hoppers (two loaded with coal, WearFleet).
-                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Boxcar40, Boxcar36, Hopper, Hopper, Hopper },
+                    // Wellington Yard 2 (287 m): three hoppers and two more boxcars. The hoppers at the east (ladder) end,
+                    // the first two billed empty to the coal dock (FirstLoads); they were behind the boxcars until 2026-12-21.
+                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36 },
                         WellingtonYard2, 2 * 13f + 3 * 12f),
                 }.Where(p => p != null).ToArray();
                 // The MoW yard starts with some stock (author, 2026-12-17: "six carloads ballast, three carloads ties, two
@@ -904,6 +930,18 @@ namespace UintahAndWestern
                         carLoads = (float)Math.Round(c.maxLb * (0.35 + 0.15 * rng.NextDouble()) / coal.NominalQuantityPerCarLoad, 2),
                     })).ToArray();
                 else Loader.LogError("Setup: no rr/coal load; the coaling towers start empty");
+                // The copper mine's supply house starts full (author, 2026-12-21, playthrough 2: "!! Production stopped:
+                // mining supplies immediately for copper mine"). Its formula (lore/dyer/industries.json) burns mining
+                // supplies only while it makes ore, about 3,000 lb a car of ore, and stops the moment its storage is empty,
+                // which at the start it was. 80,000 lb (the supply unloader's maxStorage, a boxcar) is about 26 cars of
+                // ore, a week of the first contract, so the first boxcar of supplies has time to come up from Wellington.
+                if (Model.Ops.Definition.CarLoadLibrary.TryGetLoad(MiningSupplies, out var supplies) && supplies.NominalQuantityPerCarLoad > 0)
+                    setup.initialIndustryStorage = setup.initialIndustryStorage.Append(new SetupDescriptor.InitialIndustryStorage
+                    {
+                        componentId = DyerSupplies, loadId = MiningSupplies,
+                        carLoads = (float)Math.Round(DyerSuppliesLb / supplies.NominalQuantityPerCarLoad, 3),
+                    }).ToArray();
+                else Loader.LogError($"Setup: no {MiningSupplies} load; the Dyer mine starts without supplies");
                 Loader.Log("Setup: starting stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.componentId} {s.loadId} {s.carLoads:0.00}")));
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
@@ -918,6 +956,9 @@ namespace UintahAndWestern
         {
             (WellingtonCoal, 300000f), (MytonCoal, 300000f),
         };
+        // The Dyer mine's supply house (its "sup" unloader shares storage with the formula), filled to its maxStorage.
+        private const string DyerSupplies = "uw-dyer-mine.sup", MiningSupplies = "rr/mining-supplies";
+        private const float DyerSuppliesLb = 80000f;
         // Repair parts (author, 2026-12-20, playthrough 1: "two boxcars waybilled repair parts to myton, and one to wellington
         // repair track"): the parts unloaders of the two repair industries (lore/myton and lore/wellington industries.json).
         private const string MytonParts = "uw-myton-shops.parts", WellingtonParts = "uw-wellington-enginehouse.parts";
@@ -1013,19 +1054,26 @@ namespace UintahAndWestern
             [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [FreeGondola] = 451, [Hopper] = 501, [OreCar] = 601,
         };
 
-        // First loads, waybilled (author, 2026-12-20, playthrough 1: "to help the player out, might want to start one hopper
-        // waybilled for myton coal, one for wellington coal, two boxcars waybilled repair parts to myton, and one to
-        // wellington repair track"): by identifier and placement index, the load and its destination (an industry
-        // component). All in the Wellington yards, as if they came over the transfer docks this week. Free waybills (no
-        // payment, no origin), as the game's own auto waybills; once unloaded the cars go back to the home fleet.
-        private static readonly (string car, int index, string load, string destination)[] FirstLoads =
+        // First loads (author, 2026-12-20, playthrough 1: "to help the player out, might want to start one hopper waybilled
+        // for myton coal, one for wellington coal, two boxcars waybilled repair parts to myton, and one to wellington repair
+        // track"): by identifier and placement index, the load, the seller that fills it at the Wellington docks (an
+        // IndustrySeller on the interchange's industry, lore/wellington/industries.json) and where it goes once full.
+        // Since playthrough 2 (author, 2026-12-21: "I meant for some cars to start out waybilled but empty (waybilled to be
+        // loaded). they started full instead ... too much starting cash, if they start loaded") each starts EMPTY at the
+        // ladder end of its Wellington yard track, billed to its seller; the player spots it at the dock, pays for the
+        // load as it fills (Narrow Gauge: sellers charge before loading), and FirstOrders bills it on to its destination.
+        // Free waybills (no payment, no origin), as the game's own auto waybills; once unloaded the cars go back to the
+        // home fleet.
+        private static readonly (string car, int index, string load, string seller, string destination)[] FirstLoads =
         {
-            (Hopper, 0, "rr/coal", MytonCoal),             // Wellington Yard 2
-            (Hopper, 1, "rr/coal", WellingtonCoal),
-            (Boxcar40, 0, "rr/repair-parts", MytonParts),  // Wellington Yard 1
-            (Boxcar40, 1, "rr/repair-parts", MytonParts),
-            (Boxcar40, 2, "rr/repair-parts", WellingtonParts),
+            (Hopper, 0, "rr/coal", CoalSeller, MytonCoal),                 // Wellington Yard 2, east end
+            (Hopper, 1, "rr/coal", CoalSeller, WellingtonCoal),
+            (Boxcar40, 0, "rr/repair-parts", PartsSeller, MytonParts),     // Wellington Yard 1, east end
+            (Boxcar40, 1, "rr/repair-parts", PartsSeller, MytonParts),
+            (Boxcar40, 2, "rr/repair-parts", PartsSeller, WellingtonParts),
         };
+        // Carbon County Fuel Co. at the bulk transload, Baldwin Locomotive Works at the general dock.
+        private const string CoalSeller = "uw-wellington-interchange.coal", PartsSeller = "uw-wellington-interchange.repair-parts";
         private const int FirstLoadGraceDays = 3;
 
         // The work train starts part loaded (author, 2026-12-14), one row per gondola in placement order: load, share full.
@@ -1036,10 +1084,10 @@ namespace UintahAndWestern
 
         /// <summary>
         /// The ore cars' auto destinations (empty to the Dyer bins, loaded to the smelter), which also waybill each car for
-        /// where it is going (CarOpsExtensions.SetAutoDestinationAndWaybill); then the first coal and repair-parts loads,
-        /// loaded and waybilled to their unloaders.
+        /// where it is going (CarOpsExtensions.SetAutoDestinationAndWaybill); then the first coal and repair-parts orders,
+        /// empty and billed to the sellers that fill them (FirstLoads).
         /// </summary>
-        private static void WaybillFirstLoads(List<Car> oreCars, List<(Car car, string load, string destination)> firstLoads)
+        private static void WaybillFirstLoads(List<Car> oreCars, List<(Car car, string load, string seller, string destination)> firstLoads)
         {
             var ops = OpsController.Shared;
             if (ops == null) { Loader.LogError("Setup: no OpsController; no waybills"); return; }
@@ -1074,16 +1122,17 @@ namespace UintahAndWestern
                 if (car.Waybill.HasValue) ore++;
             }
             int other = 0;
-            foreach (var (car, loadId, destination) in firstLoads)
+            foreach (var (car, loadId, seller, destination) in firstLoads)
             {
-                var pos = Resolve(destination);
-                if (pos == null) continue;
-                LoadWorkCar(car, (loadId, 1f));
-                if (car.IsLoadEmpty()) continue; // LoadWorkCar logged why
-                car.SetWaybill(new Waybill(TimeWeather.Now, null, pos.Value, 0, completed: false, null, FirstLoadGraceDays));
+                var at = Resolve(seller);
+                if (at == null || Resolve(destination) == null) continue;
+                if (!ops.CanWaybillTo(car, at.Value)) { Loader.LogError($"Setup: {car.DisplayName} ({car.CarType}) can't be billed to {seller}"); continue; }
+                // empty, billed to the dock to be filled; FirstOrders sends it on when the seller has filled it
+                car.SetWaybill(new Waybill(TimeWeather.Now, null, at.Value, 0, completed: false, null, FirstLoadGraceDays));
+                FirstOrders.Set(car, loadId, destination);
                 other++;
             }
-            Loader.Log($"Setup: {ore} of {oreCars.Count} ore car(s) waybilled ({DyerOreLoader} empty, {SmelterOre} loaded); {other} of {firstLoads.Count} first load(s) waybilled");
+            Loader.Log($"Setup: {ore} of {oreCars.Count} ore car(s) waybilled ({DyerOreLoader} empty, {SmelterOre} loaded); {other} of {firstLoads.Count} first order(s) billed empty to their sellers");
         }
 
         private static void Renumber(Car car, string number)
@@ -1111,7 +1160,7 @@ namespace UintahAndWestern
             var log = new List<string>();
             var numbering = new List<(Car car, string number)>();
             var oreCars = new List<Car>();
-            var firstLoads = new List<(Car car, string load, string destination)>();
+            var firstLoads = new List<(Car car, string load, string seller, string destination)>();
             foreach (Car car in TrainController.Shared.Cars)
             {
                 string id = car.DefinitionInfo.Identifier;
@@ -1150,7 +1199,7 @@ namespace UintahAndWestern
                     oreCars.Add(car);
                 }
                 foreach (var first in FirstLoads)
-                    if (first.car == id && first.index == i) firstLoads.Add((car, first.load, first.destination));
+                    if (first.car == id && first.index == i) firstLoads.Add((car, first.load, first.seller, first.destination));
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
                 if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
