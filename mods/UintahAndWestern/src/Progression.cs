@@ -33,7 +33,7 @@ namespace UintahAndWestern
     /// So far (2026-12-12): the branches as milestones, two stages each, and the starting fleet at Myton and
     /// Wellington, worn but on the rails. Since playthrough 1 (author, 2026-12-20): the road was "suddenly brought back
     /// into service this week. Long-term problems still problems, but short term we have stuff": cars oiled, engines
-    /// fuelled, the first loads waybilled, and only the old-days equipment worn (see <see cref="Wear"/>).
+    /// fuelled, the first loads waybilled; the fleet still worn (see <see cref="Wear"/>).
     /// </summary>
     internal static class UwProgression
     {
@@ -752,37 +752,19 @@ namespace UintahAndWestern
         /// repeats): condition, and overhaul intervals run since the last overhaul. Each full interval takes 10% off the
         /// repair cap: under 1 is not yet due, 1.x repairs to 90%, 2.x to 80%, 3.x to 70%.
         ///
-        /// Playthrough 1 (author, 2026-12-20: "less equipment should be needing overhaul. Some should, but maybe 30% as
-        /// much. Some should be close to needing overhaul. Vibe: some equipment is here from the 'old days', but some is
-        /// newly bought for the mine's new expansion"). The fleet's story now: the old days' equipment (the An-17s, the
-        /// Gn-16, the work train, the coaches and cabooses, the 35 ft boxcars and the flats) is worn, a few of each overdue
-        /// and a few close; what came with the ore traffic (the Gn-24s, the 36 ft boxcars) is kept up; what was bought for
-        /// the mine's expansion (the ore gondolas, the coal hoppers, the two free gondolas) is nearly new. 9 of the 46
-        /// cars are due (was 29 of 42), 5 more within 0.15 of due. Conditions stay at 0.6 or more so a car holds its oil
-        /// for a Wellington - Myton run (Config.oilUsePerMileForCondition: ~0.8%/mile at 0.6, ~0.5% at 0.9; a hotbox
-        /// becomes possible below 50% oil, Config.hotboxChanceForOil).
+        /// The 2026-12-12 table. A lighter one (9 of 46 cars due, both Gn-24s good) was tried on 2026-12-20 after
+        /// playthrough 1 and dropped the next day (author, 2026-12-21: "I like that many things require overhaul soon ...
+        /// go back to what we had"; and since one Gn-24 takes the whole ore train to Wellington, only one is serviceable).
         /// </summary>
         private static readonly Dictionary<string, (float condition, float intervals)[]> Wear = new Dictionary<string, (float, float)[]>
         {
-            // Engines. Gn-24s 6 and 7 came with the ore traffic and are kept up; the author's "maybe one more of them is in
-            // good repair" (both now on the Myton ready track). An-17 4 (Wellington, the passenger engine) close to due;
-            // 5 (Myton stall 1) just overdue. The Gn-16, bought secondhand as the Wellington switcher, the most neglected.
-            ["Gn-24"] = new[] { (0.88f, 0.55f), (0.84f, 0.85f) },
-            ["An-17"] = new[] { (0.80f, 0.90f), (0.66f, 1.35f) },
-            ["Gn-16"] = new[] { (0.62f, 2.10f) },
-            // Old days
-            ["Work coach"] = new[] { (0.64f, 1.20f) },
-            ["Gondola"] = new[] { (0.74f, 0.60f), (0.64f, 1.25f), (0.70f, 0.90f), (0.76f, 0.50f) },   // the work gondolas
-            ["Coach"] = new[] { (0.78f, 0.75f), (0.72f, 0.92f) },
-            ["Caboose"] = new[] { (0.80f, 0.60f), (0.70f, 1.05f) },
-            ["Boxcar35"] = new[] { (0.72f, 0.80f), (0.66f, 1.15f), (0.75f, 0.70f), (0.63f, 1.30f), (0.78f, 0.55f), (0.68f, 0.95f), (0.74f, 0.65f) },
-            ["Flat"] = new[] { (0.72f, 0.75f), (0.64f, 1.10f), (0.76f, 0.60f) },
-            // With the ore traffic
-            ["Boxcar36"] = new[] { (0.82f, 0.45f), (0.78f, 0.60f), (0.74f, 1.05f), (0.84f, 0.35f), (0.80f, 0.50f) },
-            // New for the mine's expansion (over 0.925 the game wears a car fast, Config.wearPerMileForCondition)
-            ["Hopper"] = new[] { (0.95f, 0.10f), (0.93f, 0.15f), (0.94f, 0.12f) },
-            ["Free gondola"] = new[] { (0.93f, 0.15f), (0.92f, 0.20f) },
-            ["Ore car"] = new[] { (0.97f, 0.03f), (0.96f, 0.05f), (0.97f, 0.04f), (0.95f, 0.06f), (0.96f, 0.03f), (0.97f, 0.05f) },
+            ["Gn-24"] = new[] { (0.78f, 0.70f), (0.48f, 2.15f) }, // one kept up; one run hard and well overdue
+            ["An-17"] = new[] { (0.86f, 1.05f), (0.58f, 1.50f) }, // the passenger engines: the good one just due
+            ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
+            ["Work coach"] = new[] { (0.55f, 1.20f) },
+            ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
+            ["Coach"] = new[] { (0.72f, 0.90f), (0.60f, 1.40f) },
+            ["Freight"] = new[] { (0.74f, 0.80f), (0.58f, 1.30f), (0.66f, 1.10f), (0.49f, 2.10f), (0.81f, 0.60f), (0.61f, 1.60f) },
         };
 
         private static readonly Dictionary<string, string> WearClass = new Dictionary<string, string>
@@ -792,9 +774,9 @@ namespace UintahAndWestern
             [Gn16[0]] = "Gn-16", [Gn16[1]] = "Gn-16",
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
-            [Coach] = "Coach", [Caboose] = "Caboose",
-            [Boxcar40] = "Boxcar35", [Boxcar36] = "Boxcar36", [Flatcar] = "Flat", [Hopper] = "Hopper", [OreCar] = "Ore car",
-            [FreeGondola] = "Free gondola",
+            [Coach] = "Coach", [Caboose] = "Coach",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Freight",
+            [FreeGondola] = "Freight",
         };
 
         internal static void EnsureSetup() => EnsureSetup(true);
@@ -850,11 +832,13 @@ namespace UintahAndWestern
                     // 11 m from the yard switch fouled it). The engine's front stands at the marker and the cut trails
                     // behind it, so a marker at the yard end of the span with the far end toward the turntable faces
                     // the engine out toward the yard, ready to leave. Engine 1: 24-45 m from the yard switch; engine 2: 58-79 m.
-                    // Both Gn-24s (author, 2026-12-20, playthrough 1: "Maybe one more of them is in good repair?"; the
-                    // second was in the back shop, two intervals overdue). Each takes a six-car ore train with margin over the loaded
-                    // ruling grade, ~3.1% on the main since the Grasshopper Flat relocation (lore/progression.md), so one runs while the other loads.
+                    // One Gn-24 in good order: it takes a six-car ore train over the loaded ruling grade, ~3.1% on the main
+                    // since the Grasshopper Flat relocation, with room to spare (lore/progression.md). The second was made
+                    // good on 2026-12-20 and sent back to the back shop the next day (author, 2026-12-21: "if one Gn-24 can do
+                    // the whole job to Wellington, let's go back to only having one serviceable one").
                     Placement(go.transform, "S-yd-my-34ee-0359|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-7a2b-0360" }, EngineLength),
-                    Placement(go.transform, "S-yd-my-7a2b-0360|a|19.3", new[] { Gn24[0] }, new[] { "S-yd-my-ba9c-0361" }, EngineLength),
+                    // The worst-kept Gn-24 is in the back shop (66 m, stub).
+                    Placement(go.transform, "S-yd-my-6f3b-0375|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
                     // The passenger train is Wellington-based (author, 2026-12-20, playthrough 1: from Myton "the pax from
                     // the second (vernal) run can't reach wellington (4h timeout)"): An-17 4 and the two coaches on the
                     // Wellington station track (278 m between its switches; the platform is 90-215 m from its west switch).
@@ -862,7 +846,7 @@ namespace UintahAndWestern
                     // segment either way), its front toward the coaches. Listed first so it is An-17 No. 4 (RoadNumbers).
                     Placement(go.transform, "S-yd-we-7776-0391|a|2.0", new[] { An17[0] }, new[] { "S-yd-we-7776-0391" }, EngineLength),
                     Placement(go.transform, "S-yd-we-973c-0389|b|4.0", new[] { Coach, Coach }, new[] { "S-yd-we-973c-0389" }, 2 * 14f),
-                    // The other An-17 in Myton roundhouse stall 1, for the Myton - Vernal mixed. The back shop is empty.
+                    // The other An-17 in Myton roundhouse stall 1, for the Myton - Vernal mixed.
                     Placement(go.transform, "S-yd-my-0238-0364|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
                     Placement(go.transform, "S-yd-my-65f0-0392|b|2.0", new[] { WorkCoach, Gondola, Gondola, Gondola, Gondola }, MowTrack2, 14f + 4 * 13f),
@@ -1002,6 +986,7 @@ namespace UintahAndWestern
 
         // Where a cut's far end may land (segment ids): the whole track for stubs, one segment to pin a span.
         private const float EngineLength = 21f; // engine and tender, with slack
+        private static readonly string[] BackShop = { "S-yd-my-4abc-0374", "S-yd-my-6f3b-0375" };
         private static readonly string[] Stall1 = { "S-yd-my-0238-0364" };
         private static readonly string[] WellingtonYard1 = { "S-yd-we-48f1-0285", "S-yd-we-71d8-0286", "S-yd-we-815f-0287", "S-yd-we-ea04-0288", "S-yd-we-0b76-0289", "S-yd-we-27d9-0290", "S-yd-we-d97a-0291" };
         private static readonly string[] WellingtonYard2 = { "S-yd-we-41fc-0294", "S-yd-we-1ef2-0295", "S-yd-we-a0fe-0296", "S-yd-we-738f-0297", "S-yd-we-e443-0298" };

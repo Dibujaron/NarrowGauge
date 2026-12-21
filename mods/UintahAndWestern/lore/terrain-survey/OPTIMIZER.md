@@ -118,8 +118,11 @@ down-chainage by the trains coming down. A level curve counts against the lower 
   the loads climb at most 1.45% (compensated) and the empties 4.00%, where the symmetric line had
   4.00% both ways; on that alignment it costs 1.69 M against 0.43 M (26 more trestle stations),
   which is why the window was relocated rather than regraded.
-- Vernal-hi runs with `--ruling-up 0.04 --ruling-down 0.015 --rise-by-tons --tons 600,1300`
-  (`branches/run-branches.sh`, and `params` in `branches/vernal-hi.json`).
+- Vernal-hi runs with `--ruling-up 0.04 --ruling-down 0.03 --rise-by-tons --tons 600,1300`
+  (`branches/run-branches.sh`, and `params` in `branches/vernal-hi.json`). The loads' limit is
+  the main line's 3%: the ore crosses the main's 3% grades on the way to Wellington anyway, so a
+  lower limit above Vernal buys no tonnage (author, 2026-12-21). It was 1.5% for a day. The
+  relocated Grasshopper window, built to 1.3%, stays as it is.
 
 ## How it searches (`optimize.py`)
 

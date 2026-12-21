@@ -453,8 +453,8 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
 The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_findings.txt). All of these were done on 2026-12-20 by parallel workstreams and none has been seen in game yet. Tick each one once it has been seen working.
 
 **Starting state** (`src/Progression.cs`, `lore/progression.md`)
-- [ ] The opening balance is $11,850. Cars start fully oiled. Wear now follows three generations: old-days equipment worn, the ore-traffic engines kept up, the mine-expansion cars nearly new. 9 of 46 cars are due for overhaul.
-- [ ] Both Gn-24s are in good order on the Myton ready track. Condition scales tractive effort only below about 0.7.
+- [ ] The opening balance is $11,850. Cars start fully oiled. Wear is the 2026-12-12 table again (a lighter one was tried for a day; author, 2026-12-21: "I like that many things require overhaul soon").
+- [ ] One Gn-24 in good order on the Myton ready track, the other in the back shop (both were good for a day; one takes the whole six-car ore train to Wellington). Condition scales tractive effort only below about 0.7.
 - [ ] 12 ore gondolas (GBO), two trains of six, waybilled by their auto destinations. Six start empty in Myton Yard 3 and six loaded on the Dyer loads span.
 - [ ] Some loads start waybilled: coal hoppers to the Myton and Wellington towers, repair parts to Myton Shops (2) and Wellington Shops (1). The coaling towers open 35–50% full.
 - [ ] The passenger train (An-17 No. 4 and two coaches) starts on the Wellington station track.
@@ -506,8 +506,8 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 - [ ] Interactive Fast Forward: commit and push everything pending; "closest" measured from the camera at the start of fast forward, not the player.
 - [x] Drop the day-1 extra interchange service; the first day stays quiet (`InterchangeFirstService.cs` deleted).
 - [ ] Map tools (places_to_map, spawn_aliases, map_labels, vu regeneration): bring their configs up to the hand edits so a re-run changes nothing.
-- [ ] The optimizer takes separate up and down ruling grades.
-- [ ] Ore trains: how many loaded GBO gondolas one Gn-24 takes to Wellington.
+- [x] The optimizer takes separate up and down ruling grades (`--ruling-up`, `--ruling-down`). Vernal-hi: 4% up, 3% down (the main line's; author: "once it's 3%, might as well be 3%").
+- [x] Ore trains: one Gn-24 takes about 9.7 loaded GBO gondolas over the worst loaded pitch (Harper, 3.15% with curves), 9.2 at condition 0.78. Six is easy; the second Gn-24 goes back to the back shop.
 - [ ] Release build with the new terrain.
 
 ## Playtest

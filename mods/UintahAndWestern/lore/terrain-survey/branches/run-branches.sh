@@ -25,8 +25,9 @@ ARGS="$*"
 # north (95, not the plan's 170): on 170 the line looped round to go north (2026-12-10); the plan's lead turns with it
 ( want river && seg river 0.03 "-2668.2,-323.0,148.0,1562" "-28954,-3456;-55022,17782;-59697,23302" ) &
 # Vernal to Dyer (2026-12-21): 4% for the empties climbing up-chainage only; the loads coming down
-# (down-chainage) climb at most 1.5%, and each m of rise is priced by the tons climbing it
-VH="--ruling-up 0.04 --ruling-down 0.015 --rise-by-tons --tons 600,1300"
+# (down-chainage) climb at most 3%, the main line's ruling grade (author: "once it's 3%, might as
+# well be 3%"), and each m of rise is priced by the tons climbing it
+VH="--ruling-up 0.04 --ruling-down 0.03 --rise-by-tons --tons 600,1300"
 ( want vernal-lo && seg vernal-lo 0.03 "1280.2,2985.4,54.0,1567" "6198,11668;17586,10402;45241,29013" "41953,60129" \
   && want vernal-hi && XARGS="$VH" seg vernal-hi 0.04 "$(tail_of vernal-lo)" "41953,60129" ) &
 ( want mtnhome-lo && seg mtnhome-lo 0.03 "-2933.4,2332.8,95.0,1578" "-13276,9291;-19052,18333;-27728,22747" "-36546,40771" \
