@@ -8,7 +8,8 @@ the detour pays. A shortest path over every way through the country can.
 
 State: a 100 m cell of the fetched tiles x 8 headings x rail height (1 m, from 40 m below the
 ground to 45 m above it): ~64 M states. Steps go to the next cell straight on, or turned 45 or 90
-deg (radius ~130 or ~65 m), the rail rising or falling up to the ruling grade (--ruling; curve-compensated). Each step pays, per m, the
+deg (radius ~130 or ~65 m), the rail rising or falling up to the ruling grade (--ruling; curve-compensated;
+--ruling-up / --ruling-down for a different limit climbing toward the end and toward the start). Each step pays, per m, the
 cheapest works for its rail height there: earthwork on the cell's average cross-section (across
 the heading), trestle, or tunnel; plus track, floodplain, wash openings, rise and fall, steep
 grade, and turning. Mass haul: material at the middle of its shadow-price range. Fixed costs that
@@ -121,7 +122,9 @@ def cell_tables(G, WF, cell):
 
 @nb.njit(cache=True)
 def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_t, steep_c, hmin, start_ok, goal_ok, tmax):
-    """States (cell, dir, h) flattened; h index over HMIN..HMAX. Returns parent array and goal state."""
+    """States (cell, dir, h) flattened; h index over HMIN..HMAX. Returns parent array and goal state.
+    pr: grade limit climbing toward the goal, rise per m climbed toward it, per degree, per curve,
+    compensation per degree, HS, grade limit climbing toward the start, rise per m climbed toward it."""
     n = len(g); ND = 8; NH = C.shape[2]
     S = n * ND * NH
     dist = np.full(S, np.inf, np.float32); par = np.full(S, -1, np.int32)
@@ -169,15 +172,17 @@ def _dijkstra(idx, rr, cc, g, C, cell, start, starts_e, goal, goal_e, pr, steep_
             # curve-compensated: a 45 deg turn in a cell is a curve of R ~ L / (pi/4), which counts as
             # LIMIT['comp'] % of grade per degree of curve (so a turning step climbs less)
             comp = pr[4] * 1746.4 * (abs(t) * 0.7853982 / L) if t != 0 else 0.0
-            dmax = int((gmax - comp) * L / pr[5] + 1e-6)
+            dmax = int((gmax - comp) * L / pr[5] + 1e-6)          # climbing toward the goal (up-chainage)
+            dmin = int((pr[6] - comp) * L / pr[5] + 1e-6)         # climbing toward the start (down-chainage trains)
+            if dmax < 0 and dmin < 0: continue
             gv = round(g[v])
-            for de in range(-dmax, dmax + 1):
+            for de in range(-max(dmin, 0), max(dmax, 0) + 1):
                 e2 = e + de; h2 = e2 - gv - hmin
                 if h2 < 0 or h2 >= NH: continue
                 c1 = C[c_, ax1, hj]; c2_ = C[v, ax2, int(h2)]
                 if c2_ >= 1e8 or c1 >= 1e8: continue
                 gr = abs(de) * pr[5] / L
-                pen = rise * abs(de) * pr[5]
+                pen = (rise if de > 0 else pr[7]) * abs(de) * pr[5]
                 for q in range(len(steep_t)):
                     if gr > steep_t[q] + 1e-9: pen += steep_c[q] * L
                 w = du + L * 0.5 * (c1 + c2_) + pen + tc
@@ -200,6 +205,10 @@ def main():
     ap.add_argument('--cell', type=float, default=100.0)
     ap.add_argument('--hs', type=float, help='rail height lattice (m; default 0.5, use 0.25 with --cell 50); sets UW_ROUTE_HS')
     ap.add_argument('--ruling', type=float, help='hard grade limit for the search (default cost.py ruling grade, UW_RULING or 3%%; the line has no helper districts)')
+    ap.add_argument('--ruling-up', type=float, help='grade limit climbing from the start toward the end (up-chainage; default --ruling)')
+    ap.add_argument('--ruling-down', type=float, help='grade limit climbing from the end toward the start (down-chainage; default --ruling)')
+    ap.add_argument('--rise-by-tons', action='store_true', help='price each m of rise by the tons climbing it (--tons), not evenly both ways')
+    ap.add_argument('--tons', help='traffic, tons a day "up,down" the chainage (default cost.WORK: the main line); with --rise-by-tons')
     ap.add_argument('--start', default='-57184,-72464,1650', help='x,z,rail of the start (Wellington)')
     ap.add_argument('--end', default='11.0,4.4,1550.3', help='x,z,rail of the end (Myton)')
     # (2026-12-10) legs through towns: a leg arriving at a town any way it liked and the next leaving
@@ -223,7 +232,13 @@ def main():
     s, gl = near(sx, sz), near(ex, ez)
     p = PRICE
     gm = a.ruling if a.ruling is not None else PRICE['ruling']
-    pr = np.array([gm * ZIGZAG, p['rise'], p['curve_deg'], p['curve'], LIMIT['comp'] / 100, HS])
+    gu, gd = cost.rulings(dict(ruling=gm, ruling_up=a.ruling_up if a.ruling_up is not None else PRICE['ruling_up'],
+                               ruling_down=a.ruling_down if a.ruling_down is not None else PRICE['ruling_down']))
+    if a.tons: cost.WORK['tons_up'], cost.WORK['tons_down'] = (float(v) for v in a.tons.split(','))
+    if a.rise_by_tons: PRICE['rise_by_tons'] = True
+    ru, rd = cost.rise_dir()
+    if gu != gd or ru != rd: print(f'directional: climbing toward the end <= {gu * 100:.2f}%, toward the start <= {gd * 100:.2f}% (compensated); rise {ru:.0f} / {rd:.0f} per m', flush=True)
+    pr = np.array([gu * ZIGZAG, ru, p['curve_deg'], p['curve'], LIMIT['comp'] / 100, HS, gd * ZIGZAG, rd])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     # start and end rails relative to the cells' (mean) ground
     gU = T['g'] / HS; hU = int(round(HMIN / HS))               # heights in units of HS

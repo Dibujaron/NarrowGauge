@@ -20,6 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser()
 ap.add_argument('key'); ap.add_argument('--start', required=True); ap.add_argument('--via', required=True)
 ap.add_argument('--ruling', type=float, default=0.03); ap.add_argument('--cell', type=float, default=50.0)
+ap.add_argument('--ruling-up', type=float, help='route.py: grade limit climbing up-chainage (default --ruling)')
+ap.add_argument('--ruling-down', type=float, help='route.py: grade limit climbing down-chainage (default --ruling)')
+ap.add_argument('--rise-by-tons', action='store_true', help='route.py: price each m of rise by the tons climbing it')
+ap.add_argument('--tons', help='route.py: traffic, tons a day "up,down" the chainage')
 ap.add_argument('--hs', type=float, default=0.25); ap.add_argument('--lead', type=float, default=150.0, help='m of fixed tangent from the start')
 ap.add_argument('--skip-route', action='store_true', help='legs already routed')
 ap.add_argument('--dry', action='store_true', help='print the town tangents and stop')
@@ -87,6 +91,9 @@ for k in range(1, len(pts)):
     if not a.skip_route:
         cmd = [sys.executable, '-u', os.path.join(HERE, 'route.py'), '--out', out, '--cell', str(a.cell), '--hs', str(a.hs), '--ruling', str(a.ruling),
                f'--start={x0:.1f},{z0:.1f},{e0:.1f}', f'--end={gx:.1f},{gz:.1f},{e1:.1f}', f'--start-heading={h_in:.1f}']
+        for k_, v_ in (('ruling-up', a.ruling_up), ('ruling-down', a.ruling_down), ('tons', a.tons)):
+            if v_ is not None: cmd.append(f'--{k_}={v_}')
+        if a.rise_by_tons: cmd.append('--rise-by-tons')
         if tan: cmd += [f'--end-heading={tan[2]:.1f}', f'--tangent={tan[0][0]:.1f},{tan[0][1]:.1f},{tan[1][0]:.1f},{tan[1][1]:.1f}']
         if prev_tan: cmd.append(f'--tangent={prev_tan[0][0]:.1f},{prev_tan[0][1]:.1f},{prev_tan[1][0]:.1f},{prev_tan[1][1]:.1f}')
         print(' '.join(cmd[2:]), flush=True)

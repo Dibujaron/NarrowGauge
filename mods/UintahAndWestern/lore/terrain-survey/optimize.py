@@ -316,8 +316,10 @@ def total_cost(L, g, e, vol, state, g0, lam_s, lam):
     exempt = ((hm == 1) & (dd > 0)) | ((hm == 2) & (dd < 0))
     starts = np.flatnonzero(np.diff(np.r_[0, regrade.helper > 0].astype(int)) == 1); n_help = len(starts)
     helper = float(sum(hp[regrade.helper[k] - 1] for k in starts)) + float(np.sum(np.diff(g) * np.where(hm == 1, hp[2], np.where(hm == 2, hp[3], 0))))
-    run = (p['rise'] * de.sum() + sum(c * np.sum(np.diff(g) * (gc > t)) for t, c in p['steep'])
-           + p['ruling_c'] * np.sum(np.diff(g) * ((gc > p['ruling']) & ~exempt))
+    (ru, rd), (pu, pd) = cost.rulings(), cost.rise_dir()          # by the direction climbed (dd > 0: up-chainage)
+    rul = np.where(dd > 0, ru, np.where(dd < 0, rd, min(ru, rd)))
+    run = (np.sum(np.where(dd > 0, pu, pd) * de) + sum(c * np.sum(np.diff(g) * (gc > t)) for t, c in p['steep'])
+           + p['ruling_c'] * np.sum(np.diff(g) * ((gc > rul) & ~exempt))
            + LIMIT['over_c'] * np.sum(np.diff(g) * (gc > LIMIT['gmax'] + 1e-6)))     # past the book limit (soft in the DP)
     curves = cost.curve_cost(L.lay, grade_fn=cost.grade_of(g, e))
     return dict(earth=float(ew.sum()), trestle=float(br.sum() + nb * p['bridge'] + ab), tunnel=float(tu.sum() + nt * p['portals']),
@@ -361,6 +363,10 @@ def main():
     ap.add_argument('--start-z', type=float, default=1650.0); ap.add_argument('--end-z', type=float, default=1550.3)
     ap.add_argument('--keep', default='85.3-86.3', help='km ranges whose PIs stay put (the S-curve set piece), comma separated')
     ap.add_argument('--ruling', type=float, help='ruling grade (0.03 or 0.04); default cost.py (UW_RULING or 3%%). Steeper only in helper districts')
+    # directional ruling grades (2026-12-21): up = trains going up the chainage (increasing km)
+    ap.add_argument('--ruling-up', type=float, help='steepest compensated climb for trains going up-chainage (default --ruling)')
+    ap.add_argument('--ruling-down', type=float, help='steepest compensated climb for trains going down-chainage (default --ruling)')
+    ap.add_argument('--rise-by-tons', action='store_true', help='price each m of rise by the tons climbing it (--tons), not evenly both ways')
     ap.add_argument('--helper-play', type=float, help='player workload per helper district, on top of its working cost (default 0)')
     ap.add_argument('--gmax', type=float, help='steepest grade in a helper district (default 0.04)')
     ap.add_argument('--helpers', choices=('up', 'down', 'both', 'none'), help='directions that may have helper districts (default both)')
@@ -368,13 +374,18 @@ def main():
     a = ap.parse_args()
     if a.ruling is not None:                                  # env, so the spawned workers' cost.py sees it too
         os.environ['UW_RULING'] = str(a.ruling); PRICE['ruling'] = a.ruling
+    if a.ruling_up is not None: os.environ['UW_RULING_UP'] = str(a.ruling_up); PRICE['ruling_up'] = a.ruling_up
+    if a.ruling_down is not None: os.environ['UW_RULING_DOWN'] = str(a.ruling_down); PRICE['ruling_down'] = a.ruling_down
+    if a.rise_by_tons: os.environ['UW_RISE_DIR'] = '1'; PRICE['rise_by_tons'] = True
     if a.helpers: os.environ['UW_HELPERS'] = a.helpers
     if a.helper_play is not None: os.environ['UW_HELPER_PLAY'] = str(a.helper_play); cost.WORK['helper_play'] = a.helper_play
     if a.gmax is not None: os.environ['UW_GMAX'] = str(a.gmax); LIMIT['gmax'] = a.gmax
     if a.tons:
         os.environ['UW_TONS'] = a.tons; cost.WORK['tons_up'], cost.WORK['tons_down'] = (float(v) for v in a.tons.split(','))
-    if min(cost.helper_prices()[:2]) >= 1e11: print('helper districts: none (--helpers none); ruling grade %.1f%%' % (PRICE['ruling'] * 100), flush=True)
-    else: print('helper district prices: enter %.0f climbing up, %.0f down; per m %.1f up, %.1f down; ruling grade %.1f%%' % (*cost.helper_prices(), PRICE['ruling'] * 100), flush=True)
+    rg = '%.1f%%' % (PRICE['ruling'] * 100) if len(set(cost.rulings())) == 1 else '%.2f%% up-chainage, %.2f%% down' % tuple(100 * r for r in cost.rulings())
+    if PRICE['rise_by_tons']: rg += '; rise %.0f per m climbed up-chainage, %.0f down' % cost.rise_dir()
+    if min(cost.helper_prices()[:2]) >= 1e11: print('helper districts: none (--helpers none); ruling grade %s' % rg, flush=True)
+    else: print('helper district prices: enter %.0f climbing up, %.0f down; per m %.1f up, %.1f down; ruling grade %s' % (*cost.helper_prices(), rg), flush=True)
 
     f = json.load(open(a.init)); PI = np.array(f['pi'])
     E0 = np.array([f['x'][0], f['z'][0]]); E1 = np.array([f['x'][-1], f['z'][-1]])

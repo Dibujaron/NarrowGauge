@@ -39,6 +39,9 @@ f = json.load(open(a.inp))
 prm = f.get('params', {})                         # the optimizer run's settings, for the spawned workers too
 if prm.get('ruling') is not None: os.environ['UW_RULING'] = str(prm['ruling'])
 if prm.get('helpers'): os.environ['UW_HELPERS'] = prm['helpers']
+for k_, e_ in (('ruling_up', 'UW_RULING_UP'), ('ruling_down', 'UW_RULING_DOWN')):     # directional ruling grades
+    if prm.get(k_) is not None: os.environ[e_] = str(prm[k_])
+if prm.get('rise_by_tons'): os.environ['UW_RISE_DIR'] = '1'
 if prm.get('helper_play') is not None: os.environ['UW_HELPER_PLAY'] = str(prm['helper_play'])
 if prm.get('gmax') is not None: os.environ['UW_GMAX'] = str(prm['gmax'])
 if prm.get('tons'): os.environ['UW_TONS'] = prm['tons']

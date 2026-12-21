@@ -73,6 +73,16 @@ PRICE = dict(
     # Inside one (the DP places them, priced by helper_prices()) it may go to the 4% limit.
     steep=((0.02, 40.0),),          # extra per m of line above each grade (compensated for curvature below)
     ruling=float(os.environ.get('UW_RULING', '0.03')), ruling_c=20000.0,
+    # Directional ruling grades (2026-12-21, author: "should be able to treat one direction
+    # differently"; loads may not climb what empties can): the steepest climb for trains going
+    # up-chainage and for trains going down-chainage, both curve-compensated. None means the ruling
+    # grade (the old rule, the same both ways); see rulings(). UW_RULING_UP / UW_RULING_DOWN (env).
+    ruling_up=float(os.environ['UW_RULING_UP']) if os.environ.get('UW_RULING_UP') else None,
+    ruling_down=float(os.environ['UW_RULING_DOWN']) if os.environ.get('UW_RULING_DOWN') else None,
+    # rise priced by the tons climbing it (UW_RISE_DIR=1): each m climbed up-chainage pays
+    # rise * 2 * tons_up / (tons_up + tons_down), down-chainage the same with tons_down; off, the
+    # old even price per m of rise or fall. See rise_dir().
+    rise_by_tons=os.environ.get('UW_RISE_DIR', '0') == '1',
     stream=80.0, stream_area=2.0, flood_h=2.0,   # (3.0 until 2026-12-11: 4 m banks beside the Uinta at Fort Duchesne, author "weird fills") per m on a floodplain: within flood_h m of the level of a creek draining over stream_area km2 (x (1 + log10 A/stream_area))
     # the flood stands higher the bigger the creek (2026-12-11, author: banks around the towns on the flats;
     # at a flat 3 m for every channel over 2 km2, dry washes of 3-4 km2 put the rail 4 m up on a bank across
@@ -134,6 +144,21 @@ WORK['helper_play'] = float(os.environ.get('UW_HELPER_PLAY', '0'))
 if os.environ.get('UW_TONS'):
     WORK['tons_up'], WORK['tons_down'] = (float(v) for v in os.environ['UW_TONS'].split(','))
 
+def rulings(p=None):
+    """(ruling grade climbing up-chainage, climbing down-chainage): PRICE ruling_up / ruling_down,
+    each the ruling grade when unset."""
+    p = PRICE if p is None else p
+    ru, rd = p.get('ruling_up'), p.get('ruling_down')
+    return (p['ruling'] if ru is None else ru, p['ruling'] if rd is None else rd)
+
+def rise_dir(w=WORK):
+    """Rise price per m climbed up-chainage and per m climbed down-chainage. With rise_by_tons the
+    same total as the even price, split by the tons a day climbing each way; else rise both ways."""
+    r = PRICE['rise']
+    if not PRICE.get('rise_by_tons'): return r, r
+    tu, td = w['tons_up'], w['tons_down']
+    return r * 2 * tu / (tu + td), r * 2 * td / (tu + td)
+
 def rating(g, w=WORK):
     """Trailing tons one engine takes up grade g: TE / (20 lb/ton per % + 5 rolling) - engine."""
     return w['te'] / (20.0 * g * 100 + 5.0) - w['eng']
@@ -149,8 +174,8 @@ def helper_prices(w=WORK, ruling=None):
     helper's own engine-km, up and back light. All capitalised; the climbing trains are those of
     the ruling grade's tonnage. If helpers only just pay, they don't: the line holds the ruling
     grade."""
-    g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
-    n_up, n_dn = w['tons_up'] / rating(g, w), w['tons_down'] / rating(g, w)
+    gu, gd = rulings() if ruling is None else (ruling, ruling); cap = 365.0 / w['rate']
+    n_up, n_dn = w['tons_up'] / rating(gu, w), w['tons_down'] / rating(gd, w)
     # helper_play: the player runs every helper move by hand, so each district is a workload on top of
     # its money (author, 2026-12-09: "two helper operations is a lot to handle"; one is attractive)
     fixed = w['helper_day'] * cap + w['helper_station'] + w['helper_play']
@@ -533,12 +558,13 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
     """Grade line DP. Station i carries bins j = 0..NB over rail heights base[i] + j*BIN, base[i] =
     g0[i] + HL[0] snapped to the global lattice. State s = 3 * structure + helper mode: structure
     0 ground, 1 trestle, 2 tunnel; mode 0 none, 1 helper district climbing up-chainage, 2 climbing
-    down-chainage. Grade over the ruling grade rul_t pays rul_c per m, except climbing in the
+    down-chainage. Grade over the ruling grade rul_t (climbing up-chainage, climbing down) pays rul_c per m, except climbing in the
     direction of the district it lies in. hp: entering a district climbing up, climbing down;
     per m in a district climbing up, climbing down. m_a, m_b: helper mode pinned at the first and
     last station (a window inside the line: the whole line's mode there, entered free), or -1 (free;
     entering pays).
-    pr: earth, rock, place, trestle, trestle_h, bridge, trestle_max, tunnel, portals, cover, rise."""
+    pr: earth, rock, place, trestle, trestle_h, bridge, trestle_max, tunnel, portals, cover, rise, ...;
+    22, 23: rise per m climbed up-chainage, down-chainage (rise_dir())."""
     n = len(g0); INF = 1e18; H0 = -50.0; nb_ = int(round(95.0 / 0.1)) + 1
     lo = np.empty(n, np.int64)
     for i in range(n): lo[i] = int(np.floor((g0[i] + H0) / 0.1))
@@ -607,10 +633,11 @@ def _dp(g0, ce, cr, fl, wl, dq, lam, wt, w, ds, e_a, e_b, pr, steep_t, steep_c, 
                 jp = lo[i] + jl - dd - lo[i - 1]
                 if jp < 0 or jp >= nb_: continue
                 ad = abs(dd); gr = ad * 0.1 / d + cp[i - 1]       # compensated grade
-                pen = pr[10] * ad * 0.1
+                pen = (pr[22] if dd > 0 else pr[23]) * ad * 0.1    # rise: rise_dir(), by direction climbed
                 for q in range(len(steep_t)):
                     if gr > steep_t[q]: pen += steep_c[q] * d
-                over = gr > rul_t
+                # rulings(): climbing up-chainage, down-chainage; a level curve is climbed (its compensation) both ways
+                over = gr > (rul_t[0] if dd > 0 else (rul_t[1] if dd < 0 else min(rul_t[0], rul_t[1])))
                 if gr > pr[19] + 1e-6: pen += pr[18] * d          # past the book limit (soft, see stations())
                 for mt in range(nm):
                     # a helper district is one climb, foot to summit: no descending inside it (2026-12-09:
@@ -673,14 +700,14 @@ def grade_line(st, e_a, e_b, lam, want=False, modes=(-1, -1), cen=None):
     up-chainage, 2 down) and volumes per station."""
     p = PRICE
     pr = np.array([p['earth'], p['rock'], p['place'], p['trestle'], p['trestle_h'], p['bridge'], p['trestle_max'],
-                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h'], p['wall'], p['rock'] * p['deep_x'], LIMIT['over_c'], LIMIT['gmax'], p['fill_deep_h'], p['fill_deep']])
+                   p['tunnel'], p['portals'], p['cover'], p['rise'], p['trestle_h2'], p['creek_short'], p['channel_trestle'], p['abut'], p['abut_h'], p['wall'], p['rock'] * p['deep_x'], LIMIT['over_c'], LIMIT['gmax'], p['fill_deep_h'], p['fill_deep'], *rise_dir()])
     stt = np.array([t for t, c in p['steep']]); stc = np.array([c for t, c in p['steep']])
     hp = np.array(helper_prices())
     # no helper districts possible here: one mode, not three (a third of the work)
     nm = 1 if (hp[0] >= 1e11 and hp[1] >= 1e11 and modes[0] <= 0 and modes[1] <= 0) else 3
     args = (st['g0'], st['cut_e'], st['cut_r'], st['fill'], st['wall'], st['deep'], np.asarray(lam, float), st['wt'],
             st['w'].astype(np.int64), st['ds'], float(e_a), float(e_b), pr, stt, stc,
-            float(p['ruling']), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'], st['fwl'], st['frt'], st['ffh'])
+            np.array(rulings(), float), float(p['ruling_c']), hp, st['open'].astype(np.uint8), st['comp'], int(modes[0]), int(modes[1]), st['clear'], st['bed'], st['fwl'], st['frt'], st['ffh'])
     tot = math.inf
     if cen is not None:
         # first within BAND of the current grade line (~6x less work); if that finds nothing or the
@@ -969,20 +996,20 @@ def curve_slowing(D, R, grade=None, w=WORK, ruling=None, gap=None):
     when the big straight flat areas would let it get up to speed"; so a run of curves on a climb
     or in a canyon costs little, a sharp curve after a long fast straight a lot). Each train brakes,
     runs its length plus the curve at the curve's speed and accelerates again; each direction's
-    trains in their own order along the line, at the ruling grade's tonnage."""
+    trains in their own order along the line, at its ruling grade's tonnage (rulings())."""
     D = np.abs(np.asarray(D, float)); R = np.asarray(R, float); n = len(D)
     grade = np.zeros(n) if grade is None else np.asarray(grade, float)
     gap = np.full(max(n - 1, 0), 1e9) if gap is None else np.asarray(gap, float)
-    g = PRICE['ruling'] if ruling is None else ruling; cap = 365.0 / w['rate']
+    gu, gd = rulings() if ruling is None else (ruling, ruling); cap = 365.0 / w['rate']
     vc = np.sqrt(127.0 * np.maximum(R, 1.0) * w['curve_eu']) / 3.6
     real = D > math.radians(0.5)
     tot = np.zeros(n)
-    kinds = [(w['tons_up'] / rating(g, w), 1.0, None, None, w['train_len'], w['accel'], w['train_hour']),
-             (w['tons_down'] / rating(g, w), -1.0, None, None, w['train_len'], w['accel'], w['train_hour'])]
+    kinds = [(w['tons_up'] / rating(gu, w), 1.0, None, None, w['train_len'], w['accel'], w['train_hour']),
+             (w['tons_down'] / rating(gd, w), -1.0, None, None, w['train_len'], w['accel'], w['train_hour'])]
     for sg in (1.0, -1.0):                                         # passenger and mixed, each way
         kinds.append((w['pass_per_day'], sg, w['pass_v_line'], w['pass_v_rated'], w['pass_len'], w['pass_accel'], w['pass_hour']))
     for n_day, sg, vl, vr, ln, acc, hr in kinds:
-        V0 = run_speed(sg * grade, w, ruling, vl, vr) / 3.6
+        V0 = run_speed(sg * grade, w, gu if sg > 0 else gd, vl, vr) / 3.6
         V = V0.copy(); order = range(n) if sg > 0 else range(n - 1, -1, -1)
         vprev = None; dist = 0.0
         for j in order:

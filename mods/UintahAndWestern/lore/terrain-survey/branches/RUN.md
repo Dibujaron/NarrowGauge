@@ -31,7 +31,7 @@ up to 4%. Logging branches similarly can get steep past the end of their last ci
 |---|---|---|---|
 | `river` | Myton plan track end (-2668, -323), heading 148 | Duchesne, Tabiona, Hanna | 3% |
 | `vernal-lo` | Myton plan track end (1280, 2985), heading 54 | Roosevelt, Fort Duchesne, Vernal | 3% |
-| `vernal-hi` | Vernal, on vernal-lo's last tangent | Dyer | 4% (switchbacks allowed later) |
+| `vernal-hi` | Vernal, on vernal-lo's last tangent | Dyer | 4% up (empties), 1.5% down (loads); see OPTIMIZER.md, directional ruling grades |
 | `mtnhome-lo` | Myton plan track end (-2933, 2333), heading 170 | Upalco, Altamont, Mountain Home | 3% |
 | `mtnhome-hi` | Mountain Home, on mtnhome-lo's last tangent | Moon Lake | 4% |
 

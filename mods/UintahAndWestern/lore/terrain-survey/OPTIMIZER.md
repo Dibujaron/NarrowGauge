@@ -95,6 +95,32 @@ and 1.5:1 in the 2 m of earth above; fill top 4 m, sides 1.5:1.
 builds the structures the optimizer chose), and the deep-cut multipliers. Each of these was a
 note turned into a rule. The ones that were right come back out of the prices.
 
+## Directional ruling grades (2026-12-21)
+
+The author: "should be able to treat one direction differently". On the Vernal Sub above Vernal the
+empties climb at up to 4%, but the loads coming down must never face 4% (pass 3 put a 4.05% loaded
+climb at Grasshopper Flat, since relocated by hand). The cost now takes a ruling grade per direction.
+"Up" is increasing chainage (km). A rise up-chainage is climbed by the trains going up, a rise
+down-chainage by the trains coming down. A level curve counts against the lower of the two.
+
+- `cost.PRICE` `ruling_up` and `ruling_down` (env `UW_RULING_UP`, `UW_RULING_DOWN`), both
+  curve-compensated like the ruling grade. Unset, each is `ruling`, so the old rule holds both ways
+  (`cost.rulings()`). The DP, `total_cost`, the helper prices and the curve-slowing price (train
+  tonnage per direction) all read them.
+- `rise_by_tons` (env `UW_RISE_DIR=1`): each m of rise is priced by the tons a day climbing it,
+  `rise * 2 * tons_dir / (tons_up + tons_down)`, the same total as the even price. Off by default.
+- Flags: `optimize.py --ruling-up R --ruling-down R --rise-by-tons` (with `--tons up,down`).
+  `route.py` and `branchseed.py` take the same flags; in route.py up is from the start toward
+  the end. `broaden.py` and `tweak.py` read them from the line's `params`.
+- Without the flags every result is the old one. Checked on the old Grasshopper window (km
+  54.6-64.0 of the pre-relocation vernal-hi, 377 stations): at a symmetric 4% the new DP gives the
+  same cost and the same rail to the bit as before. With `--ruling-up 0.04 --ruling-down 0.015`
+  the loads climb at most 1.45% (compensated) and the empties 4.00%, where the symmetric line had
+  4.00% both ways; on that alignment it costs 1.69 M against 0.43 M (26 more trestle stations),
+  which is why the window was relocated rather than regraded.
+- Vernal-hi runs with `--ruling-up 0.04 --ruling-down 0.015 --rise-by-tons --tons 600,1300`
+  (`branches/run-branches.sh`, and `params` in `branches/vernal-hi.json`).
+
 ## How it searches (`optimize.py`)
 
 Same shape as the alignment literature (Jong & Schonfeld's 3D alignment GA; Kim, Jha & Schonfeld

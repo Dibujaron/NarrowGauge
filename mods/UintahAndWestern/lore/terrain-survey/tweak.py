@@ -28,6 +28,10 @@ a = ap.parse_args()
 f = json.load(open(a.inp)); prm = f.get('params', {})
 if prm.get('ruling') is not None: os.environ['UW_RULING'] = str(prm['ruling'])
 if prm.get('helpers'): os.environ['UW_HELPERS'] = prm['helpers']
+if prm.get('tons'): os.environ['UW_TONS'] = prm['tons']
+for k_, e_ in (('ruling_up', 'UW_RULING_UP'), ('ruling_down', 'UW_RULING_DOWN')):     # directional ruling grades
+    if prm.get(k_) is not None: os.environ[e_] = str(prm[k_])
+if prm.get('rise_by_tons'): os.environ['UW_RISE_DIR'] = '1'
 import cost, optimize as O
 from cost import Layout, PRICE
 if prm.get('ruling') is not None: PRICE['ruling'] = prm['ruling']
