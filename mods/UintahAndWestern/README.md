@@ -12,11 +12,11 @@ This is one of the NarrowGauge project's mods (D13, D18 in [`docs/open-questions
 |---|---|
 | `dibujaron/narrow-gauge` (base) | Gauge system, track, map support |
 | `dibujaron/narrow-gauge-kitbash` (stock) | Narrowed base-game locos and cars: Gn-16, Gn-24, An-17, Cn-25, Kn-35 |
-| **`UintahAndWestern` (this)** | The U&W map, its industries and its lore. **Requires the base mod. Does not require any particular stock mod**: any 3 ft equipment works, ours or someone else's. |
+| **`UintahAndWestern` (this)** | The U&W map, its industries and its lore. **Requires the base mod and Kitbash** (since 0.2.0). |
 
-The dependency runs one way only: the map needs 3 ft track (base mod), but not our locomotives. Lore and the locomotive rebuild story are written for the U&W, and our kitbashed stock is the recommended companion. Still, someone else could build better narrow-gauge equipment, and the map should work with it. The stock mod stays railroad-neutral too, so it can be used on any map.
+The dependency runs one way: the map needs the base mod's 3 ft track and Kitbash's equipment, but Kitbash stays railroad-neutral and is used on any map. Kitbash was only recommended until 0.2.0. The author made it required on 2026-12-21: the starting fleet, the ore gondolas and the 31 ft caboose are Kitbash cars, and the industries' car filters and rates are sized on them, so making the map work without it would take too much surgery.
 
-`Info.json` requires the base mod (`dibujaron/narrow-gauge` 0.9.1 or later: the map uses its tie spacing). The starting fleet is Kitbash's; without Kitbash its price is paid into the opening balance instead (`src/Progression.cs`).
+`Info.json` requires the base mod (`dibujaron/narrow-gauge` 0.9.6 or later) and Kitbash (`dibujaron/narrow-gauge-kitbash` 0.8.0 or later). `src/Progression.cs` still pays a missing car's price into the opening balance, a leftover from when Kitbash was optional.
 
 ## Contents
 
