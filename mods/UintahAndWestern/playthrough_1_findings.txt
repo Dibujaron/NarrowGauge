@@ -49,8 +49,9 @@ Medium:
     - In general I think we should put some effort into having several "biomes". Could be: high forest, borderland between high forest and desert, desert (current main biome - maybe two types?), valley floor, river bottom, what else?
 - Dyer: what about mining supplies? There's a track for them but I don't think they get ordered.
 - messed up trestle over creek, west of gate canyon (6:11 pm, 12/20/26 screenshot)
-- is Dyer a teleporting industry? If so, its loading track is too long
+- is Dyer a teleporting industry? If so, its loading dropoff spot is too long; it runs past the loaders. I'd like it to be, I think.
 - to help the player out, might want to start one hopper waybilled for myton coal, one for wellington coal, two boxcars waybilled repair parts to myton, and one to wellington repair track
+    - if we do this, the coaling towers can be less full.
 - passenger cars have non-decimal pax capacities - should match interior seats
 - some track should be in bad conditon. not a ton, but indicating deferred maintenance in trouble spots (bad bridge or three)
 - Shorter caboose? Maybe shorten the late wooden caboose? Bobber is weirdly proportioned, late wooden is better, but it's long
