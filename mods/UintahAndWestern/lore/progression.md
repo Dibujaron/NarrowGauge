@@ -47,16 +47,19 @@ From the decompiled game (`Railroader.dll`, MoW experimental branch):
 
 ### First cut
 
-Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts use an 80k boxcar, the 154k ore hopper for copper ore (Kitbash's `hma-hopper-u18-n3`, the 3 ft version of the game's 80-ton ore hopper) and the 100k 2-bay hopper for coal. `rr/copper-ore` accepts any `HM*` car, so the 2-bay hopper can carry ore too; `rr/coal` takes `HM` and `HT`.
+Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts use an 80k boxcar, the 40k ore gondola for copper ore (Kitbash's `gb-gondola3-ore-n3`, the 35 ft wooden gondola rated for 20 tons of ore, car type `GBO`; since 2026-12-20, below) and the 100k 2-bay hopper for coal. Dyer and the smelter take only the ore gondola (`GBO`); `rr/coal` takes `HM` and `HT`.
+
+**Ore gondolas, not ore hoppers** (author, 2026-12-20, playthrough 1: "Ore cars are too heavy and too big! Best solution: 35ft gondolas for early ore cars"). Until then the ore car was the game's 80-ton ore hopper narrowed (`hma-hopper-u18-n3`, 154,000 lb of ore, 115 tons loaded), and a Gn-24 couldn't lift four of them up the reverse grade below Grasshopper Flat. The ore gondola is 15,000 lb empty and 40,000 lb of ore, 27.5 tons loaded, close to a real 3 ft car of the 1900s. The mine and smelter rates were cut with it to keep the car counts (1,200,000 lb/day at T5, was 4,600,000).
 
 | Industry | Load | Base equivalent | Base rate /day | **U&W T5 /day** | T5 cars/day | T1 cars/week |
 |---|---|---|---|---|---|---|
-| **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **4,600,000** (exception, see below) | 30 ore hoppers | 26 |
+| **Dyer mine and concentrator** | `rr/copper-ore` out | Alarka Copper M1 + M2 | 1,800,000 | **1,200,000** (exception, see below; 4,600,000 for the hoppers until 2026-12-20) | 30 ore gondolas | 26 |
 | | `rr/mining-supplies` in | Alarka Copper M1 + M2 | 140,000 | **91,000** (floor) | 1.1 | 1 |
-| **Wellington smelter** | `rr/copper-ore` in | (sink for the mine) | | **4,600,000** | 30 ore hoppers | 26 |
-| **Myton flour mill and elevator** | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
+| **Wellington smelter** (Mount Royal Smelter; holds the contract, from L1) | `rr/copper-ore` in | (sink for the mine) | | **1,200,000** | 30 ore gondolas | 26 |
+| **Myton Mill & Elevator** (Bridgeton Roller Mills until 2026-12-20) | `rr/grain` out | Tatham Grain & Seed | 400,000 | **200,000** | 2.5 | 2.2 |
 | | `rr/farming-supplies` in | Tatham Grain & Seed | 100,000 | **91,000** (floor) | 1.1 | 1 |
 | **Minnie Maud stock pens** (on the Minnie Maud milestone siding) | `dibujaron/uw-livestock` out (boxcars for now) | none | | **91,000** (floor) | 1.1 | 1 |
+| **Myton Stockyard** (2026-12-20, playthrough 1: "Myton elevator and stockyard not set up as industries") | `dibujaron/uw-livestock` out (boxcars) | none | | **91,000** (floor) | 1.1 | 1 |
 | **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
 | **Nine Mile gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
@@ -77,7 +80,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | | `rr/coal` in | Myton lumber and coal, scaled down | | **100,000** | 1 hopper | 0.9 |
 | Roosevelt Freight House | team track, as Vernal's | | | | | |
 
-**Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore hoppers a day is two 15-car trains; 45 would be three. That is about 2.5× the base game's Alarka Copper M1 + M2 in pounds, but the game's ore hopper carries about three times what a real 3 ft car did. A real 3 ft road would move the same 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
+**Dyer is the exception to the half-scale rule** (author, 2026-12-07): it is the road's reason to exist. At T5 it should fill **two, maybe three ore trains a day of 12–15 cars**. Thirty ore cars a day is two 15-car trains; 45 would be three. With the 20-ton ore gondola (2026-12-20) that is 600 tons of ore a day at T5, two-thirds of the base game's Alarka Copper M1 + M2 in pounds; with the 77-ton hoppers it had been about 2.5× it. A real 3 ft road would move 40 or so carloads with cars of about 25 tons, about 1,000 tons of ore a day, a plausible output for a mid-sized copper camp of the 1900s (order of magnitude, not checked). At T1 it is about 4 cars a day: a short ore train every few days, which suits the start.
 
 Each ore train runs about 240 km, Dyer to Wellington, and the empties come back the same way, with helpers once the player has built them (see [no helpers at the start](#no-helpers-at-the-start-author-2026-12-08)). Game time runs 1:1 and a game day can be up to 24 real hours (author, 2026-12-07), so three trains a day is a busy but playable schedule: at about 25 km/h a one-way run takes most of a working day, so each train set does about one round trip a day and three or four sets circulate. Interchanges and engine-service facilities don't use contracts and aren't scaled.
 
@@ -147,24 +150,41 @@ Old, small, worn power: a well-built road that hasn't been looked after. All fro
 |---|---|---|
 | Gn-16 (2-6-2) | 1 | Switcher (Wellington, the interchange) |
 | Gn-24 (2-6-0) | 2 | Road freight; double every hill. One also switches Myton between runs |
-| An-17 (4-4-0) | 2 | Mixed and passenger: the daily mixed over the mountain, Myton – Vernal |
+| An-17 (4-4-0) | 2 | Mixed and passenger: one at Wellington with the coaches (the passenger train, since 2026-12-20), one at Myton for the Myton – Vernal mixed |
+
+**The fleet's story since playthrough 1** (author, 2026-12-20: "railroad suddenly brought back into service this week. Long-term problems still problems, but short term we have stuff"; "some equipment is here from the 'old days', but some is newly bought for the mine's new expansion"). Three generations:
+- **The old days** (the 1890s road): the An-17s, the secondhand Gn-16, the work train, the coaches and cabooses, the 35 ft boxcars and the flats. Worn (condition 0.62–0.80); a few overdue for overhaul, a few close.
+- **With the ore traffic** (~1900): the Gn-24s and the 36 ft boxcars. Kept up; one boxcar just due.
+- **New for the mine's expansion** (this year): the twelve ore gondolas, the three coal hoppers and the two free gondolas. Nearly new (0.92–0.97).
+
+Everything is oiled and every engine fuelled and watered: the shop forces got it ready this week.
 
 **Work train** (author, 2026-12-12): the short work coach (Kitbash's 42 ft `mwx-pullman-lw-wood-19xx-n3`) and four 3 ft gondolas (`gb-gondola3-n3`) for ties, rail and ballast. The game has no MoW-specific gondola: any gondola is a MoW car if it carries materials. Starts on Myton MoW track 2.
 
-**Freight cars** (2026-12-14, with the home fleet below): the company owns its freight cars, since nothing spawns at the interchange. Twelve boxcars (Kitbash 35 ft and 36 ft), two flats and three hoppers (no covered hoppers: a 1930s car; grain goes in boxcars, as it did then; author, 2026-12-14), worn like the rest, in Wellington Yards 1 and 2 beside the docks. The work train's four gondolas are **held** (never given home-fleet orders). More cars are bought in the equipment window as traffic grows: a full order book with no cars is the sign to buy.
+**Freight cars** (2026-12-14, with the home fleet below): the company owns its freight cars, since nothing spawns at the interchange. Twelve boxcars (Kitbash 35 ft and 36 ft), three flats, three coal hoppers and two gondolas (no covered hoppers: a 1930s car; grain goes in boxcars, as it did then; author, 2026-12-14), worn like the rest, in Wellington Yards 1 and 2 beside the docks. The work train's four gondolas are **held** (never given home-fleet orders). More cars are bought in the equipment window as traffic grows: a full order book with no cars is the sign to buy.
 
-**Where the fleet starts** (author, 2026-12-12): at the engine terminal, not in the yard. Myton: the good Gn-24 and An-17 on the ready track; the other An-17 in roundhouse stall 1; the worst-kept Gn-24 already in the back shop. The Gn-16 on the Wellington engine service track. Handbrakes on everything (the game's setup places cuts without them). The player spawns on the platform of the reserved headquarters depot. Opening money $38,640.
+**Ore cars** (2026-12-20): twelve 35 ft ore gondolas (`gb-gondola3-ore-n3`, in the gondolas' oxide brown-red), two trains of six, the most a Gn-24 lifts up the reverse grade below Grasshopper Flat (below). Six empty in Myton Yard 3; six loaded at Dyer on the teleporting loader's loads span (73–138 m along the ore track, where its own loads come out; the bins at 143.5–176.5 m stay clear for empties). Each has its auto destinations (empty to the Dyer loader, loaded to the smelter) and so starts waybilled: the Myton six to Dyer, the Dyer six to the smelter (author, 2026-12-20: "ore cars should initially be waybilled for the smelter / mine").
 
-**Each car worn to its own degree** (author, 2026-12-12), set in `src/Progression.cs` (`Wear`): one Gn-24 kept up and not yet due for overhaul, the other run hard and two intervals over; the good An-17 just due, the other half an interval past; the Wellington Gn-16 long neglected (repairs top out at 70%); the work cars middling to poor.
+**First loads, waybilled** (author, 2026-12-20: "to help the player out"): in the Wellington yards, as if over the transfer docks this week, free waybills: one coal hopper to the Myton coaling tower and one to Wellington's; two boxcars of repair parts to the Myton Shops and one to the Wellington Shops. Unloaded, they go back to the home fleet.
+
+**Coaling towers** at the start: only Wellington and Myton have them (Vernal's and Dutch's are gone), each 35–50% full (random per game; was 75–90%), since each has a hopper of coal on its way. The Myton MoW yard's stock is unchanged.
+
+**Lake Fork Jct** (author, 2026-12-20: "If possible, Lake Fork Jct shouldn't exist until the junction does"): the flag stop at the Mountain Home Branch switch is hidden until the branch's first stage is complete: its depot industry and passenger stop off, its station agent hidden (`src/Progression.cs`, `LakeForkJctPatch`). It stays in the lines (the game allows one branch per junction station, so the branch must join there); while it is hidden, Myton and Roosevelt are joined directly for passenger routing, which won't pass through a disabled stop.
+
+**Where the fleet starts** (author, 2026-12-12; changed 2026-12-20): at the engine terminals, not in the yard. Myton: both Gn-24s on the ready track (the second was in the back shop until 2026-12-20; author: "Maybe one more of them is in good repair?"); An-17 No. 5 in roundhouse stall 1; the back shop empty. Wellington: the Gn-16 nosing out of enginehouse track 2; An-17 No. 4 and the two coaches on the station track, the coaches at the platform (author, 2026-12-20: "Pax train should possibly be wellington-based": from Myton, passengers for Wellington from the second, Vernal, run timed out). The engines held by their independent brakes, the cars by their handbrakes. The player spawns on the platform of the reserved headquarters depot at Myton.
+
+**Opening money $11,850** (was $38,640, which bought two Cn-25s, a Pn-20, two coaches and four carloads on day one; author, 2026-12-20: "should have maybe 10k, max 15k"): one secondhand engine, or a season of sidings ($250 each), a branch stage and parts, not both. If Kitbash isn't installed, the missing cars' stock prices are added.
+
+**Each car worn to its own degree** (author, 2026-12-12; reworked 2026-12-20), set in `src/Progression.cs` (`Wear`). About 30% as much equipment due for overhaul as before (author, 2026-12-20: "Some should, but maybe 30% as much. Some should be close"): 9 of 46 cars due (was 29 of 42), 5 more within 0.15 of an interval. Due: An-17 No. 5 (1.35 intervals), the Gn-16 (2.1, repairs top out at 80%), the work coach, one work gondola, one caboose, two 35 ft boxcars, one flat, one 36 ft boxcar. Close: Gn-24 No. 7, An-17 No. 4, a work gondola, a coach, a 35 ft boxcar. Conditions stay at 0.6 or more, so a car holds its oil for a Wellington – Myton run.
 
 **The ladder, bought later:** Cn-25 (first real freight engine, eight drivers) → Pn-18 → Kn-35 (big road freight) → Ln-27 (slow, heavy mountain engine) → beyond Kitbash (GN M-2, White Pass diesels). The **Pn-18 is the An-17's successor**: same niche, bought when passenger trains outgrow a 4-4-0. That needs passenger traffic that grows, mostly from the branch-line milestones (River Branch towns) and the Vernal Subdivision. Check in game that it really beats the An-17 (same two coaches, flat and 3%); if not, give it a modest bump in its definition.
 
 **Superheated Pn-18 (author, 2026-12-12, an idea).** It probably needs a boost; ideally it keeps its name. The story: the road bought it superheated, or superheated it in the shop. Real superheaters gave roughly 15–25% more power **at speed**, with little change in starting tractive effort, which is exactly the "keeps time with a longer train" niche. In game terms: more steam or power at speed, not more pull at a standstill. "Pns-18" would be a funny name if it ever needs one. The change belongs in Kitbash's `Data.rl` (the mod session's file), as a definition tweak like the An-17's `weightOnDrivers`; it applies to every map, so agree it there first.
 
 **Condition, not wrecks.** The setup's `wreck` flag derails the cars (derailment 0.5, condition 0.7, tender emptied), so no wrecks. Instead the plugin sets car properties after placing them (decompile, 2026-12-12):
-- **condition** (`PropertyChange.Control.Condition`, 0–1; shows as wear on the model and raises wear and oil use per mile): about 0.6–0.8, varied per engine.
+- **condition** (`PropertyChange.Control.Condition`, 0–1; shows as wear on the model and raises wear and oil use per mile): 0.6–0.97, by the car's generation (above). It also scales an engine's tractive effort (`Config.tractiveEffortMultForCondition`, read from the game's `sharedassets4` 2026-12-20): about 0.77 at 0.5, 0.91 at 0.7, 0.95 at 0.78, 0.99 at 0.9, so it only matters for an engine in poor shape. Oil use per mile (`oilUsePerMileForCondition`) is about 0.8% at 0.6 and 0.5% at 0.9; a hotbox becomes possible below 50% oil (`hotboxChanceForOil`).
 - **Slightly overdue for overhaul**: the repair cap drops 10% for each full `OverhaulMiles` interval since the last overhaul (`RepairTrack.RepairCapForKilometersSinceOverhaul`, at most −50%). Set the service odometer (`_odosvc`, km) a little past one interval beyond `_lastOverhaul`, so repairs top out at 90% until the engine is overhauled. `OverhaulMiles` is a player setting, so set it relative to that.
-- `oiled` below 1 and low coal and water, through the setup itself.
+- `oiled` 1 (was 0.6, which gave hotboxes within 10–20 miles; author, 2026-12-20: "should not immediately get hotbox; oil the cars"); engines and tenders full of coal and water (2026-12-17).
 
 **How much can one engine lift?** Rough figures, real-world rules of thumb (grade 20 lb/ton per 1%, about 5 lb/ton rolling for narrow gauge, curves compensated), at near-rated tractive effort at walking speed. In practice ratings were set a little lower so a train could restart on the grade.
 
@@ -173,9 +193,21 @@ Old, small, worn power: a well-built road that hasn't been looked after. All fro
 | ~18,000 lb TE (a 1903 Mogul or small Consolidation) | ~75 t | ~135 t | ~200 t | ~4 | ~6 |
 | ~35,000 lb TE (the late-1920s Kn-35) | ~130 t | ~280 t | ~410 t | ~8 | ~12 |
 
-The ruling grade is not settled: the route optimizer is trying 3%, and it may end at 4% (author, 2026-12-08). On 3% a big Mikado takes a 12-car train alone, which is the case for skipping helpers; on 4% it is about 8. A 1903 engine takes about 6 on 3%, about 4 on 4%. These are real-car figures; the game's ore hopper carries about three times a real 3 ft car, so check in game with a test train before settling ratings.
+The ruling grade is not settled: the route optimizer is trying 3%, and it may end at 4% (author, 2026-12-08). On 3% a big Mikado takes a 12-car train alone, which is the case for skipping helpers; on 4% it is about 8. A 1903 engine takes about 6 on 3%, about 4 on 4%. These are real-car figures; check in game with a test train before settling ratings.
 
-**Which way the heavy trains climb:** both steep sides face the interchange ([route](nine-mile-route.md); confirmed by the author 2026-12-08), so outbound ore mostly runs downhill and goes down the steep sides under brakes. The trains that need doubling or helpers are the **inbound** ones: Carbon County coal, merchandise, and the strings of empty ore cars. The empties are light (~8 t a car), so coal is what sets the rating. On the Vernal Subdivision the loads come down the Uinta front and the empties climb it.
+**The Gn-24 on the Grasshopper Flat reverse grade** (2026-12-20, from the game's physics: `TractiveEffortRating`, `IntegrationSet.CalculateRetardingForce`). Loaded ore trains from Dyer climb 4.0% for about 250 m at Vernal Sub km 59.1–59.35, just below the Grasshopper Flat siding, with an R 58 m curve at 3% right below it (about as hard: 0.75 lb/ton per degree). The Gn-24: 23,790 lb starting tractive effort, peak power at about 10 mph (1,415 sq ft), 95 tons with its tender loaded. The game's resistance: grade 20 lb/ton per 1%, Davis rolling resistance (about 1.5 lb/ton + 29 lb a car at walking speed).
+
+| Car (loaded) | 4%, 5 mph | 4%, standing start | 3%, 5 mph |
+|---|---|---|---|
+| 80-ton ore hopper (115 t) | 1.7 | 1.7 | 2.5 |
+| 35 ft ore gondola (27.5 t) | 6.9 | 7.0 | 10.2 |
+| ore gondola, empty (7.5 t) | 24 | | 36 |
+
+So the hoppers were the problem, not the engine's condition: even a perfect Gn-24 took fewer than two up the 4%. With the ore gondola a Gn-24 in good order takes **six loads** (with a caboose, and some margin to restart on the grade), which is why the ore trains are six cars. At condition 0.78 it is 6.4; it falls off only below about 0.7.
+
+**Grasshopper Flat relocated** (2026-12-20, author: "we can't do 4% climbs for loaded trains"; the 4% allowed above Vernal is for the up direction only). The 4.05% pitch came from the branch optimizer applying its 4% ruling grade both ways: the line dropped 71 m into a canyon at km 60.4 and loads climbed back out. Stations 54.35–64.20 of the Uinta line (vu) are now 10.32 km of new line with a 125 m, 33 m high canyon trestle: loads climb at most 1.44% there, empties at most 3.93%. The loaded ruling grade from Dyer is now the main line's, about 3.1% with curves counted (Soldier Summit ml 39.9, Sheep Canyon 52.6, Harper 63.5, out of Myton 132.7), where a Gn-24 takes about ten ore gondolas (the 3% column above). The ore trains stay at six cars: a caboose, margin, and the Dyer spans (about four empties past the bins).
+
+**Which way the heavy trains climb:** both steep sides face the interchange ([route](nine-mile-route.md); confirmed by the author 2026-12-08), so outbound ore mostly runs downhill and goes down the steep sides under brakes. The trains that need doubling or helpers are the **inbound** ones: Carbon County coal, merchandise, and the strings of empty ore cars. The empties are light (~7.5 t an ore gondola), so coal is what sets the rating. On the Vernal Subdivision the loads come down the Uinta front and the empties climb it.
 
 Station kilometres past km 61 are provisional: the mainline session is still choosing the Gate Canyon line (2026-12-07).
 
@@ -200,8 +232,8 @@ The author chose the **home fleet** (Narrow Gauge README, "Home fleet"; decision
 
 The author: engine repair at Myton and Wellington. As the base map's engine services (a `RepairTrack` and a repair-parts unloader on the same tracks; parts bought from a locomotive works at the interchange):
 
-- **Myton Shops** (`lore/myton/industries.json`): the back shop, the three roundhouse stalls and the two car shop tracks. **Overhauls** here; Myton is the road's shop town. Parts unload on the back shop and car shop tracks (400,000 lb).
-- **Wellington Enginehouse** (`lore/wellington/industries.json`): the last ~40 m of the engine service track and enginehouse track 2. Running repairs only, no overhauls (as the base map's McClain). Parts on track 2 (200,000 lb). The enginehouse itself is not built yet (punchlist item 26).
+- **Myton Shops** (`lore/myton/industries.json`; its repair track is the **Myton Repair Track**): the back shop and the two car shop tracks (the roundhouse stalls were dropped 2026-12-20: off the turntable, they made the repair track unreachable for the game). **Overhauls** here; Myton is the road's shop town. Parts unload on the back shop and car shop tracks (400,000 lb).
+- **Wellington Shops** (`lore/wellington/industries.json`, was Wellington Enginehouse; its repair track is the **Wellington Repair Track**; names matched to Myton's 2026-12-20, playthrough 1): the last ~40 m of the engine service track and enginehouse track 2. Running repairs only, no overhauls (as the base map's McClain). Parts on track 2 (200,000 lb). The enginehouse itself is not built yet (punchlist item 26).
 - **Repair parts** are bought from **Ewing Locomotive Works** at the Wellington interchange, on the general transfer dock (ledger: repair supplies). Under the home fleet a bought load stays put until the player moves it.
 
 ## Open
