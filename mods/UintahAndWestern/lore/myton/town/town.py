@@ -88,10 +88,11 @@ for s0, s1 in ((S_DEP - 55, S_DEP - 20), (S_DEP + 20, S_DEP + 50)):
 
 # ---- helpers (as Wellington's) ------------------------------------------------------------------------------------
 def FF(label, floor='mow21-terrah-first-floor', v=1):
-    """A frame false-front store from Terrah's parts: storefront floor, gable roof behind, false front one storey up, cap."""
-    return {'id': T_ + floor, 'label': label,
-            'parts': [(T_ + f'mow21-terrah-slope-roof-{v}', 0.0), (T_ + f'mow21-terrah-false-front-v{v}', 3.49),
-                      (T_ + f'mow21-terrah-false-front-top-roof-{v}', 3.59)]}
+    """A frame false-front store: Western Structures' falsefront.py, front v (1-3), the door in the middle or, for
+    the Terrah offset-door floor names the towns were written with, at one side. Replaced the stores stacked from
+    Terrah's parts (floor, slope roof, false front, cap), whose roof showed a diagonal stripe through the false
+    front (author, 2026-12-21)."""
+    return {'id': 'dibujaron/ws-falsefront-%d%s' % (v, '-offset' if 'offset' in floor else ''), 'label': label}
 SB = 9.0                                                       # store fronts 3 m back from a 12 m street's edge
 def sx(key, x): return S.s_of(key, x=x)
 def sz(key, z): return S.s_of(key, z=z)

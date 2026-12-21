@@ -691,26 +691,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Barber",
    "x": -57121.09,
-   "z": -72426.05,
-   "y": 1649.92,
+   "z": -72425.37,
+   "y": 1649.91,
    "yaw": 89.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rr/frontier-store-front-02",
@@ -722,26 +709,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Saloon",
    "x": -57139.85,
-   "z": -72426.15,
+   "z": -72426.2,
    "y": 1649.88,
    "yaw": 89.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-blue",
@@ -780,48 +754,22 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Hardware",
    "x": -57016.79,
-   "z": -72425.51,
-   "y": 1650.03,
+   "z": -72425.56,
+   "y": 1650.02,
    "yaw": 89.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-2-offset",
    "label": "Drug store",
    "x": -57009.47,
-   "z": -72425.47,
-   "y": 1649.97,
+   "z": -72424.79,
+   "y": 1649.96,
    "yaw": 89.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green",
@@ -851,26 +799,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-3",
    "label": "Millinery",
    "x": -56917.61,
-   "z": -72424.99,
-   "y": 1649.31,
+   "z": -72425.04,
+   "y": 1649.3,
    "yaw": 89.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-green",
@@ -909,26 +844,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Feed and grain",
    "x": -57100.75,
-   "z": -72457.93,
-   "y": 1649.37,
+   "z": -72458.61,
+   "y": 1649.35,
    "yaw": 269.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
@@ -949,48 +871,22 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Meat market",
    "x": -57034.1,
-   "z": -72457.58,
+   "z": -72457.53,
    "y": 1649.8,
    "yaw": 269.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Bakery",
    "x": -57026.78,
-   "z": -72457.54,
-   "y": 1649.78,
+   "z": -72457.49,
+   "y": 1649.79,
    "yaw": 269.7,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rr/frontier-store-front-02",
@@ -1074,48 +970,22 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Saloon",
-   "x": -57356.78,
-   "z": -72414.43,
-   "y": 1650.68,
+   "x": -57356.8,
+   "z": -72414.48,
+   "y": 1650.69,
    "yaw": 107.85,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Cigars and billiards",
-   "x": -57349.81,
-   "z": -72416.67,
+   "x": -57349.83,
+   "z": -72416.72,
    "y": 1650.51,
    "yaw": 107.85,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-blue",
@@ -1136,26 +1006,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Silver Dollar saloon",
-   "x": -57487.29,
-   "z": -72381.66,
+   "x": -57487.3,
+   "z": -72381.71,
    "y": 1651.0,
    "yaw": 109.1,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
@@ -1185,48 +1042,22 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Chop house",
-   "x": -57521.87,
-   "z": -72369.69,
+   "x": -57521.65,
+   "z": -72369.05,
    "y": 1651.57,
    "yaw": 109.1,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Saloon",
-   "x": -57528.79,
-   "z": -72367.3,
+   "x": -57528.81,
+   "z": -72367.34,
    "y": 1651.62,
    "yaw": 109.1,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
@@ -1265,26 +1096,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Assay office",
-   "x": -57451.99,
+   "x": -57452.67,
    "z": -72359.08,
-   "y": 1651.33,
+   "y": 1651.35,
    "yaw": 0.0,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
@@ -1323,26 +1141,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Saddlery",
-   "x": -57420.01,
+   "x": -57420.06,
    "z": -72343.02,
-   "y": 1651.3,
+   "y": 1651.29,
    "yaw": 180.0,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue",
@@ -1354,26 +1159,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-3",
    "label": "Land office",
-   "x": -57336.99,
+   "x": -57336.94,
    "z": -72396.48,
-   "y": 1650.45,
+   "y": 1650.46,
    "yaw": 0.0,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/blacksmith-shop-2",
@@ -1385,26 +1177,13 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Undertaker",
-   "x": -57305.01,
+   "x": -57304.33,
    "z": -72405.62,
    "y": 1649.75,
    "yaw": 180.0,
-   "parts": [
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2",
-     0.0
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2",
-     3.49
-    ],
-    [
-     "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2",
-     3.59
-    ]
-   ]
+   "parts": []
   },
   {
    "id": "rr/frontier-store-front-02",

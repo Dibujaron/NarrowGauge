@@ -1744,6 +1744,126 @@
     "modelIdentifier": "./road-bridge-70",
     "cullingRadius": 70
    }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-1",
+   "metadata": {
+    "name": "False-Front Store 1",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; white clapboard, green trim, attic windows, square false front with a bracketed cornice. Door in the middle of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-1",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-1-offset",
+   "metadata": {
+    "name": "False-Front Store 1 (side door)",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; white clapboard, green trim, attic windows, square false front with a bracketed cornice. Door at one side of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-1-offset",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-2",
+   "metadata": {
+    "name": "False-Front Store 2",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; buff clapboard, oxide-red trim, stepped false front over a sign panel, a hood over the storefront. Door in the middle of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-2",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-2-offset",
+   "metadata": {
+    "name": "False-Front Store 2 (side door)",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; buff clapboard, oxide-red trim, stepped false front over a sign panel, a hood over the storefront. Door at one side of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-2-offset",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-3",
+   "metadata": {
+    "name": "False-Front Store 3",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; brick front (piers, arched attic windows, corbelled cornice, stone-capped parapet) on a board-and-batten body. Door in the middle of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-3",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-falsefront-3-offset",
+   "metadata": {
+    "name": "False-Front Store 3 (side door)",
+    "description": "Frame false-front store, 6.8 x 13.4 m, gable roof behind the false front; brick front (piers, arched attic windows, corbelled cornice, stone-capped parapet) on a board-and-batten body. Door at one side of the storefront. Same footprint as Terrah's storefront floor. Origin on the ground mid-footprint; front toward +X.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./falsefront-3-offset",
+    "cullingRadius": 30,
+    "components": {}
+   }
   }
  ]
 }

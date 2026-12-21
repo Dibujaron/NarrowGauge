@@ -1747,6 +1747,90 @@
    "height": 9.5,
    "foundation": false,
    "note": "farm supply co-op (Vernal): origin at rail head on the house track's centreline, mid-length; buildings on -x (dock edge x -1.65), store toward +z; built for a yard 2.2 m under the rail (prefab bounds, 2026-12-20)"
+  },
+  "dibujaron/ws-falsefront-1": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    6.94,
+    3.46
+   ],
+   "height": 7.05,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-falsefront-1-offset": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    6.94,
+    3.46
+   ],
+   "height": 7.05,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-falsefront-2": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    7.67,
+    3.46
+   ],
+   "height": 7.59,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-falsefront-2-offset": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    7.67,
+    3.46
+   ],
+   "height": 7.59,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-falsefront-3": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    6.94,
+    3.46
+   ],
+   "height": 7.25,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-falsefront-3-offset": {
+   "front": "+x",
+   "min": [
+    -7.16,
+    -3.46
+   ],
+   "max": [
+    6.94,
+    3.46
+   ],
+   "height": 7.25,
+   "foundation": false,
+   "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
   }
  }
 }

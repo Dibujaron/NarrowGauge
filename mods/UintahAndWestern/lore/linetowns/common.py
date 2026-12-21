@@ -212,8 +212,11 @@ def ranch(S, C, n, rng, label='Ranch', folder='Ranches', barns=2):
 
 
 def store_ff(label, v=1, floor='mow21-terrah-first-floor'):
-    return {'id': T_ + floor, 'label': label, 'parts': [(T_ + f'mow21-terrah-slope-roof-{v}', 0.0), (T_ + f'mow21-terrah-false-front-v{v}', 3.49),
-            (T_ + f'mow21-terrah-false-front-top-roof-{v}', 3.59)]}
+    """A frame false-front store: Western Structures' falsefront.py, front v (1-3), the door in the middle or, for
+    the Terrah offset-door floor names the towns were written with, at one side. Replaced the stores stacked from
+    Terrah's parts (floor, slope roof, false front, cap), whose roof showed a diagonal stripe through the false
+    front (author, 2026-12-21)."""
+    return {'id': 'dibujaron/ws-falsefront-%d%s' % (v, '-offset' if 'offset' in floor else ''), 'label': label}
 
 def lots(S, rng, key, side, s0, n, lot=30.0, direction=1, back=True, setback=(11.0, 15.0), max_relief=2.5):
     """n house lots along a street from street distance s0; a lot whose house or outbuildings don't fit is left empty."""

@@ -92,6 +92,9 @@ MATERIALS = {
     "sandstone": dict(src="rock_ground", tint=(0.55, 0.40, 0.28), chroma=0.3, tile=4.0, metal=0.0, wear=0.1),
     "adobe": dict(src="rock_ground", tint=(0.50, 0.38, 0.27), chroma=0.2, tile=2.0, metal=0.0, wear=0.1),
     "brass": dict(colour=(0.55, 0.40, 0.12), rough=0.35, metal=0.9, wear=0.2),
+    # false-front stores (falsefront.py): white lap siding, dark green trim (the wagon box's paint, so one texture)
+    "ff_white": dict(src="weathered_plank_siding", tint=(0.84, 0.82, 0.76), chroma=0.0, tile=1.6, metal=0.0, wear=0.12),
+    "ff_green": dict(src="distressed_painted_planks", tint=(0.20, 0.30, 0.18), chroma=0.0, tile=1.6, metal=0.0, wear=0.2, size=512),
 }
 
 

@@ -139,11 +139,11 @@ S.facing('rr/frontier-store-front-02', P(709.0, -82.5), toward_sq, label='Depot 
 
 # ---- Main Street: the business blocks ---------------------------------------------------------------------------
 def FF(label, floor='mow21-terrah-first-floor', v=1):
-    """A frame false-front store, from Terrah's parts: a storefront floor, a gable roof behind and the false front
-    raised one storey (3.49 m), capped."""
-    return {'id': T_ + floor, 'label': label,
-            'parts': [(T_ + f'mow21-terrah-slope-roof-{v}', 0.0), (T_ + f'mow21-terrah-false-front-v{v}', 3.49),
-                      (T_ + f'mow21-terrah-false-front-top-roof-{v}', 3.59)]}
+    """A frame false-front store: Western Structures' falsefront.py, front v (1-3), the door in the middle or, for
+    the Terrah offset-door floor names the towns were written with, at one side. Replaced the stores stacked from
+    Terrah's parts (floor, slope roof, false front, cap), whose roof showed a diagonal stripe through the false
+    front (author, 2026-12-21)."""
+    return {'id': 'dibujaron/ws-falsefront-%d%s' % (v, '-offset' if 'offset' in floor else ''), 'label': label}
 SB = 9.0                                                      # store fronts 3 m back from Main's edge (a boardwalk)
 def s_at(x): return S.s_of('main', x=x)
 # north side (left of Main going east), each block walked out from its corners

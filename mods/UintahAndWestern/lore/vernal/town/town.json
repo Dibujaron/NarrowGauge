@@ -64,17 +64,17 @@
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Drug store",
    "x": 45041.65,
-   "z": 29111.99,
+   "z": 29112.67,
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Hardware",
    "x": 45048.97,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
@@ -85,17 +85,17 @@
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Saloon",
    "x": 45065.81,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Barber",
    "x": 45073.13,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
@@ -113,17 +113,17 @@
    "yaw": 270.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Meat market",
    "x": 45028.44,
-   "z": 29078.01,
+   "z": 29078.06,
    "yaw": 270.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door",
+   "id": "dibujaron/ws-falsefront-3-offset",
    "label": "Bakery",
    "x": 45035.76,
-   "z": 29078.01,
+   "z": 29078.06,
    "yaw": 270.0
   },
   {
@@ -134,17 +134,17 @@
    "yaw": 270.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Furniture",
    "x": 45053.6,
-   "z": 29078.01,
+   "z": 29077.33,
    "yaw": 270.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Pool hall",
    "x": 45060.92,
-   "z": 29078.01,
+   "z": 29078.06,
    "yaw": 270.0
   },
   {
@@ -162,17 +162,17 @@
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-1",
    "label": "Land office",
    "x": 44951.03,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Abstract and title",
    "x": 44943.71,
-   "z": 29111.99,
+   "z": 29112.67,
    "yaw": 90.0
   },
   {
@@ -183,10 +183,10 @@
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-3",
    "label": "Saddlery",
    "x": 44926.23,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
@@ -204,10 +204,17 @@
    "yaw": 90.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
+   "label": "Millinery",
+   "x": 45200.4,
+   "z": 29112.67,
+   "yaw": 90.0
+  },
+  {
+   "id": "dibujaron/ws-falsefront-3",
    "label": "Jeweler",
    "x": 45207.72,
-   "z": 29111.99,
+   "z": 29111.94,
    "yaw": 90.0
   },
   {
@@ -239,10 +246,10 @@
    "yaw": 180.0
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor",
+   "id": "dibujaron/ws-falsefront-2",
    "label": "Harness shop",
    "x": 44909.39,
-   "z": 29078.01,
+   "z": 29077.33,
    "yaw": 270.0
   },
   {
