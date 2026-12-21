@@ -709,11 +709,16 @@ namespace UintahAndWestern
         // cars"; a Gn-24 couldn't lift four loaded ore hoppers up the Grasshopper Flat reverse grade): was the 80-ton
         // hopper hma-hopper-u18-n3 (75,000 lb empty + 154,000 lb ore, 115 tons loaded). Now Kitbash's early ore car, the
         // 35 ft wooden gondola with a 20-ton ore rating (15,000 lb empty + 40,000 lb, 27.5 tons loaded; car type GBO).
+        // Kitbash 0.8.0 (author, 2026-12-21) made it the "Drop-bottom Gondola, 35 ft", reweighted to the plain gondola's
+        // gross: 40,000 lb empty + 78,500 lb, about 59 tons loaded. Same id.
         // Bought new for the mine's expansion (author's vibe, same day: "some equipment is here from the 'old days', but
         // some is newly bought for the mine's new expansion").
         private const string OreCar = "dibujaron/gb-gondola3-ore-n3";
         private const float OreCarLength = 10.7f;
-        private const int OreTrainCars = 6;   // a Gn-24's ore train, with a caboose and margin on the loaded ruling grade, ~3.1% on the main (lore/progression.md)
+        // A Gn-24's ore train over the loaded ruling grade, ~3.1% on the main (lore/progression.md): about 4.5 loads of 59 tons
+        // at 5 mph, 4.3 in the starting condition, so four and a caboose (author, 2026-12-21: four-car trains, one Gn-24).
+        // Was six of the 27.5-ton gondola.
+        private const int OreTrainCars = 4;
         // The ore traffic's ends (industry.component ids, lore/dyer and lore/wellington industries.json).
         private const string DyerOreLoader = "uw-dyer-mine.ore", SmelterOre = "uw-wellington-smelter.ore";
         // Coaches for the An-17s' mixed and passenger trains (author, 2026-12-14): the short (42 ft, 12-window) Kitbash
@@ -832,7 +837,7 @@ namespace UintahAndWestern
                     // 11 m from the yard switch fouled it). The engine's front stands at the marker and the cut trails
                     // behind it, so a marker at the yard end of the span with the far end toward the turntable faces
                     // the engine out toward the yard, ready to leave. Engine 1: 24-45 m from the yard switch; engine 2: 58-79 m.
-                    // One Gn-24 in good order: it takes a six-car ore train over the loaded ruling grade, ~3.1% on the main
+                    // One Gn-24 in good order: it takes a four-car ore train over the loaded ruling grade, ~3.1% on the main
                     // (Grasshopper Flat regraded to 2.9% for loads, 2026-12-21), with room to spare (lore/progression.md). The second was made
                     // good on 2026-12-20 and sent back to the back shop the next day (author, 2026-12-21: "if one Gn-24 can do
                     // the whole job to Wellington, let's go back to only having one serviceable one").
@@ -868,15 +873,15 @@ namespace UintahAndWestern
                     // (The two coaches stood on the Myton station track until 2026-12-20; now at Wellington, above.)
                     // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
                     Placement(go.transform, "S-yd-my-9e0c-0243|b|8.0", new[] { Caboose, Caboose }, new[] { "S-yd-my-9e0c-0243" }, 2 * 10f),
-                    // Two ore trains (author, 2026-12-16: one loading at Dyer while the other is on the road), of six ore
-                    // gondolas each since 2026-12-20 (four hoppers each before). Six in Myton Yard 3 (265 m clear), empty,
-                    // for the first ore train; six on the mine's loading track at Dyer, loaded (author, 2026-12-17: "spotted
+                    // Two ore trains (author, 2026-12-16: one loading at Dyer while the other is on the road), of four ore
+                    // gondolas each since 2026-12-21 (six lighter gondolas for a day, four hoppers before). Four in Myton
+                    // Yard 3 (265 m clear), empty, for the first ore train; four on the mine's loading track at Dyer, loaded (author, 2026-12-17: "spotted
                     // on the loading track such that they're already loaded when I get there with the first empties train";
                     // WearFleet loads them). Dyer is a teleporting loader since 2026-12-20 (lore/dyer/industries.json; author,
                     // playthrough 1: "dyer initial ore cars not in the right place? Not under the loader", and he prefers it
                     // teleporting): empties are spotted under the concentrator's bins (143.5-176.5 m along the ore track) and
                     // loads come out on the loads span (35-138 m), the first next to the bins, the rest coupling on toward the
-                    // switch. So the six loads stand where the loader would have put them, 73-137.6 m (they stood 96-136 m on
+                    // switch. So the four loads stand where the loader would have put them, 94.8-137.6 m (they stood 96-136 m on
                     // the old loader's span, but not under the bins, which are 30 m long round 160 m). The cut runs from the
                     // marker toward the switch (DyerLoads: the far end must land there, not toward the bins).
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), MytonYard3, OreTrainCars * OreCarLength),

@@ -454,8 +454,8 @@ The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_
 
 **Starting state** (`src/Progression.cs`, `lore/progression.md`)
 - [ ] The opening balance is $11,850. Cars start fully oiled. Wear is the 2026-12-12 table again (a lighter one was tried for a day; author, 2026-12-21: "I like that many things require overhaul soon").
-- [ ] One Gn-24 in good order on the Myton ready track, the other in the back shop (both were good for a day; one takes the whole six-car ore train to Wellington). Condition scales tractive effort only below about 0.7.
-- [ ] 12 ore gondolas (GBO), two trains of six, waybilled by their auto destinations. Six start empty in Myton Yard 3 and six loaded on the Dyer loads span.
+- [ ] One Gn-24 in good order on the Myton ready track, the other in the back shop (both were good for a day; one takes the four-car ore train to Wellington). Condition scales tractive effort only below about 0.7.
+- [ ] 8 ore gondolas (GBO, drop-bottom, about 59 t loaded since Kitbash 0.8.0), two trains of four, waybilled by their auto destinations. Four start empty in Myton Yard 3 and four loaded on the Dyer loads span. Dyer and the smelter doubled to 2,400,000 lb/day to keep the car counts (author, 2026-12-21). Check one Gn-24 in its starting condition gets four loads and a caboose up Harper.
 - [ ] Some loads start waybilled: coal hoppers to the Myton and Wellington towers, repair parts to Myton Shops (2) and Wellington Shops (1). The coaling towers open 35–50% full.
 - [ ] The passenger train (An-17 No. 4 and two coaches) starts on the Wellington station track.
 - [ ] Lake Fork Jct stays hidden until "Mountain Home" stage 1. Meanwhile Myton and Roosevelt are joined for passenger routing. This is the riskiest change.
