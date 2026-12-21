@@ -448,12 +448,66 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
   - [ ] Dependencies (RTM is 3.7 GB, Western Structures), Nexus page, screenshots, known issues.
   - [ ] **Terrain zip** with the release (author, 2026-12-12: terrain isn't committed, only reproducible from the tools): the built `Terrain/` (tiles and Terrain.json, ~2.8 GB raw).
 
+## Playthrough 1 (author, 2026-12-20)
+
+The author's findings are in [`../playthrough_1_findings.txt`](../playthrough_1_findings.txt). All of these were done on 2026-12-20 by parallel workstreams and none has been seen in game yet. Tick each one once it has been seen working.
+
+**Starting state** (`src/Progression.cs`, `lore/progression.md`)
+- [ ] The opening balance is $11,850. Cars start fully oiled. Wear now follows three generations: old-days equipment worn, the ore-traffic engines kept up, the mine-expansion cars nearly new. 9 of 46 cars are due for overhaul.
+- [ ] Both Gn-24s are in good order on the Myton ready track. Condition scales tractive effort only below about 0.7.
+- [ ] 12 ore gondolas (GBO), two trains of six, waybilled by their auto destinations. Six start empty in Myton Yard 3 and six loaded on the Dyer loads span.
+- [ ] Some loads start waybilled: coal hoppers to the Myton and Wellington towers, repair parts to Myton Shops (2) and Wellington Shops (1). The coaling towers open 35–50% full.
+- [ ] The passenger train (An-17 No. 4 and two coaches) starts on the Wellington station track.
+- [ ] Lake Fork Jct stays hidden until "Mountain Home" stage 1. Meanwhile Myton and Roosevelt are joined for passenger routing. This is the riskiest change.
+
+**Industries** (`lore/**/industries.json`, `src/Interchange*.cs`, Narrow Gauge 0.9.6)
+- [ ] Repair and sell destinations. The game loads an industry's components sorted by key, and the repair dropdown keeps only the first of each display name. "parts" sorted before "repair", so the repair tracks dropped out; their key is now `engine-repair`. Sell destinations were missing because the interchange filters were empty, which matches no car; they now take any car (`*`). The roundhouse stalls stay on the Myton repair track.
+- [ ] The smelter panel shows the ore it consumes (about 4 cars a day at level 1).
+- [ ] Dyer teleports, as the base game's Alarka mines do. Empties are left past the bins (s 176.5–222), go through the bins every 10 minutes, and come out loaded on the switch side (s 35–138). It takes the ore gondola and, as an upgrade and for old saves, the ore hopper.
+- [ ] The ore gondola (GBO) is accepted wherever coal, ore and ballast load or unload, including the coaling towers (`src/InterchangeGondolaLoads.cs` covers the storage auto-destination check).
+- [ ] The D&RGW warehouse at the general transfer dock (`src/InterchangeTrickle.cs`). Orders placed at least the game's service lead time (2.5 h) before a Wellington service, daily or extra, are delivered into the warehouse at that service, with a console message. Loaders fill empties from it all day. The dock's panel shows a "D&RGW Warehouse" table with Ready, Next train and Later columns. Coal and oil still load at once.
+- [ ] Narrow Gauge 0.9.6: sellers charge for the whole car before loading.
+- [ ] Ewing no longer sells repair parts (Baldwin only).
+- [ ] A new game gets a first interchange service 5 minutes in, so the line's industries (Dyer's supplies included) order on day 1.
+- [ ] "Myton Mill & Elevator" (was Bridgeton Roller Mills) and a new Myton Stockyard (livestock out). The shops are named "Myton Shops" and "Wellington Shops", their tracks "<Town> Repair Track".
+
+**Passengers and stations**
+- [ ] Long-haul fares. The game's route search ran out of budget past about 50–80 track miles ("No route between" in Player.log), so those passengers paid $0. `src/RouteSearchBudget.cs` scales the budget with distance. `src/PassengerFares.cs` keeps the base rate per mile past 50 mi ($13 Myton–Wellington).
+- [ ] The station agents' hover boxes sit on the bay window glass at all five depot models. At Wellington the agent uses the U&W platform's bay.
+- [ ] "Wellington Union Depot". The transfer house sign now reads FREIGHT AGENT, with no railroad name.
+- [ ] Kitbash coaches seat 52 (53 ft) and 36 (42 ft).
+
+**Auto engineer**
+- [ ] The Dutch siding error ("the track has changed since the waypoint was set") comes from Waypoint Queue planning on all track, hidden milestone sidings included. `src/WaypointGraphView.cs` works around it on U&W. The real fix belongs in WPQ: use `Graph.Shared.Current`.
+- [ ] Long waypoints route; watch Player.log for "[U&W] Route search ... took N ms".
+
+**Engine service and track**
+- [ ] Coal only at Wellington and Myton. Water at the Wellington column and Dyer, plus Dutch, Myton, Vernal (now by the depot) and Grasshopper Flat. Watch coal on a Myton–Dyer–Myton round trip.
+- [ ] No coal track at Wellington (no room). Spot the hopper between engine moves.
+- [ ] Deferred maintenance in a new game (`src/TrackCondition.cs`): Gate Canyon trestle ml 78.6 and Fort Duchesne bridge vs 27.2 at 10 mph, the Soldier Creek trestle ml 36.6 and Nine Mile ml 54.0–54.7 at 25 mph.
+
+**Grades**
+- [ ] **Grasshopper Flat relocated.** The branch optimizer had applied its 4% ruling grade both ways, so loads climbed 4.05% out of a canyon. Stations 54.35–64.20 of the Uinta line are now 10.32 km of new line, with a 125 m, 33 m high canyon trestle. Loads climb at most 1.44% there, and empties at most 3.93%. The siding, tie camp, water tower, camps, teleports and label were re-placed. Backup and restore steps are in `C:/Users/dibuj/dev/uw-snapshots/grasshopper-2026-12-20/`. Check the trestle, the joins at 54.35 and 64.2, and the tie camp spot.
+- [ ] Main line, report only: with curves counted, four loaded pitches run 3.05–3.15%: Harper ml 63.5, out of Myton ml 132.7, Soldier Summit ml 39.9 and Sheep Canyon ml 52.6. Each is a raw grade of 2.6–2.96% on a curve. Fix them only if 3.0% should include curves.
+- [ ] A directional grade cost for the optimizer (separate up and down ruling grades, climbing priced by the tons moving each way) is sketched in the grades report, not adopted.
+
+**Scenery, terrain, weather, stock**
+- [ ] Transfer house roof z-fighting fixed in WS `parts.roof_gable` (the eaves stood inside the slab). Only the dock has been re-exported; other gable roofs get the fix on their next export.
+- [ ] Ashley Valley Farm Supply has buildings (`ws-farmsupply`).
+- [ ] Coal sheds on the map: 280 → 55. Open coal bins: 15 → 9.
+- [ ] The trestle over creek-010 at Gate Canyon summit (km 75.94–76.08) is now 134 m long.
+- [ ] Biomes: forest-floor litter and understory, conifer belts with stands and openings, aspen, per-tree size, a pinyon-juniper band at 1,900–2,250 m (`desert.json` `_biomes`). Tune the weights.
+- [ ] Rain is rarer (spells of 2–3 days, then dry for a week or two) and less foggy (`src/Weather.cs`).
+- [ ] The late wooden caboose is shortened to 31 ft.
+- [ ] Interactive Fast Forward (separate repo, uncommitted): hides the camera cone on the map view, and follows the grouping closest to where the player stood.
+- [ ] Idea, not built: a Dyer timber camp at vu km ~54–56 (see the terrain report). Its line is now inside the relocated window, so re-check the site.
+
 ## Playtest
 
 - [ ] **21. Playtest**:
   - [ ] A whole ore cycle: Dyer to the smelter, empties back, doubling a climb.
   - [ ] **Myton – Dyer** end to end, the Uinta front especially (Myton – Wellington already routes).
-  - [ ] How much one engine lifts on 3% and 4%, with the game's heavy ore hoppers.
+  - [ ] How much one engine lifts on 3% and 4%, with the ore gondolas and the heavy ore hoppers.
   - [ ] Every industry gets the cars it asks for.
   - [ ] Load time and memory on a map this size; holes or seams at tile edges; teleport to every area.
 
