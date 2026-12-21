@@ -170,3 +170,8 @@ Open. Front items come from `reference/shovelnose/shovelnose_front.webp`:
 9. **Nose herald** (decal spot), carried over.
 10. **Brake shoes move** (the truck's `Brakes` clip is a placeholder).
 11. **Sound DLL** (EMD prime mover from the SD7), carried over.
+
+## Next (author, 2026-12-16)
+
+1. **WP&YR diesel switcher** ("so simple as to be... pretty easy"). Candidates: GE 25-ton Nos. 1-2 (1947, ex-Colorado Fuel & Iron 6/10, 150 hp, bought after the 1969 roundhouse fire) and GE 76-ton No. 81 (1957, ex-US Army 3000 multi-gauge test engine, 800 hp, Skagway switching). No diagram sheets online; photos on whitepassfan.net (`/engines/diesel-engines/1---2-general-electric/`, `/81-general-electric/`). **Author's pick (2026-12-16): the GE 25-ton Nos. 1-2.** Built alongside the Sumpter Valley 2-6-6-2 (see `mods/Mallet/NOTES.md`).
+   Photos in `reference/ge25/` (whitepassfan, Boerries Burkhardt and others; six, 1972-1981): single end cab, deep frame hiding the wheels, radiator at the hood end, Nos. 1 and 2 in green/yellow, 2 later cream and black with chevrons. Game check needed: the diesel definition wants `numMotors` 4 or 6, and this has two axles (do it like the mine car: one-axle trucks).
