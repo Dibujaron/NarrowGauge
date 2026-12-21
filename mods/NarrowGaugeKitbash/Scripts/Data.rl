@@ -107,16 +107,17 @@ func cutPosition(component, halfCut) {
     component["transform"]["position"] = [p[0], p[1], cutZ(p[2], halfCut)]
 }
 
-// keptFraction: share of the body length (and so of seats, weight, price) that remains.
+// keptFraction: share of the body length (and so of weight and price) that remains. Passenger capacity is the seats
+// left in the shortened interior instead: two per bench (rr/passenger-seat01 is a walkover seat for two), so the
+// 53 ft coach seats 52 and the 42 ft 36 (author, 2026-12-20, playthrough 1: capacities were fractions, 49.3 and 38.9,
+// scaled from the stock 60). Other load slots scale with the length.
 func shortenCar(item, halfCut, keptFraction) {
     let d = item["definition"]
     d["length"] = d["length"] - 2 * halfCut
     d["truckSeparation"] = d["truckSeparation"] - 2 * halfCut
     d["weightEmpty"] = d["weightEmpty"] * keptFraction
     d["basePrice"] = d["basePrice"] * keptFraction
-    for slot in d["loadSlots"] ?? [] {
-        slot["maximumCapacity"] = slot["maximumCapacity"] * keptFraction
-    }
+    var benches = 0
     let components = d["components"]
     for key in components {
         let c = components[key]
@@ -135,9 +136,95 @@ func shortenCar(item, halfCut, keptFraction) {
                 }
             }
             c["count"] = kept
+            benches = benches + kept
             if first != null { c["transform"]["position"] = [p[0], p[1], first] }
         }
     }
+    for slot in d["loadSlots"] ?? [] {
+        if slot["requiredLoadIdentifier"] == "rr/passengers" && benches > 0 {
+            slot["maximumCapacity"] = 2 * benches
+        } else {
+            slot["maximumCapacity"] = slot["maximumCapacity"] * keptFraction
+        }
+    }
+}
+
+// The late wooden caboose (rr/ne-caboose03), shortened for 3 ft proportions: 34 ft -> 31 ft over the platforms, body
+// 27 ft -> 24 ft, about a D&RGW 3 ft caboose (author, 2026-12-20, playthrough 1: "late wooden is better, but it's
+// long"). CarShortener.cs cuts the band -0.95..-0.05 m (centre -0.5, half 0.45) out of the body, in the plain wall
+// between the stovepipe and the off-centre cupola, and keeps the car centred: everything beyond the band moves in by
+// 0.45 m. Here the definition follows. The side lettering stays centred (z 0 is now the middle of the pier under the
+// cupola, 1.6 m between the windows), at most 1.5 m wide so it doesn't run onto the window frames.
+var CabooseCut = [-0.5, 0.45]
+func cabooseZ(z) {
+    if z == 0 { return 0 }
+    if z >= CabooseCut[0] + CabooseCut[1] { return z - CabooseCut[1] }
+    if z <= CabooseCut[0] - CabooseCut[1] { return z + CabooseCut[1] }
+    return CabooseCut[0]
+}
+func shortCaboose(item) {
+    let d = item["definition"]
+    let h = CabooseCut[1]
+    let kept = (d["length"] - 2 * h) / d["length"]
+    d["length"] = d["length"] - 2 * h
+    d["truckSeparation"] = d["truckSeparation"] - 2 * h
+    d["weightEmpty"] = d["weightEmpty"] * kept
+    let components = d["components"]
+    for key in components {
+        let c = components[key]
+        let k = c["kind"]
+        if k == "Seat" || k == "Ladder" || k == "Decal" || k == "MarkerLight" || k == "LightFixture" {
+            let p = c["transform"]["position"]
+            c["transform"]["position"] = [p[0], p[1], cabooseZ(p[2])]
+        }
+        if k == "Decal" {
+            let s = c["size"]
+            if s != null {
+                if s[0] > 1.5 { c["size"] = [1.5, s[1] * 1.5 / s[0], s[2]] }
+            }
+        }
+    }
+}
+
+// The late wooden caboose on narrowed trucks at the three gauges, shortened (shortCaboose above; CarShortener.cs
+// does the model for all three ids).
+func lateCaboose(definitions) {
+    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03-n3", (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + " (3 ft)"
+        shortCaboose(item)
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03" + Cape[0], (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + Cape[1]
+        shortCaboose(item)
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    definitions.modifyAs("rr/ne-caboose03", "dibujaron/ne-caboose03" + Metre[0], (item) => {
+        item["metadata"]["name"] = item["metadata"]["name"] + Metre[1]
+        shortCaboose(item)
+        curveLimit(item, NarrowCurveDegrees)
+    })
+}
+
+// The early ore car (author, 2026-12-20, playthrough 1: "Ore cars are too heavy and too big! Best solution: 35ft
+// gondolas for early ore cars"). The 35 ft wooden gondola, lightened to 3 ft numbers: 15,000 lb empty (stock 38,500)
+// and 40,000 lb (20 tons) of load (stock 80,000); a D&RGW 3 ft gondola was about 7 tons light, 10-25 tons capacity.
+// Its own car type, GBO, so industries can ask for ore gondolas without the work-train and pulpwood gondolas (GB);
+// the gondola paint and lettering still apply (the stock styles match G*). Base-game industries that ask for "GB"
+// exactly won't take it; "G*" ones will. Name it in an industry's carTypeFilter: copper ore's own filter is "HM*".
+// gauge: as for the locos; the 3 ft one is the family main, as for the shortened Pullmans.
+func oreGondola(definitions, gauge) {
+    let id = gauge[0] == "" ? "dibujaron/gb-gondola3-ore-n3" : "dibujaron/gb-gondola3-ore" + gauge[0]
+    definitions.modifyAs("rr/gb-gondola3", id, (item) => {
+        named(item, "Ore Gondola, 35 ft" + gauge[1], "35 ft wooden gondola in ore service, 20 tons, " + gauge[2] + " gauge")
+        let d = item["definition"]
+        d["carType"] = "GBO"
+        d["weightEmpty"] = 15000
+        for slot in d["loadSlots"] ?? [] {
+            slot["maximumCapacity"] = 40000
+        }
+        curveLimit(item, NarrowCurveDegrees)
+    })
 }
 
 // stockId: the coach (rr/pb-…) or its stock MoW conversion (rr/mwx-…, own model, same body and length).
@@ -270,7 +357,10 @@ func modifyDefinitions(definitions) {
     // Skeleton log car (40 ft, just over the cutoff): log industries on a 3 ft map need one to order.
     narrowCar(definitions, "fl-skeleton01")
     narrowCar(definitions, "ne-caboose01")
-    narrowCar(definitions, "ne-caboose03")
+    lateCaboose(definitions)
+    oreGondola(definitions, ThreeFoot)
+    oreGondola(definitions, Cape)
+    oreGondola(definitions, Metre)
 
     // Locos at 3 ft only. At 3 ft 6 in the narrowed drivers land in the stock frame plates (tried 2026-12-11; metre,
     // ~0.22 m in, would too), and at 2 ft standard-width bodies look wrong; the functions take a gauge in case that changes.

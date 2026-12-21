@@ -12,6 +12,7 @@ namespace NarrowGaugeKitbash
     /// 0.1.x shipped with (saves name them), metre adds "-metre" and 3 ft 6 in "-3ft6in". Families (one list entry, see the base mod's README):
     ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in, metre and 3 ft
     ///   shortened Pullmans    the 3 ft version is the main; they are different cars from the stock coach
+    ///   ore gondola           likewise (a lightened stock gondola with its own car type)
     internal static class GaugeRegistration
     {
         internal const float ThreeFoot = 0.9144f, Metre = 1.000f, Cape = 1.0668f;
@@ -55,6 +56,14 @@ namespace NarrowGaugeKitbash
             ("rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-n3", "12w"),
         };
 
+        /// Kitbash-only freight cars (own definitions, not the stock car at another gauge): stock, 3 ft id (the family
+        /// main), id stem for the other gauges ("<stem>-3ft6in", "<stem>-metre"). The ore gondola: the 35 ft wooden
+        /// gondola lightened, car type GBO (author, 2026-12-20, playthrough 1).
+        private static readonly (string stock, string threeFoot, string stem)[] OwnCars =
+        {
+            ("rr/gb-gondola3", "dibujaron/gb-gondola3-ore-n3", "dibujaron/gb-gondola3-ore"),
+        };
+
         /// Rolling stock gauges besides 3 ft: id suffix and gauge.
         private static readonly (string suffix, float gauge)[] OtherGauges = { ("-3ft6in", Cape), ("-metre", Metre) };
 
@@ -70,6 +79,12 @@ namespace NarrowGaugeKitbash
                 Add("dibujaron/" + c + "-n3", "rr/" + c, ThreeFoot, "rr/" + c, false);
                 foreach (var g in OtherGauges)
                     Add("dibujaron/" + c + g.suffix, "rr/" + c, g.gauge, "rr/" + c, false);
+            }
+            foreach (var o in OwnCars)
+            {
+                Add(o.threeFoot, o.stock, ThreeFoot, null, false);
+                foreach (var g in OtherGauges)
+                    Add(o.stem + g.suffix, o.stock, g.gauge, o.threeFoot, false);
             }
             foreach (var p in Pullmans)
             {
