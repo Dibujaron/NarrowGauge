@@ -133,11 +133,10 @@ p = S.prop('dibujaron/ws-depot-union', *P(S_DEP, -27.5), BRG + 180, label='Union
 
 # the depot square: the hotel and the express office face it from the north
 toward_sq = RT                                                # from the north side, the square is to the south
-# The Union Hotel is Western Structures' railroad hotel (2026-12-21, author: one at Wellington too, for looks; the Railroad
-# Hotel mod's overnight stop is Myton's): the RTM Carcross hotel it replaced was 21 m wide, this one 32 m with its kitchen
-# wing toward the express office, which moved 5 m west for it; its east end stays clear of 200 West.
-S.facing('dibujaron/ws-railroad-hotel', P(658.0, -82.0), toward_sq, label='Union Hotel', folder='Depot')
-S.facing(N_ + 'wp-y-northern-airways-office-dark-green-trim', P(639, -82.0), toward_sq, label='Wells Fargo express office', folder='Depot')
+# The Union Hotel stays the RTM Carcross hotel (author, 2026-12-21: better than showing our own railroad hotel
+# prominently twice; Western Structures' ws-railroad-hotel stands at Myton, the Railroad Hotel mod's overnight stop).
+S.facing(N_ + 'wp-y-carcross-hotel', P(663, -82.0), toward_sq, label='Union Hotel', folder='Depot')
+S.facing(N_ + 'wp-y-northern-airways-office-dark-green-trim', P(644, -82.0), toward_sq, label='Wells Fargo express office', folder='Depot')
 S.facing('rr/frontier-store-front-02', P(709.0, -82.5), toward_sq, label='Depot saloon', folder='Depot')
 
 # ---- Main Street: the business blocks ---------------------------------------------------------------------------

@@ -248959,11 +248959,11 @@
     },
     "we-town-008-union-hotel": {
       "kind": "Prop",
-      "identifier": "dibujaron/ws-railroad-hotel",
+      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
       "position": [
-        -57457.528,
-        1651.113,
-        -72377.988
+        -57456.871,
+        1651.124,
+        -72379.285
       ],
       "rotation": [
         0.0,
@@ -248981,9 +248981,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim",
       "position": [
-        -57478.805,
-        1651.099,
-        -72370.792
+        -57474.08,
+        1651.125,
+        -72372.428
       ],
       "rotation": [
         0.0,
@@ -249010,9 +249010,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57478.805,
-        1651.049,
-        -72370.792
+        -57474.08,
+        1651.075,
+        -72372.428
       ],
       "rotation": [
         0.0,
@@ -976809,6 +976809,35 @@
         1.0
       ],
       "folder": "Fmy-bldg-myton buildings"
+    },
+    "we-town-008-union-hotel-pad": {
+      "kind": "RectangleMask",
+      "sizeX": 16.89,
+      "sizeZ": 22.51,
+      "order": 1,
+      "radius": 0.5,
+      "falloff": 3.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        -57454.684,
+        1651.074,
+        -72374.481
+      ],
+      "rotation": [
+        0.0,
+        109.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-depot"
     }
   },
   "narrowGauge": {
