@@ -215,6 +215,22 @@ T(ladder_track(M, sO - 610, sO - 460, 4.5, R=150, frog=9.5, name='Short run-arou
 _st = turnout_to_offset(M, sO - 430, 4.5, 0, R=100, frog=12)
 T(turnout_to_offset(M, sO - 430, 4.5, 170.0 - _st.length(), R=100, frog=12, name='Storage track (east of the main; single-ended)', kind='spur'))
 
+# Coach tracks (author, 2026-12-21, playthrough 2: "Add two to Myton; ideally we'd be able to repair/stable at least six
+# coaches there"). Two single-ended tracks on a small No. 6 ladder off Yard 4 just past the south yard ladder, 4.5 and
+# 9 m west of it, between the yard and the engine terminal's ready track (5 m clear of coach track 2's centre), running
+# north beside the ready track and stopping well short of the turntable. A train off the main or the A-D track runs
+# straight in from the south ladder, beside the shops. Last in the plan, so every id before them stays put (Yard 4's own
+# split aside).
+Y4 = [t for t in tracks if t.name == 'Yard 4'][0]
+_c0 = 25.0                                                # coach ladder's switch on Yard 4 (its straight starts at ~20)
+_c_end = chain_of(Y4, *point_on(svc, 105.0)[:2])          # abreast of service track m 105: 37 m short of the table's centre
+CL, CS = ladder(Y4, _c0, [-4.5, -9.0], R=120, frog=9.5)
+CL.name, CL.kind = 'Coach ladder (off Yard 4)', 'yard'; T(CL)
+for k, p_ in enumerate(CS):
+    p_.name, p_.kind = f'Coach track {k + 1} (coach layover and repair; single-ended)', 'yard'
+    p_.straight(_c_end - chain_of(Y4, *p_.end)); T(p_)
+features.append(('Coach tracks', *beside(Y4, _c_end - 30, -7)[:2], 0, 0, 0))
+
 for label, (x, z), b in M.marks: features.append((label, x, z, b, 0, 0))
 
 json.dump({'tracks': [{'name': p.name, 'kind': p.kind, 'points': [[round(a, 2), round(c, 2)] for a, c in p.pts],

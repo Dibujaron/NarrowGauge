@@ -1831,6 +1831,20 @@
    "height": 7.25,
    "foundation": false,
    "note": "falsefront.py (2026-12-21): walls at z +-3.40 and the false front +-3.58 (bundle +-3.63 with the brick piers); given as Terrah storefront floor's +-3.46 so the town rows keep their spacing (the false fronts reach into the 0.4 m gaps). Roof 0.4 m longer at the back; origin on the ground mid-footprint"
+  },
+  "dibujaron/ws-railroad-hotel": {
+   "front": "+x",
+   "min": [
+    -12.6,
+    -19.46
+   ],
+   "max": [
+    3.7,
+    12.54
+   ],
+   "height": 12.42,
+   "foundation": true,
+   "note": "rrhotel.py (2026-12-21): origin on the ground under the middle of the front wall; veranda to x +3.0, its steps to +3.7; back wall x -11, the street and kitchen stoops to -12.6; main block z +-12 (hip roof eaves +-12.54), kitchen wing to z -19.46 (set back: its front wall at x -2). Floor 0.45 up"
   }
  }
 }

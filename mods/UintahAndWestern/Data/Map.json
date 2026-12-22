@@ -133385,11 +133385,11 @@
       "N-yd-my-da66-0184": {
         "position": [
           -297.958,
-          1553.353,
+          1553.355,
           -753.705
         ],
         "rotation": [
-          0.168,
+          0.198,
           20.602,
           0.0
         ]
@@ -133401,7 +133401,7 @@
           -714.215
         ],
         "rotation": [
-          0.211,
+          0.198,
           20.602,
           0.0
         ]
@@ -139955,6 +139955,126 @@
         "rotation": [
           0.469,
           99.595,
+          0.0
+        ]
+      },
+      "N-yd-my-f7ea-0441": {
+        "position": [
+          -296.162,
+          1553.337,
+          -748.926
+        ],
+        "rotation": [
+          0.198,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-2f44-0442": {
+        "position": [
+          -290.733,
+          1553.269,
+          -729.807
+        ],
+        "rotation": [
+          0.198,
+          11.102,
+          0.0
+        ]
+      },
+      "N-yd-my-4e0e-0443": {
+        "position": [
+          -289.323,
+          1553.243,
+          -722.622
+        ],
+        "rotation": [
+          0.198,
+          11.102,
+          0.0
+        ]
+      },
+      "N-yd-my-3cb1-0444": {
+        "position": [
+          -284.07,
+          1553.149,
+          -695.868
+        ],
+        "rotation": [
+          0.198,
+          11.102,
+          0.0
+        ]
+      },
+      "N-yd-my-09da-0445": {
+        "position": [
+          -283.894,
+          1553.175,
+          -703.504
+        ],
+        "rotation": [
+          0.198,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-446f-0448": {
+        "position": [
+          -268.873,
+          1552.998,
+          -663.544
+        ],
+        "rotation": [
+          0.258,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-41e1-0450": {
+        "position": [
+          -253.851,
+          1552.789,
+          -623.584
+        ],
+        "rotation": [
+          0.279,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-b265-0446": {
+        "position": [
+          -278.644,
+          1553.067,
+          -676.749
+        ],
+        "rotation": [
+          0.249,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-4148-0447": {
+        "position": [
+          -268.924,
+          1552.943,
+          -650.892
+        ],
+        "rotation": [
+          0.27,
+          20.602,
+          0.0
+        ]
+      },
+      "N-yd-my-5b27-0449": {
+        "position": [
+          -259.204,
+          1552.806,
+          -625.036
+        ],
+        "rotation": [
+          0.284,
+          20.602,
           0.0
         ]
       }
@@ -184311,10 +184431,6 @@
         "a": "N-yd-my-149d-0176",
         "b": "N-yd-my-da66-0184"
       },
-      "S-yd-my-228c-0241": {
-        "a": "N-yd-my-da66-0184",
-        "b": "N-yd-my-3a66-0203"
-      },
       "S-yd-my-bca6-0242": {
         "a": "N-yd-my-3a66-0203",
         "b": "N-yd-my-77db-0227"
@@ -186382,6 +186498,50 @@
       "S-yd-we-a460-0581": {
         "a": "N-yd-we-dddf-0538",
         "b": "N-yd-we-75b5-0539"
+      },
+      "S-yd-my-480d-0421": {
+        "a": "N-yd-my-da66-0184",
+        "b": "N-yd-my-f7ea-0441"
+      },
+      "S-yd-my-e151-0422": {
+        "a": "N-yd-my-f7ea-0441",
+        "b": "N-yd-my-3a66-0203"
+      },
+      "S-yd-my-6b9e-0423": {
+        "a": "N-yd-my-f7ea-0441",
+        "b": "N-yd-my-2f44-0442"
+      },
+      "S-yd-my-45ce-0424": {
+        "a": "N-yd-my-2f44-0442",
+        "b": "N-yd-my-4e0e-0443"
+      },
+      "S-yd-my-b870-0425": {
+        "a": "N-yd-my-4e0e-0443",
+        "b": "N-yd-my-3cb1-0444"
+      },
+      "S-yd-my-ddc0-0426": {
+        "a": "N-yd-my-4e0e-0443",
+        "b": "N-yd-my-09da-0445"
+      },
+      "S-yd-my-e987-0427": {
+        "a": "N-yd-my-09da-0445",
+        "b": "N-yd-my-446f-0448"
+      },
+      "S-yd-my-cbae-0428": {
+        "a": "N-yd-my-446f-0448",
+        "b": "N-yd-my-41e1-0450"
+      },
+      "S-yd-my-6d2b-0429": {
+        "a": "N-yd-my-3cb1-0444",
+        "b": "N-yd-my-b265-0446"
+      },
+      "S-yd-my-f21c-0430": {
+        "a": "N-yd-my-b265-0446",
+        "b": "N-yd-my-4148-0447"
+      },
+      "S-yd-my-d5b5-0431": {
+        "a": "N-yd-my-4148-0447",
+        "b": "N-yd-my-5b27-0449"
       }
     },
     "turntables": {
@@ -248799,40 +248959,11 @@
     },
     "we-town-008-union-hotel": {
       "kind": "Prop",
-      "identifier": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+      "identifier": "dibujaron/ws-railroad-hotel",
       "position": [
-        -57456.871,
-        1651.124,
-        -72379.285
-      ],
-      "rotation": [
-        0.0,
-        109.095,
-        0.0
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "folder": "Fwe-town-depot"
-    },
-    "we-town-008-union-hotel-pad": {
-      "kind": "RectangleMask",
-      "sizeX": 16.89,
-      "sizeZ": 22.51,
-      "order": 1,
-      "radius": 0.5,
-      "falloff": 3.0,
-      "flattenHeightmap": true,
-      "biomeClass": 80,
-      "maskTargets": {
-        "cutTrees": 1.0
-      },
-      "position": [
-        -57454.684,
-        1651.074,
-        -72374.481
+        -57457.528,
+        1651.113,
+        -72377.988
       ],
       "rotation": [
         0.0,
@@ -248850,9 +248981,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim",
       "position": [
-        -57474.08,
-        1651.125,
-        -72372.428
+        -57478.805,
+        1651.099,
+        -72370.792
       ],
       "rotation": [
         0.0,
@@ -248879,9 +249010,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        -57474.08,
-        1651.075,
-        -72372.428
+        -57478.805,
+        1651.049,
+        -72370.792
       ],
       "rotation": [
         0.0,
@@ -976658,6 +976789,26 @@
         1.0
       ],
       "folder": "Flt-dy-camp"
+    },
+    "my-bldg-023-railroad-hotel": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-railroad-hotel",
+      "position": [
+        -35.95,
+        1549.78,
+        -84.06
+      ],
+      "rotation": [
+        0.0,
+        20.6,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fmy-bldg-myton buildings"
     }
   },
   "narrowGauge": {
@@ -977587,7 +977738,6 @@
       "S-yd-my-216d-0238": "full",
       "S-yd-my-4c6e-0239": "full",
       "S-yd-my-a891-0240": "full",
-      "S-yd-my-228c-0241": "full",
       "S-yd-my-bca6-0242": "full",
       "S-yd-my-9e0c-0243": "full",
       "S-yd-my-a0af-0244": "full",
@@ -977768,7 +977918,18 @@
       "S-yd-we-7ada-0578": "full",
       "S-yd-we-326e-0579": "full",
       "S-yd-we-ba76-0580": "full",
-      "S-yd-we-a460-0581": "full"
+      "S-yd-we-a460-0581": "full",
+      "S-yd-my-480d-0421": "full",
+      "S-yd-my-e151-0422": "full",
+      "S-yd-my-6b9e-0423": "full",
+      "S-yd-my-45ce-0424": "full",
+      "S-yd-my-b870-0425": "full",
+      "S-yd-my-ddc0-0426": "full",
+      "S-yd-my-e987-0427": "full",
+      "S-yd-my-cbae-0428": "full",
+      "S-yd-my-6d2b-0429": "full",
+      "S-yd-my-f21c-0430": "full",
+      "S-yd-my-d5b5-0431": "full"
     },
     "tieSpacing": 0.55,
     "tieSpacingSegments": {
@@ -978740,6 +978901,14 @@
               "carshop2": [
                 "S-yd-my-17b3-0384|a|10.093",
                 "S-yd-my-e3e1-0386|b|0.010"
+              ],
+              "coach1": [
+                "S-yd-my-e987-0427|a|14.211",
+                "S-yd-my-cbae-0428|b|0.567"
+              ],
+              "coach2": [
+                "S-yd-my-6d2b-0429|a|7.115",
+                "S-yd-my-d5b5-0431|b|0.732"
               ]
             },
             "components": {
@@ -978756,6 +978925,17 @@
                   "stall3",
                   "carshop1",
                   "carshop2"
+                ]
+              },
+              "engine-repair-coaches": {
+                "kind": "RepairTrack",
+                "name": "Myton Coach Tracks",
+                "repairPartsLoadId": "rr/repair-parts",
+                "canOverhaul": false,
+                "carTypeFilter": "P*",
+                "trackSpans": [
+                  "coach1",
+                  "coach2"
                 ]
               },
               "parts": {

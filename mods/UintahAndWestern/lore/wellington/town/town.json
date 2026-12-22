@@ -540,7 +540,7 @@
     ],
     [
      -56926.5,
-     -72576.03
+     -72571.03
     ]
    ]
   }
@@ -619,20 +619,20 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+   "id": "dibujaron/ws-railroad-hotel",
    "label": "Union Hotel",
-   "x": -57456.87,
-   "z": -72379.28,
-   "y": 1651.12,
+   "x": -57457.53,
+   "z": -72377.99,
+   "y": 1651.11,
    "yaw": 109.1,
    "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim",
    "label": "Wells Fargo express office",
-   "x": -57474.08,
-   "z": -72372.43,
-   "y": 1651.13,
+   "x": -57478.8,
+   "z": -72370.79,
+   "y": 1651.1,
    "yaw": 109.1,
    "parts": []
   },

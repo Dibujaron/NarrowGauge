@@ -1864,6 +1864,48 @@
     "cullingRadius": 30,
     "components": {}
    }
+  },
+  {
+   "identifier": "dibujaron/ws-railroad-hotel",
+   "metadata": {
+    "name": "Railroad Hotel",
+    "description": "Company-built brick railroad hotel and eating house of the 1900s, for beside a depot: two storeys, 24 x 11 m, hipped shingle roof, lunch room and dining room either side of the lobby on the ground floor under a long veranda with a HOTEL sign, rooms upstairs; a one-storey brick kitchen wing at one end (7 m, set back 2 m from the front), a street door and stoop at the back. Origin on the ground under the middle of the front wall; floor 0.45 m up. The front (veranda, to x +3.0, steps to +3.7) faces +X; the back wall is at x -11 (stoops to -12.6); the main block runs z -12..+12 and the kitchen wing out to z -19.5.",
+    "tags": [
+     "western",
+     "railway",
+     "hotel",
+     "town",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./rrhotel",
+    "cullingRadius": 60,
+    "components": {
+     "foundation": {
+      "kind": "RectangleMapMask",
+      "name": "Foundation",
+      "size": [
+       16.5,
+       32.2
+      ],
+      "order": 1,
+      "falloff": 2.0,
+      "enableObjectMask": true,
+      "enableSetHeight": true,
+      "enableCutTrees": true,
+      "transform": {
+       "position": [
+        -4.45,
+        -0.05,
+        -3.5
+       ]
+      }
+     }
+    }
+   }
   }
  ]
 }

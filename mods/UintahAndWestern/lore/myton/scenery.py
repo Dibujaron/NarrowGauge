@@ -5,7 +5,7 @@ Checks against the track (plan.json's polylines, own tracks excepted), the town'
 and the engine-service builtins, draws scenery.jpg, and with --write puts the objects into Data/Map.json as
 'my-bldg-*' (editor folder Myton buildings). A rerun replaces only those. The town itself is town/town.py.
 
-Models: our own Western Structures (dibujaron/ws-*: depot-hq, roundhouse-3, flourmill, backshop-1, carshop-2),
+Models: our own Western Structures (dibujaron/ws-*: depot-hq, roundhouse-3, flourmill, backshop-1, carshop-2, railroad-hotel),
 RTM (stock pens, coal bins, lumber stacks, sheds) and the base game (freight house, coal dealer's shed, sheds).
 Each building is placed off the track it serves: a point at arclength s along a plan.json track, an offset square
 to it, and a yaw from the track's bearing there. Spans served (industries.json): mill supplies 250-275 and grain
@@ -175,6 +175,14 @@ def grounds(x, z):
     off_ = (np.array([x, z]) - O) @ RT
     return off_ < -27.5                                                    # yard 4 is 22.5 m west of the main
 n_dirt = S.fill((-360.0, -748.0, -200.0, -400.0), grounds, cell=4.0, biome=80, label='Shop grounds', folder='Myton buildings')
+
+# ---- the railroad hotel (2026-12-21): where the Railroad Hotel mod's passengers stay overnight and through trains
+# stop for a meal. Our own ws-railroad-hotel, on the depot park south of the depot, in line with it: its veranda faces
+# the station track (front wall 12.5 m west of the main, the steps 4.2 m from the station track's centre), the street
+# door to Front Street behind, the kitchen wing toward 100 South. Last in the list, so the other buildings keep their
+# keys (the station agent is keyed off the depot's). Town.py's park poplars along Front Street stand behind it.
+S_HOT, OFF_HOT = -94.5, -12.5                    # main block s -106.5..-82.5 (the depot ends at -78.5), wing to -114
+put(WS + 'railroad-hotel', O + S_HOT * U + OFF_HOT * RT, (brg(*RT) - 90.0) % 360, 'Railroad hotel', clear=2.5)
 
 # ---- checks -----------------------------------------------------------------------------------------------------
 probs = S.check()                               # props clear of each other and of creeks; y set where None
