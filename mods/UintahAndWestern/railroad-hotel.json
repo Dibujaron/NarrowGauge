@@ -1,0 +1,11 @@
+{
+  "_doc": "Read by the Railroad Hotel mod (dibujaron/railroad-hotel). Passengers last 8 game hours instead of the game's 4 (Wellington - Vernal takes about 4.5). Myton has the railroad hotel: passengers changing trains there stay overnight (24 h), and riders passing through get half of 8 hours back. Wellington's hotel building is scenery only (author, 2026-12-21).",
+  "maps": {
+    "dibujaron/uintah-and-western": {
+      "travelHours": 8,
+      "hotels": ["myton"],
+      "stayHours": 24,
+      "mealStopShare": 0.5
+    }
+  }
+}

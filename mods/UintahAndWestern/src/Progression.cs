@@ -857,14 +857,15 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-6f3b-0375|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
                     // The passenger train is Wellington-based (author, 2026-12-20, playthrough 1: from Myton "the pax from
                     // the second (vernal) run can't reach wellington (4h timeout)"): An-17 4 and the two coaches on the
-                    // Wellington station track (278 m between its switches; the platform is 90-215 m from its west switch).
-                    // One cut, coupled: the engine's front at 230 m, facing east (out toward Myton), its tender against the
-                    // coaches, which stand on the platform at about 186-213 m. Until 2026-12-21 the engine stood apart at
-                    // 226-247 m with its front toward the coaches, so it faced the wrong way for its train (author,
-                    // playthrough 2: "engine #4 is out of place initially ... maybe just reversed where it is"). The cut
-                    // trails west from the marker, so its far end must land on the platform segment (973c). Listed first
-                    // so it is An-17 No. 4 (RoadNumbers).
-                    Placement(go.transform, "S-yd-we-7776-0391|a|6.0", new[] { An17[0], Coach, Coach }, new[] { "S-yd-we-973c-0389" }, EngineLength + 2 * 14f),
+                    // The passenger train: An-17 No. 4 and the two coaches, coupled, on the Myton station track at the depot,
+                    // the engine at the platform's south end facing south (out toward Wellington; its south end is the
+                    // shorter way to the main), the coaches behind it on the platform (which runs from 20 m along 0b25 to
+                    // the end of e4b8). The cut trails north from the marker, so its far end lands on dfb1. Back at Myton
+                    // since 2026-12-21 (author: with the Railroad Hotel mod passengers last 8 hours and change trains
+                    // overnight at Myton, so the train can be Myton-based, "as seems realistic"; and "it's nice to see
+                    // something there when you start at myton depot platform"). From 2026-12-20 it stood at Wellington, when
+                    // the 4-hour limit lost the Vernal run's passengers. Listed first so it is An-17 No. 4 (RoadNumbers).
+                    Placement(go.transform, "S-yd-my-0b25-0261|a|4.0", new[] { An17[0], Coach, Coach }, new[] { "S-yd-my-dfb1-0262" }, EngineLength + 2 * 14f),
                     // The other An-17 in Myton roundhouse stall 1, for the Myton - Vernal mixed.
                     Placement(go.transform, "S-yd-my-0238-0364|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
