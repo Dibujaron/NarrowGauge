@@ -540,6 +540,9 @@ The author's findings are in [`../playthrough_2_findings.txt`](../playthrough_2_
 - [ ] 16. The water tower makes an engine back 3 ft down the main for water before turning: move it to where the engine stands. **Done, to check:** the tower moved from m 60 of the terminal's main (10 m below the turntable switch) to m 80 (10 m above it), on the same side. An engine backing down to the table stops for water and backs straight on through the switch; coming off the table it passes it again.
 - [ ] 17. The drop-off is too short: at least 8 cars (6 if 8 is too hard), reaching the loaders; a milestone extends the tail track later. **Done, to check:** the empties span now starts 1.5 m above the loads span, under the bins, and the ore track runs 15 m further: s 139.5–237, 97.5 m, **8 ore gondolas** (was s 176.5–222, 45.5 m, 4). New milestone **Dyer Ore Track Extension** (`uw-sd-dyer-tail`, $250, under Mainline Improvements): an ~85 m tail off the ore track's bumper along the contour (R 80, fills to ~4.6 m; straight ahead is the draw), its own span, so **16** in all. Check: eight empties shoved to the bumper all go through the bins; with the tail built, a 16-car cut does too, the tail's last.
 
+**Passengers** (2026-12-21, after the report)
+- [ ] 18. Passengers expired on the Wellington – Vernal run (22 on day 1; author: "we need to extend the pax length"). The game drops a passenger 4 game hours after they board or start waiting, and the run takes about 4.5. On U&W it is now 8 hours, and timetable mode offers destinations up to 8 hours out to match (`src/PassengerExpiry.cs`). **Done, to check:** Player.log shows no "Expired" lines for riders on the through train.
+
 ## Playtest
 
 - [ ] **21. Playtest**:
