@@ -1,0 +1,23 @@
+- car inspectors on branches?
+- I'm not sure teleporting industries are supposed to tricke load (wellington transload for coal); I think they just are empty, then teleport and are loaded
+	- the coal transload still isn't teleporting; ok, that'll explain it. I'd like an explanation why not, please, this has appeared before
+- IFF: when exiting FF because a loco has reached its final waypoint, we should tp the view to that loco
+- the fill for the tail track at mt royal coper is already there even before it's built; it shouldn't be, ideally
+- too many pax, possibly; one mixed train should be enough per day for awhile.
+	- First "up" train from wellington has 31+21 onboard
+	- could run two two-car pax trains a day, each way, from the start
+- the industry sidings at roosvelt and fort duchense are double-ended; are they intended to be passing sidings or no?
+	- they're useful as that but that doesn't seem to be the goal
+	- should these industries be buildable / unlockable? hmm
+- I see we upped the delivery time; this may be too harsh
+Ore loads departing Myton around 16:00
+- depots on dual-track should support loading on either track (!)
+- doubling siding at Minnie maud?
+- I'm not sure the current doubling sidings make snese; The grade isn't really any worse over the pass than it is outside the sidings. It's 3% ruling everywhere.
+	- ok maybe it's a bit worse on the pass.
+- I only got paid $241 for the delivery of all that copper? I made more from the pax run smh
+- "10 cars assigned, 22 orders waiting for cars" that seems like a lot that didn't find their spot
+	- We should have enough cars for a player to set all the starting industries to t1.
+		- If we don't the solution is to make more of the starting industries into milestones
+	- How can I see what's waiting and unassigned? There's at least one spare of each type that I can see.
+- "D&RGW: 1 load delivered to Wellington General Transfer Dock warehouse (1 farming supplies, 1 misc, 1 mining supplies)" first of all it's the RGW right now. Secondly "1 load" is ambiguous when you've just listed three. List tonnage or something.
