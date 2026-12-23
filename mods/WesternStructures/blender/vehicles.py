@@ -245,7 +245,7 @@ def modelt(b, rng):
     b.box("iron", xf - 0.92, xf - 0.89, -0.47, 0.47, zf + 1.1, zf + 1.13)
     b.box("glass", xf - 0.915, xf - 0.895, -0.43, 0.43, zf + 0.66, zf + 1.08)
     for s in (-1, 1):
-        b.prism("brass", ring(0.09, 10), (xf + 0.12, s * 0.42, zf + 0.42), (xf + 0.27, s * 0.42, zf + 0.42))   # lamps
+        b.prism("brass", ring(0.09, 16), (xf + 0.12, s * 0.42, zf + 0.42), (xf + 0.27, s * 0.42, zf + 0.42))   # lamps
     # the tub: sides, doors' lines, two seats
     X0, X1 = xr - 0.55, xf - 1.0
     b.box("enamel", X0, X1, -0.55, 0.55, zf, zf + 0.06)
@@ -281,7 +281,7 @@ def modeltt(b, rng):
     b.box("iron", xf + 0.14, xf + 0.16, -0.26, 0.26, zf + 0.05, zf + 0.56)
     b.prism("enamel", [(-0.3, 0.0), (0.3, 0.0), (0.3, 0.5), (0.22, 0.58), (-0.22, 0.58), (-0.3, 0.5)], (xf + 0.05, 0, zf), (xf - 0.75, 0, zf))
     for s in (-1, 1):
-        b.prism("brass", ring(0.09, 10), (xf + 0.12, s * 0.42, zf + 0.42), (xf + 0.27, s * 0.42, zf + 0.42))
+        b.prism("brass", ring(0.09, 16), (xf + 0.12, s * 0.42, zf + 0.42), (xf + 0.27, s * 0.42, zf + 0.42))
         b.box("enamel", xf - 1.4, xf - 0.35, s * 0.62, s * 0.84, zf - 0.05, zf - 0.02)
         y0, y1 = sorted((s * 0.58, s * 0.84))
         fender(b, xf - 0.3, xf + 0.3, y0, y1, rf, rf)

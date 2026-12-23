@@ -101,7 +101,7 @@ def sash_window(b, plane, coord, outward, lo, hi, zl, zh, t=0.3, cols=3, rows=4,
         z = zl + (zh - zl) * j / rows
         put(b, frame, plane, coord, outward, lo, hi, g0, g1, z - muntin / 2, z + muntin / 2)
     if sill:
-        put(b, sill, plane, coord, outward, lo - 0.12, hi + 0.12, -t * 0.5, sill_out, zl - 0.09, zl)
+        put(b, sill, plane, coord, outward, lo - 0.12, hi + 0.12, -t * 0.5, sill_out, zl - 0.09, zl + 0.012)   # proud of the opening's edge
 
 
 def board_door(b, plane, coord, outward, lo, hi, zl, zh, mat="door", trim="trim", t=0.3, recess=0.12, braces=True):
@@ -141,9 +141,24 @@ def corbel(b, mat, plane, coord, outward, a0, a1, z, courses=3, step=0.07, h=0.0
         put(b, mat, plane, coord, outward, a0 - i * step, a1 + i * step, 0.0, step * (i + 1), z + i * h, z + (i + 1) * h)
 
 
-def roof_gable(b, x0, x1, y0, y1, z, rise, oh=0.5, mat="roof", fascia="trim", t=0.07):
+def roof_slabs(b, mat, hw, z_eave, z_ridge, t, p0, p1):
+    """The two slopes of a gable roof as slabs, t thick (vertically), from p0 to p1 along the ridge: tops at z_eave
+    (hw out from the ridge) and z_ridge over p0/p1. Not one solid wedge: its end caps hid the gable walls behind a
+    triangle of roofing (2026-12-21)."""
+    for s in (-1, 1):
+        b.prism(mat, [(0.0, z_ridge - t), (s * hw, z_eave - t), (s * hw, z_eave), (0.0, z_ridge)][::s], p0, p1)
+
+
+def gable_infill(b, mat, w, hw, z_eave, z_ridge, t, p0, p1):
+    """The wall under roof_slabs (same hw, z_eave, z_ridge, t), w out from the ridge, from p0's level up to the slabs."""
+    zw = z_eave - t + (z_ridge - z_eave) * (hw - w) / hw
+    b.prism(mat, [(-w, min(0.0, zw)), (w, min(0.0, zw)), (w, zw + 1e-4), (0.0, z_ridge - t), (-w, zw + 1e-4)], p0, p1)
+
+
+def roof_gable(b, x0, x1, y0, y1, z, rise, oh=0.5, mat="roof", fascia="trim", t=0.07, gable=None):
     """A gable roof over x0..x1 (ridge along Y) from eave height z, rising `rise`, with eave overhang oh. Fascia boards
-    along the eaves and barge boards on the gables.
+    along the eaves and barge boards on the gables. `gable`: also board up both gable ends with this material (else the
+    caller builds them).
 
     The fascia boards stand outside the roof slab's edge, not inside it: inside, their outer faces lay in the slab's
     edge faces and their tops a centimetre under its top, and the big Wellington transfer house's eaves flickered
@@ -151,7 +166,10 @@ def roof_gable(b, x0, x1, y0, y1, z, rise, oh=0.5, mat="roof", fascia="trim", t=
     cx = (x0 + x1) / 2
     hw = (x1 - x0) / 2 + oh
     drop = rise * oh / ((x1 - x0) / 2)
-    b.prism(mat, [(-hw, -drop), (hw, -drop), (hw, -drop + t), (0.0, rise + t), (-hw, -drop + t)], (cx, y0 - oh, z), (cx, y1 + oh, z))
+    roof_slabs(b, mat, hw, -drop + t, rise + t, t, (cx, y0 - oh, z), (cx, y1 + oh, z))
+    if gable:
+        for ya, yb in ((y0, y0 + 0.12), (y1 - 0.12, y1)):
+            b.prism(gable, [(-(x1 - x0) / 2, 0.0), ((x1 - x0) / 2, 0.0), (0.0, rise)], (cx, ya, z), (cx, yb, z))
     if fascia:
         for s in (-1, 1):
             xa = cx + s * hw
@@ -207,7 +225,7 @@ def cone(b, mat, x, y, z0, z1, r, seg=16):
 def brick_stack(b, x, y, base_z, h, r0=1.2, r1=0.8, plinth=3.2, plinth_h=4.0):
     """A round brick boiler stack on a square plinth, corbelled cap, soot at the top."""
     b.box("brick", x - plinth / 2, x + plinth / 2, y - plinth / 2, y + plinth / 2, base_z - 1.5, base_z + plinth_h)
-    b.box("stone", x - plinth / 2 - 0.08, x + plinth / 2 + 0.08, y - plinth / 2 - 0.08, y + plinth / 2 + 0.08, base_z + plinth_h - 0.25, base_z + plinth_h)
+    b.box("stone", x - plinth / 2 - 0.08, x + plinth / 2 + 0.08, y - plinth / 2 - 0.08, y + plinth / 2 + 0.08, base_z + plinth_h - 0.25, base_z + plinth_h + 0.015)
     z0 = base_z + plinth_h
     zs = base_z + h - 2.0
     frustum(b, "stack_brick", x, y, z0, zs, r0, r1 + 0.04)
@@ -309,7 +327,8 @@ def crate(b, rng, x, y, z, big=False):
     h = rng.uniform(0.6, 1.2) if big else rng.uniform(0.4, 0.8)
     b.box("crate", x - w / 2, x + w / 2, y - d / 2, y + d / 2, z, z + h)
     for e in (-1, 1):   # battens across the ends
-        b.box("timber", x + e * w / 2 - (0.06 if e > 0 else 0), x + e * w / 2 + (0.0 if e > 0 else 0.06) + (0.0), y - d / 2 - 0.02, y + d / 2 + 0.02, z + 0.05, z + h - 0.05)
+        xa, xb = sorted((x + e * (w / 2 + 0.012), x + e * (w / 2 - 0.05)))
+        b.box("timber", xa, xb, y - d / 2 - 0.02, y + d / 2 + 0.02, z + 0.05, z + h - 0.05)
     return h
 
 

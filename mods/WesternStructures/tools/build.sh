@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Build the Western Structures pack headless: copy pack/ into the ADK, run Unity, install to ModDev.
 # Usage: tools/build.sh   (after blender/*.py exports and tools/pack_textures.py)
+#        tools/build.sh --stage     (build and stage only, never install)
 #        tools/build.sh --install   (install the last staged build only, once the game is closed)
 set -euo pipefail
 INSTALL_ONLY=0; [ "${1:-}" = "--install" ] && INSTALL_ONLY=1
+STAGE_ONLY=0; [ "${1:-}" = "--stage" ] && STAGE_ONLY=1
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ADK="${ADK:-/c/Users/dibuj/dev/railroader-adk}"
 UNITY="${UNITY:-/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe}"
@@ -36,6 +38,7 @@ grep -q "HEADLESS BUILD OK" "$LOG"
 fi
 
 [ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }
+if [ $STAGE_ONLY = 1 ]; then echo "staged in $STAGE/$DIR, not installed; to install: tools/build.sh --install"; exit 0; fi
 if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
   echo "NOT INSTALLED: Railroader is running (installing now would crash it). Close the game, then: tools/build.sh --install"
   exit 0

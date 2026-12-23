@@ -127,7 +127,7 @@ def erecting_shop(b):
             P.sash_window(b, "x", x, out, lo, hi, zl, zh, t=0.12, cols=3, rows=2, sill="trim", sill_out=0.05)
     for y in (0.4, Y_ER - 0.52):
         b.box("siding", -mx, mx, y, y + 0.12, mz - 0.2, mz + 2.1)
-    P.roof_gable(b, -mx - 0.05, mx + 0.05, 0.4, Y_ER - 0.4, mz + 2.1, mx * 0.38, oh=0.55)
+    P.roof_gable(b, -mx - 0.05, mx + 0.05, 0.4, Y_ER - 0.4, mz + 2.1, mx * 0.38, oh=0.55, gable="siding")
     # --- inside: floor, crane runways and the crane, work on the floor between the tracks
     b.box("concrete", XN, XS, 0.0, Y_ER, -0.6, -0.13)
     zr = 8.6
@@ -160,7 +160,7 @@ def car_shop(b):
     P.roof_gable(b, XN, XS, Y_ER, Y_END, E_CS, rise, oh=0.5)
     for y in (Y_ER + 10, Y_ER + 25, Y_ER + 40):                             # roof ventilators
         b.box("siding", -0.7, 0.7, y - 0.7, y + 0.7, E_CS + rise - 0.3, E_CS + rise + 0.9)
-        P.roof_gable(b, -0.7, 0.7, y - 0.7, y + 0.7, E_CS + rise + 0.9, 0.45, oh=0.25, fascia=None)
+        P.roof_gable(b, -0.7, 0.7, y - 0.7, y + 0.7, E_CS + rise + 0.9, 0.45, oh=0.25, fascia=None, gable="siding")
     b.box("deck", XN, XS, Y_ER, Y_END, -0.6, -0.13)
     P.sign_board(b, "CAR SHOP", (0.0, Y_END + 0.04, E_CS - 1.1), (-1, 0, 0), (0, 0, 1), 6.0, 0.9, size=0.6)
 
@@ -200,10 +200,8 @@ def north_side(b, rng):
     hw = (by1 - by0) / 2
     cy = (by0 + by1) / 2
     r2 = hw * 0.45
-    b.prism("roof", [(-hw - 0.5, -0.22), (hw + 0.5, -0.22), (hw + 0.5, -0.15), (0.0, r2 + 0.07), (-hw - 0.5, -0.15)],
-            (bx0 - 0.5, cy, E), (XN, cy, E))
-    for x in (bx0,):
-        b.prism("brick", [(-hw, 0.0), (hw, 0.0), (0.0, r2 - 0.1)], (x - 0.45, cy, E), (x, cy, E))
+    P.roof_slabs(b, "roof", hw + 0.5, -0.15, r2 + 0.07, 0.07, (bx0 - 0.5, cy, E), (XN, cy, E))
+    P.gable_infill(b, "brick", hw, hw + 0.5, -0.15, r2 + 0.07, 0.07, (bx0, cy, E), (bx0 + 0.45, cy, E))
     P.corbel(b, "brick", "x", bx0, -1, by0, by1, E - 0.35, courses=3, step=0.05, h=0.1)
     P.brick_stack(b, bx0 - 4.5, cy, -1.1, 33.1, r0=1.25, r1=0.78, plinth=3.4, plinth_h=4.5)
     strut(b, (bx0 - 0.1, cy, 4.2), (bx0 - 3.0, cy, 4.2), 0.5)                # breeching to the stack
@@ -222,7 +220,7 @@ def north_side(b, rng):
     EH.wall(b, "x", ox1, 1, oy0, oy1, -0.9, E2, [])
     b.box("door", ox0 + 1.0, ox0 + 2.4, oy0 - 0.05, oy0, 0.0, 2.4)
     b.box("trim", ox0 - 0.1, ox1 + 0.1, oy0 - 0.25, oy1 + 0.25, 3.05, 3.2)                 # belt course
-    P.roof_gable(b, ox0, ox1, oy0, oy1, E2, (ox1 - ox0) / 2 * 0.55, oh=0.45)
+    P.roof_gable(b, ox0, ox1, oy0, oy1, E2, (ox1 - ox0) / 2 * 0.55, oh=0.45, gable="siding")
     b.box("deck", ox0 - 0.2, ox0 + 3.5, oy0 - 2.0, oy0, -0.4, 0.25)                         # stoop
     b.box("deck", ox0 + 0.2, ox0 + 3.2, oy0 - 2.6, oy0 - 2.0, -0.4, 0.05)
     P.sign_board(b, "OFFICE", ((ox0 + ox1) / 2, oy0 - 0.17, 3.7), (1, 0, 0), (0, 0, 1), 4.2, 0.6, size=0.4)

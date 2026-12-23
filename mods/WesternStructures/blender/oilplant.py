@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
+import parts as P  # noqa: E402
 
 
 def args():
@@ -75,7 +76,10 @@ def build(b):
     x0, x1, y0, y1 = -11.0, -5.5, 3.5, 9.0
     b.box("concrete", x0 - 0.2, x1 + 0.2, y0 - 0.2, y1 + 0.2, -0.8, 0.9)
     b.box("siding", x0, x1, y0, y1, 0.9, 4.0)
-    b.prism("roof", [(-3.3, 0.0), (3.3, 0.0), (3.3, 0.06), (0.0, 1.5), (-3.3, 0.06)], ((x0 + x1) / 2, y0 - 0.4, 4.0), ((x0 + x1) / 2, y1 + 0.4, 4.0))
+    xc = (x0 + x1) / 2
+    P.roof_slabs(b, "roof", 3.3, 0.06, 1.5, 0.06, (xc, y0 - 0.4, 4.0), (xc, y1 + 0.4, 4.0))
+    for ya, yb in ((y0, y0 + 0.12), (y1 - 0.12, y1)):
+        P.gable_infill(b, "siding", (x1 - x0) / 2, 3.3, 0.06, 1.5, 0.06, (xc, ya, 4.0), (xc, yb, 4.0))
     b.box("door", x1 - 0.02, x1 + 0.05, 5.0, 6.8, 0.9, 3.1)
     b.box("deck", x1, x1 + 2.0, y0, y1, 0.75, 0.9)
     for i in range(6):                                       # barrels on the platform

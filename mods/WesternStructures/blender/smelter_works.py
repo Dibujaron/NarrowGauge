@@ -91,6 +91,7 @@ def build(o):
     tan = math.tan(math.radians(k["pitch"]))
     ridge = E + hx * tan
     oh = 0.5
+    ro = oh - 0.02                          # the roof slabs end inside the fascia, not in its face
 
     # --- walls ---
     b.box(wall, -hx, -hx + t, -hy, hy, -sink, E)
@@ -110,11 +111,13 @@ def build(o):
         b.box(pil, -hx - pp, -hx, y0, y1, -sink, E - 0.3)
         b.box(pil, hx, hx + pp, y0, y1, -sink, E - 0.3)
     nend = max(2, int(round(W / bay)))
+    dw, dh = (5.0, 6.0) if o.kind != "converter" else (7.0, 9.5)                    # the end walls' doors
     for j in range(nend + 1):
         x = -hx + j * W / nend
         x0, x1 = max(-hx - pp, x - pw / 2), min(hx + pp, x + pw / 2)
-        b.box(pil, x0, x1, -hy - pp, -hy, -sink, E - 0.3)
-        b.box(pil, x0, x1, hy, hy + pp, -sink, E - 0.3)
+        z0 = dh + 0.45 if abs(x) < dw / 2 + 0.3 + pw / 2 else -sink                   # over a door: from its lintel up
+        b.box(pil, x0, x1, -hy - pp, -hy, z0, E - 0.3)
+        b.box(pil, x0, x1, hy, hy + pp, z0, E - 0.3)
     if brick:
         # stone water table, corbelled brick cornice
         b.box("flue_stone", -hx - 0.3, hx + 0.3, -hy - 0.3, hy + 0.3, -sink, 0.7)
@@ -137,11 +140,12 @@ def build(o):
                     continue
                 window(b, side + out * 0.0, out, y, min(2.4, bay * 0.5), z0, z1)
     # end walls: tall windows either side of the doors, a round vent in the gable
+    # the windows stand in the middle of the bay nearest 0.62 of the way out, not across a pilaster
+    wx = min((abs((j + 0.5) * W / nend - hx) for j in range(nend)), key=lambda v: abs(v - hx * 0.62))
     for ey, out in ((-hy, -1), (hy, 1)):
-        for x in (-hx * 0.62, hx * 0.62):
+        for x in (-wx, wx):
             for (z0, z1) in k["rows"]:
                 end_window(b, ey, out, x, 2.0, z0, z1)
-        dw, dh = (5.0, 6.0) if o.kind != "converter" else (7.0, 9.5)
         y0, y1 = sorted((ey, ey + out * 0.08))
         b.box("rust_iron" if brick else "door", -dw / 2, dw / 2, y0, y1, 0.0, dh)
         y0, y1 = sorted((ey - out * 0.02, ey + out * 0.25))
@@ -162,19 +166,19 @@ def build(o):
         mx = mon / 2
         mz = E + (hx - mx) * tan          # where the main roof meets the monitor wall
         my0, my1 = -hy + bay * 0.5, hy - bay * 0.5
-        slab(b, "roof", -hx - oh, E - oh * tan, -mx, mz, my0, my1)
-        slab(b, "roof", hx + oh, E - oh * tan, mx, mz, my0, my1)
+        slab(b, "roof", -hx - ro, E - ro * tan, -mx, mz, my0, my1)
+        slab(b, "roof", hx + ro, E - ro * tan, mx, mz, my0, my1)
         for ya, yb in ((-hy - oh, my0), (my1, hy + oh)):      # full roof past the monitor's ends
-            slab(b, "roof", -hx - oh, E - oh * tan, 0, ridge + 0.02, ya, yb)
-            slab(b, "roof", hx + oh, E - oh * tan, 0, ridge + 0.02, ya, yb)
+            slab(b, "roof", -hx - ro, E - ro * tan, 0, ridge + 0.02, ya, yb)
+            slab(b, "roof", hx + ro, E - ro * tan, 0, ridge + 0.02, ya, yb)
         mh = 2.0 if o.kind == "furnace" else 2.4
         for s in (-1, 1):                 # louvred monitor sides: dark slot behind sloped boards
-            x0, x1 = sorted((s * mx, s * (mx - 0.15)))
-            b.box("window_dark", x0, x1, my0, my1, mz - 0.4, mz + mh)
+            x0, x1 = sorted((s * (mx - 0.02), s * (mx - 0.15)))
+            b.box("window_dark", x0, x1, my0 + 0.02, my1 - 0.02, mz - 0.4, mz + mh)
             n = int((my1 - my0) / 0.6)
             for j in range(4):
                 zz = mz + 0.25 + j * (mh - 0.3) / 4
-                x0, x1 = sorted((s * mx, s * (mx + 0.12)))
+                x0, x1 = sorted((s * (mx - 0.03), s * (mx + 0.12)))
                 b.box("timber", x0, x1, my0, my1, zz, zz + 0.12)
             for j in range(int((my1 - my0) / bay) + 1):
                 yy = my0 + j * (my1 - my0) / int((my1 - my0) / bay)
@@ -189,8 +193,8 @@ def build(o):
             b.box("timber", -mx, mx, y0, y1, mz - 0.4, mtop)
             gable(b, "timber", y0, y1, mx, mtop, mr - 0.03)
     else:
-        slab(b, "roof", -hx - oh, E - oh * tan, 0, ridge + 0.02, -hy - oh, hy + oh)
-        slab(b, "roof", hx + oh, E - oh * tan, 0, ridge + 0.02, -hy - oh, hy + oh)
+        slab(b, "roof", -hx - ro, E - ro * tan, 0, ridge + 0.02, -hy - oh, hy + oh)
+        slab(b, "roof", hx + ro, E - ro * tan, 0, ridge + 0.02, -hy - oh, hy + oh)
         b.box("iron", -0.25, 0.25, -hy - oh, hy + oh, ridge, ridge + 0.32)        # ridge cap
     # fascia boards along the eaves
     for s in (-1, 1):
@@ -204,7 +208,7 @@ def build(o):
         b.box("timber", hx + lw + 0.3, hx + lw + 0.38, -hy, hy, lo - 0.4 * (lh - lo) / lw - 0.25, lo - 0.4 * (lh - lo) / lw + 0.1)
         for i in range(nb + 1):
             y = -hy + i * bay
-            y0, y1 = max(-hy, y - 0.18), min(hy, y + 0.18)
+            y0, y1 = max(-hy + 0.06, y - 0.18), min(hy - 0.06, y + 0.18)       # behind the end screens
             b.box("timber", hx + lw - 0.35, hx + lw, y0, y1, -sink, lo)
             b.box("timber", hx, hx + lw, y0, y1, lo - 0.45, lo - 0.1)                      # tie beam
         def zr(x_): return lh - (lh - lo) * (x_ - hx) / lw                                 # the shed roof's underside

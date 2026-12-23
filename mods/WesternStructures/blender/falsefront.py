@@ -116,8 +116,7 @@ def body(b, f):
     # the roof: ridge along X from the back overhang to just behind the false front
     hw, oh, t = W + 0.12, 0.12, 0.07
     drop = RISE * oh / W
-    b.prism("roof", [(-hw, -drop), (hw, -drop), (hw, -drop + t), (0.0, RISE + t), (-hw, -drop + t)][::-1],
-            (X0 - 0.4, 0.0, E), (xf - 0.03, 0.0, E))
+    P.roof_slabs(b, "roof", hw, -drop + t, RISE + t, t, (X0 - 0.4, 0.0, E), (xf - 0.03, 0.0, E))
     for s in (-1, 1):                                                           # fascia, outside the slab's edge
         b.box(f["trim"], X0 - 0.4, xf - 0.03, min(s * hw, s * (hw + 0.04)), max(s * hw, s * (hw + 0.04)),
               E - drop - 0.2, E - drop + t)

@@ -75,7 +75,7 @@ def main():
     # cupola on the ridge
     cz = E + rise
     b.box("siding", -0.55, 0.55, 5.0, 6.1, cz - 0.4, cz + 0.6)
-    P.roof_gable(b, -0.55, 0.55, 5.0, 6.1, cz + 0.6, 0.45, oh=0.15)
+    P.roof_gable(b, -0.55, 0.55, 5.0, 6.1, cz + 0.6, 0.45, oh=0.15, gable="siding")
     # steps up from the bank to the shore door
     for k in range(3):
         b.box("timber", -0.8, 0.8, y0 - 0.6 - k * 0.3, y0 - 0.3 - k * 0.3, F - 0.3 * (k + 1) - 0.05, F - 0.3 * (k + 1) + 0.05)

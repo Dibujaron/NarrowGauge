@@ -122,7 +122,8 @@ def main():
         zb = E + 0.4; xf = X0 + 1.6
         b.box("clapboard", xf, xf + 2.4, yc - 0.9, yc + 0.9, zb, zb + 1.6)
         P.sash_window(b, "x", xf, -1, yc - 0.5, yc + 0.5, zb + 0.25, zb + 1.35, t=0.1, cols=2, rows=2)
-        b.prism("roof", [(-1.15, 0.0), (1.15, 0.0), (0.0, 0.8)], (xf - 0.25, yc, zb + 1.6), (xf + 2.6, yc, zb + 1.6))
+        P.roof_slabs(b, "roof", 1.15, 0.0, 0.8, 0.06, (xf - 0.25, yc, zb + 1.6), (xf + 2.6, yc, zb + 1.6))
+        P.gable_infill(b, "clapboard", 0.9, 1.15, 0.0, 0.8, 0.06, (xf, yc, zb + 1.6), (xf + 0.1, yc, zb + 1.6))
     # the tower over the entrance: 4.6 m square, one storey over the eaves, pyramid roof and a flagpole
     tx0, tx1, ty0, ty1 = X0 - 0.4, X0 + 4.2, -2.3, 2.3
     zt0, zt1 = F0 + floors * FH, F0 + (floors + 1) * FH + 0.6
@@ -146,8 +147,8 @@ def main():
     wx0, wx1, wy0, wy1 = X1, X1 + 12.0, -5.0, 5.0
     storey_walls(b, wx0 + 0.2, wx1, wy0, wy1, F0, 2, back_door=(-1.6, 1.6), n_long=4, n_short=4)
     Ew = F0 + 2 * FH
-    b.prism("roof", [(-5.5, 0.0), (5.5, 0.0), (0.0, 3.2)], (wx0, 0.0, Ew), (wx1 + 0.5, 0.0, Ew))     # ridge along X
-    b.prism("clapboard", [(-5.0, 0.0), (5.0, 0.0), (0.0, 2.9)], (wx1 - 0.2, 0.0, Ew), (wx1, 0.0, Ew))
+    P.roof_slabs(b, "roof", 5.5, 0.0, 3.2, 0.08, (wx0, 0.0, Ew), (wx1 + 0.5, 0.0, Ew))               # ridge along X
+    P.gable_infill(b, "clapboard", 5.0, 5.5, 0.0, 3.2, 0.08, (wx1 - 0.2, 0.0, Ew), (wx1, 0.0, Ew))
     b.box("deck", wx1, wx1 + 2.5, wy0 - 1.0, wy1 + 1.0, F0 - 0.12, F0)                           # loading dock
     for y in (wy0 - 0.9, 0.0, wy1 + 0.9):
         b.box("timber", wx1 + 2.2, wx1 + 2.45, y - 0.12, y + 0.12, -0.3, F0 + 4.0)

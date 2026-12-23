@@ -53,6 +53,8 @@ MATERIALS = {
     # logging camps: pine logs with the bark on, and sawn end grain
     "bark": dict(src="pine_bark", tint=None, tile=1.6, metal=0.0, wear=0.2, size=1024),
     "endgrain": dict(colour=(0.50, 0.36, 0.20), rough=0.85, metal=0.0, wear=0.2),
+    # fresh-sawn pine boards in the lumber shed and on the mill's chain: pale, not the posts' weathered brown
+    "lumber": dict(src="weathered_planks", tint=(0.74, 0.60, 0.40), chroma=0.15, tile=2.4, metal=0.0, wear=0.05, size=512),
     "rust_iron": dict(src="worn_corrugated_iron", tint=(0.42, 0.30, 0.24), chroma=0.4, tile=1.8, metal=0.4, wear=0.3),
     # gilsonite mine: pale Uinta country rock on the dumps, the black glassy ore itself, burlap ore sacks
     "waste": dict(src="rock_ground", tint=(0.62, 0.56, 0.48), chroma=0.35, tile=4.0, metal=0.0, wear=0.1),

@@ -224,9 +224,9 @@ def store(b, G, y0, y1):
     EH.wall(b, "y", y1, 1, x0, x1, Z0, E, [], glazed=True)
     b.box("door", x1, x1 + 0.06, (y0 + y1) / 2 - 0.8, (y0 + y1) / 2 + 0.8, Z0 + 0.04, Z0 + 2.7)
     # a low gable roof behind the false front, ridge across (along X), the front a parapet over it
-    b.prism("roof", [(-(y1 - y0) / 2 - 0.3, -0.15), (0.0, 1.0), ((y1 - y0) / 2 + 0.3, -0.15),
-                     ((y1 - y0) / 2 + 0.3, -0.03), (0.0, 1.15), (-(y1 - y0) / 2 - 0.3, -0.03)][::-1],
-            (x0 - 0.4, (y0 + y1) / 2, E), (x1 - 0.05, (y0 + y1) / 2, E))
+    hw, ym = (y1 - y0) / 2, (y0 + y1) / 2
+    P.roof_slabs(b, "roof", hw + 0.3, -0.03, 1.15, 0.12, (x0 - 0.4, ym, E), (x1 - 0.05, ym, E))
+    P.gable_infill(b, "siding", hw, hw + 0.3, -0.03, 1.15, 0.12, (x0, ym, E), (x0 + 0.15, ym, E))   # the back gable
     # the false front: a parapet up past the roof, a cornice, the co-op's name
     FT = E + 2.2
     b.box("clapboard", x1 - 0.05, x1 + 0.1, y0 - 0.15, y1 + 0.15, E, FT)
@@ -253,7 +253,7 @@ def implement_shed(b, G, y0, y1, rng):
     x0, x1 = 5.0, 15.0
     zh, zl = G + 4.6, G + 3.6
     for y in [y0 + i * (y1 - y0) / 4 for i in range(5)]:
-        b.box("pole", x0 - 0.12, x0 + 0.12, y - 0.12, y + 0.12, G - 0.4, zh)
+        b.box("pole", x0 - 0.1, x0 + 0.14, y - 0.12, y + 0.12, G - 0.4, zh)
         b.box("pole", x1 - 0.12, x1 + 0.12, y - 0.12, y + 0.12, G - 0.4, zl)
         b.box("timber", x0, x1, y - 0.08, y + 0.08, zl - 0.25, zl - 0.05)                # tie beams
     EH.wall(b, "x", x0 - 0.12, -1, y0, y1, G, zh, [], glazed=False)                     # closed back (track side)

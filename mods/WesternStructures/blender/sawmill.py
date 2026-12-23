@@ -46,7 +46,7 @@ def lumber_stack(b, rng, x0, x1, y0, y1, z, layers):
         for i in range(int((x1 - x0) / 0.32)):
             x = x0 + i * 0.32
             jitter = rng.uniform(-0.15, 0.15)
-            b.box("timber", x, x + 0.28, y0 + jitter, y1 + jitter, zz, zz + 0.1)
+            b.box("lumber", x, x + 0.28, y0 + jitter, y1 + jitter, zz, zz + 0.1)
         for yy in (y0 + 0.4, (y0 + y1) / 2, y1 - 0.4):
             b.box("timber", x0, x1, yy - 0.05, yy + 0.05, zz + 0.1, zz + 0.16)
 
@@ -82,7 +82,9 @@ def mill(b, rng, hl=18.0):
     mx = 1.6
     P.wall(b, "siding", "x", -mx, -1, y0 + 5, y1 - 5, E + rise - 0.9, E + rise + 0.6, t=0.1)
     P.wall(b, "siding", "x", mx, 1, y0 + 5, y1 - 5, E + rise - 0.9, E + rise + 0.6, t=0.1)
-    P.roof_gable(b, -mx, mx, y0 + 5, y1 - 5, E + rise + 0.6, mx * 0.6, oh=0.3)
+    P.roof_gable(b, -mx, mx, y0 + 5, y1 - 5, E + rise + 0.6, mx * 0.6, oh=0.3, gable="siding")
+    for y, out in ((y0 + 5, -1), (y1 - 5, 1)):                       # its ends, boarded
+        P.wall(b, "siding", "y", y, out, -mx, mx, E + rise - 0.9, E + rise + 0.6, t=0.1)
     # jack ladder: from the door in the -X wall down into the pond, a trough on bents with its chain
     ya, yb = -11.0, -9.0
     top = (x0 - 0.2, F + 0.15); foot = (x0 - 22.0, -1.5)
@@ -163,8 +165,8 @@ def shed(b, rng):
         b.box("timber", x - 0.18, x + 0.18, y0 - 0.2, y1 + 0.2, E - 0.3, E)
     for k in range(7):
         y = y0 + k * (y1 - y0) / 6
-        b.box("timber", x0, x1, y - 0.1, y + 0.1, E - 0.3, E - 0.05)
-    P.roof_gable(b, x0, x1, y0, y1, E, 5.0 * 0.5, oh=0.6)
+        b.box("timber", x0, x1, y - 0.1, y + 0.1, E - 0.3, E)
+    P.roof_gable(b, x0, x1, y0, y1, E, 5.0 * 0.5, oh=0.6, gable="siding")
     # lumber under the roof on sleepers
     for (ya, yb) in ((-14, -6), (-5, 3), (4, 13)):
         for xa in (-4.0, 0.4):
@@ -197,7 +199,7 @@ def chipbin(b, rng, pipe=9.5):
     for x0_, x1_, y0_, y1_ in ((-lx - 0.3, -lx - 0.15, -ly - 0.3, ly + 0.3), (lx + 0.15, lx + 0.3, -ly - 0.3, ly + 0.3),
                                (-lx - 0.3, lx + 0.3, -ly - 0.3, -ly - 0.15), (-lx - 0.3, lx + 0.3, ly + 0.15, ly + 0.3)):
         b.box("siding", x0_, x1_, y0_, y1_, Z1 + 0.15, Z2)
-    P.roof_gable(b, -lx - 0.3, lx + 0.3, -ly - 0.3, ly + 0.3, Z2, 1.0, oh=0.3)
+    P.roof_gable(b, -lx - 0.3, lx + 0.3, -ly - 0.3, ly + 0.3, Z2, 1.0, oh=0.3, gable="siding")
     P.frustum(b, "iron", 0, 0, Z0, Z1, 0.45, 1.6, seg=4, cap=False)           # hopper bottom
     b.box("rust_iron", -0.4, 0.4, -0.4, 0.4, Z0 - 0.3, Z0)                    # the gate
     P.strut(b, "rust_iron", (0, 0, Z0 - 0.3), (0, -0.9, Z0 - 1.7), 0.22)        # the spout, swung down over the car

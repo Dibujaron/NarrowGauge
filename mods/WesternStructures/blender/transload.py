@@ -164,7 +164,7 @@ def dock(b, L, rng):
             P.strut(b, "timber", (wx + out * 0.05, y, E - 1.0), (wx + out * 1.15, y, E - 0.4), 0.06)
     for y in (hy0 + Lh * 0.25, hy0 + Lh * 0.75):                                # ventilators on the ridge
         b.box("siding", cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise - 0.2, E + rise + 0.8)
-        P.roof_gable(b, cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise + 0.8, 0.4, oh=0.25, fascia=None)
+        P.roof_gable(b, cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise + 0.8, 0.4, oh=0.25, fascia=None, gable="siding")
     # the house's name on both long walls, under the eave soffit (E - 0.59) between two brackets (y -2 and 4). Until
     # 2026-12-20 the boards faced the wall (along was (0, -out, 0)) and ran up into the roof slab.
     for wx, out in ((wx0, -1), (wx1, 1)):
@@ -175,7 +175,7 @@ def dock(b, L, rng):
     EH.wall(b, "x", wx1, 1, oy0, oy1, z, z + 3.2, [(oy0 + 2.0, oy0 + 3.3, z + 1.0, z + 2.4)])
     EH.wall(b, "y", oy1, 1, wx0, wx1, z, z + 3.2, [(cx - 2.6, cx - 1.6, z, z + 2.2, "door"), (cx + 0.4, cx + 1.8, z + 1.0, z + 2.4)])
     b.box("door", cx - 2.6, cx - 1.6, oy1 - 0.05, oy1, z, z + 2.2)
-    P.roof_gable(b, wx0, wx1, oy0 + 0.15, oy1, z + 3.2, hw * 0.3, oh=0.35)
+    P.roof_gable(b, wx0, wx1, oy0 + 0.15, oy1, z + 3.2, hw * 0.3, oh=0.35, gable="siding")
     P.iron_stack(b, cx + 1.5, oy0 + 3.0, z + 3.2 + hw * 0.3 - 0.4, 1.6, r=0.12)
     # railroad-neutral (author, 2026-12-20, playthrough 1: the player names their own railroad; was "U & W  FREIGHT  AGENT")
     P.sign_board(b, "FREIGHT  AGENT", (cx, oy1 + 0.16, z + 2.75), (-1, 0, 0), (0, 0, 1), 4.8, 0.5, size=0.34)

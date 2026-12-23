@@ -25,6 +25,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
+import parts as P  # noqa: E402
 
 
 def args():
@@ -211,7 +212,7 @@ def spillway(b, s):
             b.box("timber", bx - 0.1, bx + 0.1, by - 0.1, by + 0.1, bz, bz + 1.0)
         a = s.W(x1 + nx * side * 2.4, z1 + nz * side * 2.4, yd + 0.95); c = s.W(x2 + nx * side * 2.4, z2 + nz * side * 2.4, yd + 0.95)
         b.prism("timber", sq(0.06), a, c)
-        a = s.W(x1 + nx * side * 2.0, z1 + nz * side * 2.0, yd - 0.45); c = s.W(x2 + nx * side * 2.0, z2 + nz * side * 2.0, yd - 0.45)
+        a = s.W(x1 + nx * side * 2.0, z1 + nz * side * 2.0, yd - 0.47); c = s.W(x2 + nx * side * 2.0, z2 + nz * side * 2.0, yd - 0.47)
         b.prism("timber", [(-0.15, -0.3), (0.15, -0.3), (0.15, 0.3), (-0.15, 0.3)], a, c)
 
 
@@ -222,7 +223,9 @@ def tower(b, s):
     b.box("concrete", bx - 2.5, bx + 2.5, by - 2.5, by + 2.5, top, top + 0.3)               # cap
     # gatehouse: a small frame house on top with a hip-ish roof
     b.box("siding", bx - 1.9, bx + 1.9, by - 1.9, by + 1.9, top + 0.3, top + 3.0)
-    b.prism("roof", [(-2.3, 0.0), (2.3, 0.0), (0.0, 1.4)], (bx, by - 2.3, top + 3.0), (bx, by + 2.3, top + 3.0))
+    P.roof_slabs(b, "roof", 2.3, 0.0, 1.4, 0.06, (bx, by - 2.3, top + 3.0), (bx, by + 2.3, top + 3.0))
+    for ya, yb in ((by - 1.9, by - 1.8), (by + 1.8, by + 1.9)):
+        P.gable_infill(b, "siding", 1.9, 2.3, 0.0, 1.4, 0.06, (bx, ya, top + 3.0), (bx, yb, top + 3.0))
     for k in range(3):                                                                         # gate stems
         b.box("iron", bx - 0.05 + (k - 1) * 0.8, bx + 0.05 + (k - 1) * 0.8, by + 1.9, by + 2.0, top + 0.3, top + 1.5)
     # footbridge to the crest: timber deck on bents
@@ -254,7 +257,9 @@ def outlet(b, s):
     bx, by, bz = s.W(x, z, g)
     # a stone-and-concrete outlet house, 6 x 5 m, set into the toe (its back buried in the face)
     b.box("concrete", bx - 3.0, bx + 3.0, by - 2.5, by + 2.5, bz - 2.5, bz + 3.6)
-    b.prism("roof", [(-3.4, 0.0), (3.4, 0.0), (0.0, 1.5)], (bx, by - 2.9, bz + 3.6), (bx, by + 2.9, bz + 3.6))
+    P.roof_slabs(b, "roof", 3.4, 0.0, 1.5, 0.06, (bx, by - 2.9, bz + 3.6), (bx, by + 2.9, bz + 3.6))
+    for ya, yb in ((by - 2.5, by - 2.3), (by + 2.3, by + 2.5)):
+        P.gable_infill(b, "concrete", 3.0, 3.4, 0.0, 1.5, 0.06, (bx, ya, bz + 3.6), (bx, yb, bz + 3.6))
     # its door, on the downstream side (toward the pool)
     px, pz = o["pipe_to"]; ux, uz = px - x, pz - z; L = math.hypot(ux, uz); ux, uz = ux / L, uz / L
     dx_, dy_, _ = s.W(x + ux * 2.55, z + uz * 2.55, g)

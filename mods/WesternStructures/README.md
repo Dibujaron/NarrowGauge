@@ -29,6 +29,7 @@
 | `blender/parts.py` | Shared parts for the larger buildings: walls with openings, brick piers, segmental arch rings, corbelled cornices, multi-pane sash windows, plank and folded-back doors, gable and shed roofs with fascia, brick and iron stacks, a water tank on its tower, wheelsets, a boiler on cribbing, cranes and runways, railings, ladders, lamps, freight, and signs with real lettering (`text_mesh`, `sign_board`: Blender's built-in font, meshed) |
 | `blender/ewing.py` | Ewing Locomotive Works (U&W Wellington): brick erecting shop (piers, arched windows, clerestory, travelling cranes, the works' name on the gable), frame car shop, blacksmith shop, boiler house and stack, water tank, office, yard clutter, over a 3 ft and a standard-gauge track 16.5 m apart. `--grade`, `--cross` from U&W `lore/wellington/ewing.py` |
 | `tools/pack_textures.py` | Recolours and packs textures into the game's layout (albedo, normal, metallic/AO/smoothness) |
+| `tools/models.txt`, `tools/rebuild_models.py` | Every shipped model with the arguments it was built with, and a script that rebuilds them all (about 10 s) |
 | `tools/HeadlessBuild.cs`, `tools/build.sh` | Headless ADK build: materials on the shared Environment shader, prefabs, bundle, install to ModDev |
 | `pack/` | The asset pack: `Info.json`, `Definitions.json`, `Build.json`; `Models/` and `Textures/` are generated |
 | `textures/` | Poly Haven CC0 sources (not committed; see `textures/SOURCES.md`) |
@@ -51,11 +52,15 @@ tools/build.sh
 - 1 Blender unit = 1 m. Origin at rail head on the building's centreline at the door face. In Unity the building runs along **-Z** from the doors.
 - The FBX export **mirrors X**: Blender +Y is Unity -Z, and Blender +X is Unity **-X** (checked from the prefab bounds, 2026-12-13). Write props.json bounds from the build log's prefab bounds.
 - Avoid coplanar faces (trim flush with the roof and the like): they z-fight in game. Offset by 5–35 mm.
+- `kit.finish` turns the grain along each stick (`GRAIN`) and shades round things smooth (`smooth`). A new wooden material needs a line in `GRAIN`; a wall or roof material that should stay flat goes in `FLAT`.
+- Gable roofs are two slabs (`parts.roof_slabs`), so the wall behind the overhang shows. Build the gable wall too, or pass `gable=` to `roof_gable`.
 - Wear (the shader's brown grime) is set per material; the shader default of 1.0 is far too dirty.
 
 ## To do
 
 - [ ] Enginehouse interior: rafters and trusses (author, 2026-12-09: "if we're gonna productionize this", not urgent)
 - [ ] LODs and colliders (none yet)
+- [ ] See the 2026-12-21 model pass in game: wood grain, round tanks and stacks, boarded gables, smelter end doors, pale lumber
+- [ ] See the smelter slag bank in game: the smooth-edged version from 2026-12-14 only exported on 2026-12-21
 - [ ] Depot: a station name board; see it and the platforms in game
 - [ ] Smelter slag dump and office: see `lore/buildings.md` (Ewing works done 2026-12-16; false-front stores done 2026-12-21)

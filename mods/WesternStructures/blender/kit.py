@@ -132,6 +132,9 @@ class Builder:
             m = material(mat)
             me.materials.append(m)
             box_uv(me, m["tile"])
+            if mat in GRAIN:
+                grain_uv(me, m["tile"], GRAIN[mat])
+            smooth(me, mat)
             ob = bpy.data.objects.new(f"{name}_{mat}", me)
             bpy.context.scene.collection.objects.link(ob)
             objs.append(ob)
@@ -161,6 +164,62 @@ def box_uv(me, tile):
                 u = co.dot(along)
                 v = co.dot(horiz) / abs(n.z)  # distance down the slope
             uv.data[li].uv = (u / tile, v / tile)
+
+
+# materials whose sticks (posts, rails, tongues, boards) get their grain along their own length: max side of a stick (m).
+# The plank textures' grain runs along V. Walls keep box_uv: board-and-batten and lap siding hang the way they are drawn.
+GRAIN = {"timber": 0.6, "trim": 0.6, "sash": 0.6, "deck": 0.4, "crate": 0.3, "lumber": 0.6, "pole": 0.6, "crossarm": 0.6,
+         "wagon_gear": 0.6, "wagon_box": 0.9, "ff_green": 0.6}
+
+
+def grain_uv(me, tile, max_side, ratio=2.5):
+    """Turn the UVs of each stick so the grain follows it, whichever way it points (box_uv alone draws every horizontal
+    or raking timber as if sawn across). A stick is a connected piece at least `ratio` times as long as it is wide."""
+    par = list(range(len(me.vertices)))
+
+    def find(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for e in me.edges:
+        par[find(e.vertices[0])] = find(e.vertices[1])
+    pieces = {}
+    for p in me.polygons:
+        pieces.setdefault(find(p.vertices[0]), []).append(p)
+    uv = me.uv_layers["UVMap"].data
+    for polys in pieces.values():
+        vs = {i for p in polys for i in p.vertices}
+        d = max((me.vertices[j].co - me.vertices[i].co for p in polys for i, j in p.edge_keys), key=lambda e: e.length)
+        if d.length < 1e-4:
+            continue
+        ax = d.normalized()
+        s1 = ax.cross(Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))).normalized()
+        s2 = ax.cross(s1)
+        length, w1, w2 = (max(me.vertices[i].co.dot(a) for i in vs) - min(me.vertices[i].co.dot(a) for i in vs)
+                          for a in (ax, s1, s2))
+        if max(w1, w2) > max_side or length < ratio * max(w1, w2):
+            continue
+        for p in polys:
+            if abs(p.normal.dot(ax)) > 0.7:
+                continue                                    # the sawn ends
+            across = ax.cross(p.normal).normalized()
+            for li in p.loop_indices:
+                co = me.vertices[me.loops[li].vertex_index].co
+                uv[li].uv = (co.dot(across) / tile, co.dot(ax) / tile)
+
+
+# Round things shade round; anything sharper than the angle keeps a hard edge. Roofs, boarded walls and cut rock stay
+# flat: a low roof's ridge or a bay window's corner is shallower than a stovepipe's facets.
+FLAT = {"roof", "shingle", "siding", "clapboard", "wainscot", "ff_white", "concrete", "varnish", "pecked", "sandstone", "adobe"}
+ROUND = {"iron", "tank", "brass", "barrel", "tyre", "pot_iron", "enamel", "insulator", "wire"}   # 8-sided pipes too
+
+
+def smooth(me, mat):
+    if mat in FLAT:
+        return
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=math.radians(46 if mat in ROUND else 38))
 
 
 def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(1400, 900), ground_z=0.0):
@@ -216,5 +275,5 @@ def export_fbx(path, objs):
     bpy.ops.export_scene.fbx(
         filepath=path, use_selection=True, axis_forward="Y", axis_up="Z",
         apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=False,
-        mesh_smooth_type="FACE", use_triangles=True, use_tspace=False,
+        mesh_smooth_type="OFF", use_triangles=True, use_tspace=False,
         add_leaf_bones=False, path_mode="STRIP")

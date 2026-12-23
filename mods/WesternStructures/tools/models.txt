@@ -1,0 +1,77 @@
+# Every model in pack/Models and the arguments it was built with: <model> <blender script> <arguments>.
+# tools/rebuild_models.py runs these. @name is a file in build/heights/, not committed: write bank.npz with U&W's
+# tools/bank_heights.py --plan lore/wellington/smelter/plan.json (it also rewrites noroadbed.json) and dam.npz with dam_heights.py.
+backshop-1 enginehouse --stalls 1 --side-clear 5.5 --length 32 --eave 8 --shift -2
+boathouse boathouse
+carshop-2 enginehouse --stalls 2 --centres 5 --side-clear 3 --length 40 --eave 6.5 --jacks 0
+depot-hq depot_hq
+depot-union depot
+dyer-mill dyer --kind mill
+dyer-portal dyer --kind portal
+dyer-supply dyer --kind supply
+enginehouse-1 enginehouse --stalls 1 --side-clear 3.5 --length 24
+enginehouse-2 enginehouse --stalls 2
+ewing-works ewing --grade 0.0066 --cross 0.0180
+falsefront-1 falsefront --front 1
+falsefront-1-offset falsefront --front 1 --offset
+falsefront-2 falsefront --front 2
+falsefront-2-offset falsefront --front 2 --offset
+falsefront-3 falsefront --front 3
+falsefront-3-offset falsefront --front 3 --offset
+farmsupply farmsupply
+flourmill flourmill --mirror
+fremont-granary fremont --kind granary
+fremont-panel-1 fremont --kind panel --seed 1
+fremont-panel-2 fremont --kind panel --seed 2
+fremont-panel-3 fremont --kind panel --seed 3
+gilsonite-dump gilsonite --kind dump
+gilsonite-headframe gilsonite --kind headframe
+gilsonite-wagon gilsonite --kind wagon
+hotel hotel
+logging-deck logcamp --kind deck
+logging-jammer logcamp --kind jammer
+moonlake-dam dam --heights @dam.npz
+oilplant oilplant
+platform-5-20 station_platform --width 5
+platform-island-20 station_platform
+road-bridge-14 road_bridge
+road-bridge-28 road_bridge --length 28 --sink 7
+road-bridge-42 road_bridge --length 42 --sink 7
+road-bridge-56 road_bridge --length 56 --sink 7
+road-bridge-70 road_bridge --length 70 --sink 8
+roundhouse-3 roundhouse
+rrhotel rrhotel
+sawmill-burner sawmill --kind burner
+sawmill-chipbin sawmill --kind chipbin --pipe 9.5
+sawmill-mill sawmill --kind mill
+sawmill-mill-large sawmill --kind mill --hl 24
+sawmill-mill-small sawmill --kind mill --hl 13
+sawmill-shed sawmill --kind shed
+smelter-bins smelter_bins --kind bins --gallery-at -3.36
+smelter-blower smelter_office --kind blower
+smelter-bridge-20 smelter_trestle --kind bridge --length 20.5
+smelter-converter smelter_works --kind converter
+smelter-dinkyshed enginehouse --stalls 1 --side-clear 1.9 --length 12 --eave 4.2 --door-w 2.4 --door-h 3.4 --jack-scale 0.6
+smelter-flue-12 smelter_flue
+smelter-furnace smelter_works --kind furnace
+smelter-gallery smelter_trestle --kind gallery --length 37.57 --rise 6.70 --sink 12 --start-shear 0.014
+smelter-hopper smelter_bins --kind hopper
+smelter-office smelter_office --kind office
+smelter-roaster smelter_works --kind roaster
+smelter-stack-80 smelter_stack
+smelter-yard-copperhouse smelter_yard --kind copperhouse
+telegraph-pole telegraph --kind pole
+telegraph-wire telegraph --kind wire
+transload-coal transload --kind coal --length 110 --grade -0.0078
+transload-dock transload --kind dock --length 90 --grade -0.0095
+transload-liquid transload --kind liquid --length 50 --grade -0.0088
+transload-stock transload --kind stock --length 90 --grade -0.0070
+vehicle-buggy vehicles --kind buggy
+vehicle-farmwagon vehicles --kind farmwagon
+vehicle-freightwagon vehicles --kind freightwagon
+vehicle-haywagon vehicles --kind haywagon
+vehicle-modelt vehicles --kind modelt
+vehicle-modeltt vehicles --kind modeltt
+waterstop-pumphouse waterstop --kind pumphouse
+waterstop-windmill waterstop --kind windmill
+smelter-bank smelter_yard --kind bank --heights @bank.npz --origin=-58200,-71960,1658

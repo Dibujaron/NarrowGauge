@@ -91,7 +91,7 @@ def wall(b, plane, coord, outward, a0, a1, z0, z1, openings, t=0.15, glazed=True
         put(casing, hi, hi + w, 0, 0.05, zl, zh + w)
         put(casing, lo - w, hi + w, 0, 0.06, zh, zh + w)
         if window:  # sill, glass, sash muntins
-            put("sash", lo - w * 1.4, hi + w * 1.4, 0, 0.1, zl - 0.07, zl)
+            put("sash", lo - w * 1.4, hi + w * 1.4, 0, 0.1, zl - 0.07, zl + 0.012)
             put("glass", lo, hi, -t * 0.55, -t * 0.5, zl, zh)
             put("sash", lo, hi, -t * 0.5, -t * 0.4, zl, zl + 0.05)
             put("sash", lo, hi, -t * 0.5, -t * 0.4, zh - 0.05, zh)
@@ -142,7 +142,7 @@ def build(o):
 
     # gables (siding triangles, inset to sit under the roof)
     for y, s in ((0.0, -1), (L, 1)):
-        y_in, y_out = (y, y - 0.15) if s < 0 else (y - 0.15, y)
+        y_in, y_out = (y, y + 0.15) if s < 0 else (y - 0.15, y)   # in line with the wall: 0.15 out, it buried its battens and vent
         tri = [(-hw, E), (hw, E), (0, ridge)]
         b.prism("siding", [(u, v) for u, v in tri], (0, min(y_in, y_out), 0), (0, max(y_in, y_out), 0))
         # gable battens
@@ -156,7 +156,10 @@ def build(o):
                 b.box("siding", x - BATTEN_W / 2, x + BATTEN_W / 2, yb0, yb1, E, top)
         # a louvred vent near the apex
         yv0, yv1 = (y, y + 0.06) if s > 0 else (y - 0.06, y)
-        b.box("trim", -0.5, 0.5, yv0, yv1, ridge - 1.6, ridge - 0.7)
+        ops = doors if s < 0 else wins_back                  # clear of a door or window in the middle bay; none if no room
+        low = max([ridge - 1.6] + [op[3] + 0.25 for op in ops if op[0] < 0.6 and op[1] > -0.6])
+        if low < ridge - 1.1:
+            b.box("trim", -0.5, 0.5, yv0, yv1, low, ridge - 0.7)
 
     # roof slabs with overhangs
     oh, go, tk = 0.45, 0.35, 0.08

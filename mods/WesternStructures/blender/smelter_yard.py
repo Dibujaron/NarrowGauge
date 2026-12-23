@@ -229,6 +229,12 @@ def build_bank(o):
             for a_, b_ in zip(row[:-1], row[1:]):
                 for k in range(2):
                     top_bm.faces.new([a_[k], a_[k + 1], b_[k + 1], b_[k]]); n_rib += 1
+    if not n_rib:
+        # no ribbon leaves one mesh, which export_fbx refuses (so the 2026-12-14 smooth bank never reached the pack, found
+        # 2026-12-21): a small second piece, buried 0.5 m under the skin at the bank's highest cell
+        i, j = np.unravel_index(np.argmax(np.where(R, H - H0, -1)), H.shape)
+        x_, y_, z_ = float(gx[j] - ox), float(gz[i] - oz), float(Z[i, j] - oy) - 0.5
+        b.bm("slag_crust").faces.new([b.bm("slag_crust").verts.new((x_ + dx, y_ + dy, z_)) for dx, dy in ((-.2, -.2), (.2, -.2), (.2, .2), (-.2, .2))])
     print(f"BANK {n_cell} cells, {n_rib} ribbon quads, {gx[-1] - gx[0]:.0f} x {gz[-1] - gz[0]:.0f} m")
     objs = b.finish("smelter_bank")
     for ob in objs:
