@@ -1,0 +1,15 @@
+{
+    "identifier": "dibujaron/hostler",
+    "version": "0.1.0",
+    "name": "Hostler",
+    "author": "dibujaron",
+    "description": "A scripting and test harness for modders. Off unless the game is started with -hostler; then a local HTTP port (127.0.0.1 only) loads saves, runs console commands, lists cars, places the camera and takes screenshots, so a script can check a mod's cars in the real game.",
+    "assemblies": [
+        "Hostler.dll"
+    ],
+    "dependencies": {
+        "required": [
+            "rr/game >=0.6.3"
+        ]
+    }
+}
