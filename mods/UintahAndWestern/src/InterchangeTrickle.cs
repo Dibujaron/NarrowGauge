@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Model.Definition.Data;
 using System.Reflection;
 using Game;
 using HarmonyLib;
@@ -43,8 +44,8 @@ namespace UintahAndWestern
     ///   NextAvailableServiceTime). So an order made at a service waits for the next one, and the player can bring it
     ///   sooner by scheduling an extra service. At the very first service of a new game, everything on order is
     ///   delivered at once: stock on hand when the line reopens.
-    /// - Ready signal. At the service a console message: "D&amp;RGW: 9 loads delivered to the Wellington General Transfer
-    ///   Dock warehouse (4 Mining Supplies, ...)". The dock's industry panel has a "D&amp;RGW Warehouse" table, as the MoW
+    /// - Ready signal. At the service a console message naming each load and its weight (author, 2026-12-22, playthrough 4:
+    ///   "it's the RGW right now", and "1 load" was ambiguous). The dock's industry panel has a "D&amp;RGW Warehouse" table, as the MoW
     ///   yard's "Storage" table (StorageUnloader.BuildPanel): each load, what is in the warehouse ready to load, and what
     ///   is on order for the next train and for the one after.
     /// - Loading. The loaders fill empties spotted on the dock from the warehouse at their loading rate, all day, as cars
@@ -106,22 +107,39 @@ namespace UintahAndWestern
         private static float Shortfall(Interchange interchange, IndustryLoader loader, IndustryContext ctx, List<(float hours, float amount)> due)
         {
             Load load = loader.load;
-            float capacity = Mathf.Max(1f, CarCapacityHelper.EstimateNominalCarCapacity(loader.carTypeFilter, load));
+            float capacity = CarLoad(loader);
             float wanted = 0f;
             foreach (Order o in interchange.Orders.OfType<Order>())
             {
                 if (o.Criteria.IsEmpty || o.Criteria.Load?.id != load.id || o.Quantity.IsZero()) continue;
                 if (o.Destination.Identifier != null && o.Destination.Identifier.StartsWith(Dock + ".")) continue;
-                wanted += o.Quantity.QuantityType == OrderQuantityType.CarCount ? o.Quantity.Count * capacity : o.Quantity.Amount;
+                wanted += capacity * (o.Quantity.QuantityType == OrderQuantityType.CarCount ? o.Quantity.Count : Mathf.CeilToInt(o.Quantity.Amount / capacity));
             }
             if (wanted <= 0f) return 0f;
             foreach (Car car in TrainController.Shared.Cars)             // loads already in free cars answer orders first
             {
-                if (!car.IsOwnedByPlayer || car.Waybill.HasValue) continue;
+                if (!car.IsOwnedByPlayer || !car.CarType.IsFreight) continue;
                 CarLoadInfo? info = car.GetLoadInfo(load.id, out _);
-                if (info.HasValue && info.Value.Quantity > 0.001f) wanted -= info.Value.Quantity;
+                if (!info.HasValue || info.Value.Quantity <= 0.001f) continue;
+                if (!car.Waybill.HasValue) wanted -= capacity;
+                else if (car.Waybill.Value.Destination.Identifier == loader.Identifier) wanted -= info.Value.Quantity; // part loaded at the dock
             }
             return wanted - ctx.QuantityInStorage(load) - due.Sum(d => d.amount);
+        }
+
+        /// <summary>
+        /// A carload: what the largest owned car the loader takes can hold. Whole carloads come in, one or more for each
+        /// order, since the dock releases a car only when it is full and a customer on a small contract orders a few tons
+        /// (author, 2026-12-22, playthrough 4: a car at the dock would have waited days for the rest).
+        /// </summary>
+        private static float CarLoad(IndustryLoader loader)
+        {
+            Load load = loader.load;
+            float most = 0f;
+            foreach (Car car in TrainController.Shared.Cars)
+                if (car.IsOwnedByPlayer && loader.carTypeFilter.Matches(car.CarType) && car.Definition.TryGetLoadSlotIndex(load, out int slot))
+                    most = Mathf.Max(most, car.Definition.LoadSlots[slot].CalculateMaximumCapacity(load, car.Definition));
+            return Mathf.Max(1f, most > 0f ? most : CarCapacityHelper.EstimateNominalCarCapacity(loader.carTypeFilter, load));
         }
 
         private static IEnumerable<(IndustryLoader loader, IndustryContext ctx)> Loaders(Industry dock) =>
@@ -161,7 +179,7 @@ namespace UintahAndWestern
             IKeyValueObject kv = Kv(dock);
             bool first = !kv[KeyStarted].BoolValue;
             GameDateTime now = TimeWeather.Now;
-            float cars = 0f; var lines = new List<string>(); float later = 0f;
+            var lines = new List<string>(); bool more = false;
             foreach (var (loader, ctx) in Loaders(dock))
             {
                 Load load = loader.load;
@@ -171,22 +189,20 @@ namespace UintahAndWestern
                 float bring = due.Where(d => first || Eligible(d.hours, now)).Sum(d => d.amount);
                 due.RemoveAll(d => first || Eligible(d.hours, now));
                 SetDue(kv, load.id, due);
-                float capacity = Mathf.Max(1f, CarCapacityHelper.EstimateNominalCarCapacity(loader.carTypeFilter, load));
-                later += due.Sum(d => d.amount) / capacity;
+                more |= due.Count > 0;
                 if (bring < 0.5f) continue;
                 float stock = ctx.QuantityInStorage(load);
                 ctx.AddToStorage(load, bring, Mathf.Max(loader.maxStorage, stock + bring));
-                cars += bring / capacity;
-                lines.Add($"{Mathf.Max(1, Mathf.RoundToInt(bring / capacity))} {load.description}");
+                lines.Add($"{load.QuantityString(bring)}");
+                loader.OrderCars(ctx);                                    // the empties for it, at this same service
             }
             kv[KeyStarted] = Value.Bool(true);
-            int loads = Mathf.RoundToInt(cars), coming = Mathf.CeilToInt(later - 0.01f);
-            if (loads == 0 && coming == 0) return;
+            if (lines.Count == 0 && !more) return;
             string link = Hyperlink.To(dock).ToString();
             string text = lines.Count > 0
-                ? $"D&RGW: {Mathf.Max(1, loads)} {(loads == 1 ? "load" : "loads")} delivered to the {link} warehouse ({string.Join(", ", lines)})"
-                : $"D&RGW: nothing for the {link} warehouse on this train";
-            if (coming > 0) text += $"; {coming} more on order for a later train";
+                ? $"RGW delivered to the {link} warehouse: {string.Join(", ", lines)}"
+                : $"RGW: nothing for the {link} warehouse on this train";
+            if (more) text += "; more on order for a later train";
             Multiplayer.Broadcast(text + ".");
         }
 
@@ -217,7 +233,7 @@ namespace UintahAndWestern
                 var due = Due(kv, load.id);
                 float soon = due.Where(d => Eligible(d.hours, next)).Sum(d => d.amount);
                 float after = due.Sum(d => d.amount) - soon;
-                string Q(float q) => q < load.ZeroThreshold ? "-" : load.QuantityString(q);
+                string Q(float q) => q < load.ZeroThreshold ? "-" : load.units.QuantityString(q);
                 rows.Add(new TableRow(new List<TableCellEntry>
                 {
                     new TableCellEntry(load.description, 1, 13),
@@ -255,13 +271,15 @@ namespace UintahAndWestern
         }
     }
 
-    /// <summary>After the Wellington interchange's service (and after Narrow Gauge's home fleet has put its open orders
-    /// back on the list), the D&amp;RGW's train fills the dock's warehouse.</summary>
+    /// <summary>At the start of the Wellington interchange's service, once the industries have ordered and before Narrow
+    /// Gauge's home fleet assigns cars (its own prefix, normal priority, takes the orders off the list), the D&amp;RGW's train
+    /// fills the dock's warehouse and the dock orders empties for it. It came after the cars were assigned until
+    /// 2026-12-22 (playthrough 4), so the empties were a day late.</summary>
     [HarmonyPatch(typeof(Interchange), nameof(Interchange.ServeInterchange))]
     internal static class InterchangeTrickleService
     {
-        [HarmonyPriority(Priority.Low)]
-        private static void Postfix(Interchange __instance)
+        [HarmonyPriority(Priority.High)]
+        private static void Prefix(Interchange __instance)
         {
             try
             {
@@ -285,7 +303,7 @@ namespace UintahAndWestern
                 if (!Desert.Active || !InterchangeTrickle.Applies(__instance)) return;
                 Industry dock = __instance.Industry;
                 if (dock.Components.FirstOrDefault(InterchangeTrickle.Applies) != __instance) return;
-                builder.AddSection("D&RGW Warehouse", b => InterchangeTrickle.BuildTable(b, dock));
+                builder.AddSection("RGW Warehouse", b => InterchangeTrickle.BuildTable(b, dock));
             }
             catch (Exception ex)
             {

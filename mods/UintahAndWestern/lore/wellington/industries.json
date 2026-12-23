@@ -249,6 +249,7 @@
           "maxStorage": 400000.0,
           "orderAwayEmpties": true,
           "orderLoads": true,
+          "sharedStorage": false,
           "trackSpans": [
             "dock"
           ],
@@ -378,6 +379,7 @@
           "maxStorage": 400000.0,
           "orderAwayEmpties": true,
           "orderLoads": true,
+          "sharedStorage": false,
           "trackSpans": [
             "dock"
           ],

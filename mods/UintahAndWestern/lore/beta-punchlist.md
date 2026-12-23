@@ -574,6 +574,20 @@ The author's findings are in [`../playthrough_3_ findings.txt`](<../playthrough_
 - [ ] 11. "We're popping hotboxes constantly, this time on the pax cars, even with perfect oiling I think. It's a run-ender for me, because there's nowhere to repair for dozens of miles."
   - Done, to check: Coach 21 started at 60% condition, which burns oil fast, and its oil fell from 37% to nothing across the saves with no top-up. Base-game oiling and hotboxes are unchanged (author). Both coaches start at 85% or better (new games only), and there are repair tracks at Dutch (the stub off the siding) and Vernal (the freight house's track). Any base-game repair track fills the oil and clears a hotbox even with no parts; these two have none, so they do no other repairs. Each has a small car inspector's shed beside it (`lore/repairsheds.py`; author: "little shed maybe?").
 
+## Playthrough 4 (author, 2026-12-22)
+
+The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_findings.txt). Tick each one once it has been seen working. This batch is the "10 cars assigned, 22 orders waiting for cars" finding; the rest of the file isn't started.
+
+- [ ] 1. Hoppers never sent to the bulk transload (the home fleet counts coal in the engines' tenders as coal ready to deliver). Done, to check: only freight cars count.
+- [ ] 2. The dock asks for empties a day late (the D&RGW fills the warehouse after cars are assigned). Done, to check: the RGW delivers at the start of the service and the dock orders its empties then. It brings whole carloads (the dock only releases a full car), and the message says RGW and gives tons.
+- [ ] 3. The bulk transload's coal stock is pinned at zero (the outbound side uses up what the inbound side makes). Done, to check: the outbound side has its own store (`sharedStorage: false`).
+- [ ] 4. The dock's outbound side eats the merchandise ordered for Fort Duchesne. Done, to check: the same.
+- [ ] 5. "How can I see what's waiting and unassigned?" A Waiting Orders table on the Wellington Interchange's panel, and the docks' standing orders left out of the message's count. Done, to check. Open orders also come back when a game is loaded (they were lost until the next service). Corona's lumber order also takes flatcars now: the tie camp loads lumber on a flat, and Corona took only boxcars, so it could never be filled.
+- [ ] 6. Two tank cars in the starting fleet (author: "probably two; one alone is odd"). Done, to check in a new game: 701 and 702, west end of Wellington Yard 2.
+- [ ] 7. "The two spare gons are of a different type than all the rest; let's standardize on the 35ft model." Done, to check in a new game: 451 and 452 are the work train's 35 ft gondola, not held.
+- [ ] 8. The author's save brought in line with 1-7 (cars assigned, two tank cars, the two gondolas swapped). Done, to check.
+- [ ] 9. "Make sure we have enough cars then, at the end of it all?" Four more boxcars, 16 in all (108-111), in the starting fleet and the author's save. At Tier 1 eight loaders on the line each keep one for the 3 to 7 days it takes to fill. Higher tiers and new customers need more. Done, to check.
+
 ## Playtest
 
 - [ ] **21. Playtest**:

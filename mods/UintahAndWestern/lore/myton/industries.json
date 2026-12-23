@@ -125,7 +125,7 @@
           "trackSpans": [
             "yard"
           ],
-          "carTypeFilter": "XM"
+          "carTypeFilter": "XM*,FM*"
         }
       }
     },

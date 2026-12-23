@@ -704,9 +704,12 @@ namespace UintahAndWestern
         private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
         private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
         // Two gondolas in the home fleet (author, 2026-12-17: "a couple of non-MoW specified gons to the starting fleet"), for
-        // the tie camp's ties and the like: Kitbash's other 3 ft gondola, so they aren't taken for the held work gondolas
-        // (those are known by their identifier).
-        private const string FreeGondola = "dibujaron/gs-gondola06-n3";
+        // the tie camp's ties and the like: the same 35 ft car as the work train's since playthrough 4 (author, 2026-12-22:
+        // "let's standardize on the 35ft model"; they were the G-50-9). The first four placed are the work train's.
+        private const int WorkGondolas = 4, FreeGondolaBlock = 451;
+        // Two tank cars for Corona's oil (author, 2026-12-22, playthrough 4: "probably two; one alone is odd"): the 8,000 gal
+        // car, the older and lighter of Kitbash's two.
+        private const string TankCar = "dibujaron/tm-tankcar02-n3";
         // Ore cars (author, 2026-12-14): Dyer is the road's reason to exist, so the first ore train can run on day one; the
         // rest are bought as the mine grows. Captive: WearFleet gives them auto destinations, empty to the Dyer bins and
         // loaded to the Wellington smelter, and so their first waybills (author, 2026-12-20, playthrough 1: "ore cars should
@@ -744,7 +747,7 @@ namespace UintahAndWestern
         private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
-            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [FreeGondola] = "rr/style-oxide-brown-red", [OreCar] = "rr/style-oxide-brown-red",
+            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreCar] = "rr/style-oxide-brown-red",
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
             [Coach] = "rr/style-passenger-maroon",
@@ -774,7 +777,7 @@ namespace UintahAndWestern
             ["An-17"] = new[] { (0.86f, 1.05f), (0.58f, 1.50f) }, // the passenger engines: the good one just due
             ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
             ["Work coach"] = new[] { (0.55f, 1.20f) },
-            ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
+            ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f), (0.74f, 0.80f), (0.60f, 1.30f) }, // four work, two free
             // In good order since playthrough 3 (2026-12-21): at 0.60 coach 21 used up a full oiling in about 185 km and
             // was under 50%, where hotboxes start, after about 92; a leg is 136. Overhaul intervals unchanged.
             ["Coach"] = new[] { (0.88f, 0.90f), (0.85f, 1.40f) },
@@ -801,7 +804,7 @@ namespace UintahAndWestern
             [Gondola] = "Gondola",
             [Coach] = "Coach", [Caboose] = "Caboose",
             [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Ore car",
-            [FreeGondola] = "Freight",
+            [TankCar] = "Freight",
         };
 
         internal static void EnsureSetup() => EnsureSetup(true);
@@ -885,7 +888,7 @@ namespace UintahAndWestern
                     // Myton Yard 2 (358 m), mid-track (author, 2026-12-14: so the first train can leave Myton with cars): three
                     // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder; and the two free gondolas (author,
                     // 2026-12-17), the nearest yard to the tie camp.
-                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar, FreeGondola, FreeGondola }, MytonYard2, 6 * 13f),
+                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar, Gondola, Gondola }, MytonYard2, 6 * 13f),
                     // (The two coaches stood on the Myton station track until 2026-12-20; now at Wellington, above.)
                     // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
                     Placement(go.transform, "S-yd-my-9e0c-0243|b|8.0", new[] { Caboose, Caboose }, new[] { "S-yd-my-9e0c-0243" }, 2 * 10f),
@@ -903,10 +906,13 @@ namespace UintahAndWestern
                     // the switch (DyerLoads: the far end must land there, not toward the bins).
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), MytonYard3, OreTrainCars * OreCarLength),
                     Placement(go.transform, "S-yd-dy-d959-0033|a|18.5", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), DyerLoads, OreTrainCars * OreCarLength),
-                    // Wellington Yard 2 (287 m): three hoppers and two more boxcars. The hoppers at the east (ladder) end,
+                    // Wellington Yard 2 (287 m): three hoppers and six more boxcars. The hoppers at the east (ladder) end,
                     // the first two billed empty to the coal dock (FirstLoads); they were behind the boxcars until 2026-12-21.
-                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36 },
-                        WellingtonYard2, 2 * 13f + 3 * 12f),
+                    // Four more boxcars (2026-12-22, playthrough 4: author, "make sure we have enough cars"): at Tier 1 eight
+                    // loaders on the line each keep one for the 3 to 7 days it takes to fill, and two start with repair
+                    // parts, which left two of twelve for the five customers with a load coming in. The two tank cars last.
+                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36, Boxcar40, Boxcar40, Boxcar40, Boxcar40, TankCar, TankCar },
+                        WellingtonYard2, 2 * 13f + 9 * 12f),
                 }.Where(p => p != null).ToArray();
                 // The MoW yard starts with some stock (author, 2026-12-17: "six carloads ballast, three carloads ties, two
                 // carloads rails, one carload concrete, a bit of explosives, one carload wooden bridge timbers ... randomize it
@@ -1047,10 +1053,10 @@ namespace UintahAndWestern
             ["Coach"] = new[] { "20", "21" },
         };
         // Freight by type, numbered in placement order per identifier: 35 ft boxcars 101-, 36 ft boxcars 151-, flats 301-,
-        // gondolas 451- (the work gondolas are 401-404), coal hoppers 501-, ore cars 601-.
+        // coal hoppers 501-, ore cars 601-, tank cars 701-. The gondolas: 401-404 the work train's, 451- the free ones.
         private static readonly Dictionary<string, int> FreightBlock = new Dictionary<string, int>
         {
-            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [FreeGondola] = 451, [Hopper] = 501, [OreCar] = 601,
+            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [Hopper] = 501, [OreCar] = 601, [TankCar] = 701,
         };
 
         // First loads (author, 2026-12-20, playthrough 1: "to help the player out, might want to start one hopper waybilled
@@ -1201,7 +1207,8 @@ namespace UintahAndWestern
                 foreach (var first in FirstLoads)
                     if (first.car == id && first.index == i) firstLoads.Add((car, first.load, first.seller, first.destination));
                 if (Paint.TryGetValue(id, out string paint)) SetPaint(car, paint);
-                if (cls == "Gondola") car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
+                if (id == Gondola && i >= WorkGondolas) numbering.Add((car, (FreeGondolaBlock + i - WorkGondolas).ToString()));
+                if (id == Gondola && i < WorkGondolas) car.KeyValueObject["ng.hold"] = Value.Bool(true); // work train: no home-fleet orders (Narrow Gauge HomeFleet.KeyHold)
                 log.Add($"{cls} #{i + 1} {condition:0.00}/{intervals:0.0}");
             }
             // Numbers in two passes: the game numbered the fleet in placement order (UW 1, 2, ...), so a car's new number
