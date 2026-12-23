@@ -1,0 +1,35 @@
+{
+  "site": "du",
+  "area": "uw-tp-dutch",
+  "prefix": "S-sd-dutchcoal-",
+  "_doc": "Dutch Repair Track (2026-12-21, playthrough 3: hotboxes 70 miles from a shop end a run). A base-game RepairTrack on the single-ended stub off the Dutch siding (once meant for a coal conveyor), about half way between Wellington and Myton (km 69 of 136). Any repair track fills the oil and clears a hotbox on its first tick even without repair parts, and it has none here (no parts unloader), so it oils cars and does no other repairs; Wellington and Myton do those. Written by tools/industry_to_map.py --site du.",
+  "industries": {
+    "uw-dutch-rip": {
+      "name": "Dutch Car Inspector",
+      "at": [
+        -18042.0,
+        -42768.0
+      ],
+      "usesContract": false,
+      "spans": {
+        "rip": [
+          "rail:rail-sd-dutchcoal-00",
+          28,
+          58
+        ]
+      },
+      "components": {
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Dutch Repair Track",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": false,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "rip"
+          ]
+        }
+      }
+    }
+  }
+}

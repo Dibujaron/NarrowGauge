@@ -26,6 +26,12 @@ namespace UintahAndWestern
     /// stand on the tail track until they are pulled. As the game's loader does: the route between must be clear of other
     /// cars, at most one car moves per period, the cut left behind gets handbrakes.
     ///
+    /// The Wellington bulk transload works the same way since playthrough 3 (author, 2026-12-21: "one half should be
+    /// drop-offs, the other half pickups"): its loader and sellers fill cars on the drop-off half and a filled car moves to the
+    /// pickup half. Empties to be filled and loads to be emptied share that half, so a car only moves once this
+    /// component has done its own work on it: a loader's or seller's when full of the load it put there (the load's
+    /// origin), an unloader's, with "shared", when it was seen loaded here first (a car property, so a save keeps it).
+    ///
     /// Configured in teleports.json beside the mod's DLL, by component ("industry.component"):
     ///   { "uw-wellington-smelter.ore": { "to": "tail", "period": 90 } }
     /// "to" is a span of the same industry (its key in the industry's trackSpans), "period" game seconds between moves.
@@ -36,7 +42,10 @@ namespace UintahAndWestern
         {
             public string To;
             public float Period = 90f;
+            public bool Shared;
         }
+
+        private const string KeyUnloading = "uw.unloading";   // on a car: the shared unloader working on it
 
         private static Dictionary<string, Rule> _rules = new Dictionary<string, Rule>();
         private static DateTime _stamp = DateTime.MinValue;
@@ -61,11 +70,11 @@ namespace UintahAndWestern
                             foreach (var p in JObject.Parse(File.ReadAllText(path)).Properties())
                             {
                                 if (p.Name.StartsWith("_") || !(p.Value is JObject o)) continue;
-                                rules[p.Name] = new Rule { To = (string)o["to"], Period = (float?)o["period"] ?? 90f };
+                                rules[p.Name] = new Rule { To = (string)o["to"], Period = (float?)o["period"] ?? 90f, Shared = (bool?)o["shared"] ?? false };
                             }
                         }
                         _rules = rules;
-                        Loader.Log($"Read teleports.json: {rules.Count} unloaders teleport through");
+                        Loader.Log($"Read teleports.json: {rules.Count} components teleport through");
                     }
                 }
                 catch (Exception ex)
@@ -76,7 +85,7 @@ namespace UintahAndWestern
             }
         }
 
-        internal static void AfterService(IndustryUnloader unloader, IIndustryContext ctx)
+        internal static void AfterService(IndustryComponent unloader, string loadId, bool fills, IIndustryContext ctx)
         {
             if (!Desert.Active) return;
             if (!Rules.TryGetValue(unloader.Identifier, out Rule rule) || string.IsNullOrEmpty(rule.To)) return;
@@ -87,8 +96,7 @@ namespace UintahAndWestern
             Graph graph = tc.Graph;
             TrackSpan output = graph.SpanForId(unloader.Industry.identifier + "." + rule.To);
             if (output == null || !output.IsValid) return;
-            Load load = unloader.load;
-            if (load == null) return;
+            if (!CarLoadLibrary.TryGetLoad(loadId, out Load load)) return;
             foreach (TrackSpan input in unloader.trackSpans)
             {
                 _cars.Clear();
@@ -98,7 +106,19 @@ namespace UintahAndWestern
                 if (Mathf.Abs(car.velocity) > 0.05f || !unloader.carTypeFilter.Matches(car.CarType)) continue;
                 if (!car.Definition.TryGetLoadSlotIndex(load, out int slot)) continue;
                 CarLoadInfo? info = car.GetLoadInfo(slot);
-                if (info.HasValue && info.Value.LoadId == load.id && info.Value.Quantity >= load.ZeroThreshold) continue;   // still unloading
+                bool holds = info.HasValue && info.Value.LoadId == load.id && info.Value.Quantity >= load.ZeroThreshold;
+                if (fills)
+                {
+                    if (!holds || info.Value.OriginId != unloader.Identifier || !new OpsCarAdapter(car, OpsController.Shared).IsFull(load)) continue;
+                }
+                else if (holds)                                                   // still unloading
+                {
+                    if (rule.Shared && car.KeyValueObject[KeyUnloading].StringValueOrDefault(null) != unloader.Identifier
+                        && car.GetWaybill(OpsController.Shared)?.Destination.Identifier == unloader.Identifier)
+                        car.KeyValueObject[KeyUnloading] = KeyValue.Runtime.Value.String(unloader.Identifier);
+                    continue;
+                }
+                else if (rule.Shared && car.KeyValueObject[KeyUnloading].StringValueOrDefault(null) != unloader.Identifier) continue;
                 float len = car.carLength > 1f ? car.carLength : 15f;
                 if (!tc.FindOpenSpaceFromLower(output, len, _ => true, c => Mathf.Abs(c.velocity) < 0.01f, out Location loc, out Car adjacent)) continue;
                 Location start = car.LocationFor(car.ClosestLogicalEndTo(loc, graph.Current));
@@ -112,6 +132,7 @@ namespace UintahAndWestern
                     else tc.MoveCar(car, loc);
                     Handbrakes(car.EnumerateCoupled(Car.End.F), moved: true);
                 }
+                if (rule.Shared && !fills) car.KeyValueObject[KeyUnloading] = KeyValue.Runtime.Value.Null();
                 _lastMove[unloader.Identifier] = now;
                 Loader.Log($"{unloader.Identifier}: {car.DisplayName} through to {rule.To}");
                 return;                                    // one car per period
@@ -186,7 +207,27 @@ namespace UintahAndWestern
     {
         private static void Postfix(IndustryUnloader __instance, IIndustryContext ctx)
         {
-            try { TeleportThrough.AfterService(__instance, ctx); }
+            try { TeleportThrough.AfterService(__instance, __instance.load?.id, false, ctx); }
+            catch (Exception ex) { Loader.LogError("teleport through: " + ex); }
+        }
+    }
+
+    [HarmonyPatch(typeof(IndustryLoader), nameof(IndustryLoader.Service))]
+    internal static class TeleportThroughLoaderPatch
+    {
+        private static void Postfix(IndustryLoader __instance, IIndustryContext ctx)
+        {
+            try { TeleportThrough.AfterService(__instance, __instance.load?.id, true, ctx); }
+            catch (Exception ex) { Loader.LogError("teleport through: " + ex); }
+        }
+    }
+
+    [HarmonyPatch(typeof(IndustrySeller), nameof(IndustrySeller.Service))]
+    internal static class TeleportThroughSellerPatch
+    {
+        private static void Postfix(IndustrySeller __instance, IIndustryContext ctx)
+        {
+            try { TeleportThrough.AfterService(__instance, __instance.loadId, true, ctx); }
             catch (Exception ex) { Loader.LogError("teleport through: " + ex); }
         }
     }

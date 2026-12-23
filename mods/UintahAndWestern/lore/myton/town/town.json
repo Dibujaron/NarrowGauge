@@ -682,8 +682,8 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white",
-   "label": "Rooms",
+   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green",
+   "label": "Railroad YMCA",
    "x": -60.35,
    "z": -33.9,
    "y": 1549.69,
@@ -691,55 +691,28 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green",
-   "label": "Railroad YMCA",
-   "x": -63.49,
-   "z": -42.25,
-   "y": 1549.78,
-   "yaw": 20.6,
-   "parts": []
-  },
-  {
    "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-green",
    "label": "YMCA reading room",
-   "x": -66.0,
-   "z": -48.93,
-   "y": 1549.8,
+   "x": -62.86,
+   "z": -40.58,
+   "y": 1549.76,
    "yaw": 20.6,
    "parts": []
   },
   {
    "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
    "label": "Wells Fargo express",
-   "x": -65.84,
-   "z": -58.3,
-   "y": 1549.8,
+   "x": -62.7,
+   "z": -49.95,
+   "y": 1549.75,
    "yaw": 20.6,
    "parts": []
   },
   {
-   "id": "dibujaron/ws-falsefront-2",
-   "label": "Bridge saloon",
-   "x": -72.24,
-   "z": -63.59,
-   "y": 1549.78,
-   "yaw": 20.6,
-   "parts": []
-  },
-  {
-   "id": "dibujaron/ws-falsefront-1-offset",
-   "label": "Cigars",
-   "x": -74.13,
-   "z": -70.7,
-   "y": 1549.78,
-   "yaw": 20.6,
-   "parts": []
-  },
-  {
-   "id": "rr/frontier-store-front-02",
-   "label": "Railroad boarding house",
-   "x": -77.85,
-   "z": -81.25,
+   "id": "dibujaron/ws-railroad-hotel",
+   "label": "Railroad hotel",
+   "x": -68.58,
+   "z": -65.14,
    "y": 1549.8,
    "yaw": 20.6,
    "parts": []

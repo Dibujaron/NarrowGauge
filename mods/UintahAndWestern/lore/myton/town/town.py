@@ -134,16 +134,17 @@ S.row('center', 'L', sz('center', ZM + 28), [{'id': T_ + 'terrah-2-story-urban-s
       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], SB - 1)
 
 # ---- Front Street: the railroad street, west side, facing the depot ---------------------------------------------
-# walks south from Main (direction=-1): the flatiron hotel on the corner, then the old Bridge street
+# walks south from Main (direction=-1): the flatiron hotel on the corner, then the old Bridge street. The railroad hotel
+# (where the Railroad Hotel mod's passengers stay) closes the row at 100 South, its veranda to the street and the station:
+# it stood on the depot park for a day and crowded the depot (author, 2026-12-21, playthrough 3: "Maybe across the
+# street?"). It took the place of the railroad boarding house, the rooms, the Bridge saloon and the cigar store.
 LF = S.streets['front']['s'][-1]
 S.row('front', 'L', LF - 21.0, [{'id': N_ + 'wp-y-carcross-hotel', 'label': 'Hotel Myton'}, 1.0,
       FF('Saloon', v=1), 0.4, FF('Chop house', 'mow21-terrah-first-floor-offset-door', v=3), 0.4,
-      {'id': T_ + 'terrah-2-story-urban-shop-white', 'label': 'Rooms'}, 2.0,
       {'id': T_ + 'terrah-2-story-urban-shop-offset-door-green', 'label': 'Railroad YMCA'},
       {'id': T_ + 'terrah-2-story-urban-shop-corner-green', 'label': 'YMCA reading room'}, 3.0,
       {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Wells Fargo express'}, 1.5,
-      FF('Bridge saloon', v=2), 0.4, FF('Cigars', 'mow21-terrah-first-floor-offset-door', v=1), 3.0,
-      {'id': 'rr/frontier-store-front-02', 'label': 'Railroad boarding house'}], 8.0, direction=-1)
+      {'id': 'dibujaron/ws-railroad-hotel', 'label': 'Railroad hotel'}], 8.0, direction=-1)
 
 # ---- Shop Row: the shop men's cottages, west side, and the bunkhouse ----------------------------------------------
 rng = random.Random(1889)

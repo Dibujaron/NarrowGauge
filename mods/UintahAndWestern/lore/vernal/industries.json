@@ -2,7 +2,7 @@
   "site": "ve",
   "area": "uw-tp-vernal",
   "prefix": "S-sd-vernal-house-",
-  "_doc": "Vernal's industries on the house track (tools/siding_to_map.py --name vernal-house --line vs --km 70.9 71.15: double-ended, left of the main, 4.5 m centres, clear of the main 35-215 m from its Myton end), written by tools/industry_to_map.py --site ve. Rates: lore/progression.md, First cut. Components after the base game's Ela Farm Supply and Bryson Freight House. Oil (2026-12-15): Continental Oil Co.'s bulk plant (one tank car spot, 104-122 m; the freight house's team track now starts at 126), oil by tank car from the Wellington liquid transfer, 10,000 gal/day (base game: 10,000-20,000).",
+  "_doc": "Vernal's industries on the house track (tools/siding_to_map.py --name vernal-house --line vs --km 70.9 71.15: double-ended, left of the main, 4.5 m centres, clear of the main 35-215 m from its Myton end), written by tools/industry_to_map.py --site ve. Rates: lore/progression.md, First cut. Components after the base game's Ela Farm Supply and Bryson Freight House. Oil (2026-12-15): Continental Oil Co.'s bulk plant (one tank car spot, 104-122 m; the freight house's team track now starts at 126), oil by tank car from the Wellington liquid transfer, 10,000 gal/day (base game: 10,000-20,000). Vernal Repair Track (2026-12-21, playthrough 3: a hotbox 66 km from the nearest shop had no cure): a base-game RepairTrack on the freight house's span. Any repair track fills the oil and clears a hotbox on its first tick even without repair parts, and it has none here (no parts unloader), so it oils cars and does no other repairs; Myton and Dyer do those.",
   "industries": {
     "uw-vernal-farm": {
       "name": "Ashley Co-op",
@@ -140,6 +140,33 @@
             "oil"
           ],
           "carTypeFilter": "TM*"
+        }
+      }
+    },
+    "uw-vernal-rip": {
+      "name": "Vernal Car Inspector",
+      "at": [
+        44890.0,
+        28850.0
+      ],
+      "usesContract": false,
+      "spans": {
+        "rip": [
+          "rail:rail-sd-vernal-house-00",
+          126,
+          210
+        ]
+      },
+      "components": {
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Vernal Repair Track",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": false,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "rip"
+          ]
         }
       }
     }

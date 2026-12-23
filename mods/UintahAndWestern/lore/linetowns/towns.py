@@ -112,10 +112,24 @@ def box_around(c, r): return (c[0] - r, c[1] - r, c[0] + r, c[1] + r)
 # of Minnie Maud Creek, the Nine Mile Road along the flat between the track and Nine Mile Creek, a store and post
 # office, the school, a few houses, ranches up and down the canyon, and the stock pens beside the siding.
 if want('mm'):
-    c, _, _ = station(M, 'minnie-maud'); S = place('mm', 'Minnie Maud', box_around(c, 450)); F = Frame(S, c, 'ml', toward=82)
+    c = np.array([-38014.95, -46543.24])                  # pinned (2026-12-21): station() averages the platform segments' ends, and the main's segments there were re-cut since the town was laid out, which would shift all of it 60 m
+    S = place('mm', 'Minnie Maud', box_around(c, 450)); F = Frame(S, c, 'ml', toward=82)
     rng = random.Random(3801)
     dp, doff = depot(S, F, 45, +1, N_ + 'wp-y-summit-station', 'Minnie Maud depot')
-    S.street('road', 'Nine Mile Road', frame_lines(F, 'road', 8, 360, 40.0), 8.0, ends=(6.0, 6.0))
+    # stock pens on the town side, on their own house track off the main (S-sd-mm-pens, open from the start; author
+    # 2026-12-13: a passing siding is not an industry track, and the pens are not a milestone). The smaller RTM pens have
+    # a loading ramp at each end of their long axis (local x), as at Myton: one ramp's end goes to the track, 1.7 m off
+    # its centre, and the pens run 40 m away from it (author, 2026-12-21, playthrough 3: they stood 90 degrees off, the
+    # ramps nowhere near the track). The road swings out from 40 to 54 m round their back fence.
+    pr = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-mm-pens-00.npy'))[:, :2]
+    seg = np.cumsum(np.r_[0, np.hypot(*np.diff(pr, axis=0).T)]); m = seg[-1] - 22.0       # 22 m short of the stub end
+    pc = np.array([np.interp(m, seg, pr[:, 0]), np.interp(m, seg, pr[:, 1])])
+    pt = pr[np.searchsorted(seg, m + 5)] - pr[np.searchsorted(seg, m - 5)]; pt = pt / np.hypot(*pt)
+    pn = np.array([-pt[1], pt[0]]); pn = pn if abs(local(F, *(pc + pn))[1]) > abs(local(F, *pc)[1]) else -pn   # away from the main
+    s_pens = local(F, *pc)[0]
+    def road_off(s):                                       # 54 m within 22 m of the pens' middle, eased over 45 m
+        w = np.clip((67.0 - abs(s - s_pens)) / 45.0, 0.0, 1.0); return 40.0 + 14.0 * w * w * (3 - 2 * w)
+    S.street('road', 'Nine Mile Road', [tuple(F.P(s, road_off(s))) for s in np.r_[np.arange(8, 360, 10.0), 360]], 8.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(45, doff + 8.5)), tuple(F.P(45, 36.0))], 6.0, ends=(1.0, 0.0))
     lane_to_depot(S, dp)
     k = lambda sf: ks(S, F, 'road', sf)
@@ -127,15 +141,7 @@ if want('mm'):
     n = F.toward_track(1, 85)                              # section house and tool house by the depot, facing the track
     place_free(S, N_ + 'wp-y-section-house', F.P(85, 16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(70, 14), n, label='Tool house', folder='Railroad', rng=rng)
-    # stock pens on the town side, on their own house track off the main (S-sd-mm-pens, open from the start; author
-    # 2026-12-13: a passing siding is not an industry track, and the pens are not a milestone), a lane in from the road
-    # the smaller pens (27.5 m deep) fit between the house track (5 m out) and the road (40 m); their back fence is on the road
-    pr = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', 'rail-sd-mm-pens-00.npy'))[:, :2]
-    seg = np.cumsum(np.r_[0, np.hypot(*np.diff(pr, axis=0).T)]); m = seg[-1] - 22.0       # 22 m short of the stub end
-    pc = np.array([np.interp(m, seg, pr[:, 0]), np.interp(m, seg, pr[:, 1])])
-    pt = pr[np.searchsorted(seg, m + 5)] - pr[np.searchsorted(seg, m - 5)]; pt = pt / np.hypot(*pt)
-    pn = np.array([-pt[1], pt[0]]); pn = pn if abs(local(F, *(pc + pn))[1]) > abs(local(F, *pc)[1]) else -pn   # away from the main
-    S.facing(N_ + 'stockyard-2', pc + 2.3 * pn, -pn, label='Minnie Maud stock pens', folder='Stock pens', clear=2.0)
+    S.prop(N_ + 'stockyard-2', *(float(v) for v in pc + (20.19 + 1.7) * pn), (brg(*-pn) - 90.0) % 360, label='Minnie Maud stock pens', folder='Stock pens', clear=1.6)
     ranch(S, F.P(-175, -62), F.toward_track(-1, -175), rng, label='Olsen ranch')        # up Minnie Maud Creek, on the bench
     ranch(S, F.P(330, 66), F.toward_track(1, 330), rng, label='Lower ranch')            # down the canyon, facing the road
     meadow(S, F, (110, 400), (52, 95))

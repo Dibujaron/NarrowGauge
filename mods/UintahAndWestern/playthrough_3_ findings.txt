@@ -1,0 +1,12 @@
+- #4 should start on the ready track where it used to; only the pax cars should be at the depot as per v1
+- hitboxes block the bearings on the new shorter cabooses
+- hotel sort of visibly cramps the depot at Myton. Maybe across the street? either street? and put the depot back where it was?
+- we should only auto-waybill one coal car and one parts car at myton. Right now it's a lot of forced-choice on the player
+- the automatic waybills weren't set on the cars! So I can't unset it (re: above)
+- coal transfer at welli still isn't set up as a teleporting industry
+	- one half should be drop-offs, the other half pickups
+- at myton, it'd be nice if trains didn't have to go into the engine service area for water (and maybe coal). Run-through trains have to do a lot of shunting.
+- Minnie maud stock pens need to be   rotated 90 degrees I think
+- (screenshot 8:59 12/21) this fill south of gompers canyon should just be a trestle I think. Maybe rule: high fill on one side, high wall on the other? Trestle. High Wall on both sides? Also trestle
+- shortened pullmans: The handbrake does a weird loop movement, flying, when you set it
+- we're popping hotboxes constantly, this time on the pax cars, even with perfect oiling I think. It's a run-ender for me, because there's nowhere to repair for dozens of miles.

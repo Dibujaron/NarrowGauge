@@ -775,7 +775,9 @@ namespace UintahAndWestern
             ["Gn-16"] = new[] { (0.62f, 3.20f) },                 // the old Wellington switcher, long neglected
             ["Work coach"] = new[] { (0.55f, 1.20f) },
             ["Gondola"] = new[] { (0.70f, 0.90f), (0.52f, 1.40f), (0.45f, 2.30f), (0.64f, 1.10f) },
-            ["Coach"] = new[] { (0.72f, 0.90f), (0.60f, 1.40f) },
+            // In good order since playthrough 3 (2026-12-21): at 0.60 coach 21 used up a full oiling in about 185 km and
+            // was under 50%, where hotboxes start, after about 92; a leg is 136. Overhaul intervals unchanged.
+            ["Coach"] = new[] { (0.88f, 0.90f), (0.85f, 1.40f) },
             // Rolling stock that runs hard from the first day kept clear of the oil trap (playthrough 2, 2026-12-21: "caboose
             // got hotbox immediately; nothing should be unoiled!"). Every car starts fully oiled; Player.log shows the
             // caboose (then 0.72, a Coach row) ran 351 km to oil 0, and ore car 604 (then 0.49, a Freight row) burned 71% of
@@ -855,17 +857,12 @@ namespace UintahAndWestern
                     Placement(go.transform, "S-yd-my-34ee-0359|a|1.0", new[] { Gn24[0] }, new[] { "S-yd-my-7a2b-0360" }, EngineLength),
                     // The worst-kept Gn-24 is in the back shop (66 m, stub).
                     Placement(go.transform, "S-yd-my-6f3b-0375|b|3.0", new[] { Gn24[0] }, BackShop, EngineLength),
-                    // The passenger train is Wellington-based (author, 2026-12-20, playthrough 1: from Myton "the pax from
-                    // the second (vernal) run can't reach wellington (4h timeout)"): An-17 4 and the two coaches on the
-                    // The passenger train: An-17 No. 4 and the two coaches, coupled, on the Myton station track at the depot,
-                    // the engine at the platform's south end facing south (out toward Wellington; its south end is the
-                    // shorter way to the main), the coaches behind it on the platform (which runs from 20 m along 0b25 to
-                    // the end of e4b8). The cut trails north from the marker, so its far end lands on dfb1. Back at Myton
-                    // since 2026-12-21 (author: with the Railroad Hotel mod passengers last 8 hours and change trains
-                    // overnight at Myton, so the train can be Myton-based, "as seems realistic"; and "it's nice to see
-                    // something there when you start at myton depot platform"). From 2026-12-20 it stood at Wellington, when
-                    // the 4-hour limit lost the Vernal run's passengers. Listed first so it is An-17 No. 4 (RoadNumbers).
-                    Placement(go.transform, "S-yd-my-0b25-0261|a|4.0", new[] { An17[0], Coach, Coach }, new[] { "S-yd-my-dfb1-0262" }, EngineLength + 2 * 14f),
+                    // An-17 No. 4 on the ready track behind the Gn-24, 58-79 m from the yard switch, and the two coaches alone on
+                    // the Myton station track at the depot, as in v1 (author, 2026-12-21, playthrough 3: "#4 should start on the
+                    // ready track where it used to; only the pax cars should be at the depot as per v1"). The coaches stand on the
+                    // platform (20 m along 0b25 to the end of e4b8). Listed before the other An-17 so it is No. 4 (RoadNumbers).
+                    Placement(go.transform, "S-yd-my-7a2b-0360|a|19.3", new[] { An17[0] }, new[] { "S-yd-my-ba9c-0361" }, EngineLength),
+                    Placement(go.transform, "S-yd-my-0b25-0261|a|25.0", new[] { Coach, Coach }, new[] { "S-yd-my-dfb1-0262" }, 2 * 16.5f),
                     // The other An-17 in Myton roundhouse stall 1, for the Myton - Vernal mixed.
                     Placement(go.transform, "S-yd-my-0238-0364|b|1.0", new[] { An17[0] }, Stall1, EngineLength),
                     // Myton MoW track 2 (95 m, stub): the work train.
@@ -899,12 +896,13 @@ namespace UintahAndWestern
                     // WearFleet loads them). Dyer is a teleporting loader since 2026-12-20 (lore/dyer/industries.json; author,
                     // playthrough 1: "dyer initial ore cars not in the right place? Not under the loader", and he prefers it
                     // teleporting): empties are spotted under the concentrator's bins (143.5-176.5 m along the ore track) and
-                    // loads come out on the loads span (35-138 m), the first next to the bins, the rest coupling on toward the
-                    // switch. So the four loads stand where the loader would have put them, 94.8-137.6 m (they stood 96-136 m on
-                    // the old loader's span, but not under the bins, which are 30 m long round 160 m). The cut runs from the
-                    // marker toward the switch (DyerLoads: the far end must land there, not toward the bins).
+                    // loads come out on the loads span (35-138 m), the first at the switch end, the rest coupling on back to the
+                    // bins. (Playthrough 3, 2026-12-21: the span ran the wrong way, so loads stacked from the bins outward and the
+                    // third found its way blocked. Now as the base game's mines: from the far, switch end back toward the bins.)
+                    // So the four loads stand where the loader would have put them, 36-79 m. The cut runs from the marker toward
+                    // the switch (DyerLoads: the far end must land there, not toward the bins).
                     Placement(go.transform, "S-yd-my-55e1-0236|b|2.0", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), MytonYard3, OreTrainCars * OreCarLength),
-                    Placement(go.transform, "S-yd-dy-f891-0034|a|36.5", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), DyerLoads, OreTrainCars * OreCarLength),
+                    Placement(go.transform, "S-yd-dy-d959-0033|a|18.5", Enumerable.Repeat(OreCar, OreTrainCars).ToArray(), DyerLoads, OreTrainCars * OreCarLength),
                     // Wellington Yard 2 (287 m): three hoppers and two more boxcars. The hoppers at the east (ladder) end,
                     // the first two billed empty to the coal dock (FirstLoads); they were behind the boxcars until 2026-12-21.
                     Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36 },
@@ -961,8 +959,8 @@ namespace UintahAndWestern
         private const string DyerSupplies = "uw-dyer-mine.sup", MiningSupplies = "rr/mining-supplies";
         private const float DyerSuppliesLb = 80000f;
         // Repair parts (author, 2026-12-20, playthrough 1: "two boxcars waybilled repair parts to myton, and one to wellington
-        // repair track"): the parts unloaders of the two repair industries (lore/myton and lore/wellington industries.json).
-        private const string MytonParts = "uw-myton-shops.parts", WellingtonParts = "uw-wellington-enginehouse.parts";
+        // repair track"; Myton only since playthrough 3): the parts unloader of Myton Shops (lore/myton/industries.json).
+        private const string MytonParts = "uw-myton-shops.parts";
         private static readonly (string load, float carLoads)[] MowStock =
         {
             ("rr/ballast", 6f), ("rr/ties", 3f), ("rr/rails", 2f), ("rr/concrete", 1f), ("rr/explosives", 0.5f), ("rr/bridge-parts-wood", 1f),
@@ -1062,16 +1060,15 @@ namespace UintahAndWestern
         // Since playthrough 2 (author, 2026-12-21: "I meant for some cars to start out waybilled but empty (waybilled to be
         // loaded). they started full instead ... too much starting cash, if they start loaded") each starts EMPTY at the
         // ladder end of its Wellington yard track, billed to its seller; the player spots it at the dock, pays for the
-        // load as it fills (Narrow Gauge: sellers charge before loading), and FirstOrders bills it on to its destination.
-        // Free waybills (no payment, no origin), as the game's own auto waybills; once unloaded the cars go back to the
-        // home fleet.
+        // load as it fills (Narrow Gauge: sellers charge before loading).
+        // Since playthrough 3 (author, 2026-12-21): one coal car and one parts car, both for Myton ("right now it's a lot of
+        // forced-choice on the player"), and set as the game's own auto destinations, empty to the seller and loaded to
+        // Myton, so they show on the car and the player can change or clear them ("the automatic waybills weren't set on the
+        // cars! So I can't unset it"; the onward half was a hidden car property, FirstOrders.cs, now gone).
         private static readonly (string car, int index, string load, string seller, string destination)[] FirstLoads =
         {
             (Hopper, 0, "rr/coal", CoalSeller, MytonCoal),                 // Wellington Yard 2, east end
-            (Hopper, 1, "rr/coal", CoalSeller, WellingtonCoal),
             (Boxcar40, 0, "rr/repair-parts", PartsSeller, MytonParts),     // Wellington Yard 1, east end
-            (Boxcar40, 1, "rr/repair-parts", PartsSeller, MytonParts),
-            (Boxcar40, 2, "rr/repair-parts", PartsSeller, WellingtonParts),
         };
         // Carbon County Fuel Co. at the bulk transload, Baldwin Locomotive Works at the general dock.
         private const string CoalSeller = "uw-wellington-interchange.coal", PartsSeller = "uw-wellington-interchange.repair-parts";
@@ -1086,7 +1083,7 @@ namespace UintahAndWestern
         /// <summary>
         /// The ore cars' auto destinations (empty to the Dyer bins, loaded to the smelter), which also waybill each car for
         /// where it is going (CarOpsExtensions.SetAutoDestinationAndWaybill); then the first coal and repair-parts orders,
-        /// empty and billed to the sellers that fill them (FirstLoads).
+        /// empty, by auto destinations to the sellers that fill them and on to Myton (FirstLoads).
         /// </summary>
         private static void WaybillFirstLoads(List<Car> oreCars, List<(Car car, string load, string seller, string destination)> firstLoads)
         {
@@ -1126,11 +1123,13 @@ namespace UintahAndWestern
             foreach (var (car, loadId, seller, destination) in firstLoads)
             {
                 var at = Resolve(seller);
-                if (at == null || Resolve(destination) == null) continue;
+                var to = Resolve(destination);
+                if (at == null || to == null) continue;
                 if (!ops.CanWaybillTo(car, at.Value)) { Loader.LogError($"Setup: {car.DisplayName} ({car.CarType}) can't be billed to {seller}"); continue; }
-                // empty, billed to the dock to be filled; FirstOrders sends it on when the seller has filled it
-                car.SetWaybill(new Waybill(TimeWeather.Now, null, at.Value, 0, completed: false, null, FirstLoadGraceDays));
-                FirstOrders.Set(car, loadId, destination);
+                // the Load one first: setting the Empty one then bills the (empty) car to its seller
+                if (!car.SetAutoDestinationAndWaybill(AutoDestinationType.Load, to, null, ops) ||
+                    !car.SetAutoDestinationAndWaybill(AutoDestinationType.Empty, at, null, ops))
+                { Loader.LogError($"Setup: {car.DisplayName}: auto destinations {seller} / {destination} refused"); continue; }
                 other++;
             }
             Loader.Log($"Setup: {ore} of {oreCars.Count} ore car(s) waybilled ({DyerOreLoader} empty, {SmelterOre} loaded); {other} of {firstLoads.Count} first order(s) billed empty to their sellers");

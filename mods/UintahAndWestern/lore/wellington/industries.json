@@ -23,9 +23,10 @@
         ],
         "dock-coal": [
           "Coal transload: 3 ft track",
-          31.6,
+          97,
           160.5
-        ]
+        ],
+          "pickup": ["Coal transload: 3 ft track", 95, 31.6]
       },
       "components": {
         "interchange": {
@@ -348,9 +349,10 @@
       "spans": {
         "dock": [
           "Coal transload: 3 ft track",
-          31.6,
+          97,
           160.5
-        ]
+        ],
+        "pickup": ["Coal transload: 3 ft track", 95, 31.6]
       },
       "components": {
         "in-coal": {

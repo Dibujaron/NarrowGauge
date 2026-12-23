@@ -1,7 +1,34 @@
 {
-  "_comment": "Unloaders whose emptied cars move on through the building (src/TeleportThrough.cs). Key: industry.component; \"to\": a span of the same industry, filled from its lower end; \"period\": game seconds between moves. Read when changed; no restart needed.",
+  "_comment": "Components whose finished cars move on through the building (src/TeleportThrough.cs). Key: industry.component (an unloader, loader or seller); \"to\": a span of the same industry, written from its end nearest the building (cars are stacked from its far end back, as the base game's teleporting mines); \"period\": game seconds between moves; \"shared\": an unloader on a span other components fill cars on. Read when changed; no restart needed.",
   "uw-wellington-smelter.ore": {
     "to": "tail",
     "period": 90
+  },
+  "uw-wellington-interchange.coal": {
+    "to": "pickup",
+    "period": 90
+  },
+  "uw-wellington-interchange.ballast": {
+    "to": "pickup",
+    "period": 90
+  },
+  "uw-wellington-coal-dock.in-coal": {
+    "to": "pickup",
+    "period": 90
+  },
+  "uw-wellington-coal-dock.out-coal": {
+    "to": "pickup",
+    "period": 90,
+    "shared": true
+  },
+  "uw-wellington-coal-dock.out-ballast": {
+    "to": "pickup",
+    "period": 90,
+    "shared": true
+  },
+  "uw-wellington-coal-dock.out-concrete": {
+    "to": "pickup",
+    "period": 90,
+    "shared": true
   }
 }

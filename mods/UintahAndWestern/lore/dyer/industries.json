@@ -20,8 +20,8 @@
         ],
         "loads": [
           "Ore track (loads, then the bins)",
-          35,
-          138
+          138,
+          35
         ],
         "supplies": [
           "Supplies track (mining supplies in)",
