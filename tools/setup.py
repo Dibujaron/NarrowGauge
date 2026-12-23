@@ -1,0 +1,126 @@
+"""Set up every mod in this repository on a PC, to play the Uintah & Western or work on it. See docs/setup.md.
+
+It finds the game and the Railroader folder in Documents, builds the C# mods into ModDev, links ModDev/UintahAndWestern
+to this clone, builds the three companion mods from their own repositories (cloned beside this one), and installs what
+git doesn't hold (the terrain tiles and the built model packs) from the repository's "setup-files" release. Then it
+checks the result and lists what is still missing. Safe to run again: finished steps are skipped or redone the same.
+
+Needs Windows, git, the .NET SDK (8 or later) and Python 3.10 or later (standard library only).
+
+usage: python tools/setup.py [--check] [--game DIR] [--home DIR] [--files DIR]
+  --check   change nothing, only report
+  --game    the game's folder, if Steam's library list doesn't lead to it
+  --home    the Railroader data folder (default: Railroader in Documents)
+  --files   a folder already holding the release's files (a USB stick, say) instead of downloading them
+"""
+import argparse, ctypes.wintypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, urllib.request, winreg
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); MODS = os.path.join(ROOT, 'mods')
+UW = os.path.join(MODS, 'UintahAndWestern')
+RELEASE = 'https://github.com/Dibujaron/NarrowGauge/releases/download/setup-files/'
+OWN = ['NarrowGauge', 'NarrowGaugeKitbash', 'NarrowGaugeBaseMap', 'Hostler']      # in this order: BaseMap builds against NarrowGauge
+COMPANIONS = ['RailroadHotel', 'InteractiveFastForward', 'LongHoodForward']        # github.com/Dibujaron/<name>
+PACKS = ['WesternStructures', 'IndustrialRailways', 'WhitePassDiesels']            # built with Unity; from the release
+NEXUS = {'rtm.mow/asset-pack': 'RTM Asset Pack, the MOW ONLY file, 6.8.3 or later, https://www.nexusmods.com/railroader/mods/1020 (required)',
+         'princeofpluto/waypointqueue': 'Waypoint Queue, https://www.nexusmods.com/railroader/mods/1029 (used by the author\'s save)',
+         'crzbp/general-waybilling': 'General Waybilling, https://www.nexusmods.com/railroader/mods/2081 (used by the author\'s save)'}
+ap = argparse.ArgumentParser(); ap.add_argument('--check', action='store_true')
+for o in ('game', 'home', 'files'): ap.add_argument('--' + o, default='')
+a = ap.parse_args()
+
+
+def find_game():
+    try: steam = winreg.QueryValueEx(winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam'), 'SteamPath')[0]
+    except OSError: return ''
+    libs = [steam]; vdf = os.path.join(steam, 'steamapps', 'libraryfolders.vdf')
+    if os.path.exists(vdf): libs += [p.replace('\\\\', '\\') for p in re.findall(r'"path"\s+"([^"]+)"', open(vdf, encoding='utf-8').read())]
+    for lib in libs:
+        g = os.path.join(lib, 'steamapps', 'common', 'Railroader')
+        if os.path.exists(os.path.join(g, 'Railroader_Data', 'Managed', 'Railroader.dll')): return os.path.normpath(g)
+    return ''
+
+
+def documents():     # follows a Documents folder that OneDrive or the user has moved
+    b = ctypes.create_unicode_buffer(ctypes.wintypes.MAX_PATH); ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, b); return b.value
+
+
+def run(cmd, cwd=None):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, errors='replace')
+    if r.returncode: sys.exit(f'FAILED: {" ".join(cmd)}\n' + '\n'.join((r.stdout + r.stderr).splitlines()[-25:]))
+
+
+def build(folder, out):
+    projects = [os.path.join(d, f) for d, _, fs in os.walk(folder) for f in fs if f.endswith('.csproj')]
+    if len(projects) != 1: sys.exit(f'{folder}: expected one .csproj, found {projects}')
+    run(['dotnet', 'build', projects[0], '-c', 'Release', f'-p:RrInstallDir={game}', f'-p:ModOutputDir={out}'])
+
+
+def fetch(name, sha):
+    """The release file's path, downloaded if need be and checked."""
+    folder = a.files or os.path.join(ROOT, 'build', 'setup-files'); p = os.path.join(folder, name)
+    if not os.path.exists(p):
+        if a.files: sys.exit(f'{p} is not there')
+        os.makedirs(folder, exist_ok=True); print(f'  downloading {name}'); urllib.request.urlretrieve(RELEASE + name, p + '.part'); os.replace(p + '.part', p)
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        while b := f.read(1 << 22): h.update(b)
+    if h.hexdigest() != sha: sys.exit(f'{p}: wrong checksum. Delete it and run again; if it comes back, the release and tools/setup-files.json do not match.')
+    return p
+
+
+def unpack(name, sha, dest):
+    with tarfile.open(fetch(name, sha)) as t: t.extractall(dest, filter='data')
+
+
+def tiles_missing():
+    T = os.path.join(UW, 'Terrain'); have = set(os.listdir(T))
+    tiles = [(t['x'], t['y']) for t in json.load(open(os.path.join(T, 'Terrain.json')))['tiles']]
+    name = lambda v: f'-{-v:03d}' if v < 0 else f'{v:03d}'
+    return [t for t in tiles if f'tile_{name(t[0])}_{name(t[1])}.riff' not in have]
+
+
+game = a.game or find_game()
+if not os.path.exists(os.path.join(game, 'Railroader_Data', 'Managed', 'Railroader.Modding.dll')):
+    sys.exit(f'Railroader 0.6.3 or later not found ({game or "no Steam library has it"}): install it, or give --game')
+home = os.path.abspath(a.home or os.path.join(documents(), 'Railroader')); dev = os.path.join(home, 'ModDev')
+print(f'game {game}\ndata {home}')
+files = json.load(open(os.path.join(ROOT, 'tools', 'setup-files.json')))
+if not a.check:
+    for t in ('git', 'dotnet'):
+        if not shutil.which(t): sys.exit(f'{t} is not installed (docs/setup.md, What you need)')
+    if 'railroader.exe' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout.lower():
+        sys.exit('Railroader is running: close it first (changing a mod under a running game crashes it)')
+    os.makedirs(dev, exist_ok=True)
+    link = os.path.join(dev, 'UintahAndWestern')
+    if not os.path.exists(link): run(['cmd', '/c', 'mklink', '/J', link, UW]); print('linked ModDev/UintahAndWestern to this clone')
+    elif not os.path.samefile(link, UW): sys.exit(f'{link} exists and is not this clone: look at what it holds, move it away, and run again')
+    for m in OWN: print(f'building {m}'); build(os.path.join(MODS, m), os.path.join(dev, m))
+    print('building UintahAndWestern'); build(UW, UW)
+    for m in COMPANIONS:
+        src = os.path.join(os.path.dirname(ROOT), m)
+        if not os.path.exists(src): run(['git', 'clone', f'https://github.com/Dibujaron/{m}.git', src])
+        print(f'building {m}'); build(src, os.path.join(dev, m))
+    if all(os.path.exists(os.path.join(dev, p, 'Bundle')) for p in PACKS): print('model packs: already installed')
+    else: print('model packs'); unpack('model-packs.tar.xz', files['model-packs.tar.xz'], dev)
+    if tiles_missing(): print('terrain (a few minutes)'); unpack('uw-terrain.tar.xz', files['uw-terrain.tar.xz'], os.path.join(UW, 'Terrain'))
+    else: print('terrain: already there')
+
+print('\ncheck'); found, bad = {}, 0
+for folder in (os.path.join(home, 'Mods'), dev):
+    for m in (os.listdir(folder) if os.path.isdir(folder) else []):
+        p = os.path.join(folder, m, 'Info.json')
+        if os.path.exists(p): i = json.load(open(p, encoding='utf-8-sig')); found[i['identifier']] = (i, os.path.join(folder, m))
+for i, (info, where) in sorted(found.items()):
+    for dll in info.get('assemblies', []):
+        if not os.path.exists(os.path.join(where, dll)): print(f'  MISSING {i}: {dll} is not in {where}'); bad += 1
+for m, d in [(m, os.path.join(MODS, m, 'Info.json')) for m in OWN + ['UintahAndWestern']] + [(m, os.path.join(MODS, m, 'pack', 'Info.json')) for m in PACKS]:
+    i = json.load(open(d, encoding='utf-8-sig'))['identifier']
+    if i in found: print(f'  ok      {i} {found[i][0]["version"]}')
+    else: print(f'  MISSING {i} ({m})'); bad += 1
+for m in COMPANIONS:
+    if os.path.exists(os.path.join(dev, m, 'Info.json')): print(f'  ok      {m}')
+    else: print(f'  MISSING {m}'); bad += 1
+for i, what in NEXUS.items():
+    if i in found: print(f'  ok      {i} {found[i][0]["version"]}')
+    else: print(f'  MISSING {i}: install by hand from Nexus into Mods: {what}'); bad += 1
+n = len(tiles_missing()); bad += bool(n); print(f'  {"MISSING" if n else "ok     "} terrain' + (f': {n} tiles' if n else ''))
+print('all there' if not bad else f'{bad} missing'); sys.exit(1 if bad else 0)

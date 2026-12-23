@@ -18,6 +18,10 @@ In progress:
 
 `docs/` and `tools/` at the root are shared and for development only. Design decisions are in [docs/open-questions.md](docs/open-questions.md).
 
+## Setting up on a new PC
+
+[docs/setup.md](docs/setup.md): from a Railroader install and a clone of this repository to the Uintah & Western running, mostly with one script (`python tools/setup.py`).
+
 ## Building
 
 Each C# mod builds with `dotnet build -c Release` from its folder, after copying its `Paths.user.example` to `Paths.user` and pointing it at your Railroader install and ModDev folder. See each mod's README.
