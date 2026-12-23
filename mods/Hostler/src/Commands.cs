@@ -50,9 +50,11 @@ namespace Hostler
                 ["/status"] = Status,
                 ["/saves"] = Saves,
                 ["/load"] = Load,
+                ["/new"] = New,
                 ["/console"] = Console,
                 ["/ui"] = Ui,
                 ["/click"] = Click,
+                ["/open"] = Open,
                 ["/close"] = Close,
                 ["/spawn"] = Spawn,
                 ["/light"] = Light,
@@ -139,6 +141,31 @@ namespace Hostler
                 }).ToList(),
             }).ToList();
             yield break;
+        }
+
+        /// <summary>
+        /// Starts a new Company game, as the New Game screen does, from the main menu. The save gets a new file name if
+        /// the railroad's is taken (SaveStore.CreateSave), so no existing railroad is touched.
+        /// </summary>
+        private IEnumerator New(Request r)
+        {
+            string map = r.Get("map"), name = r.Get("name", "Hostler Test");
+            if (map == null) { r.Fail(400, "map= is required (a map definition's identifier)"); yield break; }
+            var menu = UnityEngine.Object.FindAnyObjectByType<MenuManager>();
+            if (InGame || menu == null) { r.Fail(409, "Only from the main menu"); yield break; }
+            var setup = new NewGameSetup(name, r.Get("mark", "HST"), GameMode.Company, map, "ewh", "ewh-steam",
+                Model.Database.AssetPackManager.Shared.GetLoadedModConfig());
+            string path = new SaveStore(SaveStore.DefaultSavesRoot).CreateSave(name);
+            typeof(MenuManager).GetMethod("StartGameSinglePlayer", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+                .Invoke(menu, new object[] { new GameSetup(path, setup) });
+            float start = Time.realtimeSinceStartup;
+            while (!InGame)
+            {
+                if (Time.realtimeSinceStartup - start > 600) { r.Fail(504, "The new game did not start in 10 minutes"); yield break; }
+                yield return new WaitForSecondsRealtime(0.5f);
+            }
+            yield return new WaitForSecondsRealtime(r.GetFloat("settle", 3));
+            r.Result = new { path, windows = WindowTitles(), seconds = Time.realtimeSinceStartup - start };
         }
 
         private IEnumerator Load(Request r)
@@ -233,6 +260,18 @@ namespace Hostler
         {
             r.Result = UiSnapshot();
             yield break;
+        }
+
+        /// <summary>Follows one of the game's console links, e.g. industry:ID, which opens that industry's panel.</summary>
+        private IEnumerator Open(Request r)
+        {
+            if (!RequireGame(r)) yield break;
+            string link = r.Get("link");
+            if (link == null) { r.Fail(400, "link= is required, e.g. industry:ID"); yield break; }
+            LinkDispatcher.Open(link);
+            yield return null;
+            yield return null;
+            r.Result = new { opened = link, ui = UiSnapshot() };
         }
 
         private IEnumerator Click(Request r)

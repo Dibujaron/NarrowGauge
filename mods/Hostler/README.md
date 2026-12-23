@@ -31,6 +31,8 @@ All GET, all JSON. Positions are game coordinates (as `/location` and saves use 
 | `/load?railroad=NAME&save=SLUG&mods=keep` | Load a save (save defaults to the primary) and answer when the session is ready. Answers the mod dialogs on the way: `keep` (default) = Use Installed Versions + Keep My Current Mods, `save` = the save's mods, `ask` = leave them to `/click`. A dialog it can't answer comes back as a 409 with the buttons. `wait=0` returns at once |
 | `/ui` | Open game windows (title, text, buttons) and dialog buttons; world-space labels left out |
 | `/click?label=Cancel` | Click the visible button with that label |
+| `/new?map=ID&name=N&mark=M` | From the main menu: start a new Company game on that map (`dibujaron/uintah-and-western`). Never overwrites a railroad |
+| `/open?link=industry:ID` | Follow one of the game's console links: opens that industry's panel |
 | `/close?window=Lost & Found` | Close an open game window (`all=1` for all) |
 | `/console?cmd=/time 12` | Run a console command and return its output (or POST the line) |
 | `/cars?q=&limit=` | Cars on the railroad; `q` matches id, name or definition id |
