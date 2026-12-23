@@ -600,6 +600,9 @@ The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_
 - [ ] 19. "Doubling siding at Minnie Maud?" **Ask:** add one?
 - [ ] 20. "I'm not sure the current doubling sidings make sense; the grade isn't really any worse over the pass than it is outside the sidings. It's 3% ruling everywhere. Ok maybe it's a bit worse on the pass." To do: compare the grades between and outside the sidings, then recommend keeping, moving or dropping them (with 19).
 - [ ] 21. "I only got paid $241 for the delivery of all that copper? I made more from the pax run smh." To do: check what the smelter pays per ton and per train against passengers, then propose a rate.
+- [ ] 22. "UWR #10 just spontaneously derailed at the foot of the coal transload siding." A map bug. The log: tender 10T, "Curve mph=15.4 max=5", at 20:44 on 2026-12-22.
+  - Cause: `S-yd-we-2038-0466`, 0.62 m long, between the two halves of the siding's S-curve. The game samples curvature at fifths of a segment, and its 32-bit coordinates resolve only 4 to 8 mm at Wellington, so over 12 cm the noise reads as a 180 degree curve: 5 mph, and a derailment from 11 mph. A car is checked five times a second, so most cross it unnoticed. The curves either side are good for about 25 mph.
+  - Four more at Wellington are the same: `S-yd-we-4c88-0445`, `-9828-0456` (liquid transfer), `-21b1-0478` and `-0d26-0569`. Myton's short pieces are near the map's origin, where the noise is negligible. To do: take the five out of the map (and stop `yard_to_map.py` making them), with the game closed, keeping saves with cars there working. Also not explained yet: why the Auto Engineer, which reads the same 5 mph limit, was doing 15.
 
 ## Playtest
 
