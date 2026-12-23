@@ -30,6 +30,9 @@ namespace NarrowGaugeKitbash
         // A connected piece reaching this high is body all the way down, so siding that runs below Floor is cut
         // like the wall above it instead of being squeezed (0 = off).
         public float BodyIslandTop;
+        // Click collider only: vertices below ColliderSkirt, at least SkirtX out and within SkirtZ of the centre (stock
+        // coordinates), are raised to it (0 = off).
+        public float ColliderSkirt, SkirtX, SkirtZ;
     }
 
     [HarmonyPatch(typeof(Car), "SetupTrucks")]
@@ -60,7 +63,11 @@ namespace NarrowGaugeKitbash
             ["dibujaron/ne-caboose03-31ft-metre"] = Caboose03,
         };
 
-        private static ShortenSpec Caboose03 => new ShortenSpec { Centre = -0.5f, HalfCut = 0.45f, Floor = 1.18f, SqueezeEnd = 2.6f, Slice = true, BodyIslandTop = 2.0f };
+        private static ShortenSpec Caboose03 => new ShortenSpec { Centre = -0.5f, HalfCut = 0.45f, Floor = 1.18f, SqueezeEnd = 2.6f, Slice = true, BodyIslandTop = 2.0f,
+            // The stock collider's side walls (x +-1.48) run down to 0.04 m the whole length of the body, in front of both
+            // trucks, so every click at a bearing (oil boxes at x 0.9..1.1) hit the body (author, playthrough 3,
+            // 2026-12-21; the stock car has it too). They now stop at the sill, clear of the 0.84 m wheels.
+            ColliderSkirt = 0.95f, SkirtX = 1.3f, SkirtZ = 4.2f };
 
         private static void Prefix(Car __instance)
         {
@@ -103,8 +110,12 @@ namespace NarrowGaugeKitbash
             {
                 // Above the floor: beyond the band on one side moves by HalfCut. Wholly below it (brake rigging):
                 // moves with the squeezed underframe at its middle, so it stays on its mountings.
+                // Outboard of SqueezeEnd both maps are the same rigid shift, so a group out there moves whole even if it
+                // reaches below the floor: the brake wheels on their long staffs. Remapping their mesh instead left the
+                // hinge at the stock place, and setting the brake swung the wheel round it (author, 2026-12-21).
                 float? shift = null;
-                if (yLo >= spec.Floor && (lo >= spec.Centre + spec.HalfCut || hi <= spec.Centre - spec.HalfCut))
+                bool outboard = lo >= spec.SqueezeEnd || hi <= -spec.SqueezeEnd;
+                if ((yLo >= spec.Floor || outboard) && (lo >= spec.Centre + spec.HalfCut || hi <= spec.Centre - spec.HalfCut))
                     shift = lo >= spec.Centre + spec.HalfCut ? -spec.HalfCut : spec.HalfCut;
                 else if (yHi < spec.Floor)
                     shift = UnderZ((lo + hi) / 2f, spec) - (lo + hi) / 2f;
@@ -149,7 +160,7 @@ namespace NarrowGaugeKitbash
         {
             Mesh src = srcOverride ?? mf.sharedMesh;
             Matrix4x4 bodyFromMesh = WheelsetNarrower.BodyFromMesh(body, mf);
-            string key = src.GetInstanceID() + ":" + readable + ":" + spec.HalfCut + ":" + spec.Centre + ":" + spec.Slice + ":" + spec.BodyIslandTop + ":" + bodyFromMesh;
+            string key = src.GetInstanceID() + ":" + readable + ":" + spec.HalfCut + ":" + spec.Centre + ":" + spec.Slice + ":" + spec.BodyIslandTop + ":" + spec.ColliderSkirt + ":" + bodyFromMesh;
             if (Cache.TryGetValue(key, out Mesh cached)) return cached;
             Mesh res = null;
             try
@@ -187,6 +198,7 @@ namespace NarrowGaugeKitbash
                 for (int v = 0; v < raw.VertexCount; v++)
                 {
                     Vector3 p = pos[v];
+                    if (readable && p.y < spec.ColliderSkirt && Mathf.Abs(p.x) >= spec.SkirtX && Mathf.Abs(p.z) <= spec.SkirtZ) p.y = spec.ColliderSkirt;
                     p.z = isBody[v] ? BodyZ(p.z, spec) : UnderZ(p.z, spec);
                     raw.SetPosition(v, meshFromBody.MultiplyPoint3x4(p));
                 }
