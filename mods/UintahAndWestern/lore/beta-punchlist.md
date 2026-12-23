@@ -576,17 +576,30 @@ The author's findings are in [`../playthrough_3_ findings.txt`](<../playthrough_
 
 ## Playthrough 4 (author, 2026-12-22)
 
-The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_findings.txt). Tick each one once it has been seen working. This batch is the "10 cars assigned, 22 orders waiting for cars" finding; the rest of the file isn't started.
+The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_findings.txt). Tick each one once it has been seen working. Items 1-9 are the "10 cars assigned, 22 orders waiting for cars" and warehouse message findings; 10 on are the rest of the file, added 2026-12-22 and not started. **Ask** marks what the author has to settle first.
 
-- [ ] 1. Hoppers never sent to the bulk transload (the home fleet counts coal in the engines' tenders as coal ready to deliver). Done, to check: only freight cars count.
-- [ ] 2. The dock asks for empties a day late (the D&RGW fills the warehouse after cars are assigned). Done, to check: the RGW delivers at the start of the service and the dock orders its empties then. It brings whole carloads (the dock only releases a full car), and the message says RGW and gives tons.
-- [ ] 3. The bulk transload's coal stock is pinned at zero (the outbound side uses up what the inbound side makes). Done, to check: the outbound side has its own store (`sharedStorage: false`).
-- [ ] 4. The dock's outbound side eats the merchandise ordered for Fort Duchesne. Done, to check: the same.
-- [ ] 5. "How can I see what's waiting and unassigned?" A Waiting Orders table on the Wellington Interchange's panel, and the docks' standing orders left out of the message's count. Done, to check. Open orders also come back when a game is loaded (they were lost until the next service). Corona's lumber order also takes flatcars now: the tie camp loads lumber on a flat, and Corona took only boxcars, so it could never be filled.
-- [ ] 6. Two tank cars in the starting fleet (author: "probably two; one alone is odd"). Done, to check in a new game: 701 and 702, west end of Wellington Yard 2.
-- [ ] 7. "The two spare gons are of a different type than all the rest; let's standardize on the 35ft model." Done, to check in a new game: 451 and 452 are the work train's 35 ft gondola, not held.
-- [ ] 8. The author's save brought in line with 1-7 (cars assigned, two tank cars, the two gondolas swapped). Done, to check.
-- [ ] 9. "Make sure we have enough cars then, at the end of it all?" Four more boxcars, 16 in all (108-111), in the starting fleet and the author's save. At Tier 1 eight loaders on the line each keep one for the 3 to 7 days it takes to fill. Higher tiers and new customers need more. Done, to check.
+- [x] 1. Hoppers never sent to the bulk transload (the home fleet counts coal in the engines' tenders as coal ready to deliver). Done, seen working 2026-12-22: only freight cars count.
+- [x] 2. The dock asks for empties a day late (the D&RGW fills the warehouse after cars are assigned). Done, seen working 2026-12-22: the RGW delivers at the start of the service and the dock orders its empties then. It brings whole carloads (the dock only releases a full car), and the message says RGW and gives tons.
+- [x] 3. The bulk transload's coal stock is pinned at zero (the outbound side uses up what the inbound side makes). Done, seen working 2026-12-22: the outbound side has its own store (`sharedStorage: false`).
+- [x] 4. The dock's outbound side eats the merchandise ordered for Fort Duchesne. Done, seen working 2026-12-22: the same.
+- [x] 5. "How can I see what's waiting and unassigned?" A Waiting Orders table on the Wellington Interchange's panel, and the docks' standing orders left out of the message's count. Done, seen working 2026-12-22. Open orders also come back when a game is loaded (they were lost until the next service). Corona's lumber order also takes flatcars now: the tie camp loads lumber on a flat, and Corona took only boxcars, so it could never be filled.
+- [x] 6. Two tank cars in the starting fleet (author: "probably two; one alone is odd"). Done, seen in a new game 2026-12-22: 701 and 702, west end of Wellington Yard 2.
+- [x] 7. "The two spare gons are of a different type than all the rest; let's standardize on the 35ft model." Done, seen in a new game 2026-12-22: 451 and 452 are the work train's 35 ft gondola, not held.
+- [x] 8. The author's save brought in line with 1-7 (cars assigned, two tank cars, the two gondolas swapped). Done, seen working 2026-12-22.
+- [x] 9. "Make sure we have enough cars then, at the end of it all?" Four more boxcars, 16 in all (108-111), in the starting fleet and the author's save. At Tier 1 eight loaders on the line each keep one for the 3 to 7 days it takes to fill. Higher tiers and new customers need more. Done, seen working 2026-12-22.
+- [ ] 10. "Car inspectors on branches?" There are inspectors at Wellington, Myton, Dutch and Vernal. **Ask:** which branches, and open from the start or with the branch's milestone?
+- [ ] 11. "The coal transload still isn't teleporting ... I'd like an explanation why not, please, this has appeared before." And the general point: teleporting industries shouldn't trickle-load a car where it stands; a car is empty, then moves across loaded.
+  - The transload is set up to move cars (`teleports.json`), but only once they are full. Likely cause, not proven: its coal stock was pinned at zero (item 3), so none filled. Check whether 502 and 503 moved to the pickup half. Loading before the move is how `TeleportThrough.cs` works today; filling in one step at the move is a change.
+- [ ] 12. "IFF: when exiting FF because a loco has reached its final waypoint, we should tp the view to that loco." (Interactive Fast Forward, not in this repository)
+- [ ] 13. "The fill for the tail track at Mt Royal Copper is already there even before it's built; it shouldn't be, ideally."
+- [ ] 14. "Too many pax, possibly; one mixed train should be enough per day for awhile." The first up train from Wellington had 31 + 21 aboard, enough for two two-car trains a day each way from the start.
+- [ ] 15. "The industry sidings at Roosevelt and Fort Duchesne are double-ended; are they intended to be passing sidings or no?" The author's default is single-ended for industry tracks. **Ask:** make them single-ended?
+- [ ] 16. "Should these industries be buildable / unlockable? hmm" (Roosevelt and Fort Duchesne). **Ask.** Related, from the cars finding: if the fleet can't cover every starting industry at Tier 1, make more of them milestones. Item 9 covers the ones under contract in the author's save.
+- [ ] 17. "I see we upped the delivery time; this may be too harsh. Ore loads departing Myton around 16:00." **Ask:** which delivery time, and harsh how?
+- [ ] 18. "Depots on dual-track should support loading on either track (!)"
+- [ ] 19. "Doubling siding at Minnie Maud?" **Ask:** add one?
+- [ ] 20. "I'm not sure the current doubling sidings make sense; the grade isn't really any worse over the pass than it is outside the sidings. It's 3% ruling everywhere. Ok maybe it's a bit worse on the pass." To do: compare the grades between and outside the sidings, then recommend keeping, moving or dropping them (with 19).
+- [ ] 21. "I only got paid $241 for the delivery of all that copper? I made more from the pax run smh." To do: check what the smelter pays per ton and per train against passengers, then propose a rate.
 
 ## Playtest
 
