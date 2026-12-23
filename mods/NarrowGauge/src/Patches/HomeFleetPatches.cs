@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Model;
 using Model.Ops;
+using UI.Builder;
 
 namespace NarrowGauge.Patches
 {
@@ -26,9 +28,41 @@ namespace NarrowGauge.Patches
         static void Postfix(Interchange __instance, List<Order> __state)
         {
             if (__state == null) return;
-            int assigned = HomeFleet.FillOrders(__instance, __state, out int unfilled);
+            int assigned = HomeFleet.FillOrders(__instance, __state, out _);
             foreach (Order order in __state) __instance.Orders.Add(order);
-            HomeFleet.Announce(__instance, assigned, unfilled);
+            HomeFleet.Announce(__instance, assigned);
+        }
+    }
+
+    /// <summary>A loaded game gets its open orders back (the game doesn't save them).</summary>
+    [HarmonyPatch(typeof(OpsController), nameof(OpsController.PostRestoreProperties))]
+    internal static class HomeFleetOrdersAfterLoad
+    {
+        static void Postfix()
+        {
+            try { HomeFleet.RestoreOrders(); }
+            catch (Exception ex) { Loader.Context?.Log.Error(ex, "[NarrowGauge] orders after load"); }
+        }
+    }
+
+    /// <summary>
+    /// A home-fleet interchange's panel lists what is waiting (HomeFleetOrdersPanel), above the stocks of its sellers,
+    /// which can be a long list.
+    /// </summary>
+    [HarmonyPatch]
+    internal static class HomeFleetOrdersPanelPatch
+    {
+        static System.Reflection.MethodBase TargetMethod() => // a private nested class
+            AccessTools.Method(AccessTools.Inner(typeof(UI.CompanyWindow.LocationsPanelBuilder), "IndustryDetailBuilder"), "AddAdvisoriesSection");
+
+        static void Prefix(Industry ____industry, UIPanelBuilder builder)
+        {
+            try
+            {
+                foreach (Interchange interchange in ____industry.Components.OfType<Interchange>())
+                    if (HomeFleet.Is(interchange)) HomeFleetOrdersPanel.Build(builder, interchange);
+            }
+            catch (Exception ex) { Loader.Context?.Log.Error(ex, "[NarrowGauge] waiting orders panel"); }
         }
     }
 

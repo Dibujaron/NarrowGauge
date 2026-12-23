@@ -134,6 +134,8 @@ In the map editor, an Interchange component's **Use** is **Freight**, **Home Fle
 - **Hold.** The car inspector's Operations tab has a **Home Fleet** section for your freight cars. **Hold** keeps a car from ever being given an order: use it for ordinary gondolas and flats in work service. **Hold All** and **Unhold All** do the same for every freight car coupled to it.
 - **Release.** A car on its way, empty, to an order it was given can be released: its waybill is cleared, and the order goes to the nearest other free car that fits, or waits for one. Holding such a car releases it too.
 - **When.** Orders are filled at the interchange's daily service, nearest car first. A car released between services takes an open order at once.
+- **Waiting orders** (0.9.7). The interchange's panel opens with a **Waiting Orders** table: each customer's open order, how much, and whether it waits for a loaded car (or one is being loaded for it) or for an empty, and of which type. The message after a service counts the same orders. A transfer dock's standing orders for whatever the line ships out are never filled for good, so they aren't counted; the panel names them in a line below. Open orders are also asked for again when a saved game is loaded (the game doesn't save them), so a car released before the next service finds one.
+- **Tenders are not freight cars** (0.9.7). The coal in an engine's tender no longer counts as a load ready to deliver, which had kept hoppers from being sent for coal.
 - **Any load can be ordered.** The game only orders loads that can be imported; through a Home Fleet interchange any load can be, since it comes from your own cars.
 - **Pay.** A load is paid by the industry that unloads it, by distance from where it was loaded (the game's captive-service freight payment), so its waybill pays nothing on arrival. An empty move pays nothing either (0.9.3): your own car to your own customer earns nothing, and so there is no condition fine for worn cars.
 - **A fixed fleet.** If orders pile up with no cars to fill them, the railroad needs more cars. Freight cars are bought in the equipment window like engines. The game only sells cars with a price, and some stock types have none (flatcars, the ore hopper, the G-50-9 gondola), so their narrow-gauge copies would have none either. A narrow-gauge freight car without a price is given one, by empty weight: $0.022 a pound, so a 35 ft wooden flatcar is $560. Standard-gauge cars are unchanged.
@@ -143,7 +145,6 @@ How it works: industries still order through the interchange, so the game's own 
 
 Prototype; not yet tried in game. Still to do:
 - [ ] Test: one Home Fleet interchange, a loader and an unloader, a few owned cars.
-- [ ] A list of open orders by industry, so the player can see the backlog. For now, a message after each service gives the counts.
 - [ ] An empty storage track, so freed empties don't sit on industry spots.
 - [ ] Pick the nearest car by route, not straight-line distance.
 - [ ] **Source priority**, perhaps set by the player: when a load comes from more than one source (U&W basin coal from its own mine and from the Wellington transfer dock), which source's cars fill orders first.

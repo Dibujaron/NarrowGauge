@@ -62,7 +62,9 @@ namespace NarrowGauge
         internal static bool IsFree(Car car)
         {
             if (car == null || !car.IsOwnedByPlayer || car.IsInBardo) return false;
-            if (car.CarType.IsMaintenanceOfWay || IsHeld(car)) return false;
+            // Freight cars only: a tender has a coal slot too, and its coal counted as a load ready to deliver, so no
+            // hopper was ever sent for coal (2026-12-22, U&W playthrough 4).
+            if (!car.CarType.IsFreight || car.CarType.IsMaintenanceOfWay || IsHeld(car)) return false;
             if (car.Waybill.HasValue) return false;
             if (car.HasAutoDestination(AutoDestinationType.Empty) || car.HasAutoDestination(AutoDestinationType.Load)) return false;
             return car.Definition.LoadSlots.Count > 0;
@@ -193,8 +195,14 @@ namespace NarrowGauge
         {
             if (!order.Criteria.IsEmpty || order.Criteria.Load == null) return true;
             if (!(ComponentFor(order.Destination.Identifier) is IndustryLoader loader)) return true;
+            return Unanswered(order, loader, new OpsCarAdapter(car, Ops).QuantityOfLoad(order.Criteria.Load).capacity, pending) > 0;
+        }
+
+        /// <summary>How many more cars the loader's load is wanted in: the open orders for it, less what already answers them.</summary>
+        private static int Unanswered(Order order, IndustryLoader loader, float carCapacity, IEnumerable<Order> pending)
+        {
             Load load = order.Criteria.Load;
-            float capacity = Mathf.Max(1f, new OpsCarAdapter(car, Ops).QuantityOfLoad(load).capacity);
+            float capacity = Mathf.Max(1f, carCapacity);
             IEnumerable<Order> open = All.SelectMany(i => i.Orders.OfType<Order>()).Concat(pending ?? Enumerable.Empty<Order>());
             int demand = 0;
             foreach (Order o in open)
@@ -206,7 +214,7 @@ namespace NarrowGauge
                     ? o.Quantity.Count
                     : Mathf.CeilToInt(o.Quantity.Amount / capacity);
             }
-            if (demand == 0) return false;
+            if (demand == 0) return 0;
             int supply = 0;
             foreach (Car c in TrainController.Shared.Cars)
             {
@@ -222,7 +230,7 @@ namespace NarrowGauge
                 CarLoadInfo? info = c.GetLoadInfo(load.id, out _);
                 if (info.HasValue && info.Value.Quantity > 0.001f && ShipsOn(info.Value.OriginId, order.Destination)) supply++;
             }
-            return supply < demand;
+            return Math.Max(0, demand - supply);
         }
 
         /// <summary>
@@ -380,12 +388,80 @@ namespace NarrowGauge
             if (hold) Release(car);
         }
 
-        internal static void Announce(Interchange interchange, int assigned, int unfilled)
+        // ---- Waiting orders ----
+
+        /// <summary>
+        /// A standing order: a transfer dock takes whatever the line has to ship out, all the time (an unloader that
+        /// uses up its own stock, on an industry with no contract). It is never filled for good, so it isn't waiting.
+        /// </summary>
+        internal static bool IsStanding(Order order) =>
+            !order.Criteria.IsEmpty && ComponentFor(order.Destination.Identifier) is IndustryUnloader unloader
+            && unloader.Industry != null && !unloader.Industry.usesContract && unloader.storageConsumptionRate > 0.001f;
+
+        /// <summary>
+        /// Cars an open order for empties is short of. A loader asks for far more than anyone wants of its load (see
+        /// Wanted); only the cars that would be sent there, if there were any, count.
+        /// </summary>
+        internal static int EmptiesShort(Order order)
         {
-            if (assigned == 0 && unfilled == 0) return;
+            Load load = order.Criteria.Load;
+            if (load == null) return order.Quantity.QuantityType == OrderQuantityType.CarCount ? order.Quantity.Count : 1;
+            CarTypeFilter filter = order.Criteria.CarTypeFilter ?? ComponentFor(order.Destination.Identifier)?.carTypeFilter;
+            float capacity = filter == null ? load.NominalQuantityPerCarLoad : CarCapacityHelper.EstimateNominalCarCapacity(filter, load);
+            int asked = order.Quantity.QuantityType == OrderQuantityType.CarCount
+                ? order.Quantity.Count
+                : Mathf.CeilToInt(order.Quantity.Amount / Mathf.Max(1f, capacity));
+            return ComponentFor(order.Destination.Identifier) is IndustryLoader loader
+                ? Math.Min(asked, Unanswered(order, loader, capacity, null))
+                : asked;
+        }
+
+        internal static bool IsWaiting(Order order) =>
+            !order.Quantity.IsZero() && !IsStanding(order) && (!order.Criteria.IsEmpty || EmptiesShort(order) > 0);
+
+        /// <summary>Whether a car is on its way to be loaded with this, or being loaded.</summary>
+        internal static bool IsBeingLoaded(Load load) => TrainController.Shared.Cars.Any(c =>
+        {
+            if (!c.IsOwnedByPlayer || !c.Waybill.HasValue) return false;
+            Value claim = c.KeyValueObject[KeyClaim];
+            return !claim.IsNull && claim["load"].StringValue == load.id
+                && c.Waybill.Value.Destination.Identifier == claim["destination"].StringValue;
+        });
+
+        internal static string CustomerName(Order order) =>
+            ComponentFor(order.Destination.Identifier)?.Industry?.DisplayName ?? order.Destination.DisplayName;
+
+        /// <summary>
+        /// The game keeps orders in memory only, so a loaded game had none until the next daily service: a car released
+        /// before that found no order. Ask the industries again, as a service does, without assigning any cars.
+        /// </summary>
+        internal static void RestoreOrders()
+        {
+            if (!Any || Ops == null || !StateManager.IsHost) return;
+            if (All.Any(i => i.Orders.OfType<Order>().Any())) return; // a service has just run
+            foreach (Industry industry in Ops.AllIndustries.Where(i => i.IsEnabledReachable))
+            {
+                foreach (var (component, ctx) in industry.EnumerateComponentContexts(0f))
+                {
+                    if (!(component is IndustryLoaderBase || component is IndustryUnloader) || component is InterchangedIndustryLoader) continue;
+                    if (!component.IsProgressionEnabled || !component.IsTrackReachable) continue;
+                    if (!Is(InterchangeFor(component, null))) continue;
+                    component.OrderCars(ctx);
+                }
+            }
+            Loader.Log($"Home fleet: {All.Sum(i => i.Orders.OfType<Order>().Count())} open orders after loading the game");
+        }
+
+        /// <summary>After the unfilled orders are back on the interchange's list.</summary>
+        internal static void Announce(Interchange interchange, int assigned)
+        {
+            List<Order> waiting = interchange.Orders.OfType<Order>().Where(IsWaiting).ToList();
+            if (assigned == 0 && waiting.Count == 0) return;
             Hyperlink link = Hyperlink.To(interchange.Industry);
             string text = $"{link}: {assigned.Pluralize("car")} assigned";
-            if (unfilled > 0) text += $"; {unfilled.Pluralize("order")} waiting for cars";
+            int loads = waiting.Count(o => !o.Criteria.IsEmpty), empties = waiting.Where(o => o.Criteria.IsEmpty).Sum(EmptiesShort);
+            if (loads > 0) text += $"; {loads.Pluralize("order")} waiting for a load";
+            if (empties > 0) text += $"; {empties.Pluralize("empty car")} short";
             Multiplayer.Broadcast(text + ".");
         }
     }
