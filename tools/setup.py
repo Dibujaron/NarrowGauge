@@ -13,7 +13,7 @@ usage: python tools/setup.py [--check] [--game DIR] [--home DIR] [--files DIR]
   --home    the Railroader data folder (default: Railroader in Documents)
   --files   a folder already holding the release's files (a USB stick, say) instead of downloading them
 """
-import argparse, ctypes.wintypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, urllib.request, winreg
+import argparse, ctypes.wintypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request, winreg
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); MODS = os.path.join(ROOT, 'mods')
 UW = os.path.join(MODS, 'UintahAndWestern')
 RELEASE = 'https://github.com/Dibujaron/NarrowGauge/releases/download/setup-files/'
@@ -54,12 +54,28 @@ def build(folder, out):
     run(['dotnet', 'build', projects[0], '-c', 'Release', f'-p:RrInstallDir={game}', f'-p:ModOutputDir={out}'])
 
 
-def fetch(name, sha):
-    """The release file's path, downloaded if need be and checked."""
+def download(name, p):
+    for wait in (5, 15, 30, 60, 120, 0):
+        try: urllib.request.urlretrieve(RELEASE + name, p + '.part'); os.replace(p + '.part', p); return
+        except OSError as e:      # URLError, a timeout, a dropped connection, a short file
+            if not wait: sys.exit(f'{name}: {e}. Run the script again: it goes on from the parts it has.')
+            print(f'  {name}: {e}; trying again in {wait} s'); time.sleep(wait)
+
+
+def fetch(name, spec):
+    """The release file's path, downloaded in its parts (name.00, name.01, ...) if need be, joined and checked."""
+    sha, n = spec['sha256'], spec['parts']
     folder = a.files or os.path.join(ROOT, 'build', 'setup-files'); p = os.path.join(folder, name)
     if not os.path.exists(p):
         if a.files: sys.exit(f'{p} is not there')
-        os.makedirs(folder, exist_ok=True); print(f'  downloading {name}'); urllib.request.urlretrieve(RELEASE + name, p + '.part'); os.replace(p + '.part', p)
+        os.makedirs(folder, exist_ok=True); parts = [f'{p}.{i:02d}' for i in range(n)]
+        for i, q in enumerate(parts):
+            if not os.path.exists(q): print(f'  downloading {name}, part {i + 1} of {n}'); download(os.path.basename(q), q)
+        with open(p + '.join', 'wb') as f:
+            for q in parts:
+                with open(q, 'rb') as g: shutil.copyfileobj(g, f, 1 << 22)
+        os.replace(p + '.join', p)
+        for q in parts: os.remove(q)
     h = hashlib.sha256()
     with open(p, 'rb') as f:
         while b := f.read(1 << 22): h.update(b)
@@ -67,8 +83,8 @@ def fetch(name, sha):
     return p
 
 
-def unpack(name, sha, dest):
-    with tarfile.open(fetch(name, sha)) as t: t.extractall(dest, filter='data')
+def unpack(name, spec, dest):
+    with tarfile.open(fetch(name, spec)) as t: t.extractall(dest, filter='data')
 
 
 def tiles_missing():

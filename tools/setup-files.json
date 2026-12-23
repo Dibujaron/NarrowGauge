@@ -1,4 +1,10 @@
 {
-  "model-packs.tar.xz": "b194eee008a1f4bf50cc0e9a7eb3e18405dbc47314c6383ad4d281f3d667e3aa",
-  "uw-terrain.tar.xz": "34dbed7d2b3e03491fd9890c88ebdd85949ccb85c0208735040cf5589598783f"
+  "model-packs.tar.xz": {
+    "sha256": "b194eee008a1f4bf50cc0e9a7eb3e18405dbc47314c6383ad4d281f3d667e3aa",
+    "parts": 1
+  },
+  "uw-terrain.tar.xz": {
+    "sha256": "34dbed7d2b3e03491fd9890c88ebdd85949ccb85c0208735040cf5589598783f",
+    "parts": 15
+  }
 }

@@ -57,7 +57,7 @@ Steam Cloud carries saves (`Documents\Railroader\Saves`) between PCs on the same
 
 - **"Railroader not found"**: give the folder, `--game "D:\SteamLibrary\steamapps\common\Railroader"`.
 - **The game keeps its data somewhere other than Documents**: `--home <folder>`.
-- **The download fails**: get both files from the release page in a browser (or copy them from the old PC's `build\setup-files`) and give their folder with `--files`.
+- **The download fails**: run the script again; it goes on from the parts it already has. Without a usable connection, copy `uw-terrain.tar.xz` and `model-packs.tar.xz` from the old PC's `build\setup-files` and give their folder with `--files`.
 - **A mod is missing in game**: look for its name in `%USERPROFILE%\AppData\LocalLow\Giraffe Lab LLC\Railroader\Player.log`.
 - **Never build or replace a mod while the game is running**: it can crash it.
 
@@ -74,10 +74,9 @@ Building and playing needs nothing more. For the rest:
 After the terrain or a model pack changes, on the PC that has them:
 
 ```
-python tools/make_setup_files.py
-gh release upload setup-files build/setup-files/uw-terrain.tar.xz build/setup-files/model-packs.tar.xz --clobber
+python tools/make_setup_files.py --upload
 ```
 
-Commit `tools/setup-files.json` (the checksums) with it. On a PC that is already set up, delete the old tiles or packs before running `tools/setup.py` again: it doesn't replace ones that are there.
+The archives go up in 100 MB parts; if it is interrupted, `--upload-only` goes on with the ones not there yet. Commit `tools/setup-files.json` (the checksums) with it. On a PC that is already set up, delete the old tiles or packs before running `tools/setup.py` again: it doesn't replace ones that are there.
 
 The terrain is made from Mapterhorn elevation and ESA WorldCover 2021 land cover (© ESA WorldCover project, contains modified Copernicus Sentinel data, CC BY 4.0). The model packs' textures are CC0 or our own.
