@@ -76,7 +76,8 @@ namespace UintahAndWestern
         };
 
         // Milestone sidings (tools/siding_to_map.py): every segment S-sd-<name>-<hash>-<n> of a siding listed here is
-        // its group uw-sd-<name>. The starting sidings (sc-foot, sc-summit, dutch, gc-summit) are not listed: open
+        // its group uw-sd-<name>. The starting sidings (sc-foot, sc-summit, dutch, gc-summit; since 2026-12-22, playthrough
+        // 4, also minnie-maud, the foot of the steepest 7 km for loads to Wellington, and vernal) are not listed: open
         // from the start. An extension (<name>-x) leaves its siding at the last node before the old end turnout,
         // which then stays as a crossover; until it is built the siding looks complete (author, 2026-12-12).
         private static readonly (string name, string title, string description)[] Sidings =
@@ -85,7 +86,6 @@ namespace UintahAndWestern
             ("upper-soldier", "Upper Soldier Creek Siding", "Nine Mile Subdivision, km 29: a passing siding on a breather of the Soldier Creek climb, the mid-climb meet."),
             ("sc-summit-x", "Soldier Summit Siding Extension", "Nine Mile Subdivision, km 38: lengthen the summit siding downhill toward Wellington, so a longer train can double the hill. The old turnout stays as a crossover."),
             ("sc-foot-x", "Soldier Creek Siding Extension", "Nine Mile Subdivision, km 15: lengthen the siding at the foot of the Soldier Creek climb toward the summit. The old turnout stays as a crossover."),
-            ("minnie-maud", "Minnie Maud Siding", "Nine Mile Subdivision, km 45: a passing siding at Minnie Maud, the first stop in the canyon."),
             ("sheep-canyon", "Sheep Canyon Siding", "Nine Mile Subdivision, km 56: a passing siding in Nine Mile Canyon."),
             ("harper", "Harper Siding", "Nine Mile Subdivision, km 61: a passing siding at Harper, the old stage stop."),
             ("dutch-x", "Dutch Siding Extension", "Nine Mile Subdivision, km 69: lengthen the siding at Dutch, at the foot of Gate Canyon, toward Myton. The old turnout stays as a crossover."),
@@ -97,7 +97,6 @@ namespace UintahAndWestern
             ("fort-duchesne", "Fort Duchesne Siding", "Vernal Subdivision, km 27: a passing siding at Fort Duchesne, the army post and the agency."),
             ("asphalt", "Asphalt Siding", "Vernal Subdivision, km 42: a passing siding between Fort Duchesne and Asphalt Ridge."),
             ("ashley", "Ashley Siding", "Vernal Subdivision, km 57: a passing siding on the way over Asphalt Ridge to the Ashley Valley."),
-            ("vernal", "Vernal Siding", "Vernal Subdivision, km 70: a passing siding at Vernal."),
             ("dry-fork", "Dry Fork Siding", "Vernal Subdivision, Vernal + 12 km: a passing siding in the foothills toward Dry Fork, below the Uinta front."),
             ("gompers", "Gompers Canyon Siding", "Vernal Subdivision, Vernal + 29 km: a passing siding at Gompers Canyon, on the climb up the Uinta front."),
             ("taylor-mountain", "Taylor Mountain Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding at the top of the Uinta front, on the Taylor Mountain plateau."),
@@ -115,7 +114,11 @@ namespace UintahAndWestern
         // feature), so nothing of a branch shows before it's built (author, 2026-12-12).
         private static readonly (string name, string stage, string[] industries)[] BranchHouseTracks =
         {
-            ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill" }),   // Theodore, rv km 27.8-28.05
+            ("theodore-house", "uw-tabiona-1", new[] { "uw-theodore-freight", "uw-theodore-mill", "uw-theodore-rip" }),   // Theodore, rv km 27.8-28.05
+            // Each branch has a car inspector about half way, with its first stage (author, 2026-12-22, playthrough 4: "The two
+            // milestone branches should have car inspectors along them as part of the milestone"). Theodore's is on the freight
+            // house track, as Vernal's; Mountain Home's has a short track of its own, mh km 40.66.
+            ("mountain-home-rip", "uw-mtnhome-1", new[] { "uw-mountain-home-rip" }),
             // The sawmills run like Whittier, on their landings' captive logs (author, 2026-12-14), so they come with the
             // first logging milestone, not the branch stage: the mill track joins its track group, the mill its -works.
             ("hanna-mill", "uw-log-hanna", new[] { "uw-hanna-mill" }),                    // sawmill near the end of the line
@@ -130,9 +133,9 @@ namespace UintahAndWestern
         private static readonly string[] MoonLakeDepot = { "lt-ml-000-moon-lake-depot" }; // the depot, its -pad and -agent
         private static readonly (string stage, string[] prefixes)[] BranchTowns =
         {
-            ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-" }),     // Theodore, Bridgeland
+            ("uw-tabiona-1", new[] { "lt-th-", "lt-bl-", "uw-rip-theodore-" }),     // Theodore, Bridgeland; the car inspector's shed
             ("uw-tabiona-2", new[] { "lt-tbn-", "lt-hn-", "uw-svc-hanna-water" }),   // Tabiona, Hanna (not lt-tb-: farms are lt-farm-tb-), Hanna's water tower on the main
-            ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-", "uw-svc-mountain-home-water",   // Upalco, Altamont, Mountain Home (and its water: the branch's only water until the mill, so with the branch, not the engine milestone)
+            ("uw-mtnhome-1", new[] { "lt-up-", "lt-al-", "lt-mth-", "uw-rip-mountain-home-", "uw-svc-mountain-home-water",   // Upalco, Altamont, Mountain Home (and its water: the branch's only water until the mill, so with the branch, not the engine milestone)
                 LakeForkJctAgent }),   // Lake Fork Jct's station agent (LakeForkJct below; author, 2026-12-20)
             // Moon Lake: only the depot, its pad and its station agent wait for the resort (author, 2026-12-14: the dam camp
             // was there before the railroad and works by wagon road until the rails come; the rest of lt-ml-* shows always).

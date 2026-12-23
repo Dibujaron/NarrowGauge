@@ -1,0 +1,35 @@
+{
+  "site": "mr",
+  "area": "uw-tp-mountain-home",
+  "prefix": "S-sd-mountain-home-rip-",
+  "_doc": "The Mountain Home Branch's car inspector (author, 2026-12-22, playthrough 4: car inspectors along the two milestone branches, as part of the milestone), on its own short single-ended track (tools/siding_to_map.py --name mountain-home-rip --line mh --km 40.65 40.9 --stub a --stub-length 75 --side right). As Dutch's: it fills oil and clears hotboxes, and has no parts for other repairs. Written by tools/industry_to_map.py --site mr. Track and industry come with the branch's first stage (src/Progression.cs BranchHouseTracks); the shed is lore/repairsheds.py.",
+  "industries": {
+    "uw-mountain-home-rip": {
+      "name": "Mountain Home Car Inspector",
+      "at": [
+        -26920.0,
+        22850.0
+      ],
+      "usesContract": false,
+      "spans": {
+        "rip": [
+          "rail:rail-sd-mountain-home-rip-00",
+          55,
+          110
+        ]
+      },
+      "components": {
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Mountain Home Repair Track",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": false,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "rip"
+          ]
+        }
+      }
+    }
+  }
+}

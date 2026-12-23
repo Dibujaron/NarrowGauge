@@ -112070,18 +112070,6 @@
           0.0
         ]
       },
-      "N-sd-fort-duchesne-house-8591-000": {
-        "position": [
-          17113.859,
-          1525.72,
-          10446.387
-        ],
-        "rotation": [
-          0.476,
-          136.456,
-          0.0
-        ]
-      },
       "N-sd-fort-duchesne-house-0328-001": {
         "position": [
           17132.387,
@@ -112295,18 +112283,6 @@
         "rotation": [
           1.157,
           356.343,
-          0.0
-        ]
-      },
-      "N-sd-wells-draw-8233-009": {
-        "position": [
-          -7741.033,
-          1994.67,
-          -25371.886
-        ],
-        "rotation": [
-          1.167,
-          345.231,
           0.0
         ]
       },
@@ -118576,21 +118552,9 @@
       },
       "N-yd-we-d316-0431": {
         "position": [
-          -56784.488,
-          1646.425,
-          -72673.828
-        ],
-        "rotation": [
-          -0.526,
-          277.095,
-          0.0
-        ]
-      },
-      "N-yd-we-94c8-0430": {
-        "position": [
-          -56785.106,
-          1646.43,
-          -72673.751
+          -56784.797,
+          1646.428,
+          -72673.789
         ],
         "rotation": [
           -0.526,
@@ -118708,21 +118672,9 @@
       },
       "N-yd-we-eb32-0444": {
         "position": [
-          -56679.98,
-          1645.443,
-          -72710.008
-        ],
-        "rotation": [
-          -0.458,
-          277.095,
-          0.0
-        ]
-      },
-      "N-yd-we-9e6b-0443": {
-        "position": [
-          -56680.598,
-          1645.448,
-          -72709.931
+          -56680.289,
+          1645.446,
+          -72709.97
         ],
         "rotation": [
           -0.458,
@@ -118828,21 +118780,9 @@
       },
       "N-yd-we-6e6a-0458": {
         "position": [
-          -56518.467,
-          1644.114,
-          -72765.921
-        ],
-        "rotation": [
-          -0.413,
-          277.095,
-          0.0
-        ]
-      },
-      "N-yd-we-a8b6-0457": {
-        "position": [
-          -56519.085,
-          1644.119,
-          -72765.844
+          -56518.776,
+          1644.117,
+          -72765.883
         ],
         "rotation": [
           -0.413,
@@ -118972,21 +118912,9 @@
       },
       "N-yd-we-a526-0467": {
         "position": [
-          -56375.956,
-          1643.056,
-          -72815.256
-        ],
-        "rotation": [
-          -0.358,
-          277.095,
-          0.0
-        ]
-      },
-      "N-yd-we-e556-0466": {
-        "position": [
-          -56376.574,
-          1643.06,
-          -72815.179
+          -56376.265,
+          1643.058,
+          -72815.217
         ],
         "rotation": [
           -0.358,
@@ -132830,18 +132758,6 @@
           0.0
         ]
       },
-      "N-yd-my-8ca6-0264": {
-        "position": [
-          -248.405,
-          1552.996,
-          -673.038
-        ],
-        "rotation": [
-          0.258,
-          20.602,
-          0.0
-        ]
-      },
       "N-yd-my-2553-0275": {
         "position": [
           -242.924,
@@ -134771,18 +134687,6 @@
         "rotation": [
           0.325,
           30.602,
-          0.0
-        ]
-      },
-      "N-yd-my-bb66-0179": {
-        "position": [
-          -300.81,
-          1553.147,
-          -688.476
-        ],
-        "rotation": [
-          0.182,
-          355.602,
           0.0
         ]
       },
@@ -139624,21 +139528,9 @@
       },
       "N-yd-my-5318-0435": {
         "position": [
-          -133.701,
-          1551.422,
-          -386.907
-        ],
-        "rotation": [
-          0.255,
-          32.602,
-          0.0
-        ]
-      },
-      "N-yd-my-4fc7-0436": {
-        "position": [
-          -133.366,
-          1551.419,
-          -386.382
+          -133.534,
+          1551.421,
+          -386.644
         ],
         "rotation": [
           0.255,
@@ -139804,21 +139696,9 @@
       },
       "N-yd-we-9eb5-0529": {
         "position": [
-          -56599.418,
-          1644.828,
-          -72709.462
-        ],
-        "rotation": [
-          0.465,
-          97.095,
-          0.0
-        ]
-      },
-      "N-yd-we-4847-0530": {
-        "position": [
-          -56598.8,
-          1644.823,
-          -72709.539
+          -56599.109,
+          1644.825,
+          -72709.5
         ],
         "rotation": [
           0.465,
@@ -140075,6 +139955,66 @@
         "rotation": [
           -0.89,
           1.362,
+          0.0
+        ]
+      },
+      "N-sd-mountain-home-rip-1aa5-000": {
+        "position": [
+          -26848.154,
+          2122.618,
+          22863.84
+        ],
+        "rotation": [
+          -0.607,
+          283.166,
+          0.0
+        ]
+      },
+      "N-sd-mountain-home-rip-ca69-001": {
+        "position": [
+          -26871.187,
+          2122.897,
+          22866.918
+        ],
+        "rotation": [
+          -0.764,
+          272.054,
+          0.0
+        ]
+      },
+      "N-sd-mountain-home-rip-603b-002": {
+        "position": [
+          -26896.171,
+          2123.261,
+          22867.814
+        ],
+        "rotation": [
+          -0.9,
+          272.054,
+          0.0
+        ]
+      },
+      "N-sd-mountain-home-rip-7dcb-003": {
+        "position": [
+          -26921.155,
+          2123.674,
+          22868.71
+        ],
+        "rotation": [
+          -0.999,
+          272.054,
+          0.0
+        ]
+      },
+      "N-sd-mountain-home-rip-6dde-004": {
+        "position": [
+          -26946.139,
+          2124.135,
+          22869.606
+        ],
+        "rotation": [
+          -1.091,
+          272.054,
           0.0
         ]
       }
@@ -177202,14 +177142,6 @@
         "a": "N-sd-roosevelt-house-094d-009",
         "b": "N-vs-472e-013202"
       },
-      "S-sd-fort-duchesne-house-ccaa-000": {
-        "a": "N-vs-366e-026350",
-        "b": "N-sd-fort-duchesne-house-8591-000"
-      },
-      "S-sd-fort-duchesne-house-accf-001": {
-        "a": "N-sd-fort-duchesne-house-8591-000",
-        "b": "N-sd-fort-duchesne-house-0328-001"
-      },
       "S-sd-fort-duchesne-house-34cb-002": {
         "a": "N-sd-fort-duchesne-house-0328-001",
         "b": "N-sd-fort-duchesne-house-a349-002"
@@ -177281,14 +177213,6 @@
       "S-sd-wells-draw-1c45-008": {
         "a": "N-sd-wells-draw-ea68-007",
         "b": "N-sd-wells-draw-3943-008"
-      },
-      "S-sd-wells-draw-dff0-009": {
-        "a": "N-sd-wells-draw-3943-008",
-        "b": "N-sd-wells-draw-8233-009"
-      },
-      "S-sd-wells-draw-e587-010": {
-        "a": "N-sd-wells-draw-8233-009",
-        "b": "N-ml-2273-101926"
       },
       "S-sd-theodore-house-7516-000": {
         "a": "N-rv-f4eb-027800",
@@ -179247,27 +179171,28 @@
       },
       "S-yd-we-f16c-0444": {
         "a": "N-yd-we-9b6c-0432",
-        "b": "N-yd-we-d316-0431"
-      },
-      "S-yd-we-4c88-0445": {
-        "a": "N-yd-we-d316-0431",
-        "b": "N-yd-we-94c8-0430"
+        "b": "N-yd-we-d316-0431",
+        "speedLimit": 10
       },
       "S-yd-we-e4d6-0446": {
-        "a": "N-yd-we-94c8-0430",
-        "b": "N-yd-we-0458-0427"
+        "a": "N-yd-we-d316-0431",
+        "b": "N-yd-we-0458-0427",
+        "speedLimit": 10
       },
       "S-yd-we-992a-0447": {
         "a": "N-yd-we-0458-0427",
-        "b": "N-yd-we-3bd8-0424"
+        "b": "N-yd-we-3bd8-0424",
+        "speedLimit": 10
       },
       "S-yd-we-7c14-0448": {
         "a": "N-yd-we-3bd8-0424",
-        "b": "N-yd-we-480f-0422"
+        "b": "N-yd-we-480f-0422",
+        "speedLimit": 10
       },
       "S-yd-we-a847-0449": {
         "a": "N-yd-we-480f-0422",
-        "b": "N-yd-we-a006-0420"
+        "b": "N-yd-we-a006-0420",
+        "speedLimit": 10
       },
       "S-yd-we-536b-0450": {
         "a": "N-yd-we-20be-0416",
@@ -179291,23 +179216,23 @@
       },
       "S-yd-we-4c07-0455": {
         "a": "N-yd-we-8c3b-0445",
-        "b": "N-yd-we-eb32-0444"
-      },
-      "S-yd-we-9828-0456": {
-        "a": "N-yd-we-eb32-0444",
-        "b": "N-yd-we-9e6b-0443"
+        "b": "N-yd-we-eb32-0444",
+        "speedLimit": 10
       },
       "S-yd-we-858d-0457": {
-        "a": "N-yd-we-9e6b-0443",
-        "b": "N-yd-we-79b3-0440"
+        "a": "N-yd-we-eb32-0444",
+        "b": "N-yd-we-79b3-0440",
+        "speedLimit": 10
       },
       "S-yd-we-068a-0458": {
         "a": "N-yd-we-79b3-0440",
-        "b": "N-yd-we-a876-0437"
+        "b": "N-yd-we-a876-0437",
+        "speedLimit": 10
       },
       "S-yd-we-ee1e-0459": {
         "a": "N-yd-we-a876-0437",
-        "b": "N-yd-we-9338-0434"
+        "b": "N-yd-we-9338-0434",
+        "speedLimit": 10
       },
       "S-yd-we-01c3-0460": {
         "a": "N-yd-we-6f24-0425",
@@ -179331,27 +179256,28 @@
       },
       "S-yd-we-6cfb-0465": {
         "a": "N-yd-we-2041-0459",
-        "b": "N-yd-we-6e6a-0458"
-      },
-      "S-yd-we-2038-0466": {
-        "a": "N-yd-we-6e6a-0458",
-        "b": "N-yd-we-a8b6-0457"
+        "b": "N-yd-we-6e6a-0458",
+        "speedLimit": 10
       },
       "S-yd-we-a0ed-0467": {
-        "a": "N-yd-we-a8b6-0457",
-        "b": "N-yd-we-1647-0454"
+        "a": "N-yd-we-6e6a-0458",
+        "b": "N-yd-we-1647-0454",
+        "speedLimit": 10
       },
       "S-yd-we-af97-0468": {
         "a": "N-yd-we-1647-0454",
-        "b": "N-yd-we-6fea-0451"
+        "b": "N-yd-we-6fea-0451",
+        "speedLimit": 10
       },
       "S-yd-we-5236-0469": {
         "a": "N-yd-we-6fea-0451",
-        "b": "N-yd-we-413a-0449"
+        "b": "N-yd-we-413a-0449",
+        "speedLimit": 10
       },
       "S-yd-we-704b-0470": {
         "a": "N-yd-we-413a-0449",
-        "b": "N-yd-we-881d-0447"
+        "b": "N-yd-we-881d-0447",
+        "speedLimit": 10
       },
       "S-yd-we-7cbf-0471": {
         "a": "N-yd-we-dd96-0438",
@@ -179379,23 +179305,23 @@
       },
       "S-yd-we-1a71-0477": {
         "a": "N-yd-we-8019-0468",
-        "b": "N-yd-we-a526-0467"
-      },
-      "S-yd-we-21b1-0478": {
-        "a": "N-yd-we-a526-0467",
-        "b": "N-yd-we-e556-0466"
+        "b": "N-yd-we-a526-0467",
+        "speedLimit": 10
       },
       "S-yd-we-25fa-0479": {
-        "a": "N-yd-we-e556-0466",
-        "b": "N-yd-we-1af0-0465"
+        "a": "N-yd-we-a526-0467",
+        "b": "N-yd-we-1af0-0465",
+        "speedLimit": 10
       },
       "S-yd-we-cd27-0480": {
         "a": "N-yd-we-1af0-0465",
-        "b": "N-yd-we-ab9b-0463"
+        "b": "N-yd-we-ab9b-0463",
+        "speedLimit": 10
       },
       "S-yd-we-4fde-0481": {
         "a": "N-yd-we-ab9b-0463",
-        "b": "N-yd-we-881d-0461"
+        "b": "N-yd-we-881d-0461",
+        "speedLimit": 10
       },
       "S-yd-we-76b8-0482": {
         "a": "N-yd-we-ba06-0452",
@@ -184227,12 +184153,8 @@
         "a": "N-yd-my-39c5-0235",
         "b": "N-yd-my-455d-0263"
       },
-      "S-yd-my-57ee-0192": {
-        "a": "N-yd-my-455d-0263",
-        "b": "N-yd-my-8ca6-0264"
-      },
       "S-yd-my-1d4a-0193": {
-        "a": "N-yd-my-8ca6-0264",
+        "a": "N-yd-my-455d-0263",
         "b": "N-yd-my-2553-0275"
       },
       "S-yd-my-5fe0-0194": {
@@ -184925,10 +184847,6 @@
       },
       "S-yd-my-9590-0367": {
         "a": "N-yd-my-fc71-0174",
-        "b": "N-yd-my-bb66-0179"
-      },
-      "S-yd-my-a02b-0399": {
-        "a": "N-yd-my-bb66-0179",
         "b": "N-yd-my-c30f-0423"
       },
       "S-yd-my-c0c7-0400": {
@@ -186347,12 +186265,8 @@
         "a": "N-yd-my-1999-0434",
         "b": "N-yd-my-5318-0435"
       },
-      "S-yd-my-ad9a-0416": {
-        "a": "N-yd-my-5318-0435",
-        "b": "N-yd-my-4fc7-0436"
-      },
       "S-yd-my-baf1-0417": {
-        "a": "N-yd-my-4fc7-0436",
+        "a": "N-yd-my-5318-0435",
         "b": "N-yd-my-1bee-0437"
       },
       "S-yd-my-2408-0418": {
@@ -186437,31 +186351,33 @@
       },
       "S-yd-we-3494-0568": {
         "a": "N-yd-we-5f2a-0528",
-        "b": "N-yd-we-9eb5-0529"
-      },
-      "S-yd-we-0d26-0569": {
-        "a": "N-yd-we-9eb5-0529",
-        "b": "N-yd-we-4847-0530"
+        "b": "N-yd-we-9eb5-0529",
+        "speedLimit": 10
       },
       "S-yd-we-f1be-0570": {
-        "a": "N-yd-we-4847-0530",
-        "b": "N-yd-we-fff1-0531"
+        "a": "N-yd-we-9eb5-0529",
+        "b": "N-yd-we-fff1-0531",
+        "speedLimit": 10
       },
       "S-yd-we-55be-0571": {
         "a": "N-yd-we-fff1-0531",
-        "b": "N-yd-we-5e9c-0532"
+        "b": "N-yd-we-5e9c-0532",
+        "speedLimit": 10
       },
       "S-yd-we-5b1e-0572": {
         "a": "N-yd-we-5e9c-0532",
-        "b": "N-yd-we-7ffc-0533"
+        "b": "N-yd-we-7ffc-0533",
+        "speedLimit": 10
       },
       "S-yd-we-1cff-0573": {
         "a": "N-yd-we-7ffc-0533",
-        "b": "N-yd-we-f54c-0534"
+        "b": "N-yd-we-f54c-0534",
+        "speedLimit": 10
       },
       "S-yd-we-8528-0574": {
         "a": "N-yd-we-f54c-0534",
-        "b": "N-yd-we-ce08-0535"
+        "b": "N-yd-we-ce08-0535",
+        "speedLimit": 10
       },
       "S-yd-we-e611-0575": {
         "a": "N-yd-we-63e7-0223",
@@ -186543,6 +186459,26 @@
       "S-vu-cba8-022767": {
         "a": "N-vu-af8e-022767",
         "b": "N-vu-eea2-022800"
+      },
+      "S-sd-mountain-home-rip-ec1e-000": {
+        "a": "N-mh-ef5b-040661",
+        "b": "N-sd-mountain-home-rip-1aa5-000"
+      },
+      "S-sd-mountain-home-rip-2eb0-001": {
+        "a": "N-sd-mountain-home-rip-1aa5-000",
+        "b": "N-sd-mountain-home-rip-ca69-001"
+      },
+      "S-sd-mountain-home-rip-2f84-002": {
+        "a": "N-sd-mountain-home-rip-ca69-001",
+        "b": "N-sd-mountain-home-rip-603b-002"
+      },
+      "S-sd-mountain-home-rip-bbaa-003": {
+        "a": "N-sd-mountain-home-rip-603b-002",
+        "b": "N-sd-mountain-home-rip-7dcb-003"
+      },
+      "S-sd-mountain-home-rip-5fa6-004": {
+        "a": "N-sd-mountain-home-rip-7dcb-003",
+        "b": "N-sd-mountain-home-rip-6dde-004"
       }
     },
     "turntables": {
@@ -977197,6 +977133,46 @@
         1.0
       ],
       "folder": "Fuw-rip-vernal-repair track"
+    },
+    "uw-rip-theodore-000-car-inspectors-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -28813.483,
+        1681.25,
+        -3524.958
+      ],
+      "rotation": [
+        0.0,
+        204.809,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-rip-theodore-repair track"
+    },
+    "uw-rip-mountain-home-000-car-inspectors-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        -26914.362,
+        2122.927,
+        22875.26
+      ],
+      "rotation": [
+        0.0,
+        2.053,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-rip-mountain-home-repair track"
     }
   },
   "narrowGauge": {
@@ -977877,7 +977853,6 @@
       "S-yd-we-7ecf-0325": "full",
       "S-yd-we-8d8e-0326": "full",
       "S-yd-we-f16c-0444": "full",
-      "S-yd-we-4c88-0445": "full",
       "S-yd-we-e4d6-0446": "full",
       "S-yd-we-992a-0447": "full",
       "S-yd-we-7c14-0448": "full",
@@ -977888,7 +977863,6 @@
       "S-yd-we-5f53-0453": "full",
       "S-yd-we-01cd-0454": "full",
       "S-yd-we-4c07-0455": "full",
-      "S-yd-we-9828-0456": "full",
       "S-yd-we-858d-0457": "full",
       "S-yd-we-068a-0458": "full",
       "S-yd-we-ee1e-0459": "full",
@@ -977898,7 +977872,6 @@
       "S-yd-we-08f7-0463": "full",
       "S-yd-we-3282-0464": "full",
       "S-yd-we-6cfb-0465": "full",
-      "S-yd-we-2038-0466": "full",
       "S-yd-we-a0ed-0467": "full",
       "S-yd-we-af97-0468": "full",
       "S-yd-we-5236-0469": "full",
@@ -977910,7 +977883,6 @@
       "S-yd-we-e9a9-0475": "full",
       "S-yd-we-82bd-0476": "full",
       "S-yd-we-1a71-0477": "full",
-      "S-yd-we-21b1-0478": "full",
       "S-yd-we-25fa-0479": "full",
       "S-yd-we-cd27-0480": "full",
       "S-yd-we-4fde-0481": "full",
@@ -978077,7 +978049,6 @@
       "S-yd-my-defb-0189": "full",
       "S-yd-my-7301-0190": "full",
       "S-yd-my-64a7-0191": "full",
-      "S-yd-my-57ee-0192": "full",
       "S-yd-my-1d4a-0193": "full",
       "S-yd-my-5fe0-0194": "full",
       "S-yd-my-d9bd-0195": "full",
@@ -978195,7 +978166,6 @@
       "S-yd-my-96e8-0365": "full",
       "S-yd-my-8c74-0366": "full",
       "S-yd-my-9590-0367": "full",
-      "S-yd-my-a02b-0399": "full",
       "S-yd-my-c0c7-0400": "full",
       "S-yd-my-8925-0369": "full",
       "S-yd-my-2c5d-0370": "full",
@@ -978280,7 +978250,6 @@
       "S-yd-my-ada4-0413": "full",
       "S-yd-my-b983-0414": "full",
       "S-yd-my-0c32-0415": "full",
-      "S-yd-my-ad9a-0416": "full",
       "S-yd-my-baf1-0417": "full",
       "S-yd-my-2408-0418": "full",
       "S-yd-my-5afb-0419": "full",
@@ -978296,7 +978265,6 @@
       "S-yd-we-e46b-0566": "full",
       "S-yd-we-05c5-0567": "full",
       "S-yd-we-3494-0568": "full",
-      "S-yd-we-0d26-0569": "full",
       "S-yd-we-f1be-0570": "full",
       "S-yd-we-55be-0571": "full",
       "S-yd-we-5b1e-0572": "full",
@@ -978544,7 +978512,7 @@
                 "kind": "IndustryUnloader",
                 "name": "Mount Royal Smelter R1",
                 "loadId": "rr/copper-ore",
-                "carUnloadRate": 5000000.0,
+                "carUnloadRate": 90000000.0,
                 "storageConsumptionRate": 2400000.0,
                 "maxStorage": 1200000.0,
                 "orderAwayEmpties": false,
@@ -979926,6 +979894,33 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-theodore-rip": {
+            "name": "Theodore Car Inspector",
+            "position": [
+              -28838.1,
+              1682.06,
+              -3522.6
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "rip": [
+                "S-sd-theodore-house-cf79-002|a|3.518",
+                "S-sd-theodore-house-fc01-005|b|21.606"
+              ]
+            },
+            "components": {
+              "repair": {
+                "kind": "RepairTrack",
+                "name": "Theodore Repair Track",
+                "repairPartsLoadId": "rr/repair-parts",
+                "canOverhaul": false,
+                "carTypeFilter": "*",
+                "trackSpans": [
+                  "rip"
+                ]
+              }
+            }
           }
         },
         "order": 108
@@ -980688,6 +980683,33 @@
             "usesContract": false,
             "trackSpans": {},
             "components": {}
+          },
+          "uw-mountain-home-rip": {
+            "name": "Mountain Home Car Inspector",
+            "position": [
+              -26920.0,
+              2123.55,
+              22850.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "rip": [
+                "S-sd-mountain-home-rip-2f84-002|a|8.323",
+                "S-sd-mountain-home-rip-5fa6-004|b|11.422"
+              ]
+            },
+            "components": {
+              "repair": {
+                "kind": "RepairTrack",
+                "name": "Mountain Home Repair Track",
+                "repairPartsLoadId": "rr/repair-parts",
+                "canOverhaul": false,
+                "carTypeFilter": "*",
+                "trackSpans": [
+                  "rip"
+                ]
+              }
+            }
           }
         },
         "order": 117
@@ -983774,6 +983796,20 @@
     "Fuw-rip-vernal-repair track": {
       "name": "Repair track",
       "parent": "Fuw-rip-vernal"
+    },
+    "Fuw-rip-theodore": {
+      "name": "Theodore repair track"
+    },
+    "Fuw-rip-theodore-repair track": {
+      "name": "Repair track",
+      "parent": "Fuw-rip-theodore"
+    },
+    "Fuw-rip-mountain-home": {
+      "name": "Mountain-Home repair track"
+    },
+    "Fuw-rip-mountain-home-repair track": {
+      "name": "Repair track",
+      "parent": "Fuw-rip-mountain-home"
     }
   }
 }

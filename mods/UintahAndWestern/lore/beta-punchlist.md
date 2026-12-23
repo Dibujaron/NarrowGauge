@@ -587,22 +587,32 @@ The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_
 - [x] 7. "The two spare gons are of a different type than all the rest; let's standardize on the 35ft model." Done, seen in a new game 2026-12-22: 451 and 452 are the work train's 35 ft gondola, not held.
 - [x] 8. The author's save brought in line with 1-7 (cars assigned, two tank cars, the two gondolas swapped). Done, seen working 2026-12-22.
 - [x] 9. "Make sure we have enough cars then, at the end of it all?" Four more boxcars, 16 in all (108-111), in the starting fleet and the author's save. At Tier 1 eight loaders on the line each keep one for the 3 to 7 days it takes to fill. Higher tiers and new customers need more. Done, seen working 2026-12-22.
-- [ ] 10. "Car inspectors on branches?" There are inspectors at Wellington, Myton, Dutch and Vernal. **Ask:** which branches, and open from the start or with the branch's milestone?
-- [ ] 11. "The coal transload still isn't teleporting ... I'd like an explanation why not, please, this has appeared before." And the general point: teleporting industries shouldn't trickle-load a car where it stands; a car is empty, then moves across loaded.
+- [ ] 10. "Car inspectors on branches?" There are inspectors at Wellington, Myton, Dutch and Vernal.
+  - Author, 2026-12-22: both milestone branches, as part of the milestone. Done, to check: Theodore (on the freight house track) and Mountain Home (its own short track, mh km 40.66), each with its branch's first stage and a shed.
+- [x] 11. "The coal transload still isn't teleporting ... I'd like an explanation why not, please, this has appeared before." And the general point: teleporting industries shouldn't trickle-load a car where it stands; a car is empty, then moves across loaded.
   - The transload is set up to move cars (`teleports.json`), but only once they are full. Likely cause, not proven: its coal stock was pinned at zero (item 3), so none filled. Check whether 502 and 503 moved to the pickup half. Loading before the move is how `TeleportThrough.cs` works today; filling in one step at the move is a change.
+  - Author, 2026-12-22: "The coal transload looks right now." The explanation stands: no car ever filled, so none moved.
 - [ ] 12. "IFF: when exiting FF because a loco has reached its final waypoint, we should tp the view to that loco." (Interactive Fast Forward, not in this repository)
 - [ ] 13. "The fill for the tail track at Mt Royal Copper is already there even before it's built; it shouldn't be, ideally."
 - [ ] 14. "Too many pax, possibly; one mixed train should be enough per day for awhile." The first up train from Wellington had 31 + 21 aboard, enough for two two-car trains a day each way from the start.
-- [ ] 15. "The industry sidings at Roosevelt and Fort Duchesne are double-ended; are they intended to be passing sidings or no?" The author's default is single-ended for industry tracks. **Ask:** make them single-ended?
-- [ ] 16. "Should these industries be buildable / unlockable? hmm" (Roosevelt and Fort Duchesne). **Ask.** Related, from the cars finding: if the fleet can't cover every starting industry at Tier 1, make more of them milestones. Item 9 covers the ones under contract in the author's save.
-- [ ] 17. "I see we upped the delivery time; this may be too harsh. Ore loads departing Myton around 16:00." **Ask:** which delivery time, and harsh how?
+- [ ] 15. "The industry sidings at Roosevelt and Fort Duchesne are double-ended; are they intended to be passing sidings or no?" The author's default is single-ended for industry tracks.
+  - Author, 2026-12-22: single-end them unless they serve more than one industry. Done, to check: Fort Duchesne (keeps the switch toward Vernal) and the Etcheverry corrals at Wells Draw (keeps the one toward Wellington). Roosevelt, Theodore and Vernal each serve two or more, so they stay.
+- [x] 16. "Should these industries be buildable / unlockable? hmm" (Roosevelt and Fort Duchesne).
+  - Author, 2026-12-22: leave them.
+- [x] 17. "I see we upped the delivery time; this may be too harsh. Ore loads departing Myton around 16:00."
+  - Author, 2026-12-22: ignore it.
 - [ ] 18. "Depots on dual-track should support loading on either track (!)"
-- [ ] 19. "Doubling siding at Minnie Maud?" **Ask:** add one?
+- [ ] 19. "Doubling siding at Minnie Maud?"
+  - Done, to check: the Minnie Maud passing siding is open from the start (see 20).
 - [ ] 20. "I'm not sure the current doubling sidings make sense; the grade isn't really any worse over the pass than it is outside the sidings. It's 3% ruling everywhere. Ok maybe it's a bit worse on the pass." To do: compare the grades between and outside the sidings, then recommend keeping, moving or dropping them (with 19).
+  - Compared 2026-12-22 over 120 m, a short train's length. Outward: the climb from the Soldier Creek siding to Soldier Summit has 6.9 km at 2.5% or more against 0.3 km before it, and Dutch to Gate Summit 6.5 km. Keep all four. Toward Wellington, with the loads, the last 7 km up to Soldier Summit has 4.3 km at 2.5% or more, the worst of that direction, and no siding at its foot: that is Minnie Maud. The Vernal passing siding is open from the start too (author).
 - [ ] 21. "I only got paid $241 for the delivery of all that copper? I made more from the pax run smh." To do: check what the smelter pays per ton and per train against passengers, then propose a rate.
 - [ ] 22. "UWR #10 just spontaneously derailed at the foot of the coal transload siding." A map bug. The log: tender 10T, "Curve mph=15.4 max=5", at 20:44 on 2026-12-22.
   - Cause: `S-yd-we-2038-0466`, 0.62 m long, between the two halves of the siding's S-curve. The game samples curvature at fifths of a segment, and its 32-bit coordinates resolve only 4 to 8 mm at Wellington, so over 12 cm the noise reads as a 180 degree curve: 5 mph, and a derailment from 11 mph. A car is checked five times a second, so most cross it unnoticed. The curves either side are good for about 25 mph.
   - Four more at Wellington are the same: `S-yd-we-4c88-0445`, `-9828-0456` (liquid transfer), `-21b1-0478` and `-0d26-0569`. Myton's short pieces are near the map's origin, where the noise is negligible. To do: take the five out of the map (and stop `yard_to_map.py` making them), with the game closed, keeping saves with cars there working. Also not explained yet: why the Auto Engineer, which reads the same 5 mph limit, was doing 15.
+  - Done, to check: all eight pieces under a metre are out (three at Myton; one of those had a real kink), with `tools/short_segments.py` to run after `yard_to_map.py`. The five Wellington tracks also post 10 mph (author).
+- [ ] 23. "Mount Royal unloads surprisingly slowly I think. How long does it take to dump a car of copper? not hours." Done, to check: it took 3 hours a car at Tier 1, now about 10 minutes.
+- [ ] 24. "Technically the 'closest car' calculation should take into account facing point vs trailing point; 'upstream' cars are closer than 'downstream' cars. This may be too hard." (Narrow Gauge) Idea: distance by route instead of straight line, plus a penalty for a car that would arrive on the wrong side of a facing-point switch.
 
 ## Playtest
 

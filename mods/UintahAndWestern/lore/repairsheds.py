@@ -1,4 +1,4 @@
-"""The car inspector's shed beside each lineside repair track (Dutch and Vernal), so the track shows what it is.
+"""The car inspector's shed beside each lineside repair track (Dutch, Vernal, Theodore, Mountain Home), so the track shows what it is.
 
 Author, 2026-12-21: "did you put a prop or something there to indicate what they are? little shed maybe?" The repair
 tracks are in lore/dutch and lore/vernal industries.json (uw-dutch-rip, uw-vernal-rip); they refill oil and clear
@@ -15,7 +15,8 @@ from scenery import Scene
 
 ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true'); a = ap.parse_args()
 # name, rail file, metres along it, side (+1 right of the file's direction, -1 left): away from the main on both
-SHEDS = [('dutch', 'rail-sd-dutchcoal-00.npy', 24.0, +1), ('vernal', 'rail-sd-vernal-house-00.npy', 165.0, -1)]
+SHEDS = [('dutch', 'rail-sd-dutchcoal-00.npy', 24.0, +1), ('vernal', 'rail-sd-vernal-house-00.npy', 165.0, -1),
+         ('theodore', 'rail-sd-theodore-house-00.npy', 60.0, -1), ('mountain-home', 'rail-sd-mountain-home-rip-00.npy', 90.0, +1)]
 bad = 0; scenes = []
 for name, f, m, side in SHEDS:
     r = np.load(os.path.join(HERE, 'terrain-survey', f))[:, :2]

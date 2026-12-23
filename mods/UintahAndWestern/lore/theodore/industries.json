@@ -2,7 +2,7 @@
   "site": "th",
   "area": "uw-tp-theodore",
   "prefix": "S-sd-theodore-house-",
-  "_doc": "Theodore's industries (the county seat, the real Duchesne) on a house track beside the Tabiona Branch (tools/siding_to_map.py --name theodore-house --line rv --km 27.8 28.05: left of the branch, +0.4%, inside the first stage, which ends at rv 28,439), written by tools/industry_to_map.py --site th. Track and industries come with the branch's first stage (src/Progression.cs must put S-sd-theodore-house-* in uw-tabiona-1 and the industries in its feature). Rates: lore/progression.md, First cut (the floor).",
+  "_doc": "Theodore's industries (the county seat, the real Duchesne) on a house track beside the Tabiona Branch (tools/siding_to_map.py --name theodore-house --line rv --km 27.8 28.05: left of the branch, +0.4%, inside the first stage, which ends at rv 28,439), written by tools/industry_to_map.py --site th. Track and industries come with the branch's first stage (src/Progression.cs must put S-sd-theodore-house-* in uw-tabiona-1 and the industries in its feature). Rates: lore/progression.md, First cut (the floor). The car inspector (author, 2026-12-22, playthrough 4) shares the freight house's spot, as at Vernal.",
   "industries": {
     "uw-theodore-freight": {
       "name": "Theodore Freight House",
@@ -102,6 +102,33 @@
             "mill"
           ],
           "carTypeFilter": "XM*"
+        }
+      }
+    },
+    "uw-theodore-rip": {
+      "name": "Theodore Car Inspector",
+      "at": [
+        -28838.1,
+        -3522.6
+      ],
+      "usesContract": false,
+      "spans": {
+        "rip": [
+          "rail:rail-sd-theodore-house-00",
+          50,
+          115
+        ]
+      },
+      "components": {
+        "repair": {
+          "kind": "RepairTrack",
+          "name": "Theodore Repair Track",
+          "repairPartsLoadId": "rr/repair-parts",
+          "canOverhaul": false,
+          "carTypeFilter": "*",
+          "trackSpans": [
+            "rip"
+          ]
         }
       }
     }
