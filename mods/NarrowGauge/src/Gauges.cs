@@ -71,7 +71,9 @@ namespace NarrowGauge
         internal static bool Same(float a, float b) => Math.Abs(a - b) < 0.0005f;
 
         /// <summary>
-        /// Parses a Map.json gauge value: a key from <see cref="All"/> ("3ft"), or a number in metres (0.914).
+        /// Parses a Map.json gauge value or a car's gauge tag: a key from <see cref="All"/> ("3ft"), a number in
+        /// metres (0.914), or whole or decimal millimetres with the unit ("762mm", "1067 mm"). Millimetres within
+        /// the tolerance of a named gauge give that gauge's exact width.
         /// </summary>
         internal static bool TryParse(string text, out float inside)
         {
@@ -87,7 +89,16 @@ namespace NarrowGauge
                     return true;
                 }
             }
-            if (float.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out float metres) && metres > 0.3f && metres < 2.5f)
+            bool millimetres = t.EndsWith("mm", StringComparison.OrdinalIgnoreCase);
+            if (millimetres) t = t.Substring(0, t.Length - 2).TrimEnd();
+            if (!float.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out float metres)) return false;
+            if (millimetres)
+            {
+                metres /= 1000f;
+                foreach (Named n in All)
+                    if (Same(n.Inside, metres)) metres = n.Inside;
+            }
+            if (metres > 0.3f && metres < 2.5f)
             {
                 inside = metres;
                 return true;

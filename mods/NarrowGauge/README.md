@@ -46,7 +46,7 @@ A top-level `narrowGauge` section:
 }
 ```
 
-- **Gauge names**: `standard` (1.435 m), `3ft6in`, `metre`, `3ft`, `800mm`, `2ft6in`, `2ft3in`, `2ft`, `600mm`. A number in metres, such as `0.914`, also works.
+- **Gauge names**: `standard` (1.435 m), `3ft6in`, `metre`, `3ft`, `800mm`, `2ft6in`, `2ft3in`, `2ft`, `600mm`. A number in metres, such as `0.914`, also works, and so does a width in millimetres with the unit, such as `762mm` (the same as `2ft6in`) or `1067mm` (`3ft6in`).
 - **deliveryOnly**: the interchanges that are delivery points, by identifier (`industry.component`). Renaming the industry or component in the editor updates the list.
 - **ballast**: how much ballast narrow-gauge track shows, unless a segment says otherwise. `"full"` is the game's ballast (the default), `"light"` a narrower band (strength 1.0, width 0.7), `"minimal"` a thin band, about half the game's (0.9, 0.5), suited to logging and industry branches, and `"none"` ties in the dirt, as the game draws track that still needs ballasting. For finer control, `{ "strength": 0.9, "width": 0.7 }`: strength 0–1, width relative to the game's band. Standard-gauge track without an override keeps the game's ballast. *Tried in game 2026-12-10: 0.6 / 0.5 left only specks between the ties; 1.0 / 0.85 looked like full; 1.0 / 0.5 and 0.9 / 0.7 were named "light" and "minimal" the wrong way round, since width is the knob and 0.7 is the wider band (reported on Discord 2026-12-11, issue #3). Now light is 1.0 / 0.7 and minimal 0.9 / 0.5. Strength works almost like a switch (the terrain shader seems to threshold the mask), so width is the knob. **Close parallel tracks:** below full, the fading band edges overlap between tracks a few metres apart and the gap shows dirt blotches through gravel. Give yards Full per segment. The Base Map, laid out at standard-gauge track spacing, stays on full.*
 - **ballastSegments**: per-segment ballast, by segment id, any gauge: `{ "S1a2b3c": "minimal" }`.
@@ -70,7 +70,7 @@ A data-only equipment mod marks a narrow-gauge car with a tag in its definition'
 "definition": { "kind": "DieselLocomotive", "visibleInPlacer": false, ... }
 ```
 
-The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `gauge:2ft`, `gauge:0.914`). Untagged cars are standard gauge. If a DLL also registers the car with `SetCarGauge`, the DLL wins.
+The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `gauge:2ft`, `gauge:762mm`, `gauge:0.914`). Untagged cars are standard gauge. If a DLL also registers the car with `SetCarGauge`, the DLL wins.
 
 **Shipping several gauges.** Ship one definition per gauge, a standard-gauge one and tagged narrow ones, which can share the body model. Give the narrow ones `"visibleInPlacer": false`. Players without Narrow Gauge only see the standard one, and your mod needs no dependency on this one. A tagged car can't stay hidden while this mod is loaded. Tenders are never listed in the placer anyway.
 
