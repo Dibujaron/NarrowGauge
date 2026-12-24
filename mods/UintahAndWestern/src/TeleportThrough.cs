@@ -32,6 +32,10 @@ namespace UintahAndWestern
     /// component has done its own work on it: a loader's or seller's when full of the load it put there (the load's
     /// origin), an unloader's, with "shared", when it was seen loaded here first (a car property, so a save keeps it).
     ///
+    /// The game releases an emptied car (its next waybill: the auto destination, or the interchange) on the unloader's
+    /// next service, and only on the unloader's own span, which the car has left by then. So this releases it on the
+    /// second span (author, 2026-12-24: the smelter's empties kept their waybill to the smelter).
+    ///
     /// Configured in teleports.json beside the mod's DLL, by component ("industry.component"):
     ///   { "uw-wellington-smelter.ore": { "to": "tail", "period": 90 } }
     /// "to" is a span of the same industry (its key in the industry's trackSpans), "period" game seconds between moves.
@@ -89,13 +93,14 @@ namespace UintahAndWestern
         {
             if (!Desert.Active) return;
             if (!Rules.TryGetValue(unloader.Identifier, out Rule rule) || string.IsNullOrEmpty(rule.To)) return;
-            GameDateTime now = ctx.Now;
-            if (_lastMove.TryGetValue(unloader.Identifier, out GameDateTime last) && now - last < rule.Period && now - last >= 0) return;
             TrainController tc = TrainController.Shared;
             if (tc == null) return;
             Graph graph = tc.Graph;
             TrackSpan output = graph.SpanForId(unloader.Industry.identifier + "." + rule.To);
             if (output == null || !output.IsValid) return;
+            if (unloader is IndustryUnloader emptier) ReleaseEmptied(tc, emptier, output, ctx);
+            GameDateTime now = ctx.Now;
+            if (_lastMove.TryGetValue(unloader.Identifier, out GameDateTime last) && now - last < rule.Period && now - last >= 0) return;
             if (!CarLoadLibrary.TryGetLoad(loadId, out Load load)) return;
             foreach (TrackSpan input in unloader.trackSpans)
             {
@@ -136,6 +141,26 @@ namespace UintahAndWestern
                 _lastMove[unloader.Identifier] = now;
                 Loader.Log($"{unloader.Identifier}: {car.DisplayName} through to {rule.To}");
                 return;                                    // one car per period
+            }
+        }
+
+        /// <summary>
+        /// Releases the emptied cars on the second span as IndustryUnloader.Service does on its own: those still billed
+        /// to the unloader, with the waybill completed. Also frees cars left that way in an older save.
+        /// </summary>
+        private static void ReleaseEmptied(TrainController tc, IndustryUnloader unloader, TrackSpan output, IIndustryContext ctx)
+        {
+            var cars = new List<Car>();
+            tc.GetCarsOnSpan(output, cars);
+            foreach (Car car in cars)
+            {
+                Waybill? waybill = car.Waybill;
+                if (!waybill.HasValue || !waybill.Value.Completed || waybill.Value.Destination.Identifier != unloader.Identifier) continue;
+                if (!car.IsLoadEmpty()) continue;
+                var opsCar = new OpsCarAdapter(car, OpsController.Shared);
+                if (unloader.orderAwayEmpties) ctx.OrderAwayEmpty(opsCar);
+                else opsCar.SetWaybill(null, unloader, "Empty completed");
+                Loader.Log($"{unloader.Identifier}: {car.DisplayName} released empty, now for {car.Waybill?.Destination.Identifier ?? "nowhere"}");
             }
         }
 
