@@ -5,7 +5,7 @@ to this clone, builds the three companion mods from their own repositories (clon
 git doesn't hold (the terrain tiles and the built model packs) from the repository's "setup-files" release. Then it
 checks the result and lists what is still missing. Safe to run again: finished steps are skipped or redone the same.
 
-Needs Windows, git, the .NET SDK (8 or later) and Python 3.10 or later (standard library only).
+Needs Windows (or a Mac with the game in a CrossOver bottle), git, the .NET SDK (8 or later) and Python 3.10 or later (standard library only).
 
 usage: python tools/setup.py [--check] [--game DIR] [--home DIR] [--files DIR]
   --check   change nothing, only report
@@ -13,7 +13,10 @@ usage: python tools/setup.py [--check] [--game DIR] [--home DIR] [--files DIR]
   --home    the Railroader data folder (default: Railroader in Documents)
   --files   a folder already holding the release's files (a USB stick, say) instead of downloading them
 """
-import argparse, ctypes.wintypes, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request, winreg
+import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.request
+WINDOWS = sys.platform == 'win32'
+if WINDOWS: import ctypes.wintypes, winreg
+CROSSOVER = os.path.expanduser('~/Library/Application Support/CrossOver/Bottles')   # macOS: the game runs in a bottle
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); MODS = os.path.join(ROOT, 'mods')
 UW = os.path.join(MODS, 'UintahAndWestern')
 RELEASE = 'https://github.com/Dibujaron/NarrowGauge/releases/download/setup-files/'
@@ -29,6 +32,10 @@ a = ap.parse_args()
 
 
 def find_game():
+    if not WINDOWS:      # a CrossOver bottle's default Steam library
+        for g in sorted(glob.glob(os.path.join(CROSSOVER, '*', 'drive_c', 'Program Files (x86)', 'Steam', 'steamapps', 'common', 'Railroader'))):
+            if os.path.exists(os.path.join(g, 'Railroader_Data', 'Managed', 'Railroader.dll')): return g
+        return ''
     try: steam = winreg.QueryValueEx(winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam'), 'SteamPath')[0]
     except OSError: return ''
     libs = [steam]; vdf = os.path.join(steam, 'steamapps', 'libraryfolders.vdf')
@@ -40,6 +47,9 @@ def find_game():
 
 
 def documents():     # follows a Documents folder that OneDrive or the user has moved
+    if not WINDOWS:      # the bottle's own Documents, beside the game's drive_c
+        m = re.match(r'(.*?/drive_c)/', game + '/')
+        return os.path.join(m.group(1), 'users', 'crossover', 'Documents') if m else os.path.expanduser('~/Documents')
     b = ctypes.create_unicode_buffer(ctypes.wintypes.MAX_PATH); ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, b); return b.value
 
 
@@ -103,11 +113,15 @@ files = json.load(open(os.path.join(ROOT, 'tools', 'setup-files.json')))
 if not a.check:
     for t in ('git', 'dotnet'):
         if not shutil.which(t): sys.exit(f'{t} is not installed (docs/setup.md, What you need)')
-    if 'railroader.exe' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout.lower():
+    procs = subprocess.run(['tasklist'] if WINDOWS else ['ps', '-axo', 'command'], capture_output=True, text=True, errors='replace').stdout
+    if 'railroader.exe' in procs.lower():
         sys.exit('Railroader is running: close it first (changing a mod under a running game crashes it)')
     os.makedirs(dev, exist_ok=True)
     link = os.path.join(dev, 'UintahAndWestern')
-    if not os.path.exists(link): run(['cmd', '/c', 'mklink', '/J', link, UW]); print('linked ModDev/UintahAndWestern to this clone')
+    if not os.path.exists(link):
+        if WINDOWS: run(['cmd', '/c', 'mklink', '/J', link, UW])
+        else: os.symlink(UW, link)      # Wine follows Unix symlinks
+        print('linked ModDev/UintahAndWestern to this clone')
     elif not os.path.samefile(link, UW): sys.exit(f'{link} exists and is not this clone: look at what it holds, move it away, and run again')
     for m in OWN: print(f'building {m}'); build(os.path.join(MODS, m), os.path.join(dev, m))
     print('building UintahAndWestern'); build(UW, UW)
