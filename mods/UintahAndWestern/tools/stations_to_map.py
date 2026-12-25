@@ -17,6 +17,9 @@ BranchTowns' prefixes), or agent-<id> with no depot: on the
 platform side of the station track, 3 m from the rail toward the station's depot building (the nearest object with
 "depot" in its id within 300 m of the platform's middle, not a pad or road), facing it; with no depot found, 3.5 m off the platform's middle.
 
+A station with a second track beside the platform lists it under "also" (2026-12-25): a plan span, or {"beside":
+"S-sd-dutch-"} for a siding. A siding that is a milestone can be listed; the game only finds trains there once it is built.
+
 usage: python tools/stations_to_map.py [--write]
 """
 import argparse, json, math, os, sys
@@ -75,6 +78,18 @@ def plan_xz(planfile, track, m):
     if not t: sys.exit(f'{planfile}: no track "{track}"')
     P = np.array(t[0]['points']); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     return float(np.interp(m, d, P[:, 0])), float(np.interp(m, d, P[:, 1]))
+def beside(pref, locs):
+    """The part of a siding (its own segments, by id prefix) that runs 4 to 6 m from the platform track, between the platform's ends."""
+    own = [k for k in S if k.startswith(pref) and k[len(pref):].count('-') == 1]     # S-sd-dutch-, not S-sd-dutch-x-
+    ends = []
+    for l in locs:
+        k, _, m = l.split('|'); P, d = curve(k); ends.append(np.array([np.interp(float(m), d, P[:, i]) for i in (0, 2)]))
+    u = ends[1] - ends[0]; L = np.linalg.norm(u); u /= L; pts = []
+    for k in own:
+        P, d = curve(k); v = P[:, [0, 2]] - ends[0]; along = v @ u; off = np.abs(v[:, 0] * u[1] - v[:, 1] * u[0])
+        pts += [(along[i], k, d[i]) for i in np.flatnonzero((along >= 0) & (along <= L) & (off >= 4) & (off <= 6))]
+    if not pts or max(pts)[0] - min(pts)[0] < 30: sys.exit(f'{pref}*: not beside the platform')
+    return [f'{k}|a|{m:.3f}' for _, k, m in (min(pts), max(pts))]
 SITE = {'lore/wellington/plan.json': 'we', 'lore/myton/plan.json': 'my', 'lore/dyer/plan.json': 'dy'}
 
 stations, depots, where = {}, {}, {}
@@ -100,14 +115,20 @@ for sid, st in spec['stations'].items():
         pts = [along_line(sp['line'], ax, az, ds) for ds in (-sp['half'], sp['half'])]
         locs = [locate(x, z, f"S-{sp['line']}-") for x, z, _ in pts]
         mid = along_line(sp['line'], ax, az, 0)[:2]
+    spans = {f'{sid}-platform': locs}
+    for i, sp2 in enumerate(st.get('also', [])):              # the game sorts spans by key: the platform track stays first
+        if 'plan' in sp2:
+            l2 = [locate(*plan_xz(sp2['plan'], sp2['track'], m), f"S-yd-{SITE[sp2['plan']]}-") for m in (sp2['from'], sp2['to'])]
+        else: l2 = beside(sp2['beside'], locs)
+        spans[f'{sid}-platform-{i + 2}'] = l2
     where[sid] = mid
     dep = f'uw-{sid}-depot'
     y = min(N.values(), key=lambda n: math.hypot(n['position'][0] - mid[0], n['position'][2] - mid[1]))['position'][1]
     depots[(st['area'], dep)] = {'name': st.get('depot', f"{st['name']} Depot"), 'position': [round(mid[0], 2), round(y, 2), round(mid[1], 2)],
                                  'usesContract': False, 'trackSpans': {}, 'components': {}}
     stations[sid] = {'code': st['code'], 'name': st['name'],
-                     'passengerStop': {'industry': dep, 'trackSpans': {f'{sid}-platform': locs}, 'basePopulation': st['population']}}
-    print(f"  {sid:14s} {st['code']} pop {st['population']:3d}  {locs}")
+                     'passengerStop': {'industry': dep, 'trackSpans': spans, 'basePopulation': st['population']}}
+    print(f"  {sid:14s} {st['code']} pop {st['population']:3d}  {spans}")
 
 lines = {}
 for lid, ln in spec['lines'].items():

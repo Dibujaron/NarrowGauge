@@ -1,11 +1,11 @@
 {
- "_doc": "Passenger stations for the beta (punchlist item 15), written by tools/stations_to_map.py. The daily mixed train's stops on the open lines; the branch towns come with their milestones. Populations are the game's basePopulation (base map: 5 for a junction, 15-20 for a village, 50 for its biggest towns). Lines (2026-12-13): the game allows one branch per junction station on the main, so the Nine Mile and Vernal Subdivisions are one main line, the Tabiona Branch joins it at Myton, and the Mountain Home Branch at Lake Fork Jct, a flag stop at its junction 1.4 km up the Vernal Sub (depot in Myton's area).",
+ "_doc": "Passenger stations for the beta (punchlist item 15), written by tools/stations_to_map.py. The daily mixed train's stops on the open lines; the branch towns come with their milestones. Populations are the game's basePopulation (base map: 5 for a junction, 15-20 for a village, 50 for its biggest towns). Lines (2026-12-13): the game allows one branch per junction station on the main, so the Nine Mile and Vernal Subdivisions are one main line, the Tabiona Branch joins it at Myton, and the Mountain Home Branch at Lake Fork Jct, a flag stop at its junction 1.4 km up the Vernal Sub (depot in Myton's area). Halved 2026-12-25 (author, playthrough 4: \"Let's drop the station populations now; my pax trains are hella full\"), all but Moon Lake's resort. \"also\" (2026-12-25; author, playthrough 4: \"Depots on dual-track should support loading on either track\"): more platform tracks at the station, each a plan track span like \"span\", or {\"beside\": segment id prefix}, that siding where it runs alongside the platform. The game counts trains on any of them and takes distances from the first.",
  "stations": {
   "wellington": {
    "code": "WE",
    "name": "Wellington",
    "area": "uw-tp-wellington",
-   "population": 30,
+   "population": 15,
    "depot": "Wellington Union Depot",
    "_note": "Wellington Union Depot, was Wellington Joint Depot (author, 2026-12-20, playthrough 1: \"Wellington Depot or Wellington Union Depot\"; union depot: shared with the D&RGW, and the WS model is ws-depot-union)",
    "span": {
@@ -13,13 +13,21 @@
     "track": "Station track (double-ended, beside the tail)",
     "from": 90,
     "to": 215
-   }
+   },
+   "also": [
+    {
+     "plan": "lore/wellington/plan.json",
+     "track": "Wye base and tail (320 m past the west leg)",
+     "from": 129.5,
+     "to": 254.5
+    }
+   ]
   },
   "minnie-maud": {
    "code": "MM",
    "name": "Minnie Maud",
    "area": "uw-tp-minnie-maud",
-   "population": 8,
+   "population": 4,
    "span": {
     "line": "ml",
     "half": 70
@@ -29,27 +37,37 @@
    "code": "HA",
    "name": "Harper",
    "area": "uw-tp-harper",
-   "population": 5,
+   "population": 3,
    "span": {
     "line": "ml",
     "half": 70
-   }
+   },
+   "also": [
+    {
+     "beside": "S-sd-harper-"
+    }
+   ]
   },
   "dutch": {
    "code": "DU",
    "name": "Dutch",
    "area": "uw-tp-dutch",
-   "population": 8,
+   "population": 4,
    "span": {
     "line": "ml",
     "half": 70
-   }
+   },
+   "also": [
+    {
+     "beside": "S-sd-dutch-"
+    }
+   ]
   },
   "gilsonite": {
    "code": "GL",
    "name": "Gilsonite",
    "area": "uw-tp-gilsonite",
-   "population": 5,
+   "population": 3,
    "span": {
     "line": "ml",
     "half": 70
@@ -59,20 +77,28 @@
    "code": "MY",
    "name": "Myton",
    "area": "uw-tp-myton",
-   "population": 40,
+   "population": 20,
    "depot": "Myton Depot",
    "span": {
     "plan": "lore/myton/plan.json",
     "track": "Station track (passenger train)",
     "from": 65,
     "to": 150
-   }
+   },
+   "also": [
+    {
+     "plan": "lore/myton/plan.json",
+     "track": "Main line",
+     "from": 1937.5,
+     "to": 2022.5
+    }
+   ]
   },
   "lake-fork-jct": {
    "code": "LF",
    "name": "Lake Fork Jct",
    "area": "uw-tp-myton",
-   "population": 2,
+   "population": 1,
    "depot": "Lake Fork Jct",
    "span": {
     "plan": "lore/myton/plan.json",
@@ -85,17 +111,22 @@
    "code": "RO",
    "name": "Roosevelt",
    "area": "uw-tp-roosevelt",
-   "population": 25,
+   "population": 13,
    "span": {
     "line": "vs",
     "half": 70
-   }
+   },
+   "also": [
+    {
+     "beside": "S-sd-roosevelt-"
+    }
+   ]
   },
   "fort-duchesne": {
    "code": "FD",
    "name": "Fort Duchesne",
    "area": "uw-tp-fort-duchesne",
-   "population": 20,
+   "population": 10,
    "span": {
     "line": "vs",
     "half": 70
@@ -105,7 +136,7 @@
    "code": "VE",
    "name": "Vernal",
    "area": "uw-tp-vernal",
-   "population": 50,
+   "population": 25,
    "span": {
     "line": "vs",
     "half": 35
@@ -115,7 +146,7 @@
    "code": "TH",
    "name": "Theodore",
    "area": "uw-tp-theodore",
-   "population": 25,
+   "population": 13,
    "span": {
     "line": "rv",
     "half": 70
@@ -125,7 +156,7 @@
    "code": "TB",
    "name": "Tabiona",
    "area": "uw-tp-tabiona",
-   "population": 8,
+   "population": 4,
    "span": {
     "line": "rv",
     "half": 70
@@ -135,7 +166,7 @@
    "code": "HN",
    "name": "Hanna",
    "area": "uw-tp-hanna",
-   "population": 5,
+   "population": 3,
    "span": {
     "line": "rv",
     "km": 75.25,
@@ -146,7 +177,7 @@
    "code": "UP",
    "name": "Upalco",
    "area": "uw-tp-upalco",
-   "population": 5,
+   "population": 3,
    "span": {
     "line": "mh",
     "half": 70
@@ -156,7 +187,7 @@
    "code": "AL",
    "name": "Altamont",
    "area": "uw-tp-altamont",
-   "population": 8,
+   "population": 4,
    "span": {
     "line": "mh",
     "half": 70
@@ -166,7 +197,7 @@
    "code": "MH",
    "name": "Mountain Home",
    "area": "uw-tp-mountain-home",
-   "population": 8,
+   "population": 4,
    "span": {
     "line": "mh",
     "km": 41.45,

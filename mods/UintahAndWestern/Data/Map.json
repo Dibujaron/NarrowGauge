@@ -112178,18 +112178,6 @@
           0.0
         ]
       },
-      "N-sd-wells-draw-9301-000": {
-        "position": [
-          -7748.098,
-          1997.267,
-          -25570.836
-        ],
-        "rotation": [
-          -0.168,
-          23.651,
-          0.0
-        ]
-      },
       "N-sd-wells-draw-9739-001": {
         "position": [
           -7740.881,
@@ -140015,6 +140003,18 @@
         "rotation": [
           -1.091,
           272.054,
+          0.0
+        ]
+      },
+      "N-sd-wells-draw-8233-009": {
+        "position": [
+          -7741.033,
+          1994.67,
+          -25371.886
+        ],
+        "rotation": [
+          1.167,
+          345.231,
           0.0
         ]
       }
@@ -177178,14 +177178,6 @@
         "a": "N-sd-fort-duchesne-house-61b7-009",
         "b": "N-vs-3baf-026600"
       },
-      "S-sd-wells-draw-89d6-000": {
-        "a": "N-ml-577f-101680",
-        "b": "N-sd-wells-draw-9301-000"
-      },
-      "S-sd-wells-draw-412d-001": {
-        "a": "N-sd-wells-draw-9301-000",
-        "b": "N-sd-wells-draw-9739-001"
-      },
       "S-sd-wells-draw-b8ee-002": {
         "a": "N-sd-wells-draw-9739-001",
         "b": "N-sd-wells-draw-2a22-002"
@@ -186047,23 +186039,28 @@
       },
       "S-yd-dt-ecfb-0000": {
         "a": "N-yd-dy-ee39-0047",
-        "b": "N-yd-dt-b58f-0004"
+        "b": "N-yd-dt-b58f-0004",
+        "flags": 2
       },
       "S-yd-dt-4884-0001": {
         "a": "N-yd-dt-b58f-0004",
-        "b": "N-yd-dt-c23e-0003"
+        "b": "N-yd-dt-c23e-0003",
+        "flags": 2
       },
       "S-yd-dt-577d-0002": {
         "a": "N-yd-dt-c23e-0003",
-        "b": "N-yd-dt-3b81-0002"
+        "b": "N-yd-dt-3b81-0002",
+        "flags": 2
       },
       "S-yd-dt-35fb-0003": {
         "a": "N-yd-dt-3b81-0002",
-        "b": "N-yd-dt-871f-0001"
+        "b": "N-yd-dt-871f-0001",
+        "flags": 2
       },
       "S-yd-dt-43bc-0004": {
         "a": "N-yd-dt-871f-0001",
-        "b": "N-yd-dt-ba62-0000"
+        "b": "N-yd-dt-ba62-0000",
+        "flags": 2
       },
       "S-yd-we-2265-0491": {
         "a": "N-yd-we-0925-0157",
@@ -186479,6 +186476,14 @@
       "S-sd-mountain-home-rip-5fa6-004": {
         "a": "N-sd-mountain-home-rip-7dcb-003",
         "b": "N-sd-mountain-home-rip-6dde-004"
+      },
+      "S-sd-wells-draw-dff0-009": {
+        "a": "N-sd-wells-draw-3943-008",
+        "b": "N-sd-wells-draw-8233-009"
+      },
+      "S-sd-wells-draw-e587-010": {
+        "a": "N-sd-wells-draw-8233-009",
+        "b": "N-ml-2273-101926"
       }
     },
     "turntables": {
@@ -558649,9 +558654,9 @@
         "station": "roosevelt"
       },
       "position": [
-        6225.225,
-        1556.345,
-        11671.356
+        6245.381,
+        1556.18,
+        11716.848
       ],
       "rotation": [
         0.0,
@@ -980129,9 +980134,9 @@
           "uw-roosevelt-depot": {
             "name": "Roosevelt Depot",
             "position": [
-              6242.94,
-              1554.5,
-              11694.31
+              6263.19,
+              1554.27,
+              11740.02
             ],
             "usesContract": false,
             "trackSpans": {},
@@ -981650,9 +981655,13 @@
             "wellington-platform": [
               "S-yd-we-47e0-0387|a|14.530",
               "S-yd-we-5eb2-0390|b|8.914"
+            ],
+            "wellington-platform-2": [
+              "S-yd-we-7f83-0238|a|33.299",
+              "S-yd-we-16be-0241|b|34.914"
             ]
           },
-          "basePopulation": 30
+          "basePopulation": 15
         }
       },
       "minnie-maud": {
@@ -981666,7 +981675,7 @@
               "S-ml-52b5-044576|b|30.384"
             ]
           },
-          "basePopulation": 8
+          "basePopulation": 4
         }
       },
       "harper": {
@@ -981678,9 +981687,13 @@
             "harper-platform": [
               "S-ml-23aa-061076|a|30.378",
               "S-ml-06e5-061226|b|30.384"
+            ],
+            "harper-platform-2": [
+              "S-sd-harper-0b74-001|a|12.216",
+              "S-sd-harper-17e6-007|b|17.346"
             ]
           },
-          "basePopulation": 5
+          "basePopulation": 3
         }
       },
       "dutch": {
@@ -981692,9 +981705,13 @@
             "dutch-platform": [
               "S-ml-95a2-069076|a|30.384",
               "S-ml-7adb-069226|b|30.378"
+            ],
+            "dutch-platform-2": [
+              "S-sd-dutch-419a-003|a|11.809",
+              "S-sd-dutch-795c-009|b|12.217"
             ]
           },
-          "basePopulation": 8
+          "basePopulation": 4
         }
       },
       "gilsonite": {
@@ -981708,7 +981725,7 @@
               "S-ml-32e4-109376|b|30.383"
             ]
           },
-          "basePopulation": 5
+          "basePopulation": 3
         }
       },
       "myton": {
@@ -981720,9 +981737,13 @@
             "myton-platform": [
               "S-yd-my-0b25-0261|a|19.969",
               "S-yd-my-e4b8-0263|b|0.528"
+            ],
+            "myton-platform-2": [
+              "S-yd-my-b071-0045|a|29.585",
+              "S-yd-my-0ff6-0047|b|30.161"
             ]
           },
-          "basePopulation": 40
+          "basePopulation": 20
         }
       },
       "lake-fork-jct": {
@@ -981736,7 +981757,7 @@
               "S-yd-my-740f-0077|b|6.119"
             ]
           },
-          "basePopulation": 2
+          "basePopulation": 1
         }
       },
       "roosevelt": {
@@ -981746,11 +981767,15 @@
           "industry": "uw-roosevelt-depot",
           "trackSpans": {
             "roosevelt-platform": [
-              "S-vs-0bf0-012650|a|30.378",
-              "S-vs-1e4d-012800|b|30.379"
+              "S-vs-bdff-012700|a|30.377",
+              "S-vs-2379-012850|b|30.379"
+            ],
+            "roosevelt-platform-2": [
+              "S-sd-roosevelt-0e0a-007|a|21.701",
+              "S-sd-roosevelt-34f8-009|b|12.217"
             ]
           },
-          "basePopulation": 25
+          "basePopulation": 13
         }
       },
       "fort-duchesne": {
@@ -981764,7 +981789,7 @@
               "S-vs-263d-026900|b|30.384"
             ]
           },
-          "basePopulation": 20
+          "basePopulation": 10
         }
       },
       "vernal": {
@@ -981778,7 +981803,7 @@
               "S-vs-d1c5-071275|b|15.770"
             ]
           },
-          "basePopulation": 50
+          "basePopulation": 25
         }
       },
       "theodore": {
@@ -981792,7 +981817,7 @@
               "S-rv-381c-027800|b|30.377"
             ]
           },
-          "basePopulation": 25
+          "basePopulation": 13
         }
       },
       "tabiona": {
@@ -981806,7 +981831,7 @@
               "S-rv-b1b8-068100|b|30.380"
             ]
           },
-          "basePopulation": 8
+          "basePopulation": 4
         }
       },
       "hanna": {
@@ -981820,7 +981845,7 @@
               "S-rv-8376-075300|b|39.598"
             ]
           },
-          "basePopulation": 5
+          "basePopulation": 3
         }
       },
       "upalco": {
@@ -981834,7 +981859,7 @@
               "S-mh-beb6-015700|b|30.377"
             ]
           },
-          "basePopulation": 5
+          "basePopulation": 3
         }
       },
       "altamont": {
@@ -981848,7 +981873,7 @@
               "S-mh-950c-027950|b|30.384"
             ]
           },
-          "basePopulation": 8
+          "basePopulation": 4
         }
       },
       "mountain-home": {
@@ -981862,7 +981887,7 @@
               "S-mh-f193-041500|b|30.384"
             ]
           },
-          "basePopulation": 8
+          "basePopulation": 4
         }
       },
       "moon-lake": {

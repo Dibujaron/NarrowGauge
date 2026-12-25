@@ -51,8 +51,10 @@ SITES = {
                bridges=[]),
     # Dyer ore track tail (lore/dyer/plan.py -> tail.json; 2026-12-21, playthrough 2): runs on from the ore track's end
     # node (the plan's "switches" names it), a milestone (src/Progression.cs uw-sd-dyer-tail, S-yd-dt-*). Heights from
-    # its profile (0.5% down to the bumper). Run --site dy --write and plan.py first.
-    'dt': dict(plan='lore/dyer/tail.json', main='Ore track tail (milestone)', anchors={}, bridges=[]),
+    # its profile (0.5% down to the bumper). Run --site dy --write and plan.py first. trestle: the whole site is one,
+    # so no fill (up to 5 m) stands in the draw before the milestone is built (author, 2026-12-22, playthrough 4).
+    'dt': dict(plan='lore/dyer/tail.json', main='Ore track tail (milestone)', anchors={}, bridges=[],
+               trestle=True),
     # Dyer mine line (lore/dyer/mineline.py): 2 ft, standing alone from the adit into the mill's head house; its own
     # site so neither re-run renumbers the other. Heights from its profile.
     # rail_trim: the rail file stops this many metres short of the track's free end, so roadbed.py's flat bench (which
@@ -745,7 +747,7 @@ for j, (ka, kb, ti) in enumerate(segs):
         j_ = j if a.renumber else _next_s; _next_s += 0 if a.renumber else 1
         sid = f"S-yd-{a.site}-{hashlib.md5(f'{a.site}S{j_}'.encode()).hexdigest()[:4]}-{j_:04d}"
     seg = {'a': nodes[ka]['id'], 'b': nodes[kb]['id']}
-    br = on_bridge(ka, kb)
+    br = S.get('trestle', False) or on_bridge(ka, kb)
     if not br:                                               # over water: sample the segment
         _t = np.linspace(0, 1, max(3, int(math.dist(P3(ka)[[0, 2]], P3(kb)[[0, 2]]) / 2) + 1))
         br = bool(in_water(nodes[ka]['x'] + _t * (nodes[kb]['x'] - nodes[ka]['x']), nodes[ka]['z'] + _t * (nodes[kb]['z'] - nodes[ka]['z']))[0].any())
