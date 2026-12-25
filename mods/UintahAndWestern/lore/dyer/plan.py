@@ -113,7 +113,8 @@ x, z, b = beside(M, s_curve - 60, 30); features.append(('Camp ("Camp Misery")', 
 features.append(('Line end (N-vu)', *END, B_END, 0, 0))
 
 # ---- report: ground beside each track, relative to the end rail ------------------------------------------------------------
-PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRE = _tp.PRECARVE
 import rrterrain as rt
 TER = rt.Terrain(PRE if os.path.isdir(PRE) else os.path.join(ROOT, 'Terrain'))
 y_end = _e['position'][1] - 0.6                          # node y = rail + 0.6 lift

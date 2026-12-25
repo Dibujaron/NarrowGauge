@@ -5,5 +5,5 @@ tiles), so the two always build alike."""
 # The Hanna district's woods stand lower (punchlist 73, author 2026-12-17: "bring the forest lower here"): the fetched
 # cover has pinyon-pine woods on its slopes from 2,050 m (34-56% Trees at 2,050-2,200 m), kept from 2,040 m in its box.
 DESERTIFY = ['--riparian', '4', '--keep-grass', '0.35', '--keep-shrub', '0.5', '--dirt', '0.3', '--upland', '2250',
-             '--upland-box', '-61500,18000,-54500,27000,2040']
+             '--upland-box=-61500,18000,-54500,27000,2040']
 GREEN = ['--grass', '0.5', '--hollow', '1.0']

@@ -220,7 +220,8 @@ features.append(('Smelter Jct', *JCT, B_SOUTH, 0, 0))
 features.append(('Trestle end (bumper)', *TS, B_TR, 0, 0))
 
 # ---- report ---------------------------------------------------------------------------------------------------------------
-PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..', 'tools')); import terrain_paths as _tp
+PRE = _tp.PRECARVE
 import rrterrain as rt
 TER = rt.Terrain(PRE if os.path.isdir(PRE) else os.path.join(ROOT, 'Terrain'))
 ps, py = np.array(profile).T

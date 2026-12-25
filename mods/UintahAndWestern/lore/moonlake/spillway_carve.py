@@ -20,7 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import terrain_paths as tp
 from smooth import read_heights, write_heights, chunks, name
-ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true')
+ap.add_argument('--sets', default='precarve,live', help='tile sets to write: precarve, live (tools/build_world_terrain.py: precarve)')
+a = ap.parse_args()
 DIRT = 22; BANK = 1.5; BANK_W = 12.0                    # banks 1:1.5, at most 12 m wide (8 m of rise: up the dam's side of the notch)
 S = json.load(open(os.path.join(HERE, 'dam.json'))); sp = S['spillway']
 P = np.array(sp['line'], float); half = 4.0; f0, f1 = sp['floor']     # an 8 m bottom: the notch is ~10 m wide at its narrowest (the spec's 12 m was the concrete chute's)
@@ -47,7 +49,7 @@ def shape(H, tx, ty):
     return new, (bottom | bank), bottom
 
 stats = []
-for d_ in ([tp.PRECARVE, tp.LIVE] if a.write else [tp.LIVE]):
+for d_ in ([{'precarve': tp.PRECARVE, 'live': tp.LIVE}[s] for s in a.sets.split(',')] if a.write else [tp.LIVE]):
     man = json.load(open(os.path.join(d_, 'Terrain.json'))); tiles = {(t['x'], t['y']): t for t in man['tiles']}
     for tx in range(tx0, tx1 + 1):
         for ty in range(ty0, ty1 + 1):

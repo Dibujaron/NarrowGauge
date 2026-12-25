@@ -124,7 +124,8 @@ pit = {'face': 1.5, 'top': 22.0, 'parts': [
 features.append(('Ramp road (pit floor up to the bench)', *ramp_pts[1][:2], 0, 8, 85))
 
 # ---- report: ground under each track, relative to the main's rail at the switch ----------------------------------------
-PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRE = _tp.PRECARVE
 import rrterrain as rt
 TER = rt.Terrain(PRE if os.path.isdir(PRE) else os.path.join(ROOT, 'Terrain'))
 y_sw = _n['position'][1] - 0.6                           # node y = rail + 0.6 lift

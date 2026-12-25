@@ -1,0 +1,21 @@
+{
+ "_doc": "Modern or left-over earthworks erased from the terrain, re-applied by tools/build_world_terrain.py (step edits) with tools/erase_earthworks.py. args: that tool's options. Add a box here when you erase one, or the next rebuild brings it back.",
+ "erase": [
+  {
+   "name": "The first, straight Vernal Sub fill between Fort Duchesne and Roosevelt (punchlist 107, 2026-12-17). Settings recovered 2026-12-25 by fitting to the live terrain, within 2 cm rms",
+   "args": [
+    "--box",
+    "12540",
+    "11920",
+    "13200",
+    "11990",
+    "--width",
+    "60",
+    "--keep",
+    "12",
+    "--keep-max",
+    "16"
+   ]
+  }
+ ]
+}

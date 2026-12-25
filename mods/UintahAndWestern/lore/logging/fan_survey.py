@@ -12,7 +12,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import rrterrain as rt
-PRISTINE = 'C:/Users/dibuj/dev/uw-terrain-pristine'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRISTINE = _tp.PRISTINE
 ap = argparse.ArgumentParser(); ap.add_argument('sites', nargs='*', default=['ha', 'mt'])
 ap.add_argument('--r', type=float, default=4000.0); ap.add_argument('--px', type=float, default=10.0, help='metres per pixel')
 ap.add_argument('--out', default=HERE)

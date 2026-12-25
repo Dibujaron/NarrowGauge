@@ -36,14 +36,16 @@ The dependency runs one way: the map needs the base mod's 3 ft track and Kitbash
 The terrain tiles aren't in git (~2.8 GB); the repository holds everything that builds them. One command:
 
 ```
-python tools/build_world_terrain.py            # fetch, build, pits, carve
+python tools/build_world_terrain.py            # fetch, build, pits, edits, cover, carve
 python tools/build_world_terrain.py --dry      # what it would run
 ```
 
-1. **fetch**: `fetch_tiles.py --missing` fetches every tile in `Terrain/Terrain.json` that isn't on disk yet (Mapterhorn elevation, ESA WorldCover land cover). On a fresh clone that is ~4,800 tiles.
+1. **fetch**: `fetch_tiles.py --missing` fetches every tile in `Terrain/Terrain.json` that isn't in the pristine set yet, into that set (Mapterhorn elevation, ESA WorldCover land cover). On a fresh clone, or a PC set up from the release, that is ~4,900 tiles.
 2. **build**: `build_terrain.py` makes the pre-carve set from the fetched (pristine) tiles and the hand-made Myton block (`lore/terrain-survey/myton-block.tar.xz`, `tools/myton_block.py`): seams, desert land cover, creek groves, greening.
 3. **pits**: `pit_dig.py` for every `lore/**/plan.json` with a `pit` (the Nine Mile gravel pit).
-4. **carve**: `roadbed.py`, the full carve of every line, siding and yard into `Terrain/`.
+4. **edits**: hand edits that aren't pits: erased earthworks (`lore/earthworks.json`), Moon Lake's spillway and shore trees. A new hand edit to the tiles needs adding here, or a rebuild loses it.
+5. **cover**: `cover_paint.py`, land cover from every `lore/**/cover.json`.
+6. **carve**: `roadbed.py`, the full carve of every line, siding and yard into `Terrain/`.
 
 The tile sets live beside the repository (`uw-terrain-pristine`, `uw-terrain-precarve`; `tools/terrain_paths.py`, or the `UW_PRISTINE`, `UW_PRECARVE` and `UW_TERRAIN` variables). `--out DIR --compare` builds a test copy elsewhere and compares it with the real sets. `Data/Map.json` is committed and isn't rebuilt. Reproducible: heights re-fetch to within millimetres; fetched land cover differs a little at class edges from the editor's own fetch (`fetch_tiles.py`), so a build elsewhere can place scrub and grass edges a few metres differently.
 

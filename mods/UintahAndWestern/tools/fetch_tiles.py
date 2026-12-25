@@ -19,7 +19,8 @@ a manifest entry in Terrain/Terrain.json. Then run tools/build_terrain.py as aft
 Do not run it while the map editor has the U&W map open: the editor rewrites Terrain.json on save.
 
 usage: python tools/fetch_tiles.py [--list corridor.json] [--tiles="x,y;x,y"] [--workers 4] [--dry]
-       python tools/fetch_tiles.py --missing [--dry]   (every manifest tile not on disk yet: a clean clone)
+       python tools/fetch_tiles.py --missing [--dry]   (every manifest tile not in the pristine set yet, straight into
+           that set: a clean clone, or a PC set up from the release, whose Terrain/ holds carved tiles)
        python tools/fetch_tiles.py --check tile_x_y.riff   (re-fetch one tile to a temp file and compare)
 """
 import argparse, io, json, math, os, struct, sys, threading, time, urllib.request, urllib.error
@@ -38,22 +39,34 @@ UA = 'UintahAndWestern-map-tools/1.0 (terrain fetch for a Railroader map mod)'
 f32 = np.float32
 
 # ---- web ---------------------------------------------------------------------------------------
-_lock = threading.Lock(); _last = [0.0]
+# Requests are paced per server. The land cover server limits each address: about 70 quick requests brought 429 "Too
+# Many Requests" for minutes, and every tile after it failed (2026-12-25). So it gets one request every 2 s (the whole
+# map needs ~600 of its tiles), and a 429 makes every thread wait before the next request to that server.
+PACE = {'wmts.terrascope.be': 2.0}
+_hosts = {}; _hosts_lock = threading.Lock()
 def http_get(url, tries=4):
-    for k in range(tries):
-        with _lock:                                   # politeness: the game waits 250 ms per request
-            w = _last[0] + 0.25 / max(1, ARGS.workers) - time.time()
+    host = url.split('/')[2]
+    with _hosts_lock: h = _hosts.setdefault(host, {'lock': threading.Lock(), 'next': 0.0})
+    k = limited = 0
+    while True:
+        with h['lock']:                               # politeness: the game waits 250 ms per request
+            w = h['next'] - time.time()
             if w > 0: time.sleep(w)
-            _last[0] = time.time()
+            h['next'] = time.time() + PACE.get(host, 0.25 / max(1, ARGS.workers))
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=60) as r: return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (204, 404, 410): return None  # definitively missing (TileNotFoundException)
-            if k == tries - 1: raise
+            if e.code == 429 and limited < 8:
+                limited += 1; ra = e.headers.get('Retry-After') or ''
+                wait = int(ra) if ra.isdigit() else min(60 * limited, 300)
+                print(f'  {host} asks for fewer requests: waiting {wait} s', flush=True)
+                h['next'] = max(h['next'], time.time() + wait); continue
+            if k >= tries - 1: raise
         except Exception:
-            if k == tries - 1: raise
-        time.sleep(2 * (k + 1))
+            if k >= tries - 1: raise
+        k += 1; time.sleep(2 * k)
 
 # ---- tile maths (Map.Runtime.Utilities, LatLng) ------------------------------------------------
 def latlong_to_tile(lon, lat, zoom):
@@ -146,18 +159,19 @@ RGB2CLASS = {25600: 10, 16759586: 20, 16777036: 30, 15767295: 40, 16384000: 50, 
 CLASS2BIOME = np.zeros(256, np.uint8)
 for c, b in {0: 0, 10: 50, 20: 40, 30: 30, 40: 70, 50: 80, 60: 20, 70: 90, 80: 10, 90: 60, 95: 50, 100: 30}.items():
     CLASS2BIOME[c] = b
-_lc = {}; _lc_lock = threading.Lock()
+_lc = {}; _lc_lock = threading.Lock(); _lc_get = threading.Lock()
 def lc_tile(x, y, z=14):
     key = (x, y)
     with _lc_lock:
         if key in _lc: return _lc[key]
     p = os.path.join(LC_CACHE, f'{z}-{x}-{y}.png')
-    if os.path.exists(p): b = open(p, 'rb').read()
-    else:
-        b = http_get('https://wmts.terrascope.be/wmts?service=WMTS&request=GetTile&version=1.0.0&layer=esa-worldcover-map-10m-2021-v2_map'
-                     f'&style=default&tilematrixset=EPSG:3857&TileMatrix={z}&TileCol={x}&TileRow={y}&format=image/png&time=2021-01-01')
-        if b is None: raise RuntimeError(f'land cover tile {z}/{x}/{y} missing')
-        tmp = f'{p}.{threading.get_ident()}.tmp'; open(tmp, 'wb').write(b); os.replace(tmp, p)
+    with _lc_get:                                      # one thread at a time, so neighbours don't fetch the same tile twice
+        if os.path.exists(p): b = open(p, 'rb').read()
+        else:
+            b = http_get('https://wmts.terrascope.be/wmts?service=WMTS&request=GetTile&version=1.0.0&layer=esa-worldcover-map-10m-2021-v2_map'
+                         f'&style=default&tilematrixset=EPSG:3857&TileMatrix={z}&TileCol={x}&TileRow={y}&format=image/png&time=2021-01-01')
+            if b is None: raise RuntimeError(f'land cover tile {z}/{x}/{y} missing')
+            tmp = f'{p}.{threading.get_ident()}.tmp'; open(tmp, 'wb').write(b); os.replace(tmp, p)
     a = np.asarray(Image.open(io.BytesIO(b)).convert('RGBA'))
     rgb = (a[..., 0].astype(np.int64) << 16) | (a[..., 1].astype(np.int64) << 8) | a[..., 2]
     cls = np.zeros((256, 256), np.uint8)
@@ -236,7 +250,7 @@ ap.add_argument('--tiles', default='', help='"x,y;x,y" (one string: negative num
 ap.add_argument('--workers', type=int, default=4)
 ap.add_argument('--dry', action='store_true')
 ap.add_argument('--check')
-ap.add_argument('--missing', action='store_true', help='fetch every manifest tile (Terrain.json) whose file is in neither Terrain/ nor the pristine set, but the Myton block (tools/myton_block.py): a clean clone (tools/build_world_terrain.py)')
+ap.add_argument('--missing', action='store_true', help='fetch every manifest tile (Terrain.json) that is not in the pristine set into that set, but the Myton block (tools/myton_block.py). Terrain/ is neither read nor written: tools/setup.py installs carved tiles there, which are not a fetch (2026-12-25)')
 ARGS = ap.parse_args()
 os.makedirs(ELEV_CACHE, exist_ok=True); os.makedirs(LC_CACHE, exist_ok=True)
 man_path = os.path.join(LIVE, 'Terrain.json'); man = json.load(open(man_path))
@@ -257,19 +271,22 @@ have = {(e['x'], e['y']) for e in man['tiles']}
 want = [tuple(map(int, s.split(','))) for s in ARGS.tiles.split(';') if s]
 if ARGS.list or not want:
     want += [tuple(v) for v in json.load(open(ARGS.list or os.path.join(ROOT, 'corridor.json')))['tiles']]
-if ARGS.missing:                                             # the manifest's tiles with no file anywhere yet
+OUT = tp.PRISTINE if ARGS.missing else LIVE
+if ARGS.missing:                                             # the manifest's tiles the pristine set hasn't got
+    os.makedirs(OUT, exist_ok=True)
     want = sorted(t for t in have if not (abs(t[0]) <= 5 and abs(t[1]) <= 5)); have = {t for t in have if os.path.exists(os.path.join(tp.PRISTINE, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1]))))}
-todo = [t for t in dict.fromkeys(want) if t not in have and not os.path.exists(os.path.join(LIVE, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1]))))]
+todo = [t for t in dict.fromkeys(want) if t not in have and not os.path.exists(os.path.join(OUT, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1]))))]
 print(f'{len(todo)} tiles to fetch ({len(want) - len(todo)} already have)', flush=True)
 if ARGS.dry or not todo: sys.exit()
 
 done = [0]; failed = []; mlock = threading.Lock(); t0 = time.time()
 def save_manifest():
+    if ARGS.missing: return                            # these tiles are in it already
     tmp = man_path + '.tmp'; json.dump(man, open(tmp, 'w'), separators=(',', ':')); os.replace(tmp, man_path)
 def one(t):
     try:
         data, lo, hi = build(t, origin)
-        p = os.path.join(LIVE, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1])))
+        p = os.path.join(OUT, 'tile_%s_%s.riff' % (fmt(t[0]), fmt(t[1])))
         open(p + '.tmp', 'wb').write(data); os.replace(p + '.tmp', p)
         with mlock:
             man['tiles'].append({'x': t[0], 'y': t[1], 'min': lo, 'max': hi}); done[0] += 1
@@ -284,3 +301,4 @@ try:
 finally:
     with mlock: save_manifest()
 print(f'done: {done[0]} fetched, {len(failed)} failed {failed[:10]}')
+if ARGS.missing and failed: sys.exit(1)                 # build_world_terrain.py must not go on without them

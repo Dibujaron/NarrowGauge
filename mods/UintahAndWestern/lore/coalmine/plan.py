@@ -93,7 +93,8 @@ x, z, b = beside(spur, S_OFFICE, OFF_HOUSE); features.append(('Mine office (past
 features.append(('Switch on the main (N-ml)', *SW, B_SP, 0, 0))
 
 # ---- report: ground under each track, relative to the main's rail at the switch ----------------------------------------
-PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRE = _tp.PRECARVE
 import rrterrain as rt
 TER = rt.Terrain(PRE if os.path.isdir(PRE) else os.path.join(ROOT, 'Terrain'))
 y_sw = _n['position'][1] - 0.6                           # node y = rail + 0.6 lift

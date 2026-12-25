@@ -2,13 +2,16 @@
 which builds the whole shebang", and anyone, not only this machine, can reproduce it).
 
 Steps, in order (each can be skipped with --skip, or run alone with --only):
-  fetch  tools/fetch_tiles.py --missing: every tile in Terrain/Terrain.json with no file yet, from Mapterhorn and ESA
-         WorldCover (the editor's caches are shared). Not the Myton block (next step). On a fresh clone this is the
-         long one, ~5,000 tiles.
+  fetch  tools/fetch_tiles.py --missing: every tile in Terrain/Terrain.json the pristine set hasn't got, into that
+         set, from Mapterhorn and ESA WorldCover (the editor's caches are shared). Not the Myton block (next step). On
+         a fresh clone, or a PC set up from the release, this is the long one, ~5,000 tiles.
   build  tools/build_terrain.py: the pre-carve set from the pristine (fetched) tiles and the Myton block
          (lore/terrain-survey/myton-block.tar.xz): seam, desertify, creek groves, green. The old set is kept as
          <precarve>-old-<date>.
   pits   tools/pit_dig.py for every lore/**/plan.json with a "pit" (the Nine Mile gravel pit, ...).
+  edits  hand edits to the ground that aren't pits (2026-12-25; a rebuild lost them before): the earthworks erased by
+         tools/erase_earthworks.py (lore/earthworks.json), and Moon Lake's spillway and shore
+         trees (lore/moonlake).
   cover  tools/cover_paint.py: land cover painted into the pre-carve tiles along lore/**/cover.json lines (Wellington's
          Front Street: only the tiles' own Built draws as town ground).
   carve  tools/roadbed.py, full: every line, siding and yard (the rail-*.npy files in lore/terrain-survey) carved
@@ -26,7 +29,7 @@ import argparse, glob, json, os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import terrain_paths as tp
 
-STEPS = ['fetch', 'build', 'pits', 'cover', 'carve']
+STEPS = ['fetch', 'build', 'pits', 'edits', 'cover', 'carve']
 ap = argparse.ArgumentParser()
 ap.add_argument('--skip', default='', help='steps to leave out, comma separated')
 ap.add_argument('--only', default='', help='steps to run, comma separated (default: all)')
@@ -51,6 +54,9 @@ plans = sorted(p for p in glob.glob(os.path.join(tp.ROOT, 'lore', '**', 'plan.js
 cmds = {'fetch': [['fetch_tiles.py', '--missing']],
         'build': [['build_terrain.py']],
         'pits': [['pit_dig.py', '--plan', os.path.relpath(p, tp.ROOT), '--write', '--tiles', PRE] for p in plans],
+        'edits': [['erase_earthworks.py', *e['args'], '--sets', 'precarve', '--from-pristine', '--write']
+                  for e in json.load(open(os.path.join(tp.ROOT, 'lore', 'earthworks.json'), encoding='utf-8'))['erase']]
+                 + [[f'../lore/moonlake/{s}.py', '--sets', 'precarve', '--write'] for s in ('spillway_carve', 'shore_trees')],
         'cover': [['cover_paint.py', '--write', '--sets', 'precarve']],
         'carve': [['roadbed.py', '--precarve', PRE]]}
 print(f'pristine {tp.PRISTINE}\npre-carve {PRE}\nterrain {env.get("UW_TERRAIN") or tp.LIVE}')

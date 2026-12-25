@@ -14,9 +14,9 @@ carves the cuts and builds the fills into the tiles themselves:
 - Land cover on the cut and fill surfaces becomes Dirt (22, the compacted ground the game
   uses for roads and yards), so fills don't read as drifting sand.
 
-Reads heights and land cover from a pre-carve copy of the tiles (made from the live tiles on
-the first run), so reruns after the line changes don't compound. Rerun smooth.py / seam.py
-on the pre-carve copy, not the live tiles, or delete the copy to retake it.
+Reads heights and land cover from the pre-carve set (tools/build_world_terrain.py --skip carve),
+so reruns after the line changes don't compound. Rerun smooth.py / seam.py on the pre-carve
+set, not the live tiles. Without that set it stops: the live tiles are carved.
 
 Needs lore/terrain-survey/mainline-rail.npy from tools/mainline_to_map.py (the game's own
 track curve). Updates the tile headers and Terrain.json min/max.
@@ -71,12 +71,8 @@ ap.add_argument('--aa', type=float, default=0.67, help='anti-aliasing: supersamp
 a = ap.parse_args()
 
 terrain = tp.LIVE
-if not os.path.isdir(a.precarve):
-    os.makedirs(a.precarve)
-    for f in glob.glob(os.path.join(terrain, 'tile_*.riff')) + [os.path.join(terrain, 'Terrain.json')]: shutil.copy2(f, a.precarve)
-    open(os.path.join(a.precarve, 'README.txt'), 'w').write(
-        'U&W terrain tiles before tools/roadbed.py carved the main line (smooth.py, seam.py and desertify.py applied). roadbed.py reads from here.\n')
-    print('pre-carve copy made:', a.precarve)
+if not os.path.isdir(a.precarve):                            # Terrain/ is carved: taking it for the ground made old cuts permanent
+    sys.exit(f'no pre-carve set at {a.precarve}: build it with tools/build_world_terrain.py --skip carve')
 
 # every line's rail curve (2026-12-10: branches): mainline-rail.npy and rail-<tag>.npy from
 # mainline_to_map.py, carved together (each run restores the rest from the pre-carve copy)

@@ -8,7 +8,8 @@ on the original Myton block; this does the same to one spot of the built tiles: 
 inside the box (--edge m soft edge). Track is left alone: no change within --track-clear m of any track node or segment
 chord (so the carved roadbed and its cuts stay), nor on Water land cover within --protect-water m.
 
-usage: python tools/erase_earthworks.py --box X0 Z0 X1 Z1 [--width 60] [--keep 6] [--keep-max 9] [--png out.png] [--write]
+usage: python tools/erase_earthworks.py --box X0 Z0 X1 Z1 [--width 60] [--keep 6] [--keep-max 9] [--png out.png]
+       [--sets live,precarve] [--from-pristine] [--write]
 """
 import argparse, json, os, sys
 import numpy as np
@@ -30,6 +31,8 @@ ap.add_argument('--edge', type=float, default=30.0, help='soft edge outside the 
 ap.add_argument('--protect-water', type=float, default=10.0)
 ap.add_argument('--png', help='before/after hillshade of the live set')
 ap.add_argument('--write', action='store_true')
+ap.add_argument('--from-pristine', action='store_true', help='start from the fetched heights where a tile has them, so a rerun does not erase twice (not for tiles with a pit or seam)')
+ap.add_argument('--sets', default='live,precarve', help='tile sets to work on: live, precarve (comma separated)')
 a = ap.parse_args()
 x0, z0, x1, z1 = a.box
 
@@ -55,6 +58,8 @@ def run(tdir, live):
     for tx, ty in keys:
         r, c = (ty - tys[0]) * n, (tx - txs[0]) * n
         M[r:r+res, c:c+res] = read_heights(os.path.join(tdir, name(tx, ty)))
+        if a.from_pristine and os.path.exists(os.path.join(tp.PRISTINE, name(tx, ty))):
+            M[r:r+res, c:c+res] = read_heights(os.path.join(tp.PRISTINE, name(tx, ty)))
         bio = read_bio(os.path.join(tdir, name(tx, ty)))
         Wat[r:r+n, c:c+n] |= np.kron(bio == 10, np.ones((n // bio.shape[0], n // bio.shape[1]), bool))
     hole = np.isnan(M); M0 = M.copy(); M[hole] = np.nanmedian(M)
@@ -103,6 +108,7 @@ def run(tdir, live):
     json.dump(meta, open(tmp, 'w'), separators=(',', ':')); os.replace(tmp, os.path.join(tdir, 'Terrain.json'))
 
 
-run(os.path.join(ROOT, 'Terrain'), True)
-if os.path.isdir(tp.PRECARVE): run(tp.PRECARVE, False)
-else: print('no pre-carve set at', tp.PRECARVE, '(live tiles only)')
+for i, set_ in enumerate(a.sets.split(',')):
+    d_ = {'live': tp.LIVE, 'precarve': tp.PRECARVE}[set_]
+    if os.path.isdir(d_): run(d_, i == 0)                             # the picture is of the first set
+    else: print('no', set_, 'set at', d_)

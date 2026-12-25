@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import terrain_paths as tp
 from smooth import chunks, name, read_heights
 ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true')
+ap.add_argument('--sets', default='precarve,live', help='tile sets to write: precarve, live (tools/build_world_terrain.py: precarve)')
 ap.add_argument('--reach', type=float, default=150.0); ap.add_argument('--near', type=float, default=0.85); ap.add_argument('--far', type=float, default=0.2)
 ap.add_argument('--clear-track', type=float, default=14.0)
 a = ap.parse_args()
@@ -75,7 +76,7 @@ def world_noise(X, Z, cell=45.0, seed=1902):
         out += w_ * ((h(ix, iz) * (1 - sx) + h(ix + 1, iz) * sx) * (1 - sz) + (h(ix, iz + 1) * (1 - sx) + h(ix + 1, iz + 1) * sx) * sz)
     return out / 0.475                                       # unit spread (std 1), as the threshold assumes
 done = []
-for d_ in ([tp.PRECARVE, tp.LIVE] if a.write else [tp.LIVE]):
+for d_ in ([{'precarve': tp.PRECARVE, 'live': tp.LIVE}[s] for s in a.sets.split(',')] if a.write else [tp.LIVE]):
     for tx in range(int(np.floor(lo_x / size)), int(np.floor(hi_x / size)) + 1):
         for ty in range(int(np.floor(lo_z / size)), int(np.floor(hi_z / size)) + 1):
             p = os.path.join(d_, name(tx, ty))

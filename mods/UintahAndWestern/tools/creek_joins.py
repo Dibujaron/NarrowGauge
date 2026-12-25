@@ -29,7 +29,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'lore', 'terrain-survey'))
-import rrterrain as rt
+import rrterrain as rt, terrain_paths as tp
 import cost
 
 ap = argparse.ArgumentParser()
@@ -37,7 +37,7 @@ ap.add_argument('--max', type=float, default=150.0, help='m: ends this far or ne
 ap.add_argument('--min', type=float, default=5.0, help='m: nearer than this past the other water is already joined')
 ap.add_argument('--up', type=float, default=0.5, help='m: the other water may sit at most this far above the end')
 ap.add_argument('--ridge', type=float, default=2.0, help='m: ground between may rise at most this far above the end water')
-ap.add_argument('--precarve', default='C:/Users/dibuj/dev/uw-terrain-precarve')
+ap.add_argument('--precarve', default=tp.PRECARVE)
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 

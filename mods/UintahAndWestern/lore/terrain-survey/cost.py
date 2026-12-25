@@ -227,8 +227,9 @@ TEMPLATE = dict(cut_half=1.75, fill_half=2.0, rock_slope=4.0, rock_soft=1.0, ear
                 reach=80.0, du=2.5)
 
 # ---- ground: the game's own tiles (pre-carve copy), 2.5 m, kept as one stack on disk -----------
-PRECARVE = os.environ.get('UW_PRECARVE', 'C:/Users/dibuj/dev/uw-terrain-precarve')
-CACHE = os.environ.get('UW_GROUND_CACHE', 'C:/Users/dibuj/dev/uw-ground-2m5-v4')   # v4: all 5,553 tiles (2026-12-10, n3e corridor)
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRECARVE = _tp.PRECARVE
+CACHE = _tp.GROUND_CACHE   # v4: all 5,553 tiles (2026-12-10, n3e corridor)
 TILE = 500.0; K = 200; RES = TILE / K
 # 30 m whole-basin drainage box (x0, z0, x1, z1); the branches have their own (UW_DRAIN_BOX)
 DRAIN_BOX = tuple(float(v) for v in os.environ.get('UW_DRAIN_BOX', '-80000,-90000,30000,15000').split(','))

@@ -29,7 +29,8 @@ plan = json.load(open(os.path.join(HERE, 'plan.json')))
 T1 = next(t for t in plan['tracks'] if t['name'] == 'Mine spur (tipple track 1)')
 TS = next(t for t in plan['tracks'] if t['name'] == 'Supplies track')
 PF = np.array(T1['profile'])                                   # track 1's node heights by distance (yard_to_map "profile")
-PRE = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRE = _tp.PRECARVE
 TER = rt.Terrain(PRE if os.path.isdir(PRE) else os.path.join(ROOT, 'Terrain'))
 if not any(k.startswith('N-yd-cm-') for k in N): sys.exit('no N-yd-cm-* nodes: run tools/yard_to_map.py --site cm --write first')
 

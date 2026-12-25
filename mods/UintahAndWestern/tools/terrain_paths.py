@@ -14,4 +14,5 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))           
 DEV = os.path.abspath(os.path.join(ROOT, '..', '..', '..'))                      # the folder holding the repository
 PRISTINE = os.environ.get('UW_PRISTINE') or os.path.join(DEV, 'uw-terrain-pristine').replace('\\', '/')
 PRECARVE = os.environ.get('UW_PRECARVE') or os.path.join(DEV, 'uw-terrain-precarve').replace('\\', '/')
+GROUND_CACHE = os.environ.get('UW_GROUND_CACHE') or os.path.join(DEV, 'uw-ground-2m5-v4').replace('\\', '/')   # lore/terrain-survey/cost.py's 2.5 m ground
 LIVE = os.environ.get('UW_TERRAIN') or os.path.join(ROOT, 'Terrain')

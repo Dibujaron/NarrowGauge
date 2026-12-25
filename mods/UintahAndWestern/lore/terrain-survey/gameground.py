@@ -16,8 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
 import rrterrain, dem
 
-PRISTINE = os.environ.get('UW_PRISTINE', 'C:/Users/dibuj/dev/uw-terrain-pristine')
-PRECARVE = 'C:/Users/dibuj/dev/uw-terrain-precarve'   # smoothed, not carved; has the tiles the pristine fetch lacks
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'tools')); import terrain_paths as _tp
+PRISTINE = _tp.PRISTINE
+PRECARVE = _tp.PRECARVE   # smoothed, not carved; has the tiles the pristine fetch lacks
 META = os.path.join(HERE, '..', '..', 'Terrain', 'Terrain.json')
 
 class Ground:

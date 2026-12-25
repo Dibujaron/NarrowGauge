@@ -12,7 +12,8 @@ plan = json.load(open(os.path.join(HERE, 'plan.json')))
 we = json.load(open(os.path.join(HERE, '..', 'plan.json')))
 osm = json.load(open(os.path.join(HERE, '..', 'osm-site.json')))
 M = json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
-pre = 'C:/Users/dibuj/dev/uw-terrain-precarve'
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..', 'tools')); import terrain_paths as _tp
+pre = _tp.PRECARVE
 import importlib; sys.path.insert(0, os.path.join(ROOT, 'tools')); import rrterrain as rt
 PRE = rt.Terrain(pre if os.path.isdir(pre) else os.path.join(ROOT, 'Terrain')); LIVE = rt.Terrain(os.path.join(ROOT, 'Terrain'))
 

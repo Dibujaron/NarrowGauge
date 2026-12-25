@@ -46,6 +46,8 @@ in_block = lambda t: abs(t[0]) <= a.block and abs(t[1]) <= a.block
 
 # 0. new fetches into the pristine set (the live copy is as fetched until a build has run on it)
 pr = {os.path.basename(f) for f in glob.glob(os.path.join(a.pristine, 'tile_*.riff'))}
+if not pr:                                                   # a PC set up from the release: Terrain/ is carved, not as fetched
+    sys.exit(f'no pristine tiles in {a.pristine}: run tools/fetch_tiles.py --missing first (build_world_terrain.py does)')
 new = [f for f in glob.glob(os.path.join(LIVE, 'tile_*.riff')) if os.path.basename(f) not in pr and not in_block(xy(f))]
 for f in new:
     if os.path.exists(os.path.join(a.precarve, os.path.basename(f))):
@@ -109,5 +111,6 @@ open(os.path.join(out, 'README.txt'), 'w').write(
 if a.dry: print('built', out, '(not swapped in: --dry)'); sys.exit()
 old = a.precarve.rstrip('/\\') + '-old-' + datetime.date.today().isoformat()
 if os.path.isdir(old): shutil.rmtree(old)
-os.rename(a.precarve, old); os.rename(out, a.precarve)
+if os.path.isdir(a.precarve): os.rename(a.precarve, old)      # none yet on a clean clone
+os.rename(out, a.precarve)
 print(f'pre-carve set rebuilt: {a.precarve} (previous kept as {old})')
