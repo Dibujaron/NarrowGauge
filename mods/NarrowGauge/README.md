@@ -149,6 +149,29 @@ Prototype; not yet tried in game. Still to do:
 - [ ] Pick the nearest car by route, not straight-line distance.
 - [ ] **Source priority**, perhaps set by the player: when a load comes from more than one source (U&W basin coal from its own mine and from the Wellington transfer dock), which source's cars fill orders first.
 
+## Passenger lines of different gauges
+
+A narrow-gauge passenger line can start at a station on another line, with passengers changing trains there (0.9.7). The tracks don't need to connect.
+
+The station where they meet is **one station with a track span on each gauge**, not two stations. In the map editor:
+
+1. Select the station both lines share. Under **Track Spans**, create one span on each gauge's platform track.
+2. List that station on both lines. On the narrow-gauge line it must be the first or the last station.
+3. Give the main line the lowest **Order** of all the lines.
+4. Give the narrow-gauge track its own interchange. The game sends passengers only to stops whose track leads to an interchange. One set to **Equipment Only** is enough.
+
+What the mod changes, on maps with track of a non-standard gauge:
+
+- **A branch can join another branch at such a station.** The game only lets a branch join the main line. Each junction still serves one branch.
+- **Fares are paid across the change of gauge.** The game measures a fare along the track between the first span of each stop and pays nothing if no track connects them. For those rides the mod adds up the distance on each gauge. A fare the game can work out itself is unchanged.
+- **The "no track connects" warning** compares platforms of the same gauge.
+
+Passengers change trains by the game's timetable, which plans journeys with one change. Without a timetable, a car keeps passengers for any stop ticked on it, so on a narrow-gauge car tick only the stops on its own line.
+
+None of this is written to the save. If any of it fails, the game's own result is used and the error is logged.
+
+*Checked outside the game against its own line checks, not yet tried in game.*
+
 ## Not done yet
 
 - **Transloading** without a home fleet. An industry orders cars for the gauge of its own track, so a standard-gauge industry on a narrow-gauge map still gets standard cars, which spawn at the interchange and can't get there. Set the interchange and the industries it serves to one gauge.

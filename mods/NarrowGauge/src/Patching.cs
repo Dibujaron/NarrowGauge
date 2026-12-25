@@ -31,6 +31,7 @@ namespace NarrowGauge
             HomeFleetInspector.Register();
             GaugeMap.Changed += Patches.TurntableBridgeRails.OnGaugesChanged;
             GaugeMap.Changed += Patches.CrossingPadGauge.OnGaugesChanged;
+            GaugeMap.Changed += TransferFares.Clear;
             // Definitions may have loaded before this DLL: read their gauge tags on first use.
             CarGauges.MarkDirty(Model.Database.AssetPackManager.Shared);
         }
