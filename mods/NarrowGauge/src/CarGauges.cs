@@ -89,6 +89,7 @@ namespace NarrowGauge
             if (library == null) return;
             var found = new Dictionary<string, float>(StringComparer.Ordinal);
             var families = new Dictionary<string, string>(StringComparer.Ordinal);
+            var halfWidths = new Dictionary<string, float>(StringComparer.Ordinal);
             int shown = 0;
             foreach (TypedContainerItem<CarDefinition> info in library.AllCarDefinitionInfos)
             {
@@ -99,6 +100,11 @@ namespace NarrowGauge
                     {
                         string family = tag.Substring(CarFamilies.TagPrefix.Length).Trim();
                         if (family.Length > 0 && family != info.Identifier) families[info.Identifier] = family;
+                    }
+                    if (tag != null && tag.StartsWith(CarWidths.TagPrefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (CarWidths.TryParse(tag.Substring(CarWidths.TagPrefix.Length), out float width)) halfWidths[info.Identifier] = width / 2f;
+                        else Loader.LogError($"{info.Identifier}: can't read width tag \"{tag}\" (metres, 0.5 to 3)");
                     }
                 }
                 foreach (string tag in info.Metadata.Tags)
@@ -121,6 +127,7 @@ namespace NarrowGauge
                 }
             }
             CarFamilies.SetTags(families);
+            CarWidths.SetTags(halfWidths);
             bool changed;
             lock (Lock)
             {

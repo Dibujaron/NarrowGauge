@@ -72,6 +72,8 @@ A data-only equipment mod marks a narrow-gauge car with a tag in its definition'
 
 The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `gauge:2ft`, `gauge:762mm`, `gauge:0.914`). Untagged cars are standard gauge. If a DLL also registers the car with `SetCarGauge`, the DLL wins.
 
+**Narrow cars on close tracks** (0.9.8). The game takes every car as 3 m wide, whatever its model, so trains on parallel tracks collide when the track centres are 3 m apart or less. Tag a narrower car with the width of its body at its widest point, in metres: `"tags": ["gauge:762mm", "width:2.1m"]` (`width:2.1` and `width:2100mm` work too). Trains then pass when the track centres are further apart than half of one car's width plus half of the other's, so 2.1 m cars pass each other on tracks 2.2 m apart. The collision check, the auto engineer and the route search all use it. Untagged cars stay at 3 m, because the width can't be told from the gauge: many narrow-gauge cars, Kitbash's among them, are as wide as standard-gauge ones. Tag every car, locos and tenders included. The range is 0.5 to 3 m.
+
 **Shipping several gauges.** Ship one definition per gauge, a standard-gauge one and tagged narrow ones, which can share the body model. Give the narrow ones `"visibleInPlacer": false`. Players without Narrow Gauge only see the standard one, and your mod needs no dependency on this one. A tagged car can't stay hidden while this mod is loaded. Tenders are never listed in the placer anyway.
 
 **Gauge families.** To list the gauges as one car, tag every other gauge with the main definition's identifier: `"tags": ["gauge:3ft", "family:yourname/your-loco"]`. The main definition needs no tag. The placer and the equipment window then list the family once, under the main definition's name:
@@ -82,6 +84,15 @@ The tag takes any gauge name or number that `Map.json` accepts (`gauge:3ft`, `ga
 Members are still separate definitions, so orders, prices, waybills and saves see them as before. Locos with tenders: put the tenders in families too (the tender of each gauge in the family of the main gauge's tender), and pair each loco with the tender of its own gauge. A family whose main definition isn't loaded isn't grouped.
 
 Tags are read the first time anything lists car definitions after packs load or change, so Relay data scripts that add definitions are covered too.
+
+### Bundling Narrow Gauge in your mod
+
+The usual way is to list `dibujaron/narrow-gauge` in your `Info.json` dependencies and link to it. You may also carry a copy inside your own mod, so that players need only one download:
+
+1. Copy `NarrowGauge.dll`, `0Harmony.dll`, `LICENSE.txt` and `0Harmony.LICENSE.txt` into your mod's folder. Don't rename the DLLs or change them.
+2. Add the DLL to your `Info.json`: `"assemblies": ["NarrowGauge.dll"]`. If you have a DLL of your own that uses it, list `NarrowGauge.dll` first. Leave `dibujaron/narrow-gauge` out of your dependencies.
+
+If a player has more than one copy, the game runs the first one it loads and refuses the others with "Assembly 'NarrowGauge' is already loaded" in its message log. That does no harm, but the copy running may be the older one. From 0.9.8 the running copy says so in the message log if a newer one is installed. Update your copy when a new version comes out.
 
 ### The DLL API
 

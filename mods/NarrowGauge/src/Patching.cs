@@ -28,6 +28,7 @@ namespace NarrowGauge
                     modContext.Log.Error(ex, $"Failed to apply {type.Name}");
                 }
             }
+            OtherCopies.Check(modContext);
             HomeFleetInspector.Register();
             GaugeMap.Changed += Patches.TurntableBridgeRails.OnGaugesChanged;
             GaugeMap.Changed += Patches.CrossingPadGauge.OnGaugesChanged;

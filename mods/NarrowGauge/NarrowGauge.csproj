@@ -7,7 +7,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>NarrowGauge</AssemblyName>
     <RootNamespace>NarrowGauge</RootNamespace>
-    <Version>0.7.2</Version>
+    <!-- Keep in step with Info.json: OtherCopies compares it. -->
+    <Version>0.9.8</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
@@ -41,6 +42,7 @@
     <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)Info.json" DestinationFolder="$(ModOutputDir)" />
     <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\lib\net48\0Harmony.dll" DestinationFolder="$(ModOutputDir)" />
     <Copy SourceFiles="$(NuGetPackageRoot)lib.harmony\2.4.3\LICENSE" DestinationFiles="$(ModOutputDir)\0Harmony.LICENSE.txt" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\..\LICENSE" DestinationFiles="$(ModOutputDir)\LICENSE.txt" />
   </Target>
 
 </Project>
