@@ -12,7 +12,7 @@ Game facts this relies on (decompiled 2026-12-11, Railroader.dll / Map.Runtime.d
   over width + 3 and Dirt over the width. renderMesh false draws no road mesh, only the dirt: a dirt street.
 - Level crossings: on the base map, road surfaces sit about 0.1 m below the track nodes' height (nc-bryson-terrain).
 - A prop's own foundation (RectangleMapMask, enableSetHeight) flattens the ground at the prop's height. Props without
-  one (RTM's, the base game's barn) get a RectangleMask object with flattenHeightmap (HeightmapModifierKind.BlendHeight
+  one (most of Western Structures' town and farm buildings, the base game's barn) get a RectangleMask object with flattenHeightmap (HeightmapModifierKind.BlendHeight
   to the mask's height), biome Built and cutTrees.
 - A mask's biomeClass stamps that land-cover class (Map.Runtime MaskTarget.Biome): 80 Built for pads, 50 Trees for
   street trees and parks (Trees grows only poplars under the code mod, as creek_trees.py notes).
@@ -28,6 +28,7 @@ from scipy.spatial import cKDTree
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(__file__))
 import rrterrain as rt
+import zlib
 
 
 def owned_elsewhere(obj):
@@ -39,6 +40,13 @@ def owned_elsewhere(obj):
 
 CATALOG = json.load(open(os.path.join(ROOT, 'tools', 'props.json')))['props']
 FRONT_BRG = {'+z': 0.0, '+x': 90.0, '-z': 180.0, '-x': 270.0}
+
+def variant(ident, x, z, label=''):
+    """A catalog entry with `variants` (the farm sheds, barns and tool houses, which stand by the hundred) is a family:
+    pick one of its models from the prop's position, so a rerun picks the same. A labelled building takes the first."""
+    v = CATALOG[ident].get('variants')
+    if not v: return ident
+    return v[0] if label else v[zlib.crc32(f'{round(x, 3):.3f},{round(z, 3):.3f}'.encode()) % len(v)]
 
 def brg(dx, dz): return math.degrees(math.atan2(dx, dz)) % 360
 def unit(b): return np.array([math.sin(math.radians(b)), math.cos(math.radians(b))])
@@ -229,6 +237,7 @@ class Scene:
     # props ------------------------------------------------------------------------------------------------------
     def prop(self, ident, x, z, yaw, label='', folder='Town', clear=4.0, y=None, parts=None, pad=None, street_ok=None, pitch=0.0):
         """A prop with its origin at (x, z), turned yaw. parts: extra (ident, dy) stacked at the same origin."""
+        ident = variant(ident, x, z, label)
         c = CATALOG[ident]; lo, hi = np.array(c['min']), np.array(c['max'])
         for pid, _ in (parts or []):
             lo = np.minimum(lo, CATALOG[pid]['min']); hi = np.maximum(hi, CATALOG[pid]['max'])

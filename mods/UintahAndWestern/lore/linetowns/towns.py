@@ -12,8 +12,8 @@ Places (author, 2026-12-13: "populate the lineside towns and scenery objects, no
   a section house and a tool house each, the summits a snow crew's bunkhouse too.
 Vernal (lore/vernal/town/) and the farmland (farms.py) have their own scripts.
 
-Buildings: RTM's WP&Y set (depots, section houses, store, hotel), base-game houses and barns, Terrah's false fronts.
-Depots face the outermost track on their side (WP&Y depots have the track side on +x).
+Buildings: Western Structures (depots, section houses, stores, hotels, brick blocks, barns and sheds) and base-game
+houses and barns. Depots face the outermost track on their side (their track side is +x).
 """
 import sys, os, json, math, argparse, random, zlib
 import numpy as np
@@ -33,7 +33,7 @@ def outer_off(S, F, s, side, reach=16.0):
         if S.track.dist([F.P(s, side * off)])[0][0] < 0.6: best = off
     return best
 
-DEPOT_GAP = {N_ + 'wp-y-summit-station': 3.4, N_ + 'wp-y-carcross-station': 1.9, N_ + 'wp-y-whiteshore-station-1': 1.9}
+DEPOT_GAP = {WS + 'depot-small': 3.4, WS + 'depot-medium': 1.9, WS + 'depot-large': 1.9}
 def depot(S, F, s, side, ident, label):
     off = outer_off(S, F, s, side) + DEPOT_GAP[ident]
     C = F.P(s, side * off); n = F.toward_track(side, s)
@@ -115,9 +115,9 @@ if want('mm'):
     c = np.array([-38014.95, -46543.24])                  # pinned (2026-12-21): station() averages the platform segments' ends, and the main's segments there were re-cut since the town was laid out, which would shift all of it 60 m
     S = place('mm', 'Minnie Maud', box_around(c, 450)); F = Frame(S, c, 'ml', toward=82)
     rng = random.Random(3801)
-    dp, doff = depot(S, F, 45, +1, N_ + 'wp-y-summit-station', 'Minnie Maud depot')
+    dp, doff = depot(S, F, 45, +1, WS + 'depot-small', 'Minnie Maud depot')
     # stock pens on the town side, on their own house track off the main (S-sd-mm-pens, open from the start; author
-    # 2026-12-13: a passing siding is not an industry track, and the pens are not a milestone). The smaller RTM pens have
+    # 2026-12-13: a passing siding is not an industry track, and the pens are not a milestone). The loading pens have
     # a loading ramp at each end of their long axis (local x), as at Myton: one ramp's end goes to the track, 1.7 m off
     # its centre, and the pens run 40 m away from it (author, 2026-12-21, playthrough 3: they stood 90 degrees off, the
     # ramps nowhere near the track). The road swings out from 40 to 54 m round their back fence.
@@ -134,14 +134,14 @@ if want('mm'):
     lane_to_depot(S, dp)
     k = lambda sf: ks(S, F, 'road', sf)
     lots(S, rng, 'road', 'R', k(14), 1, lot=34.0)
-    s = row_g(S, 'road', 'R', k(52), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Minnie Maud store and post office', 'setback': 9.0}, 6.0,
-                                      {'id': N_ + 'wp-y-carcross-church-1', 'label': 'Minnie Maud school', 'setback': 12.0}], 0.0)
+    s = row_g(S, 'road', 'R', k(52), [{'id': WS + 'store-white', 'label': 'Minnie Maud store and post office', 'setback': 9.0}, 6.0,
+                                      {'id': WS + 'meetinghouse', 'label': 'Minnie Maud school', 'setback': 12.0}], 0.0)
     lots(S, rng, 'road', 'R', s + 6, 4, lot=34.0)
     lots(S, rng, 'road', 'L', k(110), 3, lot=34.0, back=False, setback=(9.0, 11.0))
     n = F.toward_track(1, 85)                              # section house and tool house by the depot, facing the track
-    place_free(S, N_ + 'wp-y-section-house', F.P(85, 16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(85, 16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(70, 14), n, label='Tool house', folder='Railroad', rng=rng)
-    S.prop(N_ + 'stockyard-2', *(float(v) for v in pc + (20.19 + 1.7) * pn), (brg(*-pn) - 90.0) % 360, label='Minnie Maud stock pens', folder='Stock pens', clear=1.6)
+    S.prop(WS + 'pens-loading', *(float(v) for v in pc + (20.19 + 1.7) * pn), (brg(*-pn) - 90.0) % 360, label='Minnie Maud stock pens', folder='Stock pens', clear=1.6)
     ranch(S, F.P(-175, -62), F.toward_track(-1, -175), rng, label='Olsen ranch')        # up Minnie Maud Creek, on the bench
     ranch(S, F.P(330, 66), F.toward_track(1, 330), rng, label='Lower ranch')            # down the canyon, facing the road
     meadow(S, F, (110, 400), (52, 95))
@@ -156,20 +156,20 @@ if want('mm'):
 if want('ha'):
     c, _, _ = station(M, 'harper'); S = place('ha', 'Harper', box_around(c, 450)); F = Frame(S, c, 'ml', toward=137)
     rng = random.Random(1886)
-    dp, doff = depot(S, F, 75, +1, N_ + 'wp-y-summit-station', 'Harper depot')
+    dp, doff = depot(S, F, 75, +1, WS + 'depot-small', 'Harper depot')
     S.street('road', 'Nine Mile Road', frame_lines(F, 'road', -235, 330, 44.0), 8.0, ends=(6.0, 6.0))
     S.street('ramp', 'Depot road', [tuple(F.P(10, 40.0)), tuple(F.P(45, 30.0)), tuple(F.P(75, doff + 9.5))], 6.0, ends=(0.0, 1.0))
     k = lambda sf: ks(S, F, 'road', sf)
     s = row_g(S, 'road', 'R', k(-40), [{'id': 'rr/barn', 'label': 'Old stage barn', 'setback': 12.0}, 8.0,
-                                       {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Harper Inn', 'setback': 10.0}, 6.0,
-                                       {'id': N_ + 'wp-y-carcross-general-store-red', 'label': "Lee's store and post office", 'setback': 9.0}, 4.0,
-                                       {'id': N_ + 'blacksmith-shop-2', 'label': 'Blacksmith', 'setback': 9.0}, 8.0,
-                                       {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Harper school', 'setback': 14.0}], 0.0)
+                                       {'id': WS + 'town-hotel-1', 'label': 'Harper Inn', 'setback': 10.0}, 6.0,
+                                       {'id': WS + 'store-red', 'label': "Lee's store and post office", 'setback': 9.0}, 4.0,
+                                       {'id': WS + 'wagon-shop', 'label': 'Blacksmith', 'setback': 9.0}, 8.0,
+                                       {'id': WS + 'schoolhouse', 'label': 'Harper school', 'setback': 14.0}], 0.0)
     lots(S, rng, 'road', 'R', s + 8, 4, lot=32.0)
     lots(S, rng, 'road', 'R', k(-150), 3, lot=34.0)
     # the freight house (the stage company's second barn) and the section house, between the road and the bench by the ramp
-    row_g(S, 'road', 'L', k(105), [{'id': N_ + 'wp-y-carcross-maintenance-shed', 'label': 'Freight house (the old stage barn)', 'setback': 7.0}, 10.0,
-                                   {'id': N_ + 'wp-y-section-house', 'label': 'Section house', 'setback': 7.5}], 0.0)
+    row_g(S, 'road', 'L', k(105), [{'id': WS + 'toolhouse', 'label': 'Freight house (the old stage barn)', 'setback': 7.0}, 10.0,
+                                   {'id': WS + 'section-house', 'label': 'Section house', 'setback': 7.5}], 0.0)
     # 33 m nearer the road than first laid: at 95 m the barns behind the house stood across the creek on an 8 m bluff,
     # no way to them (author, 2026-12-13, screenshot); a bridge there would hang 8 m over the house side
     ranch(S, F.P(250, 62), F.toward_track(1, 250), rng, label='Taylor ranch', barns=2)
@@ -183,14 +183,14 @@ if want('ha'):
 if want('du'):
     c, _, _ = station(M, 'dutch'); S = place('du', 'Dutch', box_around(c, 450)); F = Frame(S, c, 'ml', toward=136)
     rng = random.Random(1761)
-    dp, doff = depot(S, F, 0, -1, N_ + 'wp-y-summit-station', 'Dutch depot')
+    dp, doff = depot(S, F, 0, -1, WS + 'depot-small', 'Dutch depot')
     S.street('road', 'Nine Mile Road', frame_lines(F, 'road', -320, 250, -46.0), 8.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(-10, -46.0)), tuple(F.P(-10, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
     lane_to_depot(S, dp)
     k = lambda sf: ks(S, F, 'road', sf)
     n = F.toward_track(-1, -120)
-    place_free(S, N_ + 'wp-y-cowley-section-house', F.P(-135, -15), n, label='Crew bunkhouse', folder='Railroad', rng=rng)
-    place_free(S, N_ + 'wp-y-section-house', F.P(-95, -15), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'bunkhouse', F.P(-135, -15), n, label='Crew bunkhouse', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(-95, -15), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(-70, -13), n, label='Tool house', folder='Railroad', rng=rng)
     s = row_g(S, 'road', 'L', k(-60), [store_ff('Dutch store', v=2), 3.0, store_ff('Saloon', v=3, floor='mow21-terrah-first-floor-offset-door'), 6.0,
                                        {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0)
@@ -208,14 +208,14 @@ if want('gl'):
     rng = random.Random(1888)
     sp = spot(S, F, (-110, -20), (-14, -14), want=None, clear=4.0, size=16)
     s_d = sp[0] if sp else -60.0
-    dp, doff = depot(S, F, s_d, -1, N_ + 'wp-y-summit-station', 'Gilsonite depot')
+    dp, doff = depot(S, F, s_d, -1, WS + 'depot-small', 'Gilsonite depot')
     S.street('road', 'Gilsonite road', frame_lines(F, 'road', s_d - 120, s_d + 120, -38.0), 7.0, ends=(8.0, 8.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, -38.0)), tuple(F.P(s_d, -doff - 9.0))], 6.0, ends=(0.0, 1.0))
     lane_to_depot(S, dp)
     n = F.toward_track(-1, s_d)
-    place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 40, -16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(s_d + 40, -16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(s_d + 58, -13), n, label='Tool house', folder='Railroad', rng=rng)
-    place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s_d - 22, -12), n, folder='Railroad', rng=rng)
+    place_free(S, WS + 'coalbin', F.P(s_d - 22, -12), n, folder='Railroad', rng=rng)
     lots(S, rng, 'road', 'L', ks(S, F, 'road', s_d + 30), 2, lot=36.0, max_relief=3.0)
 
 
@@ -230,7 +230,7 @@ if want('wd'):
     rng = random.Random(1899)
     sd = 1 if local(F, *c)[1] >= 0 else -1                 # the house track's side
     so = outer_off(S, F, 0, sd, 20); n = F.toward_track(sd, 0)
-    place_free(S, N_ + 'stockyard-pens', F.P(-25, sd * (so + 24)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
+    place_free(S, WS + 'pens-shearing', F.P(-25, sd * (so + 24)), n, label='Wells Draw shearing pens', folder='Shearing pens', rng=rng, clear=6.0, max_relief=4.0)
     place_free(S, 'rr/barn', F.P(25, sd * (so + 14)), n, label='Shearing shed', folder='Shearing pens', rng=rng, clear=5.0, max_relief=3.5)
     # the wool house at the house track's level (punchlist 37, 2026-12-14: it stood 4.5 m downhill of the track, the
     # bales to be trucked up to the cars). The ground falls away on that side the whole length of the track (no bench
@@ -279,7 +279,7 @@ if want('th'):
     rng = random.Random(1906)
     r, d, sd, h0, h1 = house_side(F, 'theodore-house')
     s_d = h1 + 45
-    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-carcross-station', 'Theodore depot')
+    dp, doff = depot(S, F, s_d, sd, WS + 'depot-medium', 'Theodore depot')
     for m, ident, label in ((82, 'rr/freight-house-general', 'Theodore freight house'), (165, 'rr/barn', 'Duchesne Valley Mill & Elevator')):
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
         place_free(S, ident, F.P(s, o + sd * 11), F.toward_track(sd, s), label=label, folder='Railroad', rng=rng, clear=4.0, max_relief=3.5)
@@ -287,15 +287,15 @@ if want('th'):
     S.street('center', 'Center Street', frame_lines(F, 'center', s_d - 170, s_d + 230, sd * 160.0), 8.0, ends=(3.0, 3.0))
     k = lambda key, sf: s_near(S, key, F.P(sf, sd * 160.0)) if key == 'center' else sf
     side_a, side_b = ('L', 'R') if sd > 0 else ('R', 'L')
-    s = row_g(S, 'main', side_a, 40.0, [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Theodore Mercantile', 'setback': 8.0}, 3.0,
+    s = row_g(S, 'main', side_a, 40.0, [{'id': WS + 'store-white', 'label': 'Theodore Mercantile', 'setback': 8.0}, 3.0,
                                         {'id': 'rr/frontier-store-front-01', 'label': 'Bank of Duchesne', 'setback': 7.0}, 3.0,
                                         {'id': 'rr/frontier-store-front-02', 'label': 'Drug store', 'setback': 7.0}, 3.0,
-                                        {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Theodore Hotel', 'setback': 9.0}], 0.0)
-    row_g(S, 'main', side_b, 40.0, [{'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office', 'setback': 7.0}, 4.0,
-                                    {'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith', 'setback': 9.0}, 6.0,
+                                        {'id': WS + 'town-hotel-2', 'label': 'Theodore Hotel', 'setback': 9.0}], 0.0)
+    row_g(S, 'main', side_b, 40.0, [{'id': WS + 'post-office', 'label': 'Post office', 'setback': 7.0}, 4.0,
+                                    {'id': WS + 'blacksmith', 'label': 'Blacksmith', 'setback': 9.0}, 6.0,
                                     {'id': 'rr/school-01', 'label': 'Duchesne County Courthouse', 'setback': 14.0}], 0.0)
-    row_g(S, 'main', side_b, 210.0, [{'id': N_ + 'wp-y-carcross-church-1', 'label': 'Theodore Ward meetinghouse', 'setback': 12.0}, 10.0,
-                                     {'id': N_ + 'wp-y-carcross-church-2', 'label': 'Theodore school', 'setback': 14.0}], 0.0)
+    row_g(S, 'main', side_b, 210.0, [{'id': WS + 'meetinghouse', 'label': 'Theodore Ward meetinghouse', 'setback': 12.0}, 10.0,
+                                     {'id': WS + 'schoolhouse', 'label': 'Theodore school', 'setback': 14.0}], 0.0)
     sc = s_near(S, 'center', F.P(s_d + 30, sd * 160.0))
     for sid in ('L', 'R'):
         lots(S, rng, 'center', sid, sc + 20, 5, lot=34.0)
@@ -312,19 +312,19 @@ def small_town(code, name, c, line, seed, store, lots_n=(3, 2), school=True, roa
     sd, sp = first, spot(S, F, (-60, 60), (first * 14, first * 14), want=None, clear=4.0, size=16)
     if not sp: sd, sp = -first, spot(S, F, (-60, 60), (-first * 14, -first * 14), want=None, clear=4.0, size=16)
     s_d = sp[0] if sp else 0.0
-    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', f'{name} depot')
+    dp, doff = depot(S, F, s_d, sd, WS + 'depot-small', f'{name} depot')
     S.street('road', f'{name} road', frame_lines(F, 'road', s_d + road[0], s_d + road[1], sd * 40.0), 7.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 40.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
     lane_to_depot(S, dp)
     side_out = 'R' if sd > 0 else 'L'
     kb = lambda sf: ks(S, F, 'road', sf)
-    items = [{'id': N_ + store, 'label': f'{name} store and post office', 'setback': 9.0}]
-    if school: items += [8.0, {'id': N_ + 'wp-y-carcross-church-2', 'label': f'{name} school', 'setback': 13.0}]
+    items = [{'id': WS + store, 'label': f'{name} store and post office', 'setback': 9.0}]
+    if school: items += [8.0, {'id': WS + 'schoolhouse', 'label': f'{name} school', 'setback': 13.0}]
     s = row_g(S, 'road', side_out, kb(s_d - 30), items, 0.0)
     lots(S, rng, 'road', side_out, s + 8, lots_n[0], lot=34.0)
     lots(S, rng, 'road', side_out, kb(s_d - 60), lots_n[1], lot=34.0, direction=-1)
     n = F.toward_track(sd, s_d + 50)
-    place_free(S, N_ + 'wp-y-section-house', F.P(s_d + 50, sd * 16), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(s_d + 50, sd * 16), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(s_d + 66, sd * 13), n, label='Tool house', folder='Railroad', rng=rng)
     return S, F
 
@@ -335,23 +335,23 @@ def mill_buildings(S, F, rail, name, seed):
     r = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy'))[:, :2]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
     sd = 1 if local(F, *r[len(r) // 2])[1] >= 0 else -1; rng = random.Random(seed)
-    for m, back, ident, label in ((90, 14, N_ + 'wp-y-carcross-maintenance-shed', f'{name} mill'), (140, 12, 'rr/coal-dealer-shed', 'Lumber shed'),
+    for m, back, ident, label in ((90, 14, WS + 'toolhouse', f'{name} mill'), (140, 12, 'rr/coal-dealer-shed', 'Lumber shed'),
                                   (175, 12, 'rr/coal-dealer-shed', 'Lumber shed'), (60, 40, 'rr/utility-shed', 'Mill office'),
-                                  (115, 45, N_ + 'wp-y-carcross-shed', 'Planing shed')):
+                                  (115, 45, WS + 'shed', 'Planing shed')):
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s_, o = local(F, x, z)
         q = place_free(S, ident, F.P(s_, o + sd * back), F.toward_track(sd, s_), label=label, folder='Sawmill', rng=rng, clear=4.0, max_relief=3.5)
         if q is not None: q['kp'] = S.prefix + 'm'
     S.extra_prefixes = getattr(S, 'extra_prefixes', []) + [S.prefix + 'm']
 
-if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, 'wp-y-carcross-general-store-red')
-if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'wp-y-carcross-general-store', (4, 3))
+if want('bl'): small_town('bl', 'Bridgeland', (-17528.8, -2719.4), 'rv', 1907, 'store-red')
+if want('tbn'): small_town('tbn', 'Tabiona', (-55022, 17782), 'rv', 1909, 'store-white', (4, 3))
 if want('hn'):
-    S, F = small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'wp-y-carcross-general-store-red', (2, 2), road=(-120, 120), radius=950)   # 300 m short of the line's end
+    S, F = small_town('hn', 'Hanna', (-59453, 23103), 'rv', 1910, 'store-red', (2, 2), road=(-120, 120), radius=950)   # 300 m short of the line's end
     # (the Hanna Lumber Co.'s mill is lore/sawmills/scenery.py's now, on its own yard: 2026-12-16)
-if want('up'): small_town('up', 'Upalco', (-13276, 9291), 'mh', 1911, 'wp-y-carcross-general-store-red', (3, 2), first=1, road=(-200, 30))   # stops short of the creek east of the depot
-if want('al'): small_town('al', 'Altamont', (-19052, 18333), 'mh', 1912, 'wp-y-carcross-general-store', (4, 3))
+if want('up'): small_town('up', 'Upalco', (-13276, 9291), 'mh', 1911, 'store-red', (3, 2), first=1, road=(-200, 30))   # stops short of the creek east of the depot
+if want('al'): small_town('al', 'Altamont', (-19052, 18333), 'mh', 1912, 'store-white', (4, 3))
 if want('mth'):
-    S, F = small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'wp-y-carcross-general-store-red', (3, 2), radius=950)
+    S, F = small_town('mth', 'Mountain Home', (-27728, 22747), 'mh', 1913, 'store-red', (3, 2), radius=950)
     # (the Mountain Home Lumber Co.'s mill is lore/sawmills/scenery.py's now, up the Moon Lake line at mu 15.5-16: 2026-12-16)
 
 # Moon Lake: the dam builders' camp at the end of the Mountain Home Branch (second stage), by the dam's west end
@@ -367,14 +367,14 @@ if want('ml'):
     sd, sp = 1, spot(S, F, (-40, 40), (14, 14), want=None, clear=4.0, size=16)
     if not sp: sd, sp = -1, spot(S, F, (-40, 40), (-14, -14), want=None, clear=4.0, size=16)
     s_d = sp[0] if sp else 0.0
-    dp, doff = depot(S, F, s_d, sd, N_ + 'wp-y-summit-station', 'Moon Lake depot')
+    dp, doff = depot(S, F, s_d, sd, WS + 'depot-small', 'Moon Lake depot')
     road = (s_d - dn * 250, end - dn * 3)                  # back toward Mountain Home past the camp; stops at the end of track
     S.street('road', 'Moon Lake camp road', frame_lines(F, 'road', road[0], road[1], sd * 32.0), 6.0, ends=(6.0, 6.0))
     S.street('lane', 'Depot lane', [tuple(F.P(s_d, sd * 32.0)), tuple(F.P(s_d, sd * (doff + 9.0)))], 6.0, ends=(0.0, 1.0))
     lane_to_depot(S, dp)
     # the end of track is only ~110 m past the depot, so the camp strings out back along the road from the depot
-    camp = [(N_ + 'wp-y-carcross-shed', "Engineer's office", 45), (N_ + 'wp-y-section-house', 'Cook house', -40),
-            (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -80), (N_ + 'wp-y-cowley-section-house', 'Bunkhouse', -120),
+    camp = [(WS + 'shed', "Engineer's office", 45), (WS + 'section-house', 'Cook house', -40),
+            (WS + 'bunkhouse', 'Bunkhouse', -80), (WS + 'bunkhouse', 'Bunkhouse', -120),
             ('rr/utility-shed', 'Commissary', 85), ('rr/rural-house-01', 'Cabin', -160), ('rr/1860s-farm-house', 'Cabin', -190),
             ('rr/rural-house-01', 'Cabin', -215)]
     for ident, label, m in camp:                           # m: metres from the depot toward the end of track
@@ -405,7 +405,7 @@ if want('nu'):
         if sp and best is None: best = sp
     if best:
         s0, o0 = best[0], best[1]; sd = int(np.sign(o0))
-        place_free(S, N_ + 'stockyard-2', F.P(s0, o0), F.toward_track(sd, s0), label='Nutter shipping pens', folder='Ranch', rng=rng, clear=6.0, max_relief=4.0)
+        place_free(S, WS + 'pens-loading', F.P(s0, o0), F.toward_track(sd, s0), label='Nutter shipping pens', folder='Ranch', rng=rng, clear=6.0, max_relief=4.0)
         pens = F.P(s0, o0); hq = None
         for sp in [spot(S, F, (s0 + a_, s0 + a_ + 40), sorted((o0 + sd * 20, o0 + sd * 90)), clear=10.0, creek=8.0, size=30, step=6.0) for a_ in (40, -80)]:
             if sp and hq is None: hq = sp
@@ -426,7 +426,7 @@ if want('gli'):                                          # Gilsonite Draw Mine (
     for m, back, ident, label, relief in [
             (95, 10, 'rr/freight-house-general', 'Sacking house', 3.5),
             (122, 9, WSG + 'wagon', 'Ore wagon', 2.0),
-            (125, 32, N_ + 'wp-y-carcross-shed', 'Mine shed', 3.5),
+            (125, 32, WS + 'shed', 'Mine shed', 3.5),
             (60, 30, 'rr/utility-shed', 'Mine office', 3.5),
             (10, 60, WSG + 'headframe', 'No. 1 shaft', 3.0), (27, 58, WSG + 'dump', 'No. 1 dump', 4.0),
             (75, 64, WSG + 'headframe', 'No. 2 shaft', 3.0), (92, 62, WSG + 'dump', 'No. 2 dump', 4.0),
@@ -447,14 +447,14 @@ if want('fdi'):                                            # Fort Duchesne: the 
         (100, 10, 'rr/freight-house-general', 'Quartermaster storehouse'),
         (165, 10, 'rr/coal-dealer-shed', 'Quartermaster coal shed')], 1886)
 if want('gfi'):                                            # Grasshopper Flat tie camp (author, 2026-12-13: "bare"): tie stacks
-    LP = 'rtm.mow.aggregate-lumber-pack/lumber-planks'     # and a lumber pile on the house track, the tie mill, the camp
+    LP = 'dibujaron/ws-lumber-stack'     # and a lumber pile on the house track, the tie mill, the camp
     beside_house('gfi', 'Grasshopper Flat Tie Camp', 'gf-tiecamp', 'vu', [   # behind; spans: ties 40-90 m, lumber 95-140 m
-        (48, 6, LP, 'Tie stack'), (60, 6, LP, 'Tie stack'), (72, 6, LP, 'Tie stack'), (84, 6, LP, 'Tie stack'),
+        (48, 6, WS + 'tie-stack', 'Tie stack'), (60, 6, WS + 'tie-stack', 'Tie stack'), (72, 6, WS + 'tie-stack', 'Tie stack'), (84, 6, WS + 'tie-stack', 'Tie stack'),
         (104, 6, LP, 'Lumber pile'), (118, 6, LP, 'Lumber pile'), (132, 6, LP, 'Lumber pile'),
-        (70, 28, N_ + 'wp-y-carcross-maintenance-shed', 'Tie mill'),
-        (115, 30, N_ + 'wp-y-carcross-shed', 'Lumber shed'),
-        (40, 55, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
-        (85, 60, N_ + 'wp-y-section-house', 'Cook shack'),
+        (70, 28, WS + 'toolhouse', 'Tie mill'),
+        (115, 30, WS + 'shed', 'Lumber shed'),
+        (40, 55, WS + 'bunkhouse', 'Bunkhouse'),
+        (85, 60, WS + 'section-house', 'Cook shack'),
         (130, 58, 'rr/utility-shed', 'Camp office'),
         (150, 40, 'rr/utility-shed', 'Saw filer\'s shed')], 1908)
 
@@ -465,9 +465,9 @@ DECK, JAM = 'dibujaron/ws-logging-deck', 'dibujaron/ws-logging-jammer'
 if want('lgml'):                                           # Moraine Spur Landing, the woods camp (stub lgm-lower off lgm1)
     beside_house('lgml', 'Moraine Spur Landing', 'lgm-lower', 'lgm1', [
         (30, 7, DECK, 'Log deck'), (50, 4.2, JAM, 'Gin-pole loader'), (72, 7, DECK, 'Log deck'), (88, 7, DECK, 'Log deck'),
-        (25, 36, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (55, 40, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'),
-        (85, 38, N_ + 'wp-y-section-house', 'Cook house'), (110, 30, N_ + 'wp-y-carcross-shed', 'Camp office'),
-        (5, 30, 'rr/utility-shed', "Saw filer's shed"), (120, 55, 'rtm.mow.rex-house-pack4/rex-am-barn', 'Horse barn'),
+        (25, 36, WS + 'bunkhouse', 'Bunkhouse'), (55, 40, WS + 'bunkhouse', 'Bunkhouse'),
+        (85, 38, WS + 'section-house', 'Cook house'), (110, 30, WS + 'shed', 'Camp office'),
+        (5, 30, 'rr/utility-shed', "Saw filer's shed"), (120, 55, 'dibujaron/ws-farmbarn', 'Horse barn'),
         (140, 75, 'rr/utility-shed', 'Powder house')], 1910)
 if want('lgmu'):                                           # Ridge Landing (stub lgm-upper off lgm2)
     beside_house('lgmu', 'Ridge Landing', 'lgm-upper', 'lgm2', [
@@ -481,9 +481,9 @@ if want('lghl'):                                           # Hanna Draw Landing 
 if want('lghu'):                                           # North Fork Landing and the Hanna woods camp (stub lgh-upper off lgh2)
     beside_house('lghu', 'North Fork Landing', 'lgh-upper', 'lgh2', [
         (30, 7, DECK, 'Log deck'), (50, 4.2, JAM, 'Gin-pole loader'), (72, 7, DECK, 'Log deck'), (88, 7, DECK, 'Log deck'),
-        (25, 36, N_ + 'wp-y-cowley-section-house', 'Bunkhouse'), (60, 38, N_ + 'wp-y-section-house', 'Cook house'),
-        (95, 32, N_ + 'wp-y-carcross-shed', 'Camp office'), (5, 30, 'rr/utility-shed', "Saw filer's shed"),
-        (120, 50, 'rtm.mow.rex-house-pack4/rex-am-barn', 'Horse barn'), (140, 70, 'rr/utility-shed', 'Powder house')], 1911)
+        (25, 36, WS + 'bunkhouse', 'Bunkhouse'), (60, 38, WS + 'section-house', 'Cook house'),
+        (95, 32, WS + 'shed', 'Camp office'), (5, 30, 'rr/utility-shed', "Saw filer's shed"),
+        (120, 50, 'dibujaron/ws-farmbarn', 'Horse barn'), (140, 70, 'rr/utility-shed', 'Powder house')], 1911)
 
 
 # ===================================================================================================================
@@ -513,23 +513,23 @@ if want('ro'):
     S.street('100e-s', '100 East', [tuple(q) for q in run] + [(F.xz[np.argmin(abs(F.xz[:, 1] - ZM)), 0], ZM)], 10.0, ends=(3.0, 0.0), running=True)
     # depot: west of the main, north of the Main Street crossing, facing the track
     s_m = local(F, xing(ZM), ZM)[0]
-    dp, doff = depot(S, F, s_m + 75, -1, N_ + 'wp-y-whiteshore-station-1', 'Roosevelt depot')
+    dp, doff = depot(S, F, s_m + 75, -1, WS + 'depot-large', 'Roosevelt depot')
     S.street('depot', 'Depot Street', [tuple(F.P(s_m + 35, -30.0)), tuple(F.P(s_m + 120, -30.0)), (XC + BLK, F.P(s_m + 120, -30.0)[1])], 8.0)
     def sx(key, x): return S.s_of(key, x=x)
     def sz(key, z): return S.s_of(key, z=z)
-    row_g(S, 'main', 'L', sx('main', XC + 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-red', 'label': 'Roosevelt State Bank'},
-          T_ + 'terrah-1-story-urban-shop-green', 1.0, store_ff('Drug store', v=2), 0.4, store_ff('Hardware', v=1), 2.0,
-          {'id': N_ + 'wp-y-carcross-general-store', 'label': 'Roosevelt Mercantile'}, 3.0, store_ff('Saloon', v=3, floor='mow21-terrah-first-floor-offset-door'),
-          3.0, {'id': N_ + 'wp-y-carcross-hotel', 'label': 'Roosevelt Hotel'}], 9.0)
-    row_g(S, 'main', 'R', sx('main', XC + 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-blue', 'label': 'Cafe'}, 1.0,
+    row_g(S, 'main', 'L', sx('main', XC + 5.5), [{'id': WS + 'block-2-red-corner-left', 'label': 'Roosevelt State Bank'},
+          WS + 'block-1-buff', 1.0, store_ff('Drug store', v=2), 0.4, store_ff('Hardware', v=1), 2.0,
+          {'id': WS + 'store-white', 'label': 'Roosevelt Mercantile'}, 3.0, store_ff('Saloon', v=3, floor='mow21-terrah-first-floor-offset-door'),
+          3.0, {'id': WS + 'town-hotel-2', 'label': 'Roosevelt Hotel'}], 9.0)
+    row_g(S, 'main', 'R', sx('main', XC + 5.5), [{'id': WS + 'block-1-brown-corner', 'label': 'Cafe'}, 1.0,
           store_ff('Meat market', v=2), 0.4, store_ff('Barber', v=1, floor='mow21-terrah-first-floor-offset-door'), 3.0,
-          {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office'}, 3.0, store_ff('Land office', v=3), 4.0,
+          {'id': WS + 'post-office', 'label': 'Post office'}, 3.0, store_ff('Land office', v=3), 4.0,
           {'id': 'rr/frontier-store-front-01', 'label': 'Furniture and undertaking'}], 9.0)
-    row_g(S, 'main', 'L', sx('main', XC - 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-blue', 'label': 'Uintah Basin Co-op'}, 2.0,
+    row_g(S, 'main', 'L', sx('main', XC - 5.5), [{'id': WS + 'block-2-brown-corner', 'label': 'Uintah Basin Co-op'}, 2.0,
           store_ff('Millinery', v=2), 3.0, {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0, direction=-1)
     row_g(S, 'main', 'R', sx('main', XC - 5.5), [{'id': 'rr/barn', 'label': 'Livery stable', 'setback': 11.0}, 4.0,
-          {'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith'}, 3.0, store_ff('Harness shop', v=1)], 9.0, direction=-1)
-    row_g(S, '100n', 'L', sx('100n', XC + BLK / 2 - 20), [{'id': T_ + 'mow21-terrah-church', 'label': 'Roosevelt Ward meetinghouse', 'setback': 18.0}], 0.0)
+          {'id': WS + 'blacksmith', 'label': 'Blacksmith'}, 3.0, store_ff('Harness shop', v=1)], 9.0, direction=-1)
+    row_g(S, '100n', 'L', sx('100n', XC + BLK / 2 - 20), [{'id': WS + 'tabernacle', 'label': 'Roosevelt Ward meetinghouse', 'setback': 18.0}], 0.0)
     row_g(S, '200n', 'L', sx('200n', XC - BLK + 10), [{'id': 'rr/school-01', 'label': 'Roosevelt school', 'setback': 18.0}], 0.0)
     for key, side, x0, x1 in (('100n', 'L', XC - 2 * BLK + 6, XC - 6), ('100n', 'R', XC - 2 * BLK + 6, XC - 6), ('100n', 'R', XC + 6, XC + BLK - 6),
                               ('200n', 'R', XC - 2 * BLK + 6, XC - 6), ('200n', 'R', XC + 6, XC + BLK - 6), ('200n', 'L', XC - BLK + 6, XC + BLK - 6),
@@ -540,7 +540,7 @@ if want('ro'):
         d_ = 1 if z1 > z0 else -1; nlot = max(1, int(abs(z1 - z0) // 32)); lots(S, rng, key, side, sz(key, z0), nlot, lot=abs(z1 - z0) / nlot, direction=d_)
     # east of the tracks: the elevator men's and section men's houses, the section house
     n = F.toward_track(1, s_m + 60)
-    place_free(S, N_ + 'wp-y-section-house', F.P(s_m + 60, 22), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(s_m + 60, 22), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(s_m + 80, 20), n, label='Tool house', folder='Railroad', rng=rng)
     for key in ('main', '100n', '100w', 'center', '100e', '200n'):
         for side in ('L', 'R'): S.street_trees(key, side, 0.0, S.streets[key]['s'][-1])
@@ -564,24 +564,24 @@ if want('ro'):
 if want('fd'):
     c, _, _ = station(M, 'fort-duchesne'); S = place('fd', 'Fort Duchesne', (c[0] - 650, c[1] - 650, c[0] + 350, c[1] + 300))
     F = Frame(S, c, 'vs', toward=83); rng = random.Random(1886)
-    dp, doff = depot(S, F, 0, +1, N_ + 'wp-y-summit-station', 'Fort Duchesne depot')
+    dp, doff = depot(S, F, 0, +1, WS + 'depot-small', 'Fort Duchesne depot')
     PG = np.array([c[0] - 420.0, c[1] - 430.0])            # the parade ground's middle (the real post lies about here)
     S.street('road', 'Agency Road', [tuple(F.P(-30, doff + 10)), tuple(F.P(-60, 40.0)), (PG[0] + 140, PG[1] + 130), (PG[0] + 75, PG[1] + 75)], 8.0, ends=(1.0, 0.0))
     S.street('pn', 'Officers Row', [(PG[0] - 80, PG[1] + 75), (PG[0] + 75, PG[1] + 75)], 8.0, ends=(3.0, 0.0))
     S.street('pe', 'Post road east', [(PG[0] + 75, PG[1] + 75), (PG[0] + 75, PG[1] - 80)], 8.0, ends=(0.0, 3.0))
     S.street('ps', 'Barracks Row', [(PG[0] + 75, PG[1] - 80), (PG[0] - 80, PG[1] - 80)], 8.0, ends=(0.0, 3.0))
-    row_g(S, 'pn', 'L', 12.0, [{'id': N_ + 'cass-company-house', 'label': "Commanding officer's quarters"}, 10.0, N_ + 'cass-company-house-green-trim', 10.0,
-                            N_ + 'cass-company-house-red-trim', 10.0, N_ + 'cass-company-house'], 12.0)
-    row_g(S, 'ps', 'L', 15.0, [{'id': N_ + 'wp-y-cowley-section-house', 'label': 'Barracks'}, 8.0, {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Barracks'},
+    row_g(S, 'pn', 'L', 12.0, [{'id': WS + 'house-buff', 'label': "Commanding officer's quarters"}, 10.0, WS + 'house-green', 10.0,
+                            WS + 'house-red', 10.0, WS + 'house-buff'], 12.0)
+    row_g(S, 'ps', 'L', 15.0, [{'id': WS + 'bunkhouse', 'label': 'Barracks'}, 8.0, {'id': WS + 'bunkhouse', 'label': 'Barracks'},
                             8.0, {'id': 'rr/freight-house-general', 'label': 'Quartermaster and commissary', 'setback': 10.0}], 10.0)
-    row_g(S, 'pe', 'L', 30.0, [{'id': 'rr/telegraph-office', 'label': 'Agency office'}, 12.0, {'id': N_ + 'wp-y-carcross-church-1', 'label': 'Agency school'}], 10.0)
-    row_g(S, 'road', 'R', 140.0, [{'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Uintah trading post', 'setback': 9.0}, 10.0,
+    row_g(S, 'pe', 'L', 30.0, [{'id': 'rr/telegraph-office', 'label': 'Agency office'}, 12.0, {'id': WS + 'meetinghouse', 'label': 'Agency school'}], 10.0)
+    row_g(S, 'road', 'R', 140.0, [{'id': WS + 'store-red', 'label': 'Uintah trading post', 'setback': 9.0}, 10.0,
                                {'id': 'rr/barn', 'label': 'Agency stables', 'setback': 12.0}], 0.0)
     ring = [(PG[0] - 62, PG[1] - 62), (PG[0] + 62, PG[1] - 62), (PG[0] + 62, PG[1] + 62), (PG[0] - 62, PG[1] + 62), (PG[0] - 62, PG[1] - 52)]
     S.trees(ring, 4.0, 'Parade ground poplars', folder='Post', clear=6.0)
     S.trees([(PG[0], PG[1] - 55), (PG[0], PG[1] + 55)], 104.0, 'Parade ground', folder='Post', clear=4.0, biome=30)
     n = F.toward_track(1, 50)
-    place_free(S, N_ + 'wp-y-section-house', F.P(55, 15), n, label='Section house', folder='Railroad', rng=rng)
+    place_free(S, WS + 'section-house', F.P(55, 15), n, label='Section house', folder='Railroad', rng=rng)
     place_free(S, 'rr/utility-shed', F.P(73, 13), n, label='Tool house', folder='Railroad', rng=rng)
 
 
@@ -597,8 +597,8 @@ if want('dy'):
     # No boarding house, bunkhouse or company store (2026-12-21, playthrough 2, author: "an awkward row of false-fronts
     # ... unrealistic"): the three stood shoulder to shoulder facing the track, a main street in a mining camp.
     camp = [('rr/telegraph-office', 'Mine office'),
-            (N_ + 'cass-company-house-green-trim', "Superintendent's house"), (N_ + 'wp-y-section-house', 'Section house'),
-            ('rr/utility-shed', 'Powder house'), (N_ + 'wp-y-carcross-coal-bin', 'Coal bin')]
+            (WS + 'house-green', "Superintendent's house"), (WS + 'section-house', 'Section house'),
+            ('rr/utility-shed', 'Powder house'), (WS + 'coalbin', 'Coal bin')]
     for k, (ident, label) in enumerate(camp, start=3):    # from 3: the three dropped kept their slots, the rest keep theirs
         for side in (1, -1):                               # the downhill side first (runaround's side), then above
             sp = spot(S, F, (-60 + 30 * k - 40, -60 + 30 * k + 40), (side * 16, side * 40), clear=6.0, size=12, step=4.0)
@@ -614,7 +614,6 @@ if want('dy'):
 # What fills each tank (punchlist 50, author 2026-12-16): with a creek within 450 m, a pump house on its bank (the pipe up to the tank is buried), door
 # toward the tank; on a dry bench, a windmill over a well near the tank, its wheel to the west wind.
 def pump_for_tank(S, t, rng):
-    WS = 'dibujaron/ws-waterstop-'
     def score(pts, size):
         q = [p + np.array((a, b)) for p in pts for a in (-size / 2, size / 2) for b in (-size / 2, size / 2)]
         return np.ptp([S.ground.h(*c) for c in q])
@@ -627,12 +626,12 @@ def pump_for_tank(S, t, rng):
         cands = sorted(bank, key=lambda c: np.hypot(*(c - t)))[:40]
         best = min(cands, key=lambda c: score([c], 7.0) + 0.01 * np.hypot(*(c - t)))
         n = (t - best) / max(np.hypot(*(t - best)), 1e-6)
-        p = place_free(S, WS + 'pumphouse', best, n, label='Pump house', folder='Railroad', rng=rng, clear=12.0, max_relief=2.5)
+        p = place_free(S, WS + 'waterstop-pumphouse', best, n, label='Pump house', folder='Railroad', rng=rng, clear=12.0, max_relief=2.5)
         if p: S.notes.append(f'pump house {np.hypot(*(best - t)):.0f} m from the tank, on the creek'); return p
     near = grid[(np.hypot(*(grid - t).T) <= 45.0) & (trk >= 12.0) & (gap >= 6.0)]
     if not len(near): S.notes.append('no room for a pump by the tank'); return None
     best = min(near, key=lambda c: score([c], 4.5) + 0.02 * np.hypot(*(c - t)))
-    p = place_free(S, WS + 'windmill', best, np.array((-1.0, 0.0)), label='Windmill', folder='Railroad', rng=rng, clear=10.0, max_relief=2.0)
+    p = place_free(S, WS + 'waterstop-windmill', best, np.array((-1.0, 0.0)), label='Windmill', folder='Railroad', rng=rng, clear=10.0, max_relief=2.0)
     if p: S.notes.append(f'windmill {np.hypot(*(best - t)):.0f} m from the tank (no creek within 450 m)')
     return p
 
@@ -663,11 +662,11 @@ for code, (name, summit) in CAMPS.items():
             if best is None or cost < best[0]: best = (cost, sp)
     if not best: print(f'{name}: no level ground for a camp'); continue
     s0, o0 = best[1]; sd = int(np.sign(o0)); n = F.toward_track(sd, s0)
-    place_free(S, N_ + 'wp-y-section-house', F.P(s0, o0 + sd * 2), n, label='Section house', folder='Railroad', rng=rng, clear=7.0)
+    place_free(S, WS + 'section-house', F.P(s0, o0 + sd * 2), n, label='Section house', folder='Railroad', rng=rng, clear=7.0)
     place_free(S, 'rr/utility-shed', F.P(s0 + 16, o0), n, label='Tool house', folder='Railroad', rng=rng, clear=6.0)
     if summit:
-        place_free(S, N_ + 'wp-y-cowley-section-house', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
-    cb = place_free(S, N_ + 'wp-y-carcross-coal-bin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
+        place_free(S, WS + 'bunkhouse', F.P(s0 - 20, o0 + sd * 3), n, label='Snow crew bunkhouse', folder='Railroad', rng=rng, clear=7.0)
+    cb = place_free(S, WS + 'coalbin', F.P(s0 + 6, o0 + sd * 10), n, folder='Railroad', rng=rng, clear=8.0)
     if cb is not None and not summit:
         # only the summit camps, with a snow crew to keep warm, keep a coal bin (author, 2026-12-20, playthrough 1: "we
         # overuse the coal-bunker prop"); placed and dropped, so the generator's draws and the rest of the camp stay put
@@ -690,7 +689,7 @@ for code, S in SCENES.items():
     zs = [p['z'] for p in S.props] + [q[1] for st in S.streets.values() for q in st['P']]
     if xs:
         cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2; r = max(max(xs) - min(xs), max(zs) - min(zs)) / 2 + 60
-        draw(S, os.path.join(HERE, f'{code}.jpg'), f'{S.prefix_name}: red Western Structures, blue RTM, green base game; tan dirt roads; '
+        draw(S, os.path.join(HERE, f'{code}.jpg'), f'{S.prefix_name}: red Western Structures, green base game; tan dirt roads; '
              'light green meadow, dark green poplars', box=(cx - r, cz - r, cx + r, cz + r))
 print(f'{bad} problems')
 

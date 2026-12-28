@@ -29,7 +29,7 @@ Game km 56.2-56.7, left of the main (west, facing up-km), across from the Sheep 
 
 ## Scenery
 
-`scenery.py --write` → Map.json objects `nm-*` (folder Fnm), open from the start. The base game's stone hopper as the loading bin over the lead and track 2 at s 360, dump trucks at the ramp, in the hole and on the middle tier, portable conveyors at the faces, the truck scale on the ramp road's level run onto the bench, with the pit office (linemen's tool shed) beside it, RTM gravel piles, the Rex tractor on the upper tier, and the WP&Y section house at the camp. Each prop is snapped to level ground on its floor, at least 6-10 m from any track. No steam shovel exists in the base game or RTM.
+`scenery.py --write` → Map.json objects `nm-*` (folder Fnm), open from the start. The base game's stone hopper as the loading bin over the lead and track 2 at s 360, dump trucks at the ramp, in the hole and on the middle tier, portable conveyors at the faces, the truck scale on the ramp road's level run onto the bench, with the pit office (linemen's tool shed) beside it, gravel piles (`ws-gravel-pile`), a dump truck on the upper tier, and a section house (`ws-section-house`) at the camp. Each prop is snapped to level ground on its floor, at least 6-10 m from any track. No steam shovel exists in the base game.
 
 ## Industry
 

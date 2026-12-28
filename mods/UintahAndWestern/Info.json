@@ -12,8 +12,7 @@
             "rr/game >=0.6.3",
             "dibujaron/narrow-gauge >=0.9.6",
             "dibujaron/narrow-gauge-kitbash >=0.8.0",
-            "rtm.mow/asset-pack >=6.8.3",
-            "dibujaron/western-structures >=0.1.0",
+            "dibujaron/western-structures >=0.3.0",
             "dibujaron/railroad-hotel >=0.1.0"
         ]
     }

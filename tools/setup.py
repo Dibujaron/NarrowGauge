@@ -23,8 +23,7 @@ RELEASE = 'https://github.com/Dibujaron/NarrowGauge/releases/download/setup-file
 OWN = ['NarrowGauge', 'NarrowGaugeKitbash', 'NarrowGaugeBaseMap', 'Hostler']      # in this order: BaseMap builds against NarrowGauge
 COMPANIONS = ['RailroadHotel', 'InteractiveFastForward', 'LongHoodForward']        # github.com/Dibujaron/<name>
 PACKS = ['WesternStructures', 'IndustrialRailways', 'WhitePassDiesels']            # built with Unity; from the release
-NEXUS = {'rtm.mow/asset-pack': 'RTM Asset Pack, the MOW ONLY file, 6.8.3 or later, https://www.nexusmods.com/railroader/mods/1020 (required)',
-         'princeofpluto/waypointqueue': 'Waypoint Queue, https://www.nexusmods.com/railroader/mods/1029 (used by the author\'s save)',
+NEXUS = {'princeofpluto/waypointqueue': 'Waypoint Queue, https://www.nexusmods.com/railroader/mods/1029 (used by the author\'s save)',
          'crzbp/general-waybilling': 'General Waybilling, https://www.nexusmods.com/railroader/mods/2081 (used by the author\'s save)'}
 ap = argparse.ArgumentParser(); ap.add_argument('--check', action='store_true')
 for o in ('game', 'home', 'files'): ap.add_argument('--' + o, default='')

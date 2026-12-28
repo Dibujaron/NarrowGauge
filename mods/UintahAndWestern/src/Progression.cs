@@ -215,7 +215,7 @@ namespace UintahAndWestern
             // Objects: lore/ninemile/scenery.py.
             ("uw-gravel-pit", "S-yd-nm-", new[] { "uw-ninemile-pit" },   // not uw-ninemile-pit: that is the industry and its area
                 new[] { "nm-conveyor-hole", "nm-conveyor-mid", "nm-loading-bin", "nm-pile-bench", "nm-pile-hole", "nm-pit-office", "nm-section-house",
-                        "nm-tractor-upper", "nm-truck-hole-1", "nm-truck-hole-2", "nm-truck-mid", "nm-truck-ramp", "nm-truck-scale" },
+                        "nm-truck-upper", "nm-truck-hole-1", "nm-truck-hole-2", "nm-truck-mid", "nm-truck-ramp", "nm-truck-scale" },
                 "Nine Mile Gravel Pit",
                 "Nine Mile Subdivision, km 56: open a gravel pit in the Sheep Canyon fan, across from the Sheep Canyon siding. A lead, a run-around and four loading tracks on a bench beside the pit. Ballast and concrete for the road and for sale, without hauling it from Wellington.",
                 750),

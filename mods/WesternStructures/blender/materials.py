@@ -97,6 +97,14 @@ MATERIALS = {
     # false-front stores (falsefront.py): white lap siding, dark green trim (the wagon box's paint, so one texture)
     "ff_white": dict(src="weathered_plank_siding", tint=(0.84, 0.82, 0.76), chroma=0.0, tile=1.6, metal=0.0, wear=0.12),
     "ff_green": dict(src="distressed_painted_planks", tint=(0.20, 0.30, 0.18), chroma=0.0, tile=1.6, metal=0.0, wear=0.2, size=512),
+    # the buildings that replaced the RTM pack's (outbuildings.py, houses.py, linedepot.py, townbuildings.py,
+    # brickblock.py): barn red boards, unpainted grey and oxide-red lap siding, hewn ties, buff and painted brick
+    "barn_red": dict(src="weathered_planks", tint=(0.42, 0.18, 0.13), chroma=0.1, tile=3.2, metal=0.0, wear=0.2),
+    "lap_grey": dict(src="weathered_plank_siding", tint=(0.60, 0.56, 0.50), chroma=0.1, tile=1.6, metal=0.0, wear=0.2),
+    "lap_red": dict(src="weathered_plank_siding", tint=(0.46, 0.19, 0.14), chroma=0.0, tile=1.6, metal=0.0, wear=0.15),
+    "tie": dict(src="weathered_planks", tint=(0.52, 0.42, 0.30), chroma=0.2, tile=2.4, metal=0.0, wear=0.2, size=512),
+    "brick_buff": dict(src="red_brick", tint=(0.66, 0.54, 0.38), chroma=0.3, tile=1.5, metal=0.0, wear=0.2, size=512),
+    "brick_white": dict(src="red_brick", tint=(0.78, 0.76, 0.70), chroma=0.05, tile=1.5, metal=0.0, wear=0.2, size=512),
 }
 
 

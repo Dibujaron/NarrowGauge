@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from scenery import Scene, unit, rot, brg, CATALOG, owned_elsewhere
 
-N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'; RX = 'rtm.mow.rex-house-pack4/'
+WS = 'dibujaron/ws-'
 
 def load_map():
     return json.load(open(os.path.join(ROOT, 'Data', 'Map.json'), encoding='utf-8'))
@@ -115,10 +115,10 @@ def spot(S, F, s_rng, off_rng, want=None, clear=6.0, creek=4.0, size=10.0, step=
 
 
 # ---- village helpers ------------------------------------------------------------------------------------------------
-HOUSES = ['rr/1860s-farm-house', 'rr/farm-house-02', 'rr/rural-house-01', 'rr/1860s-farm-house', N_ + 'cass-company-house',
+HOUSES = ['rr/1860s-farm-house', 'rr/farm-house-02', 'rr/rural-house-01', 'rr/1860s-farm-house', WS + 'house-buff',
           'rr/suburban-cottage-01', 'rr/farm-house-02']
-SHEDS = [('rr/barn', 0.12), (RX + 'rex-am-barn', 0.25), (N_ + 'wp-y-carcross-maintenance-shed', 0.12), ('rr/utility-shed', 0.2),
-         (N_ + 'wp-y-carcross-shed', 0.2)]
+SHEDS = [('rr/barn', 0.12), (WS + 'farmbarn', 0.25), (WS + 'toolhouse', 0.12), ('rr/utility-shed', 0.2),
+         (WS + 'shed', 0.2)]
 
 def outbuilding(rng):
     r = rng.random(); acc = 0.0
@@ -193,19 +193,19 @@ def ranch(S, C, n, rng, label='Ranch', folder='Ranches', barns=2):
                       folder=folder, rng=rng, turn=rng.uniform(-6, 6))]
     left = np.array([-n[1], n[0]])
     for j in range(barns):
-        ident = 'rr/barn' if j == 0 else rng.choice([RX + 'rex-am-barn', N_ + 'wp-y-carcross-maintenance-shed'])
+        ident = 'rr/barn' if j == 0 else rng.choice([WS + 'farmbarn', WS + 'toolhouse'])
         Cb = np.asarray(C) - n * rng.uniform(22, 34) + left * (j - 0.5) * rng.uniform(16, 24)
         out.append(place_free(S, ident, Cb, n if rng.random() < 0.5 else left, label=f'{label} barn' if j == 0 else '', folder=folder,
                               rng=rng, turn=rng.uniform(-10, 10)))
     for _ in range(rng.randint(1, 2)):
         Cs = np.asarray(C) - n * rng.uniform(8, 16) + left * rng.choice([-1, 1]) * rng.uniform(12, 20)
-        ident = rng.choice(['rr/utility-shed', N_ + 'wp-y-carcross-shed', 'rr/coal-dealer-shed'])
+        ident = rng.choice(['rr/utility-shed', WS + 'shed', 'rr/coal-dealer-shed'])
         if ident == 'rr/coal-dealer-shed':
             # the coal dealer's bunker shed was a third of all ranch outbuildings, 276 on the farmland (author, 2026-12-20,
             # playthrough 1: "we overuse the coal-bunker prop"): one in five keeps it, the rest are another shed or a
             # wagon parked in the yard. A separate generator, so the ranch's other draws (and the farm layout) stay put.
             alt = random.Random(int(abs(Cs[0]) * 10 + abs(Cs[1]) * 7))
-            ident = alt.choices(['rr/coal-dealer-shed', 'rr/utility-shed', N_ + 'wp-y-carcross-shed', 'dibujaron/ws-vehicle-farmwagon',
+            ident = alt.choices(['rr/coal-dealer-shed', 'rr/utility-shed', WS + 'shed', 'dibujaron/ws-vehicle-farmwagon',
                                  'dibujaron/ws-vehicle-haywagon'], weights=[2, 2, 2, 2, 2])[0]
         out.append(place_free(S, ident, Cs, n, folder=folder, rng=rng, turn=rng.uniform(-15, 15)))
     return out
@@ -263,7 +263,7 @@ def draw(S, fn, title, box=None, F=None):
     for sid in np.unique(S.track.sid):
         q = S.track.P[S.track.sid == sid]; ax.plot(q[:, 0], q[:, 2], '-', color='#333', lw=0.8, zorder=2)
     for p in S.props:
-        col = '#c0392b' if p['id'].startswith('dibujaron') else '#2e86c1' if p['id'].startswith('rtm') else '#27ae60'
+        col = '#c0392b' if p['id'].startswith('dibujaron') else '#27ae60'
         ax.add_patch(Polygon(p['poly'], closed=True, fc=col, ec='k', lw=0.3, alpha=0.85, zorder=3))
         if p['label']: ax.text(p['x'], p['z'], p['label'], fontsize=5, zorder=6, clip_on=True)
     ax.set_xlim(x0, x1); ax.set_ylim(z0, z1); ax.set_aspect('equal'); ax.set_title(title, fontsize=9)

@@ -9,8 +9,7 @@ from the scenery-structures02 bundle (x across, z along, metres): rr/stone-hoppe
 over two tracks (legs at its sides and centre, track centres 2.6 m either side: here the lead and track 2, laid
 parallel 5.2 m apart for it); rr/small-dump-truck
 2.4 x 5.8; rr/portable-conveyor 1.9 x 6.4; rr/small-truck-scale 3.0 x 7.6; rr/linemen-tool-shed 4.6 x 8.0 (the pit
-office). RTM's gravel yard pile (rtm.mow.platform-blocks), the Rex tractor, and the WP&Y section house for the camp.
-No steam shovel exists in either set.
+office). Western Structures' gravel pile, and its section house for the camp. No steam shovel exists.
 """
 import sys, os, json, math
 import numpy as np
@@ -75,7 +74,7 @@ HOLE, MID, UP, BENCH = (pit[k]['h'] for k in ('old hole', 'middle tier', 'upper 
 # the loading bin over the lead and track 2 (the plan's feature); the trucks come up the ramp road onto the bench beside it
 BIN = next(f for f in plan['features'] if f['name'].startswith('Loading bin'))
 x, z, b = BIN['x'], BIN['z'], BIN['bearing']; prop('loading-bin', 'rr/stone-hopper', x, z, node_y(x, z), b)   # at the node's height, as the base map seats its tipples
-x, z, b = at(335.0, -30.0); x, z = spot(x, z, BENCH, 8); prop('pile-bench', 'rtm.mow.platform-blocks/gravel-yard-pile', x, z, ground(x, z), b + 20, clear=8)
+x, z, b = at(335.0, -30.0); x, z = spot(x, z, BENCH, 8); prop('pile-bench', 'dibujaron/ws-gravel-pile', x, z, ground(x, z), b + 20, clear=8)
 # the ramp head: scale and pit office on the bench beside it
 rr_ = plan['pit']['parts']; ramp = next(q for q in rr_ if q['name'] == 'ramp road')['line']
 (x0, z0, _), (xa, za, _), (xb, zb, _) = ramp[0], ramp[1], ramp[-1]; rb = math.degrees(math.atan2(xb - xa, zb - za)) % 360
@@ -89,14 +88,14 @@ x, z = xa + ux * 30, za + uz * 30; prop('truck-ramp', 'rr/small-dump-truck', x, 
 x, z, b = at(300.0, -118.0); x, z = spot(x, z, HOLE, 10); prop('conveyor-hole', 'rr/portable-conveyor', x, z, HOLE, b - 60, clear=10)
 x, z, b = at(306.0, -108.0); x, z = spot(x, z, HOLE, 10); prop('truck-hole-1', 'rr/small-dump-truck', x, z, HOLE, b - 60, clear=10)
 x, z, b = at(322.0, -96.0); x, z = spot(x, z, HOLE, 10); prop('truck-hole-2', 'rr/small-dump-truck', x, z, HOLE, b + 145, clear=10)
-x, z, b = at(336.0, -122.0); x, z = spot(x, z, HOLE, 10); prop('pile-hole', 'rtm.mow.platform-blocks/gravel-yard-pile', x, z, HOLE, b + 75, clear=10)
+x, z, b = at(336.0, -122.0); x, z = spot(x, z, HOLE, 10); prop('pile-hole', 'dibujaron/ws-gravel-pile', x, z, HOLE, b + 75, clear=10)
 # the middle tier: a conveyor and a truck at its face
 x, z, b = at(420.0, -200.0); x, z = spot(x, z, MID, 10); prop('conveyor-mid', 'rr/portable-conveyor', x, z, MID, b - 40, clear=10)
 x, z, b = at(410.0, -190.0); x, z = spot(x, z, MID, 10); prop('truck-mid', 'rr/small-dump-truck', x, z, MID, b + 140, clear=10)
-# the upper tier, newest: the tractor stripping overburden at its head
-x, z, b = at(500.0, -244.0); x, z = spot(x, z, UP, 10); prop('tractor-upper', 'rtm.mow.rex-buildings/rex-tractor', x, z, UP, b - 20, clear=10)
+# the upper tier, newest: a truck at its head (a tractor stood here until the RTM pack went, 2026-12-28)
+x, z, b = at(500.0, -244.0); x, z = spot(x, z, UP, 10); prop('truck-upper', 'rr/small-dump-truck', x, z, UP, b - 20, clear=10)
 # the camp: the section house between the runaround and the main
-x, z, b = at(160.0, 25.0); prop('section-house', 'rtm.mow.nick-building-pack/wp-y-section-house', x, z, ground(x, z), b - 90, clear=9)
+x, z, b = at(160.0, 25.0); prop('section-house', 'dibujaron/ws-section-house', x, z, ground(x, z), b - 90, clear=9)
 
 bad = 0
 for k, x, z, c in checks:

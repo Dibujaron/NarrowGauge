@@ -5,8 +5,8 @@ Checks against the track (plan.json's polylines, own tracks excepted), the town'
 and the engine-service builtins, draws scenery.jpg, and with --write puts the objects into Data/Map.json as
 'my-bldg-*' (editor folder Myton buildings). A rerun replaces only those. The town itself is town/town.py.
 
-Models: our own Western Structures (dibujaron/ws-*: depot-hq, roundhouse-3, flourmill, backshop-1, carshop-2),
-RTM (stock pens, coal bins, lumber stacks, sheds) and the base game (freight house, coal dealer's shed, sheds).
+Models: our own Western Structures (dibujaron/ws-*: depot-hq, roundhouse-3, flourmill, backshop-1, carshop-2,
+stock pens, coal bins, lumber stacks, sheds) and the base game (freight house, coal dealer's shed, sheds).
 Each building is placed off the track it serves: a point at arclength s along a plan.json track, an offset square
 to it, and a yaw from the track's bearing there. Spans served (industries.json): mill supplies 250-275 and grain
 280-318 on the industry spur; freight house 36-130, coal 198-222, lumber 225-245 on the house track.
@@ -23,7 +23,7 @@ S = Scene('my-bldg', box=(-560, -760, 140, 160))
 plan = json.load(open(os.path.join(HERE, 'plan.json')))
 TR = {t['name']: np.array(t['points'], float) for t in plan['tracks']}
 FEAT = {f['name']: f for f in plan['features']}
-WS, N_, A_ = 'dibujaron/ws-', 'rtm.mow.nick-building-pack/', 'rtm.mow.aggregate-lumber-pack/'
+WS = 'dibujaron/ws-'
 
 
 class Line:
@@ -75,7 +75,7 @@ sdl = side_of(HT, (FEAT['Lumber and coal']['x'], FEAT['Lumber and coal']['z']))
 away = lambda s_: HT.frame(s_)[2] * sdl                                             # noqa: E731
 for i, s_ in enumerate((207.0, 213.0, 219.0, 225.0)):
     p, u, r = HT.frame(s_)
-    put(N_ + 'wp-y-carcross-coal-bin', p + away(s_) * 4.2, (brg(*away(s_)) + 0.0) % 360, f'Coal bin {i + 1}', own=[HT.name], clear=2.1, group='coal')
+    put(WS + 'coalbin', p + away(s_) * 4.2, (brg(*away(s_)) + 0.0) % 360, f'Coal bin {i + 1}', own=[HT.name], clear=2.1, group='coal')
 p, u, r = HT.frame(216.0)
 put('rr/coal-dealer-shed', p + away(216.0) * 10.5, brg(*away(216.0)), 'Myton Lumber & Coal office and scale', own=[HT.name])
 # oil (2026-12-15): the coal dealer is also the oil agent (as the base game's Andrews Coal & Oil); its bulk plant at the
@@ -84,9 +84,9 @@ s_oil = 215.0; p, u, r = HT.frame(s_oil); yaw_o = brg(*(-away(s_oil)))    # behi
 put(WS + 'oilplant', p + away(s_oil) * 17.0, yaw_o, 'Myton oil bulk plant', y=rail(p) - 0.6, own=[HT.name], clear=1.5)
 for i, s_ in enumerate((231.0, 238.0)):
     p, u, r = HT.frame(s_)
-    put(A_ + 'lumber-planks', p + away(s_) * 4.2, brg(*u), f'Lumber stack {i + 1}', own=[HT.name], clear=2.4, group='lumber')
+    put(WS + 'lumber-stack', p + away(s_) * 4.2, brg(*u), f'Lumber stack {i + 1}', own=[HT.name], clear=2.4, group='lumber')
 p, u, r = HT.frame(241.0)
-put(N_ + 'wp-y-carcross-maintenance-shed', p + away(241.0) * 10.5, (brg(*away(241.0)) + 90.0) % 360, 'Lumber shed', own=[HT.name], group='lumber')
+put(WS + 'toolhouse', p + away(241.0) * 10.5, (brg(*away(241.0)) + 90.0) % 360, 'Lumber shed', own=[HT.name], group='lumber')
 
 # ---- industry spur: flour mill and elevator, stock pens -----------------------------------------------------------
 SP = Line('Industry spur and yard lead (flour mill, stockyard)')
@@ -98,12 +98,12 @@ put(WS + 'flourmill', p, yaw_m, 'Myton Flour Mill & Elevator', y=rail(p), own=[E
 mill_side = rot(1.0, 0.0, yaw_m)                 # where the buildings stand (should be south, toward Mill Street)
 s_sy = SP.proj(np.array([FEAT['Stockyard']['x'], FEAT['Stockyard']['z']]))
 p, u, r = SP.frame(s_sy)
-# RTM's pens have a loading ramp at each end of their long axis (local x = +-20.19, at z 0): one ramp's end goes to
+# The pens have a loading ramp at each end of their long axis (local x = +-20.19, at z 0): one ramp's end goes to
 # the spur, 1.7 m off its centre (a car's side is ~1.35 m out), the pens running away from it toward Mill Street
 # (author, 2026-12-13: they were turned 90 degrees, the ramps nowhere near the track)
 to_track = -mill_side / np.linalg.norm(mill_side)
 yaw_s = (brg(*to_track) - 90.0) % 360            # local +x toward the track
-put(N_ + 'stockyard-2', p - to_track * (20.19 + 1.7), yaw_s, 'Stock pens', own=[SP.name], clear=1.6)
+put(WS + 'pens-loading', p - to_track * (20.19 + 1.7), yaw_s, 'Stock pens', own=[SP.name], clear=1.6)
 
 # ---- engine terminal and shops -----------------------------------------------------------------------------------
 TT = plan['turntables'][0]; TC = np.array([TT['x'], TT['z']])
@@ -144,12 +144,12 @@ SV = Line('Engine service track (inbound: ash pit, coal, water, sand)')
 coal = np.array([FEAT['Coal, water, sand']['x'], FEAT['Coal, water, sand']['z']])
 s_c = 55.0; pc, uc, rc_ = SV.frame(s_c); cs = 1.0 if (coal - pc) @ rc_ > 0 else -1.0
 p, u, r = SV.frame(s_c - 13.0)
-put(N_ + 'wp-y-carcross-shed', p + r * cs * 4.2, (brg(*(-r * cs)) - 90.0) % 360, 'Sand house', own=[SV.name], clear=2.2)
+put(WS + 'shed', p + r * cs * 4.2, (brg(*(-r * cs)) - 90.0) % 360, 'Sand house', own=[SV.name], clear=2.2)
 # MoW: tool house beside MoW track 2's far end, on its outer side
 M2 = Line('MoW track 2 (about 5 cars)'); M1 = Line('MoW track 1 (about 5 cars)')
 p, u, r = M2.frame(M2.L - 14.0)
 out = r if (p - M1.at(M1.L - 14.0)[0]) @ r > 0 else -r
-put(N_ + 'wp-y-carcross-maintenance-shed', p + out * 5.6, (brg(*(-out)) - 90.0) % 360, 'MoW tool house', own=[M2.name])
+put(WS + 'toolhouse', p + out * 5.6, (brg(*(-out)) - 90.0) % 360, 'MoW tool house', own=[M2.name])
 
 # ---- the shop yard: along Shop Road's east side, between it and the shop ladder (town/town.py: Shop Road) -------
 town = json.load(open(os.path.join(HERE, 'town', 'town.json')))
@@ -158,12 +158,12 @@ ur = (RB - RA) / np.linalg.norm(RB - RA); east = np.array([-ur[1], ur[0]])   # l
 if east[0] < 0: east = -east
 def by_road(z, back=1.0): return RA + ur * (z - RA[1]) / ur[1] + east * (4.0 + back)
 for ident, z, lab in (('rr/junction-section-house', -548.0, "Master mechanic's office"),
-                      (N_ + 'wp-y-carcross-maintenance-shed', -578.0, 'Shop storehouse'),
+                      (WS + 'toolhouse', -578.0, 'Shop storehouse'),
                       ('rr/utility-shed', -603.0, 'Oil house')):
     q = S.facing(ident, by_road(z), -east, label=lab, folder='Myton buildings', clear=-1.0)
     q['own'] = set(); q['want'] = 2.0
 for i, z in enumerate((-500.0, -509.0)):
-    put(A_ + 'lumber-planks', by_road(z, 2.6), brg(*ur), f'Car shop lumber {i + 1}', clear=2.0, group='shoplumber')
+    put(WS + 'lumber-stack', by_road(z, 2.6), brg(*ur), f'Car shop lumber {i + 1}', clear=2.0, group='shoplumber')
 # a lane off Shop Road across the shop lead to the coal, water and sand (level crossing)
 LZ = -650.0
 S.street('lane', 'Coal Lane', [RA + ur * (LZ - RA[1]) / ur[1], np.array([-294.0, LZ + 3.0])], 6.0, folder='Myton buildings')
@@ -253,11 +253,11 @@ def draw(xl, zl, fn, fs):
     for nm, P in TR.items(): ax.plot(P[:, 0], P[:, 1], '-', color='#333', lw=0.8, zorder=2)
     for nm, poly in TPROPS: ax.add_patch(Polygon(poly, closed=True, fc='#bbb', ec='#888', lw=0.3, zorder=3))
     for q in S.props:
-        col = '#c0392b' if q['id'].startswith('dibujaron') else '#2e86c1' if q['id'].startswith('rtm') else '#27ae60'
+        col = '#c0392b' if q['id'].startswith('dibujaron') else '#27ae60'
         ax.add_patch(Polygon(q['poly'], closed=True, fc=col, ec='k', lw=0.4, alpha=0.8, zorder=4))
         ax.text(q['x'], q['z'], q['label'], fontsize=fs, zorder=6, clip_on=True)
     ax.set_xlim(*xl); ax.set_ylim(*zl); ax.set_aspect('equal'); ax.grid(alpha=0.25)
-    ax.set_title("Myton's railroad buildings (red: Western Structures, blue: RTM, green: base game); grey: the town's props; "
+    ax.set_title("Myton's railroad buildings (red: Western Structures, green: base game); grey: the town's props; "
                  'tan: streets', fontsize=9)
     fig.savefig(os.path.join(HERE, fn), dpi=100, bbox_inches='tight'); plt.close(fig)
 draw((-480, 120), (-300, 140), 'scenery-town.jpg', 7)

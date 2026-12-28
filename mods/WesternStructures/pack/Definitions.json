@@ -1906,6 +1906,1128 @@
      }
     }
    }
+  },
+  {
+   "identifier": "dibujaron/ws-shed-1",
+   "metadata": {
+    "name": "Farm Shed 1",
+    "description": "Board-and-batten shed, 3.5 x 7.5 m, iron roof, stovepipe. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "shed"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./shed-1",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-shed-2",
+   "metadata": {
+    "name": "Farm Shed 2 (woodshed)",
+    "description": "Board-and-batten shed with an open woodshed bay, 3.5 x 7.5 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "shed"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./shed-2",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-shed-3",
+   "metadata": {
+    "name": "Farm Shed 3",
+    "description": "Grey clapboard shed under shingles, two doors, 3.5 x 7.5 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "shed"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./shed-3",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-toolhouse-1",
+   "metadata": {
+    "name": "Tool House",
+    "description": "Board-and-batten tool house or warehouse, 6 x 14 m, double doors on the front and one end. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "shed",
+     "warehouse"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./toolhouse-1",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-toolhouse-2",
+   "metadata": {
+    "name": "Wagon Shed",
+    "description": "Red wagon shed, 6 x 14 m, three open bays and a closed one. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "shed"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./toolhouse-2",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-farmbarn-1",
+   "metadata": {
+    "name": "Small Barn, Red",
+    "description": "Gabled barn, 8 x 9.5 m, hay door and hood, iron roof. Front gable toward -Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "barn"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./farmbarn-1",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-farmbarn-2",
+   "metadata": {
+    "name": "Small Barn, Unpainted",
+    "description": "Gabled barn, 8 x 9.5 m, hay door and hood, shingles. Front gable toward -Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "barn"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./farmbarn-2",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-coalbin",
+   "metadata": {
+    "name": "Coal Bin",
+    "description": "Open plank coal bin, 3.8 m square, open toward -Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "coal"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./coalbin",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-lumber-stack",
+   "metadata": {
+    "name": "Lumber Stack",
+    "description": "Stickered planks on dunnage, 3 x 6 m, long along Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "lumber"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./lumber-stack",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-tie-stack",
+   "metadata": {
+    "name": "Tie Stacks",
+    "description": "Three cribbed stacks of hewn 3 ft gauge ties, 3 x 6 m, long along Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "lumber"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./tie-stack",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-gravel-pile",
+   "metadata": {
+    "name": "Gravel Pile",
+    "description": "Tipped gravel, 6 x 7 m, 2 m high. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "quarry"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./gravel-pile",
+    "cullingRadius": 20,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-house-buff",
+   "metadata": {
+    "name": "Frame House, buff with cream trim",
+    "description": "Two-storey frame house, front porch, side wing and kitchen ell, buff with cream trim. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./house-buff",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-house-green",
+   "metadata": {
+    "name": "Frame House, white with green trim",
+    "description": "Two-storey frame house, front porch, side wing and kitchen ell, white with green trim. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./house-green",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-house-red",
+   "metadata": {
+    "name": "Frame House, white with oxide-red trim",
+    "description": "Two-storey frame house, front porch, side wing and kitchen ell, white with oxide-red trim. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./house-red",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-section-house",
+   "metadata": {
+    "name": "Section House",
+    "description": "The railroad's section house, buff and oxide red, 8 x 11 m with its porch. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./section-house",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-bunkhouse",
+   "metadata": {
+    "name": "Bunkhouse",
+    "description": "Two-storey crew bunkhouse, buff and oxide red, 10 x 14.6 m with its porch. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "house"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./bunkhouse",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-depot-small",
+   "metadata": {
+    "name": "Line Depot, Small",
+    "description": "Small-town depot, operator's bay, canopy and plank platform on the track side (+X), 7 x 18 m. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "depot"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./depot-small",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-depot-medium",
+   "metadata": {
+    "name": "Line Depot, Medium",
+    "description": "Depot with the agent's rooms upstairs, freight lean-to, plank platform; track side +X, 21 x 30.5 m. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "depot"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./depot-medium",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-depot-large",
+   "metadata": {
+    "name": "Line Depot, Large",
+    "description": "Town station, cross gable over the operator's bay, freight house, 61 m of plank platform on the track side (+X). No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "depot"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./depot-large",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-store-white",
+   "metadata": {
+    "name": "General Store, White",
+    "description": "General merchandise store, 21 m of frontage, stepped false front over a boardwalk porch. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./store-white",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-store-red",
+   "metadata": {
+    "name": "General Store, Red",
+    "description": "General merchandise store, 21 m of frontage, stepped false front over a boardwalk porch. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./store-red",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-post-office",
+   "metadata": {
+    "name": "Post Office",
+    "description": "Small false-fronted frame office, 6.6 x 9 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "office"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./post-office",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-office-buff",
+   "metadata": {
+    "name": "One-Room Office, Buff",
+    "description": "One-room frame office, 4.5 x 7 m, gable to the street. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "office"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./office-buff",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-office-green",
+   "metadata": {
+    "name": "One-Room Office, White with Green Trim",
+    "description": "One-room frame office, 4.5 x 7 m, gable to the street. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "office"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./office-green",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-office-red",
+   "metadata": {
+    "name": "One-Room Office, White with Red Trim",
+    "description": "One-room frame office, 4.5 x 7 m, gable to the street. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "office"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./office-red",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-town-hotel-1",
+   "metadata": {
+    "name": "Town Hotel, White",
+    "description": "Two-storey frame hotel with a double veranda, 21 m of frontage. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "hotel"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./town-hotel-1",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-town-hotel-2",
+   "metadata": {
+    "name": "Town Hotel, Buff",
+    "description": "Two-storey frame hotel with a double veranda, buff and oxide red. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "hotel"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./town-hotel-2",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-blacksmith",
+   "metadata": {
+    "name": "Blacksmith Shop",
+    "description": "Board-and-batten smithy with an open shoeing shed, hitching rail and trough. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "shop"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./blacksmith",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-wagon-shop",
+   "metadata": {
+    "name": "Wagon Shop",
+    "description": "Red false-fronted wagon shop with an open shed. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "shop"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./wagon-shop",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-meetinghouse",
+   "metadata": {
+    "name": "Frame Meetinghouse",
+    "description": "White frame meetinghouse, belfry and short spire, 7 x 16 m. Front toward +Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "church"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./meetinghouse",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-schoolhouse",
+   "metadata": {
+    "name": "One-Room School",
+    "description": "White one-room school with a bell, 8 x 14.5 m. Front toward +Z. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "school"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./schoolhouse",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-tabernacle",
+   "metadata": {
+    "name": "Brick Tabernacle",
+    "description": "Red-brick meetinghouse with a square corner tower, 22 x 10 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "church",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./tabernacle",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-red",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Red",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-red",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-red-side",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Red, side door",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-red-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-red-corner",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Red, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-red-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-red-corner-left",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Red, corner door (-Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (-Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-red-corner-left",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-buff",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Buff",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-buff",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-buff-side",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Buff, side door",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-buff-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-buff-corner",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Buff, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-buff-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-buff-corner-left",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Buff, corner door (-Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (-Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-buff-corner-left",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-brown",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Brown",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-brown",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-brown-side",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Brown, side door",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-brown-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-brown-corner",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Brown, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-brown-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-1-brown-corner-left",
+   "metadata": {
+    "name": "Brick Block, 1 Storey, Brown, corner door (-Z)",
+    "description": "Brick party-wall commercial block, 1 storey, 6.8 x 13.6 m, corner door (-Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-1-brown-corner-left",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-red",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Red",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-red",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-red-corner",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Red, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-red-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-red-corner-left",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Red, corner door (-Z)",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, corner door (-Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-red-corner-left",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-buff",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Buff",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-buff",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-buff-side",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Buff, side door",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-buff-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-buff-corner",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Buff, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-buff-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-brown",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Brown",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-brown",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-brown-side",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Brown, side door",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-brown-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-brown-corner",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, Brown, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-brown-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-white",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, White",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-white",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-white-side",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, White, side door",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, side door. Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-white-side",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-block-2-white-corner",
+   "metadata": {
+    "name": "Brick Block, 2 Storeys, White, corner door (+Z)",
+    "description": "Brick party-wall commercial block, 2 storeys, 6.8 x 13.6 m, corner door (+Z). Front toward +X. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "town",
+     "store",
+     "brick"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./block-2-white-corner",
+    "cullingRadius": 50,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-pens-loading",
+   "metadata": {
+    "name": "Stock Pens",
+    "description": "Plank stock pens, 40 x 27 m, a loading chute at each end of the X axis with its lip at x = 20.19, a 3 ft car's floor high. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "railway",
+     "stock"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./pens-loading",
+    "cullingRadius": 60,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-pens-shearing",
+   "metadata": {
+    "name": "Shearing Pens",
+    "description": "Plank holding pens about a cross alley with a shearing shed, 46 x 50 m. No foundation of its own; origin on the ground.",
+    "tags": [
+     "western",
+     "farm",
+     "stock"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./pens-shearing",
+    "cullingRadius": 60,
+    "components": {}
+   }
   }
  ]
 }

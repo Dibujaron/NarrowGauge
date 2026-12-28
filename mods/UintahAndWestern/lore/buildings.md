@@ -6,10 +6,11 @@ Status: sources surveyed and pipeline proven, 2026-12-09. The look: strongly wes
 
 | Source | What we use it for | Notes |
 |---|---|---|
-| **RTM Asset Pack** (MoW, `rtm.mow/asset-pack`, Nexus 1020) | **Lineside buildings**: the WP&Y set (Carcross station, section houses, general store, coal bin; Summit and Whiteshore stations). Author's verdict: "B+ models, perfectly good for us" | 3.7 GB dependency for players. EULA: personal and non-commercial, no modifying its assets; using it as a dependency with credit is allowed. Its false fronts are only building parts, not usable as is. Its **Copper Concentrate Mill** is the smelter candidate (below). Also has stockyards, water towers, coaling trestles, an ore dumper and other mills: not yet looked at in game |
-| **Western Structures** (ours, `mods/WesternStructures`, `dibujaron/western-structures`) | **Bespoke**: frame enginehouses (done: 2 stalls), then the Ewing Locomotive Works, the Mount Royal smelter, false-front towns | Parametric Blender scripts with CC0 textures, built headless through the Railroader ADK. Original work, so releasable |
+| **Western Structures** (ours, `mods/WesternStructures`, `dibujaron/western-structures`) | **Most of the buildings**: enginehouses and shops, the Ewing Locomotive Works, the Mount Royal smelter, false-front stores, and since 2026-12-28 the depots, section houses, stores, hotels, brick blocks, barns, sheds and pens that came from the RTM Asset Pack | Parametric Blender scripts with CC0 textures, built headless through the Railroader ADK. Original work, so releasable |
 | **Base game** (`scenery-structures00–02`) | Filler: frontier storefronts, 1860s farmhouse, tipples, conveyors, tanks, small railroad buildings | Always available |
 | **BMR Building Assets** (Nexus 2339) | Maybe: timber docks, platforms and locomotive canopies | Needs BMR Placeable Lights and DLL mods; pins the game to exactly 0.6.3. Its brick buildings read as eastern |
+
+**No longer used:** the RTM Asset Pack (`rtm.mow/asset-pack`, Nexus 1020), a 3.7 GB download for players. The map needed it until 2026-12-28 (scenery to-do, below).
 
 Not usable: Strange Customs and UMM/FUSE packs (ALW Scenery Assets and others) are the pre-MoW ecosystem.
 
@@ -24,11 +25,9 @@ Not usable: Strange Customs and UMM/FUSE packs (ALW Scenery Assets and others) a
 
 ## Placing them
 
-Map editor: the outline's Map Objects section → **Create Object** / **Add Prop** → pick from the catalog. Packs must be enabled under Mods → Manage Mods. Once the map places another pack's props, add that pack to `Info.json` as a required dependency (done for RTM and Western Structures, 2026-12-11).
+Map editor: the outline's Map Objects section → **Create Object** / **Add Prop** → pick from the catalog. Packs must be enabled under Mods → Manage Mods. Once the map places another pack's props, add that pack to `Info.json` as a required dependency (Western Structures is there).
 
 **Scripted** (2026-12-11): `tools/scenery.py` lays dirt streets (the road builtin, with level crossings at the rails' height) and places props in rows facing them, checks clearances to track, streets and each other, and writes them into `Data/Map.json`. Footprints and fronts of the props used so far are in `tools/props.json`. First use: [Wellington's town](wellington/README.md#the-town-2026-12-11). For Myton and the line towns, write a `town.py` the same way.
-
-**Terrah's windows** (2026-12-11): Terrah's City Structures (RTM) render their glass flat white: the `window` material has its white spec/gloss map in the base-colour slot. `src/TerrahWindows.cs` repairs those materials as each prop loads (dark glass), only where that fault is present; worth reporting to the pack's author.
 
 ## Scenery to-do
 
@@ -42,4 +41,9 @@ Recorded 2026-12-09. Order not chosen.
 - [ ] Line-side interest from the [options list](nine-mile-route.md#more-along-the-line-options): section houses every 12–15 km, the Nine Mile gravel pit, telegraph line and wagon road, rock art, shearing pens.
 - [ ] Industry scenery: Mount Royal smelter extras (stacks, ore trestle, slag dump), Dyer mine and concentrator, Ewing works. (Ewing done 2026-12-16: WS `ewing.py`.)
 - [x] Set-piece bridges (bespoke item 5): dropped (author, 2026-12-16); the game's timber trestles stay.
-- [ ] **Drop the RTM dependency** (author, 2026-12-23: "I wonder if we could wean ourselves off of it"): it is a 3.7 GB download for players and the map uses it only for props (no track, ops or industry needs it). Count from `Data/Map.json`, 2026-12-23: **1,174 RTM placements of 49 models**, beside 2,238 base-game and 848 of our own. Three models are 72% of them, all farmstead and town filler (the `lt-farm-*-farmsteads`, `my-town-town`, `we-town-town`, `ve-town-houses` folders): `nick-building-pack/wp-y-carcross-shed` 441, `rex-house-pack4/rex-am-barn` 234, `nick-building-pack/wp-y-carcross-maintenance-shed` 172. The other 46 are mostly named buildings placed once to a few times: Wellington's hotel, bank and express office, the WP&Y section houses, stations (Summit, Carcross, Whiteshore), stores, churches, company houses, Terrah's urban shops (65), blacksmith shops, stockyards, lumber piles (11), gravel piles (2), a tractor (1). Plan: a parametric shed, barn and maintenance shed in Western Structures first, then the named buildings (ours or base-game stand-ins); add each to `tools/props.json` and rerun the town and farmstead generators rather than editing `Map.json`; then drop `rtm.mow/asset-pack` from `Info.json`, `tools/setup.py` and `docs/setup.md`, and `src/TerrahWindows.cs` with the Terrah shops. The smelter candidate (Copper Concentrate Mill, bespoke item 3) was never placed, so nothing there.
+- [x] **Drop the RTM dependency** (author, 2026-12-23: "I wonder if we could wean ourselves off of it"). **Done 2026-12-28.** A new game loads without the RTM pack, and every kind of model but the gravel pile was looked at in it (the pit and the branch towns are not built at the start). All 1,174 RTM placements (49 models) are now 58 new Western Structures models (WS 0.3.0), except the Nine Mile tractor, now a base-game dump truck.
+  - **Same footprints.** Each model is our own design, drawn to the footprint, front and origin of the RTM prop it replaces, so no layout, ground pad or station agent moved. The ten plain two-storey Terrah shops sat 1.59 m off their origin; ours are centred, so those origins moved and the buildings did not.
+  - **Families.** The shed, barn and tool house were 72% of the placements, so they come in 3, 2 and 2 versions. `Scene.prop` picks one from the prop's position (`variants` in `tools/props.json`), the same one on every rerun; a labelled building takes the first.
+  - **`Map.json` was swapped id by id, not regenerated**, because Harper's and Roosevelt's generators no longer give what the map has (the ground or the scripts have changed since), and a rerun would have moved those towns. The generators carry the new ids too. Dry runs of Wellington, Myton, Vernal and the other line towns give the map's objects back, apart from a few heights a few millimetres to centimetres off, the Grasshopper windmill, the Nine Mile bench pile, and one Wellington street, which differ for older reasons.
+  - Milestones can unlock scenery by object key (`src/Progression.cs`, the Nine Mile pit), so a renamed key has to be changed there too.
+  - Corner shops whose cross street is on their -Z side use the `-corner-left` blocks.

@@ -1,5 +1,5 @@
 {
- "about": "Props the scenery tools place: footprint (local x, z min/max, m; Unity axes, y up), the side the front faces, and whether the prop flattens its own foundation. Bounds read from the packs' bundles (mesh AABBs, LOD0); fronts from clay renders. Packs: rr/* base game, rtm.mow.* RTM Asset Pack (rtm.mow/asset-pack), dibujaron/ws-* Western Structures.",
+ "about": "Props the scenery tools place: footprint (local x, z min/max, m; Unity axes, y up), the side the front faces, and whether the prop flattens its own foundation. Bounds read from the packs' bundles (mesh AABBs, LOD0); fronts from clay renders. Packs: rr/* base game, dibujaron/ws-* Western Structures.",
  "props": {
   "rr/1860s-farm-house": {
    "front": "+z",
@@ -209,7 +209,7 @@
    "height": 9.38,
    "foundation": true
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-hotel": {
+  "dibujaron/ws-town-hotel-1": {
    "front": "+x",
    "min": [
     -13.2,
@@ -220,9 +220,10 @@
     11.25
    ],
    "height": 9.87,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-general-store": {
+  "dibujaron/ws-store-white": {
    "front": "+x",
    "min": [
     -7.0,
@@ -233,9 +234,10 @@
     10.83
    ],
    "height": 7.25,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-general-store-red": {
+  "dibujaron/ws-store-red": {
    "front": "+x",
    "min": [
     -7.0,
@@ -246,9 +248,10 @@
     10.83
    ],
    "height": 7.25,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-post-office": {
+  "dibujaron/ws-post-office": {
    "front": "+x",
    "min": [
     -8.85,
@@ -259,9 +262,10 @@
     3.28
    ],
    "height": 3.76,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-church-1": {
+  "dibujaron/ws-meetinghouse": {
    "front": "+z",
    "min": [
     -3.42,
@@ -272,9 +276,10 @@
     7.81
    ],
    "height": 15.13,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-church-2": {
+  "dibujaron/ws-schoolhouse": {
    "front": "+z",
    "min": [
     -3.59,
@@ -285,9 +290,10 @@
     5.39
    ],
    "height": 12.62,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-section-house": {
+  "dibujaron/ws-section-house": {
    "front": "+x",
    "min": [
     -4.11,
@@ -298,9 +304,10 @@
     5.69
    ],
    "height": 6.88,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-cowley-section-house": {
+  "dibujaron/ws-bunkhouse": {
    "front": "+x",
    "min": [
     -5.06,
@@ -311,9 +318,10 @@
     7.32
    ],
    "height": 9.79,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed": {
+  "dibujaron/ws-toolhouse": {
    "front": "+x",
    "min": [
     -2.89,
@@ -324,9 +332,42 @@
     7.14
    ],
    "height": 5.74,
-   "foundation": false
+   "foundation": false,
+   "variants": [
+    "dibujaron/ws-toolhouse-1",
+    "dibujaron/ws-toolhouse-2"
+   ],
+   "note": "a family: Scene.prop picks a variant by position (variant 1 for a labelled building)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-shed": {
+  "dibujaron/ws-toolhouse-1": {
+   "front": "+x",
+   "min": [
+    -2.89,
+    -6.93
+   ],
+   "max": [
+    2.99,
+    7.14
+   ],
+   "height": 5.74,
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-toolhouse-2": {
+   "front": "+x",
+   "min": [
+    -2.89,
+    -6.93
+   ],
+   "max": [
+    2.99,
+    7.14
+   ],
+   "height": 5.74,
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-shed": {
    "front": "+x",
    "min": [
     -1.73,
@@ -337,9 +378,57 @@
     5.64
    ],
    "height": 4.04,
-   "foundation": false
+   "foundation": false,
+   "variants": [
+    "dibujaron/ws-shed-1",
+    "dibujaron/ws-shed-2",
+    "dibujaron/ws-shed-3"
+   ],
+   "note": "a family: Scene.prop picks a variant by position (variant 1 for a labelled building)"
   },
-  "rtm.mow.nick-building-pack/wp-y-northern-airways-office": {
+  "dibujaron/ws-shed-1": {
+   "front": "+x",
+   "min": [
+    -1.73,
+    -1.93
+   ],
+   "max": [
+    1.73,
+    5.64
+   ],
+   "height": 4.04,
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-shed-2": {
+   "front": "+x",
+   "min": [
+    -1.73,
+    -1.93
+   ],
+   "max": [
+    1.73,
+    5.64
+   ],
+   "height": 4.04,
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-shed-3": {
+   "front": "+x",
+   "min": [
+    -1.73,
+    -1.93
+   ],
+   "max": [
+    1.73,
+    5.64
+   ],
+   "height": 4.04,
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-office-buff": {
    "front": "+x",
    "min": [
     -3.54,
@@ -350,9 +439,10 @@
     2.25
    ],
    "height": 4.84,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim": {
+  "dibujaron/ws-office-green": {
    "front": "+x",
    "min": [
     -3.54,
@@ -363,9 +453,10 @@
     2.25
    ],
    "height": 4.84,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim": {
+  "dibujaron/ws-office-red": {
    "front": "+x",
    "min": [
     -3.54,
@@ -376,9 +467,10 @@
     2.25
    ],
    "height": 4.84,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/blacksmith-shop-1": {
+  "dibujaron/ws-blacksmith": {
    "front": "+x",
    "min": [
     -4.14,
@@ -389,9 +481,10 @@
     8.23
    ],
    "height": 6.1,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/blacksmith-shop-2": {
+  "dibujaron/ws-wagon-shop": {
    "front": "+x",
    "min": [
     -4.14,
@@ -402,9 +495,10 @@
     8.23
    ],
    "height": 6.1,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/cass-company-house": {
+  "dibujaron/ws-house-buff": {
    "front": "+x",
    "min": [
     -8.44,
@@ -415,9 +509,10 @@
     7.15
    ],
    "height": 11.69,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/cass-company-house-green-trim": {
+  "dibujaron/ws-house-green": {
    "front": "+x",
    "min": [
     -8.44,
@@ -428,9 +523,10 @@
     7.15
    ],
    "height": 11.69,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/cass-company-house-red-trim": {
+  "dibujaron/ws-house-red": {
    "front": "+x",
    "min": [
     -8.44,
@@ -441,9 +537,10 @@
     7.15
    ],
    "height": 11.69,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-church": {
+  "dibujaron/ws-tabernacle": {
    "front": "+x",
    "min": [
     -13.72,
@@ -454,9 +551,10 @@
     5.37
    ],
    "height": 18.21,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-red": {
+  "dibujaron/ws-block-1-red": {
    "front": "+x",
    "min": [
     -6.77,
@@ -467,9 +565,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red": {
+  "dibujaron/ws-block-1-red-side": {
    "front": "+x",
    "min": [
     -6.77,
@@ -480,9 +579,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-red": {
+  "dibujaron/ws-block-1-red-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -493,9 +593,10 @@
     3.68
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-green": {
+  "dibujaron/ws-block-1-buff": {
    "front": "+x",
    "min": [
     -6.77,
@@ -506,9 +607,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green": {
+  "dibujaron/ws-block-1-buff-side": {
    "front": "+x",
    "min": [
     -6.77,
@@ -519,9 +621,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green": {
+  "dibujaron/ws-block-1-buff-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -532,9 +635,10 @@
     3.68
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-blue": {
+  "dibujaron/ws-block-1-brown": {
    "front": "+x",
    "min": [
     -6.77,
@@ -545,9 +649,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-blue": {
+  "dibujaron/ws-block-1-brown-side": {
    "front": "+x",
    "min": [
     -6.77,
@@ -558,9 +663,10 @@
     3.46
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue": {
+  "dibujaron/ws-block-1-brown-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -571,22 +677,24 @@
     3.68
    ],
    "height": 3.98,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red": {
+  "dibujaron/ws-block-2-red": {
    "front": "+x",
    "min": [
     -6.77,
-    -5.05
+    -3.46
    ],
    "max": [
     6.99,
-    1.87
+    3.46
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red": {
+  "dibujaron/ws-block-2-red-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -597,22 +705,10 @@
     3.68
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -5.05
-   ],
-   "max": [
-    6.99,
-    1.87
-   ],
-   "height": 7.45,
-   "foundation": false
-  },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green": {
+  "dibujaron/ws-block-2-buff": {
    "front": "+x",
    "min": [
     -6.77,
@@ -623,9 +719,24 @@
     3.46
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-green": {
+  "dibujaron/ws-block-2-buff-side": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-block-2-buff-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -636,22 +747,10 @@
     3.68
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-blue": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -5.05
-   ],
-   "max": [
-    6.99,
-    1.87
-   ],
-   "height": 7.45,
-   "foundation": false
-  },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-blue": {
+  "dibujaron/ws-block-2-brown": {
    "front": "+x",
    "min": [
     -6.77,
@@ -662,9 +761,24 @@
     3.46
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-blue": {
+  "dibujaron/ws-block-2-brown-side": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.46
+   ],
+   "height": 7.45,
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-block-2-brown-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -675,9 +789,10 @@
     3.68
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white": {
+  "dibujaron/ws-block-2-white": {
    "front": "+x",
    "min": [
     -6.77,
@@ -688,9 +803,10 @@
     3.46
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white": {
+  "dibujaron/ws-block-2-white-side": {
    "front": "+x",
    "min": [
     -6.77,
@@ -701,9 +817,10 @@
     3.46
    ],
    "height": 7.45,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-white": {
+  "dibujaron/ws-block-2-white-corner": {
    "front": "+x",
    "min": [
     -6.77,
@@ -714,46 +831,8 @@
     3.68
    ],
    "height": 7.45,
-   "foundation": false
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.46
-   ],
-   "max": [
-    6.99,
-    3.46
-   ],
-   "height": 3.49,
-   "foundation": false
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-offset-door": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.46
-   ],
-   "max": [
-    6.99,
-    3.46
-   ],
-   "height": 3.49,
-   "foundation": false
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-first-floor-no-door": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.46
-   ],
-   "max": [
-    6.99,
-    3.46
-   ],
-   "height": 3.49,
-   "foundation": false
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
   "dibujaron/ws-depot-union": {
    "front": "-z",
@@ -796,133 +875,7 @@
    "foundation": true,
    "note": "origin at rail head between the tracks at the door face; into the building along -Z"
   },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v1": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 3.59,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v2": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 3.59,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-v3": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 3.59,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-1": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.87
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 7.24,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-2": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.87
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 7.24,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-slope-roof-3": {
-   "front": "+x",
-   "min": [
-    -6.77,
-    -3.87
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 7.24,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-1": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 4.03,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-2": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.85,
-    3.46
-   ],
-   "height": 4.39,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.terrahs-city-structures/mow21-terrah-false-front-top-roof-3": {
-   "front": "+x",
-   "min": [
-    6.02,
-    -3.46
-   ],
-   "max": [
-    6.77,
-    3.46
-   ],
-   "height": 5.18,
-   "foundation": false,
-   "part": true
-  },
-  "rtm.mow.rex-house-pack4/rex-am-barn": {
+  "dibujaron/ws-farmbarn": {
    "min": [
     -3.53,
     -6.19
@@ -933,36 +886,40 @@
    ],
    "front": "-z",
    "foundation": false,
-   "note": "8 x 9.5 m gabled barn, ridge 6 m (bounds from the bundle, 2026-12-11); front not checked on a render",
+   "note": "a family: Scene.prop picks a variant by position (variant 1 for a labelled building)",
+   "height": 5.97,
+   "variants": [
+    "dibujaron/ws-farmbarn-1",
+    "dibujaron/ws-farmbarn-2"
+   ]
+  },
+  "dibujaron/ws-farmbarn-1": {
+   "min": [
+    -3.53,
+    -6.19
+   ],
+   "max": [
+    4.43,
+    3.35
+   ],
+   "front": "-z",
+   "foundation": false,
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)",
    "height": 5.97
   },
-  "rtm.mow.rex-bridge-pack/bridge-1": {
+  "dibujaron/ws-farmbarn-2": {
    "min": [
-    -2.6,
-    -7.0
+    -3.53,
+    -6.19
    ],
    "max": [
-    2.6,
-    7.0
+    4.43,
+    3.35
    ],
-   "front": "+z",
+   "front": "-z",
    "foundation": false,
-   "note": "narrow steel truss footbridge on concrete abutments: 12 m deck plate only 3.2 m wide, its top 0.11 m above the origin; the truss sides rise to 1.13 m, abutments 5.2 m wide to -3 m (meshes read from the bundle, 2026-12-13). Too narrow for a street: use dibujaron/ws-road-bridge-14",
-   "height": 4.13
-  },
-  "rtm.mow.nick-building-pack/copper-concentrate-mill": {
-   "front": "+x",
-   "min": [
-    -50.64,
-    -37.62
-   ],
-   "max": [
-    50.64,
-    37.62
-   ],
-   "height": 53.61,
-   "foundation": false,
-   "note": "hillside mill: flat base at y 0, roofs step down from the 54 m tower block at -X to a 10-25 m wing across +X (x 15..50, z -38..38); the -X half is a 12-17 m wide spine. Sink the -X end into a slope. Bounds from the bundle, 2026-12-13"
+   "note": "WS outbuildings.py; drawn to this footprint (2026-12-28)",
+   "height": 5.97
   },
   "dibujaron/ws-smelter-stack-80": {
    "front": "-z",
@@ -1104,7 +1061,7 @@
    "foundation": false,
    "note": "conveyor gallery made for this site: closed low end set in the ground at the origin, runs ~74 m along -Z rising 9.4 m; top end cut on a slant to meet the bins wall; legs 12 m below"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-station": {
+  "dibujaron/ws-depot-medium": {
    "front": "+x",
    "min": [
     -9.3,
@@ -1116,9 +1073,9 @@
    ],
    "height": 10.2,
    "foundation": false,
-   "note": "WP&Y Carcross depot: building x -9.3..4.5 (low lean-to on -x), its platform a flat plane on +x out to 11.75 at y 0, the track side (plan and end views from the bundle, 2026-12-13)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-whiteshore-station-1": {
+  "dibujaron/ws-depot-large": {
    "front": "+x",
    "min": [
     -6.1,
@@ -1130,9 +1087,9 @@
    ],
    "height": 10.31,
    "foundation": false,
-   "note": "WP&Y Whiteshore depot: building x -4.5..4.5, z -16..16; its platform plane on +x out to 10.55 and z +-30.5 (bundle views, 2026-12-13)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-summit-station": {
+  "dibujaron/ws-depot-small": {
    "front": "+x",
    "min": [
     -4.88,
@@ -1144,9 +1101,9 @@
    ],
    "height": 7.44,
    "foundation": false,
-   "note": "WP&Y Summit depot, a small frame station: bay and porch on +x, the track side (bundle views, 2026-12-13)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/stockyard-pens": {
+  "dibujaron/ws-pens-shearing": {
    "front": "+x",
    "min": [
     -22.94,
@@ -1158,7 +1115,7 @@
    ],
    "height": 3.76,
    "foundation": false,
-   "note": "a grid of plank pens, 46 x 50 m, no chute. The bundle AABB put the pens 22-71 m off the origin in z, but in game they sit on it (Wells Draw, author screenshot 2026-12-13 221530): z re-centred on the origin; x as read (2026-12-13). x re-centred too (2026-12-14, author screenshot 214201: the pad sat 9.5 m off the pens)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
   "dibujaron/ws-depot-hq": {
    "front": "+x",
@@ -1230,7 +1187,7 @@
    "foundation": true,
    "note": "11 x 40 m; tracks at x -2.5 and +2.5; origin at rail head at the door face; into the building along -Z"
   },
-  "rtm.mow.nick-building-pack/stockyard-2": {
+  "dibujaron/ws-pens-loading": {
    "front": "+z",
    "min": [
     -20.18,
@@ -1242,9 +1199,9 @@
    ],
    "height": 3.76,
    "foundation": false,
-   "note": "stock pens, fences only (bounds from the bundle, 2026-12-13)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.nick-building-pack/wp-y-carcross-coal-bin": {
+  "dibujaron/ws-coalbin": {
    "front": "-z",
    "min": [
     -1.88,
@@ -1256,9 +1213,9 @@
    ],
    "height": 2.56,
    "foundation": false,
-   "note": "small open coal bin (bounds from the bundle, 2026-12-13; front not checked)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
-  "rtm.mow.aggregate-lumber-pack/lumber-planks": {
+  "dibujaron/ws-lumber-stack": {
    "front": "+x",
    "min": [
     -1.46,
@@ -1270,7 +1227,7 @@
    ],
    "height": 3.93,
    "foundation": false,
-   "note": "stacked lumber on dunnage, 3 x 6 m (bounds from the bundle, 2026-12-13)"
+   "note": "WS model drawn to this footprint (2026-12-28)"
   },
   "dibujaron/ws-smelter-yard-copperhouse": {
    "front": "-x",
@@ -1845,6 +1802,104 @@
    "height": 12.42,
    "foundation": true,
    "note": "rrhotel.py (2026-12-21): origin on the ground under the middle of the front wall; veranda to x +3.0, its steps to +3.7; back wall x -11, the street and kitchen stoops to -12.6; main block z +-12 (hip roof eaves +-12.54), kitchen wing to z -19.46 (set back: its front wall at x -2). Floor 0.45 up"
+  },
+  "dibujaron/ws-block-1-red-corner-left": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false,
+   "note": "the corner toward -Z; bounds given as the right-handed block's, so either stands in the same place"
+  },
+  "dibujaron/ws-block-1-buff-corner-left": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false,
+   "note": "the corner toward -Z; bounds given as the right-handed block's, so either stands in the same place"
+  },
+  "dibujaron/ws-block-1-brown-corner-left": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 3.98,
+   "foundation": false,
+   "note": "the corner toward -Z; bounds given as the right-handed block's, so either stands in the same place"
+  },
+  "dibujaron/ws-block-2-red-corner-left": {
+   "front": "+x",
+   "min": [
+    -6.77,
+    -3.46
+   ],
+   "max": [
+    6.99,
+    3.68
+   ],
+   "height": 7.45,
+   "foundation": false,
+   "note": "the corner toward -Z; bounds given as the right-handed block's, so either stands in the same place"
+  },
+  "dibujaron/ws-town-hotel-2": {
+   "front": "+x",
+   "min": [
+    -13.2,
+    -10.26
+   ],
+   "max": [
+    2.69,
+    11.25
+   ],
+   "height": 9.87,
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-tie-stack": {
+   "front": "+x",
+   "min": [
+    -1.46,
+    -3.04
+   ],
+   "max": [
+    1.43,
+    3.06
+   ],
+   "height": 3.93,
+   "foundation": false,
+   "note": "WS model drawn to this footprint (2026-12-28)"
+  },
+  "dibujaron/ws-gravel-pile": {
+   "front": "+x",
+   "min": [
+    -2.93,
+    -3.69
+   ],
+   "max": [
+    2.95,
+    3.33
+   ],
+   "height": 1.95,
+   "foundation": false,
+   "note": "WS model (2026-12-28)"
   }
  }
 }

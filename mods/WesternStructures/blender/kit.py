@@ -169,7 +169,7 @@ def box_uv(me, tile):
 # materials whose sticks (posts, rails, tongues, boards) get their grain along their own length: max side of a stick (m).
 # The plank textures' grain runs along V. Walls keep box_uv: board-and-batten and lap siding hang the way they are drawn.
 GRAIN = {"timber": 0.6, "trim": 0.6, "sash": 0.6, "deck": 0.4, "crate": 0.3, "lumber": 0.6, "pole": 0.6, "crossarm": 0.6,
-         "wagon_gear": 0.6, "wagon_box": 0.9, "ff_green": 0.6}
+         "wagon_gear": 0.6, "wagon_box": 0.9, "ff_green": 0.6, "tie": 0.6}
 
 
 def grain_uv(me, tile, max_side, ratio=2.5):
@@ -211,7 +211,7 @@ def grain_uv(me, tile, max_side, ratio=2.5):
 
 # Round things shade round; anything sharper than the angle keeps a hard edge. Roofs, boarded walls and cut rock stay
 # flat: a low roof's ridge or a bay window's corner is shallower than a stovepipe's facets.
-FLAT = {"roof", "shingle", "siding", "clapboard", "wainscot", "ff_white", "concrete", "varnish", "pecked", "sandstone", "adobe"}
+FLAT = {"roof", "shingle", "siding", "clapboard", "wainscot", "ff_white", "barn_red", "lap_grey", "lap_red", "concrete", "varnish", "pecked", "sandstone", "adobe"}
 ROUND = {"iron", "tank", "brass", "barrel", "tyre", "pot_iron", "enamel", "insulator", "wire"}   # 8-sided pipes too
 
 

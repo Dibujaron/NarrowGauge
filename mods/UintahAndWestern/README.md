@@ -24,7 +24,7 @@ The dependency runs one way: the map needs the base mod's 3 ft track and Kitbash
 |---|---|
 | [`lore/`](lore/README.md) | Premise, route, basin lines, naming, history, terrain survey |
 | [`lore/terrain-survey/`](lore/terrain-survey/) | Survey scripts, maps, and KML for Google Earth (`system.kml` = whole system) |
-| `Info.json` | Mod manifest: requires the game, the base mod, RTM's MoW asset pack and Western Structures. |
+| `Info.json` | Mod manifest: requires the game, the base mod, the Kitbash equipment, Western Structures and Railroad Hotel. |
 | `labels.json` | Place names on the in-game map (`tools/map_labels.py` writes it, `src/MapLabels.cs` reads it). Ships with the mod. |
 | `teleports.json` | Unloaders whose emptied cars move on through the building to a tail track (`src/TeleportThrough.cs`; the game itself only teleports the other way, for loading). The Mount Royal smelter's track-hopper house. Ships with the mod. |
 | `noroadbed.json` | Track with no roadbed of the game's own under it (`src/NoRoadbed.cs`): the 2 ft line on the Mount Royal smelter's slag bank, where the bank's slag skin lies over the carved ground instead. Written by `tools/bank_heights.py`. Ships with the mod. |

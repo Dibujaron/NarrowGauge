@@ -619,20 +619,20 @@
    "parts": []
   },
   {
-   "id": "dibujaron/ws-railroad-hotel",
+   "id": "dibujaron/ws-town-hotel-1",
    "label": "Union Hotel",
-   "x": -57457.53,
-   "z": -72377.99,
-   "y": 1651.11,
+   "x": -57456.87,
+   "z": -72379.28,
+   "y": 1651.12,
    "yaw": 109.1,
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-dark-green-trim",
+   "id": "dibujaron/ws-office-green",
    "label": "Wells Fargo express office",
-   "x": -57478.8,
-   "z": -72370.79,
-   "y": 1651.1,
+   "x": -57474.08,
+   "z": -72372.43,
+   "y": 1651.13,
    "yaw": 109.1,
    "parts": []
   },
@@ -646,7 +646,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red",
+   "id": "dibujaron/ws-block-2-red-corner",
    "label": "Bank of Wellington",
    "x": -57068.25,
    "z": -72425.78,
@@ -655,7 +655,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-green",
+   "id": "dibujaron/ws-block-2-buff-side",
    "label": "",
    "x": -57075.17,
    "z": -72425.81,
@@ -664,7 +664,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white",
+   "id": "dibujaron/ws-block-2-white",
    "label": "",
    "x": -57082.09,
    "z": -72425.85,
@@ -673,7 +673,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-red",
+   "id": "dibujaron/ws-block-1-red",
    "label": "",
    "x": -57089.01,
    "z": -72425.88,
@@ -682,7 +682,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+   "id": "dibujaron/ws-store-white",
    "label": "Co-op Mercantile",
    "x": -57104.79,
    "z": -72427.15,
@@ -718,16 +718,16 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-blue",
+   "id": "dibujaron/ws-block-2-brown",
    "label": "",
-   "x": -57048.52,
-   "z": -72425.67,
+   "x": -57050.11,
+   "z": -72425.68,
    "y": 1650.17,
    "yaw": 89.7,
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white",
+   "id": "dibujaron/ws-block-2-white-side",
    "label": "",
    "x": -57043.19,
    "z": -72425.65,
@@ -736,7 +736,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-blue",
+   "id": "dibujaron/ws-block-1-brown-side",
    "label": "",
    "x": -57036.27,
    "z": -72425.61,
@@ -745,7 +745,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
+   "id": "dibujaron/ws-post-office",
    "label": "Post office",
    "x": -57026.49,
    "z": -72432.14,
@@ -772,7 +772,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green",
+   "id": "dibujaron/ws-block-1-buff-corner",
    "label": "Cafe",
    "x": -56935.75,
    "z": -72425.09,
@@ -781,7 +781,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store-red",
+   "id": "dibujaron/ws-store-red",
    "label": "Dry goods",
    "x": -56952.03,
    "z": -72426.35,
@@ -808,7 +808,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-green",
+   "id": "dibujaron/ws-block-1-buff",
    "label": "",
    "x": -56910.29,
    "z": -72424.96,
@@ -817,7 +817,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/mow21-terrah-church",
+   "id": "dibujaron/ws-tabernacle",
    "label": "Wellington Ward meetinghouse",
    "x": -56887.54,
    "z": -72410.54,
@@ -835,7 +835,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/blacksmith-shop-1",
+   "id": "dibujaron/ws-blacksmith",
    "label": "Blacksmith",
    "x": -57086.06,
    "z": -72458.48,
@@ -853,16 +853,16 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
+   "id": "dibujaron/ws-block-2-red",
    "label": "",
-   "x": -57051.53,
-   "z": -72457.67,
+   "x": -57049.94,
+   "z": -72457.66,
    "y": 1649.84,
    "yaw": 269.7,
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red",
+   "id": "dibujaron/ws-block-1-red-side",
    "label": "",
    "x": -57043.02,
    "z": -72457.63,
@@ -898,7 +898,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue",
+   "id": "dibujaron/ws-block-1-brown-corner-left",
    "label": "Pool hall",
    "x": -56935.36,
    "z": -72457.07,
@@ -907,10 +907,10 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green",
+   "id": "dibujaron/ws-block-2-buff",
    "label": "",
-   "x": -56944.09,
-   "z": -72457.11,
+   "x": -56942.5,
+   "z": -72457.1,
    "y": 1649.25,
    "yaw": 269.7,
    "parts": []
@@ -925,7 +925,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-section-house",
+   "id": "dibujaron/ws-section-house",
    "label": "Section foreman",
    "x": -56915.21,
    "z": -72457.08,
@@ -934,7 +934,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+   "id": "dibujaron/ws-bunkhouse",
    "label": "Section bunkhouse",
    "x": -56896.2,
    "z": -72457.74,
@@ -943,7 +943,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-blue",
+   "id": "dibujaron/ws-block-2-brown-corner",
    "label": "Interchange Bank",
    "x": -57377.7,
    "z": -72407.69,
@@ -952,7 +952,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-blue",
+   "id": "dibujaron/ws-block-2-brown-side",
    "label": "",
    "x": -57370.91,
    "z": -72409.88,
@@ -961,7 +961,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-white",
+   "id": "dibujaron/ws-block-2-white",
    "label": "",
    "x": -57364.32,
    "z": -72412.0,
@@ -988,7 +988,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-blue",
+   "id": "dibujaron/ws-block-1-brown",
    "label": "",
    "x": -57341.32,
    "z": -72419.41,
@@ -997,7 +997,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-green",
+   "id": "dibujaron/ws-block-1-buff-corner",
    "label": "Lunch room",
    "x": -57333.78,
    "z": -72421.84,
@@ -1015,16 +1015,16 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-red",
+   "id": "dibujaron/ws-block-2-red",
    "label": "Rooms",
-   "x": -57492.7,
-   "z": -72379.79,
+   "x": -57494.21,
+   "z": -72379.27,
    "y": 1651.13,
    "yaw": 109.1,
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-green",
+   "id": "dibujaron/ws-block-1-buff-side",
    "label": "",
    "x": -57500.74,
    "z": -72377.01,
@@ -1060,7 +1060,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-northern-airways-office-red-trim",
+   "id": "dibujaron/ws-office-red",
    "label": "Laundry",
    "x": -57538.15,
    "z": -72367.71,
@@ -1078,7 +1078,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-cowley-section-house",
+   "id": "dibujaron/ws-bunkhouse",
    "label": "Trainmen's bunkhouse",
    "x": -57567.27,
    "z": -72356.22,
@@ -1087,7 +1087,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-general-store",
+   "id": "dibujaron/ws-store-white",
    "label": "Wellington Commercial Co.",
    "x": -57584.41,
    "z": -72349.29,
@@ -1105,7 +1105,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-post-office",
+   "id": "dibujaron/ws-post-office",
    "label": "Telegraph office",
    "x": -57445.41,
    "z": -72350.34,
@@ -1123,7 +1123,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-corner-red",
+   "id": "dibujaron/ws-block-2-red-corner",
    "label": "Uintah Hotel",
    "x": -57420.01,
    "z": -72358.86,
@@ -1132,7 +1132,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-offset-door-white",
+   "id": "dibujaron/ws-block-2-white-side",
    "label": "",
    "x": -57420.01,
    "z": -72351.94,
@@ -1150,7 +1150,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-corner-blue",
+   "id": "dibujaron/ws-block-1-brown-corner",
    "label": "Doctor and dentist",
    "x": -57336.99,
    "z": -72405.62,
@@ -1168,7 +1168,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/blacksmith-shop-2",
+   "id": "dibujaron/ws-wagon-shop",
    "label": "Wagon shop",
    "x": -57337.62,
    "z": -72382.4,
@@ -1195,7 +1195,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-hotel",
+   "id": "dibujaron/ws-town-hotel-2",
    "label": "Junction House",
    "x": -57178.79,
    "z": -72430.65,
@@ -1204,16 +1204,16 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-2-story-urban-shop-green",
+   "id": "dibujaron/ws-block-2-buff",
    "label": "Wye cafe",
-   "x": -57191.95,
-   "z": -72426.42,
+   "x": -57193.54,
+   "z": -72426.43,
    "y": 1649.83,
    "yaw": 89.7,
    "parts": []
   },
   {
-   "id": "rtm.mow.terrahs-city-structures/terrah-1-story-urban-shop-offset-red",
+   "id": "dibujaron/ws-block-1-red-side",
    "label": "",
    "x": -57200.46,
    "z": -72426.46,
@@ -1222,7 +1222,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -57039.8,
    "z": -72283.67,
@@ -1231,7 +1231,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-3",
    "label": "",
    "x": -57048.46,
    "z": -72266.24,
@@ -1267,7 +1267,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-1",
    "label": "",
    "x": -56942.73,
    "z": -72275.15,
@@ -1285,7 +1285,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57039.75,
    "z": -72347.33,
@@ -1303,7 +1303,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57001.04,
    "z": -72342.51,
@@ -1357,7 +1357,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -56879.58,
    "z": -72284.17,
@@ -1366,7 +1366,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -56880.62,
    "z": -72258.46,
@@ -1402,7 +1402,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -56823.49,
    "z": -72261.43,
@@ -1465,7 +1465,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-1",
    "label": "",
    "x": -56825.39,
    "z": -72346.81,
@@ -1483,7 +1483,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-3",
    "label": "",
    "x": -56748.41,
    "z": -72274.48,
@@ -1501,7 +1501,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -56714.19,
    "z": -72270.81,
@@ -1519,7 +1519,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -56691.81,
    "z": -72266.92,
@@ -1564,7 +1564,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -56681.9,
    "z": -72338.74,
@@ -1600,7 +1600,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -57079.23,
    "z": -72284.53,
@@ -1645,7 +1645,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57076.55,
    "z": -72353.38,
@@ -1663,7 +1663,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -57043.34,
    "z": -72203.67,
@@ -1672,7 +1672,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57007.11,
    "z": -72198.08,
@@ -1681,7 +1681,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -57011.33,
    "z": -72224.05,
@@ -1717,7 +1717,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -56943.02,
    "z": -72216.35,
@@ -1744,7 +1744,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -56821.78,
    "z": -72197.66,
@@ -1753,7 +1753,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -56829.24,
    "z": -72221.86,
@@ -1771,7 +1771,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -57130.49,
    "z": -72212.22,
@@ -1798,7 +1798,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -57076.82,
    "z": -72210.31,
@@ -1816,7 +1816,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -57036.01,
    "z": -72131.77,
@@ -1843,7 +1843,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -56958.9,
    "z": -72132.62,
@@ -1861,7 +1861,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -57370.17,
    "z": -72210.55,
@@ -1879,7 +1879,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57335.31,
    "z": -72210.58,
@@ -1888,7 +1888,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57297.94,
    "z": -72196.1,
@@ -1897,7 +1897,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57266.38,
    "z": -72197.71,
@@ -1915,7 +1915,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57307.55,
    "z": -72267.26,
@@ -1924,7 +1924,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -57269.57,
    "z": -72283.33,
@@ -1933,7 +1933,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -57270.71,
    "z": -72266.74,
@@ -1942,7 +1942,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -57237.06,
    "z": -72285.5,
@@ -1978,7 +1978,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -57298.46,
    "z": -72344.73,
@@ -2005,7 +2005,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -57418.31,
    "z": -72283.11,
@@ -2032,7 +2032,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -57561.72,
    "z": -72283.02,
@@ -2059,7 +2059,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57529.58,
    "z": -72276.46,
@@ -2068,7 +2068,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57493.9,
    "z": -72284.47,
@@ -2077,7 +2077,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -57489.82,
    "z": -72266.97,
@@ -2095,7 +2095,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-1",
    "label": "",
    "x": -57461.08,
    "z": -72267.59,
@@ -2104,7 +2104,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -57168.41,
    "z": -72020.55,
@@ -2113,7 +2113,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -57139.25,
    "z": -72023.55,
@@ -2131,7 +2131,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57104.32,
    "z": -72003.95,
@@ -2149,7 +2149,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-2",
    "label": "",
    "x": -57077.7,
    "z": -72005.07,
@@ -2167,7 +2167,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-3",
    "label": "",
    "x": -57169.58,
    "z": -72079.26,
@@ -2185,7 +2185,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57134.05,
    "z": -72081.59,
@@ -2194,7 +2194,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-green-trim",
+   "id": "dibujaron/ws-house-green",
    "label": "",
    "x": -57106.38,
    "z": -72066.78,
@@ -2203,7 +2203,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57110.15,
    "z": -72081.29,
@@ -2266,7 +2266,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -56948.45,
    "z": -72021.0,
@@ -2275,7 +2275,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -56945.12,
    "z": -72005.84,
@@ -2293,7 +2293,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57040.81,
    "z": -72081.51,
@@ -2329,7 +2329,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-maintenance-shed",
+   "id": "dibujaron/ws-toolhouse-1",
    "label": "",
    "x": -56976.64,
    "z": -72076.84,
@@ -2347,7 +2347,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -56944.76,
    "z": -72074.67,
@@ -2365,7 +2365,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -56908.73,
    "z": -72009.98,
@@ -2374,7 +2374,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -56892.28,
    "z": -72021.48,
@@ -2410,7 +2410,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -56911.03,
    "z": -72084.12,
@@ -2428,7 +2428,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -56880.92,
    "z": -72080.54,
@@ -2446,7 +2446,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-3",
    "label": "",
    "x": -56849.02,
    "z": -72075.7,
@@ -2464,7 +2464,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57171.6,
    "z": -72134.71,
@@ -2482,7 +2482,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57132.44,
    "z": -72139.55,
@@ -2491,7 +2491,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57110.26,
    "z": -72151.82,
@@ -2500,7 +2500,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-1",
    "label": "",
    "x": -57106.09,
    "z": -72127.58,
@@ -2509,7 +2509,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -57080.33,
    "z": -72152.16,
@@ -2518,7 +2518,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-3",
    "label": "",
    "x": -57081.8,
    "z": -72136.29,
@@ -2536,7 +2536,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-2",
    "label": "",
    "x": -57359.1,
    "z": -72354.15,
@@ -2554,7 +2554,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house",
+   "id": "dibujaron/ws-house-buff",
    "label": "",
    "x": -56643.02,
    "z": -72371.26,
@@ -2563,7 +2563,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-shed",
+   "id": "dibujaron/ws-shed-1",
    "label": "",
    "x": -56625.03,
    "z": -72371.88,
@@ -2599,7 +2599,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.rex-house-pack4/rex-am-barn",
+   "id": "dibujaron/ws-farmbarn-2",
    "label": "",
    "x": -56886.34,
    "z": -72506.86,
@@ -2617,7 +2617,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/cass-company-house-red-trim",
+   "id": "dibujaron/ws-house-red",
    "label": "",
    "x": -56949.88,
    "z": -72503.89,
@@ -2635,7 +2635,7 @@
    "parts": []
   },
   {
-   "id": "rtm.mow.nick-building-pack/wp-y-carcross-church-1",
+   "id": "dibujaron/ws-meetinghouse",
    "label": "St. Anthony's mission",
    "x": -56915.08,
    "z": -72194.81,

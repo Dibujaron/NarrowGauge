@@ -148,20 +148,19 @@ DEPOTS = [(k, np.array(v['position'], dtype=float)) for k, v in OBJ.items()
           if 'depot' in k and v.get('kind') == 'Prop' and not k.endswith('-pad') and 'saloon' not in k]
 # Depots with an operator's bay (author, 2026-12-17: "it should be in the big bay window in each station"): points just
 # outside the bay window, in the prop's Unity local frame (x across, z along; the agent takes the one nearest the
-# track). WS blender/depot*.py (the FBX mirrors X: Blender (x, y) is Unity (-x, -y)); the RTM WP&Y depots measured from
-# the bundle's meshes, the wall's furthest reach at window height (2026-12-17).
+# track). WS blender/depot*.py (the FBX mirrors X: Blender (x, y) is Unity (-x, -y)); the line depots are WS
+# blender/linedepot.py, whose bays stand where these say (2026-12-28; the figures are the RTM depots' they replaced).
 # Playthrough 1 (author, 2026-12-20: agent windows "not usually in the bay window where I expect"): the box was centred
 # 0.5 m above the rail, so it covered the wall under the bay and the ground, not the glass. The base map centres its
 # agents 1.5-2.6 m above the depot's floor. Now each bay also gives its glass's middle height above the prop's origin
 # (`y`) and the bay's width along the wall (`w`); the box is the glass's size, centred on it, its face along the wall.
-# Glass: WS depots F + 1.25..3.35 with F 0.3 (both scripts); RTM sill ~0.8, head ~2.8 (Summit, Carcross) or 2.7
-# (Whiteshore), from the meshes.
+# Glass: WS depots F + 1.25..3.35 with F 0.3 (both scripts); linedepot.py sill 0.8-0.85, head 2.7-2.85.
 BAYS = {
     'dibujaron/ws-depot-union': dict(pts=[(5.2, -1.0), (-5.2, -1.0)], y=2.6, w=4.0),   # one bay on each platform
     'dibujaron/ws-depot-hq': dict(pts=[(-5.8, 0.0)], y=2.6, w=4.2),
-    'rtm.mow.nick-building-pack/wp-y-summit-station': dict(pts=[(0.95, -3.2)], y=1.8, w=2.4),        # wall x -0.3, bay to 0.72, z -4.0..-2.5
-    'rtm.mow.nick-building-pack/wp-y-whiteshore-station-1': dict(pts=[(5.55, -9.2)], y=1.75, w=4.0),  # wall 4.41, bay to 5.32, z -11.5..-7.0
-    'rtm.mow.nick-building-pack/wp-y-carcross-station': dict(pts=[(3.95, -8.2)], y=1.85, w=3.2),     # wall 2.65, bay to 3.68-3.85, z -10..-6.5
+    'dibujaron/ws-depot-small': dict(pts=[(0.95, -3.2)], y=1.8, w=2.4),        # wall x -0.3, bay to 0.72, z -4.0..-2.5
+    'dibujaron/ws-depot-large': dict(pts=[(5.55, -9.2)], y=1.75, w=4.0),  # wall 4.41, bay to 5.32, z -11.5..-7.0
+    'dibujaron/ws-depot-medium': dict(pts=[(3.95, -8.2)], y=1.85, w=3.2),     # wall 2.65, bay to 3.68-3.85, z -10..-6.5
 }
 BAY_H = 2.3   # the box's height: the glass (2.0-2.1 m) and its frame
 agents = {}

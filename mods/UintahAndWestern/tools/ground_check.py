@@ -10,7 +10,7 @@ the ground, and lists the props that float (ground below their lowest wall, post
   lowest surface in each cell (WS tools/bottoms.py, re-run after re-exporting models). Cells whose lowest surface is
   more than 0.15 m above the model's base (galleries, bins on bents, roofs over tracks) don't meet the ground and are
   not checked; legs, walls and foundations are.
-- Other props (RTM, base game): their footprint from tools/props.json, base at the origin, checked around its edge and
+- Other props (the base game's): their footprint from tools/props.json, base at the origin, checked around its edge and
   across it (tolerance --tol + 0.15: their plinths are unknown). Props not in the catalog are counted, not checked.
 - The ground is the terrain tiles (track beds are carved into them), then the masks that set it at run time: a
   prop's own foundation (RectangleMapMask with enableSetHeight in the pack's definitions, and props.json

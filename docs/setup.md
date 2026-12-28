@@ -37,7 +37,6 @@ Git holds the source, the map data and the definitions. It doesn't hold the terr
 
    | Mod | Version here | Needed for |
    |---|---|---|
-   | [RTM Asset Pack](https://www.nexusmods.com/railroader/mods/1020) (`rtm.mow/asset-pack`), the file marked MOW ONLY | 6.8.3 | the U&W map: it doesn't load without it. A 3.7 GB download |
    | [Waypoint Queue](https://www.nexusmods.com/railroader/mods/1029) (`princeofpluto/waypointqueue`), the file marked MOW | 2.2.2 | the author's save, not the map |
    | [General Waybilling](https://www.nexusmods.com/railroader/mods/2081) (`crzbp/general-waybilling`) | 0.2.2 | the author's save, not the map |
 

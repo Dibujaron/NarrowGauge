@@ -24,7 +24,7 @@ from scenery import Scene, unit, rot, brg, CATALOG
 ap = argparse.ArgumentParser(); ap.add_argument('--write', action='store_true'); a = ap.parse_args()
 
 S = Scene('my-town', box=(-800, -600, 600, 600))
-N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'
+WS = 'dibujaron/ws-'
 
 # the railroad's frame: along the main through town (bearing 20.6, through (9, 0)); off > 0 east of the main
 B = 20.6; U = unit(B); RT = np.array([U[1], -U[0]]); O = np.array([9.0, 0.0])
@@ -99,38 +99,38 @@ def sz(key, z): return S.s_of(key, z=z)
 
 # ---- Main Street: the brick block, Center Street to Front Street -------------------------------------------------
 xFM = P(sF1, FRONT)[0]                                         # Front Street meets Main here
-S.row('main', 'L', sx('main', XC + 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-red', 'label': 'Myton State Bank'},
-      T_ + 'terrah-2-story-urban-shop-offset-door-white', T_ + 'terrah-2-story-urban-shop-blue',
-      {'id': T_ + 'terrah-2-story-urban-shop-green', 'label': 'Odd Fellows hall'}, T_ + 'terrah-1-story-urban-shop-red', 1.0,
-      {'id': N_ + 'wp-y-carcross-general-store', 'label': 'Uintah Mercantile'}, 1.5,
-      {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office'}, 2.0,
+S.row('main', 'L', sx('main', XC + 5.5), [{'id': WS + 'block-2-red-corner-left', 'label': 'Myton State Bank'},
+      WS + 'block-2-white-side', WS + 'block-2-brown',
+      {'id': WS + 'block-2-buff', 'label': 'Odd Fellows hall'}, WS + 'block-1-red', 1.0,
+      {'id': WS + 'store-white', 'label': 'Uintah Mercantile'}, 1.5,
+      {'id': WS + 'post-office', 'label': 'Post office'}, 2.0,
       FF('Drug store', 'mow21-terrah-first-floor-offset-door', v=2), 0.4, FF('Hardware'), 0.4, FF('Barber', v=3)], SB)
 # south side: from Center east to the flatiron at Front Street
-S.row('main', 'R', sx('main', XC + 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-blue', 'label': 'Basin Abstract and Land'},
-      T_ + 'terrah-2-story-urban-shop-red', T_ + 'terrah-1-story-urban-shop-offset-green', T_ + 'terrah-1-story-urban-shop-blue', 1.0,
+S.row('main', 'R', sx('main', XC + 5.5), [{'id': WS + 'block-2-brown-corner', 'label': 'Basin Abstract and Land'},
+      WS + 'block-2-red', WS + 'block-1-buff-side', WS + 'block-1-brown', 1.0,
       FF('Cafe', v=1), 0.4, FF('Saddlery', 'mow21-terrah-first-floor-offset-door', v=2)], SB)
 # ---- Main Street west of Center: false fronts giving way to houses -------------------------------------------------
-S.row('main', 'L', sx('main', XC - 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-green', 'label': 'Meat market'}, 0.4,
+S.row('main', 'L', sx('main', XC - 5.5), [{'id': WS + 'block-1-buff-corner', 'label': 'Meat market'}, 0.4,
       FF('Bakery', v=3), 0.4, FF('Millinery', 'mow21-terrah-first-floor-offset-door', v=1), 2.0,
-      {'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Dry goods'}, 2.0,
+      {'id': WS + 'store-red', 'label': 'Dry goods'}, 2.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Myton Free Press'}, 3.0, FF('Furniture and undertaking', v=2), 3.0,
-      {'id': N_ + 'wp-y-northern-airways-office-dark-green-trim', 'label': 'Doctor'}], SB, direction=-1)
-S.row('main', 'R', sx('main', XC - 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-red', 'label': 'Pool hall'},
-      T_ + 'terrah-1-story-urban-shop-offset-blue', 2.0, FF('Confectionery', v=3), 3.0,
+      {'id': WS + 'office-green', 'label': 'Doctor'}], SB, direction=-1)
+S.row('main', 'R', sx('main', XC - 5.5), [{'id': WS + 'block-1-red-corner-left', 'label': 'Pool hall'},
+      WS + 'block-1-brown-side', 2.0, FF('Confectionery', v=3), 3.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Land locator', 'setback': SB + 1}, 3.0,
       {'id': 'rr/telegraph-office', 'label': 'Telephone exchange'}, 4.0,
       {'id': 'rr/barn', 'label': 'Livery stable', 'setback': SB + 3}], SB, direction=-1)
-S.row('main', 'L', sx('main', X100W - 5.5), [{'id': N_ + 'blacksmith-shop-2', 'label': 'Wagon maker'}, 4.0,
+S.row('main', 'L', sx('main', X100W - 5.5), [{'id': WS + 'wagon-shop', 'label': 'Wagon maker'}, 4.0,
       FF('Second-hand store', v=1)], SB, direction=-1)
-S.row('main', 'R', sx('main', X100W - 5.5), [{'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith'}, 4.0,
+S.row('main', 'R', sx('main', X100W - 5.5), [{'id': WS + 'blacksmith', 'label': 'Blacksmith'}, 4.0,
       FF('Feed and seed', v=2)], SB, direction=-1)
 
 # ---- Center Street, Main to 100 North: the second business street (hall, hotel, offices) -------------------------
-S.row('center', 'R', sz('center', ZM + 28), [{'id': T_ + 'terrah-2-story-urban-shop-corner-white', 'label': 'Commercial Hotel'},
-      T_ + 'terrah-2-story-urban-shop-offset-door-blue', 2.0, {'id': T_ + 'terrah-2-story-urban-shop-red', 'label': 'Masonic hall'}, 3.0,
-      FF('Lawyer and notary', v=3), 3.0, {'id': N_ + 'wp-y-northern-airways-office', 'label': 'Dentist'}], SB - 1)
-S.row('center', 'L', sz('center', ZM + 28), [{'id': T_ + 'terrah-2-story-urban-shop-corner-green', 'label': 'Myton opera house'},
-      T_ + 'terrah-1-story-urban-shop-green', 3.0, FF('Real estate', v=1), 3.0,
+S.row('center', 'R', sz('center', ZM + 28), [{'id': WS + 'block-2-white-corner', 'label': 'Commercial Hotel'},
+      WS + 'block-2-brown-side', 2.0, {'id': WS + 'block-2-red', 'label': 'Masonic hall'}, 3.0,
+      FF('Lawyer and notary', v=3), 3.0, {'id': WS + 'office-buff', 'label': 'Dentist'}], SB - 1)
+S.row('center', 'L', sz('center', ZM + 28), [{'id': WS + 'block-2-buff-corner', 'label': 'Myton opera house'},
+      WS + 'block-1-buff', 3.0, FF('Real estate', v=1), 3.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], SB - 1)
 
 # ---- Front Street: the railroad street, west side, facing the depot ---------------------------------------------
@@ -139,62 +139,62 @@ S.row('center', 'L', sz('center', ZM + 28), [{'id': T_ + 'terrah-2-story-urban-s
 # it stood on the depot park for a day and crowded the depot (author, 2026-12-21, playthrough 3: "Maybe across the
 # street?"). It took the place of the railroad boarding house, the rooms, the Bridge saloon and the cigar store.
 LF = S.streets['front']['s'][-1]
-S.row('front', 'L', LF - 21.0, [{'id': N_ + 'wp-y-carcross-hotel', 'label': 'Hotel Myton'}, 1.0,
+S.row('front', 'L', LF - 21.0, [{'id': WS + 'town-hotel-1', 'label': 'Hotel Myton'}, 1.0,
       FF('Saloon', v=1), 0.4, FF('Chop house', 'mow21-terrah-first-floor-offset-door', v=3), 0.4,
-      {'id': T_ + 'terrah-2-story-urban-shop-offset-door-green', 'label': 'Railroad YMCA'},
-      {'id': T_ + 'terrah-2-story-urban-shop-corner-green', 'label': 'YMCA reading room'}, 3.0,
-      {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Wells Fargo express'}, 1.5,
+      {'id': WS + 'block-2-buff-side', 'label': 'Railroad YMCA'},
+      {'id': WS + 'block-2-buff-corner', 'label': 'YMCA reading room'}, 3.0,
+      {'id': WS + 'office-red', 'label': 'Wells Fargo express'}, 1.5,
       {'id': 'dibujaron/ws-railroad-hotel', 'label': 'Railroad hotel'}], 8.0, direction=-1)
 
 # ---- Shop Row: the shop men's cottages, west side, and the bunkhouse ----------------------------------------------
 rng = random.Random(1889)
 LS = S.streets['shoprow']['s'][-1]
 # its north end is the shop men's street: the company commissary, lunch room, union hall, a saloon, the barber
-items = [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Company commissary'}, 1.0,
-         {'id': T_ + 'terrah-1-story-urban-shop-corner-blue', 'label': 'Lunch room'},
-         {'id': T_ + 'terrah-2-story-urban-shop-offset-door-white', 'label': 'Brotherhood hall'}, 0.4,
+items = [{'id': WS + 'store-white', 'label': 'Company commissary'}, 1.0,
+         {'id': WS + 'block-1-brown-corner', 'label': 'Lunch room'},
+         {'id': WS + 'block-2-white-side', 'label': 'Brotherhood hall'}, 0.4,
          FF('Shop men\'s saloon', v=2), 0.4, FF('Barber and baths', 'mow21-terrah-first-floor-offset-door', v=3), 4.0,
-         {'id': N_ + 'wp-y-cowley-section-house', 'label': "Trainmen's bunkhouse", 'setback': 10.0}, 6.0]
+         {'id': WS + 'bunkhouse', 'label': "Trainmen's bunkhouse", 'setback': 10.0}, 6.0]
 for j in range(4):
-    items += [{'id': N_ + rng.choice(['cass-company-house', 'cass-company-house-green-trim', 'cass-company-house-red-trim']),
+    items += [{'id': WS + rng.choice(['house-buff', 'house-green', 'house-red']),
                'setback': 11.0, 'turn': rng.uniform(-3, 3),
                'back': [('rr/utility-shed', rng.uniform(-4, 4), 3.0, rng.uniform(-14, 14))] if rng.random() < 0.5 else []}, 5.0]
 S.row('shoprow', 'R', 16.0, items, 9.0)
 
 # ---- across the tracks: East Main and East 100 South -------------------------------------------------------------
 S.row('main', 'L', sx('main', X200E - 5.5), [{'id': 'rr/barn', 'label': 'Basin Livery and Feed', 'setback': SB + 3}, 4.0,
-      {'id': N_ + 'blacksmith-shop-1', 'label': 'Horseshoeing'}, 3.0, FF('Hay and grain', v=3), 3.0,
+      {'id': WS + 'blacksmith', 'label': 'Horseshoeing'}, 3.0, FF('Hay and grain', v=3), 3.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Freighters\' saloon', 'setback': SB + 1}], SB, direction=-1)
 S.row('main', 'R', sx('main', X100E + 52), [{'id': 'rr/frontier-store-front-02', 'label': 'Wagon yard office'}, 6.0,
-      {'id': N_ + 'wp-y-carcross-maintenance-shed', 'label': 'Implement shed'}, 4.0,
-      {'id': N_ + 'blacksmith-shop-2', 'label': 'Implement dealer'}], SB)
+      {'id': WS + 'toolhouse', 'label': 'Implement shed'}, 4.0,
+      {'id': WS + 'wagon-shop', 'label': 'Implement dealer'}], SB)
 S.row('main', 'R', sx('main', X200E + 5.5), [FF('Harness', v=1), 0.4, FF('Saloon', 'mow21-terrah-first-floor-offset-door', v=2), 3.0,
-      {'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'East Side Store'}], SB)
+      {'id': WS + 'store-red', 'label': 'East Side Store'}], SB)
 
 # Freight Street's east side: the forwarding and storage trade, facing the freight house and team track
 S.row('freight', 'R', 30.0, [{'id': 'rr/frontier-store-front-01', 'label': 'Transfer and storage', 'setback': SB + 1}, 4.0,
-      {'id': N_ + 'wp-y-carcross-maintenance-shed', 'label': 'Wool warehouse'}, 4.0,
-      {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Forwarding agent'}, 4.0,
-      {'id': N_ + 'wp-y-carcross-shed', 'label': 'Hide and pelt shed'}], SB)
+      {'id': WS + 'toolhouse', 'label': 'Wool warehouse'}, 4.0,
+      {'id': WS + 'office-red', 'label': 'Forwarding agent'}, 4.0,
+      {'id': WS + 'shed', 'label': 'Hide and pelt shed'}], SB)
 
 # ---- civic ----------------------------------------------------------------------------------------------------------
-S.row('100n', 'L', sx('100n', XC + 8), [{'id': T_ + 'mow21-terrah-church', 'label': 'Myton Ward meetinghouse', 'setback': 20.0}], 0.0)
-S.row('100n', 'R', sx('100n', X100W + 8), [{'id': N_ + 'wp-y-carcross-church-2', 'label': 'Community church', 'setback': 12.0}], 0.0)
+S.row('100n', 'L', sx('100n', XC + 8), [{'id': WS + 'tabernacle', 'label': 'Myton Ward meetinghouse', 'setback': 20.0}], 0.0)
+S.row('100n', 'R', sx('100n', X100W + 8), [{'id': WS + 'schoolhouse', 'label': 'Community church', 'setback': 12.0}], 0.0)
 S.row('200n', 'R', sx('200n', X200W + 30), [{'id': 'rr/school-01', 'label': 'Myton school', 'setback': 22.0}], 0.0)
 
 # ---- houses: big lots, barns and sheds behind ------------------------------------------------------------------
 HOUSES = ['rr/1860s-farm-house', 'rr/farm-house-02', 'rr/suburban-cottage-01', 'rr/town-house-01', 'rr/rural-house-01',
-          'rr/house-sunbeam', 'rr/bungalow-01', N_ + 'cass-company-house', N_ + 'cass-company-house-green-trim',
-          N_ + 'cass-company-house-red-trim', 'rr/farm-house-02', 'rr/1860s-farm-house', 'rr/suburban-cottage-01',
-          N_ + 'wp-y-section-house']
+          'rr/house-sunbeam', 'rr/bungalow-01', WS + 'house-buff', WS + 'house-green',
+          WS + 'house-red', 'rr/farm-house-02', 'rr/1860s-farm-house', 'rr/suburban-cottage-01',
+          WS + 'section-house']
 def house(lot=31.0):
     h = rng.choice(HOUSES); w = Scene.frontage(h); back = []
     r = rng.random()
     if r < 0.16: back = [('rr/barn', rng.uniform(-6, 6), rng.uniform(8, 14))]              # the red barn, one of several
-    elif r < 0.36: back = [('rtm.mow.rex-house-pack4/rex-am-barn', rng.uniform(-6, 6), rng.uniform(7, 12))]
-    elif r < 0.46: back = [(N_ + 'wp-y-carcross-maintenance-shed', rng.uniform(-6, 6), rng.uniform(6, 10))]
+    elif r < 0.36: back = [('dibujaron/ws-farmbarn', rng.uniform(-6, 6), rng.uniform(7, 12))]
+    elif r < 0.46: back = [(WS + 'toolhouse', rng.uniform(-6, 6), rng.uniform(6, 10))]
     elif r < 0.64: back = [('rr/utility-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
-    elif r < 0.8: back = [(N_ + 'wp-y-carcross-shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
+    elif r < 0.8: back = [(WS + 'shed', rng.uniform(-8, 8), rng.uniform(4, 8))]
     back = [b + (rng.uniform(-14, 14),) for b in back]                 # outbuildings well off square
     pad = max(0.5, (lot - w) / 2)
     return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back, 'turn': rng.uniform(-4.5, 4.5)}, pad]
@@ -229,28 +229,28 @@ lots('100se', 'L', X200E + 5, X300E - 5, 4)
 # Mill Street's south side by Shop Row and 100 West: the drovers' and farmers' corner (hotel, saloon, store, grain buyer,
 # smithy); its north side has the mill office and scale, the stock buyer and a feed barn between the mill and the pens
 sM = lambda x: S.s_of('mill', x=x)
-S.row('mill', 'L', sM(X100W) - 17.0, [{'id': N_ + 'wp-y-carcross-hotel', 'label': "Drovers' Hotel"}, 1.0,
-      FF('Stockmen\'s saloon', v=1), 0.4, {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Grain buyer'}, 2.0,
-      {'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'South Side Mercantile'}, 3.0,
-      {'id': N_ + 'blacksmith-shop-1', 'label': 'Smithy'}], SB, direction=-1)
-S.row('mill', 'L', sM(X100W) + 10.0, [FF('Cafe', v=2), 0.4, T_ + 'terrah-1-story-urban-shop-offset-green', 2.0,
+S.row('mill', 'L', sM(X100W) - 17.0, [{'id': WS + 'town-hotel-2', 'label': "Drovers' Hotel"}, 1.0,
+      FF('Stockmen\'s saloon', v=1), 0.4, {'id': WS + 'office-red', 'label': 'Grain buyer'}, 2.0,
+      {'id': WS + 'store-red', 'label': 'South Side Mercantile'}, 3.0,
+      {'id': WS + 'blacksmith', 'label': 'Smithy'}], SB, direction=-1)
+S.row('mill', 'L', sM(X100W) + 10.0, [FF('Cafe', v=2), 0.4, WS + 'block-1-buff-side', 2.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Rooming house'}, 3.0, {'id': 'rr/barn', 'label': 'Feed corral and barn', 'setback': SB + 3}], SB)
-S.row('mill', 'R', sM(X100W) + 14.0, [{'id': N_ + 'wp-y-northern-airways-office-dark-green-trim', 'label': 'Mill office'}, 2.0,
-      {'id': N_ + 'wp-y-carcross-shed', 'label': 'Wagon scale house'}], SB)
+S.row('mill', 'R', sM(X100W) + 14.0, [{'id': WS + 'office-green', 'label': 'Mill office'}, 2.0,
+      {'id': WS + 'shed', 'label': 'Wagon scale house'}], SB)
 mill_w = S.s_of('mill', x=-358.0)
-S.row('mill', 'R', mill_w, [{'id': N_ + 'wp-y-northern-airways-office', 'label': 'Stock buyer'}, 4.0,
-      {'id': 'rtm.mow.rex-house-pack4/rex-am-barn', 'label': 'Feed barn', 'setback': SB + 3}], SB)
+S.row('mill', 'R', mill_w, [{'id': WS + 'office-buff', 'label': 'Stock buyer'}, 4.0,
+      {'id': 'dibujaron/ws-farmbarn', 'label': 'Feed barn', 'setback': SB + 3}], SB)
 lots('mill', 'L', X100W - 75, X300W + 5, 4); lots('mill', 'R', -470.0, X300W + 5, 3)
 # Shop Road's west side, by the shops: the master mechanic, the roundhouse foreman and a shop boarding house
 S.row('shoprd', 'R', S.s_of('shoprd', z=-470.0), [{'id': 'rr/farm-house-02', 'label': "Master mechanic's house", 'setback': 14.0,
-      'back': [('rtm.mow.rex-house-pack4/rex-am-barn', 0.0, 8.0)]}, 12.0,
-      {'id': N_ + 'cass-company-house-green-trim', 'label': 'Roundhouse foreman', 'setback': 12.0}, 12.0,
+      'back': [('dibujaron/ws-farmbarn', 0.0, 8.0)]}, 12.0,
+      {'id': WS + 'house-green', 'label': 'Roundhouse foreman', 'setback': 12.0}, 12.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Shop boarding house', 'setback': 10.0}, 6.0,
       FF('Shop lunch counter', v=2)], 10.0, direction=1)
 # 100 South's south side: houses, then the farmers' trade toward Front Street
 lots('100s', 'R', X300W + 5, X200W - 5, 4); lots('100s', 'R', X200W + 5, X100W - 5, 3)
-S.row('100s', 'R', sx('100s', X100W + 5.5), [{'id': 'rtm.mow.rex-house-pack4/rex-am-barn', 'label': "Farmers' wagon yard", 'setback': SB + 3}, 3.0,
-      {'id': T_ + 'terrah-1-story-urban-shop-corner-red', 'label': 'Creamery'}, 2.0, FF('Feed and grain', v=3), 2.0,
+S.row('100s', 'R', sx('100s', X100W + 5.5), [{'id': 'dibujaron/ws-farmbarn', 'label': "Farmers' wagon yard", 'setback': SB + 3}, 3.0,
+      {'id': WS + 'block-1-red-corner', 'label': 'Creamery'}, 2.0, FF('Feed and grain', v=3), 2.0,
       FF('Harness and saddlery', 'mow21-terrah-first-floor-offset-door', v=1), 2.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Implements', 'setback': SB + 1}], SB)
 # 100 West and 300 West, from 100 South down to Mill Street
@@ -352,11 +352,11 @@ def draw(xl, zl, fn, fs):
             ax.add_patch(Polygon(box, closed=True, fc='#999', alpha=0.35, ec='#666', lw=0.5, zorder=2))
             ax.text(*c_, f['name'], fontsize=fs, color='#444', ha='center', zorder=6, clip_on=True)
     for p in S.props:
-        col = '#c0392b' if p['id'].startswith('dibujaron') else '#2e86c1' if p['id'].startswith('rtm') else '#27ae60'
+        col = '#c0392b' if p['id'].startswith('dibujaron') else '#27ae60'
         ax.add_patch(Polygon(p['poly'], closed=True, fc=col, ec='k', lw=0.3, alpha=0.8, zorder=3))
         if p['label']: ax.text(p['x'], p['z'], p['label'], fontsize=fs * 0.85, zorder=6, clip_on=True)
     ax.set_xlim(*xl); ax.set_ylim(*zl); ax.set_aspect('equal')
-    ax.set_title('Myton, the town (blue: RTM Asset Pack, green: base game; tan: dirt streets; dark green: poplars, '
+    ax.set_title('Myton, the town (red: Western Structures, green: base game; tan: dirt streets; dark green: poplars, '
                  'light green: lawn;\ngrey: industries from plan.json; dashed red: the headquarters depot, reserved)')
     ax.set_xlabel('x, m east'); ax.set_ylabel('z, m north')
     fig.savefig(os.path.join(HERE, fn), dpi=110, bbox_inches='tight'); plt.close(fig)

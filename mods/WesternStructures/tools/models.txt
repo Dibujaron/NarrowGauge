@@ -75,3 +75,61 @@ vehicle-modeltt vehicles --kind modeltt
 waterstop-pumphouse waterstop --kind pumphouse
 waterstop-windmill waterstop --kind windmill
 smelter-bank smelter_yard --kind bank --heights @bank.npz --origin=-58200,-71960,1658
+shed-1 outbuildings --kind shed --style 1
+shed-2 outbuildings --kind shed --style 2
+shed-3 outbuildings --kind shed --style 3
+toolhouse-1 outbuildings --kind toolhouse --style 1
+toolhouse-2 outbuildings --kind toolhouse --style 2
+farmbarn-1 outbuildings --kind barn --style 1
+farmbarn-2 outbuildings --kind barn --style 2
+coalbin outbuildings --kind coalbin
+lumber-stack outbuildings --kind lumber
+tie-stack outbuildings --kind ties
+gravel-pile outbuildings --kind gravel
+house-buff houses --kind company --paint buff
+house-green houses --kind company --paint green
+house-red houses --kind company --paint red
+section-house houses --kind section
+bunkhouse houses --kind bunkhouse
+depot-small linedepot --size small
+depot-medium linedepot --size medium
+depot-large linedepot --size large
+store-white townbuildings --kind store --paint white
+store-red townbuildings --kind store --paint red
+post-office townbuildings --kind postoffice
+office-buff townbuildings --kind office --paint buff
+office-green townbuildings --kind office --paint green
+office-red townbuildings --kind office --paint red
+town-hotel-1 townbuildings --kind hotel --paint green
+town-hotel-2 townbuildings --kind hotel --paint red
+blacksmith townbuildings --kind smithy --style 1
+wagon-shop townbuildings --kind smithy --style 2
+meetinghouse townbuildings --kind meetinghouse
+schoolhouse townbuildings --kind school
+tabernacle brickblock --tabernacle
+block-1-red brickblock --storeys 1 --brick red --door centre
+block-1-red-side brickblock --storeys 1 --brick red --door side
+block-1-red-corner brickblock --storeys 1 --brick red --door corner
+block-1-red-corner-left brickblock --storeys 1 --brick red --door cornerleft
+block-1-buff brickblock --storeys 1 --brick buff --door centre
+block-1-buff-side brickblock --storeys 1 --brick buff --door side
+block-1-buff-corner brickblock --storeys 1 --brick buff --door corner
+block-1-buff-corner-left brickblock --storeys 1 --brick buff --door cornerleft
+block-1-brown brickblock --storeys 1 --brick brown --door centre
+block-1-brown-side brickblock --storeys 1 --brick brown --door side
+block-1-brown-corner brickblock --storeys 1 --brick brown --door corner
+block-1-brown-corner-left brickblock --storeys 1 --brick brown --door cornerleft
+block-2-red brickblock --storeys 2 --brick red --door centre
+block-2-red-corner brickblock --storeys 2 --brick red --door corner
+block-2-red-corner-left brickblock --storeys 2 --brick red --door cornerleft
+block-2-buff brickblock --storeys 2 --brick buff --door centre
+block-2-buff-side brickblock --storeys 2 --brick buff --door side
+block-2-buff-corner brickblock --storeys 2 --brick buff --door corner
+block-2-brown brickblock --storeys 2 --brick brown --door centre
+block-2-brown-side brickblock --storeys 2 --brick brown --door side
+block-2-brown-corner brickblock --storeys 2 --brick brown --door corner
+block-2-white brickblock --storeys 2 --brick white --door centre
+block-2-white-side brickblock --storeys 2 --brick white --door side
+block-2-white-corner brickblock --storeys 2 --brick white --door corner
+pens-loading pens --kind loading
+pens-shearing pens --kind shearing

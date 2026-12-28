@@ -25,7 +25,7 @@ U = unit(BRG); RT = np.array([U[1], -U[0]])                   # along the Rio Gr
 def P(s, off=0.0): return A + s * U + off * RT                # plan.py's frame: off < 0 is north, the town side
 
 S = Scene('we-town', box=(-58000, -72700, -56500, -71900))   # north edge past 300 North's back lots: creek points load only 100 m beyond it (2026-12-13, a barn in the creek)
-N_ = 'rtm.mow.nick-building-pack/'; T_ = 'rtm.mow.terrahs-city-structures/'
+WS = 'dibujaron/ws-'
 
 # ---- streets ------------------------------------------------------------------------------------------------------
 def zM(x): return -72442.4 + (x + 57190) * 0.0052              # Main Street's line (OSM)
@@ -133,10 +133,10 @@ p = S.prop('dibujaron/ws-depot-union', *P(S_DEP, -27.5), BRG + 180, label='Union
 
 # the depot square: the hotel and the express office face it from the north
 toward_sq = RT                                                # from the north side, the square is to the south
-# The Union Hotel stays the RTM Carcross hotel (author, 2026-12-21: better than showing our own railroad hotel
-# prominently twice; Western Structures' ws-railroad-hotel stands at Myton, the Railroad Hotel mod's overnight stop).
-S.facing(N_ + 'wp-y-carcross-hotel', P(663, -82.0), toward_sq, label='Union Hotel', folder='Depot')
-S.facing(N_ + 'wp-y-northern-airways-office-dark-green-trim', P(644, -82.0), toward_sq, label='Wells Fargo express office', folder='Depot')
+# The Union Hotel is the frame town hotel, not the railroad's brick one (author, 2026-12-21: better than showing our
+# railroad hotel prominently twice; Western Structures' ws-railroad-hotel stands at Myton, the Railroad Hotel mod's overnight stop).
+S.facing(WS + 'town-hotel-1', P(663, -82.0), toward_sq, label='Union Hotel', folder='Depot')
+S.facing(WS + 'office-green', P(644, -82.0), toward_sq, label='Wells Fargo express office', folder='Depot')
 S.facing('rr/frontier-store-front-02', P(709.0, -82.5), toward_sq, label='Depot saloon', folder='Depot')
 
 # ---- Main Street: the business blocks ---------------------------------------------------------------------------
@@ -149,60 +149,60 @@ def FF(label, floor='mow21-terrah-first-floor', v=1):
 SB = 9.0                                                      # store fronts 3 m back from Main's edge (a boardwalk)
 def s_at(x): return S.s_of('main', x=x)
 # north side (left of Main going east), each block walked out from its corners
-S.row('main', 'L', s_at(X100E - 5.5), [{'id': T_ + 'terrah-2-story-urban-shop-corner-red', 'label': 'Bank of Wellington'},
-      T_ + 'terrah-2-story-urban-shop-offset-door-green', T_ + 'terrah-2-story-urban-shop-white', T_ + 'terrah-1-story-urban-shop-red', 1.5,
-      {'id': N_ + 'wp-y-carcross-general-store', 'label': 'Co-op Mercantile'}, 2.0, FF('Barber', v=2), 0.4,
+S.row('main', 'L', s_at(X100E - 5.5), [{'id': WS + 'block-2-red-corner', 'label': 'Bank of Wellington'},
+      WS + 'block-2-buff-side', WS + 'block-2-white', WS + 'block-1-red', 1.5,
+      {'id': WS + 'store-white', 'label': 'Co-op Mercantile'}, 2.0, FF('Barber', v=2), 0.4,
       {'id': 'rr/frontier-store-front-02', 'label': 'Feed store'}, 2.0, FF('Saloon', 'mow21-terrah-first-floor-offset-door', v=3)],
       SB, direction=-1)
-S.row('main', 'L', s_at(X100E + 5.5), [T_ + 'terrah-2-story-urban-shop-blue', T_ + 'terrah-2-story-urban-shop-offset-door-white',
-      T_ + 'terrah-1-story-urban-shop-offset-blue', 3.0, {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Post office'}, 3.0,
+S.row('main', 'L', s_at(X100E + 5.5), [WS + 'block-2-brown', WS + 'block-2-white-side',
+      WS + 'block-1-brown-side', 3.0, {'id': WS + 'post-office', 'label': 'Post office'}, 3.0,
       FF('Hardware'), 0.4, FF('Drug store', 'mow21-terrah-first-floor-offset-door', v=2)], SB)
-S.row('main', 'L', s_at(X200E - 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-green', 'label': 'Cafe'}, 2.0,
-      {'id': N_ + 'wp-y-carcross-general-store-red', 'label': 'Dry goods'}, 4.0,
+S.row('main', 'L', s_at(X200E - 5.5), [{'id': WS + 'block-1-buff-corner', 'label': 'Cafe'}, 2.0,
+      {'id': WS + 'store-red', 'label': 'Dry goods'}, 4.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Harness and saddlery', 'setback': SB + 1}], SB, direction=-1)
-S.row('main', 'L', s_at(X200E + 5.5), [FF('Millinery', v=3), 0.4, T_ + 'terrah-1-story-urban-shop-green', 14.0,
-      {'id': T_ + 'mow21-terrah-church', 'label': 'Wellington Ward meetinghouse', 'setback': 22.0}], SB)
+S.row('main', 'L', s_at(X200E + 5.5), [FF('Millinery', v=3), 0.4, WS + 'block-1-buff', 14.0,
+      {'id': WS + 'tabernacle', 'label': 'Wellington Ward meetinghouse', 'setback': 22.0}], SB)
 # south side (right of Main going east)
 S.row('main', 'R', s_at(X100E - 5.5), [{'id': 'rr/barn', 'label': 'Livery stable', 'setback': SB + 2}, 4.0,
-      {'id': N_ + 'blacksmith-shop-1', 'label': 'Blacksmith'}, 3.0, FF('Feed and grain', v=2)], SB, direction=-1)
-S.row('main', 'R', s_at(X100E + 5.5), [T_ + 'terrah-2-story-urban-shop-red', T_ + 'terrah-1-story-urban-shop-offset-red', 2.0,
+      {'id': WS + 'blacksmith', 'label': 'Blacksmith'}, 3.0, FF('Feed and grain', v=2)], SB, direction=-1)
+S.row('main', 'R', s_at(X100E + 5.5), [WS + 'block-2-red', WS + 'block-1-red-side', 2.0,
       FF('Meat market'), 0.4, FF('Bakery', 'mow21-terrah-first-floor-offset-door', v=3), 3.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], SB)
-S.row('main', 'R', s_at(X200E - 5.5), [{'id': T_ + 'terrah-1-story-urban-shop-corner-blue', 'label': 'Pool hall'},
-      T_ + 'terrah-2-story-urban-shop-green', 3.0, {'id': 'rr/frontier-store-front-01', 'label': 'Lumber and coal office', 'setback': SB + 1}],
+S.row('main', 'R', s_at(X200E - 5.5), [{'id': WS + 'block-1-brown-corner-left', 'label': 'Pool hall'},
+      WS + 'block-2-buff', 3.0, {'id': 'rr/frontier-store-front-01', 'label': 'Lumber and coal office', 'setback': SB + 1}],
       SB, direction=-1)
-S.row('main', 'R', s_at(X200E + 5.5), [{'id': N_ + 'wp-y-section-house', 'label': 'Section foreman', 'setback': 12.0}, 6.0,
-      {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Section bunkhouse', 'setback': 12.0}], SB)
+S.row('main', 'R', s_at(X200E + 5.5), [{'id': WS + 'section-house', 'label': 'Section foreman', 'setback': 12.0}, 6.0,
+      {'id': WS + 'bunkhouse', 'label': 'Section bunkhouse', 'setback': 12.0}], SB)
 
 # ---- more business: in this world the railroad made Wellington an interchange town --------------------------------
 # Main Street's north side between the depot square and 100 West
-S.row('main', 'L', s_at(-57386), [{'id': T_ + 'terrah-2-story-urban-shop-corner-blue', 'label': 'Interchange Bank'},
-      T_ + 'terrah-2-story-urban-shop-offset-door-blue', T_ + 'terrah-2-story-urban-shop-white', 1.0,
+S.row('main', 'L', s_at(-57386), [{'id': WS + 'block-2-brown-corner', 'label': 'Interchange Bank'},
+      WS + 'block-2-brown-side', WS + 'block-2-white', 1.0,
       FF('Saloon', v=1), 0.4, FF('Cigars and billiards', 'mow21-terrah-first-floor-offset-door', v=3), 2.0,
-      T_ + 'terrah-1-story-urban-shop-blue', 1.0, {'id': T_ + 'terrah-1-story-urban-shop-corner-green', 'label': 'Lunch room'}], SB)
+      WS + 'block-1-brown', 1.0, {'id': WS + 'block-1-buff-corner', 'label': 'Lunch room'}], SB)
 # Front Street, north side, facing the tracks: the railroad men's street
-S.row('front', 'R', 13.0, [FF('Silver Dollar saloon', v=1), 0.4, {'id': T_ + 'terrah-2-story-urban-shop-red', 'label': 'Rooms'},
-      T_ + 'terrah-1-story-urban-shop-offset-green', 3.0, {'id': 'rr/frontier-store-front-02', 'label': 'Railroad boarding house'}, 3.0,
+S.row('front', 'R', 13.0, [FF('Silver Dollar saloon', v=1), 0.4, {'id': WS + 'block-2-red', 'label': 'Rooms'},
+      WS + 'block-1-buff-side', 3.0, {'id': 'rr/frontier-store-front-02', 'label': 'Railroad boarding house'}, 3.0,
       FF('Chop house', v=2), 0.4, FF('Saloon', 'mow21-terrah-first-floor-offset-door', v=3), 3.0,
-      {'id': N_ + 'wp-y-northern-airways-office-red-trim', 'label': 'Laundry'}, 3.0,
+      {'id': WS + 'office-red', 'label': 'Laundry'}, 3.0,
       {'id': 'rr/frontier-store-front-01', 'label': 'Freight forwarder'}, 3.0,
-      {'id': N_ + 'wp-y-cowley-section-house', 'label': 'Trainmen\'s bunkhouse'}], 6.0)
-S.row('front', 'R', S.s_of('front', x=-57578), [{'id': N_ + 'wp-y-carcross-general-store', 'label': 'Wellington Commercial Co.'}], 6.0)
+      {'id': WS + 'bunkhouse', 'label': 'Trainmen\'s bunkhouse'}], 6.0)
+S.row('front', 'R', S.s_of('front', x=-57578), [{'id': WS + 'store-white', 'label': 'Wellington Commercial Co.'}], 6.0)
 # 200 West and 100 West, the blocks north of the square and Main: business giving way to houses
-S.row('200w', 'L', 30.0, [FF('Assay office', v=2), 2.0, {'id': N_ + 'wp-y-carcross-post-office', 'label': 'Telegraph office'}, 3.0,
+S.row('200w', 'L', 30.0, [FF('Assay office', v=2), 2.0, {'id': WS + 'post-office', 'label': 'Telegraph office'}, 3.0,
       {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0)
-S.row('200w', 'R', 30.0, [{'id': T_ + 'terrah-2-story-urban-shop-corner-red', 'label': 'Uintah Hotel'},
-      T_ + 'terrah-2-story-urban-shop-offset-door-white', 2.0, FF('Saddlery', v=1)], 9.0)
-S.row('100w', 'L', 34.0, [{'id': T_ + 'terrah-1-story-urban-shop-corner-blue', 'label': 'Doctor and dentist'}, 2.0,
-      FF('Land office', v=3), 3.0, {'id': N_ + 'blacksmith-shop-2', 'label': 'Wagon shop'}], 9.0)
+S.row('200w', 'R', 30.0, [{'id': WS + 'block-2-red-corner', 'label': 'Uintah Hotel'},
+      WS + 'block-2-white-side', 2.0, FF('Saddlery', v=1)], 9.0)
+S.row('100w', 'L', 34.0, [{'id': WS + 'block-1-brown-corner', 'label': 'Doctor and dentist'}, 2.0,
+      FF('Land office', v=3), 3.0, {'id': WS + 'wagon-shop', 'label': 'Wagon shop'}], 9.0)
 S.row('100w', 'R', 34.0, [FF('Undertaker', v=2), 2.0, {'id': 'rr/frontier-store-front-02', 'label': 'Boarding house'}], 9.0)
 
 # ---- the wye square ---------------------------------------------------------------------------------------------
 # The ground inside the wye (west leg, main, and the strip along the Rio Grande) is the town's second square. North of
 # Main Street, between the west leg and Center Street, a hotel and a short row face it; south of Main it is a park:
 # a lawn ringed with poplars, open toward Main Street.
-S.row('main', 'L', s_at(xC(-72436.4) - 6.0 - 3.0), [{'id': N_ + 'wp-y-carcross-hotel', 'label': 'Junction House'}, 1.0,
-      {'id': T_ + 'terrah-2-story-urban-shop-green', 'label': 'Wye cafe'}, T_ + 'terrah-1-story-urban-shop-offset-red'], SB, direction=-1)
+S.row('main', 'L', s_at(xC(-72436.4) - 6.0 - 3.0), [{'id': WS + 'town-hotel-2', 'label': 'Junction House'}, 1.0,
+      {'id': WS + 'block-2-buff', 'label': 'Wye cafe'}, WS + 'block-1-red-side'], SB, direction=-1)
 def wye_park():
     xs = np.arange(-57350, -57080, 2.0); zs = np.arange(-72570, -72320, 2.0)
     X, Z = np.meshgrid(xs, zs); d = S.track.dist(np.c_[X.ravel(), Z.ravel()])[0].reshape(X.shape)
@@ -241,8 +241,8 @@ park_area, park_strips = wye_park()
 # ---- houses ---------------------------------------------------------------------------------------------------------
 rng = random.Random(1888)
 HOUSES = ['rr/1860s-farm-house', 'rr/farm-house-02', 'rr/suburban-cottage-01', 'rr/town-house-01', 'rr/rural-house-01',
-          'rr/house-sunbeam', 'rr/bungalow-01', N_ + 'cass-company-house', N_ + 'cass-company-house-green-trim',
-          N_ + 'cass-company-house-red-trim', 'rr/farm-house-02', 'rr/1860s-farm-house', 'rr/suburban-cottage-01']
+          'rr/house-sunbeam', 'rr/bungalow-01', WS + 'house-buff', WS + 'house-green',
+          WS + 'house-red', 'rr/farm-house-02', 'rr/1860s-farm-house', 'rr/suburban-cottage-01']
 def house(lot=31.0):
     h = rng.choice(HOUSES); w = Scene.frontage(h)
     back = []
@@ -250,10 +250,10 @@ def house(lot=31.0):
     # off square (author, 2026-12-11: "feels like SimCity 2000"): houses a few degrees, outbuildings more
     def tb(): return rng.uniform(-14, 14)
     if r < 0.16: back = [('rr/barn', rng.uniform(-6, 6), rng.uniform(8, 14), tb())]              # the red barn, one of several
-    elif r < 0.36: back = [(N_.replace('nick-building-pack', 'rex-house-pack4') + 'rex-am-barn', rng.uniform(-6, 6), rng.uniform(7, 12), tb())]
-    elif r < 0.46: back = [(N_ + 'wp-y-carcross-maintenance-shed', rng.uniform(-6, 6), rng.uniform(6, 10), tb())]
+    elif r < 0.36: back = [(WS + 'farmbarn', rng.uniform(-6, 6), rng.uniform(7, 12), tb())]
+    elif r < 0.46: back = [(WS + 'toolhouse', rng.uniform(-6, 6), rng.uniform(6, 10), tb())]
     elif r < 0.64: back = [('rr/utility-shed', rng.uniform(-8, 8), rng.uniform(4, 8), tb())]
-    elif r < 0.8: back = [(N_ + 'wp-y-carcross-shed', rng.uniform(-8, 8), rng.uniform(4, 8), tb())]
+    elif r < 0.8: back = [(WS + 'shed', rng.uniform(-8, 8), rng.uniform(4, 8), tb())]
     pad = (lot - w) / 2
     return [pad, {'id': h, 'setback': rng.uniform(12.5, 16.0), 'back': back, 'turn': rng.uniform(-4.5, 4.5)}, pad]
 def lots(key, side, x0, x1, n, along='x', direction=1):
@@ -293,7 +293,7 @@ lots('200e-s', 'L', zM(X200E) - 20, zM(X200E) - 75, 2, along='z'); lots('200e-s'
 # ---- civic: the school and the mission church on 200 North -----------------------------------------------------------
 s200 = S.s_of('200n', x=X200E + 50)
 S.row('200n', 'L', s200 - 15, [{'id': 'rr/school-01', 'label': 'Wellington school', 'setback': 18.0}], 0.0)
-S.row('200n', 'R', S.s_of('200n', x=X200E + 8), [{'id': N_ + 'wp-y-carcross-church-1', 'label': "St. Anthony's mission", 'setback': 12.0}], 0.0)
+S.row('200n', 'R', S.s_of('200n', x=X200E + 8), [{'id': WS + 'meetinghouse', 'label': "St. Anthony's mission", 'setback': 12.0}], 0.0)
 
 # ---- green yards: irrigated lots and pasture between the streets, so the tan dirt streets show against them --------
 # (author, 2026-12-11). Dirt streets and bare desert draw the same ground slot; land cover Grass on the house blocks sets
@@ -377,12 +377,12 @@ tp = S.track.P; seg = S.track.sid
 for sid in np.unique(seg):
     q = tp[seg == sid]; ax.plot(q[:, 0], q[:, 2], '-', color='#333', lw=0.8, zorder=2)
 for p in S.props:
-    col = '#c0392b' if p['id'].startswith('dibujaron') else '#2e86c1' if p['id'].startswith('rtm') else '#27ae60'
+    col = '#c0392b' if p['id'].startswith('dibujaron') else '#27ae60'
     ax.add_patch(Polygon(p['poly'], closed=True, fc=col, ec='k', lw=0.3, alpha=0.8, zorder=3))
     if p['label'] and 'platform' not in p['label']:
         ax.text(p['x'], p['z'], p['label'], fontsize=5, zorder=6)
 ax.set_xlim(-57760, -56480); ax.set_ylim(-72720, -71980); ax.set_aspect('equal')
-ax.set_title('Wellington, the town (red: Western Structures, blue: RTM Asset Pack, green: base game; tan: dirt streets;\n'
+ax.set_title('Wellington, the town (red: Western Structures, green: base game; tan: dirt streets;\n'
              'dark green: poplars, light green: lawn; Center Street is street running)')
 ax.set_xlabel('x, m east'); ax.set_ylabel('z, m north')
 fig.savefig(os.path.join(HERE, 'town.jpg'), dpi=110, bbox_inches='tight')
