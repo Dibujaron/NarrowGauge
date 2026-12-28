@@ -1,6 +1,8 @@
 using System.Linq;
 using HarmonyLib;
 using Model;
+using Model.Ops;
+using Model.Ops.AutoDestinations;
 using UI.Builder;
 using UI.Extensions;
 
@@ -47,6 +49,9 @@ namespace NarrowGauge
             builder.AddSection("Home Fleet", section =>
             {
                 section.FieldLabelWidth = 100f;
+                // Both destination menus can change this without rebuilding the whole tab.
+                section.RebuildOnPropertyChange(car.KeyValueObject, "ops.autodest.mt");
+                section.RebuildOnPropertyChange(car.KeyValueObject, "ops.autodest.ld");
                 section.AddField("Hold", section.HStack(row =>
                 {
                     row.AddToggle(() => HomeFleet.IsHeld(car), hold =>
@@ -68,6 +73,10 @@ namespace NarrowGauge
                     });
                     row.Spacer();
                 }));
+                // A car with either one is in captive service. With only When Loaded set it looks spare, but whatever load an
+                // order gave it would go to that destination, so it is left alone too (author, 2026-12-28).
+                if (car.HasAutoDestination(AutoDestinationType.Empty) || car.HasAutoDestination(AutoDestinationType.Load))
+                    section.AddLabel("This car won't be given Home Fleet orders. To make it available, clear both When Empty and When Loaded.");
             });
         }
 

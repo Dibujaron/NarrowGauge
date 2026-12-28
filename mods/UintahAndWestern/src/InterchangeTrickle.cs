@@ -175,11 +175,12 @@ namespace UintahAndWestern
         {
             OpsController ops = OpsController.Shared;
             Industry dock = ops?.IndustryForId(Dock);
-            if (dock == null || TrainController.Shared == null) return;
+            Interchange interchange = Wellington();
+            if (dock == null || interchange == null || TrainController.Shared == null) return;
             IKeyValueObject kv = Kv(dock);
             bool first = !kv[KeyStarted].BoolValue;
             GameDateTime now = TimeWeather.Now;
-            var lines = new List<string>(); bool more = false;
+            var lines = new List<string>(); var later = new List<string>(); GameDateTime comes = now;
             foreach (var (loader, ctx) in Loaders(dock))
             {
                 Load load = loader.load;
@@ -189,7 +190,12 @@ namespace UintahAndWestern
                 float bring = due.Where(d => first || Eligible(d.hours, now)).Sum(d => d.amount);
                 due.RemoveAll(d => first || Eligible(d.hours, now));
                 SetDue(kv, load.id, due);
-                more |= due.Count > 0;
+                if (due.Count > 0)
+                {
+                    later.Add(load.QuantityString(due.Sum(d => d.amount)));
+                    GameDateTime service = interchange.GetServiceTimeAtOrAfter(Interchange.NextAvailableServiceTime(At(due.Max(d => d.hours))));
+                    if (comes < service) comes = service;
+                }
                 if (bring < 0.5f) continue;
                 float stock = ctx.QuantityInStorage(load);
                 ctx.AddToStorage(load, bring, Mathf.Max(loader.maxStorage, stock + bring));
@@ -197,12 +203,13 @@ namespace UintahAndWestern
                 loader.OrderCars(ctx);                                    // the empties for it, at this same service
             }
             kv[KeyStarted] = Value.Bool(true);
-            if (lines.Count == 0 && !more) return;
+            if (lines.Count == 0 && later.Count == 0) return;
             string link = Hyperlink.To(dock).ToString();
+            // What is still to come, and when (author, 2026-12-28: "more on order for a later train" left both unsaid).
             string text = lines.Count > 0
-                ? $"RGW delivered to the {link} warehouse: {string.Join(", ", lines)}"
-                : $"RGW: nothing for the {link} warehouse on this train";
-            if (more) text += "; more on order for a later train";
+                ? $"The RGW train brought {string.Join(", ", lines)} to the {link} warehouse"
+                : $"The RGW train had nothing for the {link} warehouse this time";
+            if (later.Count > 0) text += $". Still on order: {string.Join(", ", later)}, due {comes}";
             Multiplayer.Broadcast(text + ".");
         }
 

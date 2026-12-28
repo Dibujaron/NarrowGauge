@@ -399,10 +399,11 @@ namespace NarrowGauge
             && unloader.Industry != null && !unloader.Industry.usesContract && unloader.storageConsumptionRate > 0.001f;
 
         /// <summary>
-        /// Cars an open order for empties is short of. A loader asks for far more than anyone wants of its load (see
-        /// Wanted); only the cars that would be sent there, if there were any, count.
+        /// Cars an open order for empties would be sent, if there were any. A loader asks for far more than anyone wants
+        /// of its load (see Wanted), so its share is what is wanted, less <paramref name="alreadyCounted"/>: cars counted
+        /// for other loaders of the same load.
         /// </summary>
-        internal static int EmptiesShort(Order order)
+        private static int EmptiesWanted(Order order, int alreadyCounted)
         {
             Load load = order.Criteria.Load;
             if (load == null) return order.Quantity.QuantityType == OrderQuantityType.CarCount ? order.Quantity.Count : 1;
@@ -412,21 +413,82 @@ namespace NarrowGauge
                 ? order.Quantity.Count
                 : Mathf.CeilToInt(order.Quantity.Amount / Mathf.Max(1f, capacity));
             return ComponentFor(order.Destination.Identifier) is IndustryLoader loader
-                ? Math.Min(asked, Unanswered(order, loader, capacity, null))
+                ? Mathf.Clamp(Unanswered(order, loader, capacity, null) - alreadyCounted, 0, asked)
                 : asked;
         }
 
-        internal static bool IsWaiting(Order order) =>
-            !order.Quantity.IsZero() && !IsStanding(order) && (!order.Criteria.IsEmpty || EmptiesShort(order) > 0);
-
-        /// <summary>Whether a car is on its way to be loaded with this, or being loaded.</summary>
-        internal static bool IsBeingLoaded(Load load) => TrainController.Shared.Cars.Any(c =>
+        /// <summary>An open order for empties: how many cars the next service has for it, and how many the fleet lacks.</summary>
+        internal readonly struct EmptyNeed
         {
-            if (!c.IsOwnedByPlayer || !c.Waybill.HasValue) return false;
+            internal readonly Order Order;
+            internal readonly int Covered;
+            internal readonly int Short;
+
+            internal EmptyNeed(Order order, int covered, int @short)
+            {
+                Order = order;
+                Covered = covered;
+                Short = @short;
+            }
+        }
+
+        /// <summary>
+        /// Whether the player has enough cars: the open orders for empties that anyone wants filled, given the free cars in
+        /// the order FillOrders would give them. A free car counts once, however many orders it fits.
+        /// </summary>
+        internal static List<EmptyNeed> EmptyNeeds(Interchange interchange)
+        {
+            var needs = new List<EmptyNeed>();
+            var counted = new Dictionary<string, int>();
+            List<Car> free = FreeCars();
+            foreach (Order order in interchange.Orders.OfType<Order>().Where(o => o.Criteria.IsEmpty && !o.Quantity.IsZero()))
+            {
+                string load = order.Criteria.Load?.id ?? "";
+                counted.TryGetValue(load, out int already);
+                int wanted = EmptiesWanted(order, already), covered = 0;
+                if (wanted <= 0) continue;
+                counted[load] = already + wanted;
+                while (covered < wanted)
+                {
+                    Car car = Nearest(MostSpecialized(free.Where(c => Fits(c, order))), order.Destination);
+                    if (car == null) break;
+                    free.Remove(car);
+                    covered++;
+                }
+                needs.Add(new EmptyNeed(order, covered, wanted - covered));
+            }
+            return needs;
+        }
+
+        internal static List<Car> FreeCars() => TrainController.Shared.Cars.Where(IsFree).ToList();
+
+        /// <summary>
+        /// Empty cars standing idle that look spare but are never given an order, because they are held or have a
+        /// standing destination.
+        /// </summary>
+        internal static List<Car> SetAside() => TrainController.Shared.Cars.Where(c =>
+            c != null && c.IsOwnedByPlayer && !c.IsInBardo && c.CarType.IsFreight && !c.CarType.IsMaintenanceOfWay
+            && !c.Waybill.HasValue && c.Definition.LoadSlots.Count > 0 && IsEmpty(c) && !IsFree(c)).ToList();
+
+        /// <summary>An order for a load that no car has been found for yet.</summary>
+        internal static bool IsWaitingForLoad(Order order) =>
+            !order.Quantity.IsZero() && !order.Criteria.IsEmpty && !IsStanding(order);
+
+        /// <summary>Cars on their way to be loaded with this, or being loaded.</summary>
+        internal static List<Car> CarsLoading(Load load) => TrainController.Shared.Cars.Where(c =>
+        {
+            if (load == null || !c.IsOwnedByPlayer || !c.Waybill.HasValue) return false;
             Value claim = c.KeyValueObject[KeyClaim];
             return !claim.IsNull && claim["load"].StringValue == load.id
                 && c.Waybill.Value.Destination.Identifier == claim["destination"].StringValue;
-        });
+        }).ToList();
+
+        /// <summary>How full of the load the car is, 0 to 1.</summary>
+        internal static float Fill(Car car, Load load)
+        {
+            (float quantity, float capacity) q = new OpsCarAdapter(car, Ops).QuantityOfLoad(load);
+            return q.capacity <= 0f ? 0f : Mathf.Clamp01(q.quantity / q.capacity);
+        }
 
         internal static string CustomerName(Order order) =>
             ComponentFor(order.Destination.Identifier)?.Industry?.DisplayName ?? order.Destination.DisplayName;
@@ -452,16 +514,16 @@ namespace NarrowGauge
             Loader.Log($"Home fleet: {All.Sum(i => i.Orders.OfType<Order>().Count())} open orders after loading the game");
         }
 
-        /// <summary>After the unfilled orders are back on the interchange's list.</summary>
+        /// <summary>After the unfilled orders are back on the interchange's list. Says whether the player needs more cars.</summary>
         internal static void Announce(Interchange interchange, int assigned)
         {
-            List<Order> waiting = interchange.Orders.OfType<Order>().Where(IsWaiting).ToList();
-            if (assigned == 0 && waiting.Count == 0) return;
+            List<EmptyNeed> needs = EmptyNeeds(interchange);
+            bool waiting = needs.Count > 0 || interchange.Orders.OfType<Order>().Any(IsWaitingForLoad);
+            if (assigned == 0 && !waiting) return;
             Hyperlink link = Hyperlink.To(interchange.Industry);
-            string text = $"{link}: {assigned.Pluralize("car")} assigned";
-            int loads = waiting.Count(o => !o.Criteria.IsEmpty), empties = waiting.Where(o => o.Criteria.IsEmpty).Sum(EmptiesShort);
-            if (loads > 0) text += $"; {loads.Pluralize("order")} waiting for a load";
-            if (empties > 0) text += $"; {empties.Pluralize("empty car")} short";
+            string sent = assigned == 0 ? "no cars were given new orders" : assigned == 1 ? "1 car was given a new order" : $"{assigned} cars were given new orders";
+            string more = HomeFleetOrdersPanel.CarsToAdd(needs);
+            string text = $"{link}: {sent}. " + (more.Length > 0 ? $"You need more cars: {more}" : "You don't need any more cars");
             Multiplayer.Broadcast(text + ".");
         }
     }
