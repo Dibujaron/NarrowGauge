@@ -212,6 +212,21 @@ func lateCaboose(definitions) {
     lateCabooseAt(definitions, Metre)
 }
 
+// The drop-bottom gondola (below) stands 0.42 m taller than the plain gondola: two more planks a side and end bulkheads (OreGondolaShape.cs), so
+// the two can be told apart. A full load rides 0.25 m higher, so its top still shows over the sides, and stops at the bulkheads (z 4.88).
+func raisedLoad(item) {
+    let components = item["definition"]["components"]
+    for key in components {
+        let c = components[key]
+        if c["kind"] == "AggregateLoadModel" {
+            c["keyframes"] = [
+                {"percentFull": 0.0, "size": [2.5, 0.0, 9.74], "position": [0.0, 1.2, 0.0]},
+                {"percentFull": 1.0, "size": [2.5, 0.4, 9.74], "position": [0.0, 2.2, 0.0]}
+            ]
+        }
+    }
+}
+
 // Drop-bottom gondola (U&W playthrough 1, 2026-12-20; renamed and reweighted 2026-12-21, author): the 35 ft wooden
 // gondola with drop doors for ore. Same trucks, so the same gross weight on the rail as the stock car (118,500 lb); the
 // door gear (~1,500 lb) comes out of the load: 40,000 lb empty (stock 38,500), 78,500 lb of load (stock 80,000). It
@@ -230,6 +245,7 @@ func oreGondola(definitions, gauge) {
         for slot in d["loadSlots"] ?? [] {
             slot["maximumCapacity"] = 78500
         }
+        raisedLoad(item)
         curveLimit(item, NarrowCurveDegrees)
     })
 }
