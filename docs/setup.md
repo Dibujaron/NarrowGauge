@@ -53,6 +53,28 @@ Steam Cloud carries saves (`Documents\Railroader\Saves`) between PCs on the same
 - The author's PC runs a development build of Waypoint Queue, version 0.0.0 (branch `feat/roster-status` of `Dibujaron/WaypointQueue`). With the Nexus version, the game says that the versions differ: choose to use the installed one.
 - Mod settings (`Documents\Railroader\ModSettings`) and the game's preferences aren't in Steam Cloud.
 
+## Bringing a PC up to date
+
+For a PC that is already set up, after work was done on another one. As of 2026-12-27 everything done on the Mac is pushed, and nothing more will be done there.
+
+1. Let Steam sync the save, with the game closed.
+2. Commit or stash anything uncommitted, then pull this repository and Interactive Fast Forward beside it. The setup script clones the companion mods but doesn't pull ones that are already there.
+
+   ```
+   git pull --rebase
+   git -C ../InteractiveFastForward pull --rebase
+   ```
+
+3. Run `python tools/setup.py` with the game closed. It rebuilds the mods and puts in the terrain tiles carved since the release (`tools/tile-updates`).
+
+What came from the Mac, 2026-12-23 to 26:
+
+- Narrow Gauge 0.9.7 and 0.9.8, and gauges given in millimetres.
+- U&W playtest fixes. What still needs checking in game says "Done, to check" in the [punchlist](../mods/UintahAndWestern/lore/beta-punchlist.md).
+- Interactive Fast Forward: the view goes to the loco when it reaches its last waypoint (970ac43). Its version is still 0.1.2, so bump it before a release.
+- One terrain tile, `tile_083_121`: the fill under the Dyer tail track is gone, because the track is on a trestle now. The script replaces the old tile only if it is the release's copy. If it says the tile was carved on this PC, look at the tail in game. If the fill is still there, copy the tile from `tools/tile-updates` into `mods/UintahAndWestern/Terrain`, or carve it with `python tools/roadbed.py --tiles "83,121"` in `mods/UintahAndWestern` (needs the pre-carve set).
+- The terrain build: fetched tiles are kept apart from carved ones, and hand edits are replayed. The Mac's own pristine and pre-carve sets were not kept.
+
 ## If something goes wrong
 
 - **"Railroader not found"**: give the folder, `--game "D:\SteamLibrary\steamapps\common\Railroader"`.
@@ -77,6 +99,6 @@ After the terrain or a model pack changes, on the PC that has them:
 python tools/make_setup_files.py --upload
 ```
 
-The archives go up in 100 MB parts; if it is interrupted, `--upload-only` goes on with the ones not there yet. Commit `tools/setup-files.json` (the checksums) with it. On a PC that is already set up, delete the old tiles or packs before running `tools/setup.py` again: it doesn't replace ones that are there.
+The archives go up in 100 MB parts; if it is interrupted, `--upload-only` goes on with the ones not there yet. Commit `tools/setup-files.json` (the checksums) with it, and empty `tools/tile-updates/updates.json` to `{}` and delete the tiles beside it, which the new archive then holds. On a PC that is already set up, delete the old tiles or packs before running `tools/setup.py` again: it doesn't replace ones that are there.
 
 The terrain is made from Mapterhorn elevation and ESA WorldCover 2021 land cover (© ESA WorldCover project, contains modified Copernicus Sentinel data, CC BY 4.0). The model packs' textures are CC0 or our own.

@@ -2,8 +2,8 @@
 
 It finds the game and the Railroader folder in Documents, builds the C# mods into ModDev, links ModDev/UintahAndWestern
 to this clone, builds the three companion mods from their own repositories (cloned beside this one), and installs what
-git doesn't hold (the terrain tiles and the built model packs) from the repository's "setup-files" release. Then it
-checks the result and lists what is still missing. Safe to run again: finished steps are skipped or redone the same.
+git doesn't hold (the terrain tiles and the built model packs) from the repository's "setup-files" release. Tiles
+carved again since that release are in tools/tile-updates and replace the release's. Then it checks the result and lists what is still missing. Safe to run again: finished steps are skipped or redone the same.
 
 Needs Windows (or a Mac with the game in a CrossOver bottle), git, the .NET SDK (8 or later) and Python 3.10 or later (standard library only).
 
@@ -104,6 +104,20 @@ def tiles_missing():
     return [t for t in tiles if f'tile_{name(t[0])}_{name(t[1])}.riff' not in have]
 
 
+def tile_updates(write):
+    """Put tools/tile-updates over the release's copies of those tiles; [(tile, state)]. A tile that is neither the
+    release's nor the update was carved on this PC, so it is left alone."""
+    U = os.path.join(ROOT, 'tools', 'tile-updates'); out = []
+    for t, u in json.load(open(os.path.join(U, 'updates.json'))).items():
+        p = os.path.join(UW, 'Terrain', t)
+        if not os.path.exists(p): continue      # tiles_missing() reports it
+        with open(p, 'rb') as f: have = hashlib.sha256(f.read()).hexdigest()
+        if have == u['replaces'] and write:
+            shutil.copyfile(os.path.join(U, t), p + '.part'); os.replace(p + '.part', p); have = u['sha256']; print(f'terrain: {t} updated')
+        out.append((t, 'ok' if have == u['sha256'] else 'old' if have == u['replaces'] else 'own'))
+    return out
+
+
 game = a.game or find_game()
 if not os.path.exists(os.path.join(game, 'Railroader_Data', 'Managed', 'Railroader.Modding.dll')):
     sys.exit(f'Railroader 0.6.3 or later not found ({game or "no Steam library has it"}): install it, or give --game')
@@ -133,6 +147,7 @@ if not a.check:
     else: print('model packs'); unpack('model-packs.tar.xz', files['model-packs.tar.xz'], dev)
     if tiles_missing(): print('terrain (a few minutes)'); unpack('uw-terrain.tar.xz', files['uw-terrain.tar.xz'], os.path.join(UW, 'Terrain'))
     else: print('terrain: already there')
+    tile_updates(True)
 
 print('\ncheck'); found, bad = {}, 0
 for folder in (os.path.join(home, 'Mods'), dev):
@@ -153,4 +168,7 @@ for i, what in NEXUS.items():
     if i in found: print(f'  ok      {i} {found[i][0]["version"]}')
     else: print(f'  MISSING {i}: install by hand from Nexus into Mods: {what}'); bad += 1
 n = len(tiles_missing()); bad += bool(n); print(f'  {"MISSING" if n else "ok     "} terrain' + (f': {n} tiles' if n else ''))
+for t, state in tile_updates(False):
+    if state == 'old': print(f'  OLD     {t}: run this script without --check to update it'); bad += 1
+    if state == 'own': print(f'  note    {t} was carved on this PC and is left alone (docs/setup.md, Bringing a PC up to date)')
 print('all there' if not bad else f'{bad} missing'); sys.exit(1 if bad else 0)
