@@ -27,6 +27,7 @@ namespace NarrowGauge
     ///   open until the next service instead of being dropped.
     /// - A car the player owns that an industry releases (an empty after unloading, a load after loading)
     ///   is not waybilled to the interchange. It goes to the oldest open order it can fill, or stays free.
+    /// - A customer's order comes before a transfer dock's standing order, whichever is older (InTurn).
     ///
     /// A free car is one the player owns, with no waybill and no standing auto destination, outside bardo.
     ///
@@ -155,14 +156,14 @@ namespace NarrowGauge
         // ---- Filling orders ----
 
         /// <summary>
-        /// Fills the interchange's orders from free cars, oldest order first, nearest car first. Orders that
-        /// are left stay in the list.
+        /// Fills the interchange's orders from free cars, customers before transfer docks (InTurn), oldest order first,
+        /// nearest car first. Orders that are left stay in the list.
         /// </summary>
         internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled, Car except = null)
         {
             List<Car> free = TrainController.Shared.Cars.Where(c => c != except && IsFree(c)).ToList();
             int assigned = 0;
-            for (int i = 0; i < orders.Count; i++)
+            foreach (int i in InTurn(orders))
             {
                 Order order = orders[i];
                 while (!order.Quantity.IsZero() && free.Count > 0)
@@ -183,6 +184,14 @@ namespace NarrowGauge
         }
 
         /// <summary>
+        /// The orders' places in the list, in the order they are filled: customers' orders, oldest first, then the
+        /// transfer docks' standing orders. A dock always has one open, often the oldest there is, and would take loads
+        /// that a customer on the line is waiting for (author, 2026-12-28).
+        /// </summary>
+        private static List<int> InTurn(IReadOnlyList<Order> orders) => Enumerable.Range(0, orders.Count)
+            .OrderBy(i => IsStanding(orders[i]) ? 1 : 0).ToList(); // a stable sort
+
+        /// <summary>
         /// An empty is sent to a loader only while someone wants what it loads (2026-12-14, the first service in
         /// game: a transfer dock's loaders order empties on their own production, and took every free boxcar for
         /// freight nobody on the line had ordered). Under the base game an inbound load exists only because a
@@ -190,6 +199,8 @@ namespace NarrowGauge
         /// interchange and not into the loader's own industry, counted in cars of this one's capacity, less what
         /// already answers them: free cars loaded with it, and empties claimed for (or being loaded at) a loader
         /// of it. Empty orders at anything but an IndustryLoader (an unloader's empties) are not gated.
+        /// A transfer dock's standing order only calls for the loader's surplus (see Surplus), and a transfer dock's
+        /// loader is only sent what the line's own shippers can't supply (see LineCanSupply).
         /// </summary>
         internal static bool Wanted(Order order, Car car, IEnumerable<Order> pending)
         {
@@ -204,17 +215,22 @@ namespace NarrowGauge
             Load load = order.Criteria.Load;
             float capacity = Mathf.Max(1f, carCapacity);
             IEnumerable<Order> open = All.SelectMany(i => i.Orders.OfType<Order>()).Concat(pending ?? Enumerable.Empty<Order>());
-            int demand = 0;
+            int demand = 0, standing = 0;
             foreach (Order o in open)
             {
                 if (o.Criteria.IsEmpty || o.Criteria.Load?.id != load.id || o.Quantity.IsZero()) continue;
                 IndustryComponent to = ComponentFor(o.Destination.Identifier);
                 if (to != null && loader.Industry != null && to.Industry == loader.Industry) continue;
-                demand += o.Quantity.QuantityType == OrderQuantityType.CarCount
+                int cars = o.Quantity.QuantityType == OrderQuantityType.CarCount
                     ? o.Quantity.Count
                     : Mathf.CeilToInt(o.Quantity.Amount / capacity);
+                if (IsStanding(o)) standing += cars;
+                else demand += cars;
             }
-            if (demand == 0) return 0;
+            if (standing > 0) demand += Math.Min(standing, Surplus(loader, load, capacity));
+            if (demand > 0 && loader.Industry != null && !loader.Industry.usesContract)
+                demand -= LineCanSupply(load, capacity, open);
+            if (demand <= 0) return 0;
             int supply = 0;
             foreach (Car c in TrainController.Shared.Cars)
             {
@@ -234,17 +250,79 @@ namespace NarrowGauge
         }
 
         /// <summary>
+        /// How much of its load a shipper keeps on hand before any goes off the line: one day's output at its current
+        /// contract, at most half its storage. A mine on a small contract would take a week to half fill (2026-12-28).
+        /// </summary>
+        private static float Reserve(IndustryLoader loader) =>
+            Mathf.Min(loader.maxStorage * 0.5f, loader.productionRate * loader.Industry.GetContractMultiplier());
+
+        private static float InStorage(IndustryLoader loader, Load load) =>
+            loader.Industry.Storage.QuantityInStorage(load, StoragePrefixGetter?.Invoke(loader, null) as string);
+
+        /// <summary>
+        /// More cars the line's own shippers (under contract, with an open order for empties) can fill within a day, from
+        /// stock and output, less the room in cars already sent to them. A transfer dock brings in only the rest: with a
+        /// coal mine on the line, a hopper standing at the mine was sent to the dock for coal (2026-12-28).
+        /// </summary>
+        private static int LineCanSupply(Load load, float carCapacity, IEnumerable<Order> open)
+        {
+            int cars = 0;
+            var seen = new HashSet<IndustryLoader>();
+            foreach (Order o in open)
+            {
+                if (!o.Criteria.IsEmpty || o.Criteria.Load?.id != load.id || o.Quantity.IsZero()) continue;
+                if (!(ComponentFor(o.Destination.Identifier) is IndustryLoader shipper) || shipper.Industry == null
+                    || !shipper.Industry.usesContract || !seen.Add(shipper)) continue;
+                float amount = InStorage(shipper, load) + shipper.productionRate * shipper.Industry.GetContractMultiplier();
+                foreach (Car c in TrainController.Shared.Cars)
+                {
+                    Value claim = c.KeyValueObject[KeyClaim];
+                    if (claim.IsNull || !c.IsOwnedByPlayer || !c.Waybill.HasValue || claim["load"].StringValue != load.id
+                        || claim["destination"].StringValue != o.Destination.Identifier
+                        || c.Waybill.Value.Destination.Identifier != o.Destination.Identifier) continue;
+                    (float quantity, float capacity) q = new OpsCarAdapter(c, Ops).QuantityOfLoad(load);
+                    amount -= q.capacity - q.quantity;
+                }
+                cars += Mathf.Max(0, Mathf.FloorToInt(amount / carCapacity));
+            }
+            return cars;
+        }
+
+        /// <summary>
+        /// Cars of its load a loader can spare for a transfer dock (author, 2026-12-28: "if the storage is sufficiently
+        /// full, then loaded cars are ordered to wellington"). A load that a customer on the line also buys, such as coal,
+        /// goes off the line only once the shipper has its reserve on hand, and only until it is back to about that, so there
+        /// is stock for the customers and the company's own cars. A load with no buyer on the line has nothing to wait for.
+        /// </summary>
+        private static int Surplus(IndustryLoader loader, Load load, float carCapacity)
+        {
+            if (loader.Industry == null || !BoughtOnLine(load, loader.Industry)) return int.MaxValue;
+            float over = InStorage(loader, load) - Reserve(loader);
+            return over < 0f ? 0 : Mathf.FloorToInt(over / carCapacity) + 1;
+        }
+
+        private static readonly MethodInfo StoragePrefixGetter =
+            AccessTools.PropertyGetter(typeof(IndustryComponent), "StoragePrefix");
+
+        /// <summary>Whether an industry open for business, other than the seller, orders this load for its own use.</summary>
+        private static bool BoughtOnLine(Load load, Industry seller) => Ops.AllIndustries.Any(industry =>
+            industry != seller && industry.usesContract && industry.IsEnabledReachable
+            && industry.Components.OfType<IndustryUnloader>().Any(u => u.orderLoads && u.loadId == load.id && u.IsProgressionEnabled));
+
+        /// <summary>
         /// A car an industry has just released: give it the oldest open order it can fill, on any home-fleet
-        /// interchange. Returns false if none fits; the car stays free until the next service.
+        /// interchange, customers before transfer docks. Returns false if none fits; the car stays free until the next
+        /// service.
         /// </summary>
         internal static bool TryAssignReleased(Car car, OpsCarPosition releasedAt)
         {
+            foreach (bool standing in new[] { false, true })
             foreach (Interchange interchange in All)
             {
                 List<IOrder> orders = interchange.Orders;
                 for (int i = 0; i < orders.Count; i++)
                 {
-                    if (!(orders[i] is Order order) || order.Quantity.IsZero() || !Fits(car, order) || !Wanted(order, car, null)) continue;
+                    if (!(orders[i] is Order order) || IsStanding(order) != standing || order.Quantity.IsZero() || !Fits(car, order) || !Wanted(order, car, null)) continue;
                     Assign(car, order, interchange, releasedAt);
                     order.Quantity = order.Quantity.Subtracting(Share(car, order)).ClampAbove0();
                     if (order.Quantity.IsZero()) orders.RemoveAt(i);
