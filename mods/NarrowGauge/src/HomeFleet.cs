@@ -518,12 +518,11 @@ namespace NarrowGauge
         internal static void Announce(Interchange interchange, int assigned)
         {
             List<EmptyNeed> needs = EmptyNeeds(interchange);
-            bool waiting = needs.Count > 0 || interchange.Orders.OfType<Order>().Any(IsWaitingForLoad);
-            if (assigned == 0 && !waiting) return;
-            Hyperlink link = Hyperlink.To(interchange.Industry);
-            string sent = assigned == 0 ? "no cars were given new orders" : assigned == 1 ? "1 car was given a new order" : $"{assigned} cars were given new orders";
             string more = HomeFleetOrdersPanel.CarsToAdd(needs);
-            string text = $"{link}: {sent}. " + (more.Length > 0 ? $"You need more cars: {more}" : "You don't need any more cars");
+            if (assigned == 0 && more.Length == 0) return;
+            string sent = assigned == 0 ? "No cars" : assigned == 1 ? "1 car" : $"{assigned} cars";
+            string text = $"{Hyperlink.To(interchange.Industry)}: {sent} assigned to orders. "
+                + (more.Length > 0 ? $"Still short {more}" : "No orders are short of cars");
             Multiplayer.Broadcast(text + ".");
         }
     }

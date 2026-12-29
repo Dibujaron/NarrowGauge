@@ -11,7 +11,7 @@ using UnityEngine;
 namespace NarrowGauge
 {
     /// <summary>
-    /// "Waiting Orders" on a home-fleet interchange's panel. The player opens it to see whether the fleet has enough cars
+    /// "Fleet Status" and "Waiting Orders" on a home-fleet interchange's panel. The player opens it to see whether the fleet has enough cars
     /// (author, 2026-12-28), so it says that first, then each open order with what the player has to do about it, if
     /// anything. The transfer docks' standing orders for the line's own freight are named in one line below.
     /// </summary>
@@ -22,6 +22,15 @@ namespace NarrowGauge
         /// <summary>At the top of the industry's panel, above the list of what its sellers have.</summary>
         internal static void Build(UIPanelBuilder builder, Interchange interchange)
         {
+            builder.AddSection("Fleet Status", section =>
+            {
+                section.RebuildOnInterval(5f);
+                section.AddField("Orders", Status(HomeFleet.EmptyNeeds(interchange)));
+                string spare = Count(HomeFleet.FreeCars().Where(HomeFleet.IsEmpty));
+                section.AddField("Spare Cars", spare.Length > 0 ? spare : "None");
+                string aside = string.Join(", ", HomeFleet.SetAside().Select(c => c.DisplayName).OrderBy(s => s));
+                if (aside.Length > 0) section.AddField("Not Available", aside + " (held, or has a When Empty or When Loaded destination)");
+            });
             builder.AddSection("Waiting Orders", section =>
             {
                 section.RebuildOnInterval(5f);
@@ -30,17 +39,13 @@ namespace NarrowGauge
                     .OrderByDescending(n => n.Short > 0).ThenBy(n => HomeFleet.CustomerName(n.Order)).ToList();
                 List<Order> loads = orders.Where(HomeFleet.IsWaitingForLoad)
                     .OrderBy(HomeFleet.CustomerName).ThenBy(o => o.Criteria.Load?.description).ToList();
-                section.AddLabel(Headline(needs));
-                List<Car> free = HomeFleet.FreeCars();
-                string spare = Count(free.Where(HomeFleet.IsEmpty));
-                if (spare.Length > 0) section.AddLabel("Spare cars: " + spare + ".");
-                string aside = string.Join(", ", HomeFleet.SetAside().Select(c => c.DisplayName).OrderBy(s => s));
-                if (aside.Length > 0) section.AddLabel("Never sent to orders (held, or set to a standing destination): " + aside + ".");
                 if (needs.Count + loads.Count > 0)
-                    section.AddTable(Rows(needs, loads, free), new List<float> { Width * 0.28f, Width * 0.22f, Width * 0.15f, Width * 0.35f }, Config);
+                    section.AddTable(Rows(needs, loads, HomeFleet.FreeCars()), new List<float> { Width * 0.28f, Width * 0.22f, Width * 0.15f, Width * 0.35f }, Config);
+                else
+                    section.AddLabel("None");
                 string standing = string.Join(", ", orders.Where(HomeFleet.IsStanding)
                     .Select(o => o.Criteria.Load.description).Distinct().OrderBy(s => s));
-                if (standing.Length > 0) section.AddLabel("The transfer docks also take, whenever you have it to ship out: " + standing + ".");
+                if (standing.Length > 0) section.AddLabel("Always accepted at the transfer docks: " + standing);
             });
         }
 
@@ -53,12 +58,12 @@ namespace NarrowGauge
             LeadingInset = 0f
         };
 
-        private static string Headline(List<HomeFleet.EmptyNeed> needs)
+        /// <summary>Plain text when all is well; only a shortage is coloured (author, 2026-12-28).</summary>
+        private static string Status(List<HomeFleet.EmptyNeed> needs)
         {
             string more = CarsToAdd(needs);
-            return more.Length == 0
-                ? "<b>You don't need any more cars.</b>"
-                : "<b>You need more cars: " + more + ".</b>";
+            if (more.Length > 0) return ("<sprite name=Warning> Short " + more).ColorOrange();
+            return needs.Count > 0 ? "Spare cars cover all waiting orders" : "No orders are waiting for cars";
         }
 
         /// <summary>The cars the fleet lacks, "1 boxcar, 2 hoppers"; empty if it has enough.</summary>
@@ -77,7 +82,7 @@ namespace NarrowGauge
                 Order o = need.Order;
                 int cars = need.Covered + need.Short;
                 rows.Add(Row(HomeFleet.CustomerName(o), o.Criteria.Load?.description ?? "Any", cars == 1 ? "1 car" : cars + " cars",
-                    need.Short > 0 ? "Need " + need.Short + " more " + CarNames(o, need.Short) : "Spare car at next service",
+                    need.Short > 0 ? "Short " + need.Short + " " + CarNames(o, need.Short) : "Filled at next service",
                     need.Short > 0));
             }
             var shown = new HashSet<Car>();
@@ -93,7 +98,7 @@ namespace NarrowGauge
         private static string LoadStatus(Order o, List<HomeFleet.EmptyNeed> needs, List<Car> free, HashSet<Car> shown)
         {
             Load load = o.Criteria.Load;
-            if (free.Any(c => HomeFleet.Fits(c, o))) return "Loaded car at next service";
+            if (free.Any(c => HomeFleet.Fits(c, o))) return "Filled at next service";
             Car car = HomeFleet.CarsLoading(load).OrderBy(shown.Contains).ThenByDescending(c => HomeFleet.Fill(c, load)).FirstOrDefault();
             if (car != null)
             {
@@ -102,7 +107,7 @@ namespace NarrowGauge
                     ? car.DisplayName + " loading, " + Mathf.FloorToInt(HomeFleet.Fill(car, load) * 100f) + "%"
                     : "Take " + car.DisplayName + " to load";
             }
-            return needs.Any(n => n.Order.Criteria.Load?.id == load?.id) ? "Needs the car above" : "No shipper has it yet";
+            return needs.Any(n => n.Order.Criteria.Load?.id == load?.id) ? "Waiting for a car" : "Waiting for supply";
         }
 
         /// <summary>"2 boxcars, 1 flatcar".</summary>
