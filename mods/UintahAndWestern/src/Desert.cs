@@ -38,11 +38,20 @@ namespace UintahAndWestern
             public List<DetailRule> Details;        // null = keep all ground cover unchanged
             public List<DetailRule> Computed;       // computed layers by name: "band" only (e.g. crop_field)
             public List<GroundLayer> Crops = new List<GroundLayer>();   // ground layers by land cover ("cropGround" + "groundLayers")
+            public List<ClearArea> Clear = new List<ClearArea>();      // no ground cover here ("clearCover")
             public Dictionary<int, Color> TintMul = new Dictionary<int, Color>();               // multiplies the stock tint
             public bool StockVegetation;            // "vegetation": "stock" turns off all vegetation changes
             public float[] ForestGaps;              // [scale m, edge]: shared openings in the forest (rules with "forest": true)
             public float[] ForestThin;              // [scale m, edge, floor]: thick and thin woods (rules with "forest": true)
             public float[] TreeJitter;              // [min, max]: per-tree size factor, so no two stands are one height
+        }
+
+        /// <summary>Ground kept free of ground cover: within 'half' m of the line a-b (a platform's deck).</summary>
+        internal sealed class ClearArea
+        {
+            public string Name;
+            public Vector2 A, B;
+            public float Half;
         }
 
         /// <summary>A splat layer painted by land cover: a biome code (crops) or a channel ramp (forest floor).</summary>
@@ -52,9 +61,10 @@ namespace UintahAndWestern
             public int Slice = -1, Donor = -1;
             public Map.Runtime.Biome.BiomeWeightChannel? Channel;   // weight from a channel (Trees) instead of one code
             public float[] Ramp;                    // [lo, hi]: smoothstep on the weight
+            public float[] Patch;                   // [scale m, share, floor]: thinned to 'floor' over about 'share' of the ground (noise)
             public int[] Under = new int[0];        // layers that stay on top of this one (ballast, rock): they don't give way
             internal string Key => $"{(Channel.HasValue ? Channel.Value.ToString() : Code.ToString())}:{Slice}<{Donor}"
-                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "");
+                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "");
         }
 
         /// <summary>Woodland on shrub land: extra density for a tree where the land cover is Shrub, not Trees
@@ -131,6 +141,7 @@ namespace UintahAndWestern
                             Slice = (int?)k["slice"] ?? -1,
                             Donor = (int?)k["donor"] ?? -1,
                             Ramp = Floats(k["ramp"]),
+                            Patch = Floats(k["patch"]),
                             Under = k["under"] is JArray u ? u.Select(x => (int)x).ToArray() : new int[0],
                         };
                         if ((string)k["channel"] is string ch && Enum.TryParse(ch, true, out Map.Runtime.Biome.BiomeWeightChannel chv)) gl.Channel = chv;
@@ -138,6 +149,14 @@ namespace UintahAndWestern
                     }
             if (o["tintMul"] is JObject tm)
                 foreach (var p in tm.Properties()) c.TintMul[int.Parse(p.Name)] = ToColor(p.Value);
+            if (o["clearCover"] is JArray cc)
+                foreach (var k in cc.OfType<JObject>())
+                    c.Clear.Add(new ClearArea
+                    {
+                        Name = (string)k["name"], Half = (float)k["half"],
+                        A = new Vector2((float)k["line"][0][0], (float)k["line"][0][1]),
+                        B = new Vector2((float)k["line"][1][0], (float)k["line"][1][1]),
+                    });
             c.StockVegetation = string.Equals((string)o["vegetation"], "stock", StringComparison.OrdinalIgnoreCase);
             c.ForestGaps = Floats(o["forestGaps"]);
             c.ForestThin = Floats(o["forestThin"]);
@@ -587,6 +606,16 @@ namespace UintahAndWestern
                     var ss = g.AddNode<SmoothstepNode>(); ss.edge0 = k.Ramp[0]; ss.edge1 = k.Ramp[1];
                     g.Connect(w.id, 0, ss.id, 0); w = ss;
                 }
+                if (k.Patch != null && k.Patch.Length == 3)
+                {
+                    var no = g.AddNode<SampleNoiseNode>(); no.scale = Mathf.Max(1f, k.Patch[0]); no.offsetX = 311f; no.offsetY = 127f;
+                    var ps = g.AddNode<SmoothstepNode>();
+                    ps.edge0 = DensitySubgraphLibrary.NoiseQuantile(Mathf.Clamp(k.Patch[1] - 0.15f, 0.01f, 0.98f));
+                    ps.edge1 = DensitySubgraphLibrary.NoiseQuantile(Mathf.Clamp(k.Patch[1] + 0.15f, 0.02f, 0.99f));
+                    g.Connect(no.id, 0, ps.id, 0);
+                    var fl = g.AddNode<MaxNode>(); g.Connect(ps.id, 0, fl.id, 0); fl.SetInputDefault(1, k.Patch[2]);
+                    var pm = g.AddNode<MultiplyNode>(); g.Connect(w.id, 0, pm.id, 0); g.Connect(fl.id, 0, pm.id, 1); w = pm;
+                }
                 foreach (int u in k.Under)
                 {
                     if (u < 0 || u >= 8 || (src[u].node == null && src[u].def == 0f)) continue;
@@ -681,11 +710,76 @@ namespace UintahAndWestern
         private static void Prefix(MapTerrain __instance)
         {
             if (Desert.Active) SizeTrees(__instance);
+            if (Desert.Active) ClearCover(__instance);
             if (!Desert.Active || _logged >= 200) return;
             _logged++;
             var trees = Traverse.Create(__instance).Field("TreeInstances").GetValue<TreeInstance[]>();
             var details = Traverse.Create(__instance).Field("DetailSource").GetValue();
             Loader.Log($"Tile {__instance.TilePosition}: {trees?.Length ?? -1} trees planted, ground cover {(details != null ? "generated" : "none")}");
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RenderTexture[], object> _cleared =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<RenderTexture[], object>();
+
+        /// <summary>desert.json "clearCover": zeroes the tile's ground-cover density maps (one per species, row = z,
+        /// column = x) over those areas, and logs what grew there. Land cover alone didn't keep the weeds off Wellington's
+        /// platform (punchlist 87).</summary>
+        private static void ClearCover(MapTerrain tile)
+        {
+            try
+            {
+                var areas = Desert.Settings.Clear;
+                var td = tile.GetComponent<Terrain>()?.terrainData;
+                var src = Traverse.Create(tile).Field("DetailSource").GetValue();
+                if (areas.Count == 0 || td == null || src == null) return;
+                var maps = Traverse.Create(src).Field("_densities").GetValue<RenderTexture[]>();
+                var protoOf = Traverse.Create(src).Field("_prototypeIndexForLayer").GetValue<int[]>();
+                if (maps == null || _cleared.TryGetValue(maps, out _)) return;
+                _cleared.Add(maps, null);
+                float size = td.size.x;
+                var origin = new Vector2(tile.TilePosition.x * size, tile.TilePosition.y * size);
+                var protos = td.detailPrototypes;
+                foreach (var area in areas)
+                {
+                    Vector2 a = area.A - origin, b = area.B - origin, d = (b - a).normalized;
+                    float len = (b - a).magnitude;
+                    for (int i = 0; i < maps.Length; i++)
+                    {
+                        var map = maps[i];
+                        if (map == null) continue;
+                        float cell = size / map.width;
+                        int z0 = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.y, b.y) - area.Half) / cell));
+                        int z1 = Mathf.Min(map.height - 1, Mathf.FloorToInt((Mathf.Max(a.y, b.y) + area.Half) / cell));
+                        int x0 = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, b.x) - area.Half) / cell));
+                        int x1 = Mathf.Min(map.width - 1, Mathf.FloorToInt((Mathf.Max(a.x, b.x) + area.Half) / cell));
+                        if (z0 > z1 || x0 > x1) continue;
+                        bool In(int x, int z)
+                        {
+                            var q = new Vector2((x + 0.5f) * cell, (z + 0.5f) * cell) - a;
+                            return Vector2.Dot(q, d) >= 0f && Vector2.Dot(q, d) <= len && Mathf.Abs(q.x * d.y - q.y * d.x) <= area.Half;
+                        }
+                        var desc = map.descriptor; desc.useMipMap = false;
+                        var blank = RenderTexture.GetTemporary(desc);
+                        var was = RenderTexture.active; RenderTexture.active = blank; GL.Clear(false, true, Color.clear); RenderTexture.active = was;
+                        int n = 0;
+                        for (int z = z0; z <= z1; z++)
+                        {
+                            int from = -1, to = -1;
+                            for (int x = x0; x <= x1; x++) if (In(x, z)) { if (from < 0) from = x; to = x; }
+                            if (from < 0) continue;
+                            Graphics.CopyTexture(blank, 0, 0, from, z, to - from + 1, 1, map, 0, 0, from, z);
+                            n += to - from + 1;
+                        }
+                        RenderTexture.ReleaseTemporary(blank);
+                        if (n > 0)
+                        {
+                            int p = i < protoOf.Length ? protoOf[i] : -1;
+                            Loader.Log($"Ground cover cleared at {area.Name}: tile {tile.TilePosition}, {(p >= 0 && p < protos.Length && protos[p].prototype ? protos[p].prototype.name : "layer " + i)}, {n} cells");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) { Loader.LogError("Clearing ground cover failed: " + ex.Message); }
         }
 
         /// <summary>Tree rules' "scale" (height) and "width" applied to the planted instances.</summary>

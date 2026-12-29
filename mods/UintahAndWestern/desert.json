@@ -17,11 +17,7 @@
    0.74,
    0.66
   ],
-  "2": [
-   0.8,
-   0.74,
-   0.62
-  ],
+  "2": [1.05, 1.45, 1.15],
   "4": [
    1.3,
    1.3,
@@ -378,14 +374,11 @@
    "donor": 0
   }
  ],
- "_groundLayers": "Forest floor (2026-12-20, playthrough 1): a ground layer like the crop ones (see _cropGround), painted by the Trees channel instead of one biome code: 'ramp' smoothsteps the channel (Trees land cover is 1, Shrub 0.1), so the litter follows the forest and the cottonwood groves in the river bottoms. 'under' lists the layers that stay on top of it and don't give way (1 ballast, 3 rock): no litter on the track or the cliffs. Layer 2's own painting (sage) moves to 'donor' 0, the other sage layer.",
+ "_groundLayers": "Forest floor (2026-12-20, playthrough 1): a ground layer like the crop ones (see _cropGround), painted by the Trees channel instead of one biome code: 'ramp' smoothsteps the channel (Trees land cover is 1, Shrub 0.1), so the litter follows the forest and the cottonwood groves in the river bottoms. 'under' lists the layers that stay on top of it and don't give way (1 ballast, 3 rock): no litter on the track or the cliffs. Layer 2's own painting (sage) moves to 'donor' 0, the other sage layer. 2026-12-29 (author's Dyer screenshots: an even, strong red-brown with a hard edge along the track): the tint takes the texture's red down to a grey-brown, the ramp is wider (was 0.45-0.85) for a softer edge, and 'patch' [scale m, share, floor] thins the litter to 'floor' over about 'share' of the ground, so the sage layer shows through in patches.",
  "groundLayers": [
   {
    "channel": "Trees",
-   "ramp": [
-    0.45,
-    0.85
-   ],
+   "ramp": [0.15, 0.95], "patch": [45, 0.35, 0.45],
    "slice": 2,
    "donor": 0,
    "under": [
@@ -411,6 +404,7 @@
  "vegetation": "custom",
  "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only.",
  "_tints_history": [
+    {"2026-12-29 before the grey-brown forest floor (red-brown leaf litter)": {"2": [0.8, 0.74, 0.62]}},
   {
    "2026-12-06 before sage": {
     "0": [
@@ -479,6 +473,8 @@
  ],
  "_conifers": "Montane forest (2026-12-14, the logging districts, lore/logging/README.md): desertify.py keeps Trees land cover at 2,250 m and up. 'alt': [from, to] replaces a plant's Altitude Band with a smoothstep of world height (from < to grows above, from > to below): the beech cottonwoods fade out from 2,150 to 2,300 m, and the game's firs and forest pines (dead ones included) fade in over the same range. 2026-12-17 (punchlist 73, author at Hanna: \"bring the forest lower here; even the camps above Hanna aren't really in the treeline\"): the forest pines (ponderosa) fade in lower, 2,030 to 2,110 m, the firs keeping 2,150 to 2,300; desertify.py keeps Trees from 2,040 m in the Hanna district (build_terrain_args.py, --upland-box), so its timbered slopes are pine woods. Elsewhere, below 2,250 m, Trees stay only in valley bottoms, which between 2,030 and 2,300 m now grow pines among the cottonwoods. The game's own bands all end below 940 m, under our whole map.",
  "_biomes": "Biomes (2026-12-20, playthrough 1: 'the trees are too uniform in the high-altitude forests ... put some effort into having several biomes'). By altitude, after the Uinta front's south slope: sagebrush desert and shadscale flats (land cover Bare/Shrub/Grass, no trees, below ~1,900 m); irrigated valley floor (Crops 71/72, farms.py); river bottoms (beech cottonwoods on Trees land cover in the valley bottoms, willows by the water, leaf-litter floor); pinyon-juniper woodland 1,900-2,250 m (dwarf-pine junipers as ground cover, and now short pines standing sparse on the Shrub land: each pine rule's 'woodland'); ponderosa pine 2,030-2,800 m (Forest_pine_03); lodgepole from 2,030 m up (Forest_pine_09); Douglas-fir 2,150 m up (Fir_04/05, the standalone firs); spruce-fir from 2,300 m (Fir_06/07); aspen clones 2,250-3,100 m (the game's poplars, in hard-edged patches, also in the forest's openings). Rule fields: 'alt' [a, b, c, d] fades a species in from a to b m and out from c to d m; 'patch' [scale m, edge, floor, hardRim] the stands it grows in (a noise patch of its own, about 1 - edge - 0.1 of the ground, at least 'floor' elsewhere); 'weight' its share (the game caps the summed tree density at 1 and plants by it, so weights under 1 thin the forest); 'forest': true multiplies in the shared openings (forestGaps [scale, edge]: about edge + 0.1 of the forest open) and thick and thin woods (forestThin [scale, edge, floor]); 'stunt' [from, to, factor] trees at 'from' m stand 'factor' of full size, full size from 'to' (the woodland and the forest's dry lower edge stand short); 'woodland' {alt, shrub, density, patch} adds a sparse stand on Shrub land in that altitude range. treeJitter [min, max]: every tree's own size factor. All takes effect on re-opening the map; tune weights if the forest reads too thin or too thick.",
+ "_clearCover": "No ground cover within 'half' m of the line (world x, z), whatever the land cover: the Union depot's platform at Wellington, where weeds stood up through the planks although the ground under it is Dirt (punchlist 87, 2026-12-29).",
+ "clearCover": [{"name": "Wellington platform", "line": [[-57564.9, -72402.4], [-57469.5, -72435.4]], "half": 8.5}],
  "forestGaps": [
   420,
   0.12

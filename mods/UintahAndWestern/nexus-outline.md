@@ -218,11 +218,11 @@ The author's picks, 2026-12-28. Files are in `Pictures\Screenshots`, named `Scre
 | Spot | File | What it shows | To do |
 |---|---|---|---|
 | Hero | 2026-12-20 174107 | Passenger train descending Gate Canyon, the line's signature location. Don't flip it: the place is real and the train already heads "west" | |
-| Setting out | 2026-12-20 175232 | Wellington depot, U&W train at left, Rio Grande Western standard gauge at right | Taken before the town's buildings were replaced: probably retake |
+| Setting out | 2026-12-29 123939 | Wellington depot, U&W train at left, Rio Grande Western standard gauge at right | Cropped copy: `Pictures\Screenshots\U&W Nexus\wellington-union-depot.png` |
 | Big empty | 2026-12-17 205718 | Passenger train in the middle of Nine Mile Canyon | Same train as the hero: retake with a freight if possible |
 | The work | 2026-12-22 222252 | Doubleheaded freight on a climb, near the top of Gate Canyon or lower on Soldier Creek | |
-| The copper | 2026-12-17 211010 | Empty ore train heading uphill near Grasshopper Flat, bound for Dyer | **PLACEHOLDER: old ore hoppers. Retake with the drop-bottom gondolas** |
-| Up in the pines | 2026-12-20 210039 | Ore train at dusk near Dyer | **PLACEHOLDER: old ore hoppers. Retake** |
+| The copper | 2026-12-29 115048 | Empty ore train with the drop-bottom gondolas on the loop near Grasshopper Flat, bound for Dyer. The old spot is inside the treeline now | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-empties-grasshopper-flat.png`. Runner-up: 2026-12-29 114947 |
+| Up in the pines | 2026-12-29 124424 | Ore train with the drop-bottom gondolas in the pines near Dyer, low sun | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-dyer-pines.png` |
 | Closer | 2026-12-22 190311 | Sunset, a train barely visible on a ledge, probably above Dutch | |
 
 Alternates: 2026-12-17 210537 (creek trestle, passenger), 2026-12-20 174121 (Gate Canyon, passenger), 2026-12-20 174950 and 180016 (ore trains, old hoppers), 2026-12-21 205903 (empty ore train near Gompers Canyon, old hoppers, and the fill there is now a trestle).
@@ -248,8 +248,8 @@ Working set, 2026-12-28. The sunset one is new and not yet seen by the author.
 - **Setting out:** The U&W's daily passenger train exchanges passengers with the Rio Grande Western's standard gauge local at Wellington. From here it will run 129 miles, over two mountain summits, to Vernal.
 - **Big empty:** The passenger train rolls through Nine Mile Canyon. This is the easiest running between the two summits, and a good place to make up any lost time from the last climb.
 - **The work:** A doubleheaded freight climbs toward Gate Summit. One engine can manage about four loaded ore cars on this grade, so anything much heavier gets a second.
-- **The copper (placeholder shot):** Empty ore cars head back to the mine at Dyer, near Grasshopper Flat. The steepest track on the railroad is on the ore line above Vernal; luckily, only empty trains have to climb it.
-- **Up in the pines (placeholder shot):** An ore train winds through the pines near Dyer at dusk. The line climbs 4,400 feet between Vernal and the mine, high enough that the desert sagebrush is replaced with thick pine forest.
+- **The copper:** Empty ore cars head back to the mine at Dyer, near Grasshopper Flat. The steepest track on the railroad is on the ore line above Vernal; luckily, only empty trains have to climb it.
+- **Up in the pines (placeholder shot):** An ore train winds through the pines near Dyer. The line climbs 4,400 feet between Vernal and the mine, high enough that the desert sagebrush is replaced with thick pine forest.
 - **Closer:** An ore train follows the ledge at right down Gate Canyon toward Dutch. There's one more summit to cross, so it will be long after dark when the copper reaches the smelter at Wellington.
 
 ## Facts to keep straight

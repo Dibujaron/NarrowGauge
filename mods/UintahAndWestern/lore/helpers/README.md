@@ -16,3 +16,5 @@ A milestone, **Minnie Maud Engine Service**: `uw-sd-minnie-maud-helper`, $1,500,
 - A water tower beside the main at km 45.55, which through trains can use too. It comes with the milestone.
 
 **Files.** `lore/wyes/plan.py bw --tangent-apex` fits the wye, and `plan.py hm` adds the engine tracks and writes `hm.json`. Then, in order: `tools/yard_to_map.py --site hm --write`, `tools/roadbed.py --no-wall 42.62-42.69 --tiles "-75,-93;-74,-93"`, `scenery.py hm --write` (the enginehouse), `tools/service_to_map.py --write` (coal and water). `/tp helperbase`.
+
+**After laying the track again**, run `tools/switch_check.py`. The wye's east switch needed `--nudge N-ml-ee86-045776 S-yd-hm-102e-0014` (2.5 cm), which `yard_to_map.py --site hm` undoes.
