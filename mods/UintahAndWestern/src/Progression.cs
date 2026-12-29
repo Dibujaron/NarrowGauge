@@ -82,25 +82,25 @@ namespace UintahAndWestern
         // which then stays as a crossover; until it is built the siding looks complete (author, 2026-12-12).
         private static readonly (string name, string title, string description)[] Sidings =
         {
-            ("bitter-creek", "Bitter Creek Siding", "Nine Mile Subdivision, km 21: a passing siding on the Soldier Creek climb."),
-            ("upper-soldier", "Upper Soldier Creek Siding", "Nine Mile Subdivision, km 29: a passing siding on a breather of the Soldier Creek climb, the mid-climb meet."),
-            ("sc-summit-x", "Soldier Summit Siding Extension", "Nine Mile Subdivision, km 38: lengthen the summit siding downhill toward Wellington, so a longer train can double the hill. The old turnout stays as a crossover."),
-            ("sc-foot-x", "Soldier Creek Siding Extension", "Nine Mile Subdivision, km 15: lengthen the siding at the foot of the Soldier Creek climb toward the summit. The old turnout stays as a crossover."),
-            ("sheep-canyon", "Sheep Canyon Siding", "Nine Mile Subdivision, km 56: a passing siding in Nine Mile Canyon."),
-            ("harper", "Harper Siding", "Nine Mile Subdivision, km 61: a passing siding at Harper, the old stage stop."),
-            ("dutch-x", "Dutch Siding Extension", "Nine Mile Subdivision, km 69: lengthen the siding at Dutch, at the foot of Gate Canyon, toward Myton. The old turnout stays as a crossover."),
-            ("upper-gate", "Gate Canyon Siding", "Nine Mile Subdivision, km 78: a passing siding halfway up the Gate Canyon climb."),
-            ("fivemile", "Fivemile Canyon Siding", "Nine Mile Subdivision, km 94: a passing siding on the way down from Gate Summit."),
-            ("gilsonite", "Gilsonite Siding", "Nine Mile Subdivision, km 110: a passing siding at Gilsonite, where the desert straight begins."),
-            ("myton-bench", "Shannon Siding", "Nine Mile Subdivision, km 121: a passing siding on the bench above Myton, named for the road's first chief dispatcher, who ran the line by telegraph from the Myton office."),
-            ("roosevelt", "Roosevelt Siding", "Vernal Subdivision, km 13: a passing siding at Roosevelt."),
-            ("fort-duchesne", "Fort Duchesne Siding", "Vernal Subdivision, km 27: a passing siding at Fort Duchesne, the army post and the agency."),
-            ("asphalt", "Asphalt Siding", "Vernal Subdivision, km 42: a passing siding between Fort Duchesne and Asphalt Ridge."),
-            ("ashley", "Ashley Siding", "Vernal Subdivision, km 57: a passing siding on the way over Asphalt Ridge to the Ashley Valley."),
-            ("dry-fork", "Dry Fork Siding", "Vernal Subdivision, Vernal + 12 km: a passing siding in the foothills toward Dry Fork, below the Uinta front."),
-            ("gompers", "Gompers Canyon Siding", "Vernal Subdivision, Vernal + 29 km: a passing siding at Gompers Canyon, on the climb up the Uinta front."),
-            ("taylor-mountain", "Taylor Mountain Siding", "Vernal Subdivision, Vernal + 48 km: a passing siding at the top of the Uinta front, on the Taylor Mountain plateau."),
-            ("grasshopper", "Grasshopper Flat Siding", "Vernal Subdivision, Vernal + 58 km: a passing siding at Grasshopper Flat, in the pines on the plateau below Dyer."),
+            ("bitter-creek", "Bitter Creek Siding", "Add a passing siding on the lower part of the 14-mile climb up Soldier Creek."),
+            ("upper-soldier", "Upper Soldier Creek Siding", "Add a passing siding near the middle of the climb up Soldier Creek, where the grade eases for a short way."),
+            ("sc-summit-x", "Soldier Summit Siding Extension", "Extend the siding at Soldier Summit toward Wellington, to nearly twice its length, so longer trains can double the hill. The old switch stays in as a crossover."),
+            ("sc-foot-x", "Soldier Creek Siding Extension", "Extend the siding at the foot of the Soldier Creek climb to nearly twice its length. The old switch stays in as a crossover."),
+            ("sheep-canyon", "Sheep Canyon Siding", "Add a passing siding in Nine Mile Canyon, about halfway between Minnie Maud and Dutch."),
+            ("harper", "Harper Siding", "Add a passing siding at Harper, a stop on the old stage road through Nine Mile Canyon."),
+            ("dutch-x", "Dutch Siding Extension", "Extend the siding at Dutch, at the foot of Gate Canyon, to nearly twice its length. The old switch stays in as a crossover."),
+            ("upper-gate", "Gate Canyon Siding", "Add a passing siding halfway up the 11-mile climb from Dutch to Gate Summit."),
+            ("fivemile", "Fivemile Canyon Siding", "Add a passing siding in Fivemile Canyon, where loaded ore trains climb toward Gate Summit."),
+            ("gilsonite", "Gilsonite Siding", "Add a passing siding at Gilsonite, where the line comes out of the hills and starts across the desert to Myton."),
+            ("myton-bench", "Shannon Siding", "Add a passing siding on the bench above Myton. It's named for our first chief dispatcher, who ran the line by telegraph from the Myton office."),
+            ("roosevelt", "Roosevelt Siding", "Add a passing siding at Roosevelt, eight miles east of Myton."),
+            ("fort-duchesne", "Fort Duchesne Siding", "Add a passing siding at Fort Duchesne, by the Army post."),
+            ("asphalt", "Asphalt Siding", "Add a passing siding between Fort Duchesne and Asphalt Ridge."),
+            ("ashley", "Ashley Siding", "Add a passing siding on the way over Asphalt Ridge to the Ashley Valley, nine miles short of Vernal."),
+            ("dry-fork", "Dry Fork Siding", "Add a passing siding in the foothills near Dry Fork, before the steep part of the climb to Dyer."),
+            ("gompers", "Gompers Canyon Siding", "Add a passing siding at Gompers Canyon, on the climb up the Uinta front. This is the steepest track on the railroad."),
+            ("taylor-mountain", "Taylor Mountain Siding", "Add a passing siding on the Taylor Mountain plateau, at the top of the Uinta front."),
+            ("grasshopper", "Grasshopper Flat Siding", "Add a passing siding in the pines at Grasshopper Flat, 10 miles from the mine at Dyer."),
         };
         // Industries on a milestone siding's track: a "<siding>-works" feature, unlocked when the siding is complete,
         // carries them (as IndustrySpurs' works), so they stay out of the Company window until then.
@@ -206,7 +206,7 @@ namespace UintahAndWestern
             // lore/coalmine: the road's own coal mine at the km 29 horseshoe. Priced as the base game's Rock Products spur.
             // Objects: lore/coalmine/scenery.py.
             ("uw-coal-mine", "S-yd-cm-", new[] { "uw-soldier-mine" }, new[] { "cm-tipple", "cm-mine-head", "cm-supply-house", "cm-office", "cm-powder-house" }, "Tavaputs No. 2 Mine",
-                "Nine Mile Subdivision, km 29: open the road's own coal mine where the seams cross the line at the Soldier Creek horseshoe. A short spur up the draw to a two-track tipple. Coal for the basin, loaded on the narrow gauge.",
+                "There's a good coal seam in the Book Cliffs, right where the main line rounds the horseshoe on Soldier Creek, and the Tavaputs Fuel Co. would like to open a mine there. Build a spur and tipple for it. The mine will supply customers in the basin and ship what's left over through Wellington, and we can buy its coal for our own engines.",
                 750),
             // lore/ninemile: the gravel pit in the Sheep Canyon fan, a milestone like the coal mine (author, 2026-12-14). Until
             // it's built the company buys ballast from Price River Gravel Co. at the Wellington Bulk Transload, so the pit
@@ -217,13 +217,13 @@ namespace UintahAndWestern
                 new[] { "nm-conveyor-hole", "nm-conveyor-mid", "nm-loading-bin", "nm-pile-bench", "nm-pile-hole", "nm-pit-office", "nm-section-house",
                         "nm-truck-upper", "nm-truck-hole-1", "nm-truck-hole-2", "nm-truck-mid", "nm-truck-ramp", "nm-truck-scale" },
                 "Nine Mile Gravel Pit",
-                "Nine Mile Subdivision, km 56: open a gravel pit in the Sheep Canyon fan, across from the Sheep Canyon siding. A lead, a run-around and four loading tracks on a bench beside the pit. Ballast and concrete for the road and for sale, without hauling it from Wellington.",
+                "Open a gravel pit in Nine Mile Canyon, across from Sheep Canyon. It ships ballast and concrete, and sells them to us closer to where we use them.",
                 750),
             // lore/dyer (playthrough 2, 2026-12-21): the ore track's tail, ~85 m on past its stub end along the hill
             // (yard_to_map site dt, lore/dyer/tail.json). The mine's empties span holds eight ore gondolas; with the tail,
             // sixteen (its own span, empties-x, in the bins' inputSpans). Id uw-sd-: listed under Mainline Improvements.
             ("uw-sd-dyer-tail", "S-yd-dt-", Array.Empty<string>(), Array.Empty<string>(), "Dyer Ore Track Extension",
-                "Vernal Subdivision, Dyer: run the mine's ore track on past its bumper along the hillside, about 280 ft, so a long ore train can leave sixteen empties for the bins instead of eight.",
+                "Extend the ore track at Dyer about 280 feet along the hillside, so it can hold sixteen empty ore cars instead of eight.",
                 SidingCost),
         };
 
@@ -236,19 +236,19 @@ namespace UintahAndWestern
             string[] industries, string[] objectPrefixes, string[] areas)[] LoggingSpurs =
         {
             ("uw-log-moraine", "Moraine Spur",
-                "Mountain Home Branch: a logging line up the moraines west of the Moon Lake line, 2.7 km at 4% to a switchback, with the Moraine Spur Landing and its camp, and the Rhoades Lumber Co. mill up the line in the timber, with its log deck, its yard and its log, lumber and chip tracks.",
+                "Build a sawmill in the timber above Mountain Home for the Rhoades Lumber Co., along with 1.7 miles of logging line to the first landing and its camp.",
                 750, "uw-mtnhome-2", new[] { "S-lgm1-", "S-lgm1t-", "S-sd-lgm-lower-", "S-yd-mt-", "S-yd-me-" },   // S-yd-mt/me: the mill's yard and engine track (lore/sawmills)
                 new[] { "uw-lgm-lower" }, new[] { "lt-lgml-" }, new[] { "uw-lake-fork-woods", "uw-lake-fork-mill" }),
             ("uw-log-ridge", "Ridge Switchback",
-                "Mountain Home Branch: from the Moraine Spur's switchback, 1 km on up the ridge to the Ridge Landing.",
+                "Continue the Moraine Spur from its switchback up onto the ridge, a little over half a mile to a second landing.",
                 500, "uw-log-moraine", new[] { "S-lgm2-", "S-sd-lgm-upper-" },
                 new[] { "uw-lgm-upper" }, new[] { "lt-lgmu-" }, Array.Empty<string>()),
             ("uw-log-hanna", "Hanna Draw",
-                "Tabiona Branch: a logging line on from the end of track at Hanna, 2.6 km at 4% up the draw into the timber, with the Hanna Draw Landing, and the Hanna sawmill by the creek with its log pond and millrace, its yard and its log, lumber and chip tracks.",
+                "Build a sawmill and log pond beside the creek for the Hanna Lumber Co., along with 1.6 miles of logging line up Hanna Draw to the first landing.",
                 750, "uw-tabiona-2", new[] { "S-lgh1-", "S-sd-lgh-lower-", "S-yd-ha-", "S-yd-he-" },   // S-yd-ha/he: the mill's yard and engine track (lore/sawmills)
                 new[] { "uw-lgh-lower" }, new[] { "lt-lghl-" }, new[] { "uw-hanna-woods" }),
             ("uw-log-northfork", "North Fork",
-                "Tabiona Branch: 2.2 km on up the north fork, past the old camp ground and on into the timber at its head, to the North Fork Landing and the Hanna woods camp.",
+                "Continue the Hanna Draw line 1.3 miles up the north fork, to a landing and a camp for the woods crews.",
                 500, "uw-log-hanna", new[] { "S-lgh2-", "S-sd-lgh-upper-" },
                 new[] { "uw-lgh-upper" }, new[] { "lt-lghu-" }, Array.Empty<string>()),
             // The low-yield fan (punchlist 66; author, 2026-12-17: "a fan of low-yield timber routes. Ideally not just one
@@ -258,41 +258,46 @@ namespace UintahAndWestern
             // mainline and each other") re-traced into the timber on opposite sides of the line, the Hanna woods kept
             // down to 2,040 m; the second keeps the id uw-log-mesapoint (stable ids) under its new name.
             ("uw-log-mesa", "Mesa Spur",
-                "Tabiona Branch: a logging spur off the line below Hanna (km 72.3), 2.2 km east across the flat and on along the mesa's timbered foot to the Mesa Spur Landing.",
+                "Build a 1.4-mile spur along the foot of the mesa below Hanna, to a small landing.",
                 400, "uw-log-hanna", new[] { "S-lgh3-", "S-sd-lgh-mesa-" },
                 new[] { "uw-lgh-mesa" }, new[] { "lt-lgmesa-" }, Array.Empty<string>()),
             ("uw-log-mesapoint", "South Slope Spur",
-                "Tabiona Branch: a logging spur off the line below Hanna (km 73.3), 1.7 km south-west across the creek and up onto the timbered bench under the south slope to the South Slope Landing.",
+                "Build a 1.1-mile spur across the creek below Hanna and up to a small landing under the south slope.",
                 400, "uw-log-hanna", new[] { "S-lgh4-", "S-sd-lgh-point-" },
                 new[] { "uw-lgh-point" }, new[] { "lt-lgpoint-" }, Array.Empty<string>()),
             ("uw-log-upmoraine", "Upper Moraine",
-                "Mountain Home Branch: on from the end of the Moraine Spur's switchback tail, 0.95 km up the trough to the Upper Moraine Landing.",
+                "Continue the Moraine Spur straight on past its switchback, a little over half a mile to a small landing.",
                 400, "uw-log-moraine", new[] { "S-lgm3-", "S-sd-lgm-upmor-" },
                 new[] { "uw-lgm-upmor" }, new[] { "lt-lgupmor-" }, Array.Empty<string>()),
             ("uw-log-ridgeend", "Ridge End",
-                "Mountain Home Branch: 1.5 km on from the Ridge Switchback's end, down the trough south-east into the timber to the Ridge End Landing.",
+                "Continue the Ridge Switchback line for just under a mile, to a small landing at the end of the ridge.",
                 400, "uw-log-ridge", new[] { "S-lgm4-", "S-sd-lgm-ridgend-" },
                 new[] { "uw-lgm-ridgend" }, new[] { "lt-lgrend-" }, Array.Empty<string>()),
             // Punchlist 78 (author, 2026-12-17: "I'd like 2-3x as much logging track as there is now, with about 1.5x as many
             // camps total, spread out"): six landings a district, each at its line's end, the lines given flowing curves
             // (lore/logging/smooth.py). Two more low-yield spurs per district.
             ("uw-log-pinebench", "Pine Bench",
-                "Tabiona Branch: 1.9 km on from the South Slope Landing, south-east along the timbered bench to the Pine Bench Landing.",
+                "Continue the South Slope Spur 1.2 miles along the bench, to a small landing in the pines.",
                 400, "uw-log-mesapoint", new[] { "S-lgh5-", "S-sd-lgh-pine-" },
                 new[] { "uw-lgh-pine" }, new[] { "lt-lgpine-" }, Array.Empty<string>()),
             ("uw-log-wolfcreek", "Wolf Creek Spur",
-                "Tabiona Branch: a logging spur off the Hanna Draw line above Hanna, 2.1 km east along the bench north of the town to the Wolf Creek Landing in the pines.",
+                "Build a 1.3-mile spur off the Hanna Draw line, along the bench north of town to a small landing at Wolf Creek.",
                 400, "uw-log-hanna", new[] { "S-lgh6-", "S-sd-lgh-wolf-" },
                 new[] { "uw-lgh-wolf" }, new[] { "lt-lgwolf-" }, Array.Empty<string>()),
             ("uw-log-brownduck", "Brown Duck Spur",
-                "Mountain Home Branch: a logging spur off the Moon Lake line (km 18.75), 1.3 km north into the timber to the Brown Duck Landing.",
+                "Build a spur off the Moon Lake line above the sawmill, just under a mile north to a small landing in the timber.",
                 400, "uw-log-moraine", new[] { "S-lgm5-", "S-sd-lgm-brownduck-" },
                 new[] { "uw-lgm-brownduck" }, new[] { "lt-lgbduck-" }, Array.Empty<string>()),
             ("uw-log-yellowstone", "Yellowstone Spur",
-                "Mountain Home Branch: a logging spur off the Moon Lake line (km 17.25), 1 km north across a draw to the Yellowstone Landing.",
+                "Build a spur off the Moon Lake line above the sawmill, a little over half a mile across a draw to a small landing.",
                 400, "uw-log-moraine", new[] { "S-lgm6-", "S-sd-lgm-yellowstone-" },
                 new[] { "uw-lgm-yellowstone" }, new[] { "lt-lgyell-" }, Array.Empty<string>()),
         };
+
+        // Logging spurs that leave the Moon Lake line past the mill (mu km 17.25 and 18.75; uw-moonlake's track starts at
+        // MoonLakeFrom, 16.1), so they need that milestone too, or there is no track to build from (found 2026-12-28). They
+        // still need the Moraine Spur: its -works feature turns on uw-lake-fork-woods, the area their landings are in.
+        private static readonly string[] OffMoonLakeLine = { "uw-log-brownduck", "uw-log-yellowstone" };
 
         // Diesel stands as milestones (author, 2026-12-13), for the White Pass diesels or any 3 ft diesel. A
         // DeliveryMilestone, as the base game's engine service sites: the player delivers building supplies to the
@@ -302,10 +307,10 @@ namespace UintahAndWestern
         private static readonly (string id, string industry, string mapObject, string title, string description, int cost)[] DieselStands =
         {
             ("uw-diesel-wellington", "uw-svc-wellington-diesel", "uw-svc-wellington-diesel", "Wellington Diesel Stand",
-                "Wellington engine terminal: a fuel stand on the engine service track, for diesel locomotives. Fuel comes over the Rio Grande from Carbon County.",
+                "Build a fuel stand for diesel locomotives at the Wellington engine terminal.",
                 500),
             ("uw-diesel-myton", "uw-svc-myton-diesel", "uw-svc-myton-diesel", "Myton Diesel Stand",
-                "Myton engine terminal: a fuel stand on the inbound engine service track, so diesels can work the basin end without running back to Wellington.",
+                "Build a fuel stand for diesel locomotives at the Myton engine terminal.",
                 500),
         };
         // The sawmills' engine service (author, 2026-12-16: "milestones. Relatively cheap, relatively small", in proportion to
@@ -319,10 +324,10 @@ namespace UintahAndWestern
         private static readonly (string id, string town, string title, string description, int cost, string prerequisite, string[] objects)[] SawmillEngineService =
         {
             ("uw-engine-hanna", "hanna", "Hanna Engine Service",
-                "Hanna, the Tabiona Branch's mill town: a one-stall enginehouse and a coal conveyor on the engine track at the sawmill, so the logging engines stay up the valley.",
+                "Build a coal conveyor and a one-stall enginehouse at the Hanna sawmill, so engines can stay up the branch. The nearest coal is 47 miles away at Myton.",
                 1000, "uw-log-hanna", new[] { "uw-svc-hanna-coal", "uw-svc-hanna-enginehouse" }),
             ("uw-engine-mountain-home", "mountain-home", "Mountain Home Engine Service",
-                "Rhoades Lumber Co.: a one-stall enginehouse and a coal conveyor on the engine track at the mill up the Moon Lake line, for the Shays and rod engines of the logging spurs.",
+                "Build a coal conveyor and a one-stall enginehouse at the Rhoades Lumber Co. sawmill, for the engines working the logging spurs.",
                 1000, "uw-log-moraine", new[] { "uw-svc-mountain-home-coal", "uw-svc-mountain-home-enginehouse" }),
         };
         private const string DieselStandLoad = "rr/building-supplies";
@@ -545,19 +550,19 @@ namespace UintahAndWestern
                 // stages, the second only after the first. Priced like the base game (a flat $750-1,500 for 4-13 miles of
                 // line): the real cost is the ties, rail and ballast the MoW crews use.
                 var tab1 = TrackMilestone(go.transform, "uw-tabiona-1", "Myton - Theodore",
-                    "Tabiona Branch, first stage: up the Duchesne River from Myton through Bridgeland to Theodore, 28 km. Farm produce, stock and the county seat.",
+                    "Build 17 miles of track up the Duchesne River, from Myton through Bridgeland to the county seat at Theodore. Opens a depot, a freight house and Strawberry Mills.",
                     1000, "uw-tabiona-1", null);
                 TrackMilestone(go.transform, "uw-tabiona-2", "Theodore - Hanna",
-                    "Tabiona Branch, second stage: on up the river past Utahn to Tabiona and Hanna, 47 km. Farm towns, and timber from the hills above Hanna.",
+                    "Continue the branch 29 miles up the river to Tabiona and Hanna, with depots in both towns and a wye at Hanna. There's good timber in the hills beyond.",
                     1500, "uw-tabiona-2", tab1);
                 var mh1 = TrackMilestone(go.transform, "uw-mtnhome-1", "Lake Fork Jct - Mountain Home",
-                    "Mountain Home Branch, first stage: up the Lake Fork farmland past Upalco and Altamont to Mountain Home, 42 km. The homesteads want lumber.",
+                    "Build 26 miles of track from Lake Fork Jct through the homesteads at Upalco and Altamont to Mountain Home. Opens passenger service to all three towns.",
                     1000, "uw-mtnhome-1", null);
                 var mh2 = TrackMilestone(go.transform, "uw-mtnhome-2", "Mountain Home - Lake Fork Mill",
-                    "Mountain Home Branch, second stage: the climb from Mountain Home over the Lake Fork flats into the timber, 16 km, to the end of track at the Lake Fork Mill site. Log landings beyond.",
+                    "Continue the branch 10 miles from Mountain Home to the edge of the timber, where the Rhoades Lumber Co. has picked out a site for a sawmill.",
                     1500, "uw-mtnhome-2", mh1);
-                TrackMilestone(go.transform, "uw-moonlake", "Moon Lake Resort",
-                    "Mountain Home Branch: the last 8 km up from the mill to Moon Lake, the steepest on the branch at 4%, with a turntable at the end of track and a runaround below the depot. Opens the resort hotel and cabins on the lake shore and the Moon Lake depot to summer passengers.",
+                var moonLake = TrackMilestone(go.transform, "uw-moonlake", "Moon Lake Resort",
+                    "Build the last five miles up to Moon Lake, on a 4 percent grade, with a depot and a turntable at the end of the line. Opens a summer hotel and cabins on the lake shore.",
                     1500, "uw-moonlake", mh2);
 
                 // Branch stages' house-track industries: on when the stage completes.
@@ -594,6 +599,8 @@ namespace UintahAndWestern
                     var pre = go.GetComponentsInChildren<Milestone>(true).FirstOrDefault(x => x.Identifier == l.prerequisite);
                     if (pre == null) Loader.LogError($"Milestone {l.id}: prerequisite {l.prerequisite} not found");
                     var m = TrackMilestone(go.transform, l.id, l.title, l.description, l.cost, l.id, pre);
+                    if (pre != null && OffMoonLakeLine.Contains(l.id))
+                        AccessTools.Field(typeof(Milestone), "prerequisites").SetValue(m, new List<Milestone> { pre, moonLake });
                     var works = FindFeature(l.id + "-works");
                     if (works != null) m.enableFeaturesOnComplete.Add(works);
                     else Loader.LogError($"Milestone {l.id}: feature {l.id}-works not found");
@@ -842,7 +849,7 @@ namespace UintahAndWestern
                 // the shop crews' wages, not for an engine; a new one means a loan.
                 setup.initialMoney = 2000;
                 setup.spawnPoint = spawn;
-                setup.showTutorial = false;
+                setup.showTutorial = true;   // our tour, not the game's (Tutorial.cs)
                 if (!fleet)
                 {
                     setup.placements = Array.Empty<SetupDescriptor.CarPlacement>();
@@ -1368,6 +1375,7 @@ namespace UintahAndWestern
                 if (setupDescriptor == null || setupDescriptor.identifier != UwProgression.SetupId) return;
                 UwProgression.WearFleet();
                 SceneryCars.Place();
+                UI.Tutorial.TutorialManager.Shared.Show();   // the tour, now that its cars exist (Tutorial.cs)
             }
             catch (Exception ex) { Loader.LogError($"Wearing the starting fleet failed: {ex}"); }
         }

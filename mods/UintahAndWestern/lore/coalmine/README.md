@@ -31,7 +31,7 @@ The road's own coal mine, in lower Soldier Creek canyon where the line meets the
 `industries.json` → `tools/industry_to_map.py --site cm`, in its own area `uw-soldier-mine` ("Tavaputs No. 2").
 
 `uw-soldier-mine`, **Tavaputs No. 2** (industry "Tavaputs Fuel Co."), under contract:
-- **Tipple**: an `IndustryLoader` for `rr/coal` into hoppers (`HM*`, `HT*`) on track 1 from 246 m (just below the tipple) to 331 m (85 m, about 8 hoppers): empties ordered there, loads ordered away. **400,000 lb/day at T5** (first cut): about 4 of the 100k 2-bay hoppers a day, half a car a day at T1. Three times Myton Lumber & Coal's 133,000, so there is coal left for the coaling towers once they stop being infinite (punchlist item 14). The loads track has no span: loads wait there for the road.
+- **Tipple**: an `IndustryLoader` for `rr/coal` into hoppers (`HM*`, `HT*`) on track 1 from 246 m (just below the tipple) to 331 m (85 m, about 8 hoppers): empties ordered there, loads ordered away. **1,200,000 lb/day at T5** (tripled 2026-12-28; the author wants the mine to be a big traffic source, with Dyer still the biggest): about 12 of the 100k 2-bay hoppers a day, one and a half a day at T1. Loading rate and storage are scaled with it (2,400,000 each). The storage has to be that big: Narrow Gauge sends only the surplus over the reserve to Wellington, worked out once a day, so a small storage would cap what leaves. The loads track has no span: loads wait there for the road.
 - **Supply house**: an `IndustryUnloader` for `rr/mining-supplies` in boxcars (`XM`) on the supplies track (48–61 m, one car), 40,000 lb/day used (first cut), loads ordered in and empties sent away, as at Dyer.
 
 ## Scenery
@@ -57,5 +57,5 @@ The table takes other industry spurs too (the logging spurs, say).
 
 - Not yet seen in game: the hidden spur, the milestone, the MoW build, the switch, the tipple spans, the industry and buildings appearing when the mine is built. The tipple's south-side reach (4.2 m) over track 2's cars: the base map has it with tracks 5 m either side, so it should be the chutes, high up.
 - A conveyor or tram from the mine head down to the tipple (the base game has open and covered conveyor pieces).
-- **Where the coal goes.** The Wellington interchange is not Home Fleet yet, so loads are waybilled to it like any loader's, and leave the line. The lore wants the coal kept on the narrow gauge; that needs Home Fleet at Wellington (base mod, untested), or captive service by hand.
+- **Where the coal goes** (2026-12-28). Wellington is Home Fleet, so the mine's coal goes to customers on the line first (Corona Supply at Myton, Fort Duchesne, the Moon Lake Hotel). The mine supplies them before the Wellington dock's Carbon County coal does. The surplus, over a reserve of one day's output (half the storage at T5), leaves over the Wellington Bulk Transload (Narrow Gauge 0.9.9). The company can also buy a car there for its own coaling towers (`company`, an `IndustrySeller`).
 - Water: the nearest tank (`lore/engine-service.json`); a coaling stop here for the road's own engines is a natural later idea.

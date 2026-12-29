@@ -30,9 +30,9 @@
           "kind": "IndustryLoader",
           "name": "Tavaputs Fuel Co. L1",
           "loadId": "rr/coal",
-          "carLoadRate": 800000.0,
-          "productionRate": 400000.0,
-          "maxStorage": 800000.0,
+          "carLoadRate": 2400000.0,
+          "productionRate": 1200000.0,
+          "maxStorage": 2400000.0,
           "orderEmpties": true,
           "orderAwayLoaded": true,
           "trackSpans": [
@@ -44,7 +44,7 @@
           "kind": "IndustrySeller",
           "name": "Tavaputs Fuel Co. L1",
           "loadId": "rr/coal",
-          "carLoadRate": 800000.0,
+          "carLoadRate": 2400000.0,
           "ledgerCategory": "Fuel",
           "trackSpans": [
             "coal"

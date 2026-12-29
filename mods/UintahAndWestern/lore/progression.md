@@ -63,7 +63,7 @@ Base rates are from the base map (`nc-bryson-terrain/Data/Map.json`). Car counts
 | **Myton lumber and coal** | `rr/coal` in | Bryson Lumber Coal & Supply | 265,000 | **133,000** | 1.3 hoppers | 1.2 |
 | | `rr/lumber-dimensional` in | Bryson Lumber Coal & Supply | 90,000 | **91,000** (floor) | 1.1 | 1 |
 | **Nine Mile gravel pit** | `rr/ballast` out | Rock Products (Dillsboro) | 1,500,000 | **750,000** | 7.5 hoppers | 6.5 |
-| **Tavaputs No. 2** (Soldier Creek coal mine, milestone) | `rr/coal` out | none (the base map has no coal mine) | | **400,000** | 4 hoppers | 3.5 |
+| **Tavaputs No. 2** (Soldier Creek coal mine, milestone) | `rr/coal` out | none (the base map has no coal mine) | | **1,200,000** (tripled 2026-12-28, author: "It should be a big traffic source"; was 400,000. Half of Dyer, which stays the biggest) | 12 hoppers | 10.5 |
 | Tavaputs No. 2 (milestone) | `rr/mining-supplies` in | Dyer's supply house, scaled down | | **40,000** | 1 boxcar every 2–3 days | |
 | **Vernal farm supply** | `rr/farming-machinery` in | Ela Farm Supply | 40,000 | **91,000** (floor) | 1.1 | 1 |
 | | `rr/farming-supplies` in | Ela Farm Supply | 200,000 | **100,000** | 1.25 | 1.1 |

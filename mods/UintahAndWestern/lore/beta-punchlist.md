@@ -446,6 +446,7 @@ Things built but not yet seen in game, gathered from the items below (2026-12-13
   - [x] Base mod in `Info.json`: `dibujaron/narrow-gauge >=0.9.1` required (2026-12-12; it wasn't listed at all). Version not bumped yet.
   - [x] ~~Kitbash recommended, not required~~ (author, 2026-12-12). **Required since 0.2.0** (author, 2026-12-21: "It'd take so much surgery for this to be workable without it"): `dibujaron/narrow-gauge-kitbash >=0.8.0` in `Info.json`. Say so on the Nexus page.
 - [ ] **21. Tutorial** (author, 2026-12-21, before release): players know Railroader but not this map. Either a guide on a web page (the Nexus page or the repo) or a short in-game show-you-around: the line and its towns, Myton as the hub, the ore traffic and the D&RGW interchange warehouse, milestones, engine service, the directional grades. Pick one.
+  - [ ] **In-game tour written 2026-12-28, run through in a new game the same day; author to read the final text** (author picked in-game): nine pages in the game's tutorial window, `Tutorial/*.rl`, opened by `src/Tutorial.cs`. It opens by itself in a new game; older saves only get the Tutorial button. **The release zip must include `Tutorial/`.**
   - [ ] Dependencies (Western Structures; the RTM pack, 3.7 GB, is no longer needed since 2026-12-28), Nexus page, screenshots, known issues.
   - [ ] **Terrain zip** with the release (author, 2026-12-12: terrain isn't committed, only reproducible from the tools): the built `Terrain/` (tiles and Terrain.json, ~2.8 GB raw).
 
