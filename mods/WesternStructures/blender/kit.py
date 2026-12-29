@@ -266,7 +266,7 @@ def preview(path, target=(0, 0, 3), dist=40, azimuth=-35, elevation=18, size=(14
     bpy.ops.render.render(write_still=True)
 
 
-def export_fbx(path, objs):
+def export_fbx(path, objs, grimy=not os.environ.get("NO_GRIME")):
     bpy.ops.object.select_all(action="DESELECT")
     if len(objs) < 2:
         # A one-object FBX: Unity's importer collapses the lone node into the prefab's root and puts the Z-up fix-up
@@ -274,6 +274,9 @@ def export_fbx(path, objs):
         # on end (the first slag dump, 2026-12-13; an empty parent doesn't help, the importer collapses that too).
         # Give the model a second material/object.
         raise SystemExit(f"export_fbx {path}: only {len(objs)} object; a prop needs at least two (see kit.export_fbx)")
+    if grimy:
+        import grime
+        grime.apply(os.path.splitext(os.path.basename(path))[0], objs)
     for o in objs:
         o.select_set(True)
     bpy.ops.export_scene.fbx(

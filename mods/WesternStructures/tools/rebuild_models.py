@@ -21,6 +21,7 @@ def run(line, out):
                         os.path.join(ROOT, "blender", script + ".py"), "--", *a, "--fbx", os.path.join(out, name + ".fbx")],
                        capture_output=True, text=True, errors="replace")
     notes = [x for x in (r.stdout + r.stderr).splitlines() if "Error" in x or "CLEARANCE" in x]
+    notes += [x for x in r.stdout.splitlines() if x.startswith("GRIME")]
     return name, "; ".join(([f"FAILED ({r.returncode})"] if r.returncode else []) + notes)
 
 

@@ -7,14 +7,16 @@
      <name>_albedo.png  base colour (sRGB)
      <name>_normal.png  tangent-space normal, OpenGL / Y+ (Poly Haven nor_gl)
      <name>_mgs.png     R = metallic, G = AO, B = 0, A = smoothness (1 - roughness)
-     materials.txt      "<material> <albedo|SHARED:path> <normal> <mgs> <wear>" per line,
-                        read by HeadlessBuild.cs
+     materials.txt      "<material> <albedo|SHARED:path> <normal> <mgs> <wear> <tint strength> <tint colour>" per
+                        line, read by HeadlessBuild.cs: one line for each material the models in pack/Models use,
+                        so run this after the models are built. "<material>_g<level>" is its grimy copy (grime.py)
 Textured materials are resized to SIZE; flat ones are 32 px swatches.
 
 Run: python tools/pack_textures.py [--size 1024]
 """
 import argparse
 import os
+import re
 import sys
 
 import numpy as np
@@ -23,6 +25,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "blender"))
 from materials import MATERIALS, diff_name  # noqa: E402
+from grime import LEVELS  # noqa: E402
 
 SRC = os.path.join(ROOT, "textures")
 OUT = os.path.join(ROOT, "pack", "Textures")
@@ -66,6 +69,16 @@ def write_mgs(key, metal, ao, rough):
     Image.fromarray((mgs * 255).round().astype(np.uint8), "RGBA").save(os.path.join(OUT, f"{key}_mgs.png"))
 
 
+def used():
+    """The material names in the exported models (binary FBX: b"<name>\\0\\1Material")."""
+    names = set()
+    for f in os.listdir(os.path.join(ROOT, "pack", "Models")):
+        if f.endswith(".fbx"):
+            with open(os.path.join(ROOT, "pack", "Models", f), "rb") as h:
+                names |= {n.decode() for n in re.findall(rb"([a-z][a-z0-9_]*)\x00\x01Material", h.read())}
+    return names
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--size", type=int, default=1024)
@@ -74,11 +87,12 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".png") or f == "materials.txt":
             os.remove(os.path.join(OUT, f))
-    lines, done = [], set()
+    lines, done, names = [], set(), used()
+    assert names, "no materials found in pack/Models"
     for name, spec in MATERIALS.items():
         wear = spec.get("wear", 0.0)
         if spec.get("shared"):
-            lines.append(f"{name} SHARED:{spec['shared'].replace(' ', '%20')} - - 0")
+            lines.append(f"{name} SHARED:{spec['shared'].replace(' ', '%20')} - - 0 0 000000")
             print(f"{name}: shared {spec['shared']}")
             continue
         if spec.get("src"):
@@ -102,8 +116,16 @@ def main():
             Image.new("RGB", (s, s), (128, 128, 255)).save(os.path.join(OUT, f"{nor}_normal.png"))
             write_mgs(mgs_key, spec.get("metal", 0.0), np.ones((s, s)), np.full((s, s), spec["rough"]))
         done |= {("a", alb), ("n", nor), ("m", mgs_key)}
-        lines.append(f"{name} {alb}_albedo {nor}_normal {mgs_key}_mgs {wear}")
+        if name in names:
+            lines.append(f"{name} {alb}_albedo {nor}_normal {mgs_key}_mgs {wear} 0 000000")
+        for lv, g in LEVELS.items():
+            if f"{name}_g{lv}" in names:
+                hexed = "".join(f"{round(c * 255):02x}" for c in g["colour"])
+                lines.append(f"{name}_g{lv} {alb}_albedo {nor}_normal {mgs_key}_mgs {min(1.0, wear + g['wear']):.2f} {g['tint']} {hexed}")
         print(f"{name}: {alb} / {nor} / {mgs_key} wear {wear}")
+    lost = names - {x.split()[0] for x in lines}
+    if lost:
+        sys.exit(f"materials in the models but not in materials.py: {sorted(lost)}")
     with open(os.path.join(OUT, "materials.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
 

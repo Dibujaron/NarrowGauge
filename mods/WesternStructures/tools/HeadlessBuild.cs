@@ -79,11 +79,11 @@ namespace AssetPack.Editor
             if (!AssetDatabase.IsValidFolder(matDir))
                 AssetDatabase.CreateFolder(root, "Materials");
             var result = new Dictionary<string, Material>();
-            // materials.txt: "<material> <albedo|SHARED:path> <normal> <mgs> <wear>" (texture names without .png)
+            // materials.txt: "<material> <albedo|SHARED:path> <normal> <mgs> <wear> <tint strength> <tint colour>" (texture names without .png)
             foreach (var line in File.ReadAllLines(root + "/Textures/materials.txt"))
             {
                 var p = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                if (p.Length != 5) continue;
+                if (p.Length != 7) continue;
                 var name = p[0];
                 if (p[1].StartsWith("SHARED:"))
                 {
@@ -108,9 +108,20 @@ namespace AssetPack.Editor
                 mat.SetTexture("_BumpMap", Tex(p[2]));
                 mat.SetTexture("_MetallicGlossMap", Tex(p[3]));
                 mat.SetFloat("_Wear", float.Parse(p[4], System.Globalization.CultureInfo.InvariantCulture));
+                // grime where the models' second UV says (blender/grime.py): V 0 none, 0.5 full, straight in between
+                mat.SetFloat("_UV1DiffuseInfluence", float.Parse(p[5], System.Globalization.CultureInfo.InvariantCulture));
+                mat.SetFloat("_UV1Sharpness", 2f / 3f);
+                if (!ColorUtility.TryParseHtmlString("#" + p[6], out var tint)) throw new Exception($"{name}: bad colour {p[6]}");
+                mat.SetColor("_UV1DiffuseColor", tint);
                 EditorUtility.SetDirty(mat);
                 result[name] = mat;
                 Debug.Log($"material {name}");
+            }
+            // materials no model uses any more: generated here, and the pack bundles its whole folder
+            foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { matDir }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!result.ContainsKey(Path.GetFileNameWithoutExtension(path))) AssetDatabase.DeleteAsset(path);
             }
             return result;
         }
