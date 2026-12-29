@@ -32,6 +32,7 @@ SITES = {     # name: (segment, what)
     'pit': ('S-yd-nm-9183-0024', 'Nine Mile gravel pit'),
     'ninemile': ('S-yd-nm-9183-0024', 'Nine Mile gravel pit'),
     'gravelpit': ('S-yd-nm-9183-0024', 'Nine Mile gravel pit'),
+    'ninemileyard': ('S-yd-ny-4c28-0005', 'Nine Mile Yard'),
     'coalmine': ('S-yd-cm-0c66-0017', 'Tavaputs No. 2, the Soldier Creek coal mine'),
     'tavaputs': ('S-yd-cm-0c66-0017', 'Tavaputs No. 2, the Soldier Creek coal mine'),
     'mine': ('S-yd-dm-4ab7-0002', 'the Dyer mine line, by the mill'),

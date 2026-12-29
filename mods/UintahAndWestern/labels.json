@@ -232,6 +232,14 @@
    "x": 39589.0,
    "y": 2660.6,
    "z": 55416.3
+  },
+  {
+   "text": "Nine Mile Yard",
+   "style": "siding",
+   "x": -20683.2,
+   "y": 1808.2,
+   "z": -42273.9,
+   "feature": "uw-sd-ninemile-yard-works"
   }
  ]
 }

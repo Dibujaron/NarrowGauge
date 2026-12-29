@@ -75,6 +75,9 @@ SITES = {
     'nm': dict(plan='lore/ninemile/plan.json', main='Pit lead (loading track 1)',
                anchors={'N-ml-f589-056176': ([-28133.373, 1913.269, -44921.933], [0.105, 19.275, 0.0])},
                bridges=[]),
+    # Nine Mile Yard (lore/ninemile-yard/plan.py, punchlist 25): two double-ended storage tracks off the main at km 65.93-66.23,
+    # a milestone (src/Progression.cs uw-sd-ninemile-yard, S-yd-ny-*). The plan names its two switches on the main.
+    'ny': dict(plan='lore/ninemile-yard/plan.json', main='Yard track 1', anchors={}, bridges=[]),
     # Soldier Creek coal mine (lore/coalmine/plan.py): the spur runs straight on from the main's through node at km
     # 29.079, where the main turns into the horseshoe. A milestone: src/Progression.cs makes S-yd-cm-* its track group.
     # Branch wyes (lore/wyes/plan.py, punchlist 48): each leg leaves a through node of the branch (a switch there), as the

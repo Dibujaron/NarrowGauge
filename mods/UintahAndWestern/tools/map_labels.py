@@ -5,6 +5,7 @@
 - Sidings: each milestone siding's track (S-sd-<name>-*, tools/siding_to_map.py) at its middle, named from
   src/Progression.cs's Sidings table without " Siding". Skipped where a town of that name is within 2 km (Harper,
   Vernal...), and extensions (-x).
+- Yards out on the line (YARDS below), in the siding style, at their middle; on the map once built ("feature").
 - No point-of-interest labels (canyons, ridges, rivers; author, 2026-12-13): the towns and sidings tell the story. FEATURES
   below is empty; an entry (text, line, km, off) would put a feature-style label `off` m right of the line at that km.
 
@@ -22,6 +23,9 @@ STYLES = {'town': {'size': 14, 'color': '#FFFFFF'}, 'feature': {'size': 12, 'col
 # sizes: towns 14 (author 2026-12-13: "towns are pretty good"); sidings 7 -> 11 and features 11 -> 12 ("sidings are too little")
 FEATURES = []  # (text, line, km, off); was Soldier Creek, Nine Mile Canyon, Gate Canyon, Asphalt Ridge, Uinta Front,
                # Duchesne River, Lake Fork (dropped 2026-12-13: Gate Summit, a siding, read as a feature)
+# milestone yards on the line (yard_to_map sites): (text, segment prefix, map feature that shows the label: src/Progression.cs
+# <milestone>-works, unlocked when the yard is built; author, 2026-12-28)
+YARDS = [('Nine Mile Yard', 'S-yd-ny-', 'uw-sd-ninemile-yard-works')]
 SUMMIT = re.compile(r'summit', re.I)
 
 labels = []
@@ -42,6 +46,10 @@ for name, title in titles.items():
     if any(t.split()[0] == text.split()[0] and math.dist(p, (x, z)) < 2000 for t, p in towns.items()): continue
     if text in {f[0] for f in FEATURES}: continue                # the canyon's own label says it
     labels.append({'text': text, 'style': 'siding', 'x': round(float(x), 1), 'y': round(float(y), 1), 'z': round(float(z), 1)})
+
+for text, prefix, feature in YARDS:
+    P = np.array([N[n]['position'] for k, v in S.items() if k.startswith(prefix) for n in (v['a'], v['b'])]); x, y, z = P.mean(axis=0)
+    labels.append({'text': text, 'style': 'siding', 'x': round(float(x), 1), 'y': round(float(y), 1), 'z': round(float(z), 1), 'feature': feature})
 
 for text, line, km, off in FEATURES:
     nodes = sorted(((int(n.rsplit('-', 1)[1]), n) for n in N if n.startswith(f'N-{line}-') and n.rsplit('-', 1)[1].isdigit()))   # station nodes only (split_curves.py adds '<station>x<i>' nodes between them)

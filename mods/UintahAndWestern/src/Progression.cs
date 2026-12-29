@@ -225,6 +225,13 @@ namespace UintahAndWestern
             ("uw-sd-dyer-tail", "S-yd-dt-", Array.Empty<string>(), Array.Empty<string>(), "Dyer Ore Track Extension",
                 "Extend the ore track at Dyer about 280 feet along the hillside, so it can hold sixteen empty ore cars instead of eight.",
                 SidingCost),
+            // lore/ninemile-yard (punchlist 25): two double-ended storage tracks between Harper and Dutch (yard_to_map site
+            // ny). Objects: lore/ninemile-yard/scenery.py; the ranch across the main (nyr-*) is there from the start. Priced as the base game's small yards. Id uw-sd-: listed under Mainline Improvements.
+            ("uw-sd-ninemile-yard", "S-yd-ny-", Array.Empty<string>(),
+                new[] { "ny-st-road", "ny-000-section-house", "ny-000-section-house-pad", "ny-001-tool-shed", "ny-002-tie-stack",
+                        "ny-003-tie-stack-2", "ny-004-ws-vehicle-freightwagon" }, "Nine Mile Yard",
+                "Build a small yard in Nine Mile Canyon, with two tracks open at both ends. Trains can leave cars here for the next train going the other way.",
+                500),
         };
 
         // Logging lines as milestones (the logging session's spec, 2026-12-14; lore/logging): like IndustrySpurs, but the track
@@ -504,6 +511,7 @@ namespace UintahAndWestern
                         if (!byObject.TryGetValue(key, out var list)) byObject[key] = list = new List<MapFeature>();
                         if (!list.Contains(f)) list.Add(f);
                     }
+                UwMapLabels.LinkFeatures();
                 Loader.Log($"Map features added under {manager.name}");
             }
             catch (Exception ex) { Loader.LogError($"Adding map features failed: {ex}"); }
@@ -525,7 +533,7 @@ namespace UintahAndWestern
             return f;
         }
 
-        private static MapFeature FindFeature(string id) =>
+        internal static MapFeature FindFeature(string id) =>
             _featureRoot == null ? null : _featureRoot.GetComponentsInChildren<MapFeature>(true).FirstOrDefault(f => f.identifier == id);
 
         // ---- Progression and milestones ----
@@ -752,12 +760,12 @@ namespace UintahAndWestern
         // Our own paint (author, 2026-12-14): uniform within a series, as a road's cars built at one time were. The 35 ft
         // boxcars and the flats are the first order (oxide red); the 36 ft boxcars a later one (tuscan); the hoppers and the
         // work gondolas, bought together for ore and ballast, a darker brown-red. The game would otherwise pick at random.
-        // The ore gondolas take the gondolas' brown-red: the ore hoppers' Ore Burnt Red is an HMA-only style (car-styles
-        // pack), and the ore gondola is a GBO.
+        // The ore gondolas are near black, so they aren't taken for the plain gondolas (author, 2026-12-28; they were the same
+        // brown-red). The ore hoppers' own colours are HMA-only styles (car-styles pack), and the ore gondola is a GBO.
         private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
-            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreCar] = "rr/style-oxide-brown-red",
+            [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreCar] = "rr/style-near-black",
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
             [Coach] = "rr/style-passenger-maroon",
