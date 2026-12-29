@@ -19,6 +19,14 @@ Re-running the main line costs hours (and replaces every N-ml node the sidings h
 - The rail curve file for roadbed.py (--rail) gets the bridge flag on the patched stretches, so the carve leaves the
   gullies open. Then carve the tiles it lists (roadbed.py --tiles).
 
+--wall H (2026-12-29, author on Gate Canyon: "a bit more trestle than it currently is ... a lot of big walls") picks by the
+wall instead of the fill: only where roadbed.py would hold a fill of over --wall-fill m with a dry wall more than H m high
+(--wall-spill as there) does the fill become trestle, out to where it is --end m high (the end segments are split there).
+Lower walls and unwalled fills stay. Use --end 2.5 with it.
+--gully G with it (the same day, after the author saw --wall 6 alone: "definitely on the trestley side"): only a fill that
+crosses a gully, i.e. where for 10 m or more the ground 6 m out on the uphill side too is over G m under the rail. A fill
+along a plain hillside keeps its wall. A higher --end (5) keeps the trestles short, ending on low walled fills.
+
 usage: python tools/trestle_patch.py --km 69 88 [--tag ml] [--fill 5] [--write] [--map Data/Map.json]
 """
 import argparse, json, os, re, sys
@@ -34,6 +42,10 @@ ap.add_argument('--fill', type=float, default=5.0, help='bridge a segment whose 
 ap.add_argument('--toe', type=float, default=1.6, help='...and only where, at its highest point, the fill slope on either side runs out more than this many times as far as on level ground (a gully or a sidehill: the tongues); 0 = any high fill')
 ap.add_argument('--fill-slope', type=float, default=0.8, help='as roadbed.py (rise per metre)')
 ap.add_argument('--fill-half', type=float, default=2.5, help='as roadbed.py: half the formation (m)')
+ap.add_argument('--wall', type=float, default=0.0, help='pick segments by the height of the wall roadbed.py would build (m) instead of --fill/--toe; 0 = off')
+ap.add_argument('--wall-fill', type=float, default=4.0, help='...and only where the fill under the track is over this (m): not the rim of a bench cut')
+ap.add_argument('--gully', type=float, default=0.0, help='with --wall: trestle only where the uphill side is over this far under the rail too (m); 0 = off')
+ap.add_argument('--wall-spill', type=float, default=28.0, help='as roadbed.py')
 ap.add_argument('--island', type=float, default=60.0, help='bridge ground between two bridges up to this long (m)...')
 ap.add_argument('--island-fill', type=float, default=2.0, help='...where its fill stands over this anywhere (m)')
 ap.add_argument('--end', type=float, default=4.0, help='run each bridge on until its end node is within this of the ground (m)')
@@ -92,19 +104,34 @@ def toe_runs(C, i, h):
         else: return True
         if w > a.toe * max(flat, 1.0): return True
     return False
+def tall_wall(C, f):
+    """per curve point: is a fill of over --wall-fill m held by a wall of over --wall m? (roadbed.py's walls by the
+    ground: the fill slope still above the ground --wall-spill m out from the formation's edge)"""
+    D = np.gradient(C[:, [0, 2]], axis=0); D /= np.maximum(np.linalg.norm(D, axis=1), 1e-9)[:, None]; nr = np.c_[-D[:, 1], D[:, 0]]
+    out = np.zeros(len(C), bool)
+    for i in np.flatnonzero(f > a.wall_fill):
+        top = C[i, 1] - 0.6
+        for sg in (1, -1):
+            at = lambda w: T.height(C[i, 0] + sg * nr[i, 0] * (a.fill_half + w), C[i, 2] + sg * nr[i, 1] * (a.fill_half + w))
+            if top - a.wall_spill * a.fill_slope > at(a.wall_spill) + 0.3 and top - min(at(0.0), at(2.0)) > a.wall: out[i] = True
+    return out
+def uphill_drop(C):
+    """rail to ground 6 m out, on the higher side (m): large only where the line crosses a gully, not along a hillside"""
+    D = np.gradient(C[:, [0, 2]], axis=0); D /= np.maximum(np.linalg.norm(D, axis=1), 1e-9)[:, None]; nr = 6 * np.c_[-D[:, 1], D[:, 0]]
+    return np.array([c[1] - max(T.height(c[0] + n[0], c[2] + n[1]), T.height(c[0] - n[0], c[2] - n[1])) for c, n in zip(C, nr)])
 info = []
 for k in segs:
     s = S[k]; C = game_curve(s['a'], s['b'], n=max(8, int(st(s['b']) - st(s['a'])) + 1))
     g = np.array([T.height(px, pz) for px, _, pz in C]); f = C[:, 1] - g
     info.append(dict(id=k, a=s['a'], b=s['b'], flags=s.get('flags', 0), fmax=f.max(), fa=f[0], fb=f[-1], len=st(s['b']) - st(s['a']), C=C,
-                     runs=toe_runs(C, int(np.argmax(f)), f.max())))
+                     runs=False if a.wall > 0 else toe_runs(C, int(np.argmax(f)), f.max())))
 fixed = lambda i: (info[i]['flags'] & 8) or deg.get(info[i]['a'], 0) > 2 or deg.get(info[i]['b'], 0) > 2 \
     or info[i]['id'] in named or info[i]['a'] in named or info[i]['b'] in named
 was = np.array([(d['flags'] & 2) > 0 for d in info]); br = was.copy()
 for i, d in enumerate(info):
-    if not fixed(i) and d['fmax'] > a.fill and d['runs']: br[i] = True
+    if not fixed(i) and a.wall <= 0 and d['fmax'] > a.fill and d['runs']: br[i] = True
 contig = lambda i: i + 1 < len(info) and info[i]['b'] == info[i + 1]['a']
-changed = True
+changed = a.wall <= 0
 while changed:
     changed = False
     # islands
@@ -142,13 +169,48 @@ def split_at(i, t, bridge_first):
     C1 = game_curve(A, nid, n=max(8, int(sta - s0) + 1)); C2 = game_curve(nid, B, n=max(8, int(s1 - sta) + 1))
     g = lambda CC: CC[:, 1] - np.array([T.height(px, pz) for px, _, pz in CC])
     f1, f2 = g(C1), g(C2)
-    d1 = dict(id=d['id'], a=A, b=nid, flags=d['flags'], fmax=f1.max(), fa=f1[0], fb=f1[-1], len=int(round(sta)) - s0, C=C1, newseg=False)
+    d1 = dict(id=d['id'], a=A, b=nid, flags=d['flags'], fmax=f1.max(), fa=f1[0], fb=f1[-1], len=int(round(sta)) - s0, C=C1, newseg=d.get('newseg', False))
     d2 = dict(id=sid_of(sta), a=nid, b=B, flags=d['flags'], fmax=f2.max(), fa=f2[0], fb=f2[-1], len=s1 - int(round(sta)), C=C2, newseg=True)
     info[i:i + 1] = [d1, d2]
     splits += 1
     return True
+def wall_runs():
+    """--wall: the stretches to bridge, as (from, to) stations: every tall wall, out both ways to where the fill is --end m
+    high; two of them less than 15 m apart are one"""
+    out = []; i = 0
+    while i < len(info):
+        j = i
+        while j + 1 < len(info) and contig(j): j += 1
+        s_, f_, w_, u_ = [], [], [], []
+        for q in range(i, j + 1):
+            C = info[q]['C']; f = C[:, 1] - np.array([T.height(px, pz) for px, _, pz in C])
+            s_.append(np.linspace(st(info[q]['a']), st(info[q]['b']), len(C))); f_.append(f); w_.append(tall_wall(C, f))
+            u_.append(uphill_drop(C) if a.gully > 0 else np.full(len(C), np.inf))
+        s_, f_, w_, u_ = map(np.concatenate, (s_, f_, w_, u_)); k = 0
+        while k < len(s_):
+            if not w_[k]: k += 1; continue
+            p = q = k
+            while p > 0 and f_[p - 1] > a.end: p -= 1
+            while q + 1 < len(s_) and (f_[q + 1] > a.end or w_[q + 1]): q += 1
+            k = q + 1
+            if a.gully > 0 and np.gradient(s_)[p:q + 1][u_[p:q + 1] > a.gully].sum() < 10: continue
+            if out and s_[p] - out[-1][1] < 15: out[-1] = (out[-1][0], s_[q])
+            elif s_[q] - s_[p] >= 10: out.append((s_[p], s_[q]))
+        i = j + 1
+    return out
+if a.wall > 0:
+    want = wall_runs()
+    for v in sorted({v for w_ in want for v in w_}):              # split the segments where a stretch starts and ends
+        for i in range(len(info)):
+            s0, s1 = st(info[i]['a']), st(info[i]['b'])
+            if s0 < v < s1 and not fixed(i) and not info[i]['flags'] & 2:
+                split_at(i, int(round((v - s0) / (s1 - s0) * (len(info[i]['C']) - 1))), True); break
+    was = np.array([(d['flags'] & 2) > 0 for d in info]); br = was.copy()
+    for i, d in enumerate(info):
+        s0, s1 = st(d['a']), st(d['b'])
+        if not fixed(i) and sum(max(0, min(s1, q) - max(s0, p)) for p, q in want) > 0.5 * (s1 - s0): br[i] = True
 i = 0
-while i < len(info):
+while a.wall <= 0 and i < len(info):
     if br[i] and not was[i]:
         C = info[i]['C']; f = C[:, 1] - np.array([T.height(px, pz) for px, _, pz in C]); last = len(C) - 1
         out_b = not (i + 1 < len(info) and br[i + 1] and contig(i))      # the run ends at this segment's b end
@@ -158,7 +220,7 @@ while i < len(info):
             hi = np.flatnonzero(f > 1.0)
             if len(hi) and split_at(i, min(int(hi.max()) + 3, last), True):
                 br = np.r_[br[:i + 1], False, br[i + 1:]]; was = np.r_[was[:i + 1], False, was[i + 1:]]; done = True
-        if not done and out_a and f[0] < -2:        # ground to where it leaves the ground, trestle on to b
+        if not done and out_a and f[0] < -2:       # ground to where it leaves the ground, trestle on to b
             hi = np.flatnonzero(f > 1.0)
             if len(hi) and split_at(i, max(int(hi.min()) - 3, 0), False):
                 br = np.r_[br[:i], False, br[i:]]; was = np.r_[was[:i], False, was[i:]]; i += 1

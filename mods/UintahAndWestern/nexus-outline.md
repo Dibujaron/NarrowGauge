@@ -220,7 +220,7 @@ The author's picks, 2026-12-28. Files are in `Pictures\Screenshots`, named `Scre
 | Hero | 2026-12-20 174107 | Passenger train descending Gate Canyon, the line's signature location. Don't flip it: the place is real and the train already heads "west" | |
 | Setting out | 2026-12-29 123939 | Wellington depot, U&W train at left, Rio Grande Western standard gauge at right | Cropped copy: `Pictures\Screenshots\U&W Nexus\wellington-union-depot.png` |
 | Big empty | 2026-12-17 205718 | Passenger train in the middle of Nine Mile Canyon | Same train as the hero: retake with a freight if possible |
-| The work | 2026-12-22 222252 | Doubleheaded freight on a climb, near the top of Gate Canyon or lower on Soldier Creek | |
+| The work | 2026-12-22 222252 | Doubleheaded freight on a climb, near the top of Gate Canyon or lower on Soldier Creek | Suggested replacement: 2026-12-29 130457, empty ore train on a trestle in Gate Canyon, one engine. Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-empties-gate-canyon.png`. Runner-up: 130402, `ore-empties-gate-canyon-trestle.png`. Needs its own caption |
 | The copper | 2026-12-29 115048 | Empty ore train with the drop-bottom gondolas on the loop near Grasshopper Flat, bound for Dyer. The old spot is inside the treeline now | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-empties-grasshopper-flat.png`. Runner-up: 2026-12-29 114947 |
 | Up in the pines | 2026-12-29 124424 | Ore train with the drop-bottom gondolas in the pines near Dyer, low sun | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-dyer-pines.png` |
 | Closer | 2026-12-22 190311 | Sunset, a train barely visible on a ledge, probably above Dutch | |
