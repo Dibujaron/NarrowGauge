@@ -1,12 +1,14 @@
 # Premise and Timeline
 
-Status: third draft, 2026-12-06. Owner: the worldbuilding session. Builds on [`nine-mile-route.md`](nine-mile-route.md) (the route) and [`original-concept-mrs.md`](original-concept-mrs.md) (the character).
+Status: third draft, 2026-12-06; the copper timeline revised 2026-12-28 (below). Owner: the worldbuilding session. Builds on [`nine-mile-route.md`](nine-mile-route.md) (the route) and [`original-concept-mrs.md`](original-concept-mrs.md) (the character).
 
 Changes from the second draft, following the author's notes:
 
 - The road is a **Rio Grande subsidiary from the start and stays one**. It is not sold off, because it pays.
 - **Copper replaces gilsonite** as the main traffic, from the real Dyer copper district in the Uintas north of Vernal.
 - The eastern extension to the gilsonite country is dropped.
+
+**Revised 2026-12-28 (author): "back from the brink".** The first copper boom carried the rails to Dyer in the late 1890s, the ore thinned out around 1900, and the road nearly failed with the mine. The game starts as deeper ore brings the copper back. Before this the rails reached Dyer only in ~1902–04, after the real mines had closed. See [Where our timeline splits](#where-our-timeline-splits).
 
 The railroad is the **Uintah & Western** (U&W), decided 2026-12-06; see [`naming.md`](naming.md). Below it is often just **"the road"**. Facts marked **(real)** were checked on 2026-12-06. Everything else is fiction, written to fit around them.
 
@@ -16,9 +18,22 @@ In 1888 the Rio Grande's Utah company chartered a separate 3 ft railroad to the 
 
 In 1890 the parent converted its Utah main line to standard gauge. Converting the new canyon line would have meant rebuilding both 4% climbs, so it stayed 3 ft: a **narrow-gauge vassal** of a standard-gauge parent, with a break of gauge at Wellington.
 
-The road then pushed east to Vernal and up the Uinta front to the **Dyer copper district**, which the railroad turned from a wagon-haul prospect into a big, long-lived mine. Copper ore went out to the parent's standard-gauge cars at Wellington, and Carbon County coal came back. Those were two long hauls for the parent, both originating on its own rails, so the Rio Grande had every reason to keep the road and none to sell it. From 1905, with the reservation open, the road was also the basin's railroad.
+The road then pushed east to Vernal and, on the copper boom of the late 1890s, up the Uinta front to the **Dyer copper district**. Around 1900 the ore thinned out, and the road, stretched by the extension, nearly died with the mine. Then deeper ore was found, and Dyer became a big, long-lived mine. Copper ore went out to the parent's standard-gauge cars at Wellington, and Carbon County coal came back. Those were two long hauls for the parent, both originating on its own rails, so the Rio Grande had every reason to keep the road and none to sell it. From 1905, with the reservation open, the road was also the basin's railroad.
 
 The lean 1890s taught the Myton shops to make do. The road stayed scrappy after it got rich: instead of ordering new 3 ft engines from Baldwin, it bought cheap small standard-gauge engines and rebuilt them as outside-frame narrow-gauge locomotives. It did this a few years before its parent did the same with its K-37s.
+
+## Where our timeline splits
+
+One lie, and everything else follows from it: **there was more copper at Dyer than anyone found** (author, 2026-12-28).
+
+| | What happened | Our version |
+|---|---|---|
+| 1887 | Copper is found at Dyer **(real)** | The same, but it looks good enough to build a railroad for |
+| 1888–90 | The Rio Grande converts its Utah main line to standard gauge **(real)** | It has just built a 3 ft line into the basin, and leaves it narrow |
+| 1897–1900 | The mines ship ore, then close **(real)** | The boom carries the rails to Dyer, then the ore thins out and the road nearly dies with it |
+| After 1900 | The mines stay closed **(real)** | Someone keeps digging |
+
+The real local history says "many residents firmly believe that copper in paying quantities is still to be found there" (*Builders of Uintah*, quoted on the USGenWeb Dyer page, in the sources below). In our world they were right.
 
 ## Why the Rio Grande keeps it
 
@@ -63,7 +78,7 @@ So the road is chartered by the Utah company in 1888, and its stock passes to th
 ## The copper
 
 - **Real:** Lewis R. Dyer opened copper mines high in the Uinta Mountains, about 26 miles north of Vernal at about **3,000 m**. Copper was found there in 1887, and the first production is recorded for 1897. The ore was rich: chalcocite and malachite in limestone, and one local history says it averaged about 50% copper. The camp, Dyer, was nicknamed "Camp Misery". Without a railroad, ore went out by wagon, and the mines closed around 1900. Locals long believed that "copper in paying quantities is still to be found there" **(real)**.
-- **Fiction:** in our world the railroad reaches the district around 1903, and the locals turn out to be right. With cheap rail haul, a larger company (working name **Mount Royal Copper**, which gives the original concept's mountain a home) develops the deeper ore. It builds a concentrator at the railhead, and the district runs for decades.
+- **Fiction:** in our world the railroad reaches the district around 1898–99, in the first boom. The easy ore gives out around 1900, as it really did, and both the mine and the road come close to failing. The locals turn out to be right about the rest: around 1902–03 a larger company (working name **Mount Royal Copper**, which gives the original concept's mountain a home) finds and develops the deeper ore, with cheap rail haul already at the door. It builds a concentrator at the railhead, and the district runs for decades.
 - **Shipping:** concentrate goes down the mine branch by narrow gauge, through Vernal and Myton and over both summits to **Mount Royal's smelter at Wellington** (fiction, about 1904). Narrow-gauge hoppers run straight onto the smelter's ore trestle, so the ore never changes gauge. The smelter ships blister copper out on the Rio Grande, a small fraction of the ore's weight, and takes coke in from the RGW's own Utah Fuel Company ovens at **Sunnyside**, built in 1902 to supply smelters **(real)**.
   - **Why Wellington and not the basin:** smelters went to their fuel, and the coke is here. It also keeps the smoke out of the farm valleys: from 1904, Salt Lake Valley farmers sued the smelters over sulphur smoke, and several Midvale copper smelters closed **(real)**. Mount Royal builds in dry country next to the coal field instead.
   - **The cost:** loaded ore trains must climb both summits. That is the railroad's problem, not the smelter company's.
@@ -95,11 +110,12 @@ The original Soldier Summit line also had a 4% grade, replaced in 1891 by a new 
 | 1888–89 | Construction. 4% grades up Soldier Creek and the Gate Canyon wall, with the Gate Canyon horseshoe. Rails reach the Bridge in 1889; the town that grows there is Bridgeton (Myton from 1905). |
 | 1889 | The parent is reorganised as the **Rio Grande Western** **(real)**. The road's stock goes with it. |
 | 1890 | The RGW standard-gauges its main line **(real)**. The road stays 3 ft, and the Wellington transload dock is built. Its first power is surplus Rio Grande 3 ft engines left over from the conversion. |
-| 1890s | Modest years: army and agency freight, wool, stock. The Dyer mines start shipping in 1897 **(real)**, by wagon to the railhead. |
-| ~1897–1900 | **Extension east** from Myton through Fort Duchesne to **Vernal** in Ashley Valley, the basin's largest settlement. |
+| 1890–96 | Modest years: army and agency freight, wool, stock. |
+| 1897–99 | **The first copper boom.** The Dyer mines start shipping in 1897 **(real)**, at first by wagon to the railhead. The road **extends east** from Myton through Fort Duchesne to **Vernal**, the basin's largest settlement, and on up the Uinta front to **Dyer**. |
+| ~1900–02 | **The brink.** The ore thins out and the Dyer mines close (real: around 1900). The road is left with a long mountain extension and nothing to haul over it. Engines and cars wear out, and the sidings are lifted to patch the main line. |
 | 1901 | The D&RG takes control of the RGW **(real)**, and with it the road. |
-| ~1902–04 | **The mine branch** up the Uinta front to Dyer. Mount Royal Copper reopens and expands the district. (Real: the mines had closed around 1900.) |
-| ~1904 | Mount Royal blows in its **smelter at Wellington** (Wellington), on Sunnyside coke. |
+| ~1902–03 | **Deeper ore.** Mount Royal Copper reopens and expands the district, and the ore starts to move again. **The game starts about here.** |
+| ~1903 | Mount Royal blows in its **smelter at Wellington** (Wellington), on Sunnyside coke. |
 | **1905** | **The Uintah Reservation opens to homesteading** (proclamation of July 14, entry on August 28) **(real)**. Myton, Duchesne (first called Theodore) and Randlett townsites are created **(real)**. Boom. |
 | 1906–14 | Farm branches spread across the basin. Main shops and yard at Myton. |
 | 1908 | The RGW is merged into the D&RG **(real)**. The road keeps its own charter and name. |

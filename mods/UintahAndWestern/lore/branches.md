@@ -13,7 +13,7 @@ All are sketch routes at the same 4% / curvature limits as the main line.
 | Line | Route | Length | Profile | Era (fiction) | Traffic |
 |---|---|---|---|---|---|
 | **Main line, Nine Mile Subdivision** | Wellington – Soldier summit – Nine Mile Canyon – Gate Canyon – Myton | 117 km | Two summits, 4% | 1888–89 | Everything |
-| **Main line, Vernal Subdivision** | Myton – **Roosevelt** (15 km) – **Fort Duchesne** (29) – **Vernal** (66) – up the Uinta front – **Dyer** (130) | 130 km | To Vernal: rolling, at most about 1.6% to Fort Duchesne, then Asphalt Ridge at up to about 2.6%. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 87–103 | To Vernal ~1897–1900; on to Dyer ~1902–04 | **Main line** (not a branch): every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
+| **Main line, Vernal Subdivision** | Myton – **Roosevelt** (15 km) – **Fort Duchesne** (29) – **Vernal** (66) – up the Uinta front – **Dyer** (130) | 130 km | To Vernal: rolling, at most about 1.6% to Fort Duchesne, then Asphalt Ridge at up to about 2.6%. Above Vernal: **climbs about 1,370 m** to about 2,990 m, heavy work at km 87–103 | To Vernal ~1897–98; on to Dyer ~1898–99 | **Main line** (not a branch): every ore train runs all of it. **Copper ore** down; coal, timber and mine supplies up. Vernal and Ashley Valley farm traffic, the army post until 1912, then the agency. |
 | **Tabiona Branch** (was the River Branch; renamed 2026-12-11: it leaves the river more than expected) (author, 2026-12-07) | Myton – Bridgeland – **Theodore** (real Duchesne, km 31) – Utahn – **Tabiona** – **Hanna** (about 76) | about 76 km | River grade all the way up the Duchesne: about 0.4% to Theodore, then about 0.8% (at most about 1.3% over 1 km) to Hanna | To Theodore ~1906; on to Hanna ~1908–12 | Farm produce, stock, the county seat after 1914; **logs and lumber** from the **Hanna sawmill** at the top. |
 | **Mountain Home Branch** (in, author 2026-12-07) | Lake Fork Jct (just out of Myton) – up the Lake Fork – Upalco – Altamont – **Mountain Home** – **Moon Lake** | 62 km | Easy up the Lake Fork farmland to Altamont; climbs about 1,000 m in all to 2,475 m, max 3.7% | ~1906–10, after the reservation opens | **Logs** down to the Mountain Home mill; **lumber, ties and mine timbers** out; summer tourists to Moon Lake. |
 
@@ -21,7 +21,7 @@ Total: about **415 km** (sketch lengths).
 
 ### Above Vernal: the climb to Dyer
 
-The Vernal Subdivision's mountain district (formerly "the copper branch"; built as an extension, ~1902–04, but run as one line with the rest). Kilometres below are from Vernal; add about 66 for kilometres from Myton.
+The Vernal Subdivision's mountain district (formerly "the copper branch"; built as an extension, ~1898–99, but run as one line with the rest). Kilometres below are from Vernal; add about 66 for kilometres from Myton.
 
 The fourth mountain district, and maybe the best. From the [map](terrain-survey/basin-branches.jpg):
 
