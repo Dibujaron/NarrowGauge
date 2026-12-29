@@ -4,6 +4,9 @@ The base map's own (nc-bryson-terrain, checked 2026-12-12): a builtin object is 
 "segment|a|metres", angle +-90; its position is the track point, its yaw the track's heading leaving the anchor's end
 plus the angle. The structure's body stands on its local -z side: every base water tower has its neighbouring tracks on
 +z and none on -z. So the body goes on whichever side we pick by choosing the angle.
+The diesel fueling stand is the exception: it lies along the track (angle 0 or 180, all five of the base map's), its pump
+1.3-4.5 m off on local +x, and the base's tank cars unload on a track 8-12 m off on that side. Turned +-90 as the towers
+are, ours stood between the rails until 2026-12-29.
 
 Where: a line and km ("line": "ml", "km": 15.25; km counted from the line's start, as the node ids' stations), or a plan
 track and metres along it ("plan": "lore/myton/plan.json", "track": "...", "m": 55) for yard tracks. The point snaps to
@@ -40,10 +43,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--spec', default=os.path.join(ROOT, 'lore', 'engine-service.json'))
 ap.add_argument('--clear', type=float, default=7.5, help='no other track this close on the body side (m): base coaling towers have tracks 9-10 m off on their body side')
 ap.add_argument('--switch', type=float, default=30.0, help='no structure this close to a switch (m)')
+ap.add_argument('--map', default=os.path.join(ROOT, 'Data', 'Map.json'), help='the map to read and write (a copy, for a trial)')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 spec = json.load(open(a.spec, encoding='utf-8'))
-mp = os.path.join(ROOT, 'Data', 'Map.json')
+mp = a.map
+BODY_X = {'diesel-fueling-stand'}                            # builtins whose body is on local +x, not -z
 M = json.load(open(mp, encoding='utf-8')); N = M['graph']['nodes']; S = M['graph']['segments']
 
 def pos(n): return np.array(N[n]['position'], dtype=float)
@@ -152,7 +157,8 @@ for item in spec['objects']:
                 return sum(abs(TER.height(p[0] + o * math.sin(r), p[2] + o * math.cos(r)) - (p[1] - 0.6)) for o in (4.0, 6.0, 8.0))
             side = 1 if miss(1) <= miss(-1) else -1
         else: side = 1 if br == 0 else -1
-    angle = -90.0 if side == 1 else 90.0
+    if item['builtin'] in BODY_X: angle = 0.0 if side == 1 else 180.0
+    else: angle = -90.0 if side == 1 else 90.0
     yaw = (yaw_ab + angle) % 360
     obj = {'kind': 'Builtin', 'builtinId': item['builtin'],
            'anchor': {'location': f'{seg}|a|{min(d[i], span_orient.seg_length(M["graph"]["nodes"], M["graph"]["segments"][seg]) - 0.01):.3f}', 'offset': [0.0, 0.0, 0.0], 'angle': angle, 'snapToTerrain': False},

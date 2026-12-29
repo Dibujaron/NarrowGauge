@@ -204,7 +204,8 @@ T(turnout_to_offset(IS, 195.0, -4.5, 368.0 - 195.0 - _ev.length(), R=120, frog=9
 _R_CT, _OFF_CT = 50.0, 11.0
 _sl_d = 25.4 + (_OFF_CT - _R_CT * (1 - math.cos(math.radians(25))) - 60.0 * (1 - math.cos(math.radians(25)))) / math.sin(math.radians(25))
 _cx, _cz, _cb = point_on(SL, _sl_d)
-T(Path(_cx, _cz, _cb, 'Coal track (hoppers unload behind the coaling tower)', 'spur').curve(_R_CT, 25).straight(18.0))   # ends ~68 m: the diesel stand (72) and water tower (85) stand on this side too
+T(Path(_cx, _cz, _cb, 'Coal track (hoppers unload behind the coaling tower)', 'spur').curve(_R_CT, 25).straight(29.0))   # ends ~79 m, short of the water tower (85): tank cars unload at 66-78, behind the
+# diesel stand (72), past the coal hoppers (author, 2026-12-29; it ended at ~68 m)
 
 # Playthrough 2 (author, 2026-12-21, item 12: "some shorter tracks at wellington and myton would be nice. for runarounds.
 # Also random storage tracks are handy"). East of the main, where nothing stood between the wye and the house track:

@@ -118,5 +118,9 @@
   "tile_-095_-115.riff": {
     "replaces": "cf47a461daaf5a5a4088d86101c4da317c9efdf61ca9059b473e38f3357dcb1a",
     "sha256": "4f496bacc8c86f6b90ae8aad880cf06a6f33994055464ff0a1ef6a98813882f2"
+  },
+  "tile_-001_-002.riff": {
+    "replaces": "95807804d653ba13f44833b8b1d2c46291c371408d0d5ee0b6bf3d1aceaa71ae",
+    "sha256": "421d386d2114bb1af94f43279f15c9e7e4c487edb9da9f95807107e8378f6a4b"
   }
 }

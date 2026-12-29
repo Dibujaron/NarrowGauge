@@ -134776,9 +134776,9 @@
       },
       "N-yd-my-d438-0425": {
         "position": [
-          -291.492,
-          1552.973,
-          -649.332
+          -287.621,
+          1552.912,
+          -639.036
         ],
         "rotation": [
           0.315,
@@ -958051,7 +958051,7 @@
           0.0,
           0.0
         ],
-        "angle": -90.0,
+        "angle": 0.0,
         "snapToTerrain": false
       },
       "position": [
@@ -958061,7 +958061,7 @@
       ],
       "rotation": [
         0.0,
-        19.095,
+        109.095,
         0.0
       ],
       "scale": [
@@ -958179,7 +958179,7 @@
           0.0,
           0.0
         ],
-        "angle": 90.0,
+        "angle": 180.0,
         "snapToTerrain": false
       },
       "position": [
@@ -958189,7 +958189,7 @@
       ],
       "rotation": [
         0.0,
-        110.602,
+        200.602,
         0.0
       ],
       "scale": [
@@ -981261,7 +981261,7 @@
             "trackSpans": {
               "myton-coal": [
                 "S-yd-my-5d4e-0401|a|16.562",
-                "S-yd-my-2fdc-0402|b|5.867"
+                "S-yd-my-2fdc-0402|b|11.861"
               ]
             },
             "components": {
@@ -981291,8 +981291,8 @@
             "usesContract": false,
             "trackSpans": {
               "myton-diesel": [
-                "S-yd-my-a202-0354|a|23.616",
-                "S-yd-my-a202-0354|b|6.648"
+                "S-yd-my-2fdc-0402|a|17.138",
+                "S-yd-my-2fdc-0402|b|0.514"
               ]
             },
             "components": {
