@@ -95,6 +95,9 @@ SITES = {
     # yard; the yard track skirts its edge on the ground, as laid and played in 0.1.0 (a re-run made it a one-segment trestle)
     'ha': dict(plan='lore/sawmills/hanna/plan.json', main='Hanna mill: ladder (down)', anchors={}, bridges=[],
                dry_water=['lake-hanna-pond-925cc8d295']),
+    # Minnie Maud helper base (lore/helpers/plan.py, punchlist 34): engine tracks and a wye off the main at km 45.38-45.78,
+    # a milestone (src/Progression.cs uw-sd-minnie-maud-helper, S-yd-hm-*).
+    'hm': dict(plan='lore/helpers/hm.json', main='Minnie Maud engine track: ladder', anchors={}, bridges=[]),
     'he': dict(plan='lore/sawmills/hanna/engine.json', main='Hanna engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),
     'mt': dict(plan='lore/sawmills/mountainhome/plan.json', main='Mountain Home mill: ladder (down)', anchors={}, bridges=[]),
     'me': dict(plan='lore/sawmills/mountainhome/engine.json', main='Mountain Home engine track (coal conveyor, enginehouse)', anchors={}, bridges=[]),

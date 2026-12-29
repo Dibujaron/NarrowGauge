@@ -140233,6 +140233,234 @@
           127.688,
           0.0
         ]
+      },
+      "N-yd-hm-cd7b-0000": {
+        "position": [
+          -37094.957,
+          2095.385,
+          -46462.536
+        ],
+        "rotation": [
+          -0.077,
+          68.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-e090-0001": {
+        "position": [
+          -37091.229,
+          2095.36,
+          -46461.101
+        ],
+        "rotation": [
+          0.334,
+          68.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-6c8a-0003": {
+        "position": [
+          -37044.84,
+          2095.07,
+          -46443.25
+        ],
+        "rotation": [
+          0.334,
+          68.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-a803-0002": {
+        "position": [
+          -37072.482,
+          2095.251,
+          -46457.443
+        ],
+        "rotation": [
+          0.314,
+          88.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-4229-0004": {
+        "position": [
+          -37027.136,
+          2094.781,
+          -46456.618
+        ],
+        "rotation": [
+          0.403,
+          88.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-249a-0007": {
+        "position": [
+          -36981.789,
+          2094.612,
+          -46455.793
+        ],
+        "rotation": [
+          0.214,
+          88.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-ca78-0005": {
+        "position": [
+          -37026.091,
+          2094.761,
+          -46439.596
+        ],
+        "rotation": [
+          0.969,
+          88.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-5822-0006": {
+        "position": [
+          -37002.095,
+          2094.342,
+          -46439.16
+        ],
+        "rotation": [
+          1.001,
+          88.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-5313-0008": {
+        "position": [
+          -36839.033,
+          2091.97,
+          -46456.827
+        ],
+        "rotation": [
+          -0.116,
+          68.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-c250-0009": {
+        "position": [
+          -36817.46,
+          2092.634,
+          -46443.843
+        ],
+        "rotation": [
+          -1.101,
+          48.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-003e-0010": {
+        "position": [
+          -36801.629,
+          2092.938,
+          -46424.263
+        ],
+        "rotation": [
+          -0.751,
+          28.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-d50b-0011": {
+        "position": [
+          -36793.449,
+          2093.294,
+          -46400.45
+        ],
+        "rotation": [
+          -1.7,
+          8.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-7ab8-0013": {
+        "position": [
+          -36786.99,
+          2094.525,
+          -46359.477
+        ],
+        "rotation": [
+          -1.7,
+          8.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-fb05-0015": {
+        "position": [
+          -36780.762,
+          2095.712,
+          -46319.965
+        ],
+        "rotation": [
+          -1.7,
+          8.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-a47c-0018": {
+        "position": [
+          -36736.236,
+          2092.149,
+          -46455.782
+        ],
+        "rotation": [
+          0.375,
+          286.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-0ea3-0017": {
+        "position": [
+          -36756.63,
+          2092.915,
+          -46445.853
+        ],
+        "rotation": [
+          -1.312,
+          304.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-8663-0016": {
+        "position": [
+          -36772.959,
+          2093.188,
+          -46430.108
+        ],
+        "rotation": [
+          -0.687,
+          322.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-718d-0014": {
+        "position": [
+          -36783.622,
+          2093.46,
+          -46410.088
+        ],
+        "rotation": [
+          -0.639,
+          340.958,
+          0.0
+        ]
+      },
+      "N-yd-hm-1e61-0012": {
+        "position": [
+          -36787.577,
+          2093.693,
+          -46387.752
+        ],
+        "rotation": [
+          -1.674,
+          358.958,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -186780,6 +187008,86 @@
       "S-yd-ny-60d0-0019": {
         "a": "N-yd-ny-6593-0014",
         "b": "N-yd-ny-2af6-0015"
+      },
+      "S-yd-hm-cdbf-0000": {
+        "a": "N-ml-8f5e-045376",
+        "b": "N-yd-hm-cd7b-0000"
+      },
+      "S-yd-hm-fe95-0001": {
+        "a": "N-yd-hm-cd7b-0000",
+        "b": "N-yd-hm-e090-0001"
+      },
+      "S-yd-hm-0966-0002": {
+        "a": "N-yd-hm-e090-0001",
+        "b": "N-yd-hm-6c8a-0003"
+      },
+      "S-yd-hm-20ae-0003": {
+        "a": "N-yd-hm-e090-0001",
+        "b": "N-yd-hm-a803-0002"
+      },
+      "S-yd-hm-1939-0004": {
+        "a": "N-yd-hm-a803-0002",
+        "b": "N-yd-hm-4229-0004"
+      },
+      "S-yd-hm-89d7-0005": {
+        "a": "N-yd-hm-4229-0004",
+        "b": "N-yd-hm-249a-0007"
+      },
+      "S-yd-hm-f964-0006": {
+        "a": "N-yd-hm-6c8a-0003",
+        "b": "N-yd-hm-ca78-0005"
+      },
+      "S-yd-hm-f1b5-0007": {
+        "a": "N-yd-hm-ca78-0005",
+        "b": "N-yd-hm-5822-0006"
+      },
+      "S-yd-hm-5f71-0008": {
+        "a": "N-ml-7bc9-045626",
+        "b": "N-yd-hm-5313-0008"
+      },
+      "S-yd-hm-40d9-0009": {
+        "a": "N-yd-hm-5313-0008",
+        "b": "N-yd-hm-c250-0009"
+      },
+      "S-yd-hm-5504-0010": {
+        "a": "N-yd-hm-c250-0009",
+        "b": "N-yd-hm-003e-0010"
+      },
+      "S-yd-hm-7a0f-0011": {
+        "a": "N-yd-hm-003e-0010",
+        "b": "N-yd-hm-d50b-0011"
+      },
+      "S-yd-hm-4d31-0012": {
+        "a": "N-yd-hm-d50b-0011",
+        "b": "N-yd-hm-7ab8-0013"
+      },
+      "S-yd-hm-c0c9-0013": {
+        "a": "N-yd-hm-7ab8-0013",
+        "b": "N-yd-hm-fb05-0015"
+      },
+      "S-yd-hm-102e-0014": {
+        "a": "N-ml-ee86-045776",
+        "b": "N-yd-hm-a47c-0018"
+      },
+      "S-yd-hm-4e57-0015": {
+        "a": "N-yd-hm-a47c-0018",
+        "b": "N-yd-hm-0ea3-0017"
+      },
+      "S-yd-hm-7041-0016": {
+        "a": "N-yd-hm-0ea3-0017",
+        "b": "N-yd-hm-8663-0016"
+      },
+      "S-yd-hm-5fe3-0017": {
+        "a": "N-yd-hm-8663-0016",
+        "b": "N-yd-hm-718d-0014"
+      },
+      "S-yd-hm-5aeb-0018": {
+        "a": "N-yd-hm-718d-0014",
+        "b": "N-yd-hm-1e61-0012"
+      },
+      "S-yd-hm-166a-0019": {
+        "a": "N-yd-hm-1e61-0012",
+        "b": "N-yd-hm-7ab8-0013"
       }
     },
     "turntables": {
@@ -978634,6 +978942,90 @@
         1.0
       ],
       "folder": "Fny-yard"
+    },
+    "uw-svc-minnie-maud-enginehouse": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-enginehouse-1",
+      "position": [
+        -37001.786,
+        2094.612,
+        -46456.164
+      ],
+      "rotation": [
+        0.0,
+        268.938,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
+    },
+    "uw-svc-minnie-maud-coal": {
+      "kind": "Builtin",
+      "builtinId": "coal-conveyor",
+      "anchor": {
+        "location": "S-yd-hm-89d7-0005|a|10.978",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": -90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -37016.16,
+        2094.718,
+        -46456.418
+      ],
+      "rotation": [
+        0.0,
+        358.958,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service",
+      "params": {
+        "supply": "industry",
+        "sourceIndustryId": "uw-svc-minnie-maud-engine"
+      }
+    },
+    "uw-svc-minnie-maud-water": {
+      "kind": "Builtin",
+      "builtinId": "water-tower",
+      "anchor": {
+        "location": "S-ml-6ff3-045526|a|28.723",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle": 90.0,
+        "snapToTerrain": false
+      },
+      "position": [
+        -36935.014,
+        2093.163,
+        -46462.945
+      ],
+      "rotation": [
+        0.0,
+        178.958,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fuw-service"
     }
   },
   "narrowGauge": {
@@ -979766,7 +980158,21 @@
       "S-yd-ny-55bf-0016": "full",
       "S-yd-ny-bc1a-0017": "full",
       "S-yd-ny-ce8c-0018": "full",
-      "S-yd-ny-60d0-0019": "full"
+      "S-yd-ny-60d0-0019": "full",
+      "S-yd-hm-cdbf-0000": "full",
+      "S-yd-hm-fe95-0001": "full",
+      "S-yd-hm-0966-0002": "full",
+      "S-yd-hm-20ae-0003": "full",
+      "S-yd-hm-1939-0004": "full",
+      "S-yd-hm-89d7-0005": "full",
+      "S-yd-hm-f964-0006": "full",
+      "S-yd-hm-f1b5-0007": "full",
+      "S-yd-hm-102e-0014": "full",
+      "S-yd-hm-4e57-0015": "full",
+      "S-yd-hm-7041-0016": "full",
+      "S-yd-hm-5fe3-0017": "full",
+      "S-yd-hm-5aeb-0018": "full",
+      "S-yd-hm-166a-0019": "full"
     },
     "tieSpacing": 0.55,
     "tieSpacingSegments": {
@@ -980428,6 +980834,31 @@
               }
             }
           },
+          "uw-ewing-works-site": {
+            "name": "Ewing Locomotive Works Site",
+            "position": [
+              -56033.0,
+              1640.82,
+              -72912.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "site": [
+                "S-yd-we-b60c-0226|a|28.011",
+                "S-yd-we-b60c-0226|b|1.306"
+              ]
+            },
+            "components": {
+              "site": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Ewing Locomotive Works Site E1",
+                "trackSpans": [
+                  "site"
+                ],
+                "carTypeFilter": "*"
+              }
+            }
+          },
           "uw-svc-wellington-engine": {
             "name": "Wellington Engine Service",
             "position": [
@@ -980507,31 +980938,6 @@
               "site": {
                 "kind": "ProgressionIndustryComponent",
                 "name": "Wellington Diesel Stand Site",
-                "trackSpans": [
-                  "site"
-                ],
-                "carTypeFilter": "*"
-              }
-            }
-          },
-          "uw-ewing-works-site": {
-            "name": "Ewing Locomotive Works Site",
-            "position": [
-              -56033.0,
-              1640.82,
-              -72912.0
-            ],
-            "usesContract": false,
-            "trackSpans": {
-              "site": [
-                "S-yd-we-b60c-0226|a|28.011",
-                "S-yd-we-b60c-0226|b|1.306"
-              ]
-            },
-            "components": {
-              "site": {
-                "kind": "ProgressionIndustryComponent",
-                "name": "Ewing Locomotive Works Site E1",
                 "trackSpans": [
                   "site"
                 ],
@@ -981117,6 +981523,37 @@
                   "pens"
                 ],
                 "carTypeFilter": "XM*"
+              }
+            }
+          },
+          "uw-svc-minnie-maud-engine": {
+            "name": "Minnie Maud Engine Service",
+            "position": [
+              -37016.16,
+              2094.72,
+              -46456.42
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "minnie-maud-coal": [
+                "S-yd-hm-f1b5-0007|a|5.810",
+                "S-yd-hm-f1b5-0007|b|6.215"
+              ]
+            },
+            "components": {
+              "minnie-maud-coal": {
+                "kind": "IndustryUnloader",
+                "name": "Minnie Maud Coal Conveyor",
+                "carUnloadRate": 10000000.0,
+                "storageConsumptionRate": 0.0,
+                "orderAwayEmpties": false,
+                "orderLoads": false,
+                "loadId": "rr/coal",
+                "maxStorage": 100000.0,
+                "carTypeFilter": "H*,GBO",
+                "trackSpans": [
+                  "minnie-maud-coal"
+                ]
               }
             }
           }
@@ -984555,6 +984992,18 @@
       "rotation": [
         0.0,
         118.2,
+        0.0
+      ]
+    },
+    "helperbase": {
+      "position": [
+        -37035.465,
+        2095.916,
+        -46441.423
+      ],
+      "rotation": [
+        0.0,
+        79.0,
         0.0
       ]
     }

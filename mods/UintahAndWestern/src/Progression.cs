@@ -232,6 +232,14 @@ namespace UintahAndWestern
                         "ny-003-tie-stack-2", "ny-004-ws-vehicle-freightwagon" }, "Nine Mile Yard",
                 "Build a small yard in Nine Mile Canyon, with two tracks open at both ends. Trains can leave cars here for the next train going the other way.",
                 500),
+            // lore/helpers (punchlist 34; author, 2026-12-29: "similar to the sawmill engine service; a small wye or turntable,
+            // enginehouse, coal and water"): the helper base at the foot of the climb to Soldier Summit that loads for
+            // Wellington face (yard_to_map site hm). Unlike the sawmills', no track stands here before it, so MoW builds it
+            // and nothing is delivered. $1,000 as the sawmills' engine service, $500 for the wye and tracks.
+            ("uw-sd-minnie-maud-helper", "S-yd-hm-", new[] { "uw-svc-minnie-maud-engine" },
+                new[] { "uw-svc-minnie-maud-coal", "uw-svc-minnie-maud-water", "uw-svc-minnie-maud-enginehouse" }, "Minnie Maud Engine Service",
+                "Build a one-stall enginehouse, a coal conveyor, a water tower and a wye at Minnie Maud, near the foot of the climb to Soldier Summit. An engine based here can help heavier trains over the summit toward Wellington.",
+                1500),
         };
 
         // Logging lines as milestones (the logging session's spec, 2026-12-14; lore/logging): like IndustrySpurs, but the track

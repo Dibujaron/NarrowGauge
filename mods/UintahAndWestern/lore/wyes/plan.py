@@ -32,6 +32,9 @@ SITES = {
     'mw': dict(name='Mountain Home wye', line='mh', km=(39.74, 40.31), tail=80.0),
     # Moon Lake, the branch's end again (punchlist 64/67, 2026-12-17): the climb's two straights below the end of track,
     # tried for the author against a turntable at the end (both shown, the author picks).
+    # Minnie Maud helper base (punchlist 34, 2026-12-29): the straight below the depot, for a helper engine alone, so a short tail.
+    # Its tracks go into the base's own plan (lore/helpers/plan.py), not a yard_to_map site of their own.
+    'bw': dict(name='Minnie Maud wye', line='ml', km=(45.55, 45.86), tail=40.0),
     'lw': dict(name='Moon Lake wye', line='mu', km=(21.86, 23.53), tail=80.0),
     # Moon Lake (mu 23.25-23.54) was tried: the line climbs 3.9% there across ground rising 8%, a 7-10 m cut under the
     # apex and tail. The author: a turntable there, if anything (2026-12-16).
