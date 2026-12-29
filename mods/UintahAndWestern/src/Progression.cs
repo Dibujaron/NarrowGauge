@@ -340,6 +340,25 @@ namespace UintahAndWestern
         private const string DieselStandLoad = "rr/building-supplies";
         private const int DieselStandCars = 2;
 
+        // Ewing Locomotive Works (author, 2026-12-29): putting the starting fleet in order should be the first big win and new
+        // equipment the second, so nothing can be bought until Ewing's workshop is built. A DeliveryMilestone, so it needs no
+        // work train (there's no power to spare for one early on). Four cars of building supplies, two at a time (the site's
+        // span is 20 m, and the game counts every car that overlaps a span), 8 hours to unload a pair. Priced as the base
+        // game's McClain engine shed, a little over the opening $2,000. The 3 ft main stops short at the site
+        // (uw-ewing-works-site, lore/wellington/industries.json) until it completes; then the feature lays the rest of it and
+        // the Rio Grande's spur, and shows the shops and the delivery point. Selling waits for it too (EquipmentRules.cs).
+        internal const string EwingId = "uw-ewing-works";
+        private const string EwingIndustry = "uw-ewing-works", EwingSite = "uw-ewing-works-site.site", EwingObject = "uw-ewing-works-shops";
+        private const int EwingCars = 4, EwingCost = 2500;
+        // Whole segments of lore/wellington/plan.py's tracks (tools/yard_to_map.py --renumber would change the ids).
+        private static readonly HashSet<string> EwingTrack = new HashSet<string>
+        {
+            // the 3 ft main, from 142 m past its last switch (N-yd-we-46c2-0371) to its end in the shop
+            "S-yd-we-ea39-0227", "S-yd-we-c5f9-0228", "S-yd-we-98f6-0229", "S-yd-we-ddba-0420", "S-yd-we-412b-0421", "S-yd-we-6311-0422",
+            // the standard-gauge spur, from its switch on the Rio Grande siding (N-yd-we-aa37-0369) to its end in the shop
+            "S-yd-we-5076-0406", "S-yd-we-d184-0407", "S-yd-we-f80f-0408", "S-yd-we-a054-0409", "S-yd-we-56c0-0410", "S-yd-we-3b9d-0411", "S-yd-we-8ed2-0412",
+        };
+
         private static bool Active => Desert.Active && !ActiveMapDefinition.IsEditTarget;
 
         // ---- Track groups ----
@@ -347,7 +366,7 @@ namespace UintahAndWestern
         internal static void AddTrackGroups(GraphDTO graph)
         {
             var counts = LineGroups.Select(g => g.group).Concat(Sidings.Select(sd => "uw-sd-" + sd.name))
-                .Concat(IndustrySpurs.Select(sp => sp.id)).Concat(LoggingSpurs.Select(l => l.id)).ToDictionary(g => g, g => 0);
+                .Concat(IndustrySpurs.Select(sp => sp.id)).Concat(LoggingSpurs.Select(l => l.id)).Append(EwingId).ToDictionary(g => g, g => 0);
             var sidingNames = new HashSet<string>(Sidings.Select(sd => sd.name));
             foreach (string g in counts.Keys.ToList())
                 if (!graph.groups.ContainsKey(g))
@@ -356,6 +375,12 @@ namespace UintahAndWestern
             {
                 string id = pair.Key;
                 if (!id.StartsWith("S-")) continue;
+                if (EwingTrack.Contains(id))
+                {
+                    pair.Value.groupId = EwingId;
+                    counts[EwingId]++;
+                    continue;
+                }
                 var log = LoggingSpurs.FirstOrDefault(l => l.prefixes.Any(id.StartsWith));
                 if (log.id != null)
                 {
@@ -438,6 +463,8 @@ namespace UintahAndWestern
                 }
                 Loader.Log($"Track group {group}: lead from {start}, {seen.Count} segment(s), to {node}");
             }
+            if (counts[EwingId] != EwingTrack.Count)
+                Loader.LogError($"Track group {EwingId}: {counts[EwingId]} of {EwingTrack.Count} segments in the map; was the Wellington yard renumbered?");
             foreach (var c in counts)
             {
                 if (c.Value == 0) Loader.LogError($"Track group {c.Key}: no segments in the map");
@@ -495,6 +522,9 @@ namespace UintahAndWestern
                     f.includeIndustryIds = new[] { "uw-svc-" + es.town + "-engine" };
                     f.mapObjectsEnableOnUnlock = es.objects;
                 }
+                var ewing = Feature(EwingId, "Ewing Locomotive Works", new[] { EwingId });
+                ewing.includeIndustryIds = new[] { EwingIndustry };
+                ewing.mapObjectsEnableOnUnlock = new[] { EwingObject };
                 foreach (var ds in DieselStands)
                 {
                     var f = Feature(ds.id, ds.title, Array.Empty<string>());
@@ -553,6 +583,14 @@ namespace UintahAndWestern
                 progression.identifier = ProgressionId;
                 progression.mapFeatureManager = MapFeatureManager.Shared;
                 AccessTools.Field(typeof(Game.Progression.Progression), "enableFeaturesAtStart").SetValue(progression, Array.Empty<MapFeature>());
+
+                // Ewing's workshop first: no new equipment until it's built.
+                var ewing = DeliveryFor(go.transform, EwingId, "Ewing Locomotive Works",
+                    "A local engineer in Wellington named Ewing has offered to sell us narrow gauge equipment quickly, by converting standard gauge engines and cars to fit our rails. He needs us to build him a workshop before he can begin. The building site has room for two cars at a time. Once it's open, we can order new equipment and sell equipment we no longer need.",
+                    EwingCost, EwingSite, "rr/building-supplies", EwingCars);
+                var ewingFeature = FindFeature(EwingId);
+                if (ewingFeature != null) ewing.enableFeaturesOnComplete.Add(ewingFeature);
+                else Loader.LogError($"Milestone {EwingId}: feature not found");
 
                 // The branches (lore/progression.md, "Starting state"): none at the start, each built in two
                 // stages, the second only after the first. Priced like the base game (a flat $750-1,500 for 4-13 miles of
@@ -695,7 +733,9 @@ namespace UintahAndWestern
             var delivery = new DeliveryMilestone.Delivery
             {
                 loadId = loadId, count = count, direction = Game.Progression.DeliveryMilestone.Delivery.Direction.LoadToIndustry,
-                carTypeFilter = new CarTypeFilter("") // empty: the load's own filter
+                // Boxcars, as the General Transfer Dock loads building supplies into. Not empty: that means the load's own filter,
+                // and rr/building-supplies has none, so the site took no cars and the milestone never ordered any (2026-12-29).
+                carTypeFilter = new CarTypeFilter("XM*")
             };
             AccessTools.Field(typeof(DeliveryMilestone), "deliveries").SetValue(m, new[] { delivery });
             AccessTools.Field(typeof(DeliveryMilestone), "industryComponentId").SetValue(m, siteComponentId);

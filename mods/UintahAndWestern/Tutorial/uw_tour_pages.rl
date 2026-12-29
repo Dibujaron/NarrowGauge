@@ -169,9 +169,9 @@ var chapter = {
             carButton(ctx, "Show No. 10", "10", 45, 30, 60)
 
             ctx.say("""
-                The *Ewing Locomotive Works* buys old standard gauge engines and cars from the main line railroads and rebuilds them for narrow gauge. With copper moving again we may need more equipment in a hurry, and Ewing can usually deliver it within a day or two. They'll also buy equipment we no longer need.
+                There's nowhere to buy narrow gauge equipment yet. A local engineer named Ewing has offered to convert standard gauge engines and cars for us, and he could usually deliver them within a day or two, but he needs a workshop first. It's listed as the *Ewing Locomotive Works* in the "Milestones" tab of the Company window. Once it's open, he'll also buy equipment we no longer need.
             """)
-            placeButton(ctx, "Show the Ewing Locomotive Works", Vector3(-55850, 1639.5, -72985), 160, 35, 60)
+            placeButton(ctx, "Show the site for the workshop", Vector3(-56020, 1641, -72917), 160, 35, 60)
             ctx.nextPageButton()
         })
 
@@ -197,7 +197,12 @@ var chapter = {
             carButton(ctx, "Show boxcar No. 101", "101", 60, 35, 60)
 
             ctx.say("""
-                *New contracts.* There are customers all along the line, and they're listed in the "Locations" tab of the Company window. The old management left us with enough cars to serve every current customer at Tier 1. Higher tiers will need more cars.
+                *A workshop for Ewing.* We can't buy any equipment until it's built. It costs $2,500 and takes four carloads of building supplies, which arrive on the Rio Grande Western and are hauled from the General Transfer Dock to the site in our own boxcars. There's room there for two cars at a time. No. 10 can do that without leaving Wellington, and we don't need the work train.
+            """)
+            placeButton(ctx, "Show the site", Vector3(-56020, 1641, -72917), 160, 35, 60)
+
+            ctx.say("""
+                *New contracts.* There are customers all along the line, and they're listed in the "Locations" tab of the Company window. The old management left us with enough cars to serve every current customer at Tier 1. Higher tiers will need more cars, and we can order those once Ewing's workshop is open.
             """)
 
             // Next is there from the start: these take a while, and nobody has to do them.

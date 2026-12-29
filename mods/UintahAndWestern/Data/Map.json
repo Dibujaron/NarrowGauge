@@ -980513,6 +980513,31 @@
                 "carTypeFilter": "*"
               }
             }
+          },
+          "uw-ewing-works-site": {
+            "name": "Ewing Locomotive Works Site",
+            "position": [
+              -56033.0,
+              1640.82,
+              -72912.0
+            ],
+            "usesContract": false,
+            "trackSpans": {
+              "site": [
+                "S-yd-we-b60c-0226|a|28.011",
+                "S-yd-we-b60c-0226|b|1.306"
+              ]
+            },
+            "components": {
+              "site": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Ewing Locomotive Works Site E1",
+                "trackSpans": [
+                  "site"
+                ],
+                "carTypeFilter": "*"
+              }
+            }
           }
         },
         "order": 100

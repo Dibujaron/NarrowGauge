@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using Game.State;
 using Model.Ops;
 using UI.CompanyWindow;
+using UI.Equipment;
 
 namespace UintahAndWestern
 {
@@ -34,6 +36,43 @@ namespace UintahAndWestern
             catch (Exception ex) { Loader.LogError($"Sell destinations: {ex}"); }
         }
 
-        private static bool IsWellington(Interchange i) => i != null && i.Identifier == InterchangeTrickle.InterchangeId;
+        internal static bool IsWellington(Interchange i) => i != null && i.Identifier == InterchangeTrickle.InterchangeId;
+    }
+
+    /// <summary>
+    /// Equipment is delivered only to Ewing (author, 2026-12-29), so there is nothing to buy until the Ewing Locomotive
+    /// Works milestone is complete (UwProgression.EwingId); until then the equipment window shows the game's "No
+    /// interchange is available to receive deliveries." The window and the host's purchase handler both list
+    /// OpsController.EnabledInterchanges, and so do Narrow Gauge's patches of the two (its gauge families and its
+    /// fallback destination), so the Wellington interchange is left out of that list while either one runs and stays in
+    /// it for everything else (the home fleet's orders). Equipment already on order there still arrives.
+    /// </summary>
+    [HarmonyPatch]
+    internal static class DeliverOnlyToEwing
+    {
+        private static int _buying;
+
+        static IEnumerable<MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(EquipmentWindow), "BuildPurchaseDetail");
+            yield return AccessTools.Method(typeof(EquipmentPurchase), nameof(EquipmentPurchase.HandleRequest));
+        }
+
+        // First, so that Narrow Gauge's prefixes on the same methods see the shorter list too.
+        [HarmonyPriority(Priority.First)]
+        private static void Prefix(out bool __state) { _buying++; __state = true; }
+
+        // A finalizer, so an exception can't leave Wellington out of the list for good.
+        private static void Finalizer(bool __state) { if (__state) _buying--; }
+
+        [HarmonyPatch(typeof(OpsController), nameof(OpsController.EnabledInterchanges), MethodType.Getter)]
+        internal static class Interchanges
+        {
+            private static void Postfix(ref IEnumerable<Interchange> __result)
+            {
+                if (_buying <= 0 || !Desert.Active || __result == null) return;
+                __result = __result.Where(i => !SellOnlyAtEwing.IsWellington(i)).ToList();
+            }
+        }
     }
 }
