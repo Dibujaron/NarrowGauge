@@ -196,7 +196,7 @@ def spillway(b, s):
     for (d0, h0), (d1, h1) in zip(prof, prof[1:]):
         q = [(xa + ux * d0 + nx * half, za + uz * d0 + nz * half, y0 + h0), (xa + ux * d1 + nx * half, za + uz * d1 + nz * half, y0 + h1),
              (xa + ux * d1 - nx * half, za + uz * d1 - nz * half, y0 + h1), (xa + ux * d0 - nx * half, za + uz * d0 - nz * half, y0 + h0)]
-        b.poly("concrete", [s.W(x, z, y + 0.06) for x, z, y in q])
+        b.poly("concrete", [s.W(x, z, y + 0.06) for x, z, y in reversed(q)])   # reversed: counter-clockwise from above
     for side in (-1, 1):
         cx, cz = xa + ux * 1.2 + nx * side * (half + 0.8), za + uz * 1.2 + nz * side * (half + 0.8)
         bx, by, bz = s.W(cx, cz, y0)

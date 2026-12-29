@@ -125,7 +125,11 @@ class Builder:
     def finish(self, name):
         objs = []
         for mat, bm in self.parts.items():
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            # A face that shares no edge (each poly() call) keeps the winding it was written with: recalc has nothing to
+            # orient it by and turned about half of them over, so ground skins showed as a checkerboard in the game
+            # (the gilsonite dumps, 2026-12-28). Write poly() points counter-clockwise as seen from the visible side.
+            joined = [f for f in bm.faces if not all(e.is_boundary for e in f.edges)]
+            bmesh.ops.recalc_face_normals(bm, faces=joined)
             me = bpy.data.meshes.new(f"{name}_{mat}")
             bm.to_mesh(me)
             bm.free()
