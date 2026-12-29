@@ -72,6 +72,8 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
   -modDev "$(cygpath -w "$STAGE")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|material |porter |minecar |clip )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation|Exception" "$LOG" | head -60
 grep -q "HEADLESS BUILD OK" "$LOG"
+# wear maps for the mod Years of Service (optional for players); skipped if its Modder Kit is not installed
+python "$HERE/../../tools/years-of-service/wear.py" "$DIR" "$STAGE/$DIR"
 fi
 
 [ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }

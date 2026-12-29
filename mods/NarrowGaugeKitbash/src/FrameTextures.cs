@@ -1,16 +1,19 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace NarrowGaugeKitbash
 {
-    /// The generated outside frame's own material: a clone of the stock frame paint material (same shader,
+    /// The generated cranks' own material: a clone of the stock frame paint material (same shader,
     /// lighting and tint) wearing the textures from FrameTextureData, and the UV mapping that goes with them.
     internal static class FrameTextures
     {
-        internal enum Surface { Paint, Edge, Oily }
+        internal enum Surface { Face, Edge }
 
         /// Off: the old single-texel colouring from the stock material (safety switch if the textures misbehave).
         internal static bool Enabled = true;
+
+        internal const string MaterialSuffix = "_NarrowGaugeFrame";
 
         private static Texture2D _albedo, _spec, _occlusion, _normal;
         private static readonly Dictionary<Material, Material> Clones = new Dictionary<Material, Material>();
@@ -20,7 +23,7 @@ namespace NarrowGaugeKitbash
             if (!Enabled || source == null) return source;
             if (Clones.TryGetValue(source, out Material m) && m != null) return m;
             EnsureTextures();
-            m = new Material(source) { name = source.name + "_NarrowGaugeFrame" };
+            m = new Material(source) { name = source.name + MaterialSuffix };
             var set = new List<string>();
             void Tex(string prop, Texture2D t) { if (m.HasProperty(prop)) { m.SetTexture(prop, t); m.SetTextureScale(prop, Vector2.one); m.SetTextureOffset(prop, Vector2.zero); set.Add(prop); } }
             Tex("_MainTex", _albedo); Tex("_BaseMap", _albedo);
@@ -39,13 +42,36 @@ namespace NarrowGaugeKitbash
         {
             if (_albedo != null) return;
             FrameTextureData.Maps maps = FrameTextureData.Generate();
-            _albedo = Make("NarrowGauge_FrameAlbedo", maps.Albedo, linear: false);
+            _albedo = Make("NarrowGauge_FrameAlbedo", maps.Albedo, linear: false, compress: false);
             _spec = Make("NarrowGauge_FrameSpecular", maps.Spec, linear: false);
             _occlusion = Make("NarrowGauge_FrameOcclusion", maps.Occlusion, linear: true);
-            _normal = Make("NarrowGauge_FrameNormal", maps.Normal, linear: true);
+            _normal = Make("NarrowGauge_FrameNormal", maps.Normal, linear: true, compress: false);
         }
 
-        private static Texture2D Make(string name, byte[] data, bool linear)
+        // The aged versions (FrameGrime), baked the first time a step is wanted, off the main thread.
+        private static readonly Task<FrameTextureData.Maps>[] Baking = new Task<FrameTextureData.Maps>[FrameGrime.Steps + 1];
+        private static readonly Texture2D[] AgedAlbedo = new Texture2D[FrameGrime.Steps + 1], AgedSpec = new Texture2D[FrameGrime.Steps + 1];
+
+        /// The albedo and specular maps for a wear step (0 = as built); false while they are still being baked.
+        public static bool TryGetAged(int step, out Texture2D albedo, out Texture2D spec)
+        {
+            EnsureTextures();
+            albedo = _albedo; spec = _spec;
+            if (step <= 0) return true;
+            if (AgedAlbedo[step] == null)
+            {
+                Task<FrameTextureData.Maps> bake = Baking[step] ?? (Baking[step] = Task.Run(() => FrameTextureData.Generate(step / (float)FrameGrime.Steps)));
+                if (!bake.IsCompleted) return false;
+                AgedAlbedo[step] = Make("NarrowGauge_FrameAlbedo_" + step, bake.Result.Albedo, linear: false, compress: false);
+                AgedSpec[step] = Make("NarrowGauge_FrameSpecular_" + step, bake.Result.Spec, linear: false);
+                Baking[step] = null;
+            }
+            albedo = AgedAlbedo[step]; spec = AgedSpec[step];
+            return true;
+        }
+
+        /// compress: not for the albedo, whose near-blacks come out green in DXT's 5-6-5 colours.
+        private static Texture2D Make(string name, byte[] data, bool linear, bool compress = true)
         {
             var t = new Texture2D(FrameTextureData.W, FrameTextureData.H, TextureFormat.RGBA32, mipChain: true, linear: linear)
             {
@@ -58,37 +84,23 @@ namespace NarrowGaugeKitbash
             var px = new Color32[data.Length / 4];
             for (int i = 0; i < px.Length; i++) px[i] = new Color32(data[4 * i], data[4 * i + 1], data[4 * i + 2], data[4 * i + 3]);
             t.SetPixels32(px);
-            t.Apply(updateMipmaps: true, makeNoLongerReadable: true);
+            t.Apply(updateMipmaps: true, makeNoLongerReadable: false);
+            if (compress) t.Compress(highQuality: false);
+            t.Apply(updateMipmaps: false, makeNoLongerReadable: true);
             Object.DontDestroyOnLoad(t);
             return t;
         }
 
-        /// UV for a generated vertex. Faces facing along z run their texture along x, the rest along z; Paint
-        /// takes v from the height above the rail (railY in the same space as p), Oily folds a local
-        /// coordinate into its band, Edge runs along the edge.
-        public static Vector2 Uv(Vector3 p, Vector3 n, Surface surface, float railY)
+        /// UV for a generated vertex, p in axle space. Faces take the wheel's side straight on (z across, y up), shrunk
+        /// for a wheel bigger than the texture covers; parts running along x (rims, the axle) slide diagonally over
+        /// it instead, so they don't smear. Chamfers take the edge strip near its worn side.
+        public static Vector2 Uv(Vector3 p, Vector3 n, Surface surface, float wheelRadius)
         {
-            float ax = Mathf.Abs(n.x), ay = Mathf.Abs(n.y), az = Mathf.Abs(n.z);
-            float s = az > ax && az > ay ? p.x : p.z;
-            float tile = FrameTextureData.TileMetres;
-            switch (surface)
-            {
-                case Surface.Edge:
-                    return new Vector2((p.x + p.y + p.z) / tile, FrameTextureData.EdgeV);
-                case Surface.Oily:
-                {
-                    // Vertical faces: down the face (runs drip down); horizontal faces: across.
-                    float t = ay > 0.7f ? p.x + 0.37f * p.z : p.y;
-                    float span = (FrameTextureData.OilV1 - FrameTextureData.OilV0) * FrameTextureData.H / FrameTextureData.W * tile;
-                    float f = Mathf.PingPong(t / span, 1f);
-                    return new Vector2(s / tile + 0.31f, Mathf.Lerp(FrameTextureData.OilV0, FrameTextureData.OilV1, f));
-                }
-                default:
-                {
-                    float h = Mathf.Clamp01((p.y - railY) / FrameTextureData.PaintHeight);
-                    return new Vector2(s / tile, Mathf.Lerp(FrameTextureData.PaintV0, FrameTextureData.PaintV1, h));
-                }
-            }
+            float tile = FrameTextureData.Tile;
+            if (surface == Surface.Edge) return new Vector2((p.x + p.y + p.z) / tile, FrameTextureData.EdgeV(0.2f));
+            float k = Mathf.Min(1f, FrameTextureData.FaceHalf / Mathf.Max(0.1f, wheelRadius));
+            float slide = 0.7f * p.x * (1f - Mathf.Abs(n.x));
+            return new Vector2((p.z * k + slide) / tile + 0.5f, FrameTextureData.FaceV(Mathf.Clamp(p.y * k + slide, -FrameTextureData.FaceHalf, FrameTextureData.FaceHalf)));
         }
     }
 }

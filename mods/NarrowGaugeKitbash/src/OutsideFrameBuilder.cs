@@ -42,7 +42,7 @@ namespace NarrowGaugeKitbash
             // made by stepping faces in from there (arm proud of the web, rim proud of the counterweight's face).
             foreach (var (mf, res) in wheels)
             {
-                var pb = new PartBuilder(paint?.UV ?? res.PaintUV, res.SteelUV, FrameTextures.Enabled) { Surface = FrameTextures.Surface.Oily };
+                var pb = new PartBuilder(paint?.UV ?? res.PaintUV, res.SteelUV, FrameTextures.Enabled, res.RMax);
                 for (int side = 0; side < 2; side++)
                 {
                     CrankSide cs = res.Sides[side];
@@ -92,11 +92,27 @@ namespace NarrowGaugeKitbash
                 }
                 // Place the crank in axle space (body-aligned, origin on the axle) but parented to the
                 // rotating wheelset so it turns with the wheel.
-                GameObject crank = Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res, paint);
+                Place(Attach(mf.transform, pb.ToMesh("NarrowGauge_Crank"), mf, res, paint));
+
+                // The stock counterweight castings have no rust in Years of Service's maps (on the stock engine they sit
+                // behind the frame's line). A skin in the frame's aged texture covers them; FrameGrime shows it with the wear.
+                if (FrameGrime.Wanted && res.Sides[0].CwTriangles.Count + res.Sides[1].CwTriangles.Count > 0)
+                {
+                    var skin = new PartBuilder(res.PaintUV, res.SteelUV, true, res.RMax);
+                    foreach (CrankSide cs in res.Sides) skin.AddSkin(cs.CwTriangles, 0);
+                    GameObject go = Attach(mf.transform, skin.ToMesh("NarrowGauge_CounterweightGrime", 0.0015f), mf, res, paint);
+                    go.name = FrameGrime.SkinName;
+                    go.GetComponent<MeshRenderer>().enabled = false;
+                    Place(go);
+                }
+
                 // Fixed in the wheel mesh's frame as measured, so it stays in phase whatever pose the wheel is in now.
-                crank.transform.localPosition = res.AxleLocal;
-                crank.transform.localRotation = res.MeshFromAxle.rotation;
-                crank.transform.localScale = res.MeshFromAxle.lossyScale;
+                void Place(GameObject go)
+                {
+                    go.transform.localPosition = res.AxleLocal;
+                    go.transform.localRotation = res.MeshFromAxle.rotation;
+                    go.transform.localScale = res.MeshFromAxle.lossyScale;
+                }
             }
 
             Loader.Log($"Built cranks on {wheels.Count} driver meshes (the stock frame is bent out to |x| < {wheels[0].res.OutboardLimit:F3}), textures {(FrameTextures.Enabled ? "generated" : "stock texel")}");

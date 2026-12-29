@@ -290,6 +290,7 @@ namespace NarrowGaugeKitbash
                 for (int p = 0; p < partCount; p++) meshFromBodyPart[p] = input[p].bodyFromMesh.inverse;
                 Matrix4x4 meshFromBody = meshFromBodyPart[0];
                 var counts = new int[4];
+                var moved = (Vector3[])pos.Clone();
                 for (int i = 0; i < n; i++)
                 {
                     float x = pos[i].x, sign = Mathf.Sign(x), ax = Mathf.Abs(x);
@@ -309,6 +310,7 @@ namespace NarrowGaugeKitbash
                             }
                             break;
                     }
+                    moved[i].x = sign * newAx;
                     if (newAx != ax)
                         raws[part[i]].SetPosition(i - offset[part[i]], local[i] + meshFromBodyPart[part[i]].MultiplyVector(new Vector3(sign * (newAx - ax), 0f, 0f)));
                 }
@@ -327,6 +329,14 @@ namespace NarrowGaugeKitbash
 
                 for (int p = 1; p < partCount; p++) res.Parts[input[p].mesh] = raws[p].ToMesh(input[p].mesh.name + "_narrow");
                 res.Sides = sides;
+                for (int p = 0; p < partCount; p++)
+                {
+                    int[] tris = raws[p].GetTriangles();
+                    for (int t = 0; t + 2 < tris.Length; t += 3)
+                        for (int side = 0; side < 2; side++)
+                            if (cwIsland[side] >= 0 && island[tris[t] + offset[p]] == cwIsland[side])
+                                for (int c = 0; c < 3; c++) sides[side].CwTriangles.Add(moved[tris[t + c] + offset[p]]);
+                }
                 for (int side = 0; side < 2; side++)
                     if (sides[side].HasPin) sides[side].PinLocal = res.MeshFromAxle.MultiplyPoint3x4(new Vector3(side == 0 ? -1f : 1f, sides[side].PinCentre.x, sides[side].PinCentre.y));
                 int steelIsland = -1;

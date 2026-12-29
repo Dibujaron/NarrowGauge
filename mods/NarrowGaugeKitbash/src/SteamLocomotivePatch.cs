@@ -40,6 +40,7 @@ namespace NarrowGaugeKitbash
                         Narrow(setBody, id + "#" + set.Identifier, set.Wheelsets, set.DriverWheelsetIndex, false);
                     }
                 }
+                FrameGrime.Watch(__instance);
             }
             catch (Exception ex)
             {

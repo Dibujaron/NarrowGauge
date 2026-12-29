@@ -14,6 +14,7 @@ namespace NarrowGaugeKitbash
         public float CwInnerR, CwOuterR; // crescent radii
         public float CwAngle;            // direction of the crescent's centroid, degrees
         public float CwHalfAngle = 50f;  // half its angular span, degrees
+        public System.Collections.Generic.List<Vector3> CwTriangles = new System.Collections.Generic.List<Vector3>(); // the stock casting where it ends up, three corners a face, axle space
         public float CrankOuter;         // |x| of the crank's outer face
     }
 

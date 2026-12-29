@@ -45,3 +45,5 @@ LOG="$HERE/build/unity.log"; mkdir -p "$HERE/build"
   -modDev "$(cygpath -w "$MODDEV")" -logFile "$(cygpath -w "$LOG")" || true
 grep -E "^(HEADLESS BUILD|prefab |material )|error CS|OVER BUDGET|Within Budget|not remapped|Violation|violation" "$LOG" | head -40
 grep -q "HEADLESS BUILD OK" "$LOG"
+# wear maps for the mod Years of Service (optional for players); skipped if its Modder Kit is not installed
+python "$HERE/../../tools/years-of-service/wear.py" "$DIR" "$MODDEV/$DIR"

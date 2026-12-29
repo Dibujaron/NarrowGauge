@@ -1,48 +1,47 @@
 using System;
+using System.Threading.Tasks;
 
 namespace NarrowGaugeKitbash
 {
-    /// Pixel data for the generated outside frame's textures (no Unity types, so tools can run it outside the game).
+    /// Pixel data for the generated cranks' textures (no Unity types, so tools can run it outside the game).
     ///
-    /// One atlas, tiling in u (TileMetres of frame per repeat), in bands along v:
-    ///   Paint: black paint by height above the rail (v = height / PaintHeight): road dust and splash at the bottom,
-    ///          fading out by about 0.6 m, faint vertical wash streaks, a few rust freckles, cleaner and glossier above.
-    ///   Edge:  worn paint on the bevelled edges (steel showing through in places).
-    ///   Oily:  journal boxes, cranks, nuts: black with glossy oil runs down the face.
+    /// Black-painted, oily cast iron at true scale both ways, in two parts along v:
+    ///   Face: the side of a wheel, mapped straight on once (Tile metres across, no repeat within a wheel), so the
+    ///         pattern has no direction and no seams. Repeats in u, clamped in v.
+    ///   Edge: a strip EdgeWidth wide laid along the parts' real edges (PartBuilder.AddEdgeStrips), row 0 at the
+    ///         edge itself, fading into the face's paint at the other side.
+    /// Wear (0..1) ages both for Years of Service (FrameGrime): a dull brown-grey film, the oil drying out, rust
+    /// starting at the edges and in a few patches on the faces. 0 is the look without that mod.
     /// Maps: albedo (sRGB), specular (rgb) + smoothness (a), occlusion (all channels), tangent-space normal
     /// (R = x, G = y, B = z, A = 255: unpacks right whether the shader reads RGB or AG).
     internal static class FrameTextureData
     {
-        public const int W = 256, H = 512;
-        public const float TileMetres = 1.0f;
-        public const float PaintHeight = 1.5f;
-        // Bands, in rows (row 0 is v = 0).
-        public const int PaintRow0 = 0, PaintRow1 = 384;
-        public const int EdgeRow0 = 400, EdgeRow1 = 416;
-        public const int OilRow0 = 432, OilRow1 = 512;
-        public static float PaintV0 => (PaintRow0 + 0.5f) / H;
-        public static float PaintV1 => (PaintRow1 - 0.5f) / H;
-        public static float EdgeV => (EdgeRow0 + EdgeRow1) * 0.5f / H;
-        public static float OilV0 => (OilRow0 + 4f) / H;  // keep a few rows off the band edges (mip bleed)
-        public static float OilV1 => (OilRow1 - 4f) / H;
+        public const int W = 1024, H = 1024;
+        public const float Tile = 1.4f;              // metres across the texture, both ways
+        public const int FaceRows = 928, EdgeRow0 = 944, EdgeRow1 = 1016;
+        public const float EdgeWidth = 0.016f;
+        /// Half the height the face part covers, metres.
+        public const float FaceHalf = 0.5f * FaceRows / H * Tile - 0.005f;
+        public static float FaceV(float y) => (0.5f * FaceRows) / H + y / Tile;
+        /// v for a point t (0..1) of the strip's width in from the edge.
+        public static float EdgeV(float t) => (EdgeRow0 + 2f + t * (EdgeRow1 - EdgeRow0 - 4f)) / H;
 
         public sealed class Maps
         {
             public byte[] Albedo = new byte[W * H * 4], Spec = new byte[W * H * 4], Occlusion = new byte[W * H * 4], Normal = new byte[W * H * 4];
         }
 
-        public static Maps Generate(int seed = 1907)
+        public static Maps Generate(float wear = 0f, int seed = 1907)
         {
             var m = new Maps();
             var height = new float[W * H]; // bump height in pixels, for the normal map
-            for (int row = 0; row < H; row++)
+            Parallel.For(0, H, row =>
+            {
                 for (int x = 0; x < W; x++)
                 {
-                    float u = (x + 0.5f) / W;
-                    float r, g, b, smooth, ao, bump;
-                    if (row < PaintRow1 + 8) Paint(seed, u, row, out r, out g, out b, out smooth, out ao, out bump);
-                    else if (row < EdgeRow1 + 8) Edge(seed, u, row, out r, out g, out b, out smooth, out ao, out bump);
-                    else Oil(seed, u, row, out r, out g, out b, out smooth, out ao, out bump);
+                    float u = (x + 0.5f) / W, r, g, b, smooth, ao, bump;
+                    if (row < (FaceRows + EdgeRow0) / 2) Face(seed, wear, u, (row + 0.5f) / H, out r, out g, out b, out smooth, out ao, out bump);
+                    else Edge(seed, wear, u, Clamp01((row - EdgeRow0) / (float)(EdgeRow1 - EdgeRow0)), out r, out g, out b, out smooth, out ao, out bump);
                     int i = (row * W + x) * 4;
                     Put(m.Albedo, i, ToSrgb(r), ToSrgb(g), ToSrgb(b), 1f);
                     // Specular as stored bytes, like the stock frames' maps (~55 of 255). Not gamma-encoded: 0.2 through
@@ -52,8 +51,10 @@ namespace NarrowGaugeKitbash
                     Put(m.Occlusion, i, ao, ao, ao, 1f);
                     height[row * W + x] = bump;
                 }
+            });
             // Normal from the bump height: u wraps, v clamps.
-            for (int row = 0; row < H; row++)
+            Parallel.For(0, H, row =>
+            {
                 for (int x = 0; x < W; x++)
                 {
                     float hl = height[row * W + (x + W - 1) % W], hr = height[row * W + (x + 1) % W];
@@ -63,65 +64,76 @@ namespace NarrowGaugeKitbash
                     int i = (row * W + x) * 4;
                     Put(m.Normal, i, nx / len * 0.5f + 0.5f, ny / len * 0.5f + 0.5f, nz / len * 0.5f + 0.5f, 1f);
                 }
+            });
             return m;
         }
 
-        // ---- bands -------------------------------------------------------------------------------------------
+        // ---- the two parts -----------------------------------------------------------------------------------
+        // Noise cells are per Tile, so 28 cells = 5 cm features, 280 = 5 mm.
 
-        private static void Paint(int seed, float u, int row, out float r, out float g, out float b, out float smooth, out float ao, out float bump)
+        private static void Face(int seed, float wear, float u, float v, out float r, out float g, out float b, out float smooth, out float ao, out float bump)
         {
-            float t = Clamp01((row - PaintRow0 + 0.5f) / (PaintRow1 - PaintRow0));
-            float h = t * PaintHeight;                         // metres above the rail
-            float v = row / (float)W;                          // same scale as u (1 unit = TileMetres)
-            float mottle = Fbm(seed, u, v, 8, 4);              // broad blotches
-            float fine = Fbm(seed + 11, u, v, 64, 3);          // grain
-            float wash = Fbm(seed + 23, u, v * 0.12f, 48, 3);  // vertical streaks (stretched in v)
+            float mottle = Fbm(seed, u, v, 14, 4);
+            float grain = Fbm(seed + 11, u, v, 260, 2);        // sand-cast skin
+            float oil = Smooth(0.44f, 0.66f, Fbm(seed + 71, u, v, 20, 4));
+            float dust = Clamp01((mottle - 0.35f) * 1.4f) * (1f - 0.7f * oil) * 0.018f;
+            Paint(mottle, dust, out r, out g, out b);
+            smooth = Lerp(0.46f, 0.74f, oil) * (0.85f + 0.3f * grain);
+            ao = 0.86f + 0.12f * mottle;
+            bump = (grain - 0.5f) * 0.9f * (1f - 0.4f * oil);
+            if (wear <= 0f) return;
 
-            // Dust: thick at the bottom, fading out by ~0.6 m, patchy; streaks reach higher.
-            float dust = Smooth(0.62f, 0.02f, h) * (0.35f + 0.75f * mottle);
-            dust += Smooth(1.3f, 0.1f, h) * Math.Max(0f, wash - 0.52f) * 1.6f;
-            dust = Clamp01(dust * (0.85f + 0.3f * fine));
-
-            // Paint: near black, slightly warm, faintly mottled (the stock frames' albedo is 0..10 of 255).
-            float pr = 0.006f, pg = 0.0055f, pb = 0.005f;
-            float pm = 0.8f + 0.4f * mottle;
-            pr *= pm; pg *= pm; pb *= pm;
-            // Road dust colour (linear): Uinta Basin tan-grey.
-            float dr = 0.16f, dg = 0.13f, db = 0.10f;
-            float k = dust * 0.32f;
-            r = Lerp(pr, dr, k); g = Lerp(pg, dg, k); b = Lerp(pb, db, k);
-
-            // Rust freckles: sparse, small, brown.
-            float rust = Smooth(0.74f, 0.84f, Fbm(seed + 37, u, v, 32, 3)) * (0.5f + 0.5f * fine);
-            r = Lerp(r, 0.07f, rust * 0.45f); g = Lerp(g, 0.035f, rust * 0.45f); b = Lerp(b, 0.018f, rust * 0.45f);
-
-            smooth = Lerp(0.55f, 0.18f, Clamp01(dust * 1.2f + rust * 0.5f)) * (0.9f + 0.2f * fine);
-            ao = 0.86f + 0.14f * mottle;
-            bump = (fine - 0.5f) * 0.3f + rust * 0.5f; // orange peel, rust blisters
+            Film(seed, wear, u, v, ref r, ref g, ref b, ref smooth);
+            float t = 0.80f - 0.12f * wear;
+            float n = 0.8f * Fbm(seed + 173, u, v, 16, 5) + 0.2f * grain + 0.05f;
+            float rust = Smooth(t, t + 0.09f, n) * Math.Min(1f, 0.35f + wear);
+            Rust(rust, Fbm(seed + 163, u, v, 120, 3), ref r, ref g, ref b, ref smooth);
+            bump += rust * grain * 0.8f;
         }
 
-        private static void Edge(int seed, float u, int row, out float r, out float g, out float b, out float smooth, out float ao, out float bump)
+        /// t: 0 at the edge, 1 where the strip meets the face.
+        private static void Edge(int seed, float wear, float u, float t, out float r, out float g, out float b, out float smooth, out float ao, out float bump)
         {
-            float v = row / (float)W;
-            float wear = Smooth(0.35f, 0.65f, Fbm(seed + 51, u, v, 24, 3));
-            // Worn to dull steel in places, paint elsewhere.
-            r = Lerp(0.015f, 0.11f, wear); g = Lerp(0.014f, 0.105f, wear); b = Lerp(0.013f, 0.10f, wear);
-            smooth = Lerp(0.5f, 0.68f, wear);
-            ao = 1f;
-            bump = 0f;
+            float v = 3f + t * EdgeWidth / Tile;
+            float grain = Fbm(seed + 11, u, v, 260, 2);
+            float ragged = Fbm(seed + 51, u, v, 90, 4);
+            Paint(0.5f, 0.004f, out r, out g, out b);
+            smooth = 0.5f * (0.85f + 0.3f * grain);
+            ao = 0.92f;
+            bump = (grain - 0.5f) * 0.6f;
+            // Paint rubbed through to dull metal in places, right at the edge.
+            float bare = Smooth(0.50f, 0.66f, ragged - 0.45f * t) * (1f - 0.6f * wear);
+            r = Lerp(r, 0.075f, bare); g = Lerp(g, 0.070f, bare); b = Lerp(b, 0.066f, bare);
+            smooth = Lerp(smooth, 0.6f, bare);
+            if (wear <= 0f) return;
+
+            Film(seed, wear, u, v, ref r, ref g, ref b, ref smooth);
+            float coarse = Fbm(seed + 173, u, v, 22, 3);
+            float rust = Smooth(0.46f, 0.60f, 0.5f * ragged + 0.5f * coarse + 0.14f * wear - 0.42f * t) * Smooth(1f, 0.7f, t) * Math.Min(1f, 0.35f + wear);
+            Rust(rust, Fbm(seed + 163, u, v, 120, 3), ref r, ref g, ref b, ref smooth);
+            bump += rust * grain * 0.8f;
         }
 
-        private static void Oil(int seed, float u, int row, out float r, out float g, out float b, out float smooth, out float ao, out float bump)
+        /// Near black, slightly warm, faintly mottled (the stock frames' albedo is 0..10 of 255), with a little road dust.
+        private static void Paint(float mottle, float dust, out float r, out float g, out float b)
         {
-            float v = row / (float)W;
-            float runs = Fbm(seed + 71, u, v * 0.08f, 40, 3);   // drips, long in v
-            float fine = Fbm(seed + 83, u, v, 64, 2);
-            float oil = Smooth(0.42f, 0.7f, runs);
-            float grime = Fbm(seed + 97, u, v, 12, 3);
-            r = Lerp(0.010f, 0.016f, oil * grime); g = Lerp(0.009f, 0.013f, oil * grime); b = Lerp(0.008f, 0.010f, oil * grime);
-            smooth = Lerp(0.42f, 0.86f, oil) * (0.92f + 0.16f * fine);
-            ao = 0.82f + 0.12f * grime;
-            bump = oil * 0.35f + (fine - 0.5f) * 0.2f;
+            float k = 0.8f + 0.4f * mottle;
+            r = Lerp(0.0055f * k, 0.16f, dust); g = Lerp(0.0050f * k, 0.13f, dust); b = Lerp(0.0045f * k, 0.10f, dust);
+        }
+
+        /// Soot and road dust dried on, uneven.
+        private static void Film(int seed, float wear, float u, float v, ref float r, ref float g, ref float b, ref float smooth)
+        {
+            float film = Clamp01(wear * (0.6f + 0.5f * Fbm(seed + 151, u, v, 9, 4)));
+            r = Lerp(r, 0.019f, film); g = Lerp(g, 0.017f, film); b = Lerp(b, 0.0165f, film);
+            smooth *= 1f - 0.72f * wear;
+        }
+
+        private static void Rust(float rust, float tone, ref float r, ref float g, ref float b, ref float smooth)
+        {
+            float k = 0.35f + 0.9f * tone;
+            r = Lerp(r, 0.080f * k, rust); g = Lerp(g, 0.029f * k, rust); b = Lerp(b, 0.011f * k, rust);
+            smooth = Lerp(smooth, 0.08f, rust);
         }
 
         // ---- noise: value noise, periodic in u ---------------------------------------------------------------
@@ -168,8 +180,9 @@ namespace NarrowGaugeKitbash
 
         private static void Put(byte[] a, int i, float r, float g, float b, float al)
         {
-            a[i] = (byte)Math.Round(Clamp01(r) * 255); a[i + 1] = (byte)Math.Round(Clamp01(g) * 255);
-            a[i + 2] = (byte)Math.Round(Clamp01(b) * 255); a[i + 3] = (byte)Math.Round(Clamp01(al) * 255);
+            a[i] = Byte(r); a[i + 1] = Byte(g); a[i + 2] = Byte(b); a[i + 3] = Byte(al);
         }
+
+        private static byte Byte(float x) => (byte)(Clamp01(x) * 255f + 0.5f);
     }
 }

@@ -43,10 +43,13 @@ namespace NarrowGaugeKitbash
         internal static readonly Dictionary<string, ShortenSpec> Specs = new Dictionary<string, ShortenSpec>
         {
             // 20 windows -> 12: posts at 0, 0.886, 1.769, 2.632, 3.495, 4.357 m.
-            ["dibujaron/pb-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f },  // 16 windows, 53 ft
-            ["dibujaron/pb-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f },     // 12 windows, 42 ft
-            ["dibujaron/mwx-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f }, // MoW work car, 53 ft
-            ["dibujaron/mwx-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f },    // MoW work car, 42 ft
+            // Slice and BodyIslandTop as on the caboose below: the panels under the windows are long faces that reach down to
+            // y 1.06, past Floor. Without them the texture there was squeezed unevenly, which plain siding hid but peeling
+            // paint (Years of Service) showed as chevrons towards the middle of the car (author, 2026-12-29).
+            ["dibujaron/pb-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f, Slice = true, BodyIslandTop = 2.0f },  // 16 windows, 53 ft
+            ["dibujaron/pb-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f, Slice = true, BodyIslandTop = 2.0f },     // 12 windows, 42 ft
+            ["dibujaron/mwx-pullman-lw-wood-19xx-16w-n3"] = new ShortenSpec { HalfCut = 1.769f, Floor = 1.15f, SqueezeEnd = 6.4f, Slice = true, BodyIslandTop = 2.0f }, // MoW work car, 53 ft
+            ["dibujaron/mwx-pullman-lw-wood-19xx-n3"] = new ShortenSpec { HalfCut = 3.4945f, Floor = 1.15f, SqueezeEnd = 6.4f, Slice = true, BodyIslandTop = 2.0f },    // MoW work car, 42 ft
             // Late wooden caboose, 34 ft -> 31 ft over the platforms, body 27 ft -> 24 ft (author, 2026-12-20, playthrough 1:
             // "late wooden is better, but it's long"). The stock body (z -4.15..4.15) has two windows at each end and a
             // plain pier between them under the cupola (z 0.09..1.67, off centre) and the stovepipe (z ~-1.25). The band
