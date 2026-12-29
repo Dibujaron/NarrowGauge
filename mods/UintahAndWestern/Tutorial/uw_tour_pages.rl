@@ -169,7 +169,7 @@ var chapter = {
             carButton(ctx, "Show No. 10", "10", 45, 30, 60)
 
             ctx.say("""
-                There's nowhere to buy narrow gauge equipment yet. A local engineer named Ewing has offered to convert standard gauge engines and cars for us, and he could usually deliver them within a day or two, but he needs a workshop first. It's listed as the *Ewing Locomotive Works* in the "Milestones" tab of the Company window. Once it's open, he'll also buy equipment we no longer need.
+                There's nowhere to buy narrow gauge equipment yet. Samuel Ewing, a local engineer, has offered to convert standard gauge engines and cars for us, and he could usually deliver them within a day or two, but he needs a workshop first. It's listed as the *Ewing Locomotive Works* in the "Milestones" tab of the Company window. Once it's open, he'll also buy equipment we no longer need.
             """)
             placeButton(ctx, "Show the site for the workshop", Vector3(-56020, 1641, -72917), 160, 35, 60)
             ctx.nextPageButton()

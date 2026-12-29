@@ -586,7 +586,7 @@ namespace UintahAndWestern
 
                 // Ewing's workshop first: no new equipment until it's built.
                 var ewing = DeliveryFor(go.transform, EwingId, "Ewing Locomotive Works",
-                    "A local engineer in Wellington named Ewing has offered to sell us narrow gauge equipment quickly, by converting standard gauge engines and cars to fit our rails. He needs us to build him a workshop before he can begin. The building site has room for two cars at a time. Once it's open, we can order new equipment and sell equipment we no longer need.",
+                    "Samuel Ewing, a local engineer in Wellington, has offered to sell us narrow gauge equipment quickly, by converting standard gauge engines and cars to fit our rails. He needs us to build him a workshop before he can begin. The building site has room for two cars at a time. Once it's open, we can order new equipment and sell equipment we no longer need.",
                     EwingCost, EwingSite, "rr/building-supplies", EwingCars);
                 var ewingFeature = FindFeature(EwingId);
                 if (ewingFeature != null) ewing.enableFeaturesOnComplete.Add(ewingFeature);
