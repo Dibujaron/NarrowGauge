@@ -37,7 +37,7 @@ func retender(item, pairs) {
     item["definition"]["tenders"] = fresh
 }
 
-// Gauges: locos are 3 ft; rolling stock is 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped
+// Gauges: locos are 3 ft, three of them also 3 ft 6 in; rolling stock is 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped
 // with; the others add a suffix. Their names add the gauge,
 // as only the family's main shows in the placer and equipment window (GaugeRegistration.cs, which must list every
 // definition made here). gauge: [id suffix, name suffix, label for descriptions].
@@ -293,12 +293,33 @@ func prairie(definitions, gauge) {
     })
 }
 
-// The rest of the kitbash locos and their tenders at one gauge (the Ln-27 takes the Pn-20 tender too).
+// The Cn-25 and its tender at one gauge.
+func consolidation(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25", gauge)
+    definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25" + g, (item) => {
+        named(item, "Cn-25 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed C-25)")
+        retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g]])
+        curveLimit(item, BigLocoCurveDegrees)
+    })
+}
+
+// The Kn-35 and its tender at one gauge.
+func mikado(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35", gauge)
+    definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
+        named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
+        retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
+        curveLimit(item, BigLocoCurveDegrees)
+    })
+}
+
+// The rest of the kitbash locos and their tenders at one gauge. They also take the Cn-25, Kn-35, Pn-20 and An-17
+// tenders of the same gauge, so those must be made at any gauge this is called for.
 func otherLocos(definitions, gauge) {
     let g = gauge[0]
     tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24", gauge)
-    tender(definitions, "rr/lt-280-c25", "dibujaron/lt-280-cn25", "Cn-25", gauge)
-    tender(definitions, "rr/lt-282-k35", "dibujaron/lt-282-kn35", "Kn-35", gauge)
     tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27", gauge)
     tender(definitions, "rr/lt-2100-d46", "dibujaron/lt-2100-dn46", "Dn-46", gauge)
     tender(definitions, "rr/lt-060-s23", "dibujaron/lt-060-sn23", "Sn-23", gauge)
@@ -326,16 +347,6 @@ func otherLocos(definitions, gauge) {
         // weight goes to the bogie and the remaining drivers instead: 60,000 lb (69% of the engine, normal for
         // a 4-4-0), factor of adhesion ~3.6.
         d["weightOnDrivers"] = 60000
-    })
-    definitions.modifyAs("rr/ls-280-c25", "dibujaron/ls-280-cn25" + g, (item) => {
-        named(item, "Cn-25 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed C-25)")
-        retender(item, [["rr/lt-280-c25", "dibujaron/lt-280-cn25" + g]])
-        curveLimit(item, BigLocoCurveDegrees)
-    })
-    definitions.modifyAs("rr/ls-282-k35", "dibujaron/ls-282-kn35" + g, (item) => {
-        named(item, "Kn-35 Mikado" + gauge[1], "2-8-2 Steam Locomotive, " + gauge[2] + " gauge (kitbashed K-35)")
-        retender(item, [["rr/lt-282-k35", "dibujaron/lt-282-kn35" + g]])
-        curveLimit(item, BigLocoCurveDegrees)
     })
     // The largest kitbash engine: 212,000 lb, about 13% over a D&RG K-36, on five 56 in drivers; ~46,500 lbf as
     // stock (24 x 28 in, 190 psi) against the Kn-35's 35,400, and priced above it as stock (22,000). Real US 3 ft
@@ -410,9 +421,15 @@ func modifyDefinitions(definitions) {
     oreGondola(definitions, Cape)
     oreGondola(definitions, Metre)
 
-    // Locos at 3 ft only. At 3 ft 6 in the narrowed drivers land in the stock frame plates (tried 2026-12-11; metre,
-    // ~0.22 m in, would too), and at 2 ft standard-width bodies look wrong; the functions take a gauge in case that changes.
+    // Every loco comes in 3 ft. The first Cape (3 ft 6 in) ones are the Gn-16, Cn-25 and Kn-35, being tried since the
+    // stock frame bends out past the wheels (0.6.0); before that the narrowed drivers landed in its plates. No metre or
+    // 2 ft locos. The Cape locos here must match CapeLocos in GaugeRegistration.cs.
     prairie(definitions, ThreeFoot)
     pacific(definitions, ThreeFoot)
+    consolidation(definitions, ThreeFoot)
+    mikado(definitions, ThreeFoot)
     otherLocos(definitions, ThreeFoot)
+    prairie(definitions, Cape)
+    consolidation(definitions, Cape)
+    mikado(definitions, Cape)
 }
