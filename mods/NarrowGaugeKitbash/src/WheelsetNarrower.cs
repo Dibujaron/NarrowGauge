@@ -51,10 +51,13 @@ namespace NarrowGaugeKitbash
             var filters = body.GetComponentsInChildren<MeshFilter>(includeInactive: true);
             var all = new float[otherDiameters.Length + 1];
             all[0] = driverDiameter; Array.Copy(otherDiameters, 0, all, 1, otherDiameters.Length);
+            var tyres = new Dictionary<string, (float ti, float so)>(); // by wheel, for its coarser LODs
             foreach (MeshFilter mf in filters)
             {
                 Mesh src = mf.sharedMesh;
                 if (src == null) continue;
+                int lodAt = src.name.IndexOf("_LOD", StringComparison.Ordinal);
+                string wheel = lodAt > 0 ? src.name.Substring(0, lodAt) : src.name;
                 bool isDriver = LooksLikeWheelset(body, mf, src, driverDiameter);
                 float dia = isDriver ? driverDiameter : Array.Find(otherDiameters, d => LooksLikeWheelset(body, mf, src, d));
                 if (!isDriver && dia == 0f) continue;
@@ -65,10 +68,11 @@ namespace NarrowGaugeKitbash
                 {
                     var input = new List<(Mesh, Matrix4x4)> { (src, BodyFromMesh(body, mf)) };
                     foreach (MeshFilter c in parts) input.Add((c.sharedMesh, BodyFromMesh(body, c)));
-                    res = Narrow(input);
+                    res = Narrow(input, tyres.TryGetValue(wheel, out var tyre) ? tyre : ((float, float)?)null);
                     Cache[key] = res;
                 }
                 if (res == null) continue;
+                if (!tyres.ContainsKey(wheel)) tyres[wheel] = (res.TyreInner, res.SlabOuter);
                 mf.sharedMesh = res.Mesh;
                 foreach (MeshFilter c in parts)
                     if (c.sharedMesh != null && res.Parts.TryGetValue(c.sharedMesh, out Mesh narrowed)) { c.sharedMesh = narrowed; companions++; }
@@ -165,7 +169,7 @@ namespace NarrowGaugeKitbash
 
         /// Narrows a wheelset: the first mesh is the main one (defines the axle); the rest are companions
         /// turning with it. All are analysed together in axle space.
-        private static NarrowResult Narrow(List<(Mesh mesh, Matrix4x4 bodyFromMesh)> input)
+        private static NarrowResult Narrow(List<(Mesh mesh, Matrix4x4 bodyFromMesh)> input, (float ti, float so)? detailed)
         {
             Mesh src = input[0].mesh;
             try
@@ -224,7 +228,11 @@ namespace NarrowGaugeKitbash
                     if (to == float.MinValue) to = ti + 0.14f;
                 }
                 else if (!TyreFacesFromRim(pos, r, rMax, out ti, out to))
-                    throw new InvalidOperationException("no tyre found");
+                {
+                    // The A-26's LOD3 drivers have too few vertices to tell: the same wheel's detailed mesh does.
+                    if (detailed == null) throw new InvalidOperationException("no tyre found");
+                    ti = detailed.Value.ti; to = detailed.Value.so - SlabSlackOut;
+                }
                 float zoneInner = ti - SlabSlackIn, slabOuter = to + SlabSlackOut;
                 float newOuterFace = slabOuter - Delta;
                 float outboardLimit = newOuterFace + MinFrameSpace;

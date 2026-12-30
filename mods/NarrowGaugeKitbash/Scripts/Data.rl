@@ -381,6 +381,24 @@ func otherLocos(definitions, gauge) {
     })
 }
 
+// Passenger engines with inside frames only (FrameChoice.InsideOnly): drivers of 1.55 m (A-23) and 1.78 m (A-26) are
+// too tall to look right with an outside frame. Stock weight and cylinders; two coupled axles, so the short curve limit.
+func passengerLocos(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-440-a23", "dibujaron/lt-440-an23", "An-23", gauge)
+    tender(definitions, "rr/lt-442-a26", "dibujaron/lt-442-an26", "An-26", gauge)
+    definitions.modifyAs("rr/ls-440-a23", "dibujaron/ls-440-an23" + g, (item) => {
+        named(item, "An-23 American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge, inside frames (kitbashed A-23)")
+        retender(item, [["rr/lt-440-a23", "dibujaron/lt-440-an23" + g]])
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    definitions.modifyAs("rr/ls-442-a26", "dibujaron/ls-442-an26" + g, (item) => {
+        named(item, "An-26 Atlantic" + gauge[1], "4-4-2 Steam Locomotive, " + gauge[2] + " gauge, inside frames (kitbashed A-26)")
+        retender(item, [["rr/lt-442-a26", "dibujaron/lt-442-an26" + g]])
+        curveLimit(item, NarrowCurveDegrees)
+    })
+}
+
 func modifyDefinitions(definitions) {
     // Pullman 1900 coach (stock 20 windows, 19.85 m), shortened. halfCut must be a window-post centre and match
     // CarShortener.cs: 16 windows 1.769, 14 windows 2.632, 12 windows 3.4945, 10 windows 4.357.
@@ -428,9 +446,11 @@ func modifyDefinitions(definitions) {
     consolidation(definitions, ThreeFoot)
     mikado(definitions, ThreeFoot)
     otherLocos(definitions, ThreeFoot)
+    passengerLocos(definitions, ThreeFoot)
     prairie(definitions, Cape)
     consolidation(definitions, Cape)
     mikado(definitions, Cape)
     pacific(definitions, Cape)
     otherLocos(definitions, Cape)
+    passengerLocos(definitions, Cape)
 }

@@ -41,6 +41,8 @@ namespace NarrowGaugeKitbash
             ("rr/ls-2442-l27", "rr/lt-2442-l27", "dibujaron/ls-2442-ln27", "dibujaron/lt-2442-ln27"),
             ("rr/ls-2100-d46", "rr/lt-2100-d46", "dibujaron/ls-2100-dn46", "dibujaron/lt-2100-dn46"),
             ("rr/ls-060-s23", "rr/lt-060-s23", "dibujaron/ls-060-sn23", "dibujaron/lt-060-sn23"),
+            ("rr/ls-440-a23", "rr/lt-440-a23", "dibujaron/ls-440-an23", "dibujaron/lt-440-an23"),
+            ("rr/ls-442-a26", "rr/lt-442-a26", "dibujaron/ls-442-an26", "dibujaron/lt-442-an26"),
             ("rr/ls-282-k28t", null, "dibujaron/ls-282-kn28t", null),  // tank engine
         };
 

@@ -19,6 +19,9 @@ namespace NarrowGaugeKitbash
             "dibujaron/ls-440-an17", "dibujaron/ls-260-gn24", "dibujaron/ls-282-kn35", "dibujaron/ls-280-cn25",
         };
 
+        /// Inside frames only, no setting: tall drivers, too high-stepping for an outside frame.
+        private static readonly HashSet<string> InsideOnly = new HashSet<string> { "dibujaron/ls-440-an23", "dibujaron/ls-442-an26" };
+
         private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id));
 
         private Car _car;
@@ -26,7 +29,7 @@ namespace NarrowGaugeKitbash
         private IDisposable _observer;
 
         internal static bool IsInside(Car car) =>
-            Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue;
+            InsideOnly.Contains(GaugeRegistration.ModelBase(car.DefinitionInfo.Identifier)) || Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue;
 
         internal static void Watch(Car car)
         {
