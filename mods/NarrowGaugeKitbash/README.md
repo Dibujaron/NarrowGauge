@@ -1,6 +1,6 @@
 # Kitbashed Equipment
 
-`dibujaron/narrow-gauge-kitbash` (called Narrow Gauge - Kitbashed Equipment before 0.10.0; the id is unchanged, as saves and Uintah & Western use it): base-game steam locos rebuilt for narrow gauge, the way a narrow-gauge shop would rebuild second-hand standard-gauge engines.
+`dibujaron/narrow-gauge-kitbash` (called Narrow Gauge - Kitbashed Equipment before 0.11.0; the id is unchanged, as saves and Uintah & Western use it): base-game steam locos rebuilt for narrow gauge, the way a narrow-gauge shop would rebuild second-hand standard-gauge engines.
 
 | Stock | Kitbash | |
 |---|---|---|
@@ -24,7 +24,7 @@ How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU
 - Shortened Pullmans: the 3 ft version is the main; they are different cars from the stock coach. Names are short enough to read in the lists ("Pullman Coach, 42 ft").
 - Ids: the 3 ft ids are unchanged from 0.1.x (saves name them). Cape versions add `-3ft6in`, metre versions `-metre`; the 42 ft Pullmans at those gauges are `-12w-3ft6in` and `-12w-metre`.
 - `GaugeRegistration.cs` lists every definition `Scripts/Data.rl` makes, with its gauge, stock source and family. The narrowers, `TruckPatch`, `CarShortener` and `StockOptionSharing` all read that table, so a new definition goes in both places. The narrowing amount (`WheelsetNarrower.Delta`) follows each car's gauge, and the mesh caches key on it.
-- **Standard gauge (0.10.0).** The T-17 as a 4-4-0 (A-17) and the shortened Pullmans also come in standard gauge (`-standard` ids), as members of the same families. Narrow Gauge is an optional dependency for their sake. Without it only these are made (`NarrowGaugeLink`): the game fills orders from every car definition, so hiding the narrow cars from the lists would not keep them off standard track.
+- **Standard gauge (0.11.0).** The T-17 as a 4-4-0 (A-17) and the shortened Pullmans also come in standard gauge (`-standard` ids), as members of the same families. Narrow Gauge is an optional dependency for their sake. Without it only these are made (`NarrowGaugeLink`): the game fills orders from every car definition, so hiding the narrow cars from the lists would not keep them off standard track.
 - **Cape locos (2026-12-30).** Every loco also comes in 3 ft 6 in, with its tenders, as families whose main is the 3 ft one. Cape was tried and dropped on 2026-12-11 because the narrowed drivers landed in the stock frame plates; since 0.6.0 the frame bends out past them, and it fits at Cape too. No metre locos (author), and none at 2 ft, where standard-width bodies on wheels ~0.41 m further in look wrong.
 
 Status (0.1.0):
