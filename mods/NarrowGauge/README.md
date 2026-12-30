@@ -190,7 +190,7 @@ None of this is written to the save. If any of it fails, the game's own result i
 
 - **Transloading** without a home fleet. An industry orders cars for the gauge of its own track, so a standard-gauge industry on a narrow-gauge map still gets standard cars, which spawn at the interchange and can't get there. Set the interchange and the industries it serves to one gauge.
 - **Diamonds** between tracks of different gauges.
-- **Dual-gauge track.**
+- **Dual-gauge track** isn't in this mod, but McKeenMan22's [Dual Gauge Track (MOW)](https://www.nexusmods.com/railroader/mods/2787) adds it on top of this one. It puts a third rail in standard-gauge track, switches included, and needs Narrow Gauge 0.9.4 or newer. We haven't tested it ourselves, but we've heard it works OK.
 - **Far-detail tie plates.** These are drawn by the tie shader at the standard rail spacing, so they sit a few centimetres off the rails. That is only visible at a distance where it doesn't matter.
 - **Far-detail tie width.** The far ribbon draws ties from a baked standard-width (0.23 m) texture, so distant narrow-gauge ties keep the standard width.
 - **Ballast and roadbed** keep the game's terrain carving. This is already narrower than standard ties.
