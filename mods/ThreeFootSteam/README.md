@@ -1,10 +1,10 @@
 # Three Foot Steam
 
-Original models of prototype 3 ft gauge American steam locomotives for Railroader MoW. The name is provisional. The first engine is the Denver & Rio Grande T-12 ten-wheeler.
+Original models of prototype 3 ft gauge American steam locomotives for Railroader MoW. The name is provisional. The first engine is the Sumpter Valley 2-6-6-2.
 
 These are engines that were built narrow, so they keep their inside frames. That is the difference from Narrow Gauge - Kitbashed Equipment, whose engines are standard-gauge designs converted to 3 ft with outside frames (decision D14 in `docs/open-questions.md`).
 
-**Status (2026-12-30): research only.** The T-12 has drawings and dimensions in [`T-12.md`](T-12.md). The Sumpter Valley 2-6-6-2 has photos and notes in [`SV-2-6-6-2.md`](SV-2-6-6-2.md), moved here from `mods/Mallet`. Nothing is modelled yet.
+**Status (2026-12-30): research only.** The Sumpter Valley 2-6-6-2 comes first, with photos and notes in [`SV-2-6-6-2.md`](SV-2-6-6-2.md) (moved here from `mods/Mallet`). The D&RG T-12 is shelved, with its drawings and dimensions kept in [`T-12.md`](T-12.md). Nothing is modelled yet.
 
 ## Layout
 
@@ -21,12 +21,12 @@ White Pass Diesels is the pattern for the folders and the paint maps. For the ru
 
 ## Which engines (author, 2026-12-30)
 
-Pick whichever is easiest or fills a gap in the Kitbash lineup. The order is not settled.
+The Sumpter Valley 2-6-6-2 is first. After it, pick whichever is easiest or fills a gap in the Kitbash lineup.
 
 | Candidate | Interest | Tractive effort | Notes |
 |---|---|---|---|
-| D&RG T-12 4-6-0 | Gorgeous, but its use is in doubt | 11,590 lbf | Kitbash's An-17 already makes 16,900, and nobody needs a lighter passenger engine. Only 50,643 lb on drivers, so more cylinder power would only slip |
-| Sumpter Valley 2-6-6-2 | Maybe | 42,100 lbf (tank-engine form) | Heavy power, close to Kitbash's Dn-46 (about 46,500). Kitbash's only articulated is the 2-4-4-2 Ln-27. A quick search found no 3 ft 2-8-8-2 prototype |
+| Sumpter Valley 2-6-6-2 | **First** | 42,100 lbf (tank-engine form) | Heavy power, close to Kitbash's Dn-46 (about 46,500). Kitbash's only articulated is the 2-4-4-2 Ln-27. A quick search found no 3 ft 2-8-8-2 prototype |
+| D&RG T-12 4-6-0 | Shelved. Gorgeous, but no place in the progression | 11,590 lbf | Weaker than Kitbash's An-17 (16,900), which is meant to be the first passenger engine, and a 4-6-0 should be a step up from a 4-4-0. By the game's formula it would hold about four loaded 42 ft coaches on 3% at 10 mph, and one or two at 20 mph. Only 50,643 lb on drivers, so more cylinder power would only slip |
 | Walt Disney World 2-6-0 No. 2 and 4-4-0 No. 4 | The Disney engines of most interest, **in their Disney form** | Not found | See below |
 | Walt Disney World 4-6-0s Nos. 1 and 3 | Less attractive, unless more powerful | Not found | See below |
 | Colorado & Southern 2-6-0 | Maybe | | Not researched |
