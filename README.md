@@ -15,7 +15,7 @@ In progress:
 - **[Uintah & Western](mods/UintahAndWestern/README.md)** (`dibujaron/uintah-and-western`): a 3 ft railroad on real Utah terrain (map and lore).
 - **[Western Structures](mods/WesternStructures/README.md)** (`dibujaron/western-structures`): parametric western railroad buildings (Blender scripts, built with the Railroader ADK), starting with a frame enginehouse.
 - **[White Pass Diesels](mods/WhitePassDiesels/README.md)**: original models of the White Pass & Yukon GE shovelnose diesels.
-- **[Three Foot Steam](mods/ThreeFootSteam/README.md)** (name provisional): original models of prototype 3 ft steam, starting with the D&RG T-12 ten-wheeler. Research only so far.
+- **[Three Foot Steam](mods/ThreeFootSteam/README.md)** (name provisional): original models of prototype 3 ft steam, with research on the D&RG T-12 and the Sumpter Valley 2-6-6-2. Nothing modelled yet.
 
 `docs/` and `tools/` at the root are shared and for development only. Design decisions are in [docs/open-questions.md](docs/open-questions.md).
 
