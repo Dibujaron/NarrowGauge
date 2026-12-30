@@ -204,11 +204,74 @@ namespace AssetPack.Editor
                     frame.size = new Vector3(3.1f, 0.9f, 13.4f);
                 }
 
+                var clips = Path.Combine(Path.GetDirectoryName(path), name + "-clips.txt");
+                if (File.Exists(clips))
+                    SetUpCab(root, name, go, File.ReadAllLines(clips));
+
                 if (name.StartsWith("wpy-ge-truck") || name.StartsWith("wpy-alco-truck"))
                     SetUpTruck(root, name, go);
 
                 PrefabUtility.SaveAsPrefabAsset(go, $"{root}/{name}.prefab");
                 UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        /// Cab levers (blender/cab.py) come as <part>__<material> objects with their origin on the
+        /// pivot. Each goes under a "<part>" transform there with identity rotation, and gets a clip
+        /// "<part>" turning it over its travel. The Animator and AnimationMap also serve the Bell
+        /// component, whose builder fails without them. Lines: part|axis (x, z = up)|degrees|toggle
+        static void SetUpCab(string root, string name, GameObject go, string[] lines)
+        {
+            go.AddComponent<Animator>();
+            var map = go.AddComponent<AnimationMap>();
+            foreach (var line in lines.Where(l => l.Trim().Length > 0))
+            {
+                var f = line.Split('|');
+                var part = f[0];
+                var meshes = go.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith(part + "__")).ToList();
+                if (meshes.Count == 0) throw new Exception($"{name}: no {part}__ objects");
+                var pivot = new GameObject(part).transform;
+                pivot.SetParent(go.transform, false);
+                pivot.localPosition = go.transform.InverseTransformPoint(meshes[0].position);
+                pivot.localRotation = Quaternion.identity;
+                foreach (var t in meshes) t.SetParent(pivot, true);
+
+                var axis = f[1] == "x" ? Vector3.right : Vector3.up;
+                var degrees = float.Parse(f[2], CultureInfo.InvariantCulture);
+                var clipPath = $"{root}/{name}-{part}.anim";
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+                if (clip == null)
+                {
+                    clip = new AnimationClip();
+                    AssetDatabase.CreateAsset(clip, clipPath);
+                }
+                clip.ClearCurves();
+                clip.frameRate = 60f;
+                const int n = 11;
+                var props = new[] { "x", "y", "z", "w" };
+                for (var k = 0; k < 4; k++)
+                {
+                    var keys = new Keyframe[n];
+                    for (var i = 0; i < n; i++)
+                        keys[i] = new Keyframe(i / (n - 1f), Quaternion.AngleAxis(degrees * i / (n - 1f), axis)[k]);
+                    var curve = new AnimationCurve(keys);
+                    for (var i = 0; i < n; i++) curve.SmoothTangents(i, 0f);
+                    clip.SetCurve(part, typeof(Transform), "m_LocalRotation." + props[k], curve);
+                }
+                EditorUtility.SetDirty(clip);
+                map.animationClips.Add(new AnimationMap.MapEntry { name = part, clip = clip });
+
+                if (f[3] == "1")
+                {
+                    // clicked, not dragged: the ToggleAnimation component looks for a collider here
+                    pivot.gameObject.layer = CarLayer;       // 8, Clickable
+                    var b = meshes[0].GetComponent<MeshRenderer>().bounds;
+                    foreach (var t in meshes) b.Encapsulate(t.GetComponent<MeshRenderer>().bounds);
+                    var box = pivot.gameObject.AddComponent<BoxCollider>();
+                    box.center = pivot.InverseTransformPoint(b.center);
+                    box.size = b.size + Vector3.one * 0.03f;
+                }
+                Debug.Log($"cab {name}: {part} at {pivot.localPosition}, clip {clip.length:F2} s");
             }
         }
 

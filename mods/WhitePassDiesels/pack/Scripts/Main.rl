@@ -5,8 +5,8 @@ import "rr/UIExtensions" as uiExt
 // The bodies are paint maps: Primary/Secondary/Tertiary/Extra are the four zones
 // of whichever scheme is picked (see the CarStyle definitions).
 
-var shovelnoses = ["dibujaron/wpy-shovelnose", "dibujaron/wpy-shovelnose-3ft", "dibujaron/wpy-shovelnose-3ft6in"]
-var dl535es = ["dibujaron/wpy-dl535e", "dibujaron/wpy-dl535e-3ft", "dibujaron/wpy-dl535e-3ft6in"]
+var shovelnoses = ["dibujaron/wpy-shovelnose", "dibujaron/wpy-shovelnose-3ft", "dibujaron/wpy-shovelnose-3ft6in", "dibujaron/wpy-shovelnose-metre"]
+var dl535es = ["dibujaron/wpy-dl535e", "dibujaron/wpy-dl535e-3ft", "dibujaron/wpy-dl535e-3ft6in", "dibujaron/wpy-dl535e-metre"]
 
 func registerPaint(carId) {
     ui.registerStyleProperty(carId, "Renderer.body", "color1", "Primary", "paint")
@@ -19,6 +19,7 @@ func registerPaint(carId) {
     ui.registerStyleProperty(carId, "Renderer.exhausts", "color", "Stack", "paint")
     ui.registerStyleProperty(carId, "Renderer.underframe", "color", "Underframe", "paint")
     ui.registerStyleProperty(carId, "Renderer.truck", "color", "Trucks", "paint")
+    ui.registerStyleProperty(carId, "Renderer.cabInterior", "color", "Cab Interior", "paint")
     ui.registerStyleProperty(carId, "Decal.roadNumber", "color", "Numbers", "color")
     ui.registerStyleProperty(carId, "Decal.railroadName", "color", "Lettering", "color")
 }

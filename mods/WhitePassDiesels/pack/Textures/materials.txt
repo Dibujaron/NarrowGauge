@@ -15,3 +15,7 @@ Marker|8A1A10|mgs_dielectric|0.85
 Truck|1C1C1C|mgs_dielectric|0.3
 Topside|FFFFFF|mgs_dielectric|0.5
 Wheels|4A4440|mgs_metal|0.45
+Cab Interior|FFFFFF|mgs_dielectric|0.35
+Cab Equipment|34383A|mgs_dielectric|0.4
+Cab Floor|2B2724|mgs_dielectric|0.15
+Cab Seat|1F2A24|mgs_dielectric|0.45

@@ -336,6 +336,10 @@
             "color": "2A2A2A",
             "customize-color": "Grilles"
           },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
+          },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
             "customize-color": "Handrails"
@@ -1001,17 +1005,19 @@
             "parent": null,
             "enabled": true
           },
-          "compressor": {
-            "kind": "Compressor",
-            "style": 1,
-            "animation": null,
-            "animationSpeed": 1.0,
-            "name": "Compressor",
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
             "transform": {
               "position": [
-                0.0,
-                2.0,
-                1.0
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -1028,14 +1034,90 @@
             "parent": null,
             "enabled": true
           },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.0,
+                3.8782499999999995,
+                3.6
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.708,
+                4.85
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                2.95,
+                5.3
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                2.85,
+                0.74,
+                2.1,
                 4.85
               ],
               "rotation": [
@@ -1059,9 +1141,413 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                2.85,
+                -0.74,
+                2.1,
                 4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
               ],
               "rotation": [
                 0,
@@ -1380,6 +1866,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -2046,17 +2536,19 @@
             "parent": null,
             "enabled": true
           },
-          "compressor": {
-            "kind": "Compressor",
-            "style": 1,
-            "animation": null,
-            "animationSpeed": 1.0,
-            "name": "Compressor",
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
             "transform": {
               "position": [
-                0.0,
-                2.0,
-                1.0
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -2073,14 +2565,90 @@
             "parent": null,
             "enabled": true
           },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.0,
+                3.8782499999999995,
+                3.6
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.708,
+                4.85
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                2.95,
+                5.3
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                2.85,
+                0.74,
+                2.1,
                 4.85
               ],
               "rotation": [
@@ -2104,9 +2672,413 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                2.85,
+                -0.74,
+                2.1,
                 4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
               ],
               "rotation": [
                 0,
@@ -2425,6 +3397,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -3091,17 +4067,19 @@
             "parent": null,
             "enabled": true
           },
-          "compressor": {
-            "kind": "Compressor",
-            "style": 1,
-            "animation": null,
-            "animationSpeed": 1.0,
-            "name": "Compressor",
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
             "transform": {
               "position": [
-                0.0,
-                2.0,
-                1.0
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -3118,14 +4096,90 @@
             "parent": null,
             "enabled": true
           },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.0,
+                3.8782499999999995,
+                3.6
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.708,
+                4.85
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                2.95,
+                5.3
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                2.85,
+                0.74,
+                2.1,
                 4.85
               ],
               "rotation": [
@@ -3149,9 +4203,413 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                2.85,
+                -0.74,
+                2.1,
                 4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
               ],
               "rotation": [
                 0,
@@ -3470,6 +4928,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -4136,17 +5598,19 @@
             "parent": null,
             "enabled": true
           },
-          "compressor": {
-            "kind": "Compressor",
-            "style": 1,
-            "animation": null,
-            "animationSpeed": 1.0,
-            "name": "Compressor",
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
             "transform": {
               "position": [
-                0.0,
-                2.0,
-                1.0
+                0,
+                0,
+                0
               ],
               "rotation": [
                 0,
@@ -4163,14 +5627,90 @@
             "parent": null,
             "enabled": true
           },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.0,
+                3.8782499999999995,
+                3.6
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.708,
+                4.85
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                2.95,
+                5.3
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                2.85,
+                0.74,
+                2.1,
                 4.85
               ],
               "rotation": [
@@ -4194,9 +5734,413 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                2.85,
+                -0.74,
+                2.1,
                 4.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.5117,
+                5.6464
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "compressor": {
+            "kind": "Compressor",
+            "style": 1,
+            "animation": null,
+            "animationSpeed": 1.0,
+            "name": "Compressor",
+            "transform": {
+              "position": [
+                0.0,
+                2.0,
+                1.0
               ],
               "rotation": [
                 0,
@@ -4971,6 +6915,10 @@
             "color": "2A2A2A",
             "customize-color": "Grilles"
           },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
+          },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
             "customize-color": "Handrails"
@@ -5569,15 +7517,120 @@
             "parent": null,
             "enabled": true
           },
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.55,
+                4.16,
+                3.4955999999999987
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.89,
+                2.99
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                3.02,
+                3.7
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                3.23,
-                3.395599999999999
+                0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -5600,9 +7653,9 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                3.23,
-                3.395599999999999
+                -0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -5614,6 +7667,383 @@
                 1,
                 1,
                 1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
               ]
             },
             "parent": null,
@@ -6036,6 +8466,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -6635,15 +9069,120 @@
             "parent": null,
             "enabled": true
           },
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.55,
+                4.16,
+                3.4955999999999987
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.89,
+                2.99
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                3.02,
+                3.7
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                3.23,
-                3.395599999999999
+                0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -6666,9 +9205,9 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                3.23,
-                3.395599999999999
+                -0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -6680,6 +9219,383 @@
                 1,
                 1,
                 1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
               ]
             },
             "parent": null,
@@ -7102,6 +10018,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -7701,15 +10621,120 @@
             "parent": null,
             "enabled": true
           },
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.55,
+                4.16,
+                3.4955999999999987
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.89,
+                2.99
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                3.02,
+                3.7
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                3.23,
-                3.395599999999999
+                0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -7732,9 +10757,9 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                3.23,
-                3.395599999999999
+                -0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -7746,6 +10771,383 @@
                 1,
                 1,
                 1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
               ]
             },
             "parent": null,
@@ -8168,6 +11570,10 @@
           "Renderer.grilles": {
             "color": "2A2A2A",
             "customize-color": "Grilles"
+          },
+          "Renderer.cabInterior": {
+            "color": "8A8E6E",
+            "customize-color": "Cab Interior"
           },
           "Renderer.handrails": {
             "color": "smooth(#B4B8BC, 0.7)",
@@ -8767,15 +12173,120 @@
             "parent": null,
             "enabled": true
           },
+          "cab-interior": {
+            "kind": "RendererGroup",
+            "styleClass": "cabInterior",
+            "material": {
+              "materialName": "Cab Interior"
+            },
+            "colorGamma": 1.0,
+            "name": "Cab Interior",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "bell": {
+            "kind": "Bell",
+            "animation": null,
+            "defaultBellIdentifier": null,
+            "name": "Bell",
+            "transform": {
+              "position": [
+                0.55,
+                4.16,
+                3.4955999999999987
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-light": {
+            "kind": "LightFixture",
+            "key": "light.cab",
+            "name": "Cab Light",
+            "transform": {
+              "position": [
+                0.0,
+                3.89,
+                2.99
+              ],
+              "rotation": [
+                0.7071068,
+                0,
+                0,
+                0.7071068
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "headlight-switch": {
+            "kind": "PrefabControl",
+            "prefab": "HeadlightControlBidirectionalDimming",
+            "name": "Headlight Switch",
+            "transform": {
+              "position": [
+                1.363,
+                3.02,
+                3.7
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                0.7,
+                0.7,
+                0.7
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "engineer-seat": {
             "kind": "Seat",
             "priority": 0,
             "name": "Engineer Seat",
             "transform": {
               "position": [
-                0.72,
-                3.23,
-                3.395599999999999
+                0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -8798,9 +12309,9 @@
             "name": "Conductor Seat",
             "transform": {
               "position": [
-                -0.72,
-                3.23,
-                3.395599999999999
+                -0.74,
+                2.44,
+                2.99
               ],
               "rotation": [
                 0,
@@ -8812,6 +12323,383 @@
                 1,
                 1,
                 1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "cab-throttle": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "throttle"
+            },
+            "purpose": "Throttle",
+            "displayName": "Throttle",
+            "radius": 0.2,
+            "rotationDegrees": -60.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.2,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Throttle",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.612375,
+                0.35355,
+                0.612375,
+                0.35355
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "throttle"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-reverser": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "reverser"
+            },
+            "purpose": "Reverser",
+            "displayName": "Reverser",
+            "radius": 0.15,
+            "rotationDegrees": 50.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.15,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Reverser",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.380723,
+                0.595861,
+                0.380723,
+                0.595861
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "reverser"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-horn": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "horn"
+            },
+            "purpose": "Whistle",
+            "displayName": "Horn",
+            "radius": 0.12,
+            "rotationDegrees": -20.0,
+            "momentary": true,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 2,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.03
+              ]
+            },
+            "name": "Horn",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0.54085,
+                0.455501,
+                0.54085,
+                0.455501
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "horn"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-trainbrake": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "trainbrake"
+            },
+            "purpose": "TrainBrake",
+            "displayName": "Train Brake",
+            "radius": 0.19,
+            "rotationDegrees": -100.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.152,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Train Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "trainbrake"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-independent": {
+            "kind": "RadialControl",
+            "animation": {
+              "clipName": "independent"
+            },
+            "purpose": "LocomotiveBrake",
+            "displayName": "Independent Brake",
+            "radius": 0.15,
+            "rotationDegrees": -80.0,
+            "momentary": false,
+            "homePosition": 0.0,
+            "collider": {
+              "kind": "Capsule",
+              "axis": 0,
+              "radius": 0.026,
+              "height": 0.12,
+              "center": [
+                0.12,
+                0.0,
+                0.012
+              ]
+            },
+            "name": "Independent Brake",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                -0.12209,
+                0.696487,
+                0.696487,
+                0.12209
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": {
+              "path": [
+                "independent"
+              ]
+            },
+            "enabled": true
+          },
+          "cab-bellvalve": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "bellvalve"
+            },
+            "speed": 10.0,
+            "key": "bell",
+            "targetColliderObject": {
+              "path": [
+                "bellvalve"
+              ]
+            },
+            "title": "Bell",
+            "messageTrue": "Click to Turn Off",
+            "messageFalse": "Click to Turn On",
+            "name": "Bell Valve",
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackreservoirmaineq": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackReservoirMainEq",
+            "name": "DualBrakeBlackReservoirMainEq",
+            "transform": {
+              "position": [
+                0.27,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-dualbrakeblackcylinderline": {
+            "kind": "Gauge",
+            "style": "DualBrakeBlackCylinderLine",
+            "name": "DualBrakeBlackCylinderLine",
+            "transform": {
+              "position": [
+                0.42,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.45,
+                0.45,
+                0.45
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-ampsarc1000": {
+            "kind": "Gauge",
+            "style": "AmpsArc1000",
+            "name": "AmpsArc1000",
+            "transform": {
+              "position": [
+                0.59,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "gauge-speedometer100": {
+            "kind": "Gauge",
+            "style": "Speedometer100",
+            "name": "Speedometer100",
+            "transform": {
+              "position": [
+                0.78,
+                2.8517,
+                3.7864
+              ],
+              "rotation": [
+                0.0,
+                0.976296,
+                0.21644,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
               ]
             },
             "parent": null,

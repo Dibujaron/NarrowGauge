@@ -44,7 +44,7 @@ PACKS = {
         # on top of our road dirt instead of leaving a weathered body out.
         "aliases": {"mgs_wpy-shovelnose-clean": ["mgs_wpy-shovelnose-weathered"],
                     "mgs_wpy-dl535e-clean": ["mgs_wpy-dl535e-weathered"]},
-        "never": ["Interior", "Lamp", "Marker"],
+        "never": ["Interior", "Lamp", "Marker", "Cab Interior", "Cab Equipment", "Cab Floor", "Cab Seat"],
     },
     "IndustrialRailways": {
         # textures are baked on 3 ft and every gauge has the same UVs: one bake serves all nine

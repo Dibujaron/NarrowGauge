@@ -8,8 +8,12 @@ origin midway between the knuckles. Model numbers come from blender/shovelnose.p
 import math
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "blender"))
+import cab  # noqa: E402  (the cab interior: seats, levers and gauges are placed from its numbers)
+
 OUT = os.path.join(HERE, "..", "pack", "Definitions.json")
 
 IN = 0.0254
@@ -38,6 +42,65 @@ def comp(kind, name, transform=None, enabled=True, **fields):
 
 def renderer_group(style_class, material, name):
     return comp("RendererGroup", name, styleClass=style_class, material={"materialName": material}, colorGamma=1.0)
+
+
+CAB_COLOUR = "8A8E6E"                        # grey-green; the game's sky light turns it bluer (no photo of either cab's inside; Customize > Cab Interior)
+
+
+def quat_from_axes(xa, za):
+    """Rotation whose local X is xa and local Z is za (unit, perpendicular), Unity frame."""
+    ya = (za[1] * xa[2] - za[2] * xa[1], za[2] * xa[0] - za[0] * xa[2], za[0] * xa[1] - za[1] * xa[0])
+    m = [[xa[i], ya[i], za[i]] for i in range(3)]
+    w = math.sqrt(max(0.0, 1 + m[0][0] + m[1][1] + m[2][2])) / 2
+    x = math.copysign(math.sqrt(max(0.0, 1 + m[0][0] - m[1][1] - m[2][2])) / 2, m[2][1] - m[1][2])
+    y = math.copysign(math.sqrt(max(0.0, 1 - m[0][0] + m[1][1] - m[2][2])) / 2, m[0][2] - m[2][0])
+    z = math.copysign(math.sqrt(max(0.0, 1 - m[0][0] - m[1][1] + m[2][2])) / 2, m[1][0] - m[0][1])
+    assert w > 1e-3, "half turn: the signs above are not settled"
+    return [round(v, 6) for v in (x, y, z, w)]
+
+
+def cab_components(loco, bell):
+    """Bell, seats, levers, gauges and lights of a cab (blender/cab.py: x right, y forward, z up)."""
+    L = cab.LOCOS[loco]
+    out = {
+        "cab-interior": renderer_group("cabInterior", "Cab Interior", "Cab Interior"),
+        # needs the Animator and AnimationMap that LocoHeadlessBuild puts on the body (NRE without)
+        "bell": comp("Bell", "Bell", tf(bell), animation=None, defaultBellIdentifier=None),
+        "cab-light": comp("LightFixture", "Cab Light", tf((0.0, round(L["roof"] - 0.02, 3), L["eye"][0]),
+                                                          [0.7071068, 0, 0, 0.7071068]), key="light.cab"),
+        "headlight-switch": comp("PrefabControl", "Headlight Switch",
+                                 tf((L["hw"] - 0.035, L["switch"][1], L["switch"][0]), scale=(0.7, 0.7, 0.7)),
+                                 prefab="HeadlightControlBidirectionalDimming"),
+    }
+    sy, sz = cab.seat(loco)
+    for i, (who, side) in enumerate((("Engineer", 1), ("Conductor", -1))):
+        out[f"{who.lower()}-seat"] = comp("Seat", f"{who} Seat", tf((side * cab.SEAT_X, round(sz, 3), sy)), priority=i)
+    for part, c in cab.CONTROLS.items():
+        if c.get("toggle"):
+            out[f"cab-{part}"] = comp("ToggleAnimation", f"{c['name']} Valve", animation={"clipName": part}, speed=10.0,
+                                      key="bell", targetColliderObject={"path": [part]}, title=c["name"],
+                                      messageTrue="Click to Turn Off", messageFalse="Click to Turn On")
+            continue
+        n = math.sqrt(sum(v * v for v in c["handle"]))
+        h = (c["handle"][0] / n, c["handle"][2] / n, c["handle"][1] / n)
+        swing = c["axis"] == "x"
+        rot = quat_from_axes(h, (1.0, 0.0, 0.0) if swing else (0.0, 1.0, 0.0))
+        r = c["length"]
+        # over the grip: across the lever on the swinging ones, along the brake handles
+        collider = {"kind": "Capsule", "axis": 2 if swing else 0, "radius": 0.026, "height": 0.12,
+                    "center": [r, 0.0, 0.03] if swing else [round(r * 0.8, 3), 0.0, 0.012]}
+        lever = comp("RadialControl", c["name"], tf(rot=rot), animation={"clipName": part}, purpose=c["purpose"],
+                     displayName=c["name"], radius=r, rotationDegrees=c["degrees"],
+                     momentary=c.get("momentary", False), homePosition=0.0, collider=collider)
+        lever["parent"] = {"path": [part]}
+        out[f"cab-{part}"] = lever
+    (cy, cz), up, face = cab.panel_frame(loco)
+    a = math.radians(cab.PANEL["tilt"]) / 2
+    for x, style, scale in cab.GAUGES:
+        out[f"gauge-{style.lower()}"] = comp("Gauge", style, tf((x, round(cz + 0.004 * face[1], 4), round(cy + 0.004 * face[0], 4)),
+                                                              [0.0, round(math.cos(a), 6), round(math.sin(a), 6), 0.0],
+                                                              (scale, scale, scale)), style=style)
+    return out
 
 
 # Default scheme (first in SCHEMES): green over yellow with nose wings, a black
@@ -166,10 +229,8 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
         "rear-headlight": comp("Headlight", "Rear Headlight", tf((0.0, 3.45, -6.72), FRONT, (0.8, 0.8, 0.8)),
                                forward=False, lighting="ShadowCasting"),
         "horn": comp("Horn", "Horn", tf((0.0, H_ROOF + 0.12, 3.9)), defaultHornIdentifier="rr/horn-nathan-m3"),
-        # no Bell: its builder needs an Animator on the model (NRE without one)
+        **cab_components("shovelnose", (0.0, H_ROOF + 0.1, 3.6)),
         "compressor": comp("Compressor", "Compressor", tf((0.0, 2.0, 1.0)), style=1, animation=None, animationSpeed=1.0),
-        "engineer-seat": comp("Seat", "Engineer Seat", tf((0.72, 2.85, 4.85)), priority=0),
-        "conductor-seat": comp("Seat", "Conductor Seat", tf((-0.72, 2.85, 4.85)), priority=1),
         "left-cab-ladder": comp("Ladder", "Left Cab Ladder", tf((-HW - 0.05, 1.05, 4.25), [0.0, 0.7071068, 0.0, -0.7071068]), height=1.4),
         "right-cab-ladder": comp("Ladder", "Right Cab Ladder", tf((HW + 0.05, 1.05, 4.25), [0.0, 0.7071068, 0.0, 0.7071068]), height=1.4),
         "loadtarget": comp("LoadTarget", "LoadTarget", tf((0.0, 0.8, 0.0)), radius=1.8, slotIndex=0),
@@ -206,6 +267,7 @@ def locomotive(ident, name, description, truck, tags=(), visible=True):
                 "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
                 "Renderer.exhausts": {"color": "4E3426", "customize-color": "Stack"},
                 "Renderer.grilles": {"color": "2A2A2A", "customize-color": "Grilles"},
+                "Renderer.cabInterior": {"color": CAB_COLOUR, "customize-color": "Cab Interior"},
                 "Renderer.handrails": {"color": trim["handrails"], "customize-color": "Handrails"},
                 "Decal.railroadName": {"color": trim["lettering"], "customize-color": "Lettering", "customize-text": "Railroad Name"},
                 "Decal.roadNumber": {"color": trim["lettering"], "customize-color": "Numbers"},
@@ -376,8 +438,7 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
                                forward=False, lighting="ShadowCasting"),
         "horn": comp("Horn", "Horn", tf((-0.55, DL_Z_HOOD + 0.16, yf - 0.40)), defaultHornIdentifier="rr/horn-nathan-m3"),
         "compressor": comp("Compressor", "Compressor", tf((0.0, 2.0, 0.5)), style=1, animation=None, animationSpeed=1.0),
-        "engineer-seat": comp("Seat", "Engineer Seat", tf((0.72, 3.23, yf - 0.55)), priority=0),
-        "conductor-seat": comp("Seat", "Conductor Seat", tf((-0.72, 3.23, yf - 0.55)), priority=1),
+        **cab_components("dl535e", (0.55, 4.16, yf - 0.45)),       # at the bell on the cab roof
         **{f"{side}-{end}-ladder": comp("Ladder", f"{side.title()} {end.title()} Ladder",
                                         tf((sx * (DL_HW_DECK + 0.05), 1.0, ey * (DL_Y_SILL - 0.38)),
                                            [0.0, 0.7071068, 0.0, sx * 0.7071068]), height=1.4)
@@ -424,6 +485,7 @@ def dl_locomotive(ident, name, description, truck_id, tags=(), visible=True):
                 "Renderer.truck": {"color": UNDER, "customize-color": "Trucks"},
                 "Renderer.exhausts": {"color": "1C1C1C", "customize-color": "Stack"},
                 "Renderer.grilles": {"color": "2A2A2A", "customize-color": "Grilles"},
+                "Renderer.cabInterior": {"color": CAB_COLOUR, "customize-color": "Cab Interior"},
                 "Renderer.handrails": {"color": trim["handrails"], "customize-color": "Handrails"},
                 "Renderer.topside": {"color": trim["topside"], "customize-color": "Roof Equipment"},
                 "Decal.railroadName": {"color": trim["lettering"], "customize-color": "Lettering", "customize-text": "Railroad Name"},

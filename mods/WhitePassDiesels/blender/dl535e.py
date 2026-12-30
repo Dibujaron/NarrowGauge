@@ -32,6 +32,7 @@ import bmesh  # noqa: E402,F401
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+import cab  # noqa: E402
 import shovelnose as S  # noqa: E402  (shared toolkit: Mesh, headlight, tube, grilles, export, bake)
 
 IN = 0.0254
@@ -971,7 +972,35 @@ def build_all(mats, preview=False):
     return body
 
 
-def export_all(pack):
+def cab_inside(x, y, z, t=SHELL * 0.8):
+    """In the cab, clear of the shell."""
+    return abs(x) < HW_HOOD - t and z < cab_top(x) - t and y < cab_face_y(x) - t
+
+
+def cab_partitions(m):
+    """The hoods open into the cab's shell: a wall across the long hood's opening, and one
+    under the windshields across the short hood's."""
+    yb, fl = cab.LOCOS[PREFIX[4:]]["yb"], cab.LOCOS[PREFIX[4:]]["floor"]
+    # the headlight box comes through the front wall
+    yp = Y_CAB_F + CAB_POINT
+    m.box("cabwall", -0.27, 0.27, yp - 0.145, yp - 0.07, HL_Z - 0.14, HL_Z + 0.13)
+    pts = [(x, max(z, fl)) for x, z in section_arch(HW_LONG + 0.02, Z_DECK + 0.01, Z_HOOD - 0.01, LONG_ARCH)]
+    m.prism("cabwall", pts, (0, yb, 0), X, Z, Y, 0.02, 0.002)
+    for s in (-1, 1):
+        face_rect(m, "cabwall", s, 0.0, HW_SHORT + 0.03, fl, Z_SHORT + SHORT_CROWN + 0.03, SHELL - 0.001, -SHELL + 0.02)
+
+
+def build_cab(objs, preview=False):
+    """Cab interior (cab.py), after the body: takes the cab's part of the dark lining."""
+    shell = [o for o in objs if o.data.materials and o.data.materials[0].name in ("interior", "Interior")]
+    if len(shell) > 1:
+        shell = S.join_by_material(shell)
+    fixed, moving = cab.build(S.Mesh(), PREFIX[4:], cab.materials(preview), shell[0], cab_inside,
+                              lambda x, z: cab_face_y(x) - SHELL - 0.01, cab_partitions)
+    return shell[0], fixed, moving
+
+
+def export_all(pack, bake=True):
     import paintmap
     models, tex, paint_dir = (os.path.join(pack, d) for d in ("Models", "Textures", "PaintMaps"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -990,10 +1019,14 @@ def export_all(pack):
     for ob in body + others:
         if ob.name == EXPORT_BODY["body"]:
             S.unwrap(ob)
-            S.write_paintmaps(ob, paint_dir, prefix=PREFIX, geom=paint_geom(), schemes=paintmap.DL535E_SCHEMES)
-            S.bake_body(ob, tex, hide=others, prefix=PREFIX, geom=surface_geom())
+            if bake:
+                S.write_paintmaps(ob, paint_dir, prefix=PREFIX, geom=paint_geom(), schemes=paintmap.DL535E_SCHEMES)
+                S.bake_body(ob, tex, hide=others, prefix=PREFIX, geom=surface_geom())
         else:
             S.box_uv(ob)
+    # after the bake, so the body's textures stay as they were
+    _, fixed, moving = build_cab(body)
+    body = S.cab_objects(body, fixed, moving, os.path.join(models, f"{PREFIX}-clips.txt"), PREFIX[4:])
     S.export_fbx(os.path.join(models, f"{PREFIX}.fbx"), body)
     for name, objs in out.items():
         S.export_fbx(os.path.join(models, f"{PREFIX}-{name}.fbx"), objs)
@@ -1006,11 +1039,14 @@ def main():
     p.add_argument("--side")
     p.add_argument("--export")
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--no-bake", action="store_true",
+                   help="with --export: keep the paint maps and baked textures (only the cab or other unpainted parts changed)")
+    p.add_argument("--cab", help="render from inside the cab: view=path (engineer, ahead, conductor, back), comma separated")
     p.add_argument("--cam", default="-125,12,22,1.0,2.2")
     p.add_argument("--size", default="1600,800")
     o = p.parse_args(argv)
     if o.export:
-        export_all(os.path.abspath(o.export))
+        export_all(os.path.abspath(o.export), bake=not o.no_bake)
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = preview_materials()
@@ -1021,6 +1057,9 @@ def main():
     topside_wp(m)
     top = m.finish("topside", mats, recalc=False)
     S.smooth(body + front + top)
+    build_cab(body, preview=True)
+    for item in (o.cab.split(",") if o.cab else ()):
+        S.cab_preview(item.split("=")[1], PREFIX[4:], item.split("=")[0])
     trucks(m)
     extra = m.finish("truck", mats)
     rails(m)

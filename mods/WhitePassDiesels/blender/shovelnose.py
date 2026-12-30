@@ -26,6 +26,8 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+import cab
+
 IN = 0.0254
 FT = 12 * IN
 
@@ -1242,7 +1244,7 @@ def rails(m):
         m.box("steel", x - 0.03, x + 0.03, -12, 12, -0.12, 0.0)
 
 
-def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0)):
+def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0), render=True):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples = 48
@@ -1281,7 +1283,8 @@ def preview(path, side=False, size=(1600, 800), view=(-125, 12, 21, 1.0, 2.0)):
     sc.view_settings.view_transform = "Standard"
     sc.render.film_transparent = side
     sc.render.filepath = path
-    bpy.ops.render.render(write_still=True)
+    if render:
+        bpy.ops.render.render(write_still=True)
 
 
 # --- export -----------------------------------------------------------------
@@ -1394,6 +1397,7 @@ def export_fbx(path, objs):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
+        o.location = (-o.location.x, -o.location.y, o.location.z)     # cab levers sit at their pivots
         o.rotation_euler = (0, 0, math.pi)
     bpy.context.view_layer.objects.active = objs[0]
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
@@ -1519,7 +1523,81 @@ def bake_body(ob, tex_dir, hide=(), size=PAINT_SIZE, prefix="wpy-shovelnose", ge
         o.hide_render = False
 
 
-def export_all(models_dir, tex_dir, paint_dir):
+def cab_inside(x, y, z, t=SHELL * 0.8):
+    """In the cab, clear of the shell."""
+    return abs(x) < HW - t and z < top_at(x, HW, H_ROOF, R_ROOF) - t and y < nose_y(x, z) - t
+
+
+def cab_back_wall(m):
+    """Painted wall in front of the dark bulkhead."""
+    hw, top, r = HW - SHELL + 0.01, H_ROOF - SHELL + 0.01, R_ROOF - SHELL
+    pts = [(x, max(z, cab.LOCOS["shovelnose"]["floor"])) for x, z in perimeter(hw, top, r)]
+    m.prism("cabwall", pts, (0, cab.LOCOS["shovelnose"]["yb"], 0), Vector((1, 0, 0)), Vector((0, 0, 1)),
+            Vector((0, 1, 0)), 0.005, 0.002)
+
+
+def build_cab(objs, preview=False):
+    """Cab interior (cab.py), after the body: takes the cab's part of the dark lining."""
+    shell = [o for o in objs if o.data.materials and o.data.materials[0].name in ("interior", "Interior")]
+    if len(shell) > 1:
+        shell = join_by_material(shell)
+    fixed, moving = cab.build(Mesh(), "shovelnose", cab.materials(preview), shell[0], cab_inside,
+                              lambda x, z: nose_y(x, z) - SHELL - 0.01, cab_back_wall)
+    return shell[0], fixed, moving
+
+
+def cab_objects(body, fixed, moving, clip_path, loco):
+    """Merge the cab into the exported body: fixed parts by material, levers as <part>__<material>."""
+    names = {o.data.materials[0].name: o for o in body}
+    out = list(body)
+    for ob in fixed:
+        smooth([ob], 30)
+        if ob.name.startswith("cab_lining"):
+            # the flat walls keep their own normals: averaged with the roof bend's, their long
+            # triangles showed saw-tooth shading in game
+            mod = ob.modifiers.new("wn", "WEIGHTED_NORMAL")
+            mod.keep_sharp = True
+            bpy.context.view_layer.objects.active = ob
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+        box_uv(ob)
+    fixed = join_by_material(fixed)
+    for ob in fixed:
+        name = ob.data.materials[0].name
+        if name in names:
+            bpy.ops.object.select_all(action="DESELECT")
+            ob.select_set(True)
+            names[name].select_set(True)
+            bpy.context.view_layer.objects.active = names[name]
+            bpy.ops.object.join()
+        else:
+            out.append(ob)
+    for part, objs in moving.items():
+        for ob in objs:
+            smooth([ob], 30)
+            box_uv(ob)
+            ob.name = ob.data.name = f"{part}__{ob.data.materials[0].name}"
+            out.append(ob)
+    with open(clip_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(cab.clip_lines(loco)) + "\n")
+    return out
+
+
+def cab_preview(path, loco, which, size=(1000, 640)):
+    """A quick render from inside the cab."""
+    preview(path, size=size, render=False)            # sets up the scene and light
+    sc = bpy.context.scene
+    sc.cycles.samples = 16
+    cam = bpy.data.objects["cam"]
+    eye, target = (Vector(v) for v in cab.camera(loco, which))
+    cam.data.lens = 20
+    cam.data.clip_start = 0.02
+    cam.location = eye
+    cam.rotation_euler = (target - eye).to_track_quat("-Z", "Y").to_euler()
+    bpy.data.worlds["sky"].node_tree.nodes["Background"].inputs[1].default_value = 1.6
+    bpy.ops.render.render(write_still=True)
+
+
+def export_all(models_dir, tex_dir, paint_dir, bake=True):
     """Build the three models with game material names and export them."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = export_materials(EXPORT_BODY)
@@ -1546,10 +1624,14 @@ def export_all(models_dir, tex_dir, paint_dir):
     for ob in body + plow_objs + pilot_objs + short_objs + tall_objs:
         if ob.name == "Exterior Colorable":
             unwrap(ob)
-            write_paintmaps(ob, paint_dir)
-            bake_body(ob, tex_dir, hide=plow_objs + pilot_objs + tall_objs)
+            if bake:
+                write_paintmaps(ob, paint_dir)
+                bake_body(ob, tex_dir, hide=plow_objs + pilot_objs + tall_objs)
         else:
             box_uv(ob)
+    # after the bake, so the body's textures stay as they were
+    _, fixed, moving = build_cab(body)
+    body = cab_objects(body, fixed, moving, os.path.join(models_dir, "wpy-shovelnose-clips.txt"), "shovelnose")
     export_fbx(os.path.join(models_dir, "wpy-shovelnose.fbx"), body)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose-plow.fbx"), plow_objs)
     export_fbx(os.path.join(models_dir, "wpy-shovelnose-pilot.fbx"), pilot_objs)
@@ -1565,11 +1647,15 @@ def main():
     p.add_argument("--export", help="pack dir: writes Models/*.fbx, PaintMaps/*.png, Textures/*albedo.png")
     p.add_argument("--pilot", action="store_true", help="preview with the plain pilot instead of the plow")
     p.add_argument("--tall-stack", action="store_true", help="preview with the tall Alco stack")
+    p.add_argument("--no-bake", action="store_true",
+                   help="with --export: keep the paint maps and baked textures (only the cab or other unpainted parts changed)")
+    p.add_argument("--cab", help="render from inside the cab: view=path (engineer, ahead, conductor, back), comma separated")
     p.add_argument("--cam", default="-125,12,21,1.0,2.0", help="azimuth,elevation,dist,target y,target z")
     o = p.parse_args(argv)
     if o.export:
         d = os.path.abspath(o.export)
-        export_all(os.path.join(d, "Models"), os.path.join(d, "Textures"), os.path.join(d, "PaintMaps"))
+        export_all(os.path.join(d, "Models"), os.path.join(d, "Textures"), os.path.join(d, "PaintMaps"),
+                   bake=not o.no_bake)
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = make_materials()
@@ -1591,6 +1677,9 @@ def main():
     smooth(body + plow_objs + pilot_objs)
     for ob in (pilot_objs if not o.pilot else plow_objs):
         ob.hide_render = True
+    build_cab(body, preview=True)
+    for item in (o.cab.split(",") if o.cab else ()):
+        cab_preview(item.split("=")[1], "shovelnose", item.split("=")[0])
     trucks(m)
     preview_only = m.finish("truck", mats)
     if o.render or o.side:
