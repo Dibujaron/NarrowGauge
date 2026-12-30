@@ -5,7 +5,7 @@ using UnityEngine;
 namespace NarrowGaugeKitbash
 {
     /// Turns a 4-6-0 into a 4-4-0 (visual only): hides the front driving axle, trims the side rods just
-    /// ahead of the next pin, and drops brake gear forward of the gap.
+    /// ahead of the next pin, drops brake gear forward of the gap, and cuts the axle's section out of the bar frame.
     internal static class FrontDriverRemover
     {
         // Caches key on the narrowing amount too: the zones follow the narrowed wheels.
@@ -83,18 +83,29 @@ namespace NarrowGaugeKitbash
                 if (RemoveIslandsInZone(body, mf, zoneLo, zoneHi, next.z, front.y, front.z + rMax + 0.15f)) gapMeshes++;
             }
 
-            // Inside bar frames have an open pedestal jaw for the missing axle: close it with a binder at
-            // the bottom rail, so the stretch reads as an ordinary frame window.
-            int jaws = 0;
+            // The bar frame's section for the missing axle (lower rail, posts, open jaw) goes too.
+            int frames = 0;
             foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
             {
                 if (mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0 || (gear != null && mf.transform.IsChildOf(gear))) continue;
                 WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
-                if (lo.z > front.z - 0.62f * rMax || hi.z < front.z + 0.62f * rMax || lo.x < -1.05f || hi.x > 1.05f) continue;
-                jaws += CloseJaws(body, mf, front, rMax);
+                if (lo.x < -0.75f || hi.x > 0.75f || lo.z > front.z + 0.5f || hi.z < front.z + 0.8f || hi.y > 1.3f) continue;
+                if (CutFrame(body, mf)) frames++;
             }
 
-            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap, closed {jaws} frame jaws");
+            // The eccentric rods bow around the missing axle: straighten them.
+            int straight = 0;
+            if (gear != null)
+                foreach (MeshFilter mf in gear.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+                {
+                    if (mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0 || allDrivers.Exists(d => d.mf == mf)) continue;
+                    WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 lo, out Vector3 hi);
+                    float a0 = Mathf.Min(Mathf.Abs(lo.x), Mathf.Abs(hi.x)), a1 = Mathf.Max(Mathf.Abs(lo.x), Mathf.Abs(hi.x));
+                    if (lo.x * hi.x <= 0f || a0 < 0.18f || a1 > 0.40f || hi.z - lo.z < 2.4f || lo.z > next.z || hi.z < front.z + 0.5f) continue;
+                    if (StraightenRod(body, mf)) straight++;
+                }
+
+            Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap, cut {frames} frame meshes, straightened {straight} eccentric rods");
         }
 
         private static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
@@ -176,79 +187,236 @@ namespace NarrowGaugeKitbash
             return true;
         }
 
-        private struct Jaw { public float X0, X1, Y0, Y1, Z0, Z1; }
-        private static readonly Dictionary<(Mesh, float), (List<Jaw> jaws, Vector2 uv, int sub)> JawCache = new Dictionary<(Mesh, float), (List<Jaw>, Vector2, int)>();
+        // The T-17's bar frame, body space (metres), measured from the stock model (Plane.002: the main frame;
+        // Plane.004: the front rail, spliced on behind the guide yoke). What stays forward of the remaining front
+        // driver's pedestal is the top rail, down to where it lands on the front rail, as on a 4-4-0.
+        private const float PostZ = 0.862f;        // front face of that pedestal
+        private const float RailBottom = 1.016f;   // just above the underside of the top rail
+        private const float RailDepthTo = 0.94f;   // the rail is thickened down to here: about 0.15 m deep, twice the stock rail
+        private const float RailEndZ = 2.533f;     // from here the frame slopes down onto the front rail
+        private const float FrontRailTop = 0.879f, FrontRailBottom = 0.764f;
+        private const float SpliceZ0 = 2.42f, SpliceZ1 = 2.51f; // the front rail's end pad
 
-        /// Finds frame-bar islands (long, inside |x| 0.35..0.75, spanning the missing axle) and the open jaw in
-        /// them: the widest gap along z between their lower vertices near the axle. Adds a binder bar there.
-        private static int CloseJaws(Transform body, MeshFilter mf, Vector3 front, float rMax)
+        private static readonly Dictionary<(Mesh, float), (Mesh cut, Mesh caps, int sub)> FrameCache = new Dictionary<(Mesh, float), (Mesh, Mesh, int)>();
+
+        /// Cuts the missing axle's section out of a frame mesh and closes the cut faces. Only long one-sided bars in
+        /// the frame band are touched: the main frame (reaching back past the pedestal) and the front rail.
+        private static bool CutFrame(Transform body, MeshFilter mf)
         {
             Mesh src = mf.sharedMesh;
-            if (!JawCache.TryGetValue((src, WheelsetNarrower.Delta), out var found))
+            var key = (src, WheelsetNarrower.Delta);
+            if (!FrameCache.TryGetValue(key, out var found))
             {
-                found = (new List<Jaw>(), Vector2.zero, 0);
+                try { found = CutFrame(src, WheelsetNarrower.BodyFromMesh(body, mf)); }
+                catch (Exception ex) { Loader.LogError($"{src.name}: could not cut the frame: {ex}"); }
+                FrameCache[key] = found;
+            }
+            if (found.cut == null) return false;
+            mf.sharedMesh = found.cut;
+
+            // Not named NarrowGauge...: FrameBender skips those, and the caps must bend out with the frame.
+            var go = new GameObject("Kitbash_FrameCaps");
+            go.layer = mf.gameObject.layer;
+            go.transform.SetParent(body, worldPositionStays: false);
+            go.AddComponent<MeshFilter>().sharedMesh = found.caps;
+            var mr = go.AddComponent<MeshRenderer>();
+            var from = mf.GetComponent<MeshRenderer>();
+            if (from != null)
+            {
+                Material mat = from.sharedMaterials[Mathf.Clamp(found.sub, 0, from.sharedMaterials.Length - 1)];
+                mr.sharedMaterials = new[] { mat, mat };
+                mr.shadowCastingMode = from.shadowCastingMode; mr.receiveShadows = from.receiveShadows;
+                mr.renderingLayerMask = from.renderingLayerMask; mr.lightProbeUsage = from.lightProbeUsage; mr.reflectionProbeUsage = from.reflectionProbeUsage;
+            }
+            return true;
+        }
+
+        private static (Mesh, Mesh, int) CutFrame(Mesh src, Matrix4x4 m)
+        {
+            RawMesh raw = RawMesh.Read(src);
+            int n = raw.VertexCount;
+            var local = new Vector3[n];
+            var p = new List<Vector3>(n);
+            for (int i = 0; i < n; i++) { local[i] = raw.GetPosition(i); p.Add(m.MultiplyPoint3x4(local[i])); }
+            int[] island = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
+            var box = new Dictionary<int, (Vector3 lo, Vector3 hi)>();
+            for (int i = 0; i < n; i++)
+                box[island[i]] = box.TryGetValue(island[i], out var b) ? (Vector3.Min(b.lo, p[i]), Vector3.Max(b.hi, p[i])) : (p[i], p[i]);
+            var main = new HashSet<int>(); var rail = new HashSet<int>();
+            foreach (var kv in box)
+            {
+                Vector3 l = kv.Value.lo, h = kv.Value.hi;
+                float a0 = Mathf.Min(Mathf.Abs(l.x), Mathf.Abs(h.x)), a1 = Mathf.Max(Mathf.Abs(l.x), Mathf.Abs(h.x));
+                if (l.x * h.x <= 0f || a0 < 0.45f || a1 > 0.65f || h.z < RailEndZ + 0.3f || h.z - l.z < 3f) continue;
+                if (l.z < PostZ - 0.5f) main.Add(kv.Key);
+                else if (l.z > SpliceZ0 - 0.05f && l.z < SpliceZ1) rail.Add(kv.Key);
+            }
+            if (main.Count + rail.Count == 0) return default;
+
+            var recipes = new List<(int a, int b, float t)>();
+            List<int>[] tris = raw.GetSubMeshTriangles();
+            int before = 0, after = 0, sub = 0;
+            for (int s = 0; s < tris.Length; s++)
+            {
+                if (tris[s] == null) continue;
+                var keep = new List<int>(); var m1 = new List<int>(); var r1 = new List<int>();
+                for (int i = 0; i + 2 < tris[s].Count; i += 3)
+                {
+                    int k = island[tris[s][i]];
+                    (main.Contains(k) ? m1 : rail.Contains(k) ? r1 : keep).AddRange(tris[s].GetRange(i, 3));
+                }
+                if (m1.Count + r1.Count > 0) sub = s;
+                before += tris[s].Count;
+                m1 = Slice(Slice(Slice(Slice(m1, p, recipes, 2, PostZ), p, recipes, 2, RailEndZ), p, recipes, 1, RailBottom), p, recipes, 1, FrontRailTop);
+                r1 = Slice(Slice(r1, p, recipes, 2, SpliceZ1), p, recipes, 1, FrontRailBottom);
+                AddKept(keep, m1, p, c => c.z < PostZ || c.y > (c.z < RailEndZ ? RailBottom : FrontRailTop));
+                AddKept(keep, r1, p, c => c.z > SpliceZ1 || c.y > FrontRailBottom);
+                tris[s] = keep;
+                after += keep.Count;
+            }
+
+            // Caps: thin boxes a hair inside the bar's sides, their outer faces closing the cuts.
+            // Coloured from the bar itself: the vertex nearest the middle of the top rail (or of the front rail's pad).
+            int uvVert = -1; float nearest = float.MaxValue;
+            for (int i = 0; i < n; i++)
+            {
+                if (!main.Contains(island[i]) && !rail.Contains(island[i])) continue;
+                float d = Mathf.Abs(p[i].z - 0.5f * (PostZ + RailEndZ)) + Mathf.Abs(p[i].y - RailBottom);
+                if (d < nearest) { nearest = d; uvVert = i; }
+            }
+            Vector2 uv = raw.GetUV0(uvVert);
+            var pb = new PartBuilder(uv, uv);
+            void Cap((Vector3 lo, Vector3 hi) b, float y0, float y1, float z0, float z1) =>
+                pb.AddBox(new Vector3(b.lo.x + 0.001f, y0, z0), new Vector3(b.hi.x - 0.001f, y1, z1), 0);
+            foreach (int k in main)
+            {
+                Cap(box[k], 0.470f, RailBottom + 0.014f, PostZ - 0.012f, PostZ);                   // pedestal front
+                Cap(box[k], RailDepthTo - 0.0005f, RailDepthTo + 0.005f, PostZ - 0.012f, RailEndZ - 0.02f); // top rail underside
+            }
+            foreach (int k in rail)
+            {
+                Cap(box[k], FrontRailBottom - 0.002f, FrontRailBottom + 0.016f, SpliceZ0, SpliceZ1); // pad underside
+                Cap(box[k], 0.990f, RailBottom + 0.014f, SpliceZ0, 2.50f);                           // pad up to the top rail
+            }
+
+            raw.AppendVertices(recipes);
+            raw.SetSubMeshTriangles(tris);
+            // Thicken the top rail: its cut lower edge goes down, stretching the bar's own sides (and their paint).
+            Matrix4x4 inv = m.inverse;
+            for (int v = n; v < p.Count; v++)
+                if (Mathf.Abs(p[v].y - RailBottom) < 1e-4f && p[v].z > PostZ - 1e-4f && p[v].z < RailEndZ)
+                    raw.SetPosition(v, inv.MultiplyPoint3x4(new Vector3(p[v].x, RailDepthTo, p[v].z)));
+            Loader.Log($"  {src.name}: front frame section cut out ({main.Count} main frame bars, {rail.Count} front rails), {before / 3} -> {after / 3} triangles");
+            return (raw.ToMesh(src.name + "_cut"), pb.ToMesh("Kitbash_FrameCaps"), sub);
+        }
+
+        // Eccentric rod, distances back from its front tip: the bar runs between these, fork ahead, strap behind.
+        private const float RodFront = 0.07f, RodBack = 2.08f;
+        private static readonly Dictionary<Mesh, Mesh> RodCache = new Dictionary<Mesh, Mesh>();
+
+        /// Moves each cross-section of the bar onto the straight line between its two ends, with an even taper from one
+        /// end's depth to the other's (the bow is drawn deeper where it slopes, which showed as a wobble). The rod only
+        /// turns about x, so whatever pose it is in now, the shape (and the cached mesh) comes out the same.
+        private static bool StraightenRod(Transform body, MeshFilter mf)
+        {
+            Mesh src = mf.sharedMesh;
+            if (!RodCache.TryGetValue(src, out Mesh result))
+            {
                 try
                 {
                     RawMesh raw = RawMesh.Read(src);
+                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf), inv = m.inverse;
                     int n = raw.VertexCount;
-                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
-                    var local = new Vector3[n]; var p = new Vector3[n];
-                    for (int i = 0; i < n; i++) { local[i] = raw.GetPosition(i); p[i] = m.MultiplyPoint3x4(local[i]); }
-                    int[] island = WheelsetNarrower.FindIslands(local, raw.GetTriangles());
-                    var lo = new Dictionary<int, Vector3>(); var hi = new Dictionary<int, Vector3>();
+                    var p = new Vector3[n];
+                    float tip = float.MinValue;
+                    for (int i = 0; i < n; i++) { p[i] = m.MultiplyPoint3x4(raw.GetPosition(i)); tip = Mathf.Max(tip, p[i].z); }
+                    int[] tris = raw.GetTriangles();
+                    // Middle and half depth of the bar's cross-section at z.
+                    (float mid, float half) Section(float z)
+                    {
+                        float lo = float.MaxValue, hi = float.MinValue;
+                        for (int t = 0; t < tris.Length; t++)
+                        {
+                            Vector3 a = p[tris[t]], b = p[tris[t % 3 == 2 ? t - 2 : t + 1]];
+                            if ((a.z - z) * (b.z - z) > 0f) continue;
+                            float y0 = a.y, y1 = b.y;
+                            if (Mathf.Abs(b.z - a.z) > 1e-6f) y0 = y1 = a.y + (b.y - a.y) * (z - a.z) / (b.z - a.z);
+                            lo = Mathf.Min(lo, Mathf.Min(y0, y1)); hi = Mathf.Max(hi, Mathf.Max(y0, y1));
+                        }
+                        return ((lo + hi) / 2f, (hi - lo) / 2f);
+                    }
+                    float zf = tip - RodFront, zb = tip - RodBack, most = 0f;
+                    var (yf, hf) = Section(zf); var (yb, hb) = Section(zb);
+                    var moved = new bool[n];
                     for (int i = 0; i < n; i++)
                     {
-                        int k = island[i];
-                        lo[k] = lo.TryGetValue(k, out Vector3 a) ? Vector3.Min(a, p[i]) : p[i];
-                        hi[k] = hi.TryGetValue(k, out Vector3 b) ? Vector3.Max(b, p[i]) : p[i];
+                        if (p[i].z >= zf || p[i].z <= zb) continue;
+                        float along = (p[i].z - zb) / (zf - zb);
+                        var (mid, half) = Section(p[i].z);
+                        float dy = Mathf.Lerp(yb, yf, along) + (p[i].y - mid) / half * Mathf.Lerp(hb, hf, along) - p[i].y;
+                        raw.SetPosition(i, raw.GetPosition(i) + inv.MultiplyVector(new Vector3(0f, dy, 0f)));
+                        moved[i] = true; most = Mathf.Max(most, Mathf.Abs(dy));
                     }
-                    float win = 0.62f * rMax;
-                    foreach (int k in lo.Keys)
-                    {
-                        Vector3 l = lo[k], h = hi[k];
-                        bool oneSide = l.x > 0.3f || h.x < -0.3f;
-                        if (!oneSide || Mathf.Max(Mathf.Abs(l.x), Mathf.Abs(h.x)) > 0.75f || Mathf.Min(Mathf.Abs(l.x), Mathf.Abs(h.x)) < 0.35f) continue;
-                        if (l.z > front.z - win || h.z < front.z + win || h.z - l.z < 3f * rMax) continue;
-                        // Lower vertices of this bar around the missing axle.
-                        var zs = new List<float>(); float yBottom = float.MaxValue, xa = float.MaxValue, xb = float.MinValue; int uvVert = -1;
-                        for (int i = 0; i < n; i++)
-                        {
-                            if (island[i] != k || Mathf.Abs(p[i].z - front.z) > win || p[i].y > front.y) continue;
-                            zs.Add(p[i].z); yBottom = Mathf.Min(yBottom, p[i].y);
-                            xa = Mathf.Min(xa, Mathf.Abs(p[i].x)); xb = Mathf.Max(xb, Mathf.Abs(p[i].x));
-                            if (uvVert < 0) uvVert = i;
-                        }
-                        if (zs.Count < 4) continue;
-                        zs.Sort();
-                        float gap = 0f, z0 = 0f, z1 = 0f;
-                        for (int i = 1; i < zs.Count; i++) if (zs[i] - zs[i - 1] > gap) { gap = zs[i] - zs[i - 1]; z0 = zs[i - 1]; z1 = zs[i]; }
-                        if (gap < 0.15f) continue;
-                        float sign = h.x > 0 ? 1f : -1f;
-                        found.jaws.Add(new Jaw { X0 = sign > 0 ? xa : -xb, X1 = sign > 0 ? xb : -xa, Y0 = yBottom, Y1 = yBottom + 0.15f, Z0 = z0 - 0.01f, Z1 = z1 + 0.01f });
-                        found.uv = raw.GetUV0(uvVert); found.sub = Mathf.Max(0, raw.SubMeshOfVertex(uvVert));
-                    }
-                    foreach (Jaw j in found.jaws) Loader.Log($"  {src.name}: closing jaw x [{j.X0:F2},{j.X1:F2}] y [{j.Y0:F2},{j.Y1:F2}] z [{j.Z0:F2},{j.Z1:F2}]");
+                    result = raw.ToMesh(src.name + "_straight", keepReadable: true);
+                    // The bow's shading goes with it; the rest keeps the stock normals.
+                    Vector3[] stock = result.normals;
+                    result.RecalculateNormals();
+                    Vector3[] fresh = result.normals;
+                    for (int i = 0; i < n; i++) if (moved[i]) stock[i] = fresh[i];
+                    result.normals = stock;
+                    result.UploadMeshData(markNoLongerReadable: true);
+                    Loader.Log($"  {src.name}: rod straightened, bow of {most:F3} m taken out");
                 }
-                catch (Exception ex) { Loader.LogError($"{src.name}: could not close jaws: {ex}"); }
-                JawCache[(src, WheelsetNarrower.Delta)] = found;
+                catch (Exception ex) { Loader.LogError($"{src.name}: could not straighten the rod: {ex}"); }
+                RodCache[src] = result;
             }
-            if (found.jaws.Count == 0) return 0;
-            var pb = new PartBuilder(found.uv, found.uv);
-            foreach (Jaw j in found.jaws) pb.AddBox(new Vector3(j.X0, j.Y0, j.Z0), new Vector3(j.X1, j.Y1, j.Z1), 0);
-            var go = new GameObject("NarrowGauge_JawBinder");
-            go.layer = mf.gameObject.layer;
-            go.transform.SetParent(body, worldPositionStays: false);
-            go.AddComponent<MeshFilter>().sharedMesh = pb.ToMesh("NarrowGauge_JawBinder");
-            var mr = go.AddComponent<MeshRenderer>();
-            var src2 = mf.GetComponent<MeshRenderer>();
-            if (src2 != null)
+            if (result == null) return false;
+            mf.sharedMesh = result;
+            return true;
+        }
+
+        private static void AddKept(List<int> keep, List<int> tris, List<Vector3> p, Func<Vector3, bool> stays)
+        {
+            for (int i = 0; i + 2 < tris.Count; i += 3)
+                if (stays((p[tris[i]] + p[tris[i + 1]] + p[tris[i + 2]]) / 3f)) keep.AddRange(tris.GetRange(i, 3));
+        }
+
+        /// Splits the triangles crossing the plane p[axis] = at. New vertices go on p and, as interpolations, on recipes.
+        private static List<int> Slice(List<int> tris, List<Vector3> p, List<(int a, int b, float t)> recipes, int axis, float at)
+        {
+            var output = new List<int>(tris.Count + 48);
+            var edges = new Dictionary<(int, int), int>();
+            int Side(int v) { float d = p[v][axis] - at; return d > 1e-5f ? 1 : d < -1e-5f ? -1 : 0; }
+            int Cross(int i, int j)
             {
-                Material mat = src2.sharedMaterials[Mathf.Clamp(found.sub, 0, src2.sharedMaterials.Length - 1)];
-                mr.sharedMaterials = new[] { mat, mat };
-                mr.shadowCastingMode = src2.shadowCastingMode; mr.receiveShadows = src2.receiveShadows;
-                mr.renderingLayerMask = src2.renderingLayerMask; mr.lightProbeUsage = src2.lightProbeUsage; mr.reflectionProbeUsage = src2.reflectionProbeUsage;
+                int a = Math.Min(i, j), b = Math.Max(i, j);
+                if (edges.TryGetValue((a, b), out int v)) return v;
+                float t = (at - p[a][axis]) / (p[b][axis] - p[a][axis]);
+                v = p.Count;
+                p.Add(Vector3.LerpUnclamped(p[a], p[b], t));
+                recipes.Add((a, b, t));
+                edges[(a, b)] = v;
+                return v;
             }
-            return found.jaws.Count;
+            for (int i = 0; i + 2 < tris.Count; i += 3)
+            {
+                int[] v = { tris[i], tris[i + 1], tris[i + 2] };
+                int[] d = { Side(v[0]), Side(v[1]), Side(v[2]) };
+                if (Mathf.Max(d) <= 0 || Mathf.Min(d) >= 0) { output.AddRange(v); continue; }
+                int r = Array.IndexOf(d, 0);
+                if (r >= 0)
+                {
+                    int a = v[r], b = v[(r + 1) % 3], c = v[(r + 2) % 3], x = Cross(b, c);
+                    output.AddRange(new[] { a, b, x, a, x, c });
+                }
+                else
+                {
+                    r = d[0] == d[1] ? 2 : d[0] == d[2] ? 1 : 0; // the corner alone on its side
+                    int a = v[r], b = v[(r + 1) % 3], c = v[(r + 2) % 3], x = Cross(a, b), y = Cross(c, a);
+                    output.AddRange(new[] { a, x, y, x, b, c, x, c, y });
+                }
+            }
+            return output;
         }
 
         /// Removes triangles with any vertex forward of body z = cut. Returns true if anything was removed.
