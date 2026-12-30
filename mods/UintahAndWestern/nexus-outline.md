@@ -217,10 +217,10 @@ The author's picks, 2026-12-28. Files are in `Pictures\Screenshots`, named `Scre
 
 | Spot | File | What it shows | To do |
 |---|---|---|---|
-| Hero | 2026-12-20 174107 | Passenger train descending Gate Canyon, the line's signature location. Don't flip it: the place is real and the train already heads "west" | |
+| Hero | 2026-12-20 174107 | Passenger train descending Gate Canyon, the line's signature location. Don't flip it: the place is real and the train already heads "west" | Stamped copy with the metal herald: `Pictures\Screenshots\U&W Nexus\hero-gate-canyon-herald-metal.png` |
 | Setting out | 2026-12-29 123939 | Wellington depot, U&W train at left, Rio Grande Western standard gauge at right | Cropped copy: `Pictures\Screenshots\U&W Nexus\wellington-union-depot.png` |
 | Big empty | 2026-12-29 131327 | Loaded ore train beside the creek in Nine Mile Canyon | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-nine-mile-canyon.png`. Replaces 2026-12-17 205718 (passenger). Runner-up: 131316 |
-| The work | 2026-12-29 130834 | Doubleheaded mixed freight, boxcars and gondolas, off a creek trestle in upper Gate Canyon | Cropped copy: `Pictures\Screenshots\U&W Nexus\doubleheader-gate-canyon.png`. Replaces 2026-12-22 222252. The caption still fits |
+| The work | 2026-12-29 130834 | Doubleheaded mixed freight, boxcars and gondolas, off a creek trestle in upper Gate Canyon | Cropped copy: `Pictures\Screenshots\U&W Nexus\doubleheader-gate-canyon-tight.png` (710 x 399, cut tight to lose the horizon, whose mountains the author disliked; retake closer if there is a chance). Replaces 2026-12-22 222252. The caption still fits |
 | The copper | 2026-12-29 115048 | Empty ore train with the drop-bottom gondolas on the loop near Grasshopper Flat, bound for Dyer. The old spot is inside the treeline now | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-empties-grasshopper-flat.png`. Runner-up: 2026-12-29 114947 |
 | Up in the pines | 2026-12-29 124424 | Ore train with the drop-bottom gondolas in the pines near Dyer, low sun | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-dyer-pines.png` |
 | Back from the brink | 2026-12-29 131840 | Worn No. 7 outside the shops at Myton | Cropped copy: `Pictures\Screenshots\U&W Nexus\worn-engine-myton-years-of-service.png` (retaken with Years of Service; the first take is `worn-engine-myton.png`). Goes after the No. 7 paragraph. It also shows the narrow gauge equipment from Kitbashed Equipment (author) |
