@@ -1,14 +1,19 @@
-"""Draws the Uintah & Western heralds and speed lettering as SVG.
+"""Draws the Uintah & Western herald and speed lettering as SVG.
 
-Needs shapely, numpy, pillow, potracer. Run: python make_logo.py   (writes the .svg files beside it)
-Letters are built from strokes, with softened corners, so the SVGs need no fonts.
-The scenic herald's landscape is traced from the scene-*.png colour separations (see scene_ink.py).
+Needs shapely, numpy, pillow, potracer, fonttools. Run: python make_logo.py   (writes the .svg files beside it)
+The herald is set in League Spartan and Archivo (SIL Open Font License, in font/), spaced by the white area between
+letters and set round the ring. The speed lettering is built from strokes here. The SVGs hold outlines only and need no fonts.
+The scene is traced from the scene-*.png colour separations (see scene_ink.py).
 """
 import math
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import potrace
 import shapely
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image
 from shapely import affinity as af
 from shapely.geometry import LineString, Point, Polygon, box
@@ -50,87 +55,113 @@ def soften(g, r):
     return g.buffer(-r).buffer(2 * r).buffer(-r)
 
 
-# ---------------------------------------------------------------- plain gothic capitals, 100 high
-def cap(ch, t=20):
-    h = t / 2
-    J = unary_union
-    if ch == " ":
-        return 30, Polygon()
-    if ch == "I":
-        return t, box(0, 0, t, 100)
-    if ch == "U":
-        return 68, st([(h, 100)] + arc(34, 34, 34 - h, 34 - h, 180, 360) + [(68 - h, 100)], t)
-    if ch == "N":
-        return 70, J([box(0, 0, t - 1, 100), box(71 - t, 0, 70, 100), Polygon([(0, 100), (t + 2, 100), (70, 0), (68 - t, 0)])])
-    if ch == "T":
-        return 62, J([box(31 - h, 0, 31 + h, 100), box(0, 82, 62, 100)])
-    if ch == "A":
-        return 78, J([Polygon([(0, 0), (28, 100), (50, 100), (78, 0), (57, 0), (39, 72), (21, 0)]), box(20, 20, 58, 36)])
-    if ch == "H":
-        return 70, J([box(0, 0, t, 100), box(70 - t, 0, 70, 100), box(5, 42, 65, 59)])
-    if ch == "W":
-        return 106, J([Polygon(q) for q in ([(0, 100), (21, 100), (41, 0), (22, 0)], [(22, 0), (41, 0), (62, 100), (44, 100)],
-                                            [(106, 100), (85, 100), (65, 0), (84, 0)], [(84, 0), (65, 0), (44, 100), (62, 100)])])
-    if ch == "E":
-        return 56, J([box(0, 0, t, 100), box(0, 0, 56, 17), box(0, 83, 55, 100), box(0, 42, 50, 58)])
-    if ch == "F":
-        return 54, J([box(0, 0, t, 100), box(0, 83, 54, 100), box(0, 40, 48, 56)])
-    if ch == "L":
-        return 54, J([box(0, 0, t, 100), box(0, 0, 54, 17)])
-    if ch == "S":
-        c = curve([(56, 72), (50, 85), (34, 91), (17, 86), (10, 73), (17, 60), (34, 52), (50, 43), (56, 28), (49, 14), (33, 9),
-                   (16, 14), (8, 29)])
-        return 66, st(c, t - 1)
-    if ch == "R":
-        bowl = [(4, 91)] + [(38, 91)] + arc(38, 68, 18, 23, 90, -90, n=20) + [(4, 45)]
-        return 68, J([box(0, 0, t, 100), st(bowl, 18), Polygon([(25, 48), (46, 48), (69, 0), (46, 0)])])
-    if ch == "C":
-        return 70, st(arc(37, 50, 37 - h, 50 - h, 42, 318), t)
-    if ch == "O":
-        o = Polygon(arc(38, 50, 38, 51, 0, 360, n=72))
-        return 76, o.difference(Polygon(arc(38, 50, 38 - t, 51 - t + 2, 0, 360, n=72)))
-    if ch == "Y":
-        return 72, J([Polygon([(0, 100), (22, 100), (36, 64), (50, 100), (72, 100), (46, 42), (26, 42)]), box(36 - h, 0, 36 + h, 50)])
-    if ch == "&":
-        c = curve([(86, -14), (62, 14), (38, 44), (22, 66), (19, 80), (31, 91), (45, 85), (45, 70), (30, 55), (13, 41), (9, 24),
-                   (20, 10), (38, 9), (56, 21), (68, 44)])
-        return 78, st(c, t - 2).intersection(box(-5, 0, 80, 105))
-    raise KeyError(ch)
+def ampersand(t):
+    c = curve([(86, -14), (62, 14), (38, 44), (22, 66), (19, 80), (31, 91), (45, 85), (45, 70), (30, 55), (13, 41), (9, 24),
+               (20, 10), (38, 9), (56, 21), (68, 44)])
+    return st(c, t - 2).intersection(box(-5, 0, 80, 105))
 
 
-def hand(g):
-    """Take the machine sharpness off the corners; the strokes themselves stay true."""
-    return g if g.is_empty else soften(g, 1.5)
+# ---------------------------------------------------------------- the herald's type
+# file, axes, width: a heavy Futura-like sans drawn in a little for the ring, a wide gothic for the plaque
+RING = ("LeagueSpartan-wght.ttf", (("wght", 900),), .88)
+PLAQUE = ("Archivo-wdth-wght.ttf", (("wdth", 125), ("wght", 650)), 1)
 
 
-def straight(txt, height, track, t=20, stretch=1.0):
-    x, out = 0, []
-    for ch in txt:
-        w, g = cap(ch, t)
-        out.append(af.translate(hand(g), x, 0))
-        x += w + track
-    g = af.scale(unary_union(out), height / 100 * stretch, height / 100, origin=(0, 0))
-    return af.translate(g, -(x - track) * height / 200 * stretch, 0)
+@lru_cache
+def face(which):
+    name, axes, _ = which
+    f = TTFont(OUT / "font" / name)
+    if axes:
+        f = instantiateVariableFont(f, dict(axes))
+    return f.getGlyphSet(), f.getBestCmap(), f["OS/2"].sCapHeight
 
 
-def around(txt, r_in, height, span, bottom=False, stretch=1.0, t=20):
-    """Set each letter upright on its own radius, spread to fill span degrees."""
-    k = height / 100
-    L = [cap(c, t) for c in txt]
-    wid = [w * k * stretch for w, _ in L]
-    rm = r_in + height / 2
-    gap = (math.radians(span) * rm - sum(wid)) / (len(txt) - 1)
-    x, out = -math.radians(span) * rm / 2, []
-    for (w, g), d in zip(L, wid):
-        a = (x + d / 2) / rm
-        g = af.scale(af.translate(hand(g), -w / 2, 0), k * stretch, k, origin=(0, 0))
-        if bottom:
-            g = af.rotate(af.translate(g, 0, -(r_in + height)), a, origin=(0, 0), use_radians=True)
-        else:
-            g = af.rotate(af.translate(g, 0, r_in), -a, origin=(0, 0), use_radians=True)
-        out.append(g)
-        x += d + gap
-    return unary_union(out)
+@lru_cache
+def glyph(ch, which):
+    """A letter's outline, 100 high, centred on x = 0."""
+    if ch == "N" and which == RING:     # the font's own N is so heavy that its notches make the straight stems look bowed
+        n = Polygon([(-50, 0), (-50, 100), (-19, 100), (22, 27), (22, 100), (50, 100), (50, 0), (19, 0), (-22, 73), (-22, 0)])
+        return af.scale(n, which[2], 1, origin=(0, 0))
+    glyphs, cmap, high = face(which)
+    pen = DecomposingRecordingPen(glyphs)
+    glyphs[cmap[ord(ch)]].draw(pen)
+    rings, cur = [], []
+    for op, a in pen.value:
+        if op == "moveTo":
+            cur = [a[0]]
+        elif op == "lineTo":
+            cur.append(a[0])
+        elif op == "qCurveTo":
+            pts = list(a)
+            for i in range(len(pts) - 1):
+                c = pts[i]
+                e = pts[i + 1] if i == len(pts) - 2 else ((c[0] + pts[i + 1][0]) / 2, (c[1] + pts[i + 1][1]) / 2)
+                p = cur[-1]
+                cur += [tuple((1 - u) ** 2 * p[d] + 2 * u * (1 - u) * c[d] + u * u * e[d] for d in (0, 1)) for u in np.linspace(0, 1, 13)[1:]]
+        elif op in ("closePath", "endPath") and len(cur) > 2:
+            rings.append(Polygon(cur).buffer(0))
+    g = Polygon()
+    for p in sorted(rings, key=lambda p: -p.area):          # counters are the rings that lie inside a letter
+        g = g.difference(p) if g.contains(p.representative_point()) else g.union(p)
+    x0, _, x1, _ = g.bounds
+    return af.scale(af.translate(g, -(x0 + x1) / 2, 0), 100 / high * which[2], 100 / high, origin=(0, 0))
+
+
+def reach(g):
+    """How far a letter reaches left and right at each height (nan where it is absent)."""
+    out = np.full((2, 48), np.nan)
+    for i, y in enumerate(np.linspace(3, 97, 48)):
+        hit = g.intersection(LineString([(-300, y), (300, y)]))
+        if not hit.is_empty:
+            out[:, i] = hit.bounds[0], hit.bounds[2]
+    return out
+
+
+def spaced(txt, shapes, white, word):
+    """Positions that give every pair of letters the same white area between them, centred on 0.
+
+    white is the average gap wanted between the two outlines. Deep recesses (beside a T or an A) only count to a
+    limit, as the eye reads them, and no pair may close up beyond a floor.
+    """
+    limit, floor = white + 14, .25 * white
+    pos, prev = [0.0], None
+    gaps = [word if i and txt[i - 1] == " " else 0 for i, c in enumerate(txt) if c != " "]
+    sides = [reach(g) for g in shapes]
+    for a, b, extra in zip(sides, sides[1:], gaps[1:]):
+        right = np.where(np.isnan(a[1]), np.nanmax(a[1]) - limit, a[1])
+        left = np.where(np.isnan(b[0]), np.nanmin(b[0]) + limit, b[0])
+        lo, hi = -50.0, 300.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            gap = mid + left - right
+            lo, hi = (lo, mid) if np.minimum(gap, limit).mean() >= white and gap.min() >= floor else (mid, hi)
+        pos.append(pos[-1] + hi + extra)
+    start, end = np.nanmin(sides[0][0]), pos[-1] + np.nanmax(sides[-1][1])
+    return [p - (start + end) / 2 for p in pos], end - start
+
+
+def around(txt, r_in, height, white, bottom=False, word=22, which=RING):
+    """Letters set round the ring. Each stays as drawn, square and upright, and is only turned to face the centre.
+
+    The white between them is measured along the curve, where straight letters close up at the foot and open at the top.
+    """
+    k, rm = height / 100, r_in + height / 2
+    base = -(r_in + height) if bottom else r_in
+    letters = [af.translate(af.scale(glyph(c, which), k, k, origin=(0, 0)), 0, base) for c in txt.replace(" ", "")]
+
+    def unroll(a):
+        r = np.hypot(a[:, 0], a[:, 1])
+        return np.c_[np.arctan2(a[:, 0], np.abs(a[:, 1])) * rm / k, ((r_in + height - r) if bottom else (r - r_in)) / k]
+    pos, wide = spaced(txt, [shapely.transform(g.segmentize(2), unroll) for g in letters], white, word)
+    turn = [math.degrees(p * k / rm) * (1 if bottom else -1) for p in pos]
+    return unary_union([af.rotate(g, a, origin=(0, 0)) for g, a in zip(letters, turn)]), math.degrees(wide * k / rm)
+
+
+def line(txt, height, white, y, word=34, which=PLAQUE):
+    shapes = [glyph(c, which) for c in txt.replace(" ", "")]
+    pos, _ = spaced(txt, shapes, white, word)
+    g = unary_union([af.translate(s, p, 0) for s, p in zip(shapes, pos)])
+    return af.translate(af.scale(g, height / 100, height / 100, origin=(0, 0)), 0, y)
 
 
 # ---------------------------------------------------------------- output
@@ -181,9 +212,13 @@ def scenic():
     plaque = box(-154, -254, 154, -168)
     drawn = trace("scene-ink.png", r, plaque)
     gold, red = trace("scene-gold.png", r), trace("scene-red.png", r)
-    words = [around("UINTAH &", 335, 124, 150, stretch=1.28), around("WESTERN", 335, 124, 134, bottom=True, stretch=1.28)]
-    dots = [Point(s * 397, -34).buffer(17) for s in (-1, 1)]
-    slog = [af.translate(straight("ROUTE OF", 26, 20, 17, 1.12), 0, -204), af.translate(straight("THE CANYONS", 26, 20, 17, 1.12), 0, -243)]
+    top, a_top = around("UINTAH", 338, 118, 36)
+    bot, a_bot = around("& WESTERN", 338, 118, 26, bottom=True)
+    words = [top, bot]
+    side = math.radians((a_top / 2 + 180 - a_bot / 2) / 2)          # dots halfway between the words
+    dots = [Point(s * 397 * math.sin(side), 397 * math.cos(side)).buffer(25) for s in (-1, 1)]
+    print(f"UINTAH {a_top:.0f} deg, & WESTERN {a_bot:.0f} deg")
+    slog = [line("ROUTE OF", 21, 30, -203), line("THE CANYONS", 21, 30, -241)]
 
     def build(name, ring, ink, sand, coach):
         svg(name, [(disc(R), ink), (disc(R - 20), CREAM), (disc(R - 31), ring), (disc(IN + 10), CREAM), (disc(IN), ink),
@@ -192,6 +227,8 @@ def scenic():
                    (unary_union(slog), ink), (unary_union(words + dots), CREAM)], "Uintah &amp; Western, Route of the Canyons")
     build("uw-herald-scenic.svg", RED, BLACK, SAND, RED)
     build("uw-herald-scenic-black.svg", BLACK, BLACK, CREAM, CREAM)
+    # what stands proud of the plate on the pressed-metal version (see metal.py)
+    return unary_union(words + dots), [disc(R).difference(disc(R - 31)), disc(IN + 10).difference(disc(IN - 8))]
 
 
 # ---------------------------------------------------------------- speed lettering: x-height 66, capitals 100
@@ -221,7 +258,7 @@ def low(ch, t=16):
     if ch == "r":
         return 38, J([box(0, 0, t, X), st([(h, 34)] + arc(28, 32, 28 - h, 34 - h, 165, 80, n=14), t)])
     if ch == "&":
-        return 62, af.scale(cap("&", 21)[1], .78, .78, origin=(0, 0))
+        return 62, af.scale(ampersand(21), .78, .78, origin=(0, 0))
 
 
 def spur(length, thick, y=100, x=8):
@@ -250,5 +287,6 @@ def speed():
             svg(f"{base}{suffix}.svg", [(g, col)], "Uintah &amp; Western")
 
 
-scenic()
-speed()
+if __name__ == "__main__":
+    scenic()
+    speed()
