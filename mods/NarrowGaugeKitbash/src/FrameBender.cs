@@ -24,7 +24,7 @@ namespace NarrowGaugeKitbash
     /// plates between the wheels).
     /// Skipped: the wheelsets and their parts, brake meshes (BrakeNarrower moves them in with the wheels), our
     /// generated parts, and skinned meshes. tools/frame_sim.py simulates this offline.
-    internal static class FrameBender
+    internal static partial class FrameBender
     {
         private const float InnerX = 0.15f;     // nearer the centreline than this nothing moves
         private const float Gap = 0.03f;        // inboard pieces end this far inside the moved wheel back

@@ -27,6 +27,10 @@ namespace NarrowGaugeKitbash
         internal static float Delta { get; private set; } = (StandardGauge - GaugeRegistration.ThreeFoot) / 2f;
 
         internal static void UseGauge(float gauge) => Delta = (StandardGauge - gauge) / 2f;
+
+        /// Inside frames (FrameBender.PullIn): the wheelset goes in whole, crank pins and counterweights with it, as the
+        /// rods and cylinders follow. Set with the gauge, before narrowing.
+        internal static bool Inside { get; set; }
         private const float MinFrameSpace = 0.14f;  // room between the moved wheel and the outboard parts: the stock frame bends out into it
         private const float SlabSlackIn = 0.02f;
         private const float SlabSlackOut = 0.03f;   // hub bosses sit slightly proud of the tyre
@@ -34,7 +38,7 @@ namespace NarrowGaugeKitbash
 
         // Keyed by mesh and body: an articulated loco's engines can share a driver mesh
         // while sitting differently in their own bodies (body "body" vs engine set "front").
-        private static readonly Dictionary<(Mesh, string, float), NarrowResult> Cache = new Dictionary<(Mesh, string, float), NarrowResult>();
+        private static readonly Dictionary<(Mesh, string, float, bool), NarrowResult> Cache = new Dictionary<(Mesh, string, float, bool), NarrowResult>();
 
         /// Narrows driver wheelsets (with the stock frame bent out and generated cranks) and other wheelsets
         /// (pony/trailing trucks: wheels only).
@@ -56,7 +60,7 @@ namespace NarrowGaugeKitbash
                 if (!isDriver && dia == 0f) continue;
                 // Other meshes turning with this wheelset (G-16: wheel centres and counterweights are separate).
                 List<MeshFilter> parts = FindCompanions(body, mf, dia, all);
-                var key = (src, body.name, Delta);
+                var key = (src, body.name, Delta, Inside);
                 if (!Cache.TryGetValue(key, out NarrowResult res))
                 {
                     var input = new List<(Mesh, Matrix4x4)> { (src, BodyFromMesh(body, mf)) };
@@ -82,6 +86,12 @@ namespace NarrowGaugeKitbash
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
+            if (Inside)
+            {
+                FrameBender.PullIn(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
+                if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
+                return;
+            }
             FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             FrameBender.TuckTrucks(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             OutsideFrameBuilder.Build(body, lod0, framePaint);
@@ -313,6 +323,7 @@ namespace NarrowGaugeKitbash
                             }
                             break;
                     }
+                    if (Inside) newAx = ax < ti - SlabSlackIn ? ax * (ti - SlabSlackIn - Delta) / (ti - SlabSlackIn) : ax - Delta;
                     moved[i].x = sign * newAx;
                     if (newAx != ax)
                         raws[part[i]].SetPosition(i - offset[part[i]], local[i] + meshFromBodyPart[part[i]].MultiplyVector(new Vector3(sign * (newAx - ax), 0f, 0f)));

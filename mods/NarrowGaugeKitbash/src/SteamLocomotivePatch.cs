@@ -26,6 +26,8 @@ namespace NarrowGaugeKitbash
                 if (!GaugeRegistration.TryGet(id, out GaugeRegistration.Entry entry) || !entry.IsSteamLoco) return;
                 if (!(__instance.Definition is SteamLocomotiveDefinition def)) return;
                 WheelsetNarrower.UseGauge(entry.Gauge);
+                WheelsetNarrower.Inside = FrameChoice.IsInside(__instance);
+                FrameChoice.Watch(__instance);
                 // The T-17 reads as too long in the wheelbase for narrow gauge; as a 4-4-0 it looks right.
                 // Its definition declares two drivers (Data.rl); the model still has three, and the front one is hidden.
                 bool dropFrontDriver = GaugeRegistration.ModelBase(id) == An17;
