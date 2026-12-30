@@ -7,7 +7,7 @@ namespace NarrowGaugeKitbash
     /// and their registration with the base mod (dibujaron/narrow-gauge). Unregistered cars count as standard gauge
     /// and derail on narrow track, so a new definition in Data.rl must be listed here, tenders included.
     ///
-    /// Locos and tenders come in 3 ft and 3 ft 6 in, rolling stock also in metre. The 3 ft versions keep the ids
+    /// Everything comes in 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids
     /// 0.1.x shipped with (saves name them), metre adds "-metre" and 3 ft 6 in "-3ft6in". Families (one list entry, see the base mod's README):
     ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in, metre and 3 ft
     ///   shortened Pullmans    the 3 ft version is the main; they are different cars from the stock coach
@@ -74,7 +74,7 @@ namespace NarrowGaugeKitbash
             ("rr/ne-caboose03", "dibujaron/ne-caboose03-31ft-n3", "dibujaron/ne-caboose03-31ft"),  // the 31 ft caboose
         };
 
-        /// Rolling stock gauges besides 3 ft: id suffix and gauge.
+        /// Gauges besides 3 ft: id suffix and gauge.
         private static readonly (string suffix, float gauge)[] OtherGauges = { ("-3ft6in", Cape), ("-metre", Metre) };
 
         static GaugeRegistration()
@@ -110,7 +110,7 @@ namespace NarrowGaugeKitbash
         private static void AddLoco(string id, string stock, bool steam)
         {
             Add(id, stock, ThreeFoot, null, steam);
-            Add(id + "-3ft6in", stock, Cape, id, steam);
+            foreach (var g in OtherGauges) Add(id + g.suffix, stock, g.gauge, id, steam);
         }
 
         private static void Add(string id, string stock, float gauge, string family, bool steam) =>
