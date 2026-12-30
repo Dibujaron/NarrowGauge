@@ -1,6 +1,6 @@
 # Narrow Gauge Kitbash
 
-`dibujaron/narrow-gauge-kitbash`: base-game steam locos rebuilt for 3 ft gauge, outside-frame style, the way a narrow-gauge shop would rebuild second-hand standard-gauge engines.
+`dibujaron/narrow-gauge-kitbash`: base-game steam locos rebuilt for 3 ft and 3 ft 6 in (Cape) gauge, outside-frame style, the way a narrow-gauge shop would rebuild second-hand standard-gauge engines.
 
 | Stock | Kitbash | |
 |---|---|---|
@@ -15,14 +15,14 @@
 | S-23 (0-6-0) | Sn-23 | switcher, with its slope-back tender |
 | K-28T (2-8-2T) | Kn-28T | logging tank engine, no tender |
 
-How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU readback, so non-readable bundle meshes work), moves the wheels in to 3 ft, keeps counterweights and crank pins outboard, bends the stock frame out past the wheels as the outside frame, and generates Hartford-style cranks. Brake shoes and pony/trailing wheels move in too. Nothing from the game is redistributed. Design notes: `docs/kitbash-anatomy.md`.
+How it works: when a loco's model loads, the mod copies its wheelset meshes (GPU readback, so non-readable bundle meshes work), moves the wheels in to the gauge, keeps counterweights and crank pins outboard, bends the stock frame out past the wheels as the outside frame, and generates Hartford-style cranks. Brake shoes and pony/trailing wheels move in too. Nothing from the game is redistributed. Design notes: `docs/kitbash-anatomy.md`.
 
 **Gauges (0.2.0).** Locos are 3 ft and 3 ft 6 in (below). Freight cars, cabooses and the shortened Pullmans also come in 3 ft 6 in (Cape) and, since 0.3.0, metre. Each is one entry in the placer and the equipment window, through the base mod's gauge families (>= 0.8.0): the placer puts down the version for the track clicked, and the equipment window sells the version for the delivery interchange's track.
 - Freight cars and cabooses: the stock car is the main, so a hopper is one entry offering standard, 3 ft 6 in, metre and 3 ft. If the stock car has no price (flatcars, the ore hopper), only the narrow gauges are for sale.
 - Shortened Pullmans: the 3 ft version is the main; they are different cars from the stock coach. Names are short enough to read in the lists ("Pullman Coach, 42 ft").
 - Ids: the 3 ft ids are unchanged from 0.1.x (saves name them). Cape versions add `-3ft6in`, metre versions `-metre`; the 42 ft Pullmans at those gauges are `-12w-3ft6in` and `-12w-metre`.
 - `GaugeRegistration.cs` lists every definition `Scripts/Data.rl` makes, with its gauge, stock source and family. The narrowers, `TruckPatch`, `CarShortener` and `StockOptionSharing` all read that table, so a new definition goes in both places. The narrowing amount (`WheelsetNarrower.Delta`) follows each car's gauge, and the mesh caches key on it.
-- **Cape locos (2026-12-30).** Every loco also comes in 3 ft 6 in, with its tenders, as families whose main is the 3 ft one. Cape was tried and dropped on 2026-12-11 because the narrowed drivers landed in the stock frame plates; since 0.6.0 the frame bends out past them, and it fits at Cape too. No metre locos (author), and none at 2 ft, where standard-width bodies on wheels ~0.41 m further in look wrong.
+- **Cape locos (0.10.0).** Every loco also comes in 3 ft 6 in, with its tenders, as families whose main is the 3 ft one. Cape was tried and dropped on 2026-12-11 because the narrowed drivers landed in the stock frame plates; since 0.6.0 the frame bends out past them, and it fits at Cape too. No metre locos (author), and none at 2 ft, where standard-width bodies on wheels ~0.41 m further in look wrong.
 
 Status (0.1.0):
 - The kitbash locos are separate locos (`dibujaron/ls-262-gn16`, `ls-260-gn24`, `ls-440-an17`, `ls-280-cn25`, `ls-282-kn35`, `ls-462-pn18`, `ls-2442-ln27`, each with a `dibujaron/lt-…` tender). `Scripts/Data.rl` defines them as variants of the stock definitions (`definitions.modifyAs`), so they reuse the stock models and options; the stock locos are untouched.
