@@ -63,6 +63,7 @@ namespace NarrowGaugeKitbash
         {
             public float Z0, Z1, YTop, WheelTop, TyreInner, InTarget, Cut, Out0, Out1, OutEnd;
             public float RampZ = FrameBender.RampZ, RampY = FrameBender.RampY;
+            public List<Vector2> Trucks = new List<Vector2>(); // z spans of the pony and trailing wheels
             public bool InOnly; // a pony or trailing truck: everything is squeezed in behind the wheels
             public List<Vector3> Discs = new List<Vector3>(); // (axle y, axle z, radius)
             public string Key => $"{Z0:F3},{Z1:F3},{YTop:F3},{TyreInner:F3},{Cut:F4},{Out0:F3},{Out1:F3},{RampZ:F3},{InOnly}";
@@ -72,7 +73,7 @@ namespace NarrowGaugeKitbash
         private static readonly Dictionary<string, Sample> Samples = new Dictionary<string, Sample>();
         private static readonly Dictionary<string, float> Cuts = new Dictionary<string, float>();
 
-        public static FramePaint Apply(Transform body, string label, List<(MeshFilter mf, NarrowResult res)> drivers, HashSet<Mesh> skip)
+        public static FramePaint Apply(Transform body, string label, List<(MeshFilter mf, NarrowResult res)> drivers, List<(MeshFilter mf, NarrowResult res)> truckWheels, HashSet<Mesh> skip)
         {
             if (drivers.Count == 0) return null;
             var zone = new Zone { Z0 = float.MaxValue, Z1 = float.MinValue, WheelTop = float.MinValue, TyreInner = float.MaxValue };
@@ -86,6 +87,11 @@ namespace NarrowGaugeKitbash
                 faceMax = Mathf.Max(faceMax, Mathf.Max(res.NewOuterFace, res.WheelReach)); // hubs stand up to 35 mm proud of the tyre (K-35, D-46)
                 hubMin = Mathf.Min(hubMin, res.OutboardLimit);
                 if (!zone.Discs.Exists(d => Mathf.Abs(d.y - axle.z) < 0.05f)) zone.Discs.Add(new Vector3(axle.y, axle.z, res.RMax));
+            }
+            foreach (var (mf, res) in truckWheels)
+            {
+                float z = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal)).z;
+                zone.Trucks.Add(new Vector2(z - res.RMax, z + res.RMax));
             }
             zone.YTop = zone.WheelTop + AboveWheel;
             zone.InTarget = zone.TyreInner - WheelsetNarrower.Delta - Gap;
@@ -385,7 +391,15 @@ namespace NarrowGaugeKitbash
                 // Tear: an inner face (centroid inside the cut) touching the cut and overlapping a wheel disc gets its
                 // own copies of the cut vertices, which stay inside; the outer faces keep the originals, which go out.
                 var weight = new List<float>(pos.Count);
-                foreach (Vector3 p in pos) weight.Add(Weight(p, z));
+                // A piece wholly outside the drivers that reaches a pony or trailing wheel is the truck's, not the frame's
+                // (the P-18's pony truck is within the ramp): bent out, it would land in that wheel. TuckTrucks moves it.
+                var zSpan = new Dictionary<int, Vector2>();
+                for (int v = 0; v < n0; v++)
+                    zSpan[isl[v]] = zSpan.TryGetValue(isl[v], out Vector2 s) ? new Vector2(Mathf.Min(s.x, pos[v].z), Mathf.Max(s.y, pos[v].z)) : new Vector2(pos[v].z, pos[v].z);
+                var ofTruck = new HashSet<int>();
+                foreach (var kv in zSpan)
+                    if ((kv.Value.x > z.Z1 || kv.Value.y < z.Z0) && z.Trucks.Exists(t => kv.Value.x < t.y && kv.Value.y > t.x)) ofTruck.Add(kv.Key);
+                for (int v = 0; v < pos.Count; v++) weight.Add(ofTruck.Contains(island[v]) ? 0f : Weight(pos[v], z));
                 var forceIn = new List<bool>(new bool[pos.Count]);
                 var dup = new Dictionary<int, int>();
                 int torn = 0;

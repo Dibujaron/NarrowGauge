@@ -224,7 +224,13 @@ def bend(W, F, z):
     for axis, val, sg in planes:
         T = V[F]; near = (T[:, :, 2].max(1) >= z['z0'] - RZ - 0.01) & (T[:, :, 2].min(1) <= z['z1'] + RZ + 0.01) & (T[:, :, 1].min(1) <= z['ytop'] + RY + 0.01)
         V, F, isl, oncut = split(V, F, sg * V[:, axis] - val, isl, oncut, axis == 0, near)
-    w = weight(V, z); forcein = np.zeros(len(V), bool); dup = {}; extra = []
+    w = weight(V, z)
+    if not z.get('inonly'):  # pieces wholly outside the drivers that reach a truck wheel belong to the truck
+        zlo = np.full(n, 99.0); np.minimum.at(zlo, lab, W[:, 2]); zhi = np.full(n, -99.0); np.maximum.at(zhi, lab, W[:, 2])
+        own = np.zeros(n, bool)
+        for ay, az, r in z['truckprof']: own |= (zlo < az + r) & (zhi > az - r)
+        w = np.where((own & ((zlo > z['z1']) | (zhi < z['z0'])))[isl], 0, w)
+    forcein = np.zeros(len(V), bool); dup = {}; extra = []
     F = F.copy()
     for t in np.where(oncut[F].any(1))[0]:
         tri = F[t]; T = V[tri]

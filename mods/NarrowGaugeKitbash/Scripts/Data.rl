@@ -37,7 +37,7 @@ func retender(item, pairs) {
     item["definition"]["tenders"] = fresh
 }
 
-// Gauges: locos are 3 ft, three of them also 3 ft 6 in; rolling stock is 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped
+// Gauges: locos are 3 ft and 3 ft 6 in; rolling stock is 3 ft, metre and 3 ft 6 in. The 3 ft versions keep the ids 0.1.x shipped
 // with; the others add a suffix. Their names add the gauge,
 // as only the family's main shows in the placer and equipment window (GaugeRegistration.cs, which must list every
 // definition made here). gauge: [id suffix, name suffix, label for descriptions].
@@ -421,9 +421,8 @@ func modifyDefinitions(definitions) {
     oreGondola(definitions, Cape)
     oreGondola(definitions, Metre)
 
-    // Every loco comes in 3 ft. The first Cape (3 ft 6 in) ones are the Gn-16, Cn-25 and Kn-35, being tried since the
-    // stock frame bends out past the wheels (0.6.0); before that the narrowed drivers landed in its plates. No metre or
-    // 2 ft locos. The Cape locos here must match CapeLocos in GaugeRegistration.cs.
+    // Every loco comes in 3 ft and 3 ft 6 in. Cape waited until the stock frame bent out past the wheels (0.6.0); before
+    // that the narrowed drivers landed in its plates. No metre or 2 ft locos.
     prairie(definitions, ThreeFoot)
     pacific(definitions, ThreeFoot)
     consolidation(definitions, ThreeFoot)
@@ -432,4 +431,6 @@ func modifyDefinitions(definitions) {
     prairie(definitions, Cape)
     consolidation(definitions, Cape)
     mikado(definitions, Cape)
+    pacific(definitions, Cape)
+    otherLocos(definitions, Cape)
 }

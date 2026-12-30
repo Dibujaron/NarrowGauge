@@ -8,7 +8,7 @@ namespace NarrowGaugeKitbash
     /// and their registration with the base mod (dibujaron/narrow-gauge). Unregistered cars count as standard gauge
     /// and derail on narrow track, so a new definition in Data.rl must be listed here, tenders included.
     ///
-    /// Locos and tenders are 3 ft, and some also 3 ft 6 in (CapeLocos). Rolling stock also comes in metre and 3 ft 6 in: the 3 ft versions keep the ids
+    /// Locos and tenders come in 3 ft and 3 ft 6 in, rolling stock also in metre. The 3 ft versions keep the ids
     /// 0.1.x shipped with (saves name them), metre adds "-metre" and 3 ft 6 in "-3ft6in". Families (one list entry, see the base mod's README):
     ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in, metre and 3 ft
     ///   shortened Pullmans    the 3 ft version is the main; they are different cars from the stock coach
@@ -27,7 +27,8 @@ namespace NarrowGaugeKitbash
 
         private static readonly Dictionary<string, Entry> ById = new Dictionary<string, Entry>(StringComparer.Ordinal);
 
-        /// Kitbash locos: stock loco, stock tender, kitbash loco, kitbash tender (3 ft ids). At 2 ft the standard-width
+        /// Kitbash locos: stock loco, stock tender, kitbash loco, kitbash tender (3 ft ids; the 3 ft 6 in
+        /// ones add "-3ft6in"). At 2 ft the standard-width
         /// bodies look wrong (tried 2026-12-11). Keep in step with Scripts/Data.rl.
         private static readonly (string stock, string stockTender, string loco, string tender)[] Locos =
         {
@@ -41,15 +42,6 @@ namespace NarrowGaugeKitbash
             ("rr/ls-2100-d46", "rr/lt-2100-d46", "dibujaron/ls-2100-dn46", "dibujaron/lt-2100-dn46"),
             ("rr/ls-060-s23", "rr/lt-060-s23", "dibujaron/ls-060-sn23", "dibujaron/lt-060-sn23"),
             ("rr/ls-282-k28t", null, "dibujaron/ls-282-kn28t", null),  // tank engine
-        };
-
-        /// The 3 ft ids of the locos and tenders that also come in 3 ft 6 in ("<id>-3ft6in"). The Gn-16 takes the An-17's
-        /// tender too, so that one is here without its engine.
-        private static readonly HashSet<string> CapeLocos = new HashSet<string>(StringComparer.Ordinal)
-        {
-            "dibujaron/ls-262-gn16", "dibujaron/lt-262-gn16", "dibujaron/lt-460-an17",
-            "dibujaron/ls-280-cn25", "dibujaron/lt-280-cn25",
-            "dibujaron/ls-282-kn35", "dibujaron/lt-282-kn35",
         };
 
         /// Freight cars and cabooses on narrowed trucks: rr/<name> -> dibujaron/<name>-n3, -metre and -3ft6in.
@@ -111,7 +103,7 @@ namespace NarrowGaugeKitbash
         private static void AddLoco(string id, string stock, bool steam)
         {
             Add(id, stock, ThreeFoot, null, steam);
-            if (CapeLocos.Contains(id)) Add(id + "-3ft6in", stock, Cape, id, steam);
+            Add(id + "-3ft6in", stock, Cape, id, steam);
         }
 
         private static void Add(string id, string stock, float gauge, string family, bool steam) =>

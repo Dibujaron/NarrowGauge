@@ -82,7 +82,7 @@ namespace NarrowGaugeKitbash
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
-            FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, wheelMeshes);
+            FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             FrameBender.TuckTrucks(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             OutsideFrameBuilder.Build(body, lod0, framePaint);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
