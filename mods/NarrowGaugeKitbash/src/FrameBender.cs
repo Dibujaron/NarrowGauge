@@ -28,7 +28,7 @@ namespace NarrowGaugeKitbash
     {
         private const float InnerX = 0.15f;     // nearer the centreline than this nothing moves
         private const float Gap = 0.03f;        // inboard pieces end this far inside the moved wheel back
-        private const float OuterGap = 0.012f;  // frame clear of the moved wheel's outer face
+        private const float OuterGap = 0.012f;  // frame clear of the moved wheel's furthest part (tyre, hub or spokes)
         private const float CrankGap = 0.006f;  // frame clear of the crank hubs (OutboardLimit)
         private const float InBlend = 0.10f;    // squeeze-in: |x| beyond the old wheel back over which the map fades
         private const float RampZ = 0.35f;
@@ -62,8 +62,10 @@ namespace NarrowGaugeKitbash
         private sealed class Zone
         {
             public float Z0, Z1, YTop, WheelTop, TyreInner, InTarget, Cut, Out0, Out1, OutEnd;
+            public float RampZ = FrameBender.RampZ, RampY = FrameBender.RampY;
+            public bool InOnly; // a pony or trailing truck: everything is squeezed in behind the wheels
             public List<Vector3> Discs = new List<Vector3>(); // (axle y, axle z, radius)
-            public string Key => $"{Z0:F3},{Z1:F3},{YTop:F3},{TyreInner:F3},{Cut:F4},{Out0:F3},{Out1:F3}";
+            public string Key => $"{Z0:F3},{Z1:F3},{YTop:F3},{TyreInner:F3},{Cut:F4},{Out0:F3},{Out1:F3},{RampZ:F3},{InOnly}";
         }
 
         private static readonly Dictionary<string, Mesh> Cache = new Dictionary<string, Mesh>();
@@ -81,7 +83,7 @@ namespace NarrowGaugeKitbash
                 zone.Z0 = Mathf.Min(zone.Z0, axle.z - res.RMax); zone.Z1 = Mathf.Max(zone.Z1, axle.z + res.RMax);
                 zone.WheelTop = Mathf.Max(zone.WheelTop, axle.y + res.RMax);
                 zone.TyreInner = Mathf.Min(zone.TyreInner, res.TyreInner);
-                faceMax = Mathf.Max(faceMax, res.NewOuterFace);
+                faceMax = Mathf.Max(faceMax, Mathf.Max(res.NewOuterFace, res.WheelReach)); // hubs stand up to 35 mm proud of the tyre (K-35, D-46)
                 hubMin = Mathf.Min(hubMin, res.OutboardLimit);
                 if (!zone.Discs.Exists(d => Mathf.Abs(d.y - axle.z) < 0.05f)) zone.Discs.Add(new Vector3(axle.y, axle.z, res.RMax));
             }
@@ -141,6 +143,66 @@ namespace NarrowGaugeKitbash
             return paint;
         }
 
+        private const float TruckAbove = 0.05f, TruckRampZ = 0.25f, TruckRampY = 0.15f, TruckJoin = 0.60f;
+
+        /// Pony and trailing trucks. Their frames, axle boxes and springs sit inside the wheels, at |x| up to ~0.65, just
+        /// where the narrowed wheels land, so within a truck's wheels everything is squeezed in behind them (author,
+        /// 2026-12-30: until then the wheels went in and the truck frame stayed, cutting through them). Runs after Apply;
+        /// the ramp stops short of the drivers, whose frame has gone out.
+        public static void TuckTrucks(Transform body, string label, List<(MeshFilter mf, NarrowResult res)> drivers, List<(MeshFilter mf, NarrowResult res)> wheels, HashSet<Mesh> skip)
+        {
+            float d0 = float.MaxValue, d1 = float.MinValue;
+            foreach (var (mf, res) in drivers)
+            {
+                float z = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal)).z;
+                d0 = Mathf.Min(d0, z - res.RMax); d1 = Mathf.Max(d1, z + res.RMax);
+            }
+            var axles = new List<(Vector3 disc, float tyreInner)>();
+            foreach (var (mf, res) in wheels)
+            {
+                Vector3 a = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal));
+                int same = axles.FindIndex(x => Mathf.Abs(x.disc.y - a.z) < 0.05f);
+                if (same < 0) axles.Add((new Vector3(a.y, a.z, res.RMax), res.TyreInner));
+                else axles[same] = (new Vector3(axles[same].disc.x, axles[same].disc.y, Mathf.Max(axles[same].disc.z, res.RMax)), Mathf.Min(axles[same].tyreInner, res.TyreInner));
+            }
+            axles.Sort((a, b) => a.disc.y.CompareTo(b.disc.y));
+            for (int i = 0; i < axles.Count;)
+            {
+                var zone = new Zone { InOnly = true, Z0 = float.MaxValue, Z1 = float.MinValue, WheelTop = float.MinValue, TyreInner = float.MaxValue, RampY = TruckRampY };
+                do
+                {
+                    Vector3 d = axles[i].disc;
+                    zone.Discs.Add(d);
+                    zone.Z0 = Mathf.Min(zone.Z0, d.y - d.z); zone.Z1 = Mathf.Max(zone.Z1, d.y + d.z);
+                    zone.WheelTop = Mathf.Max(zone.WheelTop, d.x + d.z);
+                    zone.TyreInner = Mathf.Min(zone.TyreInner, axles[i].tyreInner);
+                    i++;
+                } while (i < axles.Count && axles[i].disc.y - axles[i].disc.z - zone.Z1 < TruckJoin && !(zone.Z1 < d1 && axles[i].disc.y > d0));
+                float room = zone.Z0 >= d1 ? zone.Z0 - d1 : zone.Z1 <= d0 ? d0 - zone.Z1 : 0f;
+                zone.RampZ = drivers.Count == 0 ? TruckRampZ : Mathf.Clamp(room, 0.02f, TruckRampZ);
+                zone.YTop = zone.WheelTop + TruckAbove;
+                zone.InTarget = zone.TyreInner - WheelsetNarrower.Delta - Gap;
+                zone.Cut = zone.TyreInner; // where the map turns, so faces are split there
+                zone.OutEnd = zone.TyreInner + InBlend;
+                int seen = 0, changed = 0;
+                foreach (MeshFilter mf in body.GetComponentsInChildren<MeshFilter>(includeInactive: true))
+                {
+                    Mesh src = mf.sharedMesh;
+                    if (src == null || skip.Contains(src) || src.name.StartsWith("NarrowGauge", StringComparison.Ordinal)) continue;
+                    if (mf.name.StartsWith("NarrowGauge", StringComparison.Ordinal) || UnderBrakeRig(mf.transform, body)) continue;
+                    Matrix4x4 m = WheelsetNarrower.BodyFromMesh(body, mf);
+                    if (!Overlaps(src, m, zone)) continue;
+                    seen++;
+                    string key = src.GetInstanceID() + ":" + WheelsetNarrower.Delta.ToString("F4") + ":" + Key(m) + ":" + zone.Key;
+                    if (!Cache.TryGetValue(key, out Mesh res)) Cache[key] = res = Bend(src, m, zone, out _);
+                    if (res == null) continue;
+                    mf.sharedMesh = res;
+                    changed++;
+                }
+                Loader.Log($"{label}: truck tuck z [{zone.Z0:F2},{zone.Z1:F2}] ramp {zone.RampZ:F2}, {zone.Discs.Count} axles; |x| < {zone.TyreInner:F3} -> < {zone.InTarget:F3}: {changed} of {seen} meshes changed");
+            }
+        }
+
         /// The emptiest 5 mm of |x| (fewest vertices in the zone) between 0.29 and 0.21 m inside the old wheel
         /// back, nearest 0.25 m on a tie: the gap between the plates' inner face and what lies between them.
         private static float FindCut(List<(MeshFilter mf, Matrix4x4 m)> candidates, Zone z)
@@ -192,7 +254,7 @@ namespace NarrowGaugeKitbash
                 Vector3 p = m.MultiplyPoint3x4(c);
                 lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
             }
-            if (hi.z < z.Z0 - RampZ || lo.z > z.Z1 + RampZ || lo.y > z.YTop + RampY) return false;
+            if (hi.z < z.Z0 - z.RampZ || lo.z > z.Z1 + z.RampZ || lo.y > z.YTop + z.RampY) return false;
             float maxAbs = Mathf.Max(Mathf.Abs(lo.x), Mathf.Abs(hi.x));
             float minAbs = lo.x <= 0f && hi.x >= 0f ? 0f : Mathf.Min(Mathf.Abs(lo.x), Mathf.Abs(hi.x));
             return maxAbs > InnerX && minAbs < Mathf.Max(z.TyreInner + InBlend, z.OutEnd);
@@ -200,8 +262,8 @@ namespace NarrowGaugeKitbash
 
         private static float Weight(Vector3 p, Zone z)
         {
-            float wz = p.z < z.Z0 ? 1f - (z.Z0 - p.z) / RampZ : p.z > z.Z1 ? 1f - (p.z - z.Z1) / RampZ : 1f;
-            float wy = p.y > z.YTop ? 1f - (p.y - z.YTop) / RampY : 1f;
+            float wz = p.z < z.Z0 ? 1f - (z.Z0 - p.z) / z.RampZ : p.z > z.Z1 ? 1f - (p.z - z.Z1) / z.RampZ : 1f;
+            float wy = p.y > z.YTop ? 1f - (p.y - z.YTop) / z.RampY : 1f;
             return Mathf.Clamp01(wz) * Mathf.Clamp01(wy);
         }
 
@@ -285,7 +347,7 @@ namespace NarrowGaugeKitbash
                 {
                     Vector3 b = kv.Value;
                     float ab = Mathf.Abs(b.x);
-                    if (b.y > SandRail || top[kv.Key] < z.YTop || ab < z.TyreInner - 0.03f || ab > z.TyreInner + 0.25f) continue;
+                    if (z.InOnly || b.y > SandRail || top[kv.Key] < z.YTop || ab < z.TyreInner - 0.03f || ab > z.TyreInner + 0.25f) continue;
                     bool clear = true; float reach = float.MaxValue;
                     foreach (Vector3 d in z.Discs)
                     {
@@ -301,7 +363,7 @@ namespace NarrowGaugeKitbash
                     var (n, high, xMin, xMax) = kv.Value;
                     bool oneSide = xMin > 0f || xMax < 0f;
                     float aMin = oneSide ? Mathf.Min(Mathf.Abs(xMin), Mathf.Abs(xMax)) : 0f, aMax = Mathf.Max(Mathf.Abs(xMin), Mathf.Abs(xMax));
-                    bendsOut[kv.Key] = high < BodyShare * n || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend);
+                    bendsOut[kv.Key] = !z.InOnly && (high < BodyShare * n || (oneSide && aMin >= z.Cut - 0.005f && aMax <= z.TyreInner + InBlend));
                 }
                 var island = new List<int>(isl);
                 var onCut = new List<bool>(new bool[n0]);
@@ -313,9 +375,9 @@ namespace NarrowGaugeKitbash
                     Split(tris, pos, island, onCut, recipes, n0, z, p => p.z - (d.y - d.z), false);
                     Split(tris, pos, island, onCut, recipes, n0, z, p => p.z - (d.y + d.z), false);
                 }
-                foreach (float zp in new[] { z.Z0 - RampZ, z.Z0, z.Z1, z.Z1 + RampZ })
+                foreach (float zp in new[] { z.Z0 - z.RampZ, z.Z0, z.Z1, z.Z1 + z.RampZ })
                     Split(tris, pos, island, onCut, recipes, n0, z, p => p.z - zp, false);
-                foreach (float yp in new[] { z.YTop, z.YTop + RampY })
+                foreach (float yp in new[] { z.YTop, z.YTop + z.RampY })
                     Split(tris, pos, island, onCut, recipes, n0, z, p => p.y - yp, false);
                 Split(tris, pos, island, onCut, recipes, n0, z, p => p.x - z.Cut, true);
                 Split(tris, pos, island, onCut, recipes, n0, z, p => -p.x - z.Cut, true);
@@ -432,7 +494,7 @@ namespace NarrowGaugeKitbash
                 cache[key] = v;
                 return v;
             }
-            float zLo = z.Z0 - RampZ - 0.01f, zHi = z.Z1 + RampZ + 0.01f, yHi = z.YTop + RampY + 0.01f;
+            float zLo = z.Z0 - z.RampZ - 0.01f, zHi = z.Z1 + z.RampZ + 0.01f, yHi = z.YTop + z.RampY + 0.01f;
             for (int s = 0; s < tris.Length; s++)
             {
                 List<int> list = tris[s];

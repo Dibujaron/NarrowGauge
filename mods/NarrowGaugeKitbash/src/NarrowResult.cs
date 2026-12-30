@@ -27,6 +27,7 @@ namespace NarrowGaugeKitbash
         public Matrix4x4 MeshFromAxle;     // axle space -> mesh local, as measured (generated parts use this)
         public float TyreInner, SlabOuter; // wheel slab |x| before narrowing
         public float NewOuterFace;         // |x| of the moved wheel's outer face
+        public float WheelReach;           // |x| of the furthest part that moved in with the wheel: hubs and spokes can stand proud of the tyre
         public float OutboardLimit;        // |x| where the outboard parts (counterweight, crank pin) begin
         public float RMax;                 // wheel radius
         public CrankSide[] Sides = { new CrankSide(), new CrankSide() };

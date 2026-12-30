@@ -43,6 +43,7 @@ namespace NarrowGaugeKitbash
             int drivers = 0, others = 0, companions = 0;
             var lod0 = new List<(MeshFilter, NarrowResult)>();
             var allDrivers = new List<(MeshFilter mf, NarrowResult res)>();
+            var truckWheels = new List<(MeshFilter mf, NarrowResult res)>();
             var filters = body.GetComponentsInChildren<MeshFilter>(includeInactive: true);
             var all = new float[otherDiameters.Length + 1];
             all[0] = driverDiameter; Array.Copy(otherDiameters, 0, all, 1, otherDiameters.Length);
@@ -73,7 +74,7 @@ namespace NarrowGaugeKitbash
                     allDrivers.Add((mf, res));
                     if (!IsLowerLod(src.name)) lod0.Add((mf, res));
                 }
-                else others++;
+                else { others++; truckWheels.Add((mf, res)); }
             }
             Loader.Log($"{carIdentifier}: driver dia {driverDiameter:F3}: narrowed {drivers} driver meshes ({lod0.Count} full-detail), {others} pony/trailing meshes, {companions} companion meshes");
             if (dropFrontDriver) FrontDriverRemover.Apply(body, allDrivers, lod0);
@@ -82,6 +83,7 @@ namespace NarrowGaugeKitbash
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
             FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, wheelMeshes);
+            FrameBender.TuckTrucks(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             OutsideFrameBuilder.Build(body, lod0, framePaint);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
@@ -291,6 +293,7 @@ namespace NarrowGaugeKitbash
                 Matrix4x4 meshFromBody = meshFromBodyPart[0];
                 var counts = new int[4];
                 var moved = (Vector3[])pos.Clone();
+                float wheelReach = 0f;
                 for (int i = 0; i < n; i++)
                 {
                     float x = pos[i].x, sign = Mathf.Sign(x), ax = Mathf.Abs(x);
@@ -300,7 +303,7 @@ namespace NarrowGaugeKitbash
                     float newAx = ax;
                     switch (k)
                     {
-                        case Kind.Moves: newAx = ax - Delta; break;
+                        case Kind.Moves: newAx = ax - Delta; wheelReach = Mathf.Max(wheelReach, newAx); break;
                         case Kind.Welded: newAx = VertexMap(ax, ti, slabOuter); break;
                         case Kind.Outboard:
                             if (s.AbsXMin < outboardLimit)
@@ -319,6 +322,7 @@ namespace NarrowGaugeKitbash
                 {
                     Mesh = raw.ToMesh(src.name + "_narrow"),
                     NewOuterFace = newOuterFace,
+                    WheelReach = wheelReach,
                     OutboardLimit = outboardLimit,
                     RMax = rMax,
                     AxleLocal = meshFromBody.MultiplyPoint3x4(axleBody),
@@ -353,7 +357,7 @@ namespace NarrowGaugeKitbash
                 else { res.SteelUV = res.PaintUV; res.SteelSub = res.PaintSub; }
 
                 Loader.Log($"{src.name} (+{partCount - 1} parts): {n} verts, {stats.Count} islands, moves {counts[(int)Kind.Moves]}, outboard {counts[(int)Kind.Outboard]}, welded {counts[(int)Kind.Welded]}, fixed {counts[(int)Kind.Fixed]}; " +
-                           $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, limit {outboardLimit:F3}");
+                           $"R {rMax:F3}, tyre |x| [{ti:F3},{to:F3}], new outer {newOuterFace:F3}, reach {wheelReach:F3}, limit {outboardLimit:F3}");
                 for (int side = 0; side < 2; side++)
                 {
                     CrankSide cs = sides[side];

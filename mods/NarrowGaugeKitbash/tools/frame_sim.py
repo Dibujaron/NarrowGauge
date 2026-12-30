@@ -4,12 +4,13 @@ and reports how much non-wheel surface ends up inside the narrowed wheels. Optio
 
     python tools/frame_sim.py ls-280-c25 ls-282-k35 ...          (stock pack names)
     python tools/frame_sim.py --old ls-282-k35                    (also the pre-bend squeeze, for comparison)
+    python tools/frame_sim.py --gauge 1.0668 ls-282-k35           (3 ft 6 in; the default is 3 ft)
     python tools/frame_sim.py --render OUTDIR ls-282-k35          (side, three-quarter and section PNGs)
     python tools/frame_sim.py --lod 1 ls-260-g24                  (a lower-detail model; the game bends every LOD)
 
 Needs UnityPy, numpy, scipy; rendering needs numba and Pillow. Keep the constants in step with FrameBender.cs.
 The wheel faces are estimated from the tyre vertices, so the frame band can differ from the game's by a few mm
-(the game log's "frame bend" line has the real numbers). Clipping is measured on the mapped vertices (faces
+(the game log's "frame bend" line has the real numbers). Clipping is measured against the real wheel shape (hubs and spokes stand proud of the tyre), on the mapped vertices (faces
 twisted between moved and unmoved vertices count), unlike the old tools/clip_check.py, which mapped sample
 points and so missed them. Area is sampled at 2 cm, so tens of cm2 are noise.
 """
@@ -87,6 +88,7 @@ INNER, GAP, OUTER_GAP, CRANK_GAP, IN_BLEND = 0.15, 0.03, 0.012, 0.006, 0.10
 RZ, RY, ABOVE, BODY_ABOVE, DISC_MARGIN, EPS = 0.35, 0.20, 0.15, 0.50, 0.03, 1e-5
 SAND_RAIL, SAND_FULL, SAND_TOP, SAND_REACH = 0.20, 0.25, 0.55, 0.40  # FrameBender.Sand*: sand pipes' feet go in with the rail
 BODY_SHARE = 0.25  # share of a piece's vertices above the bar that makes it body (FrameBender.BodyShare)
+TRUCK_ABOVE, TRUCK_RZ, TRUCK_RY, TRUCK_JOIN = 0.05, 0.25, 0.15, 0.60  # FrameBender.TuckTrucks
 MIN_FRAME_SPACE, SLAB_SLACK_OUT = 0.14, 0.03   # WheelsetNarrower.cs
 LOD = 0
 BRAKES = r'/(Brake Rig[^/]*|[^/]*Brakes)/'
@@ -111,11 +113,14 @@ def setup(pack):
         axles.append((ay, az, r))
     axles = sorted(set((round(a, 2), round(b, 2), round(c, 3)) for a, b, c in axles))
     face = to + SLAB_SLACK_OUT - DELTA
-    z = dict(meshes=meshes, wheelpar={m[3] for m in drv}, axles=axles, dia=dia, ti=ti, to=to,
+    other = [w['diameter'] for i, w in enumerate(d['wheelsets']) if i != d['mainDriverIndex']]
+    for s in d.get('engineSets') or []: other += [w['diameter'] for i, w in enumerate(s['wheelsets']) if i != s.get('driverWheelsetIndex', 0)]
+    z = dict(other=other, meshes=meshes, wheelpar={m[3] for m in drv}, axles=axles, dia=dia, ti=ti, to=to,
              z0=min(a[1] - a[2] for a in axles), z1=max(a[1] + a[2] for a in axles),
              wtop=max(a[0] + a[2] for a in axles), face=face, hub=face + MIN_FRAME_SPACE)
     z['ytop'] = z['wtop'] + ABOVE; z['inT'] = ti - DELTA - GAP
-    z['out0'] = face + OUTER_GAP; z['out1'] = z['hub'] - CRANK_GAP; z['outEnd'] = max(ti + 0.10, z['out1'] + 0.06)
+    z['prof'] = wheel_profile(z); reach = max(hi[hi > 0].max() for lo, hi in z['prof'].values())
+    z['out0'] = max(face, reach) + OUTER_GAP; z['out1'] = z['hub'] - CRANK_GAP; z['outEnd'] = max(ti + 0.10, z['out1'] + 0.06)
     # The cut: emptiest 5 mm of |x| in [ti-0.29, ti-0.21], nearest ti-0.25 on a tie.
     xs = [np.abs(W[weight(W, z) > 0, 0]) for p, W, F, par in frame_meshes(z)]
     lo = ti - 0.29; h = np.zeros(16, int)
@@ -123,12 +128,57 @@ def setup(pack):
         b = np.floor((x - lo) / 0.005).astype(int); b = b[(b >= 0) & (b < 16)]; np.add.at(h, b, 1)
     best = min(range(16), key=lambda i: (h[i], abs(lo + (i + 0.5) * 0.005 - (ti - 0.25))))
     z['cut'] = lo + (best + 0.5) * 0.005
+    trucks(z, d)
     return z
 
+def truck_wheel(W, z):
+    return not wheelish(W, z['dia']) and any(wheelish(W, d) for d in z['other'])
+
+def trucks(z, d):
+    """Pony and trailing trucks (FrameBender.TuckTrucks): a squeeze-in zone per truck, and their wheels' swept shapes."""
+    axles = {}
+    for p, W, F, par in z['meshes']:
+        if not truck_wheel(W, z): continue
+        c = (W.min(0) + W.max(0)) / 2; R = (W[:, 1].max() - W[:, 1].min()) / 2; ax = np.abs(W[:, 0]); r = np.hypot(W[:, 1] - c[1], W[:, 2] - c[2])
+        ti = ax[(r > 0.9 * R) & (ax > 0.3)].min(); k = next((q for q in axles if abs(q - c[2]) < 0.05), c[2])
+        lo, hi = np.full(100, 9.0), np.zeros(100); P, _ = sample(W, F, 0.01); a = np.abs(P[:, 0]); m = a > ti - 0.02
+        b = (np.hypot(P[:, 1] - c[1], P[:, 2] - c[2]) * 100).astype(int).clip(0, 99); m &= b >= 12
+        np.minimum.at(lo, b[m], a[m] - DELTA); np.maximum.at(hi, b[m], a[m] - DELTA)
+        if k in axles: o = axles[k]; axles[k] = (c[1], max(R, o[1]), min(ti, o[2]), np.minimum(lo, o[3]), np.maximum(hi, o[4]))
+        else: axles[k] = (c[1], R, ti, lo, hi)
+    z['trucks'] = []; z['truckprof'] = {(a[0], k, a[1]): (a[3], a[4]) for k, a in axles.items()}
+    for k in sorted(axles):
+        y, R, ti = axles[k][:3]; t = z['trucks'][-1] if z['trucks'] else None
+        if t and k - R - t['z1'] < TRUCK_JOIN and not (t['z1'] < z['z1'] and k > z['z0']):
+            t.update(z1=k + R, wtop=max(t['wtop'], y + R), ti=min(t['ti'], ti)); t['axles'].append((y, k, R))
+        else: z['trucks'].append(dict(z0=k - R, z1=k + R, wtop=y + R, ti=ti, axles=[(y, k, R)]))
+    for t in z['trucks']:
+        room = t['z0'] - z['z1'] if t['z0'] >= z['z1'] else z['z0'] - t['z1'] if t['z1'] <= z['z0'] else 0
+        t.update(ytop=t['wtop'] + TRUCK_ABOVE, inT=t['ti'] - DELTA - GAP, cut=t['ti'], rz=min(max(room, 0.02), TRUCK_RZ), ry=TRUCK_RY, inonly=True, out0=0, out1=1, outEnd=t['ti'] + IN_BLEND)
+
+def wheel_profile(z):
+    """Per axle, the |x| range the moved wheel (tyre, spokes, hub: WheelsetNarrower's Kind.Moves) sweeps, by 1 cm of radius."""
+    ti, so = z['ti'], z['to'] + SLAB_SLACK_OUT
+    prof = {a: (np.full(100, 9.0), np.zeros(100)) for a in z['axles']}
+    for p, W, F, par in z['meshes']:
+        if not (par in z['wheelpar'] or wheelish(W, z['dia'])): continue
+        mid = (W[:, 2].min() + W[:, 2].max()) / 2; a = min(z['axles'], key=lambda q: abs(q[1] - mid))
+        lab = islands(W, F); ax = np.abs(W[:, 0]); r = np.hypot(W[:, 1] - a[0], W[:, 2] - a[1])
+        sector = ((np.degrees(np.arctan2(W[:, 2] - a[1], W[:, 1] - a[0])) + 180) / 10).astype(int).clip(0, 35)
+        for i in range(lab.max() + 1):
+            m = lab == i
+            if W[m, 0].min() < -0.1 and W[m, 0].max() > 0.1 or ax[m].min() < ti - 0.02: continue
+            whole = len(set(sector[m])) >= 34 and r[m].max() >= 0.5 * a[2] and ax[m].max() <= so + 0.06
+            if ax[m].max() > so and not whole: continue  # crank, counterweight: stays outboard
+            P, _ = sample(W, F[m[F].all(1)], 0.01); b = (np.hypot(P[:, 1] - a[0], P[:, 2] - a[1]) * 100).astype(int).clip(0, 99)
+            np.minimum.at(prof[a][0], b, np.abs(P[:, 0]) - DELTA); np.maximum.at(prof[a][1], b, np.abs(P[:, 0]) - DELTA)
+    return prof
+
 def frame_meshes(z):
-    return [m for m in z['meshes'] if not (m[3] in z['wheelpar'] or wheelish(m[1], z['dia']) or re.search(BRAKES, m[0]))]
+    return [m for m in z['meshes'] if not (m[3] in z['wheelpar'] or wheelish(m[1], z['dia']) or truck_wheel(m[1], z) or re.search(BRAKES, m[0]))]
 
 def weight(P, z):
+    RZ, RY = z.get('rz', globals()['RZ']), z.get('ry', globals()['RY'])
     wz = np.where(P[:, 2] < z['z0'], 1 - (z['z0'] - P[:, 2]) / RZ, np.where(P[:, 2] > z['z1'], 1 - (P[:, 2] - z['z1']) / RZ, 1))
     wy = np.where(P[:, 1] > z['ytop'], 1 - (P[:, 1] - z['ytop']) / RY, 1)
     return np.clip(wz, 0, 1) * np.clip(wy, 0, 1)
@@ -159,14 +209,16 @@ def split(V, F, s, isl, oncut, cutplane, near):
     return np.array(V), np.array(out, dtype=np.int64), np.array(isl), np.array(oncut)
 
 def bend(W, F, z):
+    RZ, RY = z.get('rz', globals()['RZ']), z.get('ry', globals()['RY'])
     lab = islands(W, F); n = lab.max() + 1
     top = np.full(n, -9.0); np.maximum.at(top, lab, W[:, 1])
     hi_n = np.bincount(lab, weights=(W[:, 1] >= z['wtop'] + BODY_ABOVE).astype(float), minlength=n); cnt = np.bincount(lab, minlength=n)
     xmin = np.full(n, 9.0); np.minimum.at(xmin, lab, W[:, 0]); xmax = np.full(n, -9.0); np.maximum.at(xmax, lab, W[:, 0])
     one = (xmin > 0) | (xmax < 0); amin = np.where(one, np.minimum(np.abs(xmin), np.abs(xmax)), 0); amax = np.maximum(np.abs(xmin), np.abs(xmax))
     goes_out = (hi_n < BODY_SHARE * cnt) | (one & (amin >= z['cut'] - 0.005) & (amax <= z['ti'] + IN_BLEND))
+    if z.get('inonly'): goes_out[:] = False
     V, isl, oncut = W.copy(), lab, np.zeros(len(W), bool)
-    sand = sand_pipes(W, lab, n, z)
+    sand = np.zeros(n, bool) if z.get('inonly') else sand_pipes(W, lab, n, z)
     planes = [(2, a[1] + sg * a[2], 1) for a in z['axles'] for sg in (-1, 1)] + [(2, p, 1) for p in (z['z0'] - RZ, z['z0'], z['z1'], z['z1'] + RZ)]
     planes += [(1, z['ytop'], 1), (1, z['ytop'] + RY, 1), (0, z['cut'], 1), (0, z['cut'], -1)]
     for axis, val, sg in planes:
@@ -225,21 +277,27 @@ def apply(z, old=False):
     for p, W, F, par in z['meshes']:
         V = W.copy(); ax = np.abs(V[:, 0]); kind = 'other'
         if par in z['wheelpar'] or wheelish(W, z['dia']): V[:, 0] = np.sign(V[:, 0]) * wheel_map(ax, z); kind = 'wheel'
+        elif truck_wheel(W, z): V[:, 0] = np.sign(V[:, 0]) * np.where(ax > z['ti'] - 0.03, ax - DELTA, ax * (z['ti'] - DELTA) / z['ti']); kind = 'wheel'
         elif re.search(BRAKES, p):
             m = (ax > z['ti'] - 0.04) & (ax < z['to'] + 0.05); V[m, 0] -= np.sign(V[m, 0]) * DELTA; kind = 'brake'
         elif (weight(W, z) > 0).any():
             kind = 'frame'
             if old: w = weight(W, z); V[:, 0] = np.sign(V[:, 0]) * (ax + (map_in(ax, z) - ax) * w)
             else: V, F = bend(W, F, z)
+        if kind in ('frame', 'other') and not old:
+            for t in z['trucks']:
+                if (weight(V, t) > 0).any(): V, F = bend(V, F, t); kind = 'frame'
         res.append((p, V, F, kind))
     return res
 
 def clipping(z, res):
-    nwb = z['ti'] - DELTA; tot = 0; worst = {}
+    tot = 0; worst = {}
     for p, V, F, kind in res:
-        if kind != 'frame': continue
+        if kind != 'frame' or 'collision' in p.lower(): continue
         P, A = sample(V, F); ax = np.abs(P[:, 0]); h = np.zeros(len(P), bool)
-        for ay, az, r in z['axles']: h |= (np.hypot(P[:, 1] - ay, P[:, 2] - az) < r * 0.98) & (ax > nwb + 0.005) & (ax < z['face'] - 0.035)
+        for (ay, az, r), (lo, hi) in {**z['prof'], **z['truckprof']}.items():
+            d = np.hypot(P[:, 1] - ay, P[:, 2] - az); b = (d * 100).astype(int).clip(0, 99)
+            h |= (d < r - 0.01) & (ax > lo[b] + 0.002) & (ax < hi[b] - 0.002)
         a = A[h].sum(); tot += a
         if a > 0.001: worst[p.split('/')[-1]] = round(a * 1e4)
     return tot, worst
@@ -294,6 +352,7 @@ if __name__ == '__main__':
     args = sys.argv[1:]; old = '--old' in args; outdir = None
     if '--render' in args: i = args.index('--render'); outdir = args[i + 1]; del args[i:i + 2]
     if '--lod' in args: i = args.index('--lod'); LOD = int(args[i + 1]); del args[i:i + 2]
+    if '--gauge' in args: i = args.index('--gauge'); DELTA = (1.435 - float(args[i + 1])) / 2; del args[i:i + 2]
     args = [a for a in args if a != '--old']
     np.random.seed(1)
     for pack in args:
