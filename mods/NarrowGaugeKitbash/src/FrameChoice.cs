@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using KeyValue.Runtime;
 using Model;
 using UnityEngine;
@@ -12,8 +13,13 @@ namespace NarrowGaugeKitbash
         internal const string Key = "customize.narrowGaugeFrame";
         private const string InsideValue = "Inside";
 
-        /// Engines that offer it, by 3 ft id. In step with Scripts/Main.rl.
-        private static bool Offered(string id) => GaugeRegistration.ModelBase(id) == "dibujaron/ls-280-cn25";
+        /// Engines that offer it, by 3 ft id (author's pick, 2026-12-30). In step with Scripts/Main.rl.
+        private static readonly HashSet<string> Engines = new HashSet<string>
+        {
+            "dibujaron/ls-440-an17", "dibujaron/ls-260-gn24", "dibujaron/ls-282-kn35", "dibujaron/ls-280-cn25",
+        };
+
+        private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id));
 
         private Car _car;
         private bool _shown;
