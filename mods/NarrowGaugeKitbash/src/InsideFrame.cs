@@ -51,10 +51,24 @@ namespace NarrowGaugeKitbash
                 float z = body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal)).z;
                 zone.Z0 = Mathf.Min(zone.Z0, z - res.RMax); zone.Z1 = Mathf.Max(zone.Z1, z + res.RMax);
             }
+            // An outside-bearing trailing truck (A-26: side frames, springs and boxes outboard of its wheels, on the same
+            // bone) goes in with its wheels over its whole length, though it is behind the drivers.
+            var trailing = new HashSet<Transform>();
+            foreach (var (mf, res) in truckWheels)
+                if (mf.transform.parent != null && mf.transform.parent != body && body.InverseTransformPoint(mf.transform.TransformPoint(res.AxleLocal)).z < d0)
+                    trailing.Add(mf.transform.parent);
+            Zone driversZone = zone;
+            float driversEnd = d0;
             int seen = 0, changed = 0;
             foreach (var (mf, m) in meshes)
             {
                 Mesh src = mf.sharedMesh;
+                zone = driversZone; d0 = driversEnd;
+                if (trailing.Contains(mf.transform.parent))
+                {
+                    WheelsetNarrower.GetBodyBounds(body, mf, out Vector3 tlo, out _);
+                    zone.Z0 = Mathf.Min(zone.Z0, tlo.z); d0 = Mathf.Min(d0, tlo.z);
+                }
                 if (!Overlaps(src, m, zone)) continue;
                 seen++;
                 string k = "in:" + src.GetInstanceID() + ":" + WheelsetNarrower.Delta.ToString("F4") + ":" + Key(m) + $":{zone.Z0:F3},{zone.Z1:F3},{d0:F3},{cyl:F3},{yTop:F3},{ti:F3}";
@@ -63,7 +77,7 @@ namespace NarrowGaugeKitbash
                 mf.sharedMesh = res;
                 changed++;
             }
-            Loader.Log($"{label}: inside frame: squeeze z [{zone.Z0:F2},{zone.Z1:F2}] |x| < {ti:F3} -> < {ti - WheelsetNarrower.Delta - Gap:F3}; rods and cylinders in by {WheelsetNarrower.Delta:F3}, z [{d0:F2},{cyl:F2}], y < {yTop:F2}: {changed} of {seen} meshes changed");
+            Loader.Log($"{label}: inside frame: squeeze z [{zone.Z0:F2},{zone.Z1:F2}] |x| < {ti:F3} -> < {ti - WheelsetNarrower.Delta - Gap:F3}; rods and cylinders in by {WheelsetNarrower.Delta:F3}, z [{driversEnd:F2},{cyl:F2}], y < {yTop:F2}, {trailing.Count} trailing trucks: {changed} of {seen} meshes changed");
         }
 
         /// The front of the cylinders: the bulkiest one-sided piece of cylinder size outboard of the wheels, below the

@@ -1,16 +1,15 @@
 {
     "identifier": "dibujaron/narrow-gauge-kitbash",
-    "version": "0.9.0",
-    "name": "Narrow Gauge - Kitbashed Equipment",
+    "version": "0.10.0",
+    "name": "Kitbashed Equipment",
     "author": "dibujaron",
-    "description": "Base-game equipment rebuilt for narrow gauge, as new equipment alongside the stock: 3 ft steam locos Gn-16, Gn-24, An-17 (the T-17 as a 4-4-0), Cn-25, Kn-35, Pn-20 (superheated P-18), the Ln-27 Mallet, the Dn-46 Decapod, the Sn-23 switcher and the Kn-28T logging tank engine, outside-frame style; freight cars and cabooses under 40 ft on narrow trucks, and the Pullman 1900 coach shortened to 53 ft and 42 ft, each in 3 ft, metre and 3 ft 6 in (Cape) gauge. A freight car is one entry with every gauge it comes in. Built at load time from the stock models; no game assets are redistributed. Requires Narrow Gauge.",
+    "description": "Base-game equipment rebuilt for narrow gauge, as new equipment alongside the stock. Twelve steam locos in 3 ft and 3 ft 6 in (Cape) gauge: Gn-16, Gn-24, An-17 (the T-17 as a 4-4-0), An-23, An-26, Cn-25, Kn-35, Pn-20 (superheated P-18), the Ln-27 Mallet, the Dn-46 Decapod, the Sn-23 switcher and the Kn-28T logging tank engine. Freight cars and cabooses under 40 ft, and the Pullman 1900 coach shortened to 53 ft and 42 ft, in 3 ft, metre and 3 ft 6 in gauge. The 4-4-0 (as the A-17) and the shortened coaches also come in standard gauge. Built at load time from the stock models; no game assets are redistributed. The narrow gauge equipment needs the Narrow Gauge mod; the standard gauge equipment works without it.",
     "assemblies": [
         "NarrowGaugeKitbash.dll"
     ],
     "dependencies": {
         "required": [
             "rr/game >=0.6.3",
-            "dibujaron/narrow-gauge >=0.8.0",
             "rr/ls-262-g16",
             "rr/ls-260-g24",
             "rr/ls-460-t17",
@@ -39,6 +38,7 @@
             "rr/pb-pullman-lw-wood-19xx"
         ],
         "optional": [
+            "dibujaron/narrow-gauge >=0.8.0",
             "casper/years-of-service"
         ]
     }

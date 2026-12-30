@@ -44,6 +44,9 @@ func retender(item, pairs) {
 var ThreeFoot = ["", "", "3 ft"]
 var Cape = ["-3ft6in", " (3 ft 6 in)", "3 ft 6 in"]
 var Metre = ["-metre", " (metre)", "metre"]
+// The A-17 and the shortened Pullmans only. All that is made when Narrow Gauge isn't installed: the mod's DLL
+// (NarrowGaugeLink.cs) skips the others.
+var Standard = ["-standard", " (standard)", "standard"]
 
 func tender(definitions, stockId, newId, name, gauge) {
     definitions.modifyAs(stockId, newId + gauge[0], (item) => {
@@ -315,24 +318,14 @@ func mikado(definitions, gauge) {
     })
 }
 
-// The rest of the kitbash locos and their tenders at one gauge. They also take the Cn-25, Kn-35, Pn-20 and An-17
-// tenders of the same gauge, so those must be made at any gauge this is called for.
-func otherLocos(definitions, gauge) {
+// The An-17 at one gauge, and the A-17 at standard gauge: the T-17 without its front driver.
+func american(definitions, gauge, name) {
     let g = gauge[0]
-    tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24", gauge)
-    tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27", gauge)
-    tender(definitions, "rr/lt-2100-d46", "dibujaron/lt-2100-dn46", "Dn-46", gauge)
-    tender(definitions, "rr/lt-060-s23", "dibujaron/lt-060-sn23", "Sn-23", gauge)
-
-    definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24" + g, (item) => {
-        named(item, "Gn-24 Mogul" + gauge[1], "2-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24)")
-        retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
-        curveLimit(item, NarrowCurveDegrees)
-    })
     definitions.modifyAs("rr/ls-460-t17", "dibujaron/ls-440-an17" + g, (item) => {
-        named(item, "An-17 American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
+        named(item, name + " American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
         retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
-        curveLimit(item, NarrowCurveDegrees)
+        // At standard gauge the limit derived from its wheelbase stands, as for the stock engines.
+        if gauge[0] != Standard[0] { curveLimit(item, NarrowCurveDegrees) }
         // Drivers: the T-17's three axles, 2.181 m apart, become the rear two. The group's centre moves back
         // by half a spacing.
         let d = item["definition"]
@@ -348,6 +341,23 @@ func otherLocos(definitions, gauge) {
         // a 4-4-0), factor of adhesion ~3.6.
         d["weightOnDrivers"] = 60000
     })
+}
+
+// The rest of the kitbash locos and their tenders at one gauge. They also take the Cn-25, Kn-35, Pn-20 and An-17
+// tenders of the same gauge, so those must be made at any gauge this is called for.
+func otherLocos(definitions, gauge) {
+    let g = gauge[0]
+    tender(definitions, "rr/lt-260-g24", "dibujaron/lt-260-gn24", "Gn-24", gauge)
+    tender(definitions, "rr/lt-2442-l27", "dibujaron/lt-2442-ln27", "Ln-27", gauge)
+    tender(definitions, "rr/lt-2100-d46", "dibujaron/lt-2100-dn46", "Dn-46", gauge)
+    tender(definitions, "rr/lt-060-s23", "dibujaron/lt-060-sn23", "Sn-23", gauge)
+
+    definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-260-gn24" + g, (item) => {
+        named(item, "Gn-24 Mogul" + gauge[1], "2-6-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24)")
+        retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
+        curveLimit(item, NarrowCurveDegrees)
+    })
+    american(definitions, gauge, "An-17")
     // The largest kitbash engine: 212,000 lb, about 13% over a D&RG K-36, on five 56 in drivers; ~46,500 lbf as
     // stock (24 x 28 in, 190 psi) against the Kn-35's 35,400, and priced above it as stock (22,000). Real US 3 ft
     // lines ran no Decapods; it's here for drama. Stock wheelbase: 6.0 m rigid, so the big-engine curve limit (the
@@ -415,6 +425,13 @@ func modifyDefinitions(definitions) {
     shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-metre", 3.4945, "Coach", "42 ft", Metre)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-metre", 1.769, "Work Car", "53 ft", Metre)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-metre", 3.4945, "Work Car", "42 ft", Metre)
+
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-standard", 1.769, "Coach", "53 ft", Standard)
+    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-standard", 3.4945, "Coach", "42 ft", Standard)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-standard", 1.769, "Work Car", "53 ft", Standard)
+    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-standard", 3.4945, "Work Car", "42 ft", Standard)
+    tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "A-17", Standard)
+    american(definitions, Standard, "A-17")
 
     // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
     narrowCar(definitions, "hma-hopper-u18")

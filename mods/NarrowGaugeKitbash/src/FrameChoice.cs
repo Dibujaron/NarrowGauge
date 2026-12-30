@@ -22,14 +22,14 @@ namespace NarrowGaugeKitbash
         /// Inside frames only, no setting: tall drivers, too high-stepping for an outside frame.
         private static readonly HashSet<string> InsideOnly = new HashSet<string> { "dibujaron/ls-440-an23", "dibujaron/ls-442-an26" };
 
-        private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id));
+        private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id)) && !GaugeRegistration.IsStandard(id);
 
         private Car _car;
         private bool _shown;
         private IDisposable _observer;
 
         internal static bool IsInside(Car car) =>
-            InsideOnly.Contains(GaugeRegistration.ModelBase(car.DefinitionInfo.Identifier)) || Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue;
+            GaugeRegistration.IsStandard(car.DefinitionInfo.Identifier) || InsideOnly.Contains(GaugeRegistration.ModelBase(car.DefinitionInfo.Identifier)) || Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue;
 
         internal static void Watch(Car car)
         {

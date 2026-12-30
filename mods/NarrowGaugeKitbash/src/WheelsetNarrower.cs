@@ -90,6 +90,7 @@ namespace NarrowGaugeKitbash
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
+            if (Delta < 0.001f) return; // standard gauge (A-17): the wheels were only measured, for the front driver's removal
             if (Inside)
             {
                 FrameBender.PullIn(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);

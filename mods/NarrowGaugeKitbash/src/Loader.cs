@@ -25,7 +25,8 @@ namespace NarrowGaugeKitbash
                 ApplyPatches(modContext);
                 try
                 {
-                    GaugeRegistration.Register();
+                    if (NarrowGaugeLink.Loaded) NarrowGaugeLink.Register();
+                    else Log("Narrow Gauge isn't loaded: standard gauge equipment only");
                 }
                 catch (Exception ex)
                 {

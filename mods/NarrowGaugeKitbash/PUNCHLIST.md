@@ -37,7 +37,7 @@ Author's brief: a general quality and consistency pass, the Dn-46 ready to ship,
     - [x] c. Retake the No. 7 photo for the U&W Nexus page with the mod on, same pose ("Uintah and Western Railway" save, through Hostler). (`U&W Nexus/worn-engine-myton-years-of-service.png`; for the Kitbash page too.)
 15. [x] An-17: leftover bar frame of the removed front driver (author, 2026-12-29, screenshot). `FrontDriverRemover.CutFrame` cuts out the lower rail, posts and empty jaw ahead of the front pedestal; the top rail stays, thickened to 0.15 m, landing on the front rail. The four eccentric rods, bowed around the missing axle, are straightened (`StraightenRod`). Checked in an offline render of the same cut; installed and seen in game 2026-12-29 (Hostler, both sides, clean); approved by the author 2026-12-30.
 
-Dropped: T-21/T-22 (too high-stepping for outside frame), K-28T as a tank engine, G-25, F-71, A-23/A-26 inside-frame. Pn-20 stays as it is.
+Dropped: T-21/T-22 (too high-stepping for outside frame), K-28T as a tank engine, G-25, F-71. (A-23/A-26 with inside frames were dropped here too, and came back in 0.10.0.) Pn-20 stays as it is.
 
 ## Measurements (2026-12-16, world bounds from the bundles)
 - Height (top of engine): K-35 4.73, D-46 4.74, C-40 4.78, K-28T 4.43 with headlight / cab roof 4.07.
