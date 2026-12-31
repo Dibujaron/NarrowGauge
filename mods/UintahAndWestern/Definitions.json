@@ -72,7 +72,7 @@
       "identifier": "dibujaron/uw-livestock",
       "metadata": {
         "name": "Livestock",
-        "description": "Cattle and sheep. In boxcars until there is a 3 ft stock car (U&W).",
+        "description": "Cattle and sheep. By stock car or boxcar (U&W).",
         "tags": [],
         "credits": ""
       },
@@ -84,7 +84,7 @@
         "unitWeightInPounds": 0.0,
         "importable": true,
         "costPerUnit": 0.0,
-        "carTypeFilter": "XM*"
+        "carTypeFilter": "XM*,SM*"
       }
     }
   ]

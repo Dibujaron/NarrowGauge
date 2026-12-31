@@ -767,7 +767,8 @@ namespace UintahAndWestern
         // Wellington interchange, so the company starts with cars of its own): Kitbash 3 ft cars, in Wellington yard
         // beside the transfer docks. Boxcars for most of the line's freight and Myton's grain (no covered hoppers: they
         // are a 1930s car; author, 2026-12-14), flats for parts and lumber, hoppers for coal. The work train's gondolas are held (never given home-fleet orders).
-        private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3";
+        private const string Boxcar40 = "dibujaron/xm-boxcar05-n3", Boxcar36 = "dibujaron/xm-sou-class-su-36ft-n3",
+            StockCar = "dibujaron/sm-stockcar-36ft-n3"; // Kitbash 0.11.0: livestock only
         private const string Flatcar = "dibujaron/fm-flatcar03-n3", Hopper = "dibujaron/hm-hopper02-n3";
         // Two gondolas in the home fleet (author, 2026-12-17: "a couple of non-MoW specified gons to the starting fleet"), for
         // the tie camp's ties and the like: the same 35 ft car as the work train's since playthrough 4 (author, 2026-12-22:
@@ -813,6 +814,7 @@ namespace UintahAndWestern
         private static readonly Dictionary<string, string> Paint = new Dictionary<string, string>
         {
             [Boxcar40] = "rr/style-oxide-red", [Flatcar] = "rr/style-oxide-red", [Boxcar36] = "rr/style-tuscan",
+            [StockCar] = "rr/style-mineral-red",
             [Hopper] = "rr/style-oxide-brown-red", [Gondola] = "rr/style-oxide-brown-red", [OreCar] = "rr/style-near-black",
             // the coaches, one order, in maroon (author, 2026-12-17: the two came in different colours; "make the coaches the maroon"): the game's passenger styles
             // (car-styles pack, filter P*) work on the Kitbash coach too
@@ -869,7 +871,7 @@ namespace UintahAndWestern
             [WorkCoach] = "Work coach",
             [Gondola] = "Gondola",
             [Coach] = "Coach", [Caboose] = "Caboose",
-            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Ore car",
+            [Boxcar40] = "Freight", [Boxcar36] = "Freight", [StockCar] = "Freight", [Flatcar] = "Freight", [Hopper] = "Freight", [OreCar] = "Ore car",
             [TankCar] = "Freight",
         };
 
@@ -954,7 +956,10 @@ namespace UintahAndWestern
                     // Myton Yard 2 (358 m), mid-track (author, 2026-12-14: so the first train can leave Myton with cars): three
                     // boxcars and a flat, the cut's ends ~110 and ~155 m from the south ladder; and the two free gondolas (author,
                     // 2026-12-17), the nearest yard to the tie camp.
-                    Placement(go.transform, "S-yd-my-ab40-0226|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Flatcar, Gondola, Gondola }, MytonYard2, 6 * 13f),
+                    // Three more boxcars (author, 2026-12-30: "another spare 4-8 boxcars starting out"; three here, three at
+                    // Wellington), and the cut starts a segment (45 m) further north for them: its ends 83 and 158 m from the ladders.
+                    // Two of the three are stock cars (same day: "boxcars are boring ... diversify the starting kit"), as at Wellington.
+                    Placement(go.transform, "S-yd-my-bd5e-0227|b|2.0", new[] { Boxcar40, Boxcar36, Boxcar40, Boxcar40, StockCar, StockCar, Flatcar, Gondola, Gondola }, MytonYard2, 9 * 13f),
                     // (The two coaches stood on the Myton station track until 2026-12-20; now at Wellington, above.)
                     // Myton Yard 4 (251 m, empty at the start), its middle segment (42 m): the two cabooses (author, 2026-12-17).
                     Placement(go.transform, "S-yd-my-9e0c-0243|b|8.0", new[] { Caboose, Caboose }, new[] { "S-yd-my-9e0c-0243" }, 2 * 10f),
@@ -977,8 +982,10 @@ namespace UintahAndWestern
                     // Four more boxcars (2026-12-22, playthrough 4: author, "make sure we have enough cars"): at Tier 1 eight
                     // loaders on the line each keep one for the 3 to 7 days it takes to fill, and two start with repair
                     // parts, which left two of twelve for the five customers with a load coming in. The two tank cars last.
-                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36, Boxcar40, Boxcar40, Boxcar40, Boxcar40, TankCar, TankCar },
-                        WellingtonYard2, 2 * 13f + 9 * 12f),
+                    // Three more boxcars, 2026-12-30 (with three at Myton, above): shippers on a Tier 1 contract hold one for days.
+                    // Two of the three are stock cars since the same evening: livestock is the commonest boxcar load on the line.
+                    Placement(go.transform, "S-yd-we-e443-0298|b|40.0", new[] { Hopper, Hopper, Hopper, Boxcar40, Boxcar36, Boxcar40, Boxcar40, Boxcar40, Boxcar40, Boxcar40, StockCar, StockCar, TankCar, TankCar },
+                        WellingtonYard2, 2 * 13f + 12 * 12f),
                 }.Where(p => p != null).ToArray();
                 // The MoW yard starts with some stock (author, 2026-12-17: "six carloads ballast, three carloads ties, two
                 // carloads rails, one carload concrete, a bit of explosives, one carload wooden bridge timbers ... randomize it
@@ -1013,6 +1020,18 @@ namespace UintahAndWestern
                         carLoads = (float)Math.Round(DyerSuppliesLb / supplies.NominalQuantityPerCarLoad, 3),
                     }).ToArray();
                 else Loader.LogError($"Setup: no {MiningSupplies} load; the Dyer mine starts without supplies");
+                // Some shippers have freight waiting (ShipperStock). A shipper without a contract makes nothing but keeps what
+                // it has, so the stock is there whenever the player signs it.
+                foreach (var (component, loadId, pounds) in ShipperStock)
+                {
+                    if (Model.Ops.Definition.CarLoadLibrary.TryGetLoad(loadId, out var stock) && stock.NominalQuantityPerCarLoad > 0)
+                        setup.initialIndustryStorage = setup.initialIndustryStorage.Append(new SetupDescriptor.InitialIndustryStorage
+                        {
+                            componentId = component, loadId = loadId,
+                            carLoads = (float)Math.Round(pounds * (0.9 + 0.2 * rng.NextDouble()) / stock.NominalQuantityPerCarLoad, 3),
+                        }).ToArray();
+                    else Loader.LogError($"Setup: no {loadId} load; {component} starts empty");
+                }
                 Loader.Log("Setup: starting stock " + string.Join(", ", setup.initialIndustryStorage.Select(s => $"{s.componentId} {s.loadId} {s.carLoads:0.00}")));
                 Loader.Log($"Setup {SetupId} added: {setup.placements.Length} cut(s), ${setup.initialMoney}");
             }
@@ -1030,6 +1049,18 @@ namespace UintahAndWestern
         // The Dyer mine's supply house (its "sup" unloader shares storage with the formula), filled to its maxStorage.
         private const string DyerSupplies = "uw-dyer-mine.sup", MiningSupplies = "rr/mining-supplies";
         private const float DyerSuppliesLb = 80000f;
+        // Shippers with freight on hand in a new game (author, 2026-12-30: at Tier 1 a shipper takes about six days to fill a
+        // boxcar, so the first days were all empties, for little pay: "Starting some shippers with goods to ship is good").
+        // Pounds, give or take 10%: about a boxcar each, and two cars of ties, which take a flat or a gondola (those had no
+        // work at the start). Only some of the shippers open from the start, so their loads don't all come due at once.
+        private static readonly (string component, string load, float pounds)[] ShipperStock =
+        {
+            ("uw-myton-mill.grain", "rr/grain", 90000f),
+            ("uw-minnie-maud-pens.livestock", "dibujaron/uw-livestock", 90000f),
+            ("uw-gilsonite-mine.gilsonite", "dibujaron/uw-gilsonite", 90000f),
+            ("uw-roosevelt-wool.wool", "dibujaron/uw-wool", 90000f),
+            ("uw-grasshopper-tiecamp.ties", "rr/ties", 200000f),
+        };
         // Repair parts (author, 2026-12-20, playthrough 1: "two boxcars waybilled repair parts to myton, and one to wellington
         // repair track"; Myton only since playthrough 3): the parts unloader of Myton Shops (lore/myton/industries.json).
         private const string MytonParts = "uw-myton-shops.parts";
@@ -1118,11 +1149,11 @@ namespace UintahAndWestern
             ["Gondola"] = new[] { "401", "402", "403", "404" },
             ["Coach"] = new[] { "20", "21" },
         };
-        // Freight by type, numbered in placement order per identifier: 35 ft boxcars 101-, 36 ft boxcars 151-, flats 301-,
+        // Freight by type, numbered in placement order per identifier: 35 ft boxcars 101-, 36 ft boxcars 151-, stock cars 201-, flats 301-,
         // coal hoppers 501-, ore cars 601-, tank cars 701-. The gondolas: 401-404 the work train's, 451- the free ones.
         private static readonly Dictionary<string, int> FreightBlock = new Dictionary<string, int>
         {
-            [Boxcar40] = 101, [Boxcar36] = 151, [Flatcar] = 301, [Hopper] = 501, [OreCar] = 601, [TankCar] = 701,
+            [Boxcar40] = 101, [Boxcar36] = 151, [StockCar] = 201, [Flatcar] = 301, [Hopper] = 501, [OreCar] = 601, [TankCar] = 701,
         };
 
         // First loads (author, 2026-12-20, playthrough 1: "to help the player out, might want to start one hopper waybilled

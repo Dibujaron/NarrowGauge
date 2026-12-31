@@ -36,6 +36,11 @@ namespace UintahAndWestern
     /// next service, and only on the unloader's own span, which the car has left by then. So this releases it on the
     /// second span (author, 2026-12-24: the smelter's empties kept their waybill to the smelter).
     ///
+    /// The game's unloader works on the lightest load first, and loads differ by a few percent, so it could empty a car
+    /// in the middle of the cut, which then stood there until the cars ahead were done (author, 2026-12-30: "middle car
+    /// is empty but not teleported"). While one of these unloaders is serviced it sees only one loaded car, the first
+    /// from the building (<see cref="LeadFirst"/>), so the cars empty in the order they go through.
+    ///
     /// Configured in teleports.json beside the mod's DLL, by component ("industry.component"):
     ///   { "uw-wellington-smelter.ore": { "to": "tail", "period": 90 } }
     /// "to" is a span of the same industry (its key in the industry's trackSpans), "period" game seconds between moves.
@@ -86,6 +91,27 @@ namespace UintahAndWestern
                     Loader.LogError("teleports.json unreadable, keeping previous rules: " + ex.Message);
                 }
                 return _rules;
+            }
+        }
+
+        /// <summary>The unloader being serviced, if its cars teleport through; null otherwise.</summary>
+        internal static IndustryUnloader Serving;
+
+        /// <summary>
+        /// The cars as the game lists them (from the span's lower end, at the building), without the loaded ones behind
+        /// the first loaded one. Empties stay in: the service releases them.
+        /// </summary>
+        internal static IEnumerable<IOpsCar> LeadFirst(IEnumerable<IOpsCar> cars, Load load)
+        {
+            bool found = false;
+            foreach (IOpsCar car in cars)
+            {
+                if (car.QuantityOfLoad(load).quantity >= load.ZeroThreshold)
+                {
+                    if (found) continue;
+                    found = true;
+                }
+                yield return car;
             }
         }
 
@@ -227,9 +253,27 @@ namespace UintahAndWestern
         }
     }
 
+    [HarmonyPatch(typeof(IndustryComponent), "EnumerateCars")]
+    internal static class TeleportThroughOrderPatch
+    {
+        private static void Postfix(IndustryComponent __instance, ref IEnumerable<IOpsCar> __result)
+        {
+            IndustryUnloader serving = TeleportThrough.Serving;
+            if (serving == null || !ReferenceEquals(serving, __instance) || serving.load == null) return;
+            __result = TeleportThrough.LeadFirst(__result, serving.load);
+        }
+    }
+
     [HarmonyPatch(typeof(IndustryUnloader), nameof(IndustryUnloader.Service))]
     internal static class TeleportThroughPatch
     {
+        private static void Prefix(IndustryUnloader __instance)
+        {
+            TeleportThrough.Serving = Desert.Active && TeleportThrough.Rules.ContainsKey(__instance.Identifier) ? __instance : null;
+        }
+
+        private static void Finalizer() => TeleportThrough.Serving = null;
+
         private static void Postfix(IndustryUnloader __instance, IIndustryContext ctx)
         {
             try { TeleportThrough.AfterService(__instance, __instance.load?.id, false, ctx); }

@@ -958485,9 +958485,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-tie-stack",
       "position": [
-        39448.229,
-        2657.932,
-        55667.529
+        39449.668,
+        2654.553,
+        55667.952
       ],
       "rotation": [
         0.0,
@@ -958514,9 +958514,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39448.212,
-        2657.882,
-        55667.535
+        39449.651,
+        2654.503,
+        55667.957
       ],
       "rotation": [
         0.0,
@@ -958534,9 +958534,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-tie-stack",
       "position": [
-        39445.003,
-        2657.41,
-        55679.724
+        39446.462,
+        2654.317,
+        55680.071
       ],
       "rotation": [
         0.0,
@@ -958563,9 +958563,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39444.986,
-        2657.36,
-        55679.73
+        39446.445,
+        2654.267,
+        55680.077
       ],
       "rotation": [
         0.0,
@@ -958583,9 +958583,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-tie-stack",
       "position": [
-        39442.579,
-        2657.304,
-        55690.82
+        39444.048,
+        2654.078,
+        55691.124
       ],
       "rotation": [
         0.0,
@@ -958612,9 +958612,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39442.562,
-        2657.254,
-        55690.827
+        39444.031,
+        2654.028,
+        55691.13
       ],
       "rotation": [
         0.0,
@@ -958632,9 +958632,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-tie-stack",
       "position": [
-        39440.164,
-        2657.311,
-        55702.581
+        39441.633,
+        2653.829,
+        55702.884
       ],
       "rotation": [
         0.0,
@@ -958661,9 +958661,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39440.147,
-        2657.261,
-        55702.588
+        39441.616,
+        2653.779,
+        55702.891
       ],
       "rotation": [
         0.0,
@@ -958681,9 +958681,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-lumber-stack",
       "position": [
-        39436.129,
-        2657.386,
-        55722.17
+        39437.599,
+        2653.394,
+        55722.473
       ],
       "rotation": [
         0.0,
@@ -958710,9 +958710,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39436.113,
-        2657.336,
-        55722.177
+        39437.582,
+        2653.344,
+        55722.48
       ],
       "rotation": [
         0.0,
@@ -958730,9 +958730,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-lumber-stack",
       "position": [
-        39433.305,
-        2657.154,
-        55735.883
+        39434.775,
+        2653.082,
+        55736.185
       ],
       "rotation": [
         0.0,
@@ -958759,9 +958759,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39433.289,
-        2657.104,
-        55735.889
+        39434.758,
+        2653.032,
+        55736.192
       ],
       "rotation": [
         0.0,
@@ -958779,9 +958779,9 @@
       "kind": "Prop",
       "identifier": "dibujaron/ws-lumber-stack",
       "position": [
-        39430.481,
-        2656.704,
-        55749.595
+        39431.95,
+        2652.766,
+        55749.897
       ],
       "rotation": [
         0.0,
@@ -958808,9 +958808,9 @@
         "cutTrees": 1.0
       },
       "position": [
-        39430.464,
-        2656.654,
-        55749.602
+        39431.933,
+        2652.716,
+        55749.904
       ],
       "rotation": [
         0.0,
@@ -978903,6 +978903,156 @@
         1.0
       ],
       "folder": "Fuw-service"
+    },
+    "lt-gfi-bench-00": {
+      "kind": "RectangleMask",
+      "sizeX": 6.5,
+      "sizeZ": 20.6,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 18.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "biomeStampOffset": 0.0,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39448.699,
+        2654.429,
+        55672.033
+      ],
+      "rotation": [
+        0.0,
+        344.655,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-bench-01": {
+      "kind": "RectangleMask",
+      "sizeX": 6.5,
+      "sizeZ": 20.6,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 18.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "biomeStampOffset": 0.0,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39444.221,
+        2654.04,
+        55691.17
+      ],
+      "rotation": [
+        0.0,
+        348.331,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-bench-02": {
+      "kind": "RectangleMask",
+      "sizeX": 6.5,
+      "sizeZ": 20.6,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 18.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "biomeStampOffset": 0.0,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39440.394,
+        2653.629,
+        55709.786
+      ],
+      "rotation": [
+        0.0,
+        348.364,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-bench-03": {
+      "kind": "RectangleMask",
+      "sizeX": 6.5,
+      "sizeZ": 20.6,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 18.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "biomeStampOffset": 0.0,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39436.361,
+        2653.197,
+        55729.375
+      ],
+      "rotation": [
+        0.0,
+        348.363,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "lt-gfi-bench-04": {
+      "kind": "RectangleMask",
+      "sizeX": 6.5,
+      "sizeZ": 20.6,
+      "order": 0,
+      "radius": 0.5,
+      "falloff": 18.0,
+      "flattenHeightmap": true,
+      "biomeClass": 80,
+      "biomeStampOffset": 0.0,
+      "maskTargets": {
+        "cutTrees": 1.0
+      },
+      "position": [
+        39432.326,
+        2652.757,
+        55748.964
+      ],
+      "rotation": [
+        0.0,
+        348.364,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Flt-gfi-grasshopper flat tie camp"
     }
   },
   "narrowGauge": {
@@ -980095,7 +980245,7 @@
     "areas": {
       "uw-tp-wellington": {
         "name": "Wellington",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "c0392bff",
         "position": [
           -57195.9,
@@ -980591,7 +980741,7 @@
                 "trackSpans": [
                   "dock"
                 ],
-                "carTypeFilter": "XM*"
+                "carTypeFilter": "XM*,SM*"
               }
             }
           },
@@ -980827,7 +980977,7 @@
       },
       "uw-tp-myton": {
         "name": "Myton",
-        "radius": 550.0,
+        "radius": 2500.0,
         "tagColor": "f1c40fff",
         "position": [
           -20.3,
@@ -981246,7 +981396,7 @@
                 "trackSpans": [
                   "pens"
                 ],
-                "carTypeFilter": "XM*"
+                "carTypeFilter": "XM*,SM*"
               }
             }
           },
@@ -981341,7 +981491,7 @@
       },
       "uw-tp-soldier-summit": {
         "name": "Soldier Summit",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "d35400ff",
         "position": [
           -42139.9,
@@ -981349,11 +981499,12 @@
           -50317.7
         ],
         "industries": {},
-        "order": 102
+        "order": 102,
+        "reportStation": "minnie-maud"
       },
       "uw-tp-minnie-maud": {
         "name": "Minnie Maud",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "e67e22ff",
         "position": [
           -37986.016,
@@ -981399,7 +981550,7 @@
                 "trackSpans": [
                   "pens"
                 ],
-                "carTypeFilter": "XM*"
+                "carTypeFilter": "XM*,SM*"
               }
             }
           },
@@ -981439,7 +981590,7 @@
       },
       "uw-tp-harper": {
         "name": "Harper",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "eb984eff",
         "position": [
           -24343.26,
@@ -981463,7 +981614,7 @@
       },
       "uw-tp-dutch": {
         "name": "Dutch",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "dc7633ff",
         "position": [
           -18040.096,
@@ -981514,7 +981665,7 @@
       },
       "uw-tp-gate-canyon-summit": {
         "name": "Gate Summit",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "b9770eff",
         "position": [
           -13561.544,
@@ -981522,11 +981673,12 @@
           -35066.108
         ],
         "industries": {},
-        "order": 106
+        "order": 106,
+        "reportStation": "dutch"
       },
       "uw-tp-gilsonite": {
         "name": "Gilsonite",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "7e5109ff",
         "position": [
           -7567.76,
@@ -981595,7 +981747,7 @@
       },
       "uw-tp-theodore": {
         "name": "Theodore",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "2471a3ff",
         "position": [
           -28951.37,
@@ -981747,7 +981899,7 @@
       },
       "uw-tp-tabiona": {
         "name": "Tabiona",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "3498dbff",
         "position": [
           -55025.76,
@@ -981771,7 +981923,7 @@
       },
       "uw-tp-hanna": {
         "name": "Hanna",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "85c1e9ff",
         "position": [
           -59696.31,
@@ -981938,7 +982090,7 @@
       },
       "uw-tp-roosevelt": {
         "name": "Roosevelt",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "7d3c98ff",
         "position": [
           6228.09,
@@ -982070,7 +982222,7 @@
       },
       "uw-tp-fort-duchesne": {
         "name": "Fort Duchesne",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "a569bdff",
         "position": [
           17575.06,
@@ -982153,7 +982305,7 @@
       },
       "uw-tp-vernal": {
         "name": "Vernal",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "c2185bff",
         "position": [
           44967.47,
@@ -982343,7 +982495,7 @@
       },
       "uw-tp-dyer": {
         "name": "Dyer",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "f06292ff",
         "position": [
           41971.19,
@@ -982433,11 +982585,12 @@
             }
           }
         },
-        "order": 114
+        "order": 114,
+        "reportStation": "vernal"
       },
       "uw-tp-upalco": {
         "name": "Upalco",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "117a65ff",
         "position": [
           -13329.22,
@@ -982461,7 +982614,7 @@
       },
       "uw-tp-altamont": {
         "name": "Altamont",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "16a085ff",
         "position": [
           -19073.4,
@@ -982485,7 +982638,7 @@
       },
       "uw-tp-mountain-home": {
         "name": "Mountain Home",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "48c9b0ff",
         "position": [
           -27728.0,
@@ -982536,7 +982689,7 @@
       },
       "uw-tp-moon-lake": {
         "name": "Moon Lake",
-        "radius": 150.0,
+        "radius": 2000.0,
         "tagColor": "a3e4d7ff",
         "position": [
           -36533.5,
@@ -982605,7 +982758,7 @@
       },
       "uw-ninemile-pit": {
         "name": "Nine Mile Gravel Pit",
-        "radius": 200.0,
+        "radius": 1500.0,
         "tagColor": "c8b48cff",
         "position": [
           -28127.3,
@@ -982695,11 +982848,12 @@
             }
           }
         },
-        "order": 119
+        "order": 119,
+        "reportStation": "harper"
       },
       "uw-soldier-mine": {
         "name": "Tavaputs No. 2",
-        "radius": 200.0,
+        "radius": 1500.0,
         "tagColor": "5a5a64ff",
         "position": [
           -46578.4,
@@ -982768,11 +982922,12 @@
             }
           }
         },
-        "order": 199
+        "order": 199,
+        "reportStation": "minnie-maud"
       },
       "uw-grasshopper-tiecamp": {
         "name": "Grasshopper Flat",
-        "radius": 180.0,
+        "radius": 2000.0,
         "tagColor": "6b8e5aff",
         "position": [
           39445.0,
@@ -982845,11 +983000,12 @@
             }
           }
         },
-        "order": 160
+        "order": 160,
+        "reportStation": "vernal"
       },
       "uw-wells-draw": {
         "name": "Wells Draw",
-        "radius": 250.0,
+        "radius": 2000.0,
         "tagColor": "efe6d2ff",
         "position": [
           -7712.4,
@@ -982898,16 +983054,17 @@
                 "trackSpans": [
                   "pens"
                 ],
-                "carTypeFilter": "XM*"
+                "carTypeFilter": "XM*,SM*"
               }
             }
           }
         },
-        "order": 118
+        "order": 118,
+        "reportStation": "gilsonite"
       },
       "uw-lake-fork-woods": {
         "name": "Lake Fork Woods",
-        "radius": 900.0,
+        "radius": 3300.0,
         "tagColor": "3f6b3aff",
         "position": [
           -32700.0,
@@ -983102,11 +983259,12 @@
             }
           }
         },
-        "order": 175
+        "order": 175,
+        "reportStation": "mountain-home"
       },
       "uw-hanna-woods": {
         "name": "Hanna Woods",
-        "radius": 900.0,
+        "radius": 3500.0,
         "tagColor": "6b8e23ff",
         "position": [
           -59700.0,
@@ -983301,11 +983459,12 @@
             }
           }
         },
-        "order": 176
+        "order": 176,
+        "reportStation": "hanna"
       },
       "uw-lake-fork-mill": {
         "name": "Lake Fork Mill",
-        "radius": 250.0,
+        "radius": 2200.0,
         "tagColor": "8a5a3aff",
         "position": [
           -31428.7,
@@ -983457,7 +983616,8 @@
             }
           }
         },
-        "order": 176
+        "order": 176,
+        "reportStation": "mountain-home"
       }
     },
     "stations": {

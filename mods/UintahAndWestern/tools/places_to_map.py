@@ -21,7 +21,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 TS = os.path.join(ROOT, 'lore', 'terrain-survey')
 ap = argparse.ArgumentParser()
 ap.add_argument('--every', type=float, default=10.0, help='a milepost every this many km on each line (0: none)')
-ap.add_argument('--radius', type=float, default=150.0, help='area radius (m); small, so cars are not filed under a milepost far off')
+ap.add_argument('--radius', type=float, default=2000.0, help='area radius (m): a station agent lists the cars within it, so it takes in the yards and sidings')
 ap.add_argument('--dry', action='store_true')
 a = ap.parse_args()
 
@@ -52,7 +52,16 @@ TOWNS = [('Wellington', 'main', None, 0.325), ('Myton', 'main', None, 133.55),
 # not at the main line's yard limit 2 km south; its area covers the town, yard, shops and mill
 AT = {'Myton': [-20.3, 1549.6, -55.22],
       'Vernal': [44967.47, 1628.65, 29033.42]}                # hand-placed in the map on the town, off the line
-RADIUS = {'Myton': 550.0}
+RADIUS = {'Myton': 2500.0}
+# A station agent lists only its own area's freight, and that of areas with this station as "reportStation" (author,
+# 2026-12-30: many miles of scattered sidings). Towns without a station, by name:
+REPORT = {'Soldier Summit': 'minnie-maud', 'Gate Summit': 'dutch', 'Dyer': 'vernal'}
+# and the lineside industries' own areas (industry_to_map.py's areaDef makes them): radius and station. The woods stay
+# small enough that a car in Hanna or at the mill is still named for that place (nearest by distance less radius).
+OTHER = {'uw-soldier-mine': (1500.0, 'minnie-maud'), 'uw-ninemile-pit': (1500.0, 'harper'),
+         'uw-wells-draw': (2000.0, 'gilsonite'), 'uw-grasshopper-tiecamp': (2000.0, 'vernal'),
+         'uw-hanna-woods': (3500.0, 'hanna'), 'uw-lake-fork-woods': (3300.0, 'mountain-home'),
+         'uw-lake-fork-mill': (2200.0, 'mountain-home')}
 # a town whose key (spawn, /tp node, uw-tp-<key> area) is not its name lowered (renamed by hand in the map)
 KEY = {'Gate Summit': 'gate-canyon-summit'}
 # spawns placed by hand in the map: position and heading (spawn and /tp node both), or the spawn's heading only
@@ -85,6 +94,7 @@ def heading(key, pos):
 nodes = {}
 def add(aid, name, pos, order, color, key, line, area=True):
     if area: areas['uw-tp-' + aid] = dict(name=name, radius=RADIUS.get(name, a.radius), tagColor=color, position=[round(v, 3) for v in pos], industries={}, order=order)
+    if area and name in REPORT: areas['uw-tp-' + aid]['reportStation'] = REPORT[name]
     sp = dict(position=[round(pos[0], 3), round(pos[1] + 1.0, 3), round(pos[2], 3)], rotation=[0.0, heading(line, pos), 0.0])
     if name in SPAWN_AT: sp = dict(position=list(SPAWN_AT[name][0]), rotation=[0.0, SPAWN_AT[name][1], 0.0])
     nodes[aid] = dict(sp)
@@ -126,7 +136,12 @@ def merge(old, new, is_mine):
 # map spawns only pick the default and nearest respawn). But /tp also jumps to any track node by id, so each place is
 # also a lone node (no segments) with its key as id: /tp minnie-maud, /tp main-70 (author, 2026-12-11: "still not there").
 GN = M['graph']['nodes']
-new_areas = merge(old, areas, lambda k: k.startswith('uw-tp-')); new_sp = merge(sp_old, spawns, lambda k: bool(mine.match(k)))
+new_areas = merge(old, areas, lambda k: k.startswith('uw-tp-'))
+for k, (radius, station) in OTHER.items():
+    if k in new_areas: new_areas[k] = {**new_areas[k], 'radius': radius, 'reportStation': station}
+for k, v in new_areas.items():
+    if 'reportStation' in v and v['reportStation'] not in ops.get('stations', {}): raise SystemExit(f'{k}: no station {v["reportStation"]}')
+new_sp = merge(sp_old, spawns, lambda k: bool(mine.match(k)))
 new_gn = merge(GN, {k: {'position': v['position'], 'rotation': v['rotation']} for k, v in nodes.items()}, lambda k: bool(mine.match(k)))
 changed = [k for d0, d1 in ((old, new_areas), (sp_old, new_sp), (GN, new_gn)) for k in set(d0) | set(d1) if d0.get(k) != d1.get(k)]
 print(f'{len(changed)} areas/spawns/nodes would change' + (': ' + ' '.join(sorted(changed)[:40]) if changed else ' (the map matches)'))

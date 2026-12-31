@@ -55,7 +55,7 @@
           "trackSpans": [
             "pens"
           ],
-          "carTypeFilter": "XM*"
+          "carTypeFilter": "XM*,SM*"
         }
       }
     }

@@ -441,7 +441,7 @@
           "trackSpans": [
             "dock"
           ],
-          "carTypeFilter": "XM*"
+          "carTypeFilter": "XM*,SM*"
         }
       }
     },

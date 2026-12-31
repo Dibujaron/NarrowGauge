@@ -480,6 +480,14 @@ class Scene:
                                       'maskTargets': {'cutTrees': 1.0},
                                       'position': [round(p['x'] + c[0], 3), round(p['y'] - 0.05, 3), round(p['z'] + c[1], 3)],
                                       'rotation': [0.0, round(p['yaw'], 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': folder(p['folder'])}
+        for j, b in enumerate(getattr(self, 'benches', [])):         # level ground beside a track, cut into a hillside (towns.py bench)
+            # order 0: under the props' own pads. The dirt stops at the edge of the level (biomeStampOffset), so the slope
+            # behind keeps its own ground cover instead of reading as a sand cliff.
+            objs[f'{self.prefix}-bench-{j:02d}'] = {'kind': 'RectangleMask', 'sizeX': round(b['width'], 2), 'sizeZ': round(b['length'], 2),
+                                                    'order': 0, 'radius': 0.5, 'falloff': b['slope'], 'flattenHeightmap': True, 'biomeClass': 80,
+                                                    'biomeStampOffset': 0.0, 'maskTargets': {'cutTrees': 1.0},
+                                                    'position': [round(b['x'], 3), round(b['y'], 3), round(b['z'], 3)],
+                                                    'rotation': [0.0, round(b['yaw'] % 360, 3), 0.0], 'scale': [1.0, 1.0, 1.0], 'folder': folder(b['folder'])}
         for j, t in enumerate(self.trees_):
             m = (t['a'] + t['b']) / 2
             objs[f'{self.prefix}-tr-{j:03d}'] = {'kind': 'RectangleMask', 'sizeX': round(t['width'], 2), 'sizeZ': round(t['L'], 2),

@@ -248,18 +248,31 @@ if want('wd'):
 # Buildings for the industries on the 2026-12-13 house tracks (siding_to_map.py; lore/<place>/industries.json), as
 # scenes of their own (lt-gli, lt-roi, lt-fdi), so the towns' own lots stay as they were. Each building stands beside
 # the house track on the side away from the main, at metres along the track's rail file (its industry's span).
-def beside_house(code, name, rail, line, items, seed):
+def bench(S, F, r3, d, sd, m0, m1, name, near=2.5, far=9.0, slope=18.0, step=20.0):
+    """Level ground beside a track at its formation's height (0.5 m under the rail), from near to far m out, for stacks
+    loaded from it, with a graded slope of `slope` m up to the hillside behind. Short rectangles, so it follows the
+    track's curve and grade."""
+    n = max(1, round((m1 - m0) / step)); L = (m1 - m0) / n
+    S.benches = getattr(S, 'benches', [])
+    for k in range(n):
+        m = m0 + (k + 0.5) * L; x, z, y = (float(np.interp(m, d, r3[:, i])) for i in range(3))
+        s, o = local(F, x, z); c = F.P(s, o + sd * (near + far) / 2); t = F.toward_track(sd, s)
+        S.benches.append(dict(x=float(c[0]), z=float(c[1]), y=y - 0.5, yaw=brg(-t[1], t[0]), width=far - near, length=L + 1.0, slope=slope, folder=name))
+
+def beside_house(code, name, rail, line, items, seed, level=None):
+    """level: (m0, m1) metres along the house track with a bench; the stacks on it stand at the track's height."""
     r3 = np.load(os.path.join(ROOT, 'lore', 'terrain-survey', f'rail-sd-{rail}-00.npy')); r = r3[:, :2]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(r, axis=0).T))]
     c = r[len(r) // 2]; S = place(code, name, box_around(c, 350)); F = Frame(S, c, line)
     rng = random.Random(seed)
     sd = 1 if local(F, *c)[1] >= 0 else -1
+    if level: bench(S, F, r3, d, sd, *level, name)
     for m, back, ident, label in items:                    # m: metres along the house track; back: metres out from it
         x, z = np.interp(m, d, r[:, 0]), np.interp(m, d, r[:, 1]); s, o = local(F, x, z)
         # the log decks and loader at the landing track's formation, their foundations cutting a bench to it (punchlist
         # 78b, author 2026-12-17: "some of the logs are on top of the track"; on the ground's height a hillside landing
         # stood its decks on a raised pad above the rails)
-        kw = dict(y=float(np.interp(m, d, r3[:, 2])) - 0.45, max_relief=99.0) if 'ws-logging' in ident else dict(max_relief=3.5)
+        kw = dict(y=float(np.interp(m, d, r3[:, 2])) - 0.45, max_relief=99.0) if 'ws-logging' in ident or (level and back < 9) else dict(max_relief=3.5)
         place_free(S, ident, F.P(s, o + sd * back), F.toward_track(sd, s), label=label, folder=name, rng=rng, clear=4.0, **kw)
 
 # ===================================================================================================================
@@ -449,14 +462,16 @@ if want('fdi'):                                            # Fort Duchesne: the 
 if want('gfi'):                                            # Grasshopper Flat tie camp (author, 2026-12-13: "bare"): tie stacks
     LP = 'dibujaron/ws-lumber-stack'     # and a lumber pile on the house track, the tie mill, the camp
     beside_house('gfi', 'Grasshopper Flat Tie Camp', 'gf-tiecamp', 'vu', [   # behind; spans: ties 40-90 m, lumber 95-140 m
-        (48, 6, WS + 'tie-stack', 'Tie stack'), (60, 6, WS + 'tie-stack', 'Tie stack'), (72, 6, WS + 'tie-stack', 'Tie stack'), (84, 6, WS + 'tie-stack', 'Tie stack'),
-        (104, 6, LP, 'Lumber pile'), (118, 6, LP, 'Lumber pile'), (132, 6, LP, 'Lumber pile'),
+        # on a bench at the track's height since 2026-12-30 (author: "There's a big sandy cliff by the track"; each stack stood on
+        # a pad of its own at the hillside's height, 3 m above the rail and 6 m from it)
+        (48, 4.5, WS + 'tie-stack', 'Tie stack'), (60, 4.5, WS + 'tie-stack', 'Tie stack'), (72, 4.5, WS + 'tie-stack', 'Tie stack'), (84, 4.5, WS + 'tie-stack', 'Tie stack'),
+        (104, 4.5, LP, 'Lumber pile'), (118, 4.5, LP, 'Lumber pile'), (132, 4.5, LP, 'Lumber pile'),
         (70, 28, WS + 'toolhouse', 'Tie mill'),
         (115, 30, WS + 'shed', 'Lumber shed'),
         (40, 55, WS + 'bunkhouse', 'Bunkhouse'),
         (85, 60, WS + 'section-house', 'Cook shack'),
         (130, 58, 'rr/utility-shed', 'Camp office'),
-        (150, 40, 'rr/utility-shed', 'Saw filer\'s shed')], 1908)
+        (150, 40, 'rr/utility-shed', 'Saw filer\'s shed')], 1908, level=(42.0, 140.0))
 
 # Logging landings (lore/logging/, punchlist 3 and 41; 2026-12-14): log decks along each landing stub, a gin-pole
 # loader over it (Western Structures), and at the lower landing the camp: bunkhouses, cook house, filer's shed, office,
