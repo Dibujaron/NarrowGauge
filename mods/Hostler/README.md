@@ -20,6 +20,9 @@ touch anything while the game runs. Until the load is done it also hands focus b
 were using whenever the game window takes it (`--let-focus` to skip). `tools/wincap.ps1` saves a picture of the game window without
 focusing it, for anything Hostler can't see.
 
+`tools/game_status.py` says whether the game is running and which map is loaded, in any session (it reads the process list and
+`Player.log`, not Hostler). `--wait closed` and `--wait free --map MAP_ID` return when it is safe to install a DLL or to write that map.
+
 ## Endpoints
 
 All GET, all JSON. Positions are game coordinates (as `/location` and saves use them).
