@@ -4,6 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using Model;
 using Model.Ops;
+using Model.Ops.AutoDestinations;
 using UI.Builder;
 
 namespace NarrowGauge.Patches
@@ -28,9 +29,23 @@ namespace NarrowGauge.Patches
         static void Postfix(Interchange __instance, List<Order> __state)
         {
             if (__state == null) return;
-            int assigned = HomeFleet.FillOrders(__instance, __state, out _);
+            int assigned = HomeFleet.FillOrders(__instance, __state, out _, atService: true);
             foreach (Order order in __state) __instance.Orders.Add(order);
             HomeFleet.Announce(__instance, assigned);
+        }
+    }
+
+    /// <summary>
+    /// Between services too, a car goes to an order as soon as both are there: on the industries' own tick (every 15
+    /// seconds, Industry.DoService). The game's Interchange.Service does nothing.
+    /// </summary>
+    [HarmonyPatch(typeof(Interchange), nameof(Interchange.Service))]
+    internal static class HomeFleetFillsBetweenServices
+    {
+        static void Postfix(Interchange __instance)
+        {
+            try { HomeFleet.FillOpen(__instance); }
+            catch (Exception ex) { Loader.Context?.Log.Error(ex, "[NarrowGauge] filling orders between services"); }
         }
     }
 
@@ -84,6 +99,33 @@ namespace NarrowGauge.Patches
             if (!model.Waybill.HasValue && !HomeFleet.TryAssignReleased(model, carPosition))
                 Loader.Log($"Home fleet: {model.DisplayName} released at {carPosition.Identifier}, no open order");
             return false;
+        }
+    }
+
+    /// <summary>
+    /// Clearing a car's When Empty and When Loaded in the inspector makes it available: it takes an open order at once
+    /// (HomeFleet.OnFreed). Done after the whole change, since Copy to Coupled sets the two one after the other.
+    /// </summary>
+    [HarmonyPatch]
+    internal static class ClearedDestinationFreesCar
+    {
+        static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(UI.CarInspector.CarInspector), "SetAutoDestination");
+            yield return AccessTools.Method(typeof(UI.CarInspector.CarInspector), "CopyAutoDestinationToCoupled");
+        }
+
+        static void Prefix(Car ____car, out List<Car> __state)
+        {
+            __state = !HomeFleet.Any || ____car == null ? null
+                : ____car.EnumerateCoupled().Where(c => c.HasAutoDestination(AutoDestinationType.Empty) || c.HasAutoDestination(AutoDestinationType.Load)).ToList();
+        }
+
+        static void Postfix(List<Car> __state)
+        {
+            if (__state == null) return;
+            try { foreach (Car car in __state) HomeFleet.OnFreed(car); }
+            catch (Exception ex) { Loader.Context?.Log.Error(ex, "[NarrowGauge] car freed in the inspector"); }
         }
     }
 

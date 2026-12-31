@@ -23,8 +23,9 @@ namespace NarrowGauge
     ///
     /// The interchange keeps the game's order list: industries still order through it, and the game's own
     /// accounting (QuantityOnOrder, AvailableCapacityInCars) still sees the orders. What changes:
-    /// - At service, the interchange's orders are filled from free owned cars, and unfilled orders stay
-    ///   open until the next service instead of being dropped.
+    /// - The interchange's orders are filled from free owned cars as soon as there is an order and a car for it (author,
+    ///   2026-12-30: "if we know we're going to need it why isn't it just assigned?"; at its services only, before that).
+    ///   The industries still order at its services, and unfilled orders stay open instead of being dropped.
     /// - A car the player owns that an industry releases (an empty after unloading, a load after loading)
     ///   is not waybilled to the interchange. It goes to the oldest open order it can fill, or stays free.
     /// - A customer's order comes before a transfer dock's standing order, whichever is older (InTurn).
@@ -159,7 +160,7 @@ namespace NarrowGauge
         /// Fills the interchange's orders from free cars, customers before transfer docks (InTurn), oldest order first,
         /// nearest car first. Orders that are left stay in the list.
         /// </summary>
-        internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled, Car except = null)
+        internal static int FillOrders(Interchange interchange, List<Order> orders, out int unfilled, Car except = null, bool atService = false)
         {
             List<Car> free = TrainController.Shared.Cars.Where(c => c != except && IsFree(c)).ToList();
             int assigned = 0;
@@ -168,7 +169,7 @@ namespace NarrowGauge
                 Order order = orders[i];
                 while (!order.Quantity.IsZero() && free.Count > 0)
                 {
-                    Car car = Nearest(MostSpecialized(free.Where(c => Fits(c, order))), order.Destination);
+                    Car car = Nearest(MostSpecialized(free.Where(c => Fits(c, order) && (atService || !Declined(c, order)))), order.Destination);
                     if (car == null) break;
                     if (!Wanted(order, car, orders)) break;
                     free.Remove(car);
@@ -182,6 +183,21 @@ namespace NarrowGauge
             unfilled = orders.Count;
             return assigned;
         }
+
+        /// <summary>Between services: gives the interchange's open orders to the cars that are free now.</summary>
+        internal static void FillOpen(Interchange interchange)
+        {
+            if (Ops == null || !StateManager.IsHost || !Is(interchange) || interchange.Disabled) return;
+            List<Order> orders = interchange.Orders.OfType<Order>().ToList();
+            if (orders.Count == 0 || !TrainController.Shared.Cars.Any(IsFree)) return;
+            interchange.Orders.RemoveAll(o => o is Order); // Wanted counts the list it is given and the interchange's
+            try { FillOrders(interchange, orders, out _); }
+            finally { foreach (Order order in orders) interchange.Orders.Add(order); }
+        }
+
+        /// <summary>The player took this car off an order to the same place since the last service (Release).</summary>
+        private static bool Declined(Car car, Order order) =>
+            car.KeyValueObject[KeyDeclined].StringValueOrDefault(null) == order.Destination.Identifier;
 
         /// <summary>
         /// The orders' places in the list, in the order they are filled: customers' orders, oldest first, then the
@@ -314,7 +330,7 @@ namespace NarrowGauge
         /// interchange, customers before transfer docks. Returns false if none fits; the car stays free until the next
         /// service.
         /// </summary>
-        internal static bool TryAssignReleased(Car car, OpsCarPosition releasedAt)
+        internal static bool TryAssignReleased(Car car, OpsCarPosition? releasedAt)
         {
             foreach (bool standing in new[] { false, true })
             foreach (Interchange interchange in All)
@@ -334,6 +350,17 @@ namespace NarrowGauge
         }
 
         /// <summary>
+        /// A car the player has just made available (unheld, or its last standing destination cleared) takes an open order
+        /// at once, as one an industry releases does, not at the next service (author, 2026-12-30: "that's far away. I have
+        /// to see the demand come in to know what to free up"). Only on the host, which has the orders.
+        /// </summary>
+        internal static void OnFreed(Car car)
+        {
+            if (!Any || Ops == null || !StateManager.IsHost || !IsFree(car)) return;
+            TryAssignReleased(car, null);
+        }
+
+        /// <summary>
         /// The fitting cars that can carry the fewest kinds of load (author, 2026-12-14): a hopper or a tank car
         /// before a boxcar, which can take almost anything and is wanted for that. The nearest of these is chosen.
         /// </summary>
@@ -347,12 +374,16 @@ namespace NarrowGauge
 
         private static readonly Dictionary<string, int> VersatilityCache = new Dictionary<string, int>();
 
-        /// <summary>How many of the game's loads a car's definition can carry (cached per definition).</summary>
+        /// <summary>
+        /// How many of the game's loads a car carries: its load slot takes them and the load's own car types name it (cached per
+        /// definition). By the slot alone every plain freight car took the same loads, a stock car as many as a boxcar.
+        /// </summary>
         private static int Versatility(Car car)
         {
             string id = car.DefinitionInfo.Identifier;
             if (VersatilityCache.TryGetValue(id, out int n)) return n;
-            n = CarLoadLibrary.AllLoads.Count(l => l != null && car.Definition.TryGetLoadSlotIndex(l, out _));
+            n = CarLoadLibrary.AllLoads.Count(l => l != null && car.Definition.TryGetLoadSlotIndex(l, out _) &&
+                (l.carTypeFilter == null || l.carTypeFilter.IsEmpty || l.carTypeFilter.Matches(car.Definition.CarType)));
             VersatilityCache[id] = n;
             return n;
         }
@@ -392,6 +423,7 @@ namespace NarrowGauge
             var waybill = new Waybill(TimeWeather.Now, origin, order.Destination, payment, completed: false, order.Tag, graceDays);
             car.SetWaybill(waybill);
             car.KeyValueObject[KeyClaim] = order.Criteria.IsEmpty ? ClaimValue(order, interchange) : Value.Null();
+            car.KeyValueObject[KeyDeclined] = Value.Null();
             StateManager.Shared.OpsHistory.RecordWaybillCreated(car.id, waybill,
                 IndustryIdFor(waybill.Origin), IndustryIdFor(waybill.Destination));
             Loader.Log($"Home fleet: {car.DisplayName} -> {order.Destination.Identifier} ({order.Criteria})");
@@ -404,6 +436,9 @@ namespace NarrowGauge
 
         /// <summary>The empty order a car was given, so it can be put back if the car is released.</summary>
         internal const string KeyClaim = "ng.claim";
+
+        /// <summary>Where the car was going when the player released it. It isn't sent there again before the next service.</summary>
+        internal const string KeyDeclined = "ng.declined";
 
         internal static bool IsHeld(Car car) => car.KeyValueObject[KeyHold].BoolValue;
 
@@ -432,7 +467,7 @@ namespace NarrowGauge
 
         /// <summary>
         /// Takes the car off its home-fleet order and gives the order to another free car if one fits, or puts
-        /// it back as an open order. The released car is not given the same order again at once.
+        /// it back as an open order. The released car is not given the same order again before the next service.
         /// </summary>
         internal static void Release(Car car)
         {
@@ -440,6 +475,7 @@ namespace NarrowGauge
             Value claim = car.KeyValueObject[KeyClaim];
             OpsCarPosition destination = car.Waybill.Value.Destination;
             car.KeyValueObject[KeyClaim] = Value.Null();
+            car.KeyValueObject[KeyDeclined] = Value.String(destination.Identifier);
             car.SetWaybill(null);
             Loader.Log($"Home fleet: {car.DisplayName} released from {destination.Identifier}");
 
@@ -459,11 +495,13 @@ namespace NarrowGauge
             foreach (Order left in list) interchange.AddOrder(left);
         }
 
-        /// <summary>Holds or unholds the car. Holding a car on its way empty to an order releases it.</summary>
+        /// <summary>Holds or unholds the car. Holding a car on its way empty to an order releases it; an unheld one can take an order at once.</summary>
         internal static void SetHold(Car car, bool hold)
         {
+            bool was = IsHeld(car);
             car.KeyValueObject[KeyHold] = hold ? Value.Bool(true) : Value.Null();
             if (hold) Release(car);
+            else if (was) OnFreed(car);
         }
 
         // ---- Waiting orders ----

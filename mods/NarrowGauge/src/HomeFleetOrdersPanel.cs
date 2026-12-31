@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Game;
 using Model;
 using Model.Definition.Data;
 using Model.Ops;
@@ -39,8 +40,9 @@ namespace NarrowGauge
                     .OrderByDescending(n => n.Short > 0).ThenBy(n => HomeFleet.CustomerName(n.Order)).ToList();
                 List<Order> loads = orders.Where(HomeFleet.IsWaitingForLoad)
                     .OrderBy(HomeFleet.CustomerName).ThenBy(o => o.Criteria.Load?.description).ToList();
-                if (needs.Count + loads.Count > 0)
-                    section.AddTable(Rows(needs, loads, HomeFleet.FreeCars()), new List<float> { Width * 0.28f, Width * 0.22f, Width * 0.15f, Width * 0.35f }, Config);
+                List<TableRow> rows = Rows(needs, loads, HomeFleet.FreeCars(), AtService(interchange));
+                if (rows.Count > 1) // more than the header
+                    section.AddTable(rows, new List<float> { Width * 0.26f, Width * 0.19f, Width * 0.15f, Width * 0.4f }, Config);
                 else
                     section.AddLabel("None");
                 string standing = string.Join(", ", orders.Where(HomeFleet.IsStanding)
@@ -58,7 +60,7 @@ namespace NarrowGauge
             LeadingInset = 0f
         };
 
-        /// <summary>Plain text when all is well; only a shortage is coloured (author, 2026-12-28).</summary>
+        /// <summary>Plain text when all is well; here only a shortage is coloured (author, 2026-12-28).</summary>
         private static string Status(List<HomeFleet.EmptyNeed> needs)
         {
             string more = CarsToAdd(needs);
@@ -74,7 +76,14 @@ namespace NarrowGauge
                 return count + " " + CarNames(g.First().Order, count);
             }));
 
-        private static List<TableRow> Rows(List<HomeFleet.EmptyNeed> needs, List<Order> loads, List<Car> free)
+        /// <summary>
+        /// An order a spare car fits. Such a car is sent within seconds, except one the player took off this same order, which
+        /// waits for the interchange's next service, daily or extra.
+        /// </summary>
+        private static string AtService(Interchange interchange) =>
+            "Car available, assigned by " + interchange.GetNextServiceTime(TimeWeather.Now, out _).TimeString();
+
+        private static List<TableRow> Rows(List<HomeFleet.EmptyNeed> needs, List<Order> loads, List<Car> free, string atService)
         {
             var rows = new List<TableRow> { Row("Customer", "Load", "Amount", "Status") };
             foreach (HomeFleet.EmptyNeed need in needs)
@@ -82,32 +91,36 @@ namespace NarrowGauge
                 Order o = need.Order;
                 int cars = need.Covered + need.Short;
                 rows.Add(Row(HomeFleet.CustomerName(o), o.Criteria.Load?.description ?? "Any", cars == 1 ? "1 car" : cars + " cars",
-                    need.Short > 0 ? "Short " + need.Short + " " + CarNames(o, need.Short) : "Filled at next service",
+                    need.Short > 0 ? "Short " + need.Short + " " + CarNames(o, need.Short) : atService,
                     need.Short > 0));
             }
             var shown = new HashSet<Car>();
             foreach (Order o in loads)
-                rows.Add(Row(HomeFleet.CustomerName(o), o.Criteria.Load?.description ?? "Any", Amount(o), LoadStatus(o, needs, free, shown)));
+            {
+                string status = LoadStatus(o, free, shown, atService);
+                if (status != null) rows.Add(Row(HomeFleet.CustomerName(o), o.Criteria.Load?.description ?? "Any", Amount(o), status));
+            }
             return rows;
         }
 
         /// <summary>
         /// What an order for a load waits for. None of these mean the fleet is short; a missing car has its own row, at the
-        /// shipper that wants it. Two orders for one load name different cars while there are cars to name.
+        /// shipper that wants it. Null if no car is on the job yet (it waits for that car, or for the shipper's stock): there is
+        /// nothing for the player to do, so it isn't listed (author, 2026-12-30). Two orders for one load name different cars while there are cars to name.
         /// </summary>
-        private static string LoadStatus(Order o, List<HomeFleet.EmptyNeed> needs, List<Car> free, HashSet<Car> shown)
+        private static string LoadStatus(Order o, List<Car> free, HashSet<Car> shown, string atService)
         {
             Load load = o.Criteria.Load;
-            if (free.Any(c => HomeFleet.Fits(c, o))) return "Filled at next service";
+            if (free.Any(c => HomeFleet.Fits(c, o))) return atService;
             Car car = HomeFleet.CarsLoading(load).OrderBy(shown.Contains).ThenByDescending(c => HomeFleet.Fill(c, load)).FirstOrDefault();
             if (car != null)
             {
                 shown.Add(car);
                 return car.Waybill.Value.Completed
                     ? car.DisplayName + " loading, " + Mathf.FloorToInt(HomeFleet.Fill(car, load) * 100f) + "%"
-                    : "Take " + car.DisplayName + " to load";
+                    : ("Take " + car.DisplayName + " to load").ColorYellow(); // the player's move; a loading car needs nothing (author, 2026-12-30)
             }
-            return needs.Any(n => n.Order.Criteria.Load?.id == load?.id) ? "Waiting for a car" : "Waiting for supply";
+            return null;
         }
 
         /// <summary>"2 boxcars, 1 flatcar".</summary>
@@ -138,9 +151,13 @@ namespace NarrowGauge
 
         private static string CarName(string carType)
         {
+            // Grain takes a boxcar or a covered hopper; "hopper" for both kinds showed a spare open one beside "Short 1
+            // boxcar or hopper" (author, 2026-12-30).
+            if (carType != null && carType.StartsWith("HMR")) return "covered hopper";
             switch (string.IsNullOrEmpty(carType) ? ' ' : carType[0])
             {
                 case 'X': return "boxcar";
+                case 'S': return "stock car";
                 case 'H': return "hopper";
                 case 'T': return "tank car";
                 case 'F': return "flatcar";
