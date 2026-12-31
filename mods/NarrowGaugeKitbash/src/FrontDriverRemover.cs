@@ -197,7 +197,27 @@ namespace NarrowGaugeKitbash
         private const float FrontRailTop = 0.879f, FrontRailBottom = 0.764f;
         private const float SpliceZ0 = 2.42f, SpliceZ1 = 2.51f; // the front rail's end pad
 
-        private static readonly Dictionary<(Mesh, float), (Mesh cut, Mesh caps, int sub)> FrameCache = new Dictionary<(Mesh, float), (Mesh, Mesh, int)>();
+        // The span that leaves is 1.18 driver diameters from the tyre to the guide yoke, where a real 4-4-0 has about 0.4
+        // (the cylinders are still where a 4-6-0 needs them), so a bar of the right depth looked spindly on its own
+        // (author, 2026-12-31). A lower rail rises from the pedestal's foot to the top rail, as the T-17's own does ahead of
+        // its front driver; the notch at the splice is filled; and a waist sheet ties the frame to the boiler.
+        private const float BraceInset = 0.008f;   // the rising rail is this much thinner than the bar, each side
+        private static readonly Vector2[] Brace =  // (z, y)
+        {
+            new Vector2(PostZ - 0.012f, 0.470f), new Vector2(PostZ + 0.14f, 0.470f), new Vector2(2.30f, 0.945f),
+            new Vector2(1.86f, 0.945f), new Vector2(PostZ + 0.10f, 0.585f), new Vector2(PostZ - 0.012f, 0.585f)
+        };
+        private static readonly Vector2[] SpliceFill =
+        {
+            new Vector2(2.50f, 0.800f), new Vector2(2.50f, 1.030f), new Vector2(2.64f, 1.030f), new Vector2(2.80f, 0.900f), new Vector2(2.80f, 0.800f)
+        };
+        private const float SheetZ = 2.07f, SheetHalf = 0.010f; // clear of the reach rod, pipes and running board brackets
+        private const float RailTop = 1.086f;
+        private const float BoilerY = 2.175f, BoilerR = 0.732f; // the boiler's underside there: a circle about (0, BoilerY)
+        private const float SheetNeck = 0.53f;     // half width where it meets the boiler: pipes run outside |x| 0.557
+        private static readonly List<(GameObject caps, Vector2 uv)> Pending = new List<(GameObject, Vector2)>();
+
+        private static readonly Dictionary<(Mesh, float), (Mesh cut, Mesh caps, int sub, Vector2 uv, bool main)> FrameCache = new Dictionary<(Mesh, float), (Mesh, Mesh, int, Vector2, bool)>();
 
         /// Cuts the missing axle's section out of a frame mesh and closes the cut faces. Only long one-sided bars in
         /// the frame band are touched: the main frame (reaching back past the pedestal) and the front rail.
@@ -228,10 +248,48 @@ namespace NarrowGaugeKitbash
                 mr.shadowCastingMode = from.shadowCastingMode; mr.receiveShadows = from.receiveShadows;
                 mr.renderingLayerMask = from.renderingLayerMask; mr.lightProbeUsage = from.lightProbeUsage; mr.reflectionProbeUsage = from.reflectionProbeUsage;
             }
+            if (found.main) Pending.Add((go, found.uv));
             return true;
         }
 
-        private static (Mesh, Mesh, int) CutFrame(Mesh src, Matrix4x4 m)
+        /// The waist sheet: a plate across the engine from the top rails up to the boiler, on an angle along its foot. Built
+        /// after the frame has moved (out, in or not at all) and as wide as it then is; the bend would tear it at the
+        /// missing wheel.
+        public static void AddWaistSheet(Transform body)
+        {
+            foreach (var (caps, uv) in Pending)
+            {
+                if (caps == null || !caps.transform.IsChildOf(body)) continue;
+                float outer = caps.GetComponent<MeshFilter>().sharedMesh.bounds.max.x;
+                float neck = Mathf.Min(SheetNeck, outer - 0.02f);
+                // Columns across: x, and the plate's top there. Outside the neck the edge slopes down to the rail.
+                var top = new List<Vector2> { new Vector2(-outer, RailTop + 0.12f), new Vector2(-neck, RailTop + 0.32f) };
+                const int steps = 16;
+                for (int i = 0; i <= steps; i++)
+                {
+                    float x = Mathf.Lerp(-neck, neck, i / (float)steps);
+                    top.Add(new Vector2(x, BoilerY - Mathf.Sqrt(BoilerR * BoilerR - x * x) + 0.02f));
+                }
+                top.Add(new Vector2(neck, RailTop + 0.32f)); top.Add(new Vector2(outer, RailTop + 0.12f));
+                var pb = new PartBuilder(uv, uv);
+                pb.AddPlateZ(SheetZ - SheetHalf, SheetZ + SheetHalf, RailTop - 0.002f, top, 0);
+                pb.AddBevelBox(new Vector3(-outer, RailTop - 0.002f, SheetZ + SheetHalf), new Vector3(outer, RailTop + 0.018f, SheetZ + 0.09f), 0.004f, 0); // the angle: flat leg
+                pb.AddBevelBox(new Vector3(-outer, RailTop, SheetZ + SheetHalf), new Vector3(outer, RailTop + 0.09f, SheetZ + SheetHalf + 0.018f), 0.004f, 0);  // and standing leg
+                var go = new GameObject("NarrowGauge_WaistSheet");
+                go.layer = caps.layer;
+                go.transform.SetParent(body, worldPositionStays: false);
+                go.AddComponent<MeshFilter>().sharedMesh = pb.ToMesh("NarrowGauge_WaistSheet");
+                var from = caps.GetComponent<MeshRenderer>();
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterials = from.sharedMaterials;
+                mr.shadowCastingMode = from.shadowCastingMode; mr.receiveShadows = from.receiveShadows;
+                mr.renderingLayerMask = from.renderingLayerMask; mr.lightProbeUsage = from.lightProbeUsage; mr.reflectionProbeUsage = from.reflectionProbeUsage;
+                Loader.Log($"  waist sheet at z {SheetZ:F2}, half width {outer:F3}");
+            }
+            Pending.Clear();
+        }
+
+        private static (Mesh, Mesh, int, Vector2, bool) CutFrame(Mesh src, Matrix4x4 m)
         {
             RawMesh raw = RawMesh.Read(src);
             int n = raw.VertexCount;
@@ -292,6 +350,8 @@ namespace NarrowGaugeKitbash
             {
                 Cap(box[k], 0.470f, RailBottom + 0.014f, PostZ - 0.012f, PostZ);                   // pedestal front
                 Cap(box[k], RailDepthTo - 0.0005f, RailDepthTo + 0.005f, PostZ - 0.012f, RailEndZ - 0.02f); // top rail underside
+                pb.AddPrismX(box[k].lo.x + BraceInset, box[k].hi.x - BraceInset, Brace, 0);
+                pb.AddPrismX(box[k].lo.x + BraceInset, box[k].hi.x - BraceInset, SpliceFill, 0);
             }
             foreach (int k in rail)
             {
@@ -307,7 +367,7 @@ namespace NarrowGaugeKitbash
                 if (Mathf.Abs(p[v].y - RailBottom) < 1e-4f && p[v].z > PostZ - 1e-4f && p[v].z < RailEndZ)
                     raw.SetPosition(v, inv.MultiplyPoint3x4(new Vector3(p[v].x, RailDepthTo, p[v].z)));
             Loader.Log($"  {src.name}: front frame section cut out ({main.Count} main frame bars, {rail.Count} front rails), {before / 3} -> {after / 3} triangles");
-            return (raw.ToMesh(src.name + "_cut"), pb.ToMesh("Kitbash_FrameCaps"), sub);
+            return (raw.ToMesh(src.name + "_cut"), pb.ToMesh("Kitbash_FrameCaps"), sub, uv, main.Count > 0);
         }
 
         // Eccentric rod, distances back from its front tip: the bar runs between these, fork ahead, strap behind.

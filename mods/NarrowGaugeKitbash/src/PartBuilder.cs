@@ -196,6 +196,30 @@ namespace NarrowGaugeKitbash
             }
         }
 
+        /// Plate across the engine, from z0 to z1: a level foot at y0 and an outline of (x, y) points along its top, left to
+        /// right (two points may share an x, for a step).
+        public void AddPlateZ(float z0, float z1, float y0, IList<Vector2> top, int sub)
+        {
+            Vector3 P(Vector2 q, float z) => new Vector3(q.x, q.y, z);
+            Vector3 F(Vector2 q, float z) => new Vector3(q.x, y0, z);
+            for (int i = 0; i + 1 < top.Count; i++)
+            {
+                Vector2 a = top[i], b = top[i + 1];
+                Vector2 d = b - a;
+                if (d.sqrMagnitude < 1e-10f) continue;
+                if (d.x > 1e-5f)
+                {
+                    QuadAuto(F(a, z0), P(a, z0), P(b, z0), F(b, z0), Vector3.back, sub);
+                    QuadAuto(F(a, z1), P(a, z1), P(b, z1), F(b, z1), Vector3.forward, sub);
+                }
+                QuadAuto(P(a, z0), P(b, z0), P(b, z1), P(a, z1), new Vector3(-d.y, d.x, 0f).normalized, sub);
+            }
+            Vector2 l = top[0], r = top[top.Count - 1];
+            QuadAuto(F(l, z0), P(l, z0), P(l, z1), F(l, z1), Vector3.left, sub);
+            QuadAuto(F(r, z0), P(r, z0), P(r, z1), F(r, z1), Vector3.right, sub);
+            QuadAuto(F(l, z0), F(r, z0), F(r, z1), F(l, z1), Vector3.down, sub);
+        }
+
         /// Cylinder along X from x0 to x1, axis through (y, z), with end caps. Six segments make a hex nut or
         /// bolt head; `phaseDeg` turns it about its axis.
         public void AddCylinderX(float x0, float x1, float y, float z, float radius, int sub, int segments = 32, float phaseDeg = 0f)

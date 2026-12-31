@@ -90,15 +90,17 @@ namespace NarrowGaugeKitbash
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
-            if (Delta < 0.001f) return; // standard gauge (A-17): the wheels were only measured, for the front driver's removal
+            if (Delta < 0.001f) { FrontDriverRemover.AddWaistSheet(body); return; } // standard gauge (A-17): the wheels were only measured, for the front driver's removal
             if (Inside)
             {
                 FrameBender.PullIn(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
+                FrontDriverRemover.AddWaistSheet(body);
                 if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
                 return;
             }
             FrameBender.FramePaint framePaint = FrameBender.Apply(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
             FrameBender.TuckTrucks(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
+            FrontDriverRemover.AddWaistSheet(body);
             OutsideFrameBuilder.Build(body, lod0, framePaint);
             if (lod0.Count > 0) BrakeNarrower.Apply(body, lod0[0].Item2.TyreInner, lod0[0].Item2.SlabOuter);
         }
