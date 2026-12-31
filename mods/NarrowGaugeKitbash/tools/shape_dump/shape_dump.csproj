@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Writes the stock car's generated boards as text, to look at them without the game. Not part of the mod. -->
+  <Import Project="..\..\Paths.user" Condition="Exists('..\..\Paths.user')" />
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType><LangVersion>latest</LangVersion>
+    <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Compile Include="Program.cs;..\..\src\StockCarShape.cs" />
+    <Reference Include="$(RrInstallDir)\Railroader_Data\Managed\UnityEngine.CoreModule.dll" />
+    <Reference Include="$(RrInstallDir)\Railroader_Data\Managed\netstandard.dll" />
+  </ItemGroup>
+</Project>

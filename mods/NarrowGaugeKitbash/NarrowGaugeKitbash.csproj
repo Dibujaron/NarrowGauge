@@ -26,6 +26,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="tools\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="Railroader"><HintPath>$(RrManagedDir)\Railroader.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="Railroader.Modding"><HintPath>$(RrManagedDir)\Railroader.Modding.dll</HintPath><Private>False</Private></Reference>
     <Reference Include="KeyValue.Runtime"><HintPath>$(RrManagedDir)\KeyValue.Runtime.dll</HintPath><Private>False</Private></Reference>

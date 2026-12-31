@@ -253,6 +253,49 @@ func oreGondola(definitions, gauge) {
     })
 }
 
+// Stock car (author, 2026-12-30: "boxcars are boring"): the 36 ft boxcar with slatted sides (StockCarShape.cs). Same trucks, weight
+// and capacity. Its car type is SM, the AAR's stock car, which the base game doesn't have (StockCarParts.cs registers "S"),
+// so no base-game industry orders it: a map names it in an industry's carTypeFilter. The lettering is one line on the letter
+// board, with the data on the bottom boards; the boxcar's is spread over siding that isn't there.
+func stockCar(definitions, gauge) {
+    let id = gauge[0] == "" ? "dibujaron/sm-stockcar-36ft-n3" : "dibujaron/sm-stockcar-36ft" + gauge[0]
+    definitions.modifyAs("rr/xm-sou-class-su-36ft", id, (item) => {
+        named(item, "Stock Car, 36 ft" + gauge[1], "36 ft stock car with slatted sides, 40 tons, " + gauge[2] + " gauge")
+        item["definition"]["carType"] = "SM"
+        // The dimensions would be too small to read on the bottom boards, so they are left off.
+        let stock = item["definition"]["components"]
+        let c = {}
+        for key in stock {
+            if key != "side-data-5" && key != "side-data-6" { c[key] = stock[key] }
+        }
+        item["definition"]["components"] = c
+        for side in [["1", 1], ["2", -1]] {
+            let marks = c["side-reporting-marks-" + side[0]]
+            marks["contentFlags"] = 8
+            marks["size"] = [1.7, 0.34, 0.05]
+            marks["transform"]["position"] = [-1.42 * side[1], 2.21, 3.95 * side[1]]
+        }
+        // Weights and built date: [component, width, side, z].
+        for d in [["1", 0.8, 1, 3.95], ["2", 0.8, -1, -3.95], ["3", 0.5, 1, -3.95], ["4", 0.5, -1, 3.95]] {
+            let data = c["side-data-" + d[0]]
+            data["size"] = [d[1], 0.31, 0.05]
+            data["transform"]["position"] = [-1.42 * d[2], 1.334, d[3]]
+        }
+        curveLimit(item, NarrowCurveDegrees)
+    })
+}
+
+// The stock paint schemes go by car type, so the ones for any railroad's boxcars take the stock car too.
+func stockCarPaint(definitions) {
+    for style in ["oxide-red", "muddy-brown", "mineral-red", "tuscan", "dark-brown", "oxide-brown-red", "near-black"] {
+        if definitions._getDefinition("rr/style-" + style) != null {
+            definitions.modify("rr/style-" + style, (item) => {
+                item["definition"]["carTypeFilter"] = item["definition"]["carTypeFilter"] + ",SM"
+            })
+        }
+    }
+}
+
 // stockId: the coach (rr/pb-…) or its stock MoW conversion (rr/mwx-…, own model, same body and length).
 // Names are short enough for the lists: the gauge is in the Gauge dropdown.
 func shortPullman(definitions, stockId, newId, halfCut, kind, label, gauge) {
@@ -455,6 +498,9 @@ func modifyDefinitions(definitions) {
     oreGondola(definitions, ThreeFoot)
     oreGondola(definitions, Cape)
     oreGondola(definitions, Metre)
+    stockCar(definitions, ThreeFoot)
+    stockCar(definitions, Cape)
+    stockCar(definitions, Metre)
 
     // Every loco comes in 3 ft, metre and 3 ft 6 in. The wider two waited until the stock frame bent out past the wheels (0.6.0); before
     // that the narrowed drivers landed in its plates. No 2 ft locos.
@@ -476,4 +522,5 @@ func modifyDefinitions(definitions) {
     pacific(definitions, Metre)
     otherLocos(definitions, Metre)
     passengerLocos(definitions, Metre)
+    stockCarPaint(definitions)
 }

@@ -72,6 +72,7 @@ namespace NarrowGaugeKitbash
         {
             ("rr/gb-gondola3", "dibujaron/gb-gondola3-ore-n3", "dibujaron/gb-gondola3-ore"),
             ("rr/ne-caboose03", "dibujaron/ne-caboose03-31ft-n3", "dibujaron/ne-caboose03-31ft"),  // the 31 ft caboose
+            ("rr/xm-sou-class-su-36ft", "dibujaron/sm-stockcar-36ft-n3", "dibujaron/sm-stockcar-36ft"),  // the stock car (StockCarParts)
         };
 
         /// Gauges besides 3 ft: id suffix and gauge.

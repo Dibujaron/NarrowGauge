@@ -23,6 +23,7 @@ namespace NarrowGaugeKitbash
             try
             {
                 ApplyPatches(modContext);
+                StockCarType.Register();
                 try
                 {
                     if (NarrowGaugeLink.Loaded) NarrowGaugeLink.Register();
