@@ -52,6 +52,8 @@ ap.add_argument('--end', type=float, default=4.0, help='run each bridge on until
 ap.add_argument('--tol', type=float, nargs=2, default=(1.0, 0.25), help='max horizontal, vertical miss (m) of a merged bridge segment')
 ap.add_argument('--map', default=os.path.join(tp.ROOT, 'Data', 'Map.json'))
 ap.add_argument('--rail', default=None, help='the rail curve for roadbed.py (default lore/terrain-survey/mainline-rail.npy for ml, rail-<tag>.npy else)')
+ap.add_argument('--keep-ids', action='store_true', help='merge nothing: every segment id stays, so cars standing there in a saved game keep their track (2026-12-31)')
+ap.add_argument('--remerge', action='store_true', help='also merge the bridges already there (after --keep-ids, once no saved car stands on them)')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 rail_path = a.rail or os.path.join(tp.ROOT, 'lore', 'terrain-survey', 'mainline-rail.npy' if a.tag == 'ml' else f'rail-{a.tag}.npy')
@@ -62,7 +64,7 @@ named = set(re.findall(r'[NS]-%s-[0-9a-f]{4}-\d{6}' % a.tag, outside))
 deg = {}
 for s in S.values():
     for e in (s['a'], s['b']): deg[e] = deg.get(e, 0) + 1
-st = lambda i: int(i[-6:])
+st = lambda i: int(re.search(r'(\d{6})(?:x\d+)?$', i)[1])      # 'x1': a segment split again later
 pre = f'S-{a.tag}-'
 # the line's segments in order (each line segment runs from a lower station to a higher one)
 segs = sorted((k for k in S if k.startswith(pre) and S[k]['a'].startswith(f'N-{a.tag}-') and S[k]['b'].startswith(f'N-{a.tag}-')),
@@ -251,11 +253,11 @@ def miss(i, k):
     return np.sqrt(d2[np.arange(len(C)), nn]).max(), np.abs(C[:, 1] - O[nn, 1]).max()
 drop_n, drop_s, merged = set(), set(), {}
 for i, j in runs:
-    if not new[i:j + 1].any(): continue
+    if not (a.remerge or new[i:j + 1].any()): continue
     p = i
     while p <= j:
         k = p
-        while k + 1 <= j and not fixed(k + 1) and deg.get(info[k]['b'], 0) == 2 and info[k]['b'] not in named \
+        while not a.keep_ids and k + 1 <= j and not fixed(k + 1) and deg.get(info[k]['b'], 0) == 2 and info[k]['b'] not in named \
                 and all(m <= t for m, t in zip(miss(p, k + 1), a.tol)): k += 1
         merged[info[p]['id']] = (info[p]['a'], info[k]['b'])
         for q in range(p + 1, k + 1): drop_s.add(info[q]['id']); drop_n.add(info[q]['a'])

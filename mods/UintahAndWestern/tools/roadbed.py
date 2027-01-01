@@ -92,7 +92,33 @@ print(f'rail curves: {", ".join(os.path.basename(f) for f in _rails)}')
 tree = cKDTree(R[:, :2])
 # soil depth and rock face per rail point, as the optimizer priced them (cost.soil: from the ground's slope
 # across the line 20 m either side): earth slopes where there's soil, 1/4:1 rock only on steep ground
-_G = _cost.Ground(); _q = np.arange(len(R))
+class _FullGround(_cost.Ground):
+    """cost.Ground, with the tiles its cache lacks read from the pre-carve set. The cache was built before the last tiles
+    were fetched; on the missing ones every height was NaN, so no fill ever landed and each became a sheer wall
+    (2026-12-31, author at the trestle at km 48.2 of the Vernal line: "very unrealistic")."""
+    def __init__(self):
+        super().__init__(); self.more = {}
+    def _tile(self, k):
+        if k not in self.more:
+            p_ = os.path.join(a.precarve, 'tile_%s_%s.riff' % (_rt.fmt(k[0]), _rt.fmt(k[1]))); self.more[k] = None
+            if os.path.exists(p_):
+                h_ = _rt.read_tile(p_)['height']; q_ = np.arange(_cost.K + 1) * (h_.shape[0] - 1) / _cost.K
+                self.more[k] = _mapc(h_, np.meshgrid(q_, q_, indexing='ij'), order=1)      # as cost.build_cache
+        return self.more[k]
+    def __call__(self, X, Z):
+        X = np.asarray(X, float); Z = np.asarray(Z, float); h = np.array(super().__call__(X, Z)); bad = np.isnan(h)
+        if bad.any():
+            x_, z_ = X[bad], Z[bad]; tx_, tz_ = np.floor(x_ / 500).astype(int), np.floor(z_ / 500).astype(int); v = np.full(len(x_), np.nan)
+            for k in set(zip(tx_.tolist(), tz_.tolist())):
+                H_ = self._tile(k)
+                if H_ is None: continue
+                m_ = (tx_ == k[0]) & (tz_ == k[1])
+                v[m_] = _mapc(H_, [(z_[m_] - k[1] * 500) / _cost.RES, (x_[m_] - k[0] * 500) / _cost.RES], order=1, mode='nearest')
+            h[bad] = v
+        return h
+import rrterrain as _rt
+from scipy.ndimage import map_coordinates as _mapc
+_G = _FullGround(); _q = np.arange(len(R))
 _lo = np.r_[0, np.cumsum([len(r_) for r_ in _Rs])][LID]; _hi = np.r_[np.cumsum([len(r_) for r_ in _Rs])][LID] - 1   # neighbours on the same line
 _hd = R[np.minimum(_q + 10, _hi), :2] - R[np.maximum(_q - 10, _lo), :2]; _hd /= np.maximum(np.linalg.norm(_hd, axis=1), 1e-9)[:, None]
 _n = np.c_[-_hd[:, 1], _hd[:, 0]]
