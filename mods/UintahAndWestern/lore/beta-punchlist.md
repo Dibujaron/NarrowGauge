@@ -710,6 +710,18 @@ The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_
   - [x] g. **Boulders on the river flats**: the game strews mossy forest boulders thickly on Water land cover, which here takes in dry flats (Duchesne, Myton). A stone rule's `water` in `desert.json` thins them; the Mountain Home moraine, which had next to none, got its own.
   - [ ] h. **Tunnel mouths: terrain in the way** (seen 2026-12-31, the same with the cliff rock off): at the tunnel near km 71.4 thin spikes of ground stand beside both portals, with gaps to the sky under the portal; inside the south end of the one near km 84.4 (node `N-ml-cc00-084460`) two flaps of ground hang into the bore over the track. Author, 2027-01-01: rock often hangs in the base game's tunnels too, "I wouldn't sweat it too much"; km 84.4 left as it is. Km 71.4 (holes in the ground beside the portals, sky showing) open, low priority: the tile heights there look much like those at a clean mouth, so look next at the heights the game has when it cuts the hole (`TunnelHelper`), not at the tiles.
 
+- [ ] 44. **Nexus page photos and what they show** (author, 2027-01-01). The author is editing the page: nothing on it changes without asking.
+  - [x] a. **First image**: the passenger train rounding the point above Gate Canyon instead of the big trestle ("every noob mapmaker can do \"wow big trestle\""). Engine "back like, a few feet; its 'face' is hidden behind a hill": retaken 5 m back (`gate-point-back5.png`). On the page and in `tools/nexus_photos.json`.
+  - [x] b. **Wellington has lost its personality**: "the giant slab of a station platform in central stage"; a shelter, benches or the like, and compare with the original shot. Shelter, benches, lamps, baggage and milk cans made (Western Structures `station_shelter.py`); retaken at 08:00 from a little closer.
+  - [x] c. **Sea of grass**: the page's line is followed by "absolutely blasted desert near Gilsonite. I hope we do have somewhere that's still sea-of-grass vibes". Gold prairie on Myton bench, main line about km 123-134 (`desert.json`, region "Myton bench"); new photo at km 125.5. A few stiff, spiky plants are still there close to the track; which plant it is isn't known yet.
+  - [x] d. **Gilsonite's trees are "too green for ground that blasted-looking"**; the red ground itself looks great. Its dry washes counted as creek banks; field `parched` keeps the cottonwoods, willows and leafy brush off.
+  - [x] e. **Shovelnoses back to back**: both point the same way in the photo, though the shot asks for 32 turned. The game ignores the turn for a car that already exists; Hostler's `/place` now turns it itself.
+  - [ ] f. Equipment delivery seen happening in game, before any release ("I don't think I've actually seen it").
+  - [x] g. **Lead with wow** ("some fairly underwhelming photos on the nexus page now; it's ok to have one or two more everyday shots"). The best one, No. 7 with the ore train coming down Soldier Creek (`ore-soldier-creek`), goes from near the end to near the front; weak ones go or are retaken.
+  - [x] h. **"The railroad at a glance"**: up front, maybe between two photos, or cut ("I do like that it's a good teaser"). Shortened and moved to the front.
+  - [x] i. **Grasshopper Flat photo "a bit undramatic"**, hard to tell how steep it is ("mostly just look like big brown expanse of pines"). "Maybe a picture of Dyer mine instead." Replaced with an ore train at the concentrator (`dyer-mine`).
+  - [x] j. **The writing isn't excited enough about how beautiful and exciting it all is**, but more exclamation marks "didn't feel right". Whole page rewritten in one happier voice, author approved.
+
 ## Playtest
 
 - [x] **21. Playtest**: **Done** (author, 2026-12-29).

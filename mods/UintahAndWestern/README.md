@@ -1,6 +1,6 @@
 # Uintah & Western
 
-A Railroader map mod: the **Uintah & Western** (U&W), a freelance 3 ft railroad on real terrain in Utah's Uinta Basin. It runs from the standard-gauge Rio Grande at Wellington, over Soldier Creek, down Nine Mile Canyon and over Gate Canyon to Myton. From Myton, lines fan out across the basin to Vernal and up the Uinta front to the Dyer copper district. Era: about 1900 to the 1930s.
+A Railroader map mod: the **Uintah & Western** (U&W), a freelance 3 ft railroad on real terrain in Utah's Uinta Basin. It runs from the standard-gauge Rio Grande Western at Wellington, over Soldier Creek, down Nine Mile Canyon and over Gate Canyon to Myton. From Myton, lines fan out across the basin to Vernal and up the Uinta front to the Dyer copper district. Era: about 1900 to the 1930s.
 
 Status: **beta in progress** (2026-12-12): 3 ft track Wellington – Myton – Vernal – Dyer and the branches, Company mode with a starting fleet and milestones (sidings, branch stages), the Dyer mine, Myton's industries, water and coal, passenger stations. Punchlist: [`lore/beta-punchlist.md`](lore/beta-punchlist.md).
 
