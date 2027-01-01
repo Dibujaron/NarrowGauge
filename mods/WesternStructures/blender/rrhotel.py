@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 
 F0 = 0.45           # ground floor over the ground
 G = 4.0             # ground storey (the dining room's high ceiling)
@@ -121,8 +122,10 @@ def main_block(b):
     for x, y, z0 in ((0.0, -L2, SB), (D, -L2, SB), (0.0, L2, SB), (D, L2, F1)):
         corner(b, x, y, z0, E - 0.42)
     # signs over the lunch room and dining room doors, under the veranda
-    for yc, text in ((-7.6, "LUNCH ROOM"), (7.6, "DINING ROOM")):
-        P.sign_board(b, text, (0.0, yc, F0 + 3.75), (0, -1, 0), (0, 0, 1), 3.0, 0.5)
+    # the company's own people lettered these, years apart (author, 2026-12-30)
+    S.sign(b, "LUNCH ROOM", (0.0, -7.6, F0 + 3.55), (0, -1, 0), (0, 0, 1), 2.7, 0.52, 0.3, board="paint_white", ink="paint_black",
+           hand=2, shape="planks", crowd=0.8, tilt=-0.8)
+    S.sign(b, "DINING ROOM", (0.0, 7.6, F0 + 3.55), (0, -1, 0), (0, 0, 1), 3.2, 0.46, 0.27, board="ff_green", ink="sash", hand=3)
 
 
 def hip_roof(b):
@@ -181,7 +184,8 @@ def veranda(b):
     b.box("sash", x0 - 0.34, x0 - 0.3, -L2 - 0.4, L2 + 0.4, zl - 0.06 - 0.22, zl - 0.05 + 0.02)   # fascia
     # the HOTEL sign on the veranda roof's front edge, on two legs
     zs = zl + 0.75
-    P.sign_board(b, "HOTEL", (x0 - 0.05, 0.0, zs), (0, -1, 0), (0, 0, 1), 7.0, 1.2, size=0.85)
+    S.sign(b, "HOTEL", (x0 - 0.05, 0.0, zs), (0, -1, 0), (0, 0, 1), 6.4, 1.2, 0.8, board="paint_white", ink="paint_black", hand=1,
+           border="box")
     for y in (-2.6, 2.6):
         b.box("timber", x0 + 0.02, x0 + 0.16, y - 0.07, y + 0.07, zl - 0.1, zs + 0.4)
 

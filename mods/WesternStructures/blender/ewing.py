@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 
 X_NG, X_SG = -8.375, 8.125          # track centres
 XN, XS = -13.125, 13.125            # outer wall faces (north, south)
@@ -101,7 +102,8 @@ def erecting_shop(b):
         P.put(b, "stone", "y", 0.0, -1, a0, a1, 0.0, 0.22, FOOT, 0.55)
     P.corbel(b, "brick", "y", 0.0, -1, XN, XS, E_ER - 0.45, courses=4, step=0.06, h=0.11)
     # the sign across the gable, below the eave line
-    P.sign_board(b, "EWING LOCOMOTIVE WORKS", (0.0, -0.2, 8.7), (1, 0, 0), (0, 0, 1), 19.0, 1.45, size=0.95)
+    S.sign(b, "EWING LOCOMOTIVE WORKS", (0.0, -0.2, 8.7), (1, 0, 0), (0, 0, 1), 19.0, 1.45, 0.82, board="paint_black",
+           ink="paint_white", face="alfa", border="box", spacing=1.06)
     # a round louvred vent in the peak
     for i in range(10):
         t0, t1 = 2 * math.pi * i / 10, 2 * math.pi * (i + 1) / 10
@@ -162,7 +164,8 @@ def car_shop(b):
         b.box("siding", -0.7, 0.7, y - 0.7, y + 0.7, E_CS + rise - 0.3, E_CS + rise + 0.9)
         P.roof_gable(b, -0.7, 0.7, y - 0.7, y + 0.7, E_CS + rise + 0.9, 0.45, oh=0.25, fascia=None, gable="siding")
     b.box("deck", XN, XS, Y_ER, Y_END, -0.6, -0.13)
-    P.sign_board(b, "CAR SHOP", (0.0, Y_END + 0.04, E_CS - 1.1), (-1, 0, 0), (0, 0, 1), 6.0, 0.9, size=0.6)
+    S.sign(b, "CAR SHOP", (0.0, Y_END + 0.04, E_CS - 1.1), (-1, 0, 0), (0, 0, 1), 5.2, 0.85, 0.55, board="timber",
+           ink="paint_white", hand=4, shape="planks", tilt=0.6)
 
 
 def north_side(b, rng):
@@ -223,7 +226,8 @@ def north_side(b, rng):
     P.roof_gable(b, ox0, ox1, oy0, oy1, E2, (ox1 - ox0) / 2 * 0.55, oh=0.45, gable="siding")
     b.box("deck", ox0 - 0.2, ox0 + 3.5, oy0 - 2.0, oy0, -0.4, 0.25)                         # stoop
     b.box("deck", ox0 + 0.2, ox0 + 3.2, oy0 - 2.6, oy0 - 2.0, -0.4, 0.05)
-    P.sign_board(b, "OFFICE", ((ox0 + ox1) / 2, oy0 - 0.17, 3.7), (1, 0, 0), (0, 0, 1), 4.2, 0.6, size=0.4)
+    S.sign(b, "OFFICE", (ox0 + 1.7, oy0 - 0.04, 2.72), (1, 0, 0), (0, 0, 1), 1.9, 0.42, 0.24, board="paint_white",
+           ink="paint_black", hand=1)
     iron_chimney = (ox0 + 5.5, oy0 + 3.5)
     P.iron_stack(b, iron_chimney[0], iron_chimney[1], E2 + 1.0, 1.6, r=0.14)
     # the yard north of the shops: wheelsets, a boiler shell, a scrap heap, a lamp

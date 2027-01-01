@@ -97,6 +97,10 @@ MATERIALS = {
     # false-front stores (falsefront.py): white lap siding, dark green trim (the wagon box's paint, so one texture)
     "ff_white": dict(src="weathered_plank_siding", tint=(0.84, 0.82, 0.76), chroma=0.0, tile=1.6, metal=0.0, wear=0.12),
     "ff_green": dict(src="distressed_painted_planks", tint=(0.20, 0.30, 0.18), chroma=0.0, tile=1.6, metal=0.0, wear=0.2, size=512),
+    # sign paint (signs.py), dulled by the weather: white lead, lampblack, the ochre that passed for gold
+    "paint_white": dict(colour=(0.60, 0.57, 0.49), rough=0.8, metal=0.0, wear=0.1),
+    "paint_black": dict(colour=(0.022, 0.021, 0.020), rough=0.75, metal=0.0, wear=0.1),
+    "paint_gold": dict(colour=(0.52, 0.32, 0.07), rough=0.7, metal=0.0, wear=0.1),
     # the buildings that replaced the RTM pack's (outbuildings.py, houses.py, linedepot.py, townbuildings.py,
     # brickblock.py): barn red boards, unpainted grey and oxide-red lap siding, hewn ties, buff and painted brick
     "barn_red": dict(src="weathered_planks", tint=(0.42, 0.18, 0.13), chroma=0.1, tile=3.2, metal=0.0, wear=0.2),

@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import frame as F  # noqa: E402
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 
 PAINT = {"buff": ("clapboard", "trim"), "green": ("ff_white", "ff_green"), "red": ("ff_white", "trim"), "white": ("ff_white", "ff_green")}
 
@@ -69,8 +70,12 @@ def store(b, paint, _):
         F.gable(b, -6.6, xw - 0.35, y0 + 0.3, y1 - 0.3, e, 1.75, "x", "roof", trim, body, oh=0.28)
     b.box("roof", -6.6, xw - 0.35, -0.35, 0.35, e - 0.1, e + 0.05)
     falsefront(b, xw, -10.4, 10.4, e - 0.02, [(-10.4, -4.3, 5.9), (4.3, 10.4, 5.9), (-4.24, 4.24, 6.95)], body, trim)
-    P.sign_board(b, "GENERAL MERCHANDISE", (xw + 0.02, 0.0, 5.75), (0, 1, 0), (0, 0, 1), 8.0, 0.95, size=0.56,
-                 board="ff_green" if paint != "red" else "wainscot")
+    if paint == "red":
+        S.sign(b, "DRY GOODS & GROCERIES", (xw + 0.02, 0.0, 5.75), (0, 1, 0), (0, 0, 1), 7.6, 0.8, 0.52, board="paint_black",
+               ink="paint_gold", face="gothic", spacing=1.12)
+    else:
+        S.sign(b, "GENERAL MERCHANDISE", (xw + 0.02, 0.0, 5.75), (0, 1, 0), (0, 0, 1), 8.0, 0.95, 0.5, board="ff_green",
+               ink="sash", face="bevan", border="frame")
     F.porch(b, xw, 5.5, -10.3, 10.3, f, 3.75, 3.3, trim, 8, roof="roof", rail=False, gap=(-9.6, 9.6), oh=0.18, posts="sash")
     P.barrels(b, 3.95, 1.2, f, n=2, along="y")
     P.crate(b, random.Random(1), 3.95, -1.35, f)
@@ -120,7 +125,11 @@ def hotel(b, paint, _):
     # the double veranda
     F.porch(b, 0.3, 2.4, y0 + 0.1, y1 - 0.1, f, 3.62, 3.58, trim, 8, gap=(-0.6, 1.6), oh=0.0, roof="deck")
     F.porch(b, 0.3, 2.4, y0 + 0.1, y1 - 0.1, 3.75, 6.35, 5.9, trim, 8, oh=0.18, roof="shingle", skirt=False)
-    P.sign_board(b, "HOTEL", (2.42, 0.5, 6.35), (0, 1, 0), (0, 0, 1), 4.2, 0.8, size=0.6, board=trim)
+    if paint == "red":
+        S.sign(b, "ROOMS & BOARD", (2.42, 0.5, 6.35), (0, 1, 0), (0, 0, 1), 4.6, 0.7, 0.42, board="paint_white", ink="trim", hand=1)
+    else:
+        S.sign(b, "HOTEL", (2.42, 0.5, 6.35), (0, 1, 0), (0, 0, 1), 3.6, 0.85, 0.52, board=trim, ink="paint_gold", face="holtwood",
+               shape="clipped", border="rules", spacing=1.15)
     for y in (-0.9, 1.9):
         b.box("iron", 2.3, 2.42, y - 0.03, y + 0.03, 5.8, 6.6)
     for y in (-6.0, 7.0):
@@ -148,7 +157,7 @@ def smithy(b, _, style):
     F.gable(b, x0, x1 - 0.32 if red else x1, y0, y1, e, 2.2, "x" if red else "y", "roof", trim, body, oh=0.3)
     if red:                                                                             # the wagon shop's false front
         falsefront(b, x1 + 0.1, y0, y1, e - 0.02, [(y0, -5.0, 4.9), (0.1, y1, 4.9), (-4.94, 0.04, 5.9)], body, trim)
-        P.sign_board(b, "WAGONS", (x1 + 0.12, -2.45, 4.75), (0, 1, 0), (0, 0, 1), 3.9, 0.8, size=0.56, board="wainscot")
+        S.sign(b, "WAGONS", (x1 + 0.1, -2.45, 4.75), (0, 1, 0), (0, 0, 1), 4.3, 0.8, 0.62, board=None, ink="paint_white", hand=2)
     # the open shed at the side, a shed roof on posts
     ys, zo = 7.8, 2.5
     b.box(body, x0 + 0.5, x0 + 0.62, y1, ys, F.SB, 2.9)

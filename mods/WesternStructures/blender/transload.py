@@ -36,6 +36,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 import enginehouse as EH  # noqa: E402
 
 NG, SG = 7.0, -7.0          # track centres (x)
@@ -167,8 +168,11 @@ def dock(b, L, rng):
         P.roof_gable(b, cx - 0.6, cx + 0.6, y - 0.6, y + 0.6, E + rise + 0.8, 0.4, oh=0.25, fascia=None, gable="siding")
     # the house's name on both long walls, under the eave soffit (E - 0.59) between two brackets (y -2 and 4). Until
     # 2026-12-20 the boards faced the wall (along was (0, -out, 0)) and ran up into the roof slab.
-    for wx, out in ((wx0, -1), (wx1, 1)):
-        P.sign_board(b, "TRANSFER HOUSE", (wx + out * 0.06, 1.0, E - 1.05), (0, out, 0), (0, 0, 1), 5.2, 0.7, size=0.45)
+    # Two hands, one a side; nobody at the railroad had the time to match them (author, 2026-12-30).
+    S.sign(b, "TRANSFER HOUSE", (wx0 - 0.06, 1.0, E - 1.05), (0, -1, 0), (0, 0, 1), 5.0, 0.7, 0.42, board="paint_white",
+           ink="paint_black", hand=4, shape="planks", tilt=0.5)
+    S.sign(b, "TRANSFER HOUSE", (wx1 + 0.06, 1.0, E - 1.05), (0, 1, 0), (0, 0, 1), 4.6, 0.6, 0.38, board="timber", ink="paint_white",
+           hand=2, shape="planks", crowd=1.0, tilt=-0.7)
     # the agent's office at the west (+Y) end of the house, on the platform
     oy0, oy1 = hy1, hy1 + 6.0
     EH.wall(b, "x", wx0, -1, oy0, oy1, z, z + 3.2, [(oy0 + 2.0, oy0 + 3.3, z + 1.0, z + 2.4)])
@@ -178,7 +182,7 @@ def dock(b, L, rng):
     P.roof_gable(b, wx0, wx1, oy0 + 0.15, oy1, z + 3.2, hw * 0.3, oh=0.35, gable="siding")
     P.iron_stack(b, cx + 1.5, oy0 + 3.0, z + 3.2 + hw * 0.3 - 0.4, 1.6, r=0.12)
     # railroad-neutral (author, 2026-12-20, playthrough 1: the player names their own railroad; was "U & W  FREIGHT  AGENT")
-    P.sign_board(b, "FREIGHT  AGENT", (cx, oy1 + 0.16, z + 2.75), (-1, 0, 0), (0, 0, 1), 4.8, 0.5, size=0.34)
+    S.sign(b, "FREIGHT AGENT", (cx - 0.4, oy1 + 0.05, z + 2.75), (-1, 0, 0), (0, 0, 1), 3.4, 0.44, 0.26, board="trim", ink="sash", hand=3)
     b.box("iron", cx - 3.4, cx - 2.6, oy1 + 0.4, oy1 + 1.4, z, z + 0.15)                    # platform scale
     b.box("iron", cx - 3.3, cx - 3.2, oy1 + 0.4, oy1 + 0.5, z + 0.15, z + 1.3)
     b.box("iron", cx - 3.3, cx - 2.8, oy1 + 0.4, oy1 + 0.5, z + 1.25, z + 1.35)
@@ -243,7 +247,8 @@ def liquid(b, L, rng):
     P.corbel(b, "brick", "x", hx1, 1, hy0, hy1, E - 0.3, courses=2, step=0.05, h=0.1)
     P.roof_gable(b, hx0, hx1, hy0, hy1, E, 3.0 * 0.6, oh=0.45)
     P.iron_stack(b, 1.2, 2.2, E + 1.0, 5.5, r=0.25, guys=3)
-    P.sign_board(b, "OIL TRANSFER", (0.0, hy0 - 0.36, E - 0.65), (1, 0, 0), (0, 0, 1), 4.8, 0.55, size=0.38)
+    S.sign(b, "OIL TRANSFER", (0.0, hy0, E - 0.65), (1, 0, 0), (0, 0, 1), 4.4, 0.6, 0.4, board=None, ink="paint_white", face="stencil",
+           spacing=1.1)
     # receiving tanks at both ends between the tracks
     for ya, yb in ((-L / 2 + 3.0, -L / 2 + 13.0), (L / 2 - 13.0, L / 2 - 3.0)):
         tank_h(b, 0.0, ya, yb, 2.3, 1.7)

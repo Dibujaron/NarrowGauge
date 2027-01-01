@@ -31,6 +31,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 import enginehouse as EH  # noqa: E402
 import vehicles as V  # noqa: E402
 
@@ -158,9 +159,9 @@ def warehouse(b, G, y0, y1, rng):
     lo, hi = back[0][:2]
     b.box("door", x1 + 0.07, x1 + 0.18, hi - 0.6, hi + 1.8, F + 0.04, F + 3.1)
     b.box("iron", x1, x1 + 0.24, lo - 0.2, hi + 2.0, F + 3.14, F + 3.24)
-    # signs: the co-op's name on both long walls under the eaves
-    P.sign_board(b, "ASHLEY CO-OP", (x0 - 0.06, (y0 + y1) / 2, E - 0.75), (0, -1, 0), (0, 0, 1), 9.0, 0.8, size=0.55)
-    P.sign_board(b, "ASHLEY CO-OP  WAREHOUSE", (x1 + 0.06, (y0 + y1) / 2, E - 0.75), (0, 1, 0), (0, 0, 1), 12.0, 0.8, size=0.5)
+    # the co-op's name on the yard side, under the eave
+    S.sign(b, "CO-OP WAREHOUSE", (x1 + 0.06, (y0 + y1) / 2, E - 0.95), (0, 1, 0), (0, 0, 1), 8.6, 0.8, 0.5, board="lumber",
+           ink="trim", hand=2, shape="planks", tilt=-0.4)
     # the dock along the track side at car-floor height, on posts down to the fill
     dy0, dy1 = y0 - 1.0, y1 + 1.0
     b.box("deck", DOCK + 0.05, x0 - 0.12, dy0, dy1, F - 0.15, F)
@@ -170,6 +171,9 @@ def warehouse(b, G, y0, y1, rng):
     # canopy over the dock on brackets from the wall (its edge 1.75 m off the track, over 4.2 m: above a boxcar's eaves)
     zc0, zc1 = F + 3.6, F + 4.2
     b.prism("roof", [(DOCK + 0.1, zc0), (x0, zc1), (x0, zc1 + 0.07), (DOCK + 0.1, zc0 + 0.07)], (0, dy0, 0), (0, dy1, 0))
+    # the co-op's name stands on the canopy's edge; on the wall it was lost between the canopy and the eave
+    S.sign(b, "ASHLEY CO-OP", (DOCK + 0.2, (y0 + y1) / 2, zc0 + 0.42), (0, -1, 0), (0, 0, 1), 7.0, 0.75, 0.48, board="paint_white",
+           ink="paint_black", face="stencil", shape="planks", spacing=1.1)
     for y in [dy0 + 0.6 + i * 3.0 for i in range(int((dy1 - dy0) / 3.0) + 1)]:
         P.strut(b, "timber", (x0 - 0.05, y, zc1 - 1.3), (DOCK + 0.9, y, zc0 + 0.25), 0.06)
     # freight on the dock: sacked seed, twine, crated machinery, barrels
@@ -234,8 +238,11 @@ def store(b, G, y0, y1):
     for k in range(9):
         yb = y0 - 0.2 + k * (y1 - y0 + 0.4) / 8
         b.box("trim", x1 + 0.1, x1 + 0.4, yb - 0.08, yb + 0.08, FT - 0.75, FT - 0.3)       # brackets
-    P.sign_board(b, "ASHLEY VALLEY FARM SUPPLY", (x1 + 0.12, (y0 + y1) / 2, E + 0.75), (0, 1, 0), (0, 0, 1), (y1 - y0) - 1.0, 1.0, size=0.55)
-    P.sign_board(b, "IMPLEMENTS  SEED  WIRE  TWINE", (x1 + 0.12, (y0 + y1) / 2, Z0 + 3.35), (0, 1, 0), (0, 0, 1), (y1 - y0) - 1.6, 0.55, size=0.32)
+    S.sign(b, "ASHLEY VALLEY FARM SUPPLY", (x1 + 0.12, (y0 + y1) / 2, E + 0.75), (0, 1, 0), (0, 0, 1), (y1 - y0) - 1.0, 1.0, 0.5,
+           board="ff_green", ink="paint_gold", face="holtwood", border="frame")
+    # standing on the porch roof's edge: under the roof, on the wall, nobody could see it
+    S.sign(b, "IMPLEMENTS   SEED   WIRE   TWINE", (x1 + 2.74, (y0 + y1) / 2, Z0 + 3.5), (0, 1, 0), (0, 0, 1), (y1 - y0) - 1.6, 0.5,
+           0.32, board="paint_white", ink="paint_black", face="gothic", spacing=1.15)
     # the store's porch: plank floor at its floor, steps down to the yard
     b.box("deck", x1 + 0.1, x1 + 2.6, y0 + 0.2, y1 - 0.2, Z0 - 0.12, Z0)
     b.prism("roof", [(x1, Z0 + 3.55), (x1 + 2.8, Z0 + 3.15), (x1 + 2.8, Z0 + 3.22), (x1, Z0 + 3.62)], (0, y0, 0), (0, y1, 0))

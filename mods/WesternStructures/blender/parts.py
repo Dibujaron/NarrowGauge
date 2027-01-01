@@ -1,5 +1,5 @@
 """Building parts shared by the larger structures (Ewing works, the Wellington transfer docks): walls with openings,
-brick piers and arched heads, multi-pane industrial windows, doors, signs with real lettering, roofs, stacks, tanks,
+brick piers and arched heads, multi-pane industrial windows, doors, roofs, stacks, tanks,
 bents, cranes and yard clutter. All in a kit.Builder, in Blender metres (Z up).
 
 Walls are given in their own frame: `plane` 'x' is a wall running along Y at x = coord, 'y' one running along X at
@@ -9,8 +9,7 @@ is measured outward from the wall's outer face (the body is n -t..0).
 import math
 
 import bmesh
-import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 
 def put(b, mat, plane, coord, outward, a0, a1, n0, n1, z0, z1):
@@ -373,57 +372,6 @@ def ladder(b, mat, x, y, z0, z1, along="x", w=0.45, rung=0.3):
         else:
             b.box(mat, x - 0.015, x + 0.015, y - w / 2, y + w / 2, z - 0.015, z + 0.015)
         z += rung
-
-
-def text_mesh(b, mat, text, origin, along, up, size, depth=0.03, align="CENTER"):
-    """Real lettering: Blender's built-in font, extruded `depth`, laid in the plane of `along` (reading direction)
-    and `up`, its front facing along along x up. origin is the baseline's centre (align CENTER) or its start (LEFT)."""
-    cu = bpy.data.curves.new("txt", "FONT")
-    cu.body = text
-    cu.size = size
-    cu.extrude = depth / 2
-    cu.align_x = align
-    cu.fill_mode = "BOTH"
-    cu.resolution_u = 2
-    ob = bpy.data.objects.new("txt", cu)
-    bpy.context.scene.collection.objects.link(ob)
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = ob.evaluated_get(dg).to_mesh()
-    A, U, N = Vector(origin), Vector(along).normalized(), Vector(up).normalized()
-    F = U.cross(N)          # the text's local +Z (its front) goes to along x up
-    M = Matrix(((U.x, N.x, F.x), (U.y, N.y, F.y), (U.z, N.z, F.z)))
-    bm = b.bm(mat)
-    vs = [bm.verts.new(A + M @ (v.co + Vector((0, 0, depth / 2)))) for v in me.vertices]
-    for p in me.polygons:
-        try:
-            bm.faces.new([vs[i] for i in p.vertices])
-        except ValueError:
-            pass
-    ob.evaluated_get(dg).to_mesh_clear()
-    bpy.data.objects.remove(ob)
-    bpy.data.curves.remove(cu)
-
-
-def sign_board(b, text, origin, along, up, length, height, size=None, board="trim", letters="sash", depth=0.06):
-    """A painted sign board centred at origin (its back face on the wall), cream letters on oxide red. along/up as
-    text_mesh; the board stands out of the wall along along x up."""
-    A, U, N = Vector(origin), Vector(along).normalized(), Vector(up).normalized()
-    F = U.cross(N)
-    c = [A + U * (su * length / 2) + N * (sv * height / 2) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    bm = b.bm(board)
-    lo = [bm.verts.new(p) for p in c]
-    hi = [bm.verts.new(p + F * depth) for p in c]
-    bm.faces.new(list(reversed(lo)))
-    bm.faces.new(hi)
-    for i in range(4):
-        j = (i + 1) % 4
-        bm.faces.new([lo[i], lo[j], hi[j], hi[i]])
-    # a moulded border
-    for sv in (-1, 1):
-        p0 = A + N * (sv * (height / 2 - 0.06)) + F * depth
-        strut(b, letters, tuple(p0 - U * (length / 2 - 0.06)), tuple(p0 + U * (length / 2 - 0.06)), 0.025)
-    size = size or height * 0.55
-    text_mesh(b, letters, text, tuple(A + F * depth - N * (size * 0.36)), along, up, size, depth=0.025)
 
 
 def bent(b, x0, x1, y, z0, z1, mat="timber", s=0.14, brace=True, cap=True):

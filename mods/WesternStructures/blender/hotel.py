@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import parts as P  # noqa: E402
+import signs as S  # noqa: E402
 
 F0 = 0.9            # ground floor over the lawn (stone foundation)
 FH = 3.4            # storey height
@@ -159,7 +160,8 @@ def main():
         b.box("brick", X0 + 5.4, X0 + 6.6, y - 0.5, y + 0.5, E + rise * 0.3, E + rise + 1.4)
     b.box("brick", wx0 + 6.0, wx0 + 7.0, -0.5, 0.5, Ew + 1.0, Ew + 4.6)
     # a sign on the veranda's roof
-    P.sign_board(b, "MOON LAKE HOTEL", (X0 - VD - 0.05, 0.0, F0 + 2 * FH - 0.1), (0, -1, 0), (0, 0, 1), 9.0, 0.9)
+    S.sign(b, "MOON LAKE HOTEL", (X0 - VD - 0.05, 0.0, F0 + 2 * FH - 0.1), (0, -1, 0), (0, 0, 1), 9.0, 0.95, 0.56, board="wainscot",
+           ink="paint_gold", face="rye", shape="arched", spacing=1.08)
     objs = b.finish("hotel")
     print("HOTEL built")
     if o.fbx:
