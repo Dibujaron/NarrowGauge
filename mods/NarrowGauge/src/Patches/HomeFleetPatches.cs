@@ -95,9 +95,34 @@ namespace NarrowGauge.Patches
             if (!HomeFleet.Is(HomeFleet.InterchangeFor(carPosition, car.Waybill?.Origin))) return true;
             if (!TrainController.Shared.TryGetCarForId(car.Id, out Car model)) return true;
             model.KeyValueObject[HomeFleet.KeyClaim] = KeyValue.Runtime.Value.Null();
+            model.KeyValueObject[HomeFleet.KeyLoadPay] = KeyValue.Runtime.Value.Null();
             model.SetWaybillAuto(null, __instance);
             if (!model.Waybill.HasValue && !HomeFleet.TryAssignReleased(model, carPosition))
                 Loader.Log($"Home fleet: {model.DisplayName} released at {carPosition.Identifier}, no open order");
+            return false;
+        }
+    }
+
+    /// <summary>A home-fleet load is paid when it arrives (HomeFleet.LoadPayment); remember that it was.</summary>
+    [HarmonyPatch(typeof(IndustryContext), nameof(IndustryContext.PayWaybill))]
+    internal static class LoadPaidOnArrival
+    {
+        static void Postfix(IOpsCar car, Waybill waybill)
+        {
+            if (HomeFleet.Any && car.IsOwnedByPlayer && TrainController.Shared.TryGetCarForId(car.Id, out Car model))
+                HomeFleet.OnWaybillPaid(model, waybill);
+        }
+    }
+
+    /// <summary>The unloader adds nothing to its midnight payment for a load that was paid when it arrived.</summary>
+    [HarmonyPatch(typeof(IndustryUnloader), "CyclePaymentForCar")]
+    internal static class LoadNotPaidTwice
+    {
+        static bool Prefix(IndustryUnloader __instance, IOpsCar car, ref float __result)
+        {
+            if (!HomeFleet.Any || !car.IsOwnedByPlayer || !TrainController.Shared.TryGetCarForId(car.Id, out Car model)
+                || !HomeFleet.IsLoadPaid(model, __instance)) return true;
+            __result = 0f;
             return false;
         }
     }

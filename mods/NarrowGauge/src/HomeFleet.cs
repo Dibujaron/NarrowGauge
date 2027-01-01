@@ -407,26 +407,81 @@ namespace NarrowGauge
         }
 
         /// <summary>
-        /// Waybills the car to the order's destination. A load is paid by the industry that unloads it, from
-        /// where it was loaded (IndustryUnloader's freight payment), so its waybill pays nothing on arrival;
-        /// neither does an empty's.
+        /// Waybills the car to the order's destination. It pays on arrival, loaded or empty, as a car from a base-game
+        /// interchange does: see LoadPayment and EmptyPayment.
         /// </summary>
         private static void Assign(Car car, Order order, Interchange interchange, OpsCarPosition? from)
         {
             OpsCarPosition origin = from ?? interchange;
-            // Nothing is paid on arrival, empties included (author, 2026-12-14): moving your own empty car to your own
-            // customer earns nothing; the load pays when it is unloaded. With no payment there is no condition fine
-            // either (Waybill.ConditionFineForCarCondition is a share of PaymentOnArrival), which charged worn cars
-            // "damage" for being delivered to the transfer dock.
-            const int payment = 0;
+            int payment = order.NoPayment ? 0
+                : order.Criteria.IsEmpty ? EmptyPayment(car, origin, order.Destination) : LoadPayment(car, order);
             int graceDays = Ops.CalculateGraceDays(origin, order.Destination);
             var waybill = new Waybill(TimeWeather.Now, origin, order.Destination, payment, completed: false, order.Tag, graceDays);
             car.SetWaybill(waybill);
             car.KeyValueObject[KeyClaim] = order.Criteria.IsEmpty ? ClaimValue(order, interchange) : Value.Null();
             car.KeyValueObject[KeyDeclined] = Value.Null();
+            car.KeyValueObject[KeyLoadPay] = !order.Criteria.IsEmpty && payment > 0
+                ? Value.String(LoadDue + order.Destination.Identifier) : Value.Null();
             StateManager.Shared.OpsHistory.RecordWaybillCreated(car.id, waybill,
                 IndustryIdFor(waybill.Origin), IndustryIdFor(waybill.Destination));
             Loader.Log($"Home fleet: {car.DisplayName} -> {order.Destination.Identifier} ({order.Criteria})");
+        }
+
+        /// <summary>
+        /// What an empty pays on arrival: the game's rate for the move, as for an empty it spawns at an interchange (author,
+        /// 2026-12-31: "I should get paid for delivering empties"; from 2026-12-14 until then it paid nothing). It isn't paid
+        /// twice: an unloader that releases its empties to the interchange pays for the loaded leg only
+        /// (IndustryUnloader.PaysBothLegs), and on the U&amp;W those that pay both legs don't order cars. As in the base game, a worn car
+        /// loses part of the payment (Waybill.ConditionFineForCarCondition). With no route to price, the car still goes, unpaid.
+        /// </summary>
+        private static int EmptyPayment(Car car, OpsCarPosition origin, OpsCarPosition destination) =>
+            Ops.TryPaymentForMove(origin, destination, new OpsCarAdapter(car, Ops).WeightInTons, out int payment) ? payment : 0;
+
+        /// <summary>
+        /// What a load pays on arrival: what the unloader would pay for it at midnight, from where it was loaded, for as much
+        /// of a full car as it holds (author, 2026-12-31: cars should pay when they are dropped, loaded or empty). The unloader
+        /// then pays nothing for it (LoadPaidOnArrival). Cars on standing destinations are still paid at midnight, as in the
+        /// base game; so is a load to an unloader that pays for both legs.
+        /// </summary>
+        private static int LoadPayment(Car car, Order order)
+        {
+            Load load = order.Criteria.Load;
+            IndustryComponent loadedAt = ComponentFor(car.GetLoadInfo(load.id, out _)?.OriginId);
+            if (loadedAt == null || loadedAt.SuppliesFromOffMap) return 0; // the unloader pays nothing for these either
+            if (ComponentFor(order.Destination.Identifier) is IndustryUnloader unloader && unloader.PaysBothLegs) return 0;
+            var adapter = new OpsCarAdapter(car, Ops);
+            (float quantity, float capacity) q = adapter.QuantityOfLoad(load);
+            if (q.capacity <= 0f) return 0;
+            int tons = Mathf.CeilToInt(adapter.TareTons + load.Pounds(q.capacity) / 2000f);
+            return Ops.TryPaymentForMove(loadedAt, order.Destination, tons, out int payment)
+                ? Mathf.RoundToInt(payment * Mathf.Clamp01(q.quantity / q.capacity)) : 0;
+        }
+
+        /// <summary>
+        /// A load that pays on arrival: "due:" and its destination from the order, "paid:" and the destination once its
+        /// waybill has paid. These stop the unloader's payment (IsLoadPaid). A car whose waybill was changed on the way, or
+        /// was assigned by an older version, has neither for that unloader and is still paid at midnight.
+        /// </summary>
+        internal const string KeyLoadPay = "ng.loadpay";
+        private const string LoadDue = "due:", LoadPaid = "paid:";
+
+        internal static void OnWaybillPaid(Car car, Waybill waybill)
+        {
+            string destination = waybill.Destination.Identifier;
+            if (waybill.PaymentOnArrival > 0 && car.KeyValueObject[KeyLoadPay].StringValueOrDefault(null) == LoadDue + destination)
+                car.KeyValueObject[KeyLoadPay] = Value.String(LoadPaid + destination);
+        }
+
+        /// <summary>
+        /// Paid, or about to be: the game pays arrivals every 3 seconds and unloads every 15, on separate timers, so a car can
+        /// start unloading just before its waybill pays.
+        /// </summary>
+        internal static bool IsLoadPaid(Car car, IndustryComponent unloader)
+        {
+            string pay = car.KeyValueObject[KeyLoadPay].StringValueOrDefault(null);
+            if (pay == LoadPaid + unloader.Identifier) return true;
+            return pay == LoadDue + unloader.Identifier && car.Waybill.HasValue && car.Waybill.Value.PaymentOnArrival > 0
+                && car.Waybill.Value.Destination.Identifier == unloader.Identifier;
         }
 
         // ---- Hold and release ----
