@@ -861,6 +861,48 @@
    "height": 0.3,
    "foundation": true
   },
+  "dibujaron/ws-station-shelter-wellington": {
+   "front": "+x",
+   "min": [
+    -3.34,
+    -10.46
+   ],
+   "max": [
+    3.34,
+    10.46
+   ],
+   "height": 4.7,
+   "foundation": true,
+   "note": "stands on ws-platform-island-20"
+  },
+  "dibujaron/ws-platform-goods": {
+   "front": "+x",
+   "min": [
+    -5.2,
+    -4.11
+   ],
+   "max": [
+    5.2,
+    4.11
+   ],
+   "height": 2.21,
+   "foundation": true,
+   "note": "stands on ws-platform-island-20"
+  },
+  "dibujaron/ws-platform-front": {
+   "front": "+x",
+   "min": [
+    -6.3,
+    -3.5
+   ],
+   "max": [
+    6.3,
+    3.5
+   ],
+   "height": 3.9,
+   "foundation": true,
+   "note": "stands on ws-platform-island-20"
+  },
   "dibujaron/ws-enginehouse-2": {
    "front": "+z",
    "min": [

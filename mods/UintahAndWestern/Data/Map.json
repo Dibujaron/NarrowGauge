@@ -978989,6 +978989,66 @@
         1.0
       ],
       "folder": "Flt-gfi-grasshopper flat tie camp"
+    },
+    "we-town-233-platform-freight": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-platform-goods",
+      "position": [
+        -57521.416,
+        1651.811,
+        -72417.46
+      ],
+      "rotation": [
+        0.4696,
+        109.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-depot"
+    },
+    "we-town-234-platform-shelter": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-station-shelter-wellington",
+      "position": [
+        -57539.371,
+        1651.967,
+        -72411.244
+      ],
+      "rotation": [
+        0.4664,
+        109.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-depot"
+    },
+    "we-town-235-platform-end": {
+      "kind": "Prop",
+      "identifier": "dibujaron/ws-platform-front",
+      "position": [
+        -57557.798,
+        1652.127,
+        -72404.865
+      ],
+      "rotation": [
+        0.4649,
+        109.095,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "folder": "Fwe-town-depot"
     }
   },
   "narrowGauge": {

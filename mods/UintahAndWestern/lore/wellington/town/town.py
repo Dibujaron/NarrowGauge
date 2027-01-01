@@ -342,6 +342,14 @@ json.dump({'paints': [{'name': 'Front Street (street and frontage)', 'class': 80
                        'line': [[round(float(v), 2) for v in P(s_, -60.0)] for s_ in (651.0, 505.0)]}]},
           open(os.path.join(HERE, 'cover.json'), 'w'), indent=1)
 
+# ---- the platform's furniture (author, 2027-01-01: the bare deck west of the depot looked like a slab): freight by the
+# depot's freight end, a shelter with benches, lamps and milk cans at the open end. Last, so the other props keep their keys.
+for id_, s_, label in (('platform-goods', 614.0, 'Platform freight'), ('station-shelter-wellington', 595.0, 'Platform shelter'),
+                       ('platform-front', 575.5, 'Platform end')):
+    pitch = -math.degrees(math.atan((island_y(s_ + 10) - island_y(s_ - 10)) / 20.0))      # on the deck, which follows the grade
+    p = S.prop(WS + id_, *P(s_, -27.5), BRG, label=label, folder='Depot', clear=2.0, y=island_y(s_), street_ok=True, pitch=pitch)
+    p['group'] = 'depot'
+
 # ---- check, draw, write -------------------------------------------------------------------------------------------
 probs = S.check()
 for p in list(probs):

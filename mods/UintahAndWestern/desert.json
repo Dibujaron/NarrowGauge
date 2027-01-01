@@ -44,7 +44,8 @@
    "where": {
     "base": 0.45,
     "riverside": 0.7,
-    "valley": 0.2
+    "valley": 0.2,
+    "parched": -3
    },
    "woodland": {
     "alt": [
@@ -61,7 +62,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "patch": [
      85,
@@ -106,7 +108,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "moist": [
      0.45,
@@ -128,7 +131,8 @@
     2350
    ],
    "where": {
-    "pj": 0.5
+    "pj": 0.5,
+    "parched": -3
    },
    "woodland": {
     "alt": [
@@ -151,7 +155,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "wind": [
      0.95,
@@ -174,7 +179,8 @@
     2480
    ],
    "where": {
-    "pj": 0.5
+    "pj": 0.5,
+    "parched": -3
    },
    "woodland": {
     "alt": [
@@ -195,7 +201,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "wind": [
      0.95,
@@ -235,7 +242,8 @@
      "base": 0.1,
      "pj": 1,
      "strata": 0.12,
-     "badland": 0.3
+     "badland": 0.3,
+     "parched": 1
     },
     "wind": [
      0.95,
@@ -288,7 +296,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "moist": [
      0.35,
@@ -490,7 +499,8 @@
      "cover71": -2,
      "cover72": -2,
      "cover80": -2,
-     "mosaic": 0.45
+     "mosaic": 0.45,
+     "parched": -3
     },
     "patch": [
      60.0,
@@ -531,7 +541,8 @@
      "cover71": -2,
      "cover72": -2,
      "cover80": -2,
-     "mosaic": 0.45
+     "mosaic": 0.45,
+     "parched": -3
     },
     "patch": [
      49.5,
@@ -571,7 +582,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "patch": [
      72.0,
@@ -611,7 +623,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "patch": [
      72.0,
@@ -649,7 +662,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "parched": -3
     },
     "patch": [
      22,
@@ -720,7 +734,8 @@
      "cover71": -2,
      "cover72": -2,
      "cover80": -2,
-     "mosaic": 0.22
+     "mosaic": 0.22,
+     "parched": -3
     },
     "patch": [
      39.0,
@@ -741,7 +756,8 @@
     "base": 1,
     "badland": -0.75,
     "gold": -0.5,
-    "meadow": -0.3
+    "meadow": -0.3,
+    "sea": -3
    },
    "woodland": {
     "alt": [
@@ -774,7 +790,9 @@
     "base": 0.25,
     "pj": 0.9,
     "badland": -0.25,
-    "boulder": 0.2
+    "boulder": 0.2,
+    "parched": -3,
+    "sea": -3
    }
   },
   {
@@ -789,7 +807,8 @@
     "base": 0.55,
     "gold": 0.7,
     "bloom": 0.3,
-    "badland": -0.4
+    "badland": -0.4,
+    "sea": 0.6
    }
   },
   {
@@ -804,7 +823,8 @@
     "base": 0.55,
     "gold": 0.7,
     "bloom": 0.3,
-    "badland": -0.4
+    "badland": -0.4,
+    "sea": 0.6
    }
   },
   {
@@ -819,7 +839,8 @@
     "base": 0.55,
     "gold": 0.7,
     "bloom": 0.3,
-    "badland": -0.4
+    "badland": -0.4,
+    "sea": 0.6
    }
   },
   {
@@ -860,7 +881,8 @@
     1100
    ],
    "where": {
-    "bloom": 1
+    "bloom": 1,
+    "sea": -3
    }
   },
   {
@@ -871,7 +893,8 @@
    ],
    "where": {
     "bloom": 1,
-    "gold": 0.5
+    "gold": 0.5,
+    "sea": -3
    }
   },
   {
@@ -882,7 +905,8 @@
    ],
    "where": {
     "bloom": 1,
-    "badland": 0.3
+    "badland": 0.3,
+    "sea": -3
    }
   },
   {
@@ -893,7 +917,8 @@
    ],
    "where": {
     "bloom": 0.6,
-    "meadow": 0.5
+    "meadow": 0.5,
+    "sea": -3
    }
   },
   {
@@ -938,7 +963,8 @@
    ],
    "where": {
     "base": 0.2,
-    "gold": 1
+    "gold": 1,
+    "sea": -3
    },
    "woodland": {
     "alt": [
@@ -974,10 +1000,18 @@
    "match": "grass_meadow_02_detailed_1"
   },
   {
-   "match": "flower_sunroot_01_2"
+   "match": "flower_sunroot_01_2",
+   "where": {
+    "base": 1,
+    "sea": -3
+   }
   },
   {
-   "match": "flower_goldenrod_01_3"
+   "match": "flower_goldenrod_01_3",
+   "where": {
+    "base": 1,
+    "sea": -3
+   }
   },
   {
    "match": "Prefab_lingonberry_01",
@@ -1263,7 +1297,7 @@
   1.15
  ],
  "_conifers_history": "Before 2026-12-20 (biomes): Fir_04-08 all 'alt' [2150, 2300] and Forest_pine_03/09/10 [2030, 2110], each at full weight with no patches, gaps or woodland: every forest species saturated the density, so the montane forest was one even stand.",
- "_regions": "Regions (2026-12-31, author: 'each region of the map would feel identifiable by its terrain'; src/Regions.cs). 'line': world x, z points through the region; a place takes the nearest lines' settings, blended over about regionBlend m. 'colors': the ground's average colour by layer (0 sage ground, 3 rock, 4 dirt, 5 green grass, 6 accent: beds of rock and washes, 7 gold grass), turned into tints with groundMeans (each texture's own average, linear, by slice). 'fields' (0 to 1) are what the plant and ground rules read through 'where': {field: factor, base}, which is max(0, base + the sum of factor x field); 'moist' and 'wind' [from, to, floor] are smoothsteps on climate.bin (tools/climate.py). Any plant, ground layer, layerScale entry or woodland takes them. Takes effect on re-opening the map.",
+ "_regions": "Regions (2026-12-31, author: 'each region of the map would feel identifiable by its terrain'; src/Regions.cs). 'line': world x, z points through the region; a place takes the nearest lines' settings, blended over about regionBlend m. 'colors': the ground's average colour by layer (0 sage ground, 3 rock, 4 dirt, 5 green grass, 6 accent: beds of rock and washes, 7 gold grass), turned into tints with groundMeans (each texture's own average, linear, by slice). 'fields' (0 to 1) are what the plant and ground rules read through 'where': {field: factor, base}, which is max(0, base + the sum of factor x field); 'moist' and 'wind' [from, to, floor] are smoothsteps on climate.bin (tools/climate.py). Any plant, ground layer, layerScale entry or woodland takes them. Takes effect on re-opening the map. 'parched' (2027-01-01, author: the trees were too green for ground that blasted): the gilsonite country's washes are dry, so no cottonwoods, willows, leafy brush or green banks there, and no junipers either (they read as green maples on the red ground), only sage and dead snags. 'sea' (same day, author: somewhere with sea-of-grass vibes): Myton bench, gold grass nearly without gaps from below Shannon to the edge of the Duchesne valley.",
  "groundMeans": [
   [
    0.0903,
@@ -1528,7 +1562,43 @@
    },
    "fields": {
     "badland": 1,
-    "strata": 1
+    "strata": 1,
+    "parched": 1
+   }
+  },
+  {
+   "name": "Myton bench",
+   "line": [
+    [
+     -7450,
+     -6800
+    ],
+    [
+     -5360,
+     -5800
+    ],
+    [
+     -3250,
+     -3700
+    ],
+    [
+     -1800,
+     -2800
+    ]
+   ],
+   "colors": {
+    "0": "#8c8666",
+    "3": "#897c66",
+    "4": "#9d8c6c",
+    "6": "#96886a",
+    "7": "#a89b68",
+    "2": "#685a47",
+    "5": "#767a4c"
+   },
+   "fields": {
+    "gold": 1,
+    "sea": 1,
+    "bloom": 0.5
    }
   },
   {
@@ -1959,6 +2029,27 @@
    ]
   },
   {
+   "slice": 7,
+   "where": {
+    "sea": 1,
+    "riverside": -0.8,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover80": -0.6
+   },
+   "patch": [
+    260,
+    0.3,
+    0.55
+   ],
+   "weight": 0.95,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
    "slice": 6,
    "where": {
     "badland": 0.8,
@@ -2161,7 +2252,8 @@
     "cover70": -2,
     "cover71": -2,
     "cover72": -2,
-    "cover80": -2
+    "cover80": -2,
+    "parched": -3
    },
    "patch": [
     38,

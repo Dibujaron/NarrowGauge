@@ -2642,6 +2642,33 @@
    "y": 1651.53,
    "yaw": 0.0,
    "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-goods",
+   "label": "Platform freight",
+   "x": -57521.42,
+   "z": -72417.46,
+   "y": 1651.81,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-station-shelter-wellington",
+   "label": "Platform shelter",
+   "x": -57539.37,
+   "z": -72411.24,
+   "y": 1651.97,
+   "yaw": 109.1,
+   "parts": []
+  },
+  {
+   "id": "dibujaron/ws-platform-front",
+   "label": "Platform end",
+   "x": -57557.8,
+   "z": -72404.87,
+   "y": 1652.13,
+   "yaw": 109.1,
+   "parts": []
   }
  ]
 }

@@ -167,6 +167,67 @@
    }
   },
   {
+   "identifier": "dibujaron/ws-station-shelter-wellington",
+   "metadata": {
+    "name": "Platform Shelter, Wellington",
+    "description": "Open platform shelter, 6.6 x 20.9 m: a shingled roof on braced posts, benches back to back, WELLINGTON on both ends. For the island platform: same origin (ground level, deck 0.3 m up), along the track.",
+    "tags": [
+     "western",
+     "railway",
+     "platform",
+     "shelter",
+     "wood"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0); sign lettering Bevan (SIL OFL)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./station-shelter-wellington",
+    "cullingRadius": 30,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-platform-goods",
+   "metadata": {
+    "name": "Platform Baggage and Freight",
+    "description": "Two baggage wagons, trunks, crates and barrels for a station platform, 9.7 x 7.4 m. Same origin as the island platform (deck 0.3 m up).",
+    "tags": [
+     "western",
+     "railway",
+     "platform",
+     "freight"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./platform-goods",
+    "cullingRadius": 20,
+    "components": {}
+   }
+  },
+  {
+   "identifier": "dibujaron/ws-platform-front",
+   "metadata": {
+    "name": "Platform End: Lamps and Milk Cans",
+    "description": "The open end of a station platform: two lamps, milk cans, a bench, a baggage wagon and barrels, 12.2 x 6.3 m. Same origin as the island platform (deck 0.3 m up).",
+    "tags": [
+     "western",
+     "railway",
+     "platform",
+     "lamp"
+    ],
+    "credits": "dibujaron; textures Poly Haven (CC0)"
+   },
+   "definition": {
+    "kind": "Prop",
+    "modelIdentifier": "./platform-front",
+    "cullingRadius": 20,
+    "components": {}
+   }
+  },
+  {
    "identifier": "dibujaron/ws-platform-5-20",
    "metadata": {
     "name": "Timber Platform, 5 x 20 m",

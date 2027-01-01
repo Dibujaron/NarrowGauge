@@ -34,6 +34,9 @@ moonlake-dam dam --heights @dam.npz
 oilplant oilplant
 platform-5-20 station_platform --width 5
 platform-island-20 station_platform
+station-shelter-wellington station_shelter --kind shelter --name WELLINGTON
+platform-goods station_shelter --kind goods
+platform-front station_shelter --kind front
 road-bridge-14 road_bridge
 road-bridge-28 road_bridge --length 28 --sink 7
 road-bridge-42 road_bridge --length 42 --sink 7
