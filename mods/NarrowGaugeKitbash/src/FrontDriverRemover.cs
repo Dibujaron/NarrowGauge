@@ -106,6 +106,7 @@ namespace NarrowGaugeKitbash
                 }
 
             Loader.Log($"Front driver removed: hid {hidden} meshes at z {front.z:F2}, trimmed {rods} side rods, {brakes} brake meshes, cleared {gapMeshes} meshes in the gap, cut {frames} frame meshes, straightened {straight} eccentric rods");
+            DriverSlide.Apply(body);
         }
 
         private static void GetBodyBounds(Transform body, MeshFilter mf, out Vector3 lo, out Vector3 hi)
@@ -272,9 +273,10 @@ namespace NarrowGaugeKitbash
                 }
                 top.Add(new Vector2(neck, RailTop + 0.32f)); top.Add(new Vector2(outer, RailTop + 0.12f));
                 var pb = new PartBuilder(uv, uv);
-                pb.AddPlateZ(SheetZ - SheetHalf, SheetZ + SheetHalf, RailTop - 0.002f, top, 0);
-                pb.AddBevelBox(new Vector3(-outer, RailTop - 0.002f, SheetZ + SheetHalf), new Vector3(outer, RailTop + 0.018f, SheetZ + 0.09f), 0.004f, 0); // the angle: flat leg
-                pb.AddBevelBox(new Vector3(-outer, RailTop, SheetZ + SheetHalf), new Vector3(outer, RailTop + 0.09f, SheetZ + SheetHalf + 0.018f), 0.004f, 0);  // and standing leg
+                float sheetZ = SheetZ + DriverSlide.Shift(SheetZ);
+                pb.AddPlateZ(sheetZ - SheetHalf, sheetZ + SheetHalf, RailTop - 0.002f, top, 0);
+                pb.AddBevelBox(new Vector3(-outer, RailTop - 0.002f, sheetZ + SheetHalf), new Vector3(outer, RailTop + 0.018f, sheetZ + 0.09f), 0.004f, 0); // the angle: flat leg
+                pb.AddBevelBox(new Vector3(-outer, RailTop, sheetZ + SheetHalf), new Vector3(outer, RailTop + 0.09f, sheetZ + SheetHalf + 0.018f), 0.004f, 0);  // and standing leg
                 var go = new GameObject("NarrowGauge_WaistSheet");
                 go.layer = caps.layer;
                 go.transform.SetParent(body, worldPositionStays: false);
@@ -284,7 +286,7 @@ namespace NarrowGaugeKitbash
                 mr.sharedMaterials = from.sharedMaterials;
                 mr.shadowCastingMode = from.shadowCastingMode; mr.receiveShadows = from.receiveShadows;
                 mr.renderingLayerMask = from.renderingLayerMask; mr.lightProbeUsage = from.lightProbeUsage; mr.reflectionProbeUsage = from.reflectionProbeUsage;
-                Loader.Log($"  waist sheet at z {SheetZ:F2}, half width {outer:F3}");
+                Loader.Log($"  waist sheet at z {sheetZ:F2}, half width {outer:F3}");
             }
             Pending.Clear();
         }

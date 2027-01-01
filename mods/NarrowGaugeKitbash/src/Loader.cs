@@ -26,8 +26,7 @@ namespace NarrowGaugeKitbash
                 StockCarType.Register();
                 try
                 {
-                    if (NarrowGaugeLink.Loaded) NarrowGaugeLink.Register();
-                    else Log("Narrow Gauge isn't loaded: standard gauge equipment only");
+                    GaugeRegistration.Register();
                 }
                 catch (Exception ex)
                 {

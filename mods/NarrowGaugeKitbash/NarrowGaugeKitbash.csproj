@@ -7,9 +7,11 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>NarrowGaugeKitbash</AssemblyName>
     <RootNamespace>NarrowGaugeKitbash</RootNamespace>
-    <Version>0.1.2</Version>
+    <Version>0.11.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- -p:Unreleased=true: with the equipment held back from releases (src/Unreleased.cs). -->
+    <DefineConstants Condition="'$(Unreleased)' == 'true'">$(DefineConstants);UNRELEASED</DefineConstants>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
     <RrManagedDir>$(RrInstallDir)\Railroader_Data\Managed</RrManagedDir>

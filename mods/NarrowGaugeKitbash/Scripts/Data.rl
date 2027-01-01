@@ -44,9 +44,6 @@ func retender(item, pairs) {
 var ThreeFoot = ["", "", "3 ft"]
 var Cape = ["-3ft6in", " (3 ft 6 in)", "3 ft 6 in"]
 var Metre = ["-metre", " (metre)", "metre"]
-// The A-17 and the shortened Pullmans only. All that is made when Narrow Gauge isn't installed: the mod's DLL
-// (NarrowGaugeLink.cs) skips the others.
-var Standard = ["-standard", " (standard)", "standard"]
 
 func tender(definitions, stockId, newId, name, gauge) {
     definitions.modifyAs(stockId, newId + gauge[0], (item) => {
@@ -361,21 +358,19 @@ func mikado(definitions, gauge) {
     })
 }
 
-// The An-17 at one gauge, and the A-17 at standard gauge: the T-17 without its front driver.
-func american(definitions, gauge, name) {
+// The An-17 at one gauge: the T-17 without its front driver.
+func american(definitions, gauge) {
     let g = gauge[0]
     definitions.modifyAs("rr/ls-460-t17", "dibujaron/ls-440-an17" + g, (item) => {
-        named(item, name + " American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
+        named(item, "An-17 American" + gauge[1], "4-4-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed T-17, front driver removed)")
         retender(item, [["rr/lt-460-t17", "dibujaron/lt-460-an17" + g]])
-        // At standard gauge the limit derived from its wheelbase stands, as for the stock engines.
-        if gauge[0] != Standard[0] { curveLimit(item, NarrowCurveDegrees) }
-        // Drivers: the T-17's three axles, 2.181 m apart, become the rear two. The group's centre moves back
-        // by half a spacing.
+        curveLimit(item, NarrowCurveDegrees)
+        // Drivers, as the model has them: the T-17's rear axle at -2.179 and its middle one (0.579: the three aren't
+        // evenly spaced) slid 0.40 m forward by src/DriverSlide.cs. offset is the middle of the two.
         let d = item["definition"]
         let drivers = d["wheelsets"][d["mainDriverIndex"]]
-        let spacing = drivers["length"] / (drivers["numberOfAxles"] - 1)
-        drivers["offset"] = drivers["offset"] - spacing / 2
-        drivers["length"] = spacing
+        drivers["offset"] = -0.6
+        drivers["length"] = 3.158
         drivers["numberOfAxles"] = 2
         // Adhesion: the game slips when tractive effort > weightOnDrivers * friction (0.33 dry at a standstill,
         // ~0.28 at speed), and once slipping the grip falls to 10% of that weight. With the cylinders unchanged
@@ -400,7 +395,7 @@ func otherLocos(definitions, gauge) {
         retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
         curveLimit(item, NarrowCurveDegrees)
     })
-    american(definitions, gauge, "An-17")
+    american(definitions, gauge)
     // The largest kitbash engine: 212,000 lb, about 13% over a D&RG K-36, on five 56 in drivers; ~46,500 lbf as
     // stock (24 x 28 in, 190 psi) against the Kn-35's 35,400, and priced above it as stock (22,000). Real US 3 ft
     // lines ran no Decapods; it's here for drama. Stock wheelbase: 6.0 m rigid, so the big-engine curve limit (the
@@ -468,13 +463,6 @@ func modifyDefinitions(definitions) {
     shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-metre", 3.4945, "Coach", "42 ft", Metre)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-metre", 1.769, "Work Car", "53 ft", Metre)
     shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-metre", 3.4945, "Work Car", "42 ft", Metre)
-
-    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-16w-standard", 1.769, "Coach", "53 ft", Standard)
-    shortPullman(definitions, "rr/pb-pullman-lw-wood-19xx", "dibujaron/pb-pullman-lw-wood-19xx-12w-standard", 3.4945, "Coach", "42 ft", Standard)
-    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-16w-standard", 1.769, "Work Car", "53 ft", Standard)
-    shortPullman(definitions, "rr/mwx-pullman-lw-wood-19xx", "dibujaron/mwx-pullman-lw-wood-19xx-12w-standard", 3.4945, "Work Car", "42 ft", Standard)
-    tender(definitions, "rr/lt-460-t17", "dibujaron/lt-460-an17", "A-17", Standard)
-    american(definitions, Standard, "A-17")
 
     // Freight cars and cabooses under 40 ft (trimmed: no Single Dome tank car, steel or USRA cabooses).
     narrowCar(definitions, "hma-hopper-u18")

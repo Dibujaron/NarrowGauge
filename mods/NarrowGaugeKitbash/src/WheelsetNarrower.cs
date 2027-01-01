@@ -90,7 +90,6 @@ namespace NarrowGaugeKitbash
             var wheelMeshes = new HashSet<Mesh>();
             foreach (MeshFilter mf in filters)
                 if (mf != null && mf.sharedMesh != null && mf.sharedMesh.name.EndsWith("_narrow", StringComparison.Ordinal)) wheelMeshes.Add(mf.sharedMesh);
-            if (Delta < 0.001f) { FrontDriverRemover.AddWaistSheet(body); return; } // standard gauge (A-17): the wheels were only measured, for the front driver's removal
             if (Inside)
             {
                 FrameBender.PullIn(body, carIdentifier, allDrivers, truckWheels, wheelMeshes);
@@ -156,6 +155,7 @@ namespace NarrowGaugeKitbash
         /// About one driver diameter tall and long, spanning both sides, roughly centred, at axle height.
         private static bool LooksLikeWheelset(Transform body, MeshFilter mf, Mesh mesh, float dia)
         {
+            if (mesh.name.StartsWith("pilot-", StringComparison.OrdinalIgnoreCase)) return false; // the G-24's cowcatcher is the size of its pony wheels
             Bounds b = mesh.bounds;
             Matrix4x4 m = BodyFromMesh(body, mf);
             Vector3 lo = Vector3.positiveInfinity, hi = Vector3.negativeInfinity;

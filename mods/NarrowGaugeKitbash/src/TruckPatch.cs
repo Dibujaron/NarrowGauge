@@ -16,7 +16,7 @@ namespace NarrowGaugeKitbash
         private static bool IsTarget(string id, out float gauge)
         {
             gauge = 0f;
-            if (!GaugeRegistration.TryGet(id, out GaugeRegistration.Entry e) || e.IsSteamLoco || e.IsStandard) return false;
+            if (!GaugeRegistration.TryGet(id, out GaugeRegistration.Entry e) || e.IsSteamLoco) return false;
             gauge = e.Gauge;
             return true;
         }

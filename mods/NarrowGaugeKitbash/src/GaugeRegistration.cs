@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NarrowGauge;
 
 namespace NarrowGaugeKitbash
 {
@@ -12,19 +13,16 @@ namespace NarrowGaugeKitbash
     ///   freight and cabooses  the stock car is the main, so one entry offers standard, 3 ft 6 in, metre and 3 ft
     ///   shortened Pullmans    the 3 ft version is the main; they are different cars from the stock coach
     ///   ore gondola           likewise (a lightened stock gondola with its own car type)
-    ///   standard gauge        the A-17 (the T-17 as a 4-4-0) and the shortened Pullmans, "-standard", are members too. They
-    ///                         are all that is made when Narrow Gauge isn't installed (NarrowGaugeLink)
     ///   locos and tenders     likewise; the placer swaps an engine and its tender separately, so both are in families
     internal static class GaugeRegistration
     {
-        internal const float ThreeFoot = 0.9144f, Metre = 1.000f, Cape = 1.0668f, Standard = 1.435f;
+        internal const float ThreeFoot = 0.9144f, Metre = 1.000f, Cape = 1.0668f;
 
         internal sealed class Entry
         {
             public string Id, StockId, Family;
             public float Gauge;
             public bool IsSteamLoco;
-            public bool IsStandard => Gauge == Standard;
         }
 
         private static readonly Dictionary<string, Entry> ById = new Dictionary<string, Entry>(StringComparer.Ordinal);
@@ -85,8 +83,6 @@ namespace NarrowGaugeKitbash
                 AddLoco(l.loco, l.stock, true);
                 if (l.tender != null) AddLoco(l.tender, l.stockTender, false);
             }
-            Add("dibujaron/ls-440-an17-standard", "rr/ls-460-t17", Standard, "dibujaron/ls-440-an17", true);
-            Add("dibujaron/lt-460-an17-standard", "rr/lt-460-t17", Standard, "dibujaron/lt-460-an17", false);
             foreach (string c in Cars)
             {
                 Add("dibujaron/" + c + "-n3", "rr/" + c, ThreeFoot, "rr/" + c, false);
@@ -104,7 +100,6 @@ namespace NarrowGaugeKitbash
                 Add(p.threeFoot, p.stock, ThreeFoot, null, false);
                 foreach (var g in OtherGauges)
                     Add("dibujaron/" + p.stock.Substring(3) + "-" + p.windows + g.suffix, p.stock, g.gauge, p.threeFoot, false);
-                Add("dibujaron/" + p.stock.Substring(3) + "-" + p.windows + "-standard", p.stock, Standard, p.threeFoot, false);
             }
         }
 
@@ -133,11 +128,20 @@ namespace NarrowGaugeKitbash
         {
             if (stockId == null) yield break;
             foreach (Entry e in ById.Values)
-                if (e.StockId == stockId) yield return e.Id;
+                if (e.StockId == stockId && !Unreleased.Hides(e)) yield return e.Id;
         }
 
-        internal static bool IsStandard(string id) => TryGet(id, out Entry e) && e.IsStandard;
-
-        internal static IEnumerable<Entry> All => ById.Values;
+        internal static void Register()
+        {
+            int count = 0;
+            foreach (Entry e in ById.Values)
+            {
+                if (Unreleased.Hides(e)) continue;
+                TrackGauge.SetCarGauge(e.Id, e.Gauge);
+                if (e.Family != null) TrackGauge.SetCarFamily(e.Id, e.Family);
+                count++;
+            }
+            Loader.Log($"Registered {count} cars with dibujaron/narrow-gauge");
+        }
     }
 }
