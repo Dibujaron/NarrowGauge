@@ -15,7 +15,7 @@ mods, ModDev, preferences and log.
 | | Test copy (the default) | Main copy |
 |---|---|---|
 | Home | `RR_TEST_HOME`, or the path in `tools/home.user`, or `Documents\RailroaderTest` | `Documents\Railroader` |
-| Start | `python tools/launch.py` | Steam; `launch.py --main` only when the player asks |
+| Start | `python tools/launch.py` | Steam, or `python tools/play.py` while the test copy runs; `launch.py --main` only when the player asks |
 | Hostler port | 47250 | 47251 |
 | Gets a build from | `dotnet build`, `build.sh` | `python tools/copies.py promote PACK` |
 
@@ -25,6 +25,10 @@ curl -s localhost:47250/status
 python tools/copies.py promote                          which packs differ
 python tools/copies.py promote UintahAndWestern --wait  copy one once the main game closes
 ```
+
+Steam counts the test copy as Railroader, so its Play button is blocked while that one runs. The game quits under any other
+app id, so the test copy can't avoid this. `tools/play.py` starts the main copy either way, through Steam when it can and from
+the exe when it can't; `play.py --shortcut` puts it on the desktop.
 
 The first launch makes the test home from the main one (`copies.py setup`; run it again to bring over mods added since).
 The test copy runs in a 1280x720 window, muted, at half the screen's refresh rate, and sends no usage data. `--load` copies a

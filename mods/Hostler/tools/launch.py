@@ -52,6 +52,17 @@ def game_exe():
     sys.exit("Railroader.exe not found in any Steam library")
 
 
+def start_main(*args):
+    """The player's own copy: through Steam, or straight from the exe while another copy runs, when Steam would refuse."""
+    if copies.running():
+        exe = game_exe()
+        subprocess.Popen([exe, *args], env=dict(os.environ, SteamAppId=APP_ID, SteamGameId=APP_ID), cwd=os.path.dirname(exe),
+                         creationflags=0x208, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return "beside the test copy"
+    subprocess.Popen([os.path.join(steam_path(), "steam.exe"), "-applaunch", APP_ID, *args])
+    return "through Steam"
+
+
 def start_test(port):
     """Steam won't start a game twice, so run the exe; with the app id in its environment it doesn't hand over to Steam."""
     copies.save_display()
@@ -164,7 +175,7 @@ def main():
         if copy == copies.TEST:
             pid = start_test(port)
         else:
-            subprocess.Popen([os.path.join(steam_path(), "steam.exe"), "-applaunch", APP_ID, f"-hostler={port}"])
+            start_main(f"-hostler={port}")
         start = time.time()
         while True:
             pid = pid or copies.pid_of(copy)
