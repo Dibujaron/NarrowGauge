@@ -984,18 +984,23 @@
      2050
     ],
     "shrub": [
-     0.25,
-     0.6
+     -1,
+     -0.5
     ],
     "where": {
-     "boulder": 1
+     "boulder": 1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
     },
     "patch": [
-     90,
-     0.55
+     60,
+     0.6
     ],
-    "density": 0.05
-   }
+    "density": 0.022
+   },
+   "water": 0.03
   },
   {
    "match": "Prefab_ground_rock_02_moss",
@@ -1015,18 +1020,23 @@
      2050
     ],
     "shrub": [
-     0.25,
-     0.6
+     -1,
+     -0.5
     ],
     "where": {
-     "boulder": 1
+     "boulder": 1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
     },
     "patch": [
-     90,
-     0.55
+     60,
+     0.6
     ],
-    "density": 0.05
-   }
+    "density": 0.022
+   },
+   "water": 0.03
   },
   {
    "match": "prefab_fern_01_1",
@@ -2102,7 +2112,7 @@
   0.95,
   0.55
  ],
- "_regionPlants": "Plants by region (2026-12-31): wildflowers after the rain (sunflower for the basin's little sunflower, goldenrod, poppies for scarlet globemallow, cornflower for lupine, daisies) where a region has 'bloom' or 'meadow'; green meadow grass only where the ground under it is painted green (moist 'meadow' and 'valley' land); straw grass on the 'gold' prairies; stones on the moraines. Pinyon-juniper is the 'woodland' of the two forest pines, kept short by 'stunt'.",
+ "_regionPlants": "Plants by region (2026-12-31): wildflowers after the rain (sunflower for the basin's little sunflower, goldenrod, poppies for scarlet globemallow, cornflower for lupine, daisies) where a region has 'bloom' or 'meadow'; green meadow grass only where the ground under it is painted green (moist 'meadow' and 'valley' land); straw grass on the 'gold' prairies; stones on the moraines. Pinyon-juniper is the 'woodland' of the two forest pines, kept short by 'stunt'. 'water' multiplies what a plant's own graph grows on Water land cover (the game's boulders covered the dry flats at Duchesne and Myton).",
  "_river": "'shore' (the strip at the water's edge: gravel bars wide inside the bends) and 'riverside' (the wet ground beside it) are fields worked out per tile from the map's rivers and creeks (src/Rivers.cs); 'coverNN' is the game's own land cover NN (70-72 crops, 80 built: nothing wild grows there).",
  "_ownTrees": "Our own trees (tools/trees.py, trees.bin, src/OwnTrees.cs), each in place of a stock tree the Basin hasn't: the rules in 'trees' match our names.",
  "ownTrees": {
@@ -2116,5 +2126,17 @@
   "prefab_Baked_04_Poplar": "uw_aspen_3",
   "prefab_Baked_03_Poplar": "uw_pinyon_1",
   "prefab_Baked_01_Poplar": "uw_pinyon_2"
+ },
+ "_cliffs": "Rock on the steep faces (src/Cliffs.cs): the terrain shader lays textures from above and smears them on a cliff, so steep ground painted rock (from 'slope'[0], fully at [1] degrees) gets a surface of its own with the same rock laid from the side. 'out' m proud of the ground, 'relief' m the ledges and buttresses of a big face stand out (railway cuts stay flat), 'repeat' m the game's rock picture covers, 'tall' how much higher than wide it is drawn (the smeared cliffs' columns were liked), 'color' a brightness multiplier. Leave out for none.",
+ "cliffs": {
+  "slope": [
+   38,
+   50
+  ],
+  "out": 0.12,
+  "relief": 1.4,
+  "repeat": 7.46,
+  "tall": 2,
+  "color": 1
  }
 }

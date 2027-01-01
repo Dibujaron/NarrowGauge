@@ -39,6 +39,10 @@ namespace UintahAndWestern
             }
         }
 
+        /// <summary>The bark material of one of the game's trees, for the cliffs (src/Cliffs.cs).</summary>
+        internal static Material Bark => _stock.Values.Where(p => p && p.name.StartsWith("prefab_beech_tree")).Select(p => p.GetComponent<LODGroup>().GetLODs()[0].renderers.First(r => r)
+            .sharedMaterials.FirstOrDefault(m => m && m.shader.name.Contains("Standard"))).FirstOrDefault(m => m);
+
         private static GameObject Make(string name, GameObject stock)
         {
             if (_made.TryGetValue(name, out var have) && have) return have;

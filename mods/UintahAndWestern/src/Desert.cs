@@ -45,6 +45,7 @@ namespace UintahAndWestern
             public float[] ForestThin;              // [scale m, edge, floor]: thick and thin woods (rules with "forest": true)
             public Dictionary<int, Regions.Where> LayerScale = new Dictionary<int, Regions.Where>();   // "layerScale": a stock layer's share by region
             public Dictionary<string, string> OwnTrees = new Dictionary<string, string>();   // "ownTrees": stock prefab to ours (src/OwnTrees.cs)
+            public Cliffs.Settings Cliffs;          // "cliffs" (src/Cliffs.cs); absent: none
             public float[] WindStunt;               // [from, to, factor]: trees shorter by wind exposure
             public float[] TreeJitter;              // [min, max]: per-tree size factor, so no two stands are one height
         }
@@ -101,6 +102,7 @@ namespace UintahAndWestern
             public float[] Patch;                   // [scale m, edge, floor, hardRim]: the stands this species grows in (noise patch, at least 'floor')
             public float Weight = 1f;               // multiplies the density (species share in a mixed forest)
             public bool Forest;                     // the shared forest openings and thick/thin woods apply (Config.ForestGaps/ForestThin)
+            public float? Water;                    // factor for what the plant's own graph grows on Water land cover
             public WoodlandRule Woodland;           // trees: also grow sparse on Shrub land in this altitude range
             public Regions.Where Where;             // share by region fields, moisture and wind
             public float[] Stunt;                   // trees: [from, to, factor]: size times 'factor' at 'from' m, full size from 'to' m
@@ -146,6 +148,13 @@ namespace UintahAndWestern
             if (o["computed"] is JArray cs) c.Computed = ParseRules(cs);
             Regions.Parse(o, c.SliceMap);
             c.WindStunt = Floats(o["windStunt"]);
+            if (o["cliffs"] is JObject cl)
+            {
+                c.Cliffs = new Cliffs.Settings(); var sl = Floats(cl["slope"]);
+                if (sl != null && sl.Length == 2) { c.Cliffs.From = sl[0]; c.Cliffs.To = sl[1]; }
+                c.Cliffs.Out = (float?)cl["out"] ?? c.Cliffs.Out; c.Cliffs.Relief = (float?)cl["relief"] ?? c.Cliffs.Relief;
+                c.Cliffs.Repeat = Mathf.Max(0.5f, (float?)cl["repeat"] ?? c.Cliffs.Repeat); c.Cliffs.Color = (float?)cl["color"] ?? 1f; c.Cliffs.Tall = Mathf.Max(0.2f, (float?)cl["tall"] ?? c.Cliffs.Tall);
+            }
             if (o["ownTrees"] is JObject ot) foreach (var p in ot.Properties()) c.OwnTrees[p.Name] = (string)p.Value;
             if (o["layerScale"] is JObject ls)
                 foreach (var p in ls.Properties().Where(p => p.Value is JObject)) c.LayerScale[int.Parse(p.Name)] = Regions.ParseWhere((JObject)p.Value);
@@ -219,6 +228,7 @@ namespace UintahAndWestern
                 Forest = (bool?)d["forest"] ?? false,
                 Stunt = Floats(d["stunt"]),
                 Where = Regions.ParseWhere(d),
+                Water = (float?)d["water"],
                 Woodland = d["woodland"] is JObject w ? new WoodlandRule
                 {
                     Alt = Floats(w["alt"]),
@@ -321,6 +331,13 @@ namespace UintahAndWestern
                 return _tileMaterials[key] = tm;
             }
             catch (Exception ex) { Loader.LogError("Region ground colours failed; the map's own. " + ex); _failed = true; return m; }
+        }
+
+        /// <summary>The rock layer's tint on a tile, as its ground material has it.</summary>
+        internal static Color RockTint(Vector2Int tile, float size)
+        {
+            Color own = Settings.Tints.TryGetValue(3, out var t) ? t : Color.white;      // the game's own rock tint is 1, 1, 1
+            return Regions.On && Regions.TintsAt((new Vector2(tile.x, tile.y) + 0.5f * Vector2.one) * size, _ => own).TryGetValue(3, out var r) ? r : own;
         }
 
         private static bool _stockTintsLogged;
@@ -547,6 +564,7 @@ namespace UintahAndWestern
                     int n = Reband(d.densityGraph, rule?.EffectiveBand);
                     if (n == 0 && rule?.Recipe != null && d.biomeMask != 0 && Woodland.AddRecipe(d.densityGraph, rule)) n = 1;
                     rebanded += n;
+                    if (rule?.Water != null && d.biomeMask != 0) Woodland.OnWater(d.densityGraph, rule.Water.Value);
                 }
                 if (active)
                     Woodland.Apply((cfg.Trees == null ? new (DensityGraph, Desert.DetailRule)[0] : __instance.trees.Where(t => t.biomeMask != 0).Select(t => (t.densityGraph, Desert.RuleFor(t.prefab, cfg.Trees))))
@@ -1121,6 +1139,21 @@ namespace UintahAndWestern
             g.Connect(band.id, 0, m.id, 1);
             g.Connect(m.id, 0, output.id, 0);
             return true;
+        }
+
+        /// <summary>A rule's "water": the game strews its mossy boulders thickly over Water land cover, which on our map
+        /// takes in dry river flats (Duchesne, Myton). Every use of that channel in the graph is multiplied. Undone by Restore.</summary>
+        internal static void OnWater(DensityGraph g, float factor)
+        {
+            if (g == null) return;
+            foreach (var ch in g.nodes.OfType<SampleBiomeChannelNode>().Where(c => c.channel == Map.Runtime.Biome.BiomeWeightChannel.Water).ToList())
+            {
+                if (!_orig.ContainsKey(g)) _orig[g] = (new List<DensityNode>(g.nodes), new List<DensityEdge>(g.edges));
+                var to = g.edges.Where(e => e.outputNodeId == ch.id).Select(e => (e.inputNodeId, e.inputPortIndex)).ToList();
+                var k = g.AddNode<ConstantNode>(); k.value = factor;
+                var m = g.AddNode<MultiplyNode>(); g.Connect(ch.id, 0, m.id, 0); g.Connect(k.id, 0, m.id, 1);
+                foreach (var (node, port) in to) g.Connect(m.id, 0, node, port);
+            }
         }
 
         internal static void Apply(IEnumerable<(DensityGraph graph, Desert.DetailRule rule)> trees)
