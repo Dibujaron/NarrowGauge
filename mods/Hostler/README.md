@@ -71,7 +71,7 @@ All GET, all JSON. Positions are game coordinates (as `/location` and saves use 
 | `/cuttrees?at=x,z,radius[;...]` | Hide the trees in these circles (game coordinates), for a clear view, until the railroad is loaded again; never saved. `clear=1` brings them back |
 | `/defs?q=dn46` | Car definition ids for `/spawn`; `q` matches id or car type |
 | `/light?time=12:00&weather=NAME` | Set the time of day and fix the weather (game state, saved with the game); no arguments lists the weathers |
-| `/quit` | Quit the game |
+| `/quit` | Quit the game, by way of the main menu, without saving |
 
 Views: `front`, `front34`, `right`, `rear34`, `rear`, `rear34l`, `left`, `front34l`, `top`, `low`.
 Azimuth is measured from the car's front end, positive toward its right; the default distance puts

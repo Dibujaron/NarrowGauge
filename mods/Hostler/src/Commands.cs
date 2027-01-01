@@ -537,6 +537,17 @@ namespace Hostler
         private static IEnumerator QuitSoon()
         {
             yield return new WaitForSecondsRealtime(0.5f);
+            // By way of the main menu, as a player quits: closing straight from a big map takes the map manager down
+            // before its masks, and each mask then searches the whole game for it (2.5 minutes on the U&W).
+            GlobalGameManager manager = Resources.FindObjectsOfTypeAll<GlobalGameManager>().FirstOrDefault();
+            if (InGame && manager != null)
+            {
+                manager.ReturnToMainMenu();
+                float start = Time.realtimeSinceStartup;
+                while (UnityEngine.Object.FindAnyObjectByType<MenuManager>() == null && Time.realtimeSinceStartup - start < 60)
+                    yield return new WaitForSecondsRealtime(0.25f);
+                yield return new WaitForSecondsRealtime(0.5f);
+            }
             Application.Quit();
         }
 
