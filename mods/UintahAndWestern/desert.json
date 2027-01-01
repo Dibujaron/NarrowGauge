@@ -17,7 +17,11 @@
    0.74,
    0.66
   ],
-  "2": [1.05, 1.45, 1.15],
+  "2": [
+   1.05,
+   1.45,
+   1.15
+  ],
   "4": [
    1.3,
    1.3,
@@ -31,19 +35,219 @@
  },
  "trees": [
   {
-   "match": "beech_tree",
-   "band": 4,
-   "scale": 0.55,
-   "width": 0.9,
-   "tint": [
-    0.9,
-    0.85,
-    0.72
-   ],
+   "match": "uw_cottonwood",
    "alt": [
     2300,
     2150
-   ]
+   ],
+   "scale": 0.8,
+   "where": {
+    "base": 0.45,
+    "riverside": 0.7,
+    "valley": 0.2
+   },
+   "woodland": {
+    "alt": [
+     2300,
+     2150
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1,
+     "shore": -0.8,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     85,
+     0.6
+    ],
+    "density": 0.3
+   }
+  },
+  {
+   "match": "uw_aspen",
+   "alt": [
+    2150,
+    2300,
+    2950,
+    3100
+   ],
+   "patch": [
+    110,
+    0.7,
+    0,
+    1
+   ],
+   "weight": 1.6,
+   "where": {
+    "base": 0.15,
+    "aspen": 1.2
+   },
+   "woodland": {
+    "alt": [
+     2050,
+     2200,
+     2950,
+     3100
+    ],
+    "shrub": [
+     0.2,
+     0.45
+    ],
+    "where": {
+     "aspen": 1,
+     "riverside": 0.7,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "moist": [
+     0.45,
+     0.7
+    ],
+    "density": 0.55,
+    "patch": [
+     130,
+     0.68
+    ]
+   }
+  },
+  {
+   "match": "uw_juniper",
+   "alt": [
+    1640,
+    1780,
+    2200,
+    2350
+   ],
+   "where": {
+    "pj": 0.5
+   },
+   "woodland": {
+    "alt": [
+     1640,
+     1780,
+     2330,
+     2450
+    ],
+    "shrub": [
+     0.3,
+     0.7
+    ],
+    "where": {
+     "base": 0.1,
+     "pj": 1,
+     "strata": 0.12,
+     "badland": 0.03,
+     "riverside": 0.35,
+     "shore": -1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "wind": [
+     0.95,
+     0.65,
+     0.15
+    ],
+    "density": 0.34,
+    "patch": [
+     150,
+     0.3
+    ]
+   }
+  },
+  {
+   "match": "uw_pinyon",
+   "alt": [
+    1800,
+    1950,
+    2350,
+    2480
+   ],
+   "where": {
+    "pj": 0.5
+   },
+   "woodland": {
+    "alt": [
+     1800,
+     1950,
+     2350,
+     2480
+    ],
+    "shrub": [
+     0.3,
+     0.7
+    ],
+    "where": {
+     "base": 0.1,
+     "pj": 1,
+     "strata": 0.12,
+     "shore": -1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "wind": [
+     0.95,
+     0.65,
+     0.15
+    ],
+    "density": 0.26,
+    "patch": [
+     150,
+     0.3
+    ]
+   }
+  },
+  {
+   "match": "uw_snag",
+   "alt": [
+    1640,
+    1780,
+    2330,
+    2450
+   ],
+   "where": {
+    "pj": 0.05
+   },
+   "woodland": {
+    "alt": [
+     1640,
+     1780,
+     2330,
+     2450
+    ],
+    "shrub": [
+     0.3,
+     0.7
+    ],
+    "where": {
+     "base": 0.1,
+     "pj": 1,
+     "strata": 0.12,
+     "badland": 0.3
+    },
+    "wind": [
+     0.95,
+     0.65,
+     0.15
+    ],
+    "density": 0.03,
+    "patch": [
+     150,
+     0.3
+    ]
+   }
   },
   {
    "match": "Fir_04_Standalone",
@@ -62,7 +266,40 @@
     2150,
     2450,
     0.6
-   ]
+   ],
+   "moist": [
+    0.1,
+    0.4,
+    0.4
+   ],
+   "woodland": {
+    "alt": [
+     2050,
+     2200
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 0.9,
+     "aspen": 0.15,
+     "shore": -1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "moist": [
+     0.35,
+     0.6
+    ],
+    "patch": [
+     75,
+     0.62
+    ],
+    "density": 0.28
+   }
   },
   {
    "match": "Fir_05_Standalone",
@@ -81,6 +318,11 @@
     2150,
     2450,
     0.6
+   ],
+   "moist": [
+    0.1,
+    0.4,
+    0.4
    ]
   },
   {
@@ -146,25 +388,15 @@
    ],
    "weight": 0.55,
    "stunt": [
-    1950,
+    2000,
     2350,
-    0.45
+    0.38
    ],
-   "woodland": {
-    "alt": [
-     1900,
-     2100
-    ],
-    "shrub": [
-     0.3,
-     0.7
-    ],
-    "density": 0.12,
-    "patch": [
-     150,
-     0.45
-    ]
-   }
+   "moist": [
+    1.1,
+    0.5,
+    0.6
+   ]
   },
   {
    "match": "Prefab_Forest_pine_09",
@@ -180,24 +412,38 @@
    ],
    "weight": 0.55,
    "stunt": [
-    1950,
+    2000,
     2350,
-    0.45
+    0.38
+   ],
+   "moist": [
+    1.1,
+    0.5,
+    0.6
    ],
    "woodland": {
     "alt": [
-     1900,
-     2100
+     2050,
+     2200
     ],
     "shrub": [
-     0.3,
+     0.2,
+     0.45
+    ],
+    "where": {
+     "aspen": 0.35,
+     "pj": 0.15,
+     "boulder": 0.3,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     140,
      0.7
     ],
-    "density": 0.08,
-    "patch": [
-     150,
-     0.45
-    ]
+    "density": 0.16
    }
   },
   {
@@ -208,36 +454,277 @@
    ],
    "forest": true,
    "weight": 0.06
-  },
-  {
-   "match": "_Poplar",
-   "alt": [
-    2250,
-    2400,
-    2950,
-    3100
-   ],
-   "patch": [
-    110,
-    0.7,
-    0,
-    1
-   ],
-   "weight": 1.6,
-   "scale": 0.75,
-   "width": 1.0,
-   "tint": [
-    1.1,
-    1.12,
-    0.85
-   ]
   }
  ],
- "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass. Grey willow ('band': 4) grows only beside water, so it lines the Duchesne. Forest understory (2026-12-20, playthrough 1): the game's forest-floor plants, kept on Trees land cover in the montane forest only ('alt'): lingonberry and bilberry for kinnikinnick and grouse whortleberry (the Uinta lodgepole and spruce-fir floor), a forest grass tinted straw, mossy boulders greyed, ferns above 2,350 m.",
+ "_details": "Ground cover on our map: the first rule whose 'match' is in the prefab name decides; prefabs matching no rule are dropped. 'tint' multiplies the material colour (restored on other maps), 'scale' multiplies the plant's size. Only high-band plants can grow at our altitude (see _altitude): heath tinted sage = sagebrush, dwarf pine = juniper, mountain grasses tinted straw = bunchgrass. Grey willow ('band': 4) grows only beside water, so it lines the Duchesne. Forest understory (2026-12-20, playthrough 1): the game's forest-floor plants, kept on Trees land cover in the montane forest only ('alt'): lingonberry and bilberry for kinnikinnick and grouse whortleberry (the Uinta lodgepole and spruce-fir floor), a forest grass tinted straw, mossy boulders greyed, ferns above 2,350 m. The boulders are at 15% of their stock number ('weight'; author, 2026-12-30: rocks everywhere at Dyer). 'weight' is the share of cells a species wins; the game's own density number does nothing for them, being capped at one rock a cell.",
  "details": [
   {
+   "match": "maple_bush_02",
+   "alt": [
+    1000,
+    1100
+   ],
+   "scale": 0.9,
+   "tint": [
+    1.1,
+    0.88,
+    0.7
+   ],
+   "where": {
+    "base": 0,
+    "aspen": 0.25
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.1,
+     "shore": -0.9,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     60.0,
+     0.76
+    ],
+    "density": 0.08
+   }
+  },
+  {
+   "match": "hazel_02",
+   "alt": [
+    1000,
+    1100
+   ],
+   "scale": 0.8,
+   "tint": [
+    1.05,
+    0.9,
+    0.72
+   ],
+   "where": {
+    "base": 0,
+    "aspen": 0.25
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.1,
+     "shore": -0.9,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     49.5,
+     0.74
+    ],
+    "density": 0.08
+   }
+  },
+  {
+   "match": "Forest_black_cherry_04",
+   "alt": [
+    1000,
+    1100
+   ],
+   "scale": 0.8,
+   "tint": [
+    0.95,
+    0.84,
+    0.72
+   ],
+   "where": {
+    "base": 0,
+    "aspen": 0.25
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.1,
+     "shore": -0.9,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     72.0,
+     0.74
+    ],
+    "density": 0.07
+   }
+  },
+  {
+   "match": "Forest_black_cherry_01",
+   "alt": [
+    1000,
+    1100
+   ],
+   "scale": 0.8,
+   "tint": [
+    0.95,
+    0.84,
+    0.72
+   ],
+   "where": {
+    "base": 0,
+    "aspen": 0.25
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.1,
+     "shore": -0.9,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     72.0,
+     0.74
+    ],
+    "density": 0.07
+   }
+  },
+  {
+   "match": "grass_meadow_01_cross_3",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "base": 0
+   },
+   "tint": [
+    1.05,
+    1,
+    0.75
+   ],
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.2,
+     "shore": -1.1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     22,
+     0.45
+    ],
+    "density": 0.45
+   }
+  },
+  {
+   "match": "beech_forest_stones_01_6",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "base": 0
+   },
+   "tint": [
+    0.95,
+    0.93,
+    0.9
+   ],
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "shore": 1
+    },
+    "patch": [
+     22,
+     0.68
+    ],
+    "density": 0.1
+   },
+   "scale": 0.7
+  },
+  {
    "match": "grey_willow",
-   "band": 4
+   "alt": [
+    1000,
+    1100
+   ],
+   "scale": 1.1,
+   "tint": [
+    0.95,
+    0.86,
+    0.72
+   ],
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "riverside": 1.3,
+     "shore": -0.5,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     39.0,
+     0.66
+    ],
+    "density": 0.17
+   }
   },
   {
    "match": "heath",
@@ -246,11 +733,23 @@
     1.0,
     1.6
    ],
-   "scale": 1.0
+   "scale": 1.0,
+   "where": {
+    "base": 1,
+    "badland": -0.75,
+    "gold": -0.5,
+    "meadow": -0.3
+   }
   },
   {
    "match": "dwarf_pine",
-   "scale": 0.8
+   "scale": 0.8,
+   "where": {
+    "base": 0.25,
+    "pj": 0.9,
+    "badland": -0.25,
+    "boulder": 0.2
+   }
   },
   {
    "match": "grass_02_A",
@@ -259,7 +758,13 @@
     1.1,
     0.8
    ],
-   "scale": 0.8
+   "scale": 0.8,
+   "where": {
+    "base": 0.55,
+    "gold": 0.7,
+    "bloom": 0.3,
+    "badland": -0.4
+   }
   },
   {
    "match": "grass_03_A",
@@ -268,7 +773,13 @@
     1.1,
     0.8
    ],
-   "scale": 0.8
+   "scale": 0.8,
+   "where": {
+    "base": 0.55,
+    "gold": 0.7,
+    "bloom": 0.3,
+    "badland": -0.4
+   }
   },
   {
    "match": "Prefab_grass_01_1",
@@ -277,7 +788,132 @@
     1.1,
     0.8
    ],
-   "scale": 0.8
+   "scale": 0.8,
+   "where": {
+    "base": 0.55,
+    "gold": 0.7,
+    "bloom": 0.3,
+    "badland": -0.4
+   }
+  },
+  {
+   "match": "grass_meadow_02_cross",
+   "weight": 0.5,
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "meadow": 1,
+    "valley": 0.5
+   },
+   "moist": [
+    0.55,
+    0.8
+   ]
+  },
+  {
+   "match": "meadow_clover",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "meadow": 1,
+    "valley": 0.5
+   },
+   "moist": [
+    0.55,
+    0.8
+   ]
+  },
+  {
+   "match": "flower_sunroot_01_cross",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "bloom": 1
+   }
+  },
+  {
+   "match": "flower_goldenrod_01_cross",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "bloom": 1,
+    "gold": 0.5
+   }
+  },
+  {
+   "match": "common_poppy_01_cross",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "bloom": 1,
+    "badland": 0.3
+   }
+  },
+  {
+   "match": "brownray_knapweed",
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "bloom": 0.6,
+    "meadow": 0.5
+   }
+  },
+  {
+   "match": "flower_cornflower",
+   "moist": [
+    0.4,
+    0.7
+   ],
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "meadow": 1
+   }
+  },
+  {
+   "match": "meadow_daisy",
+   "moist": [
+    0.5,
+    0.8
+   ],
+   "alt": [
+    1000,
+    1100
+   ],
+   "where": {
+    "meadow": 1,
+    "valley": 0.3
+   }
+  },
+  {
+   "match": "meadow_dead_grass",
+   "alt": [
+    1000,
+    1100
+   ],
+   "tint": [
+    1.3,
+    1.1,
+    0.8
+   ],
+   "where": {
+    "base": 0.2,
+    "gold": 1
+   }
   },
   {
    "match": "grass_meadow_03_3"
@@ -328,6 +964,7 @@
   },
   {
    "match": "Prefab_ground_rock_01_moss",
+   "weight": 0.15,
    "alt": [
     2000,
     2150
@@ -336,15 +973,60 @@
     0.85,
     0.85,
     0.8
-   ]
+   ],
+   "where": {
+    "base": 1,
+    "boulder": 2.5
+   },
+   "woodland": {
+    "alt": [
+     1900,
+     2050
+    ],
+    "shrub": [
+     0.25,
+     0.6
+    ],
+    "where": {
+     "boulder": 1
+    },
+    "patch": [
+     90,
+     0.55
+    ],
+    "density": 0.05
+   }
   },
   {
    "match": "Prefab_ground_rock_02_moss",
+   "weight": 0.15,
    "tint": [
     0.85,
     0.85,
     0.8
-   ]
+   ],
+   "where": {
+    "base": 1,
+    "boulder": 2.5
+   },
+   "woodland": {
+    "alt": [
+     1900,
+     2050
+    ],
+    "shrub": [
+     0.25,
+     0.6
+    ],
+    "where": {
+     "boulder": 1
+    },
+    "patch": [
+     90,
+     0.55
+    ],
+    "density": 0.05
+   }
   },
   {
    "match": "prefab_fern_01_1",
@@ -378,7 +1060,15 @@
  "groundLayers": [
   {
    "channel": "Trees",
-   "ramp": [0.15, 0.95], "patch": [45, 0.35, 0.45],
+   "ramp": [
+    0.15,
+    0.95
+   ],
+   "patch": [
+    45,
+    0.35,
+    0.45
+   ],
    "slice": 2,
    "donor": 0,
    "under": [
@@ -400,11 +1090,19 @@
    0.65
   ]
  },
- "_trees": "Trees on our map, same rule format as 'details' (scale ignored); omit or [] for none. Beeches stand in for Fremont cottonwoods along the Duchesne (broad, spreading crowns; the game's poplars are columnar and read as pines, author 2026-12-06). They grow on Trees land cover, which desertify.py keeps only in valley bottoms. 'band': 4 moves them from their lowland altitude band (3) to one that grows at our altitude (see _altitude). 2026-12-06: still 'too tall, not scrubby, forest trees, quite green': now only along the river (green.py grows no trees in draws), 55% height, 90% width ('scale' = height, 'width' = width, applied to the planted instances), tinted dusty olive. Custom desert tree models are on the to-do list.",
+ "_trees": "Trees on our map, same rule format as 'details'; omit or [] for none. Ours (uw_*) for the Basin: cottonwoods by the rivers and on Trees land cover in the valley bottoms, aspen clones in the moist high country, juniper and pinyon on the dry slopes (pinyon higher), a few snags. The game's firs and pines are the mountain forest. 'scale' = height, 'width' = width.",
  "vegetation": "custom",
  "_altitude": "Every plant has an Altitude Band (1-6) tuned for the Smokies. Our map (1530-1610 m) is in the high bands, so only band 4-6 plants grow: heath, dwarf pines, mountain grasses, firs. Lowland plants (poplars, willows, maple, hazel, meadow grass: bands 1-3) never grow here unless a rule sets 'band' (4 grows here): the U&W code swaps the band argument of that plant's Altitude Band subgraph on our map only.",
  "_tints_history": [
-    {"2026-12-29 before the grey-brown forest floor (red-brown leaf litter)": {"2": [0.8, 0.74, 0.62]}},
+  {
+   "2026-12-29 before the grey-brown forest floor (red-brown leaf litter)": {
+    "2": [
+     0.8,
+     0.74,
+     0.62
+    ]
+   }
+  },
   {
    "2026-12-06 before sage": {
     "0": [
@@ -474,7 +1172,22 @@
  "_conifers": "Montane forest (2026-12-14, the logging districts, lore/logging/README.md): desertify.py keeps Trees land cover at 2,250 m and up. 'alt': [from, to] replaces a plant's Altitude Band with a smoothstep of world height (from < to grows above, from > to below): the beech cottonwoods fade out from 2,150 to 2,300 m, and the game's firs and forest pines (dead ones included) fade in over the same range. 2026-12-17 (punchlist 73, author at Hanna: \"bring the forest lower here; even the camps above Hanna aren't really in the treeline\"): the forest pines (ponderosa) fade in lower, 2,030 to 2,110 m, the firs keeping 2,150 to 2,300; desertify.py keeps Trees from 2,040 m in the Hanna district (build_terrain_args.py, --upland-box), so its timbered slopes are pine woods. Elsewhere, below 2,250 m, Trees stay only in valley bottoms, which between 2,030 and 2,300 m now grow pines among the cottonwoods. The game's own bands all end below 940 m, under our whole map.",
  "_biomes": "Biomes (2026-12-20, playthrough 1: 'the trees are too uniform in the high-altitude forests ... put some effort into having several biomes'). By altitude, after the Uinta front's south slope: sagebrush desert and shadscale flats (land cover Bare/Shrub/Grass, no trees, below ~1,900 m); irrigated valley floor (Crops 71/72, farms.py); river bottoms (beech cottonwoods on Trees land cover in the valley bottoms, willows by the water, leaf-litter floor); pinyon-juniper woodland 1,900-2,250 m (dwarf-pine junipers as ground cover, and now short pines standing sparse on the Shrub land: each pine rule's 'woodland'); ponderosa pine 2,030-2,800 m (Forest_pine_03); lodgepole from 2,030 m up (Forest_pine_09); Douglas-fir 2,150 m up (Fir_04/05, the standalone firs); spruce-fir from 2,300 m (Fir_06/07); aspen clones 2,250-3,100 m (the game's poplars, in hard-edged patches, also in the forest's openings). Rule fields: 'alt' [a, b, c, d] fades a species in from a to b m and out from c to d m; 'patch' [scale m, edge, floor, hardRim] the stands it grows in (a noise patch of its own, about 1 - edge - 0.1 of the ground, at least 'floor' elsewhere); 'weight' its share (the game caps the summed tree density at 1 and plants by it, so weights under 1 thin the forest); 'forest': true multiplies in the shared openings (forestGaps [scale, edge]: about edge + 0.1 of the forest open) and thick and thin woods (forestThin [scale, edge, floor]); 'stunt' [from, to, factor] trees at 'from' m stand 'factor' of full size, full size from 'to' (the woodland and the forest's dry lower edge stand short); 'woodland' {alt, shrub, density, patch} adds a sparse stand on Shrub land in that altitude range. treeJitter [min, max]: every tree's own size factor. All takes effect on re-opening the map; tune weights if the forest reads too thin or too thick.",
  "_clearCover": "No ground cover within 'half' m of the line (world x, z), whatever the land cover: the Union depot's platform at Wellington, where weeds stood up through the planks although the ground under it is Dirt (punchlist 87, 2026-12-29).",
- "clearCover": [{"name": "Wellington platform", "line": [[-57564.9, -72402.4], [-57469.5, -72435.4]], "half": 8.5}],
+ "clearCover": [
+  {
+   "name": "Wellington platform",
+   "line": [
+    [
+     -57564.9,
+     -72402.4
+    ],
+    [
+     -57469.5,
+     -72435.4
+    ]
+   ],
+   "half": 8.5
+  }
+ ],
  "forestGaps": [
   420,
   0.12
@@ -488,5 +1201,920 @@
   0.75,
   1.15
  ],
- "_conifers_history": "Before 2026-12-20 (biomes): Fir_04-08 all 'alt' [2150, 2300] and Forest_pine_03/09/10 [2030, 2110], each at full weight with no patches, gaps or woodland: every forest species saturated the density, so the montane forest was one even stand."
+ "_conifers_history": "Before 2026-12-20 (biomes): Fir_04-08 all 'alt' [2150, 2300] and Forest_pine_03/09/10 [2030, 2110], each at full weight with no patches, gaps or woodland: every forest species saturated the density, so the montane forest was one even stand.",
+ "_regions": "Regions (2026-12-31, author: 'each region of the map would feel identifiable by its terrain'; src/Regions.cs). 'line': world x, z points through the region; a place takes the nearest lines' settings, blended over about regionBlend m. 'colors': the ground's average colour by layer (0 sage ground, 3 rock, 4 dirt, 5 green grass, 6 accent: beds of rock and washes, 7 gold grass), turned into tints with groundMeans (each texture's own average, linear, by slice). 'fields' (0 to 1) are what the plant and ground rules read through 'where': {field: factor, base}, which is max(0, base + the sum of factor x field); 'moist' and 'wind' [from, to, floor] are smoothsteps on climate.bin (tools/climate.py). Any plant, ground layer, layerScale entry or woodland takes them. Takes effect on re-opening the map.",
+ "groundMeans": [
+  [
+   0.0903,
+   0.0539,
+   0.026
+  ],
+  [
+   0.2291,
+   0.2272,
+   0.2279
+  ],
+  [
+   0.0616,
+   0.0939,
+   0.0296
+  ],
+  [
+   0.0808,
+   0.0772,
+   0.0598
+  ],
+  [
+   0.2417,
+   0.1995,
+   0.1527
+  ],
+  [
+   0.2417,
+   0.1995,
+   0.1527
+  ],
+  [
+   0.3227,
+   0.2286,
+   0.166
+  ],
+  [
+   0.0917,
+   0.0959,
+   0.0372
+  ]
+ ],
+ "regionBlend": 900,
+ "regions": [
+  {
+   "name": "Castle Valley",
+   "line": [
+    [
+     -57200,
+     -73500
+    ],
+    [
+     -56500,
+     -68500
+    ],
+    [
+     -54000,
+     -64500
+    ],
+    [
+     -51500,
+     -61500
+    ]
+   ],
+   "colors": {
+    "0": "#82857c",
+    "3": "#7c7a74",
+    "4": "#8f8f89",
+    "6": "#7c7e7f",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "badland": 0.8,
+    "strata": 0.6
+   }
+  },
+  {
+   "name": "Book Cliffs",
+   "line": [
+    [
+     -48500,
+     -58500
+    ],
+    [
+     -47000,
+     -55500
+    ],
+    [
+     -45500,
+     -53000
+    ]
+   ],
+   "colors": {
+    "0": "#7f7b67",
+    "3": "#918067",
+    "4": "#9c8c73",
+    "6": "#ac9c83",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "pj": 1,
+    "strata": 0.7
+   }
+  },
+  {
+   "name": "West Tavaputs",
+   "line": [
+    [
+     -43000,
+     -50800
+    ],
+    [
+     -40000,
+     -48000
+    ],
+    [
+     -36500,
+     -46500
+    ],
+    [
+     -32500,
+     -46000
+    ]
+   ],
+   "colors": {
+    "0": "#6a6a56",
+    "3": "#7c7564",
+    "4": "#7c715d",
+    "6": "#8a806d",
+    "5": "#5f6946",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "meadow": 1,
+    "aspen": 1,
+    "valley": 0.6
+   }
+  },
+  {
+   "name": "Nine Mile Canyon",
+   "line": [
+    [
+     -28500,
+     -44900
+    ],
+    [
+     -24300,
+     -43700
+    ],
+    [
+     -18000,
+     -42750
+    ]
+   ],
+   "colors": {
+    "0": "#7d745d",
+    "3": "#8c6951",
+    "4": "#9c7f65",
+    "6": "#8b6d5a",
+    "5": "#6a6f4c",
+    "2": "#685a47"
+   },
+   "fields": {
+    "strata": 0.8,
+    "valley": 1,
+    "pj": 0.3
+   }
+  },
+  {
+   "name": "Gate Canyon",
+   "line": [
+    [
+     -16200,
+     -39500
+    ],
+    [
+     -13500,
+     -35000
+    ],
+    [
+     -11000,
+     -30200
+    ],
+    [
+     -9800,
+     -25500
+    ]
+   ],
+   "colors": {
+    "0": "#848270",
+    "3": "#a4967d",
+    "4": "#aea28c",
+    "6": "#bcb4a0",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "pj": 1,
+    "strata": 0.5
+   }
+  },
+  {
+   "name": "Gilsonite badlands",
+   "line": [
+    [
+     -7600,
+     -21500
+    ],
+    [
+     -7570,
+     -18000
+    ],
+    [
+     -6000,
+     -14000
+    ],
+    [
+     -7550,
+     -9500
+    ]
+   ],
+   "colors": {
+    "0": "#7b796c",
+    "3": "#87856b",
+    "4": "#9b8f7a",
+    "6": "#7a5552",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "badland": 1,
+    "strata": 1
+   }
+  },
+  {
+   "name": "Duchesne valley",
+   "line": [
+    [
+     -20000,
+     -2500
+    ],
+    [
+     -9000,
+     -1500
+    ],
+    [
+     -1500,
+     0
+    ],
+    [
+     2500,
+     4500
+    ]
+   ],
+   "colors": {
+    "0": "#7e7e6b",
+    "3": "#857b6b",
+    "4": "#988d7c",
+    "6": "#8a8071",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "valley": 1,
+    "bloom": 0.5
+   }
+  },
+  {
+   "name": "Uintah benches",
+   "line": [
+    [
+     6200,
+     11600
+    ],
+    [
+     12000,
+     11200
+    ],
+    [
+     17500,
+     10400
+    ],
+    [
+     24000,
+     10500
+    ]
+   ],
+   "colors": {
+    "0": "#89806b",
+    "3": "#8c6d59",
+    "4": "#a48a73",
+    "6": "#987865",
+    "7": "#a0906d",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "gold": 0.6,
+    "bloom": 1
+   }
+  },
+  {
+   "name": "Asphalt Ridge",
+   "line": [
+    [
+     30500,
+     10600
+    ],
+    [
+     36500,
+     13000
+    ],
+    [
+     39500,
+     18000
+    ],
+    [
+     41000,
+     23000
+    ]
+   ],
+   "colors": {
+    "0": "#8f8773",
+    "3": "#997a60",
+    "4": "#b09a80",
+    "6": "#af8d73",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "badland": 0.6,
+    "strata": 0.9,
+    "bloom": 0.3
+   }
+  },
+  {
+   "name": "Ashley Valley",
+   "line": [
+    [
+     43500,
+     27500
+    ],
+    [
+     45200,
+     30000
+    ],
+    [
+     45500,
+     34500
+    ]
+   ],
+   "colors": {
+    "0": "#757660",
+    "3": "#807666",
+    "4": "#8d816f",
+    "6": "#7e7364",
+    "5": "#5d6c45",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "valley": 1,
+    "meadow": 0.7
+   }
+  },
+  {
+   "name": "Dry Fork red rock",
+   "line": [
+    [
+     45900,
+     38500
+    ],
+    [
+     48000,
+     42000
+    ],
+    [
+     46500,
+     45500
+    ],
+    [
+     44000,
+     46600
+    ]
+   ],
+   "colors": {
+    "0": "#87755e",
+    "3": "#985e49",
+    "4": "#a6775d",
+    "6": "#bfa38c",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "strata": 1,
+    "pj": 0.8,
+    "valley": 0.4
+   }
+  },
+  {
+   "name": "Taylor Mountain",
+   "line": [
+    [
+     41500,
+     48000
+    ],
+    [
+     39800,
+     50500
+    ]
+   ],
+   "colors": {
+    "0": "#73725d",
+    "3": "#807666",
+    "4": "#857862",
+    "6": "#918672",
+    "5": "#676f4b",
+    "7": "#958867",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "aspen": 1,
+    "meadow": 0.6,
+    "gold": 0.3
+   }
+  },
+  {
+   "name": "Uinta high country",
+   "line": [
+    [
+     39000,
+     54500
+    ],
+    [
+     40000,
+     57500
+    ],
+    [
+     42000,
+     61000
+    ]
+   ],
+   "colors": {
+    "0": "#6c6c5c",
+    "3": "#837a76",
+    "4": "#796f61",
+    "6": "#877f76",
+    "5": "#5d6949",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "meadow": 1,
+    "boulder": 0.5
+   }
+  },
+  {
+   "name": "Strawberry red beds",
+   "line": [
+    [
+     -28500,
+     -4500
+    ],
+    [
+     -29500,
+     3500
+    ],
+    [
+     -33500,
+     9500
+    ],
+    [
+     -45000,
+     11500
+    ]
+   ],
+   "colors": {
+    "0": "#817760",
+    "3": "#8f6853",
+    "4": "#9f8069",
+    "6": "#956f5e",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "strata": 0.9,
+    "pj": 0.7,
+    "valley": 1
+   }
+  },
+  {
+   "name": "Hanna valley",
+   "line": [
+    [
+     -52500,
+     15500
+    ],
+    [
+     -56000,
+     18800
+    ],
+    [
+     -60500,
+     24000
+    ]
+   ],
+   "colors": {
+    "0": "#726f57",
+    "3": "#826d5a",
+    "4": "#88735c",
+    "6": "#95806b",
+    "5": "#626d48",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "meadow": 1,
+    "aspen": 0.6,
+    "valley": 1
+   }
+  },
+  {
+   "name": "Upalco prairie",
+   "line": [
+    [
+     -8000,
+     6500
+    ],
+    [
+     -13300,
+     9100
+    ],
+    [
+     -19000,
+     18300
+    ]
+   ],
+   "colors": {
+    "0": "#8a8369",
+    "3": "#897c66",
+    "4": "#9d8c71",
+    "6": "#93846e",
+    "7": "#a2946f",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "gold": 1,
+    "bloom": 0.5
+   }
+  },
+  {
+   "name": "Mountain Home moraine",
+   "line": [
+    [
+     -26500,
+     22500
+    ],
+    [
+     -29500,
+     24500
+    ],
+    [
+     -31500,
+     30500
+    ]
+   ],
+   "colors": {
+    "0": "#6c6f65",
+    "3": "#7c7974",
+    "4": "#817b6f",
+    "6": "#908a81",
+    "2": "#685a47",
+    "5": "#69704c"
+   },
+   "fields": {
+    "boulder": 1,
+    "pj": 0.15
+   }
+  },
+  {
+   "name": "Moon Lake",
+   "line": [
+    [
+     -33300,
+     35500
+    ],
+    [
+     -36800,
+     41000
+    ]
+   ],
+   "colors": {
+    "0": "#686b5b",
+    "3": "#7d7e80",
+    "4": "#746f64",
+    "6": "#827f79",
+    "5": "#576646",
+    "2": "#5d5240"
+   },
+   "fields": {
+    "meadow": 0.8,
+    "boulder": 0.9
+   }
+  }
+ ],
+ "_layerScale": "A stock layer's share by region (see _regions). Sage ground gives way to bare shale, prairie and meadow; windy ground keeps less of it.",
+ "layerScale": {
+  "0": {
+   "where": {
+    "base": 1,
+    "badland": -0.8,
+    "gold": -0.5,
+    "meadow": -0.25
+   },
+   "wind": [
+    0.95,
+    0.6,
+    0.45
+   ]
+  }
+ },
+ "_regionGround": "Ground painted by region, moisture and wind, over the crop and forest ground layers (same fields, no 'donor': the layer keeps its own painting too). Wet meadow (5) and gold prairie (7) grass; the accent layer (6) as washes and flats of bare shale, and as level beds of rock on the slopes ('bands': [from, to] m above sea level, 'slope': smoothstep), 'gate': false with a high 'weight' so the other layers needn't work the beds out; stones (4) on windswept crests.",
+ "regionGround": [
+  {
+   "slice": 5,
+   "where": {
+    "meadow": 1,
+    "valley": 0.75
+   },
+   "moist": [
+    0.55,
+    0.85
+   ],
+   "patch": [
+    70,
+    0.35,
+    0.25
+   ],
+   "weight": 0.85,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
+   "slice": 7,
+   "where": {
+    "gold": 1,
+    "bloom": 0.25
+   },
+   "patch": [
+    190,
+    0.5,
+    0.12
+   ],
+   "weight": 0.7,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
+   "slice": 6,
+   "where": {
+    "badland": 0.8,
+    "strata": 0.25
+   },
+   "moist": [
+    0.6,
+    0.3
+   ],
+   "patch": [
+    230,
+    0.5,
+    0
+   ],
+   "weight": 0.75,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
+   "slice": 6,
+   "where": {
+    "strata": 1
+   },
+   "slope": [
+    0.05,
+    0.16
+   ],
+   "bands": [
+    [
+     1610,
+     1614.9
+    ],
+    [
+     1626.2,
+     1633.1
+    ],
+    [
+     1643.2,
+     1649.4
+    ],
+    [
+     1663.9,
+     1667.2
+    ],
+    [
+     1683.9,
+     1687.1
+    ],
+    [
+     1702.6,
+     1706.0
+    ],
+    [
+     1716.4,
+     1721.9
+    ],
+    [
+     1743.3,
+     1747.1
+    ],
+    [
+     1759.4,
+     1766.2
+    ],
+    [
+     1789.4,
+     1795.9
+    ],
+    [
+     1810.8,
+     1819.7
+    ],
+    [
+     1829.4,
+     1837.5
+    ],
+    [
+     1850.9,
+     1854.7
+    ],
+    [
+     1865.5,
+     1870.3
+    ],
+    [
+     1891.6,
+     1895.7
+    ],
+    [
+     1905,
+     1916.4
+    ],
+    [
+     1948.1,
+     1958.5
+    ],
+    [
+     1982.2,
+     1987.8
+    ],
+    [
+     2015.1,
+     2026.9
+    ],
+    [
+     2060.1,
+     2068.2
+    ],
+    [
+     2105.4,
+     2115.0
+    ],
+    [
+     2144.7,
+     2157.7
+    ],
+    [
+     2197.9,
+     2205.3
+    ],
+    [
+     2242.2,
+     2252.5
+    ],
+    [
+     2297.2,
+     2309.5
+    ],
+    [
+     2339.0,
+     2353.8
+    ],
+    [
+     2378.9,
+     2388.1
+    ],
+    [
+     2429.8,
+     2436.3
+    ],
+    [
+     2471.0,
+     2476.4
+    ]
+   ],
+   "weight": 0.9,
+   "gate": false,
+   "bedWander": 16,
+   "under": [
+    1
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "base": 0.5
+   },
+   "wind": [
+    0.68,
+    0.92
+   ],
+   "weight": 1,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "shore": 1.4
+   },
+   "weight": 1.5,
+   "under": [
+    1
+   ]
+  },
+  {
+   "slice": 1,
+   "where": {
+    "shore": 1
+   },
+   "patch": [
+    16,
+    0.45,
+    0
+   ],
+   "weight": 1.1,
+   "under": [
+    1
+   ]
+  },
+  {
+   "slice": 5,
+   "where": {
+    "riverside": 1.1,
+    "shore": -1.5,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover80": -2
+   },
+   "patch": [
+    38,
+    0.3,
+    0.3
+   ],
+   "weight": 0.85,
+   "under": [
+    1,
+    3
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "riverside": 1
+   },
+   "slope": [
+    0.22,
+    0.45
+   ],
+   "weight": 1,
+   "under": [
+    1,
+    3
+   ]
+  }
+ ],
+ "_windStunt": "[from, to, factor]: trees shrink toward 'factor' of their height as the wind exposure (climate.bin) rises from 'from' to 'to', keeping most of their spread: flagged, squat trees on the crests.",
+ "windStunt": [
+  0.6,
+  0.95,
+  0.55
+ ],
+ "_regionPlants": "Plants by region (2026-12-31): wildflowers after the rain (sunflower for the basin's little sunflower, goldenrod, poppies for scarlet globemallow, cornflower for lupine, daisies) where a region has 'bloom' or 'meadow'; green meadow grass only where the ground under it is painted green (moist 'meadow' and 'valley' land); straw grass on the 'gold' prairies; stones on the moraines. Pinyon-juniper is the 'woodland' of the two forest pines, kept short by 'stunt'.",
+ "_river": "'shore' (the strip at the water's edge: gravel bars wide inside the bends) and 'riverside' (the wet ground beside it) are fields worked out per tile from the map's rivers and creeks (src/Rivers.cs); 'coverNN' is the game's own land cover NN (70-72 crops, 80 built: nothing wild grows there).",
+ "_ownTrees": "Our own trees (tools/trees.py, trees.bin, src/OwnTrees.cs), each in place of a stock tree the Basin hasn't: the rules in 'trees' match our names.",
+ "ownTrees": {
+  "prefab_beech_tree_03": "uw_cottonwood_1",
+  "prefab_beech_tree_07": "uw_cottonwood_2",
+  "prefab_beech_tree_05": "uw_juniper_1",
+  "prefab_beech_tree_02": "uw_juniper_2",
+  "prefab_beech_tree_06": "uw_snag_1",
+  "prefab_Baked_05_Poplar": "uw_aspen_1",
+  "prefab_Baked_06_Poplar": "uw_aspen_2",
+  "prefab_Baked_04_Poplar": "uw_aspen_3",
+  "prefab_Baked_03_Poplar": "uw_pinyon_1",
+  "prefab_Baked_01_Poplar": "uw_pinyon_2"
+ }
 }

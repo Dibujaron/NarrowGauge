@@ -43,6 +43,9 @@ namespace UintahAndWestern
             public bool StockVegetation;            // "vegetation": "stock" turns off all vegetation changes
             public float[] ForestGaps;              // [scale m, edge]: shared openings in the forest (rules with "forest": true)
             public float[] ForestThin;              // [scale m, edge, floor]: thick and thin woods (rules with "forest": true)
+            public Dictionary<int, Regions.Where> LayerScale = new Dictionary<int, Regions.Where>();   // "layerScale": a stock layer's share by region
+            public Dictionary<string, string> OwnTrees = new Dictionary<string, string>();   // "ownTrees": stock prefab to ours (src/OwnTrees.cs)
+            public float[] WindStunt;               // [from, to, factor]: trees shorter by wind exposure
             public float[] TreeJitter;              // [min, max]: per-tree size factor, so no two stands are one height
         }
 
@@ -62,15 +65,24 @@ namespace UintahAndWestern
             public Map.Runtime.Biome.BiomeWeightChannel? Channel;   // weight from a channel (Trees) instead of one code
             public float[] Ramp;                    // [lo, hi]: smoothstep on the weight
             public float[] Patch;                   // [scale m, share, floor]: thinned to 'floor' over about 'share' of the ground (noise)
+            public Regions.Where Where;             // only where: region fields, moisture, wind (src/Regions.cs)
+            public float[] Slope;                   // [from, to] smoothstep on the slope
+            public float[][] Bands;                 // [[from m, to m], ...]: beds of rock, level bands by world height
+            public float BedWander = 14f;           // m the beds' level wanders up and down
+            public float Weight = 1f;
+            public bool Gate = true;                // false: the other layers don't give way; its weight has to win (cheaper for long programs)
             public int[] Under = new int[0];        // layers that stay on top of this one (ballast, rock): they don't give way
             internal string Key => $"{(Channel.HasValue ? Channel.Value.ToString() : Code.ToString())}:{Slice}<{Donor}"
-                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "");
+                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "")
+                + (Where != null ? "@" + Where.Key : "") + (Slope != null ? $"/{string.Join("/", Slope)}" : "") + $"x{Weight}{Gate}" + (Bands != null ? "=" + string.Join(",", Bands.Select(b => $"{b[0]}-{b[1]}")) : "");
         }
 
         /// <summary>Woodland on shrub land: extra density for a tree where the land cover is Shrub, not Trees
         /// (pinyon-juniper country below the montane forest, where desertify.py turned the fetched Trees into Shrub).</summary>
         internal sealed class WoodlandRule
         {
+            public Map.Runtime.Biome.BiomeWeightChannel On = Map.Runtime.Biome.BiomeWeightChannel.Shrub;   // the land it stands on ("on": Grass)
+            public Regions.Where Where;
             public float[] Alt;                     // [from, to] m: smoothstep of world height
             public float[] Shrub = { 0.3f, 0.7f };  // smoothstep on the Shrub channel
             public float Density = 0.1f;            // the woodland's density (a forest is about 1)
@@ -90,6 +102,7 @@ namespace UintahAndWestern
             public float Weight = 1f;               // multiplies the density (species share in a mixed forest)
             public bool Forest;                     // the shared forest openings and thick/thin woods apply (Config.ForestGaps/ForestThin)
             public WoodlandRule Woodland;           // trees: also grow sparse on Shrub land in this altitude range
+            public Regions.Where Where;             // share by region fields, moisture and wind
             public float[] Stunt;                   // trees: [from, to, factor]: size times 'factor' at 'from' m, full size from 'to' m
             internal AltRamp.Recipe Recipe;         // built in Parse when any of Alt, Patch, Weight, Forest is set
             internal int? EffectiveBand => Recipe != null ? AltRamp.Code(Recipe) : Band;
@@ -131,7 +144,12 @@ namespace UintahAndWestern
             c.Trees = o["trees"] is JArray ts ? ParseRules(ts) : null;
             if (o["details"] is JArray ds) c.Details = ParseRules(ds);
             if (o["computed"] is JArray cs) c.Computed = ParseRules(cs);
-            foreach (var key in new[] { "cropGround", "groundLayers" })
+            Regions.Parse(o, c.SliceMap);
+            c.WindStunt = Floats(o["windStunt"]);
+            if (o["ownTrees"] is JObject ot) foreach (var p in ot.Properties()) c.OwnTrees[p.Name] = (string)p.Value;
+            if (o["layerScale"] is JObject ls)
+                foreach (var p in ls.Properties().Where(p => p.Value is JObject)) c.LayerScale[int.Parse(p.Name)] = Regions.ParseWhere((JObject)p.Value);
+            foreach (var key in new[] { "cropGround", "groundLayers", "regionGround" })
                 if (o[key] is JArray cg)
                     foreach (var k in cg.OfType<JObject>())
                     {
@@ -142,6 +160,12 @@ namespace UintahAndWestern
                             Donor = (int?)k["donor"] ?? -1,
                             Ramp = Floats(k["ramp"]),
                             Patch = Floats(k["patch"]),
+                            Where = Regions.ParseWhere(k),
+                            Slope = Floats(k["slope"]),
+                            Bands = (k["bands"] as JArray)?.Select(Floats).ToArray(),
+                            Weight = (float?)k["weight"] ?? 1f,
+                            BedWander = (float?)k["bedWander"] ?? 14f,
+                            Gate = (bool?)k["gate"] ?? true,
                             Under = k["under"] is JArray u ? u.Select(x => (int)x).ToArray() : new int[0],
                         };
                         if ((string)k["channel"] is string ch && Enum.TryParse(ch, true, out Map.Runtime.Biome.BiomeWeightChannel chv)) gl.Channel = chv;
@@ -164,7 +188,7 @@ namespace UintahAndWestern
             foreach (var rules in new[] { c.Trees, c.Details })
                 if (rules != null)
                     foreach (var r in rules)
-                        if (r.Alt != null || r.Patch != null || r.Weight != 1f || r.Forest)
+                        if (r.Alt != null || r.Patch != null || r.Weight != 1f || r.Forest || r.Where != null)
                             r.Recipe = new AltRamp.Recipe
                             {
                                 Alt = r.Alt,
@@ -172,6 +196,7 @@ namespace UintahAndWestern
                                 // each species its own stands: noise offsets from its name
                                 PatchOffset = r.Match == null ? 0f : (r.Match.Aggregate(17, (h, ch) => unchecked(h * 31 + ch)) & 0x3ff),
                                 Weight = r.Weight,
+                                Where = r.Where,
                                 Gaps = r.Forest ? c.ForestGaps : null,
                                 Thin = r.Forest ? c.ForestThin : null,
                             };
@@ -193,12 +218,15 @@ namespace UintahAndWestern
                 Weight = (float?)d["weight"] ?? 1f,
                 Forest = (bool?)d["forest"] ?? false,
                 Stunt = Floats(d["stunt"]),
+                Where = Regions.ParseWhere(d),
                 Woodland = d["woodland"] is JObject w ? new WoodlandRule
                 {
                     Alt = Floats(w["alt"]),
                     Shrub = Floats(w["shrub"]) ?? new[] { 0.3f, 0.7f },
                     Density = (float?)w["density"] ?? 0.1f,
                     Patch = Floats(w["patch"]),
+                    Where = Regions.ParseWhere(w),
+                    On = Enum.TryParse((string)w["on"] ?? "Shrub", true, out Map.Runtime.Biome.BiomeWeightChannel on) ? on : Map.Runtime.Biome.BiomeWeightChannel.Shrub,
                 } : null,
             }).ToList();
 
@@ -215,7 +243,7 @@ namespace UintahAndWestern
         private static Color[] _sourceProps;
         private static bool _failed;
 
-        internal static Material For(Material source)
+        internal static Material Base(Material source)
         {
             if (source == null || source.shader == null || source.shader.name != "Railroader Terrain") return source;
             Config cfg = Settings;
@@ -262,9 +290,42 @@ namespace UintahAndWestern
             return dst;
         }
 
+        private static readonly Dictionary<string, Material> _tileMaterials = new Dictionary<string, Material>();
+        private static Material _tileMaterialsOf;
+        private static string _tileMaterialsTints;
+
+        /// <summary>The ground material for one tile: the map's, with the tints of the region it lies in (src/Regions.cs).</summary>
+        internal static Material For(Material source, Vector2Int tile, float size)
+        {
+            Material m = Base(source);
+            if (m == source || _failed || !Regions.On || !(source.GetTexture("_PerTexProps") is Texture2D props)) return m;
+            try
+            {
+                if (_tileMaterialsOf != m || _tileMaterialsTints != _builtTints)
+                {
+                    _tileMaterials.Clear();             // the old ones may still be on a live tile: left to the next scene change
+                    _tileMaterialsOf = m; _tileMaterialsTints = _builtTints;
+                }
+                Config cfg = Settings;
+                Color Own(int layer)
+                {
+                    if (cfg.Tints.TryGetValue(layer, out var t)) return t;
+                    Color c = _sourceProps[props.width + cfg.SliceMap[layer]];
+                    return cfg.TintMul.TryGetValue(layer, out var k) ? new Color(c.r * k.r, c.g * k.g, c.b * k.b) : c;
+                }
+                var tints = Regions.TintsAt((new Vector2(tile.x, tile.y) + 0.5f * Vector2.one) * size, Own);
+                string key = string.Join(";", tints.OrderBy(t => t.Key).Select(t => $"{t.Key}:{t.Value.r:0.00},{t.Value.g:0.00},{t.Value.b:0.00}"));
+                if (_tileMaterials.TryGetValue(key, out var have) && have) return have;
+                var tm = new Material(m) { name = m.name + " " + tile };
+                tm.SetTexture("_PerTexProps", BuildProps(props, _sourceProps, cfg, tints));
+                return _tileMaterials[key] = tm;
+            }
+            catch (Exception ex) { Loader.LogError("Region ground colours failed; the map's own. " + ex); _failed = true; return m; }
+        }
+
         private static bool _stockTintsLogged;
 
-        private static Texture2D BuildProps(Texture2D src, Color[] px, Config cfg)
+        private static Texture2D BuildProps(Texture2D src, Color[] px, Config cfg, Dictionary<int, Color> region = null)
         {
             int w = src.width, h = src.height;
             var outPx = (Color[])px.Clone();
@@ -288,6 +349,9 @@ namespace UintahAndWestern
                     Color c = outPx[w + kv.Key];      // row 1 = tint; keep its alpha
                     outPx[w + kv.Key] = new Color(kv.Value.r, kv.Value.g, kv.Value.b, c.a);
                 }
+            if (region != null)
+                foreach (var kv in region)
+                    if (kv.Key >= 0 && kv.Key < w) outPx[w + kv.Key] = new Color(kv.Value.r, kv.Value.g, kv.Value.b, outPx[w + kv.Key].a);
             var dst = new Texture2D(w, h, TextureFormat.RGBAFloat, false, true)
             {
                 name = src.name + " (U&W)",
@@ -356,9 +420,9 @@ namespace UintahAndWestern
     [HarmonyPatch(typeof(MapManager), "PrepareTerrain")]
     internal static class DesertTerrainPatch
     {
-        private static void Prefix(MapManager __instance, ref Material material)
+        private static void Prefix(MapManager __instance, TileData tileData, ref Material material)
         {
-            if (Desert.Active) material = Desert.For(material);
+            if (Desert.Active) material = Desert.For(material, tileData.TilePosition, __instance.tileDimension);
             DesertVegetationPatch.RebandComputed(__instance.profile);
             CropGround.Apply(__instance);
         }
@@ -450,6 +514,7 @@ namespace UintahAndWestern
             }
             try
             {
+                OwnTrees.Apply(__instance, Desert.Settings.OwnTrees, Desert.Active && !Desert.Settings.StockVegetation);
                 if (_treeMasks == null)
                 {
                     _treeMasks = __instance.trees.Select(t => t.biomeMask).ToArray();
@@ -476,9 +541,16 @@ namespace UintahAndWestern
                 for (int i = 0; i < __instance.trees.Count; i++)
                     rebanded += Reband(__instance.trees[i].densityGraph, active && cfg.Trees != null ? Desert.RuleFor(__instance.trees[i].prefab, cfg.Trees)?.EffectiveBand : null);
                 for (int i = 0; i < __instance.details.Count; i++)
-                    rebanded += Reband(__instance.details[i].densityGraph, active ? Desert.RuleFor(__instance.details[i].prefab, cfg.Details)?.EffectiveBand : null);
-                if (active && cfg.Trees != null)
-                    Woodland.Apply(__instance.trees.Where(t => t.biomeMask != 0).Select(t => (t.densityGraph, Desert.RuleFor(t.prefab, cfg.Trees))));
+                {
+                    var d = __instance.details[i];
+                    var rule = active ? Desert.RuleFor(d.prefab, cfg.Details) : null;
+                    int n = Reband(d.densityGraph, rule?.EffectiveBand);
+                    if (n == 0 && rule?.Recipe != null && d.biomeMask != 0 && Woodland.AddRecipe(d.densityGraph, rule)) n = 1;
+                    rebanded += n;
+                }
+                if (active)
+                    Woodland.Apply((cfg.Trees == null ? new (DensityGraph, Desert.DetailRule)[0] : __instance.trees.Where(t => t.biomeMask != 0).Select(t => (t.densityGraph, Desert.RuleFor(t.prefab, cfg.Trees))))
+                        .Concat(__instance.details.Where(d => d.biomeMask != 0).Select(d => (d.densityGraph, Desert.RuleFor(d.prefab, cfg.Details)))).ToList());
                 if (Desert.Active && !_graphsLogged && rebanded > 0) Loader.Log($"Altitude band overridden on {rebanded} plant graph(s)");
                 if (Desert.Active && !_graphsLogged)
                 {
@@ -557,28 +629,28 @@ namespace UintahAndWestern
                 var cfg = Desert.Settings;
                 var crops = cfg.Crops.Where(k => k.Slice >= 0 && k.Slice < 8).ToList();
                 bool on = Desert.Active && !cfg.StockVegetation && crops.Count > 0;
-                string want = on ? string.Join(";", crops.Select(k => k.Key)) : "";
+                string want = on ? string.Join(";", crops.Select(k => k.Key)) + "#" + string.Join(";", cfg.LayerScale.Select(k => k.Key + ":" + k.Value?.Key)) : "";
                 if (g == _graph && want == _applied) return;
 
                 if (_graph != null) { _graph.nodes = new List<DensityNode>(_origNodes); _graph.edges = new List<DensityEdge>(_origEdges); }
                 if (g != _graph) { _origNodes = new List<DensityNode>(g.nodes); _origEdges = new List<DensityEdge>(g.edges); _graph = g; }
                 if (!_described && Desert.Active) { _described = true; Describe(g); }
 
-                if (on) Rewire(g, crops);
+                if (on) Rewire(g, crops, cfg.LayerScale);
                 _applied = want;
                 var tb = Traverse.Create(mm).Property("TerrainBuilder").GetValue();
                 tb?.GetType().GetMethod("ClearGraphCaches")?.Invoke(tb, null);
                 Loader.Log(on ? "Ground layers: " + string.Join("; ", crops.Select(k =>
-                                    $"layer {k.Slice} = {(k.Channel.HasValue ? k.Channel + " channel" : "biome " + k.Code)}"
+                                    $"layer {k.Slice} = {(k.Channel.HasValue ? k.Channel + " channel" : k.Where != null ? "regions" : "biome " + k.Code)}"
                                     + (k.Ramp != null ? $" ramped {string.Join("-", k.Ramp)}" : "")
                                     + (k.Under.Length > 0 ? $" under layers {string.Join(",", k.Under)}" : "")
-                                    + $", its own painting moved to layer {k.Donor}"))
+                                    + (k.Donor >= 0 ? $", its own painting moved to layer {k.Donor}" : "")))
                               : "Ground layers: stock splat graph");
             }
             catch (Exception ex) { Loader.LogError("Crop ground failed; stock ground. " + ex); }
         }
 
-        private static void Rewire(DensityGraph g, List<Desert.GroundLayer> crops)
+        private static void Rewire(DensityGraph g, List<Desert.GroundLayer> crops, Dictionary<int, Regions.Where> scale)
         {
             var output = g.FindSplatOutputNode();
             if (output == null) throw new InvalidOperationException("no splat output");
@@ -599,7 +671,8 @@ namespace UintahAndWestern
             foreach (var k in crops)
             {
                 DensityNode w;
-                if (k.Channel.HasValue) { var ch = g.AddNode<SampleBiomeChannelNode>(); ch.channel = k.Channel.Value; w = ch; }
+                if (k.Where != null && !k.Channel.HasValue) w = Regions.Node(g, k.Where);
+                else if (k.Channel.HasValue) { var ch = g.AddNode<SampleBiomeChannelNode>(); ch.channel = k.Channel.Value; w = ch; }
                 else { var bw = g.AddNode<SampleBiomeWeightNode>(); bw.code = k.Code; w = bw; }
                 if (k.Ramp != null && k.Ramp.Length == 2)
                 {
@@ -616,21 +689,51 @@ namespace UintahAndWestern
                     var fl = g.AddNode<MaxNode>(); g.Connect(ps.id, 0, fl.id, 0); fl.SetInputDefault(1, k.Patch[2]);
                     var pm = g.AddNode<MultiplyNode>(); g.Connect(w.id, 0, pm.id, 0); g.Connect(fl.id, 0, pm.id, 1); w = pm;
                 }
+                if (k.Where != null && k.Channel.HasValue) w = Regions.Two<MultiplyNode>(g, w, Regions.Node(g, k.Where));
+                if (k.Slope != null) w = Regions.Two<MultiplyNode>(g, w, Regions.Ramp(g, g.AddNode<SampleSlopeNode>(), k.Slope));
+                if (k.Bands != null)
+                {
+                    // beds as weathered rock shows them: the level wanders with two scales of noise, the edges fade over
+                    // most of the bed, and talus hides stretches of it (author 2026-12-31: "banding was too sharp")
+                    DensityNode Noise(float scale, float ox, float oy)
+                    {
+                        var n = g.AddNode<SampleNoiseNode>(); n.scale = scale; n.offsetX = ox; n.offsetY = oy; return n;
+                    }
+                    DensityNode level = g.AddNode<SampleHeightNode>();
+                    level = Regions.Two<AddNode>(g, level, Regions.Two<MultiplyNode>(g, Noise(310f, 130f, 470f), Regions.Const(g, k.BedWander)));
+                    level = Regions.Two<AddNode>(g, level, Regions.Two<MultiplyNode>(g, Noise(45f, 610f, 90f), Regions.Const(g, 0.35f * k.BedWander)));
+                    DensityNode beds = null;
+                    foreach (var b in k.Bands)
+                    {
+                        float mid = 0.5f * (b[0] + b[1]) + 0.675f * k.BedWander, half = b[1] - b[0];
+                        var bed = Regions.Two<MultiplyNode>(g, Regions.Ramp(g, level, new[] { mid - half, mid }), Regions.Ramp(g, level, new[] { mid + half, mid }));
+                        beds = beds == null ? bed : Regions.Two<MaxNode>(g, beds, bed);
+                    }
+                    if (beds != null) beds = Regions.Two<MultiplyNode>(g, beds, Regions.Ramp(g, Noise(170f, 820f, 260f), new[] { 0.3f, 0.65f }));
+                    if (beds != null) w = Regions.Two<MultiplyNode>(g, w, beds);
+                }
+                if (k.Weight != 1f) w = Regions.Two<MultiplyNode>(g, w, Regions.Const(g, k.Weight));
                 foreach (int u in k.Under)
                 {
                     if (u < 0 || u >= 8 || (src[u].node == null && src[u].def == 0f)) continue;
                     var iv = g.AddNode<InvertNode>(); Feed(src[u], iv, 0);
                     var mu = g.AddNode<MultiplyNode>(); g.Connect(w.id, 0, mu.id, 0); g.Connect(iv.id, 0, mu.id, 1); w = mu;
                 }
-                g.Connect(w.id, 0, output.id, k.Slice);
-                slices.Add(k.Slice);
+                if (k.Donor >= 0) slices.Add(k.Slice);   // the layer is ours alone; without a donor its own painting stays in it
                 weight[k] = w;
             }
+            DensityNode Ours(int layer)                  // several of ours can share a layer (alfalfa and wet meadow are both green)
+            {
+                DensityNode any = null;
+                foreach (var k in crops.Where(k => k.Slice == layer)) any = any == null ? weight[k] : Regions.Two<MaxNode>(g, any, weight[k]);
+                return any;
+            }
+            foreach (int s in slices) g.Connect(Ours(s).id, 0, output.id, s);
             // every other layer gives way under the ground layers (the max of their weights), except under those it lies over
             var gate = new Dictionary<string, DensityNode>();
             DensityNode GateFor(int layer)
             {
-                var over = crops.Where(k => !k.Under.Contains(layer)).ToList();
+                var over = crops.Where(k => k.Gate && k.Slice != layer && !k.Under.Contains(layer)).ToList();
                 if (over.Count == 0) return null;
                 string key = string.Join(",", over.Select(k => crops.IndexOf(k)));
                 if (gate.TryGetValue(key, out var have)) return have;
@@ -655,6 +758,17 @@ namespace UintahAndWestern
                     if (value == null) Feed(src[i], max, 0); else g.Connect(value.id, 0, max.id, 0);
                     Feed(gs, max, 1);
                     value = max;
+                }
+                var ours = Ours(i);
+                scale.TryGetValue(i, out var sc);
+                if (ours != null || sc != null)
+                {
+                    if (value == null) { value = g.AddNode<MaxNode>(); Feed(src[i], value, 0); value.SetInputDefault(1, 0f); }
+                    if (sc != null) value = Regions.Two<MultiplyNode>(g, value, Regions.Node(g, sc));
+                    if (inv != null) value = Regions.Two<MultiplyNode>(g, value, inv);
+                    if (ours != null) value = Regions.Two<MaxNode>(g, value, ours);
+                    g.Connect(value.id, 0, output.id, i);
+                    continue;
                 }
                 if (value == null && src[i].node == null && src[i].def == 0f) continue;
                 if (inv == null)
@@ -814,6 +928,13 @@ namespace UintahAndWestern
                         float f = Mathf.Lerp(r.Stunt[2], 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(r.Stunt[0], r.Stunt[1], y)));
                         h *= f; w *= Mathf.Lerp(f, 1f, 0.4f);   // stunted trees keep more of their spread
                     }
+                    if (r != null && cfg.WindStunt != null && cfg.WindStunt.Length == 3)
+                    {
+                        Vector3 p = trees[i].position;
+                        float wind = Regions.WindAt((tile.TilePosition.x + p.x) * size.x, (tile.TilePosition.y + p.z) * size.z);
+                        float f = Mathf.Lerp(1f, cfg.WindStunt[2], Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(cfg.WindStunt[0], cfg.WindStunt[1], wind)));
+                        h *= f; w *= Mathf.Lerp(f, 1f, 0.6f);
+                    }
                     if (jit != null)
                     {
                         // a steady per-tree number from its place, so a tile rebuilds alike
@@ -860,8 +981,9 @@ namespace UintahAndWestern
             public float Weight = 1f;
             public float[] Gaps;                // [scale, edge]
             public float[] Thin;                // [scale, edge, floor]
+            public Regions.Where Where;         // region fields, moisture, wind
             internal string Key => string.Join("|", new[] { Alt, Patch, Gaps, Thin }.Select(a => a == null ? "-" : string.Join(",", a)))
-                + $"|{PatchOffset}|{Weight}";
+                + $"|{PatchOffset}|{Weight}|{Where?.Key}";
         }
 
         private static readonly List<Recipe> _recipes = new List<Recipe>();
@@ -887,7 +1009,7 @@ namespace UintahAndWestern
     [HarmonyPatch(typeof(Map.Runtime.Density.DensitySubgraphLibrary), "EmitAltBand")]
     internal static class AltRampPatch
     {
-        private static bool Prefix(Map.Runtime.Density.DensityProgram p, in Map.Runtime.Density.SubgraphArgs args)
+        private static bool Prefix(Map.Runtime.Density.DensityProgram p, in Map.Runtime.Density.SubgraphContext ctx, in Map.Runtime.Density.SubgraphArgs args)
         {
             int code = UnityEngine.Mathf.RoundToInt(args.GetFloat("band", 0f));
             if (code < AltRamp.First || !AltRamp.TryGet(code, out var r)) return true;
@@ -925,6 +1047,11 @@ namespace UintahAndWestern
             {
                 EmitPatch(p, r.Thin[0], 463f, 129f, r.Thin[1], false);
                 if (r.Thin.Length >= 3 && r.Thin[2] > 0f) { p.Emit(DensityInstruction.PushConst(r.Thin[2])); p.Emit(DensityInstruction.Max()); }
+                p.Emit(DensityInstruction.Mul());
+            }
+            if (r.Where != null)
+            {
+                Regions.Emit(p, in ctx, r.Where);
                 p.Emit(DensityInstruction.Mul());
             }
             if (r.Weight != 1f)
@@ -977,22 +1104,41 @@ namespace UintahAndWestern
             _orig.Clear();
         }
 
+        /// <summary>A rule's alt, patch and weight on a plant whose stock graph has no Altitude Band to carry them (the
+        /// second mossy boulder): the output is multiplied by a band node of our own. Undone by Restore.</summary>
+        internal static bool AddRecipe(DensityGraph g, Desert.DetailRule rule)
+        {
+            if (g == null || _orig.ContainsKey(g)) return false;
+            var output = g.FindOutputNode();
+            var e = output != null ? g.FindEdgeToInput(output.id, 0) : null;
+            if (e == null) return false;
+            _orig[g] = (new List<DensityNode>(g.nodes), new List<DensityEdge>(g.edges));
+            string stockNode = e.outputNodeId; int stockPort = e.outputPortIndex;
+            var band = g.AddNode<SubgraphNode>(); band.subgraphId = "alt_band";
+            band.SetArgument("band", AltRamp.Code(rule.Recipe));
+            var m = g.AddNode<MultiplyNode>();
+            g.Connect(stockNode, stockPort, m.id, 0);
+            g.Connect(band.id, 0, m.id, 1);
+            g.Connect(m.id, 0, output.id, 0);
+            return true;
+        }
+
         internal static void Apply(IEnumerable<(DensityGraph graph, Desert.DetailRule rule)> trees)
         {
-            int n = 0;
+            int n = 0; var done = new HashSet<DensityGraph>();
             foreach (var (g, rule) in trees)
             {
                 var w = rule?.Woodland;
-                if (g == null || w == null || _orig.ContainsKey(g)) continue;
+                if (g == null || w == null || !done.Add(g)) continue;
                 try
                 {
                     var output = g.FindOutputNode();
                     var e = output != null ? g.FindEdgeToInput(output.id, 0) : null;
                     if (e == null) continue;
-                    _orig[g] = (new List<DensityNode>(g.nodes), new List<DensityEdge>(g.edges));
+                    if (!_orig.ContainsKey(g)) _orig[g] = (new List<DensityNode>(g.nodes), new List<DensityEdge>(g.edges));
                     string stockNode = e.outputNodeId; int stockPort = e.outputPortIndex;
 
-                    var ch = g.AddNode<SampleBiomeChannelNode>(); ch.channel = Map.Runtime.Biome.BiomeWeightChannel.Shrub;
+                    var ch = g.AddNode<SampleBiomeChannelNode>(); ch.channel = w.On;
                     var ss = g.AddNode<SmoothstepNode>(); ss.edge0 = w.Shrub[0]; ss.edge1 = w.Shrub.Length > 1 ? w.Shrub[1] : 1f;
                     g.Connect(ch.id, 0, ss.id, 0);
                     DensityNode acc = ss;
@@ -1003,6 +1149,7 @@ namespace UintahAndWestern
                     {
                         Alt = w.Alt,
                         Patch = w.Patch,
+                        Where = w.Where,
                         PatchOffset = (rule.Match ?? "").Aggregate(29, (h, c) => unchecked(h * 31 + c)) & 0x3ff,
                     }));
                     Times(band);
@@ -1023,7 +1170,7 @@ namespace UintahAndWestern
                     if (_orig.TryGetValue(g, out var o)) { g.nodes = new List<DensityNode>(o.nodes); g.edges = new List<DensityEdge>(o.edges); _orig.Remove(g); }
                 }
             }
-            if (!_logged && n > 0) { _logged = true; Loader.Log($"Woodland on shrub land: {n} tree graph(s)"); }
+            if (!_logged && n > 0) { _logged = true; Loader.Log($"Woodland on shrub land: {n} plant graph(s)"); }
         }
     }
 }

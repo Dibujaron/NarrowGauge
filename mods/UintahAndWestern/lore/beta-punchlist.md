@@ -698,6 +698,13 @@ The author's findings are in [`../playthrough_4_findings.txt`](../playthrough_4_
 - [~] 42. **Stock cars** (author, 2026-12-30: "boxcars are boring ... I'm wondering if we can diversify the starting kit a bit"). Of 16 boxcar loads only grain had another car; livestock was the commonest, 4 of 16.
   - Built, to check in play: Kitbash's 36 ft stock car (its punchlist 16); the livestock load, three pens and the Wellington transfer take `SM` beside boxcars; four of the six new boxcars in the starting kit are stock cars. **Needs Kitbash 0.11.0** (`Info.json`), which must be released first.
   - Narrow Gauge: the home fleet picks the most specialized spare car by the loads' own car types, not the load slot alone (`HomeFleet.Versatility`), so a stock car goes before a boxcar for livestock, a covered hopper for grain, a flat for lumber.
+- [ ] 43. **Landscape variety** (author, 2026-12-31: "I want this mod to be considered excellent in terms of terrain ... more variation in the landscape ... Ideally, each region of the map would feel identifiable by its terrain. We may be pushing the limits of the real region to some extent; but also recall it's right after a rain").
+  - [x] a. Each region its own ground colours, plants and woods (was: sandy default, river-sides, high rocky pines).
+  - [x] b. Climate from the terrain (author: "I'd love to get crazy with like, rain shadows and stuff. Valleys should be fertile, windswept places not so much").
+  - [x] c. Realistic trees of our own (author: "We may also want to find our own realistic trees"): juniper, pinyon, cottonwood, aspen. Licence must allow a public MIT repository and Nexus.
+  - [~] d. Checked in game, region by region, and the frame rate against today's. Flown 2026-12-31 (author: "Things are looking really good!"): a steady 60 frames/s (capped) at Nine Mile, Myton, Hanna and Gate Summit, GPU about 70% at Hanna. Not compared with the version before, and not on a weaker PC.
+  - [x] e. **River edges** (author, 2026-12-31, screenshot `200737.png`): a shore at the water (gravel bars on the inside of bends) and a riverside belt of its own, with more than one kind of tree. Done (`src/Rivers.cs`), seen in game 2026-12-31; thickets thinned after the first flight.
+  - [ ] f. **Cliff rock looks stretched** (author, 2026-12-31, screenshot `201138.png`; likes the pattern itself): the game's terrain shader only projects textures from above (read from its compiled code; no triplanar), so steep faces smear. Needs a rock skin of our own on the steep faces.
 
 ## Playtest
 
