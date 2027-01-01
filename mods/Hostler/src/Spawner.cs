@@ -135,6 +135,9 @@ namespace Hostler
             Location loc = AsGameSees(found);
             List<CarDescriptor> descriptors = cars.Select((c, i) => { CarDescriptor d = c.Descriptor(); d.Flipped = flips[i]; return d; }).ToList();
             if (!tc.CanPlaceAt(loc, TrainController.ApproximateLength(descriptors) + 1f, cars, out reason)) return null;
+            // PlaceTrain keeps a car that already exists as it is and ignores the descriptor's Flipped, so turn it here.
+            for (int i = 0; i < cars.Count; i++)
+                if (cars[i].FrontIsA == flips[i]) cars[i].Reverse();
             tc.PlaceTrain(loc, descriptors, cars.Select(c => c.id).ToList(), 1f, Game.Messages.PlaceTrainHandbrakes.None);
             return tc.LastPlacedTrain ?? throw new InvalidOperationException("The game placed no cars");
         }
