@@ -59,7 +59,7 @@ namespace NarrowGaugeKitbash
             public Vector2 UV;
         }
 
-        private sealed class Zone
+        internal sealed class Zone
         {
             public float Z0, Z1, YTop, WheelTop, TyreInner, InTarget, Cut, Out0, Out1, OutEnd;
             public float RampZ = FrameBender.RampZ, RampY = FrameBender.RampY;
@@ -485,7 +485,7 @@ namespace NarrowGaugeKitbash
 
         /// Splits every triangle near the zone that crosses the plane dist(p) = 0. New vertices on an edge are
         /// shared by the triangles on both sides (cached per edge), so the mesh stays joined.
-        private static void Split(List<int>[] tris, List<Vector3> pos, List<int> island, List<bool> onCut, List<(int a, int b, float t)> recipes,
+        internal static void Split(List<int>[] tris, List<Vector3> pos, List<int> island, List<bool> onCut, List<(int a, int b, float t)> recipes,
                                   int n0, Zone z, Func<Vector3, float> dist, bool cutPlane)
         {
             var cache = new Dictionary<long, int>();

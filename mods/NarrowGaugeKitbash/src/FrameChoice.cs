@@ -19,10 +19,15 @@ namespace NarrowGaugeKitbash
         /// Engines it works on that don't offer it in releases (Unreleased).
         private static readonly HashSet<string> HeldBack = new HashSet<string> { "dibujaron/ls-280-cn25", "dibujaron/ls-282-kn35" };
 
+        /// Engines that offer it with inside as the default (unset): the Cn-28 is the inside-frame Consolidation beside the
+        /// outside-frame Cn-25 (author, 2027-01-01).
+        private static readonly HashSet<string> InsideFirst = new HashSet<string> { FourthDriver.Cn28 };
+        private const string OutsideValue = "Outside";
+
         /// Inside frames only, no setting: tall drivers, too high-stepping for an outside frame.
         private static readonly HashSet<string> InsideOnly = new HashSet<string> { "dibujaron/ls-440-an23", "dibujaron/ls-442-an26" };
 
-        private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id)) || Unreleased.Shown && HeldBack.Contains(GaugeRegistration.ModelBase(id));
+        private static bool Offered(string id) => Engines.Contains(GaugeRegistration.ModelBase(id)) || InsideFirst.Contains(GaugeRegistration.ModelBase(id)) || Unreleased.Shown && HeldBack.Contains(GaugeRegistration.ModelBase(id));
 
         private Car _car;
         private bool _shown;
@@ -30,7 +35,9 @@ namespace NarrowGaugeKitbash
 
         internal static bool IsInside(Car car) =>
             InsideOnly.Contains(GaugeRegistration.ModelBase(car.DefinitionInfo.Identifier)) ||
-            Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue;
+            (InsideFirst.Contains(GaugeRegistration.ModelBase(car.DefinitionInfo.Identifier))
+                ? car.KeyValueObject[Key].StringValue != OutsideValue
+                : Offered(car.DefinitionInfo.Identifier) && car.KeyValueObject[Key].StringValue == InsideValue);
 
         internal static void Watch(Car car)
         {

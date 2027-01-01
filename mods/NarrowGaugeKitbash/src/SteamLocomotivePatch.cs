@@ -18,6 +18,8 @@ namespace NarrowGaugeKitbash
     {
         internal const string An17 = "dibujaron/ls-440-an17";
 
+        private static readonly AccessTools.FieldRef<Car, Renderer[]> BodyRenderers = AccessTools.FieldRefAccess<Car, Renderer[]>("_bodyRenderers");
+
         private static void Postfix(SteamLocomotive __instance)
         {
             try
@@ -31,6 +33,14 @@ namespace NarrowGaugeKitbash
                 // The T-17 reads as too long in the wheelbase for narrow gauge; as a 4-4-0 it looks right.
                 // Its definition declares two drivers (Data.rl); the model still has three, and the front one is hidden.
                 bool dropFrontDriver = GaugeRegistration.ModelBase(id) == An17;
+                if (GaugeRegistration.ModelBase(id) == FourthDriver.Cn28)
+                {
+                    // The game turns exactly these off when the engine is far away.
+                    var renderers = new List<Renderer>(BodyRenderers(__instance));
+                    renderers.AddRange(FourthDriver.Apply(__instance.BodyTransform));
+                    BodyRenderers(__instance) = renderers.ToArray();
+                }
+                if (GaugeRegistration.ModelBase(id) == "dibujaron/ls-260-gn24") FourthDriver.PaintTyres(__instance.BodyTransform);
                 Narrow(__instance.BodyTransform, id, def.Wheelsets, def.MainDriverIndex, dropFrontDriver);
 
                 if (__instance is ArticulatedSteamLocomotive art && def is ArticulatedSteamLocomotiveDefinition adef)

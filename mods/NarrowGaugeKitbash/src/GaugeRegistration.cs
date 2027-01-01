@@ -34,6 +34,7 @@ namespace NarrowGaugeKitbash
         {
             ("rr/ls-262-g16", "rr/lt-262-g16", "dibujaron/ls-262-gn16", "dibujaron/lt-262-gn16"),
             ("rr/ls-260-g24", "rr/lt-260-g24", "dibujaron/ls-260-gn24", "dibujaron/lt-260-gn24"),
+            ("rr/ls-260-g24", null, "dibujaron/ls-280-cn28", null),  // with a fourth driver (FourthDriver); takes the Gn-24's tender
             ("rr/ls-460-t17", "rr/lt-460-t17", "dibujaron/ls-440-an17", "dibujaron/lt-460-an17"),
             ("rr/ls-280-c25", "rr/lt-280-c25", "dibujaron/ls-280-cn25", "dibujaron/lt-280-cn25"),
             ("rr/ls-282-k35", "rr/lt-282-k35", "dibujaron/ls-282-kn35", "dibujaron/lt-282-kn35"),

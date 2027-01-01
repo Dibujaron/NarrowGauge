@@ -135,7 +135,7 @@ namespace NarrowGaugeKitbash
         private static float Angle(Vector3 v) => Mathf.Atan2(v.z, v.y) * Mathf.Rad2Deg;
 
         /// Moves a mesh's vertices: move(position, bounds of its island), both in body space, gives the offset.
-        private static bool Edit(Transform body, MeshFilter mf, Func<Vector3, Bounds, Vector3> move)
+        internal static bool Edit(Transform body, MeshFilter mf, Func<Vector3, Bounds, Vector3> move)
         {
             Mesh src = mf.sharedMesh;
             if (src == null || src.vertexCount == 0) return false;

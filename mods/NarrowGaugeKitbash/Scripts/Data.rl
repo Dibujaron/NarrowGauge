@@ -395,6 +395,23 @@ func otherLocos(definitions, gauge) {
         retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
         curveLimit(item, NarrowCurveDegrees)
     })
+    // The Cn-28: the G-24 with a fourth driver (src/FourthDriver.cs) and 44 in drivers for its 51, a low-speed slugger beside
+    // the Cn-25. Same cylinders and pressure, so 23,790 lbf x 51/44 = 27,575; the G-24 publishes its tractive effort, so it has
+    // to be set. 108,000 lb on the drivers keeps its grip among the stock engines': factor of adhesion 3.92, where the T-17 has
+    // 3.91, the G-16 3.95 and the G-24 4.01. The game's top speed is the drivers' inches plus 5 to 10 mph: ~50.
+    definitions.modifyAs("rr/ls-260-g24", "dibujaron/ls-280-cn28" + g, (item) => {
+        named(item, "Cn-28 Consolidation" + gauge[1], "2-8-0 Steam Locomotive, " + gauge[2] + " gauge (kitbashed G-24, fourth driver added)")
+        retender(item, [["rr/lt-260-g24", "dibujaron/lt-260-gn24" + g]])
+        curveLimit(item, BigLocoCurveDegrees)
+        let d = item["definition"]
+        let drivers = d["wheelsets"][d["mainDriverIndex"]]
+        drivers["numberOfAxles"] = 4
+        drivers["diameter"] = 1.1176
+        d["publishedTractiveEffort"] = 27575
+        d["weightEmpty"] = 122000
+        d["weightOnDrivers"] = 108000
+        d["basePrice"] = 10500
+    })
     american(definitions, gauge)
     // The largest kitbash engine: 212,000 lb, about 13% over a D&RG K-36, on five 56 in drivers; ~46,500 lbf as
     // stock (24 x 28 in, 190 psi) against the Kn-35's 35,400, and priced above it as stock (22,000). Real US 3 ft

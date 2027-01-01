@@ -107,6 +107,26 @@ namespace NarrowGaugeKitbash
         }
 
         /// Index of the first submesh whose vertex range contains v (-1 if none).
+        /// For 32 and 16 bit float coordinates, as the models have them.
+        public void SetUV0(int v, Vector2 uv)
+        {
+            int stream = Source.GetVertexAttributeStream(VertexAttribute.TexCoord0);
+            int o = v * Strides[stream] + Source.GetVertexAttributeOffset(VertexAttribute.TexCoord0);
+            switch (Source.GetVertexAttributeFormat(VertexAttribute.TexCoord0))
+            {
+                case VertexAttributeFormat.Float32:
+                    Buffer.BlockCopy(BitConverter.GetBytes(uv.x), 0, VertexStreams[stream], o, 4);
+                    Buffer.BlockCopy(BitConverter.GetBytes(uv.y), 0, VertexStreams[stream], o + 4, 4);
+                    break;
+                case VertexAttributeFormat.Float16:
+                    Buffer.BlockCopy(BitConverter.GetBytes(Mathf.FloatToHalf(uv.x)), 0, VertexStreams[stream], o, 2);
+                    Buffer.BlockCopy(BitConverter.GetBytes(Mathf.FloatToHalf(uv.y)), 0, VertexStreams[stream], o + 2, 2);
+                    break;
+                default:
+                    throw new NotSupportedException($"{Source.name}: UV0 format {Source.GetVertexAttributeFormat(VertexAttribute.TexCoord0)}");
+            }
+        }
+
         public int SubMeshOfVertex(int v)
         {
             for (int i = 0; i < SubMeshes.Length; i++)
