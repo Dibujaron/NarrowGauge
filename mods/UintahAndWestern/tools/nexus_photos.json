@@ -135,9 +135,9 @@
   },
   {
    "name": "copper",
-   "shows": "Empty ore cars climbing toward Dyer near Grasshopper Flat, the line doubling back behind",
+   "shows": "Empty ore cars on a horseshoe curve in the pines above Grasshopper Flat, for Dyer",
    "line": "vu",
-   "km": 61.1,
+   "km": 65.64,
    "toward": "up",
    "train": ["6", "601-604", "51"],
    "load": {"601-604": "empty"},
@@ -146,10 +146,12 @@
    "mph": 10,
    "throttle": 0.85,
    "run": 130,
-   "camera": [62, -58, 26],
-   "look": [-14, 0, 8],
-   "fov": 42,
-   "cut_trees": true
+   "camera": [10, 60, 25],
+   "look": [0, -30, 0],
+   "fov": 45,
+   "cut_trees": true,
+   "visible": 75,
+   "cut_radius": 13
   },
   {
    "name": "pines",

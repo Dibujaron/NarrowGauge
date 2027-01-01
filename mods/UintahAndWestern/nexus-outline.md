@@ -232,7 +232,7 @@ Alternates: 2026-12-29 130457 (empty ore train on a trestle in Gate Canyon, `ore
 
 Not used, 2026-12-30: 215928, a yard under a red sky, engine and boxcars leaving. Dark, and it shows the thick boulders under the trees that were thinned the same day; retake if wanted. 221019 and 221043 are runners-up for the Soldier Creek climb.
 
-**Retaking them all** (author, 2027-01-01): `python tools/nexus_photos.py` takes the whole set in the test copy, from the shot list `tools/nexus_photos.json`, with the starting fleet's own cars and numbers. New spots that day: the hero is on the long curved trestle at km 70.8, Soldier Creek on the horseshoe at km 24.9, the copper at km 61.1 above Vernal with the line doubling back behind, the pines at km 71.3, and the sunset at km 81.2 (a silhouette at km 78.9 was too dark for the author). Wellington is a morning shot (author: "hopeful morning vibes"). The worn No. 7 at Myton isn't in the script.
+**Retaking them all** (author, 2027-01-01): `python tools/nexus_photos.py` takes the whole set in the test copy, from the shot list `tools/nexus_photos.json`, with the starting fleet's own cars and numbers. New spots that day: the hero is on the long curved trestle at km 70.8, Soldier Creek on the horseshoe at km 24.9, the copper on the horseshoe at km 65.6 above Vernal (the author wanted a dramatic curve, like the old photo), the pines at km 71.3, and the sunset at km 81.2 (a silhouette at km 78.9 was too dark for the author). Wellington is a morning shot (author: "hopeful morning vibes"). The worn No. 7 at Myton isn't in the script.
 
 The mix: about two passenger trains, and the rest can be ore or freight, since "that's the point of the line after all" (author, 2026-12-29). The hero and Wellington are the two.
 
