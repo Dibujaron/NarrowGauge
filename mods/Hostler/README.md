@@ -66,7 +66,9 @@ All GET, all JSON. Positions are game coordinates (as `/location` and saves use 
 | `/camera?car=ID&view=front34` | Fly camera to a named view of a car; or `az=&el=&dist=&height=&fov=`; or `pos=x,y,z&look=x,y,z` |
 | `/screenshot?path=&ui=0&settle=1&scale=1` | PNG of the screen, UI hidden unless `ui=1`. `fill=0.5` adds a shadowless light from above and left of the camera for the shot only (lifts the shade under boilers and around wheels; also on `/shoot`). `windows` in the answer lists the game windows open at the time (hidden from the shot, still there) |
 | `/shoot?car=ID&views=front34,right,rear34,left,top&dir=` | Camera and screenshot per view |
-| `/spawn?def=ID[,ID...]&near=CARID` | Place a cut by definition ids, locos with their default tender, on the nearest free track clear of a car (`reach`, default 300 m); or `at=x,y,z`; or `loc=LOCATION`. `flip=1` turns it. Answers with the new cars |
+| `/spawn?def=ID[,ID...]&near=CARID` | Place a cut by definition ids, locos with their default tender, on the nearest free track clear of a car (`reach`, default 300 m); or `at=x,y,z`; or `loc=LOCATION` (`SEGMENT\|a or b\|METRES`). `flip=1` turns it. `num=6,-,601` gives road numbers, one per id (`-` = the game's choice). Answers with the new cars |
+| `/place?cars=ID[,ID...]&loc=LOCATION` | Move cars already on the railroad there as one cut, front to rear, keeping numbers, paint, wear and loads. An ID can be a name (`UW 601`); `-ID` turns that car round |
+| `/cuttrees?at=x,z,radius[;...]` | Hide the trees in these circles (game coordinates), for a clear view, until the railroad is loaded again; never saved. `clear=1` brings them back |
 | `/defs?q=dn46` | Car definition ids for `/spawn`; `q` matches id or car type |
 | `/light?time=12:00&weather=NAME` | Set the time of day and fix the weather (game state, saved with the game); no arguments lists the weathers |
 | `/quit` | Quit the game |

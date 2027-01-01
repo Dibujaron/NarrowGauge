@@ -16,7 +16,8 @@ namespace Hostler
     /// </summary>
     internal static class Spawner
     {
-        public static List<CarDescriptor> Descriptors(IEnumerable<string> ids, bool flip)
+        /// <param name="numbers">Road numbers, one per id ("" or "-" = the game's choice); a tender gets its engine's number + "T".</param>
+        public static List<CarDescriptor> Descriptors(IEnumerable<string> ids, bool flip, IList<string> numbers = null)
         {
             var library = TrainController.Shared.ContentLibrary;
             var list = new List<CarDescriptor>();
@@ -24,14 +25,18 @@ namespace Hostler
             if (idList.Count == 0) throw new ArgumentException("def= needs at least one definition id");
             for (int i = 0; i < idList.Count; i++)
             {
+                string number = numbers != null && i < numbers.Count ? numbers[i].Trim() : "";
+                if (number == "-") number = "";
+                CarIdent ident = number == "" ? default : new CarIdent(null, number);
+                CarIdent tenderIdent = number == "" ? default : new CarIdent(null, number + "T");
                 if (!library.TryGetDefinitionInfo(idList[i], out TypedContainerItem<CarDefinition> info))
                     throw new ArgumentException($"No car definition '{idList[i]}'");
                 string next = i < idList.Count - 1 ? idList[i + 1] : null;
                 if (info.Definition.AcceptsTender(next))
-                    list.Add(new CarDescriptor(info, flipped: flip));
+                    list.Add(new CarDescriptor(info, ident, flipped: flip));
                 else
-                    CarSpawning.AddCarSmart(list, new CarDescriptor(info, flipped: flip), library,
-                        tender => new CarDescriptor(tender, flipped: flip));
+                    CarSpawning.AddCarSmart(list, new CarDescriptor(info, ident, flipped: flip), library,
+                        tender => new CarDescriptor(tender, tenderIdent, flipped: flip));
             }
             return list;
         }
@@ -112,6 +117,25 @@ namespace Hostler
         {
             TrainController tc = TrainController.Shared;
             tc.PlaceTrain(location, descriptors);
+            return tc.LastPlacedTrain ?? throw new InvalidOperationException("The game placed no cars");
+        }
+
+        /// <summary>
+        /// Moves cars already on the railroad to a location as one cut, front to rear in the order given, keeping their
+        /// numbers, paint, wear and loads. No handbrakes are set.
+        /// </summary>
+        public static List<Car> Move(string locationText, List<Car> cars, List<bool> flips, out string reason)
+        {
+            TrainController tc = TrainController.Shared;
+            if (!Graph.Shared.TryResolveLocation(locationText, out Location found))
+            {
+                reason = $"Can't read location '{locationText}'";
+                return null;
+            }
+            Location loc = AsGameSees(found);
+            List<CarDescriptor> descriptors = cars.Select((c, i) => { CarDescriptor d = c.Descriptor(); d.Flipped = flips[i]; return d; }).ToList();
+            if (!tc.CanPlaceAt(loc, TrainController.ApproximateLength(descriptors) + 1f, cars, out reason)) return null;
+            tc.PlaceTrain(loc, descriptors, cars.Select(c => c.id).ToList(), 1f, Game.Messages.PlaceTrainHandbrakes.None);
             return tc.LastPlacedTrain ?? throw new InvalidOperationException("The game placed no cars");
         }
     }

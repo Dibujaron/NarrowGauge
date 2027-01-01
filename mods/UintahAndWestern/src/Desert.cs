@@ -1106,7 +1106,7 @@ namespace UintahAndWestern
     /// Woodland on shrub land (biomes, playthrough 1, 2026-12-20). Below the montane forest desertify.py turned the
     /// fetched Trees into Shrub (pinyon-juniper reads as the dwarf-pine junipers), so the forest ended at a line. A tree
     /// rule's "woodland" adds a sparse stand there: the tree's density graph output becomes
-    /// max(stock, Smoothstep(shrub)(Shrub channel) × alt band × patch × Exclude Vegetation × density). Graphs are
+    /// max(stock, Smoothstep(shrub)(Shrub channel) × alt band × patch × Exclude Vegetation × Cut Trees × density). Graphs are
     /// ScriptableObjects shared by every map: their node and edge lists are restored before each pass and on other maps.
     /// </summary>
     internal static class Woodland
@@ -1188,6 +1188,10 @@ namespace UintahAndWestern
                     Times(band);
                     var gates = g.AddNode<SubgraphNode>(); gates.subgraphId = "exclude_vegetation";
                     Times(gates);
+                    // Exclude Vegetation leaves out the map's "cut trees" mask (only Exclude Trees and Exclude Bushes have it), so
+                    // these trees stood on the pads under depots and houses (2027-01-01).
+                    var cut = g.AddNode<SampleMaskNode>(); cut.mask = DensityMaskIndex.CutTrees;
+                    Times(cut);
                     var k = g.AddNode<ConstantNode>(); k.value = w.Density;
                     Times(k);
 

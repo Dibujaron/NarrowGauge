@@ -220,6 +220,8 @@ The author's picks, 2026-12-28. Files are in `Pictures\Screenshots`, named `Scre
 | Hero | 2026-12-20 174107 | Passenger train descending Gate Canyon, the line's signature location. Don't flip it: the place is real and the train already heads "west" | Stamped copy with the metal herald: `Pictures\Screenshots\U&W Nexus\hero-gate-canyon-herald-metal.png` |
 | Setting out | 2026-12-29 123939 | Wellington depot, U&W train at left, Rio Grande Western standard gauge at right | Cropped copy: `Pictures\Screenshots\U&W Nexus\wellington-union-depot.png` |
 | Big empty | 2026-12-29 131327 | Loaded ore train beside the creek in Nine Mile Canyon | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-nine-mile-canyon.png`. Replaces 2026-12-17 205718 (passenger). Runner-up: 131316 |
+| The climb out | 2026-12-30 221030 | Freight on a loop above Soldier Creek, last light. The game log puts it at km 22 of the main line, 14 miles from Wellington, 10 short of the first summit | Cropped copy: `Pictures\Screenshots\U&W Nexus\freight-soldier-creek.png` |
+| Sea of grass | 2026-12-30 220331 | Stock cars on a long straight, pink clouds. Captioned as east of Gate Summit (author); the game log puts the camera at km 14, before the first summit | Cropped copy: `Pictures\Screenshots\U&W Nexus\stock-cars-gate-summit-sunset.png` |
 | The work | 2026-12-29 130834 | Doubleheaded mixed freight, boxcars and gondolas, off a creek trestle in upper Gate Canyon | Cropped copy: `Pictures\Screenshots\U&W Nexus\doubleheader-gate-canyon-tight.png` (710 x 399, cut tight to lose the horizon, whose mountains the author disliked; retake closer if there is a chance). Replaces 2026-12-22 222252. The caption still fits |
 | The copper | 2026-12-29 115048 | Empty ore train with the drop-bottom gondolas on the loop near Grasshopper Flat, bound for Dyer. The old spot is inside the treeline now | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-empties-grasshopper-flat.png`. Runner-up: 2026-12-29 114947 |
 | Up in the pines | 2026-12-29 124424 | Ore train with the drop-bottom gondolas in the pines near Dyer, low sun | Cropped copy: `Pictures\Screenshots\U&W Nexus\ore-train-dyer-pines.png` |
@@ -227,6 +229,10 @@ The author's picks, 2026-12-28. Files are in `Pictures\Screenshots`, named `Scre
 | Closer | 2026-12-22 190311 | Sunset, a train barely visible on a ledge, probably above Dutch | |
 
 Alternates: 2026-12-29 130457 (empty ore train on a trestle in Gate Canyon, `ore-empties-gate-canyon.png`; the best spare) and 130402 (`ore-empties-gate-canyon-trestle.png`), 2026-12-17 210537 (creek trestle, passenger), 2026-12-20 174121 (Gate Canyon, passenger), 2026-12-20 174950 and 180016 (ore trains, old hoppers), 2026-12-21 205903 (empty ore train near Gompers Canyon, old hoppers, and the fill there is now a trestle).
+
+Not used, 2026-12-30: 215928, a yard under a red sky, engine and boxcars leaving. Dark, and it shows the thick boulders under the trees that were thinned the same day; retake if wanted. 221019 and 221043 are runners-up for the Soldier Creek climb.
+
+**Retaking them all** (author, 2027-01-01): `python tools/nexus_photos.py` takes the whole set in the test copy, from the shot list `tools/nexus_photos.json`, with the starting fleet's own cars and numbers. New spots that day: the hero is on the long curved trestle at km 70.8, Soldier Creek on the horseshoe at km 24.9, the copper at km 61.1 above Vernal with the line doubling back behind, the pines at km 71.3, and the sunset at km 78.9. The worn No. 7 at Myton isn't in the script.
 
 The mix: about two passenger trains, and the rest can be ore or freight, since "that's the point of the line after all" (author, 2026-12-29). The hero and Wellington are the two.
 
@@ -240,6 +246,7 @@ The author's second example, for the empties near Grasshopper Flat: "The steepes
 - Use a different kind of color each time. Distance once, elevation once, and don't reuse either (author). Others: the grade, what an engine can pull, brakes, water, making up time, what the crew does next.
 - **The color has to be relevant to what the train is doing** (author). The Army's wagon road and the canyon's rock art are true and interesting, and were both cut because the train isn't doing anything with them.
 - A light touch of warmth is fine when it's attached to a fact, as in "luckily" above.
+- Don't invent what the crew feels or does to fill the second part. Two such lines were cut (author, 2026-12-31: a crew in no hurry, a fireman who can't sit down). One sentence is enough if there's no real fact to add.
 - Then stop. No closing quip, no wink. "The hills see to that" and "it has the harder day ahead" were both flat (author).
 - The scale and the difficulty come from the facts. The caption never points them out.
 
@@ -251,10 +258,13 @@ Working set, 2026-12-28. The sunset one is new and not yet seen by the author.
 - **Back from the brink:** No. 7 stands outside the shops at Myton, back in service after one carload of parts. New paint will have to wait until there's more money in the bank.
 - **Setting out:** The U&W's daily passenger train exchanges passengers with the Rio Grande Western's standard gauge local at Wellington. From here it will run 129 miles, over two mountain summits, to Vernal.
 - **Big empty:** A loaded ore train follows Nine Mile Canyon toward Wellington. This is the easiest running between the two summits, and a good place to make up any lost time before the climb to Soldier Summit.
+- **The climb out** (author's cut, 2026-12-31): An eastbound freight climbs out of Soldier Creek in the last of the light. It's another eight miles to the summit, all of it uphill.
+- **Sea of grass** (author's cut, 2026-12-31): Empty stock cars roll down from Gate Summit toward the stockyard at Myton.
 - **The work:** A doubleheaded freight climbs toward Gate Summit. One engine can manage about four loaded ore cars on this grade, so anything much heavier gets a second.
 - **The copper:** Empty ore cars head back to the mine at Dyer, near Grasshopper Flat. The steepest track on the railroad is on the ore line above Vernal; luckily, only empty trains have to climb it.
 - **Up in the pines (placeholder shot):** An ore train winds through the pines near Dyer. The line climbs 4,400 feet between Vernal and the mine, high enough that the desert sagebrush is replaced with thick pine forest.
-- **Closer:** An ore train follows the ledge at right down Gate Canyon toward Dutch. There's one more summit to cross, so it will be long after dark when the copper reaches the smelter at Wellington.
+- **Later in the game** (author, 2027-01-01: "showing where progression can go, late-game"; first sentence is the author's): Years later, two GE Shovelnose diesels bring ten heavy modern ore jennies up Nine Mile Canyon. In the early days, one engine could barely handle four small gondolas. (Nos. 31 and 32, the White Pass Diesels shovelnoses in U&W paint; that mod is optional, so the page should say where they come from.)
+- **Closer:** An ore train follows the ledge down Gate Canyon toward Dutch. There's one more summit to cross, so it will be long after dark when the copper reaches the smelter at Wellington.
 
 ## Facts to keep straight
 

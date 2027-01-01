@@ -58,6 +58,8 @@ namespace Hostler
                 ["/close"] = Close,
                 ["/spawn"] = Spawn,
                 ["/light"] = Light,
+                ["/place"] = PlaceCars,
+                ["/cuttrees"] = CutTrees,
                 ["/defs"] = Defs,
                 ["/cars"] = Cars,
                 ["/car"] = CarDetail,
@@ -88,7 +90,9 @@ namespace Hostler
                     ["/ui"] = "Visible buttons and texts (open dialogs).",
                     ["/click?label="] = "Click the visible button with this label.",
                     ["/close?window=TITLE | all=1"] = "Close an open game window (Lost & Found, ...).",
-                    ["/spawn?def=ID[,ID...]&near=CARID | at=x,y,z | loc=LOCATION&flip=0"] = "Place a cut by definition ids (locos get their default tender) on free track near a car, near a point, or at a location.",
+                    ["/spawn?def=ID[,ID...]&near=CARID | at=x,y,z | loc=LOCATION&flip=0&num=NUMBER[,NUMBER...]"] = "Place a cut by definition ids (locos get their default tender) on free track near a car, near a point, or at a location.",
+                    ["/place?cars=ID[,ID...]&loc=LOCATION"] = "Move cars already on the railroad there as one cut, front to rear, keeping numbers, paint, wear and loads. ID can be a name (UW 601); -ID turns a car round.",
+                    ["/cuttrees?at=x,z,radius[;x,z,radius...]"] = "Hide the trees in these circles (game coordinates) until the railroad is loaded again. Never saved. clear=1 brings them back.",
                     ["/console?cmd=/time 12"] = "Run a console command (or POST the line as the body); returns its output.",
                     ["/cars?q=&limit=50"] = "Cars on the railroad; q matches id, name or definition id.",
                     ["/car?id="] = "One car: position, length, renderers and materials.",
@@ -372,7 +376,7 @@ namespace Hostler
             string defs = r.Get("def");
             if (defs == null) { r.Fail(400, "def=ID[,ID...] is required"); yield break; }
             List<Model.CarDescriptor> descriptors;
-            try { descriptors = Spawner.Descriptors(defs.Split(','), r.GetBool("flip", false)); }
+            try { descriptors = Spawner.Descriptors(defs.Split(','), r.GetBool("flip", false), r.Get("num")?.Split(',')); }
             catch (ArgumentException ex) { r.Fail(400, ex.Message); yield break; }
             float length = TrainController.ApproximateLength(descriptors);
 
@@ -404,6 +408,66 @@ namespace Hostler
             // Let the new cars settle and load their models before anyone shoots them.
             for (int i = 0; i < 10; i++) yield return null;
             r.Result = new { length, cars = cars.Select(Summary).ToList(), windows = WindowTitles() };
+        }
+
+        private static readonly List<GameObject> _treeCuts = new List<GameObject>();
+
+        /// <summary>The game's own tree mask, as a map's "cutTrees" circles, put down for this session only.</summary>
+        private IEnumerator CutTrees(Request r)
+        {
+            if (!RequireGame(r)) yield break;
+            _treeCuts.RemoveAll(g => !g);
+            if (r.GetBool("clear", false))
+            {
+                foreach (GameObject g in _treeCuts) UnityEngine.Object.Destroy(g);
+                _treeCuts.Clear();
+            }
+            var circles = new List<float[]>();
+            foreach (string item in (r.Get("at") ?? "").Split(';').Where(x => x.Trim().Length > 0))
+            {
+                float[] v;
+                try { v = item.Split(',').Select(x => float.Parse(x, CultureInfo.InvariantCulture)).ToArray(); }
+                catch (FormatException) { v = new float[0]; }
+                if (v.Length != 3 || v[2] <= 0) { r.Fail(400, $"Can't read '{item}': x,z,radius"); yield break; }
+                circles.Add(v);
+            }
+            var cut = new List<Map.Runtime.MaskComponents.MaskTarget> { new Map.Runtime.MaskComponents.MaskTarget(Map.Runtime.MapModifiers.MaskName.CutTrees, 1f) };   // 1 = all cut: the game inverts it (TerrainBuilder, MaskBlendStyle.Min)
+            foreach (float[] v in circles)
+            {
+                var go = new GameObject("Hostler tree cut");
+                go.SetActive(false);   // the mask registers itself when enabled, so set it up first
+                go.transform.position = new Vector3(v[0], 0f, v[1]).GameToWorld();
+                Map.Runtime.MaskComponents.MapMaskFactory.AddCircle(go, 5, v[2], 1f, cut, false);
+                go.SetActive(true);
+                _treeCuts.Add(go);
+            }
+            for (int i = 0; i < 10; i++) yield return null;
+            r.Result = new { circles = _treeCuts.Count };
+        }
+
+        private IEnumerator PlaceCars(Request r)
+        {
+            if (!RequireGame(r)) yield break;
+            string list = r.Get("cars"), loc = r.Get("loc");
+            if (list == null || loc == null) { r.Fail(400, "cars=ID[,ID...] and loc=LOCATION are required"); yield break; }
+            var cars = new List<Car>();
+            var flips = new List<bool>();
+            foreach (string item in list.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0))
+            {
+                bool flip = item.StartsWith("-");
+                string name = flip ? item.Substring(1) : item;
+                Car car = TrainController.Shared.CarForString(name);   // exact id or name: a wrong car in the train is worse than none
+                if (car == null) { r.Fail(404, $"No car '{name}'"); yield break; }
+                cars.Add(car);
+                flips.Add(flip);
+            }
+            List<Car> placed = null;
+            string reason;
+            try { placed = Spawner.Move(loc, cars, flips, out reason); }
+            catch (Exception ex) { reason = (ex.InnerException ?? ex).Message; }
+            if (placed == null) { r.Fail(409, $"Can't place the cars: {reason}"); yield break; }
+            for (int i = 0; i < 10; i++) yield return null;
+            r.Result = new { cars = placed.Select(Summary).ToList(), windows = WindowTitles() };
         }
 
         private static object Summary(Car c) => new
