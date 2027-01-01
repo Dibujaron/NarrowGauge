@@ -16,23 +16,42 @@ namespace NarrowGauge.Patches
     ///
     /// With no interchange of the right gauge the list is left as it was, so a map with a single interchange works as before.
     /// </summary>
-    [HarmonyPatch]
     internal static class InterchangeOfSameGauge
     {
-        static IEnumerable<MethodBase> TargetMethods() => // an internal class: one overload for a place, one for a car
-            AccessTools.GetDeclaredMethods(AccessTools.TypeByName("Model.Ops.InterchangeReachability"))
-                .Where(m => m.Name == "ReachableFrom");
+        private static MethodBase ReachableFrom(System.Type from) => // an internal class, with one overload for a place and one for a car
+            AccessTools.Method(AccessTools.TypeByName("Model.Ops.InterchangeReachability"), "ReachableFrom",
+                new[] { from, typeof(IReadOnlyList<Interchange>) });
 
-        static void Postfix(object __0, ref List<Interchange> __result)
+        [HarmonyPatch]
+        internal static class ForPlace
         {
-            if (__result == null || __result.Count < 2 || !GaugeMap.AnyNonStandard) return;
-            List<float> gauges = __0 is OpsCarPosition position ? GaugesOf(position.Spans)
-                : __0 is Location location && location.segment != null ? new List<float> { GaugeMap.InsideOf(location.segment) }
-                : null;
-            if (gauges == null || gauges.Count == 0) return;
-            List<Interchange> same = __result
+            static MethodBase TargetMethod() => ReachableFrom(typeof(OpsCarPosition));
+
+            static void Postfix(OpsCarPosition position, ref List<Interchange> __result)
+            {
+                if (Applies(__result)) __result = OfGauge(__result, GaugesOf(position.Spans));
+            }
+        }
+
+        [HarmonyPatch]
+        internal static class ForCar
+        {
+            static MethodBase TargetMethod() => ReachableFrom(typeof(Location));
+
+            static void Postfix(Location location, ref List<Interchange> __result)
+            {
+                if (Applies(__result) && location.segment != null)
+                    __result = OfGauge(__result, new List<float> { GaugeMap.InsideOf(location.segment) });
+            }
+        }
+
+        private static bool Applies(List<Interchange> found) => found != null && found.Count > 1 && GaugeMap.AnyNonStandard;
+
+        private static List<Interchange> OfGauge(List<Interchange> found, List<float> gauges)
+        {
+            List<Interchange> same = found
                 .Where(i => GaugesOf(i.TrackSpans).Any(a => gauges.Any(b => Gauges.Same(a, b)))).ToList();
-            if (same.Count > 0) __result = same;
+            return same.Count > 0 ? same : found;
         }
 
         /// <summary>The gauge of each span that has track: a place can have spans on more than one gauge.</summary>

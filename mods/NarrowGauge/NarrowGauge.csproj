@@ -8,7 +8,7 @@
     <AssemblyName>NarrowGauge</AssemblyName>
     <RootNamespace>NarrowGauge</RootNamespace>
     <!-- Keep in step with Info.json: OtherCopies compares it. -->
-    <Version>0.9.8</Version>
+    <Version>0.9.10</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <RrInstallDir Condition="'$(RrInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Railroader</RrInstallDir>
