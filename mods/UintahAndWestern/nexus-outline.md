@@ -232,7 +232,7 @@ Alternates: 2026-12-29 130457 (empty ore train on a trestle in Gate Canyon, `ore
 
 Not used, 2026-12-30: 215928, a yard under a red sky, engine and boxcars leaving. Dark, and it shows the thick boulders under the trees that were thinned the same day; retake if wanted. 221019 and 221043 are runners-up for the Soldier Creek climb.
 
-**Retaking them all** (author, 2027-01-01): `python tools/nexus_photos.py` takes the whole set in the test copy, from the shot list `tools/nexus_photos.json`, with the starting fleet's own cars and numbers. New spots that day: the hero is on the long curved trestle at km 70.8, Soldier Creek on the horseshoe at km 24.9, the copper at km 61.1 above Vernal with the line doubling back behind, the pines at km 71.3, and the sunset at km 78.9. The worn No. 7 at Myton isn't in the script.
+**Retaking them all** (author, 2027-01-01): `python tools/nexus_photos.py` takes the whole set in the test copy, from the shot list `tools/nexus_photos.json`, with the starting fleet's own cars and numbers. New spots that day: the hero is on the long curved trestle at km 70.8, Soldier Creek on the horseshoe at km 24.9, the copper at km 61.1 above Vernal with the line doubling back behind, the pines at km 71.3, and the sunset at km 81.2 (a silhouette at km 78.9 was too dark for the author). Wellington is a morning shot (author: "hopeful morning vibes"). The worn No. 7 at Myton isn't in the script.
 
 The mix: about two passenger trains, and the rest can be ore or freight, since "that's the point of the line after all" (author, 2026-12-29). The hero and Wellington are the two.
 
@@ -257,7 +257,7 @@ Working set, 2026-12-28. The sunset one is new and not yet seen by the author.
 - **Hero:** The daily passenger train from Vernal descends Gate Canyon toward Dutch. The grade reaches 3 percent here, and the engineer will be on the brakes most of the way to the canyon floor.
 - **Back from the brink:** No. 7 stands outside the shops at Myton, back in service after one carload of parts. New paint will have to wait until there's more money in the bank.
 - **Setting out:** The U&W's daily passenger train exchanges passengers with the Rio Grande Western's standard gauge local at Wellington. From here it will run 129 miles, over two mountain summits, to Vernal.
-- **Big empty:** A loaded ore train follows Nine Mile Canyon toward Wellington. This is the easiest running between the two summits, and a good place to make up any lost time before the climb to Soldier Summit.
+- **Big empty** (off the page since 2027-01-01: too like the diesels photo, which the author prefers; a spare in the script): A loaded ore train follows Nine Mile Canyon toward Wellington. This is the easiest running between the two summits, and a good place to make up any lost time before the climb to Soldier Summit.
 - **The climb out** (author's cut, 2026-12-31): An eastbound freight climbs out of Soldier Creek in the last of the light. It's another eight miles to the summit, all of it uphill.
 - **Sea of grass** (author's cut, 2026-12-31): Empty stock cars roll down from Gate Summit toward the stockyard at Myton.
 - **The work:** A doubleheaded freight climbs toward Gate Summit. One engine can manage about four loaded ore cars on this grade, so anything much heavier gets a second.

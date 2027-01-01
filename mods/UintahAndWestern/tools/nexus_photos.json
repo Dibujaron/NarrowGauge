@@ -54,8 +54,8 @@
    "km": 0,
    "toward": "up",
    "train": ["4", "20-21"],
-   "time": "16:30",
-   "weather": "clear",
+   "time": "08:45",
+   "weather": "cloudy1",
    "run": 0,
    "camera": [36, -34, 18],
    "look": [-26, 2, 2],
@@ -83,6 +83,7 @@
   },
   {
    "name": "nine-mile",
+   "spare": true,
    "shows": "Loaded ore train in Nine Mile Canyon, for Wellington",
    "line": "ml",
    "km": 56.06,
@@ -171,9 +172,9 @@
   },
   {
    "name": "sunset",
-   "shows": "Ore train on the ledge in Gate Canyon at sunset, toward Dutch",
+   "shows": "Ore train on the ledge above Gate Canyon in the last sun, toward Dutch",
    "line": "ml",
-   "km": 78.9,
+   "km": 81.2,
    "toward": "down",
    "train": ["6", "601-604", "51"],
    "load": {"601-604": "rr/copper-ore"},
@@ -182,12 +183,12 @@
    "mph": 12,
    "throttle": 0.4,
    "run": 130,
-   "camera": [45, -58, -10],
-   "look": [-18, 0, 9],
+   "camera": [38, -62, 5],
+   "look": [-20, 0, 5],
    "fov": 40,
    "headlight": true,
    "cut_trees": true,
-   "cut_radius": 11
+   "cut_radius": 6
   },
   {
    "name": "diesels",
