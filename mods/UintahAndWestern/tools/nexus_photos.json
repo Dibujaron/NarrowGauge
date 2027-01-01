@@ -82,6 +82,24 @@
    "visible": 110
   },
   {
+   "name": "ore-soldier-creek",
+   "shows": "Loaded ore train above Soldier Creek, for Wellington: the author's own view",
+   "line": "ml",
+   "km": 30.603,
+   "toward": "down",
+   "train": ["7", "601-604", "52"],
+   "load": {"601-604": "rr/copper-ore"},
+   "time": "15:10",
+   "weather": "cloudy2",
+   "mph": 14,
+   "throttle": 0.15,
+   "run": 140,
+   "camera": [-165.1, 95.2, 45.0],
+   "look": [-32.6, 28.5, 22.2],
+   "fov": 42,
+   "visible": 66
+  },
+  {
    "name": "nine-mile",
    "spare": true,
    "shows": "Loaded ore train in Nine Mile Canyon, for Wellington",
@@ -155,6 +173,7 @@
   },
   {
    "name": "pines",
+   "spare": true,
    "shows": "Ore train in the pines near Dyer",
    "line": "vu",
    "km": 71.3,
@@ -174,6 +193,7 @@
   },
   {
    "name": "sunset",
+   "spare": true,
    "shows": "Ore train on the ledge above Gate Canyon in the last sun, toward Dutch",
    "line": "ml",
    "km": 81.2,

@@ -101,7 +101,7 @@ If a reader remembers one thing, it should be a picture: a battered little train
 ### 10. Practical
 
 - **Core.** Alpha or beta, said plainly. Will saves carry over?
-- **Core.** Download size. Required mods with links and versions: Narrow Gauge, Kitbashed Equipment, Railroad Hotel, and Western Structures unless it ships in the zip.
+- **Core.** Download size. Required mods with links and versions: Narrow Gauge and Kitbashed Equipment. Western Structures and Railroad Hotel ship inside the U&W's zip until another mod uses them (author, 2027-01-01), so the page doesn't ask for them.
 - **Support.** Interactive Fast Forward, recommended and not required.
 - **Core.** The AI note, contributing and source, support: the same sections as the other mod pages.
 
@@ -257,12 +257,13 @@ Working set, 2026-12-28. The sunset one is new and not yet seen by the author.
 - **Hero:** The daily passenger train from Vernal descends Gate Canyon toward Dutch. The grade reaches 3 percent here, and the engineer will be on the brakes most of the way to the canyon floor.
 - **Back from the brink:** No. 7 stands outside the shops at Myton, back in service after one carload of parts. New paint will have to wait until there's more money in the bank.
 - **Setting out:** The U&W's daily passenger train exchanges passengers with the Rio Grande Western's standard gauge local at Wellington. From here it will run 129 miles, over two mountain summits, to Vernal.
+- **Ore train on Soldier Creek** (`ore-soldier-creek`, km 30.6; the author's own view, 2027-01-01: "maybe the best pic ever taken on the U&W"): No. 7 brings loaded ore cars down Soldier Creek toward Wellington. The line stays on the hillside above the creek here, with a tall trestle still ahead.
 - **Big empty** (off the page since 2027-01-01: too like the diesels photo, which the author prefers; a spare in the script): A loaded ore train follows Nine Mile Canyon toward Wellington. This is the easiest running between the two summits, and a good place to make up any lost time before the climb to Soldier Summit.
 - **The climb out** (author's cut, 2026-12-31): An eastbound freight climbs out of Soldier Creek in the last of the light. It's another eight miles to the summit, all of it uphill.
 - **Sea of grass** (author's cut, 2026-12-31): Empty stock cars roll down from Gate Summit toward the stockyard at Myton.
 - **The work:** A doubleheaded freight climbs toward Gate Summit. One engine can manage about four loaded ore cars on this grade, so anything much heavier gets a second.
 - **The copper:** Empty ore cars head back to the mine at Dyer, near Grasshopper Flat. The steepest track on the railroad is on the ore line above Vernal; luckily, only empty trains have to climb it.
-- **Up in the pines (placeholder shot):** An ore train winds through the pines near Dyer. The line climbs 4,400 feet between Vernal and the mine, high enough that the desert sagebrush is replaced with thick pine forest.
+- **Up in the pines** (off the page since 2027-01-01, with the sunset: "relatively weak" beside the others, author; both are spares in the script, and the ore train on Soldier Creek closes the page instead): An ore train winds through the pines near Dyer. The line climbs 4,400 feet between Vernal and the mine, high enough that the desert sagebrush is replaced with thick pine forest.
 - **Later in the game** (author, 2027-01-01: "showing where progression can go, late-game"; first sentence is the author's): Years later, two GE Shovelnose diesels bring ten heavy modern ore jennies up Nine Mile Canyon. In the early days, one engine could barely handle four small gondolas. (Nos. 31 and 32, the White Pass Diesels shovelnoses in U&W paint; that mod is optional, so the page should say where they come from.)
 - **Closer:** An ore train follows the ledge down Gate Canyon toward Dutch. There's one more summit to cross, so it will be long after dark when the copper reaches the smelter at Wellington.
 

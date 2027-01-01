@@ -73,9 +73,10 @@ namespace UintahAndWestern
             public float Weight = 1f;
             public bool Gate = true;                // false: the other layers don't give way; its weight has to win (cheaper for long programs)
             public int[] Under = new int[0];        // layers that stay on top of this one (ballast, rock): they don't give way
+            public int[] Over = new int[0];         // our own layers this one breaks up: they give way under it (sage and bare patches in a meadow)
             internal string Key => $"{(Channel.HasValue ? Channel.Value.ToString() : Code.ToString())}:{Slice}<{Donor}"
                 + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "")
-                + (Where != null ? "@" + Where.Key : "") + (Slope != null ? $"/{string.Join("/", Slope)}" : "") + $"x{Weight}{Gate}" + (Bands != null ? "=" + string.Join(",", Bands.Select(b => $"{b[0]}-{b[1]}")) : "");
+                + (Over.Length > 0 ? $"v{string.Join("/", Over)}" : "") + (Where != null ? "@" + Where.Key : "") + (Slope != null ? $"/{string.Join("/", Slope)}" : "") + $"x{Weight}{Gate}" + (Bands != null ? "=" + string.Join(",", Bands.Select(b => $"{b[0]}-{b[1]}")) : "");
         }
 
         /// <summary>Woodland on shrub land: extra density for a tree where the land cover is Shrub, not Trees
@@ -176,6 +177,7 @@ namespace UintahAndWestern
                             BedWander = (float?)k["bedWander"] ?? 14f,
                             Gate = (bool?)k["gate"] ?? true,
                             Under = k["under"] is JArray u ? u.Select(x => (int)x).ToArray() : new int[0],
+                            Over = k["over"] is JArray v ? v.Select(x => (int)x).ToArray() : new int[0],
                         };
                         if ((string)k["channel"] is string ch && Enum.TryParse(ch, true, out Map.Runtime.Biome.BiomeWeightChannel chv)) gl.Channel = chv;
                         c.Crops.Add(gl);
@@ -746,7 +748,16 @@ namespace UintahAndWestern
                 foreach (var k in crops.Where(k => k.Slice == layer)) any = any == null ? weight[k] : Regions.Two<MaxNode>(g, any, weight[k]);
                 return any;
             }
-            foreach (int s in slices) g.Connect(Ours(s).id, 0, output.id, s);
+            foreach (int s in slices)
+            {
+                DensityNode mine = Ours(s);
+                foreach (var k in crops.Where(k => k.Slice != s && k.Over.Contains(s)))
+                {
+                    var iv = g.AddNode<InvertNode>(); g.Connect(weight[k].id, 0, iv.id, 0);
+                    mine = Regions.Two<MultiplyNode>(g, mine, iv);
+                }
+                g.Connect(mine.id, 0, output.id, s);
+            }
             // every other layer gives way under the ground layers (the max of their weights), except under those it lies over
             var gate = new Dictionary<string, DensityNode>();
             DensityNode GateFor(int layer)

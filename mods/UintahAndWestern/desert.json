@@ -489,7 +489,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "mosaic": 0.45
     },
     "patch": [
      60.0,
@@ -529,7 +530,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "mosaic": 0.45
     },
     "patch": [
      49.5,
@@ -717,7 +719,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "mosaic": 0.22
     },
     "patch": [
      39.0,
@@ -739,6 +742,29 @@
     "badland": -0.75,
     "gold": -0.5,
     "meadow": -0.3
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "mosaic": 1,
+     "shore": -1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     90,
+     0.5
+    ],
+    "density": 0.07
    }
   },
   {
@@ -913,6 +939,29 @@
    "where": {
     "base": 0.2,
     "gold": 1
+   },
+   "woodland": {
+    "alt": [
+     1000,
+     1100
+    ],
+    "shrub": [
+     -1,
+     -0.5
+    ],
+    "where": {
+     "mosaic": 1,
+     "shore": -1,
+     "cover70": -2,
+     "cover71": -2,
+     "cover72": -2,
+     "cover80": -2
+    },
+    "patch": [
+     35,
+     0.62
+    ],
+    "density": 0.2
    }
   },
   {
@@ -992,7 +1041,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "mosaic": 0.5
     },
     "patch": [
      60,
@@ -1028,7 +1078,8 @@
      "cover70": -2,
      "cover71": -2,
      "cover72": -2,
-     "cover80": -2
+     "cover80": -2,
+     "mosaic": 0.5
     },
     "patch": [
      60,
@@ -1274,19 +1325,20 @@
     ]
    ],
    "colors": {
-    "0": "#877b60",
+    "0": "#7f7b62",
     "3": "#8d7b62",
-    "4": "#9b8769",
+    "4": "#9a8a70",
     "6": "#918069",
-    "7": "#a59468",
+    "7": "#a0977a",
     "2": "#685a47",
     "5": "#6b7049"
    },
    "fields": {
     "valley": 1,
     "meadow": 0.6,
-    "gold": 0.6,
-    "bloom": 0.4
+    "gold": 0.25,
+    "bloom": 0.4,
+    "quilt": 1
    }
   },
   {
@@ -1372,13 +1424,15 @@
     "3": "#7c7564",
     "4": "#7c715d",
     "6": "#8a806d",
-    "5": "#5f6946",
-    "2": "#5d5240"
+    "5": "#656948",
+    "2": "#5d5240",
+    "7": "#8b845e"
    },
    "fields": {
     "meadow": 1,
     "aspen": 1,
-    "valley": 0.6
+    "valley": 0.6,
+    "mosaic": 1
    }
   },
   {
@@ -1498,16 +1552,17 @@
     ]
    ],
    "colors": {
-    "0": "#7e7e6b",
+    "0": "#837a68",
     "3": "#857b6b",
-    "4": "#988d7c",
+    "4": "#988a76",
     "6": "#8a8071",
     "2": "#685a47",
     "5": "#69704c"
    },
    "fields": {
     "valley": 1,
-    "bloom": 0.5
+    "bloom": 0.5,
+    "dusty": 1
    }
   },
   {
@@ -1862,7 +1917,7 @@
    ]
   }
  },
- "_regionGround": "Ground painted by region, moisture and wind, over the crop and forest ground layers (same fields, no 'donor': the layer keeps its own painting too). Wet meadow (5) and gold prairie (7) grass; the accent layer (6) as washes and flats of bare shale, and as level beds of rock on the slopes ('bands': [from, to] m above sea level, 'slope': smoothstep), 'gate': false with a high 'weight' so the other layers needn't work the beds out; stones (4) on windswept crests.",
+ "_regionGround": "Ground painted by region, moisture and wind, over the crop and forest ground layers (same fields, no 'donor': the layer keeps its own painting too). Wet meadow (5) and gold prairie (7) grass; the accent layer (6) as washes and flats of bare shale, and as level beds of rock on the slopes ('bands': [from, to] m above sea level, 'slope': smoothstep), 'gate': false with a high 'weight' so the other layers needn't work the beds out; stones (4) on windswept crests. 'mosaic' (2027-01-01, author on Minnie Maud: \"around town it's like green felt\"): sage flats (0), cured-grass drifts (7) and bare scuffs (4) that break up a region's meadow; 'over' names the layers of ours that give way under one. 'dusty' (2027-01-01, author on Myton: a \"go-away-green\", \"more of the dirt less of the green\"): bare dirt opened through the sage, large and small patches. 'quilt' (2027-01-01, author on Wellington: \"samey, mustardy\", \"very sharp edge\"): sage, pale straw and dirt in patches, laid the same over town (80) and open land cover, which change along a tile edge there; gold grass kept thin on town ground for the same reason.",
  "regionGround": [
   {
    "slice": 5,
@@ -1889,7 +1944,8 @@
    "slice": 7,
    "where": {
     "gold": 1,
-    "bloom": 0.25
+    "bloom": 0.25,
+    "cover80": -0.6
    },
    "patch": [
     190,
@@ -2131,6 +2187,211 @@
    "under": [
     1,
     3
+   ]
+  },
+  {
+   "slice": 0,
+   "where": {
+    "mosaic": 1,
+    "riverside": -0.8,
+    "cover71": -2,
+    "cover72": -2
+   },
+   "patch": [
+    140,
+    0.5,
+    0
+   ],
+   "weight": 0.95,
+   "gate": false,
+   "under": [
+    1,
+    3
+   ],
+   "over": [
+    5,
+    7
+   ]
+  },
+  {
+   "slice": 7,
+   "where": {
+    "mosaic": 1,
+    "riverside": -0.8,
+    "cover71": -2,
+    "cover72": -2
+   },
+   "patch": [
+    44,
+    0.68,
+    0
+   ],
+   "weight": 0.8,
+   "gate": false,
+   "under": [
+    1,
+    3
+   ],
+   "over": [
+    5
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "mosaic": 1,
+    "riverside": -0.8,
+    "cover71": -2,
+    "cover72": -2
+   },
+   "patch": [
+    19,
+    0.82,
+    0
+   ],
+   "weight": 0.9,
+   "gate": false,
+   "under": [
+    1,
+    3
+   ],
+   "over": [
+    5,
+    7
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "dusty": 1,
+    "riverside": -1,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover50": -2
+   },
+   "patch": [
+    110,
+    0.6,
+    0
+   ],
+   "weight": 0.75,
+   "gate": false,
+   "under": [
+    1,
+    3,
+    6
+   ],
+   "over": [
+    5,
+    7
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "dusty": 1,
+    "riverside": -1,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover50": -2
+   },
+   "patch": [
+    27,
+    0.8,
+    0
+   ],
+   "weight": 0.7,
+   "gate": false,
+   "under": [
+    1,
+    3,
+    6
+   ],
+   "over": [
+    5,
+    7
+   ]
+  },
+  {
+   "slice": 0,
+   "where": {
+    "quilt": 1,
+    "riverside": -1,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover50": -2
+   },
+   "patch": [
+    130,
+    0.5,
+    0
+   ],
+   "weight": 0.95,
+   "gate": false,
+   "under": [
+    1,
+    3,
+    6
+   ],
+   "over": [
+    5,
+    7
+   ]
+  },
+  {
+   "slice": 7,
+   "where": {
+    "quilt": 1,
+    "riverside": -1,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover50": -2
+   },
+   "patch": [
+    48,
+    0.66,
+    0
+   ],
+   "weight": 0.7,
+   "gate": false,
+   "under": [
+    1,
+    3,
+    6
+   ],
+   "over": [
+    5
+   ]
+  },
+  {
+   "slice": 4,
+   "where": {
+    "quilt": 1,
+    "riverside": -1,
+    "cover70": -2,
+    "cover71": -2,
+    "cover72": -2,
+    "cover50": -2
+   },
+   "patch": [
+    33,
+    0.68,
+    0
+   ],
+   "weight": 0.8,
+   "gate": false,
+   "under": [
+    1,
+    3,
+    6
+   ],
+   "over": [
+    5,
+    7
    ]
   }
  ],

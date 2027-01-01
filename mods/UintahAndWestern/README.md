@@ -24,14 +24,23 @@ The dependency runs one way: the map needs the base mod's 3 ft track and Kitbash
 |---|---|
 | [`lore/`](lore/README.md) | Premise, route, basin lines, naming, history, terrain survey |
 | [`lore/terrain-survey/`](lore/terrain-survey/) | Survey scripts, maps, and KML for Google Earth (`system.kml` = whole system) |
-| `Info.json` | Mod manifest: requires the game, the base mod, the Kitbash equipment, Western Structures and Railroad Hotel. |
+| `Info.json` | Mod manifest: requires the game, the base mod, the Kitbash equipment, Western Structures and Railroad Hotel. The release zip has those last two inside it (see [Release zip](#release-zip)). |
 | `labels.json` | Place names on the in-game map (`tools/map_labels.py` writes it, `src/MapLabels.cs` reads it). Ships with the mod. |
 | `teleports.json` | Unloaders whose emptied cars move on through the building to a tail track (`src/TeleportThrough.cs`; the game itself only teleports the other way, for loading). The Mount Royal smelter's track-hopper house. Ships with the mod. |
 | `noroadbed.json` | Track with no roadbed of the game's own under it (`src/NoRoadbed.cs`): the 2 ft line on the Mount Royal smelter's slag bank, where the bank's slag skin lies over the carved ground instead. Written by `tools/bank_heights.py`. Ships with the mod. |
 | `tools/` | Map tooling. `rrterrain.py` reads the editor's terrain tiles and converts lat/long; `desertify.py` thins fetched land cover toward desert scrub; `smooth.py` erases modern earthworks (canals, road fills, field edges) from the lidar elevation. Both rewrite tiles from a pristine copy of the fetch. `mainline_to_map.py` writes the located main line (`lore/terrain-survey/mainline.json`) into `Data/Map.json` as 3 ft track: a node every 50 m with the alignment's heading and grade (the game's segment curves match the survey to about 1 m), and the Bridge flag (timber trestle) where the fill is over 10 m. `nexus_photos.py` retakes the Nexus page photos by itself, in Hostler's test copy of the game: run it with no arguments for the whole set, or name shots; `--list` shows them, `--check` checks the cameras without the game, `--draft` is quicker and smaller. The shots (place, time, weather, camera, and each train by road number) are in `nexus_photos.json`, explained at its top. |
-| `desert.json`, `src/Regions.cs`, `src/Rivers.cs`, `src/Cliffs.cs` | How the land looks: 18 regions with their own ground colours and plants, river shores and riverside belts, rock on the steep faces. `desert.json` explains its own settings (`_regions`, `_river`, `_ownTrees`) |
+| `desert.json`, `src/Regions.cs`, `src/Rivers.cs`, `src/Cliffs.cs` | How the land looks: 19 regions with their own ground colours and plants, river shores and riverside belts, rock on the steep faces. `desert.json` explains its own settings (`_regions`, `_river`, `_ownTrees`) |
 | `climate.bin`, `trees.bin` | Built data the DLL reads; both must ship in a release. `tools/climate.py` works out moisture and wind from the elevation (rain shadows); `tools/trees.py` generates our own juniper, pinyon, cottonwood, aspen and snags (`--preview DIR` draws them) |
 | `Data/`, `Terrain/` | Map data and terrain written by the in-game map editor. Dev setup: `ModDev\UintahAndWestern` in the test copy's home is a junction to this folder (see [Hostler](../Hostler/README.md)); `copies.py promote UintahAndWestern` takes it to the player's own game. Terrain tiles (`*.riff`) are git-ignored; build them with `tools/build_world_terrain.py` (below), or take the zip from a release. |
+
+## Release zip
+
+```
+python tools/release.py --check            # only check
+python tools/release.py --label beta       # Documents/Railroader/Releases/UintahAndWestern-VERSION-beta.zip
+```
+
+Players install one mod. Western Structures and Railroad Hotel stay separate here and in ModDev, and `release.py` puts them inside the U&W's folder in the zip: the buildings' definitions and bundle, the hotel's DLL, and an `Info.json` that no longer requires them. It takes the built packs from the test copy's ModDev, and stops if a file is missing, defined twice, or new and not yet sorted into "ships" or "doesn't". Once either mod is released by itself, take it out of `BUILT_IN` in the script, or a player with both has it twice.
 
 ## Building the terrain
 

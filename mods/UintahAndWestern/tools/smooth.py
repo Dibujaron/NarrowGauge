@@ -38,6 +38,7 @@ def write_heights(path, H):
     lo, hi = int(np.floor(H.min())), int(np.ceil(H.max()))
     if hi <= lo: hi = lo + 1
     i, _ = c[b'RHGI']; ver = struct.unpack('<I', b[i+8:i+12])[0]
+    if b'RBIO' in c: ver = 1      # 0 makes the game ignore the land cover; five fetched tiles at Wellington say 0 (2027-01-01)
     b[i+8:i+20] = struct.pack('<Iii', ver, lo, hi)
     i, _ = c[b'RHGT']; w, h = struct.unpack('<II', b[i+12:i+20])
     q = np.clip(np.round((H - lo) / (hi - lo) * 65535.0), 0, 65535).astype('<u2')
