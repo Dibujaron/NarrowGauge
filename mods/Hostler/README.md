@@ -6,22 +6,45 @@ someone else's orders; this one moves the camera, loads saves and takes pictures
 Hostler does nothing unless the game is started with `-hostler` (port 47250) or `-hostler=PORT`.
 Then it listens on `127.0.0.1` only. It patches nothing and ships no Harmony.
 
-## Start
+## Two copies of the game
+
+Hostler's tools work on a second copy of the game, the test copy, so the player's own (main) one can be played meanwhile.
+Both run from the same install. The test copy is started with the game's `-homedir` option, which gives it its own saves,
+mods, ModDev, preferences and log.
+
+| | Test copy (the default) | Main copy |
+|---|---|---|
+| Home | `RR_TEST_HOME`, or the path in `tools/home.user`, or `Documents\RailroaderTest` | `Documents\Railroader` |
+| Start | `python tools/launch.py` | Steam; `launch.py --main` only when the player asks |
+| Hostler port | 47250 | 47251 |
+| Gets a build from | `dotnet build`, `build.sh` | `python tools/copies.py promote PACK` |
 
 ```
 python tools/launch.py --load dev-test-prod-railroad
 curl -s localhost:47250/status
+python tools/copies.py promote                          which packs differ
+python tools/copies.py promote UintahAndWestern --wait  copy one once the main game closes
 ```
 
-Enable Hostler once in Manage Mods. The boot "Mods Not Available" dialog comes before any mod loads, so
-Hostler can't answer it; `launch.py` records the installed mod versions in Preferences.json before it
-starts the game (backup `.hostler-bak`), which is what "Use Installed Versions" does, and refuses to
-touch anything while the game runs. Until the load is done it also hands focus back to the window you
-were using whenever the game window takes it (`--let-focus` to skip). `tools/wincap.ps1` saves a picture of the game window without
-focusing it, for anything Hostler can't see.
+The first launch makes the test home from the main one (`copies.py setup`; run it again to bring over mods added since).
+The test copy runs in a 1280x720 window, muted, at half the screen's refresh rate, and sends no usage data. `--load` copies a
+railroad over if the test home lacks it; delete it from the test home's Saves to get a fresh one.
 
-`tools/game_status.py` says whether the game is running and which map is loaded, in any session (it reads the process list and
-`Player.log`, not Hostler). `--wait closed` and `--wait free --map MAP_ID` return when it is safe to install a DLL or to write that map.
+Unity keeps the window size and fullscreen setting in the registry, one set for both copies. `launch.py` notes the main
+game's and leaves a small process beside the test copy that puts them back.
+
+`promote` needs the main game closed. It refuses to replace a file changed in the main home since the last promotion (an
+edit made in the main game's map editor, say). Edit maps in the test copy: `launch.py --let-focus`.
+
+The boot "Mods Not Available" dialog comes before any mod loads, so Hostler can't answer it; `launch.py` records the
+installed mod versions in Preferences.json before it starts the game (backup `.hostler-bak`), which is what "Use Installed
+Versions" does. Until the load is done it also hands focus back to the window you were using whenever that game's window
+takes it (`--let-focus` to skip). `tools/wincap.ps1` saves a picture of the test copy's window without focusing it
+(`-Main` for the main one), for anything Hostler can't see.
+
+`tools/game_status.py` says which copies are running and which map each has loaded (it reads the process list and each
+`Player.log`, not Hostler). `--wait closed` and `--wait free --map MAP_ID` return when it is safe to install a DLL in the test
+home or to write that map; `--copy main|test|any` chooses the copy.
 
 ## Endpoints
 
@@ -61,10 +84,10 @@ settle) holds the next one until it's done.
 ## Build
 
 ```
-dotnet build -c Release -p:ModOutputDir=%USERPROFILE%\Documents\Railroader\ModDev\Hostler
+dotnet build -c Release -p:ModOutputDir=D:\RailroaderTest\ModDev\Hostler
 ```
 
-Only install while the game is closed.
+(the ModDev folder that `python tools/copies.py moddev` prints). Only install while the test copy is closed.
 
 ## Ideas
 

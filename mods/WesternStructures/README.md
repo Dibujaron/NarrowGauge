@@ -53,7 +53,7 @@ python tools/pack_textures.py
 tools/build.sh
 ```
 
-`build.sh` installs to `Documents/Railroader/ModDev/WesternStructures`. An ADK build **mirrors** into ModDev, deleting files the pack lacks, so it must never point at a junctioned folder (such as `ModDev/UintahAndWestern`). Restart the game or reload the map to see changes. Keep each prop's textures under the ADK's 10 MB budget; the build log reports it.
+`build.sh` installs to the test copy's ModDev (see [Hostler](../Hostler/README.md)); `copies.py promote WesternStructures` takes it to the player's own game. An ADK build **mirrors** into ModDev, deleting files the pack lacks, so it must never point at a junctioned folder (such as `ModDev/UintahAndWestern`). Restart the game or reload the map to see changes. Keep each prop's textures under the ADK's 10 MB budget; the build log reports it.
 
 ## Conventions
 

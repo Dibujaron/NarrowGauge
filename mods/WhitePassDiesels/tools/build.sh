@@ -8,7 +8,8 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ADK="${ADK:-/c/Users/dibuj/dev/railroader-adk}"
 UNITY="${UNITY:-/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe}"
 BLENDER="${BLENDER:-/c/Users/dibuj/tools/blender-4.2/blender.exe}"
-MODDEV="${MODDEV:-$USERPROFILE/Documents/Railroader/ModDev}"
+COPIES="$HERE/../Hostler/tools/copies.py"   # the test copy's home; the player's own gets a build with: copies.py promote WhitePassDiesels
+MODDEV="${MODDEV:-$(python "$COPIES" moddev | tr -d '\r')}"
 DIR=WhitePassDiesels
 DEST="$ADK/Assets/AssetPacks/$DIR"
 
@@ -55,8 +56,9 @@ python "$HERE/../../tools/years-of-service/wear.py" "$DIR" "$STAGE/$DIR"
 fi
 
 [ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }
-if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
-  echo "NOT INSTALLED: Railroader is running (installing now would crash it). Close the game, then: tools/build.sh --install"
+USING=$(python "$COPIES" using "$MODDEV" | tr -d '\r') || USING="unknown copy"
+if [ "$USING" != closed ]; then
+  echo "NOT INSTALLED: Railroader is running, $USING (installing now would crash it). Close that one, then: tools/build.sh --install"
   exit 0
 fi
 # mirror the staged pack into ModDev/WhitePassDiesels (a plain build output folder)

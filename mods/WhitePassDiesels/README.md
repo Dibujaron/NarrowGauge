@@ -27,7 +27,7 @@ The DL-535E's goals, photo catalogue, dimensions and build passes are in `DL535E
 
 ## Build
 
-`tools/build.sh` builds into `build/stage` and installs to ModDev only when Railroader is closed; otherwise run `tools/build.sh --install` afterwards. It needs Blender 4.2, Unity 6000.3.28f1 and the ADK clone. Conventions: Blender +Y is the nose, turned to Unity +Z at export; origin midway between the knuckles at rail head; `length` is 45'-7¾" over knuckles, since the game's `length` is the coupled pitch (couplers sit 0.276 m inside each end).
+`tools/build.sh` builds into `build/stage` and installs to the ModDev of the test copy (see [Hostler](../Hostler/README.md)) only when that copy is closed; otherwise run `tools/build.sh --install` afterwards. It needs Blender 4.2, Unity 6000.3.28f1 and the ADK clone. Conventions: Blender +Y is the nose, turned to Unity +Z at export; origin midway between the knuckles at rail head; `length` is 45'-7¾" over knuckles, since the game's `length` is the coupled pitch (couplers sit 0.276 m inside each end).
 
 ## Sources
 

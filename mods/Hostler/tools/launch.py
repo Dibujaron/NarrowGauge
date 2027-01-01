@@ -1,101 +1,89 @@
-"""Start Railroader with Hostler on, past the boot "Mods Not Available" dialog.
+"""Start the test copy of Railroader with Hostler on, past the boot "Mods Not Available" dialog.
 
-That dialog comes before any mod loads, so Hostler can't answer it. It appears when the versions
-recorded in Preferences.json differ from the installed ones. This script records the installed
-versions first (a backup goes beside the file), which is what "Use Installed Versions" would do.
-It touches nothing while the game runs.
+    python tools/launch.py [--load RAILROAD [--save SLUG]] [--port N] [--no-sync] [--let-focus]
+    python tools/launch.py --main ...      the player's own copy instead: only when they ask for it
 
-    python tools/launch.py [--port 47250] [--load RAILROAD [--save SLUG]] [--no-sync] [--let-focus]
+The test copy has its own home folder (see copies.py), made from the main one the first time. It runs in a 1280x720 window,
+muted, beside the main game, which is left alone. --load brings a railroad over from the main home if the test home lacks it.
+Hostler answers on port 47250 for the test copy and 47251 for the main one.
 
-The game takes focus (and in fullscreen the mouse) when its window opens. From launch until the load
-is done, this script hands focus back to the window you were last using and releases any cursor clip,
-unless --let-focus.
+That dialog comes before any mod loads, so Hostler can't answer it. It appears when the versions recorded in
+Preferences.json differ from the installed ones. This script records the installed versions first (a backup goes beside the
+file), which is what "Use Installed Versions" would do.
+
+The game takes focus (and in fullscreen the mouse) when its window opens. From launch until the load is done, this script
+hands focus back to the window you were last using, unless --let-focus.
 """
 import argparse
 import ctypes
 import ctypes.wintypes as wt
-import threading
 import json
 import os
-import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import winreg
+
+import copies
 
 APP_ID = "1683150"
-HOME = os.path.join(os.path.expanduser("~"), "Documents", "Railroader")
-PREFS = os.path.join(HOME, "Preferences.json")
-STEAM = r"C:\Program Files (x86)\Steam\steam.exe"
+PORTS = {copies.TEST: 47250, copies.MAIN: 47251}
 
 
-def game_running():
-    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq Railroader.exe"], capture_output=True, text=True).stdout
-    return "Railroader.exe" in out
+def steam_path():
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as k:
+        return os.path.normpath(winreg.QueryValueEx(k, "SteamPath")[0])
 
 
-def installed_versions():
-    """identifier -> version from Info.json in Mods, then ModDev (ModDev replaces Mods, as in the game)."""
-    found = {}
-    for folder in ("Mods", "ModDev"):
-        root = os.path.join(HOME, folder)
-        if not os.path.isdir(root):
-            continue
-        for name in sorted(os.listdir(root)):
-            info = os.path.join(root, name, "Info.json")
-            try:
-                with open(info, encoding="utf-8-sig") as f:
-                    data = json.load(f)
-            except (OSError, ValueError):
-                continue
-            if data.get("identifier") and data.get("version"):
-                found[data["identifier"]] = data["version"]
-    return found
+def game_exe():
+    libs = [steam_path()]
+    vdf = os.path.join(libs[0], "steamapps", "libraryfolders.vdf")
+    if os.path.exists(vdf):
+        with open(vdf, encoding="utf-8") as f:
+            libs += [line.split('"')[3].replace("\\\\", "\\") for line in f if line.strip().startswith('"path"')]
+    for lib in libs:
+        exe = os.path.join(lib, "steamapps", "common", "Railroader", "Railroader.exe")
+        if os.path.exists(exe):
+            return exe
+    sys.exit("Railroader.exe not found in any Steam library")
 
 
-def sync_prefs():
-    with open(PREFS, encoding="utf-8-sig") as f:
-        prefs = json.load(f)
-    installed = installed_versions()
-    changes = []
-    for key in ("mods", "clientMods"):
-        for entry in prefs.get(key) or []:
-            want = installed.get(entry.get("identifier"))
-            if want and entry.get("enabled") and entry.get("version") != want:
-                changes.append(f"{entry['identifier']} {entry.get('version')} -> {want}")
-                entry["version"] = want
-    if not changes:
-        print("Preferences.json: recorded versions match")
-        return
-    shutil.copy2(PREFS, PREFS + ".hostler-bak")
-    with open(PREFS, "w", encoding="utf-8") as f:
-        json.dump(prefs, f, indent=2)
-        f.write("\n")
-    print("Preferences.json (backup .hostler-bak):\n  " + "\n  ".join(changes))
+def start_test(port):
+    """Steam won't start a game twice, so run the exe; with the app id in its environment it doesn't hand over to Steam."""
+    copies.save_display()
+    si = subprocess.STARTUPINFO()
+    si.dwFlags, si.wShowWindow = 1, 4      # show without activating
+    exe, (w, h) = game_exe(), copies.SIZE
+    p = subprocess.Popen(
+        [exe, f"-hostler={port}", "-homedir", copies.TEST_HOME, "-logFile", copies.LOGS[copies.TEST],
+         "-screen-fullscreen", "0", "-screen-width", str(w), "-screen-height", str(h)],
+        env=dict(os.environ, SteamAppId=APP_ID, SteamGameId=APP_ID), cwd=os.path.dirname(exe), startupinfo=si,
+        creationflags=0x208, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    copies.start_guard(p.pid)
+    return p.pid
 
 
 class FocusKeeper(threading.Thread):
-    """Gives focus back whenever the game's window takes it, to the last other window in front."""
+    """Gives focus back whenever this game's window takes it, to the last other window in front (the player's own game, say)."""
 
     def __init__(self):
         super().__init__(daemon=True)
         self.u32 = ctypes.WinDLL("user32", use_last_error=True)
         self.k32 = ctypes.WinDLL("kernel32")
         self.u32.GetForegroundWindow.restype = wt.HWND
+        self.pid = None      # set once the game has started; None matches nothing
         self.last_other = self.u32.GetForegroundWindow()
         self.stop_at = None
         self.restored = 0
 
     def is_game(self, hwnd):
-        if not hwnd:
-            return False
-        cls = ctypes.create_unicode_buffer(64)
-        self.u32.GetClassNameW(hwnd, cls, 64)
-        title = ctypes.create_unicode_buffer(64)
-        self.u32.GetWindowTextW(hwnd, title, 64)
-        return cls.value == "UnityWndClass" and title.value == "Railroader"
+        owner = wt.DWORD()
+        self.u32.GetWindowThreadProcessId(wt.HWND(hwnd), ctypes.byref(owner))
+        return self.pid is not None and owner.value == self.pid
 
     def give_back(self):
         target = self.last_other
@@ -129,9 +117,19 @@ def get(url, timeout):
         return json.load(r)
 
 
+def status_of(base, copy):
+    """Hostler's /status, once it is sure to be that copy's: its log says which home it runs from."""
+    status = get(base + "/status", 5)
+    if not copies.same(status.get("log") or "", copies.LOGS[copy]):
+        sys.exit(f"{base} is another copy of the game (log {status.get('log')}), not the {copy} one: nothing sent to it. "
+                 "Close that one, or choose another --port")
+    return status
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=47250)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--main", action="store_true", help="the player's own copy, not the test one")
+    ap.add_argument("--port", type=int, help="default 47250 for the test copy, 47251 for the main one")
     ap.add_argument("--no-sync", action="store_true", help="leave Preferences.json alone")
     ap.add_argument("--load", metavar="RAILROAD")
     ap.add_argument("--save", metavar="SLUG")
@@ -139,35 +137,53 @@ def main():
     ap.add_argument("--let-focus", action="store_true", help="let the game keep focus when it opens")
     args = ap.parse_args()
 
-    base = f"http://127.0.0.1:{args.port}"
+    copy = copies.MAIN if args.main else copies.TEST
+    port = args.port or PORTS[copy]
+    base = f"http://127.0.0.1:{port}"
     keeper = None
-    if game_running():
+    if copies.pid_of(copy):
         try:
-            print("Already running:", get(base + "/status", 5)["session"])
+            print("Already running:", status_of(base, copy)["session"])
         except OSError:
-            sys.exit("Railroader is running without Hostler answering; close it first (nothing changed)")
+            sys.exit(f"The {copy} copy is running without Hostler answering on port {port}; close it first (nothing changed)")
     else:
+        try:
+            status_of(base, copy)      # exits if the other copy holds the port
+        except OSError:
+            pass
+        if copy == copies.TEST and not os.path.exists(os.path.join(copies.TEST_HOME, "Preferences.json")):
+            copies.setup()
+        if copy == copies.TEST:
+            copies.no_usage_data()
         if not args.no_sync:
-            sync_prefs()
+            copies.sync_prefs(copies.HOMES[copy])
         keeper = None if args.let_focus else FocusKeeper()
         if keeper:
             keeper.start()
-        flag = "-hostler" if args.port == 47250 else f"-hostler={args.port}"
-        subprocess.Popen([STEAM, "-applaunch", APP_ID, flag])
+        pid = None
+        if copy == copies.TEST:
+            pid = start_test(port)
+        else:
+            subprocess.Popen([os.path.join(steam_path(), "steam.exe"), "-applaunch", APP_ID, f"-hostler={port}"])
         start = time.time()
         while True:
+            pid = pid or copies.pid_of(copy)
+            if keeper:
+                keeper.pid = pid
             try:
-                status = get(base + "/status", 5)
+                status = status_of(base, copy)
                 if status["session"]["state"] == "menu" or status["inGame"]:
                     break
             except OSError:
                 pass
             if time.time() - start > args.timeout:
                 sys.exit(f"No answer from Hostler after {args.timeout:.0f} s: a boot dialog? Run tools/wincap.ps1 to look")
-            time.sleep(2)
-        print(f"Hostler up after {time.time() - start:.0f} s")
+            time.sleep(1)
+        print(f"Hostler up after {time.time() - start:.0f} s: {copy} copy, pid {pid}, {base}")
 
     if args.load:
+        if copy == copies.TEST:
+            copies.copy_save(args.load)
         q = f"railroad={urllib.parse.quote(args.load)}" + (f"&save={urllib.parse.quote(args.save)}" if args.save else "")
         try:
             print(json.dumps(get(f"{base}/load?{q}", 900), indent=2))

@@ -1,7 +1,7 @@
 # Saves a PNG of the Railroader window without focusing it (PrintWindow), for what Hostler can't see:
 # boot dialogs before mods load, or a game where Hostler isn't running.
-#   powershell -File tools/wincap.ps1 [out.png]
-param([string]$Out = (Join-Path $env:TEMP "hostler\window.png"))
+#   powershell -File tools/wincap.ps1 [out.png] [-Main]     (the test copy, or with -Main the player's own)
+param([string]$Out = (Join-Path $env:TEMP "hostler\window.png"), [switch]$Main)
 $src = @'
 using System; using System.Runtime.InteropServices; using System.Drawing;
 public static class HostlerWinCap {
@@ -17,8 +17,10 @@ public static class HostlerWinCap {
 }
 '@
 Add-Type -TypeDefinition $src -ReferencedAssemblies System.Drawing
-$p = Get-Process Railroader -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $p) { Write-Error "Railroader is not running"; exit 1 }
+# the test copy is the one started with a home folder of its own (copies.py)
+$c = Get-CimInstance Win32_Process -Filter "Name='Railroader.exe'" | Where-Object { $_.CommandLine -and (($_.CommandLine -match '-homedir') -ne [bool]$Main) } | Select-Object -First 1
+if (-not $c) { Write-Error "That copy of Railroader is not running"; exit 1 }
+$p = Get-Process -Id $c.ProcessId
 New-Item -ItemType Directory -Force (Split-Path $Out) | Out-Null
 $bmp = [HostlerWinCap]::Cap($p.MainWindowHandle)
 $bmp.Save($Out)

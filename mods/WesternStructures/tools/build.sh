@@ -9,7 +9,8 @@ STAGE_ONLY=0; [ "${1:-}" = "--stage" ] && STAGE_ONLY=1
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 ADK="${ADK:-/c/Users/dibuj/dev/railroader-adk}"
 UNITY="${UNITY:-/c/Program Files/Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe}"
-MODDEV="${MODDEV:-$USERPROFILE/Documents/Railroader/ModDev}"
+COPIES="$HERE/../Hostler/tools/copies.py"   # the test copy's home; the player's own gets a build with: copies.py promote WesternStructures
+MODDEV="${MODDEV:-$(python "$COPIES" moddev | tr -d '\r')}"
 DIR=WesternStructures
 DEST="$ADK/Assets/AssetPacks/$DIR"
 # Unity builds into a staging folder, then the files are swapped into ModDev. A running game must not see the swap:
@@ -39,8 +40,9 @@ fi
 
 [ -e "$STAGE/$DIR/Bundle" ] || { echo "nothing staged in $STAGE/$DIR"; exit 1; }
 if [ $STAGE_ONLY = 1 ]; then echo "staged in $STAGE/$DIR, not installed; to install: tools/build.sh --install"; exit 0; fi
-if tasklist //FI "IMAGENAME eq Railroader.exe" 2>/dev/null | grep -qi railroader.exe; then
-  echo "NOT INSTALLED: Railroader is running (installing now would crash it). Close the game, then: tools/build.sh --install"
+USING=$(python "$COPIES" using "$MODDEV" | tr -d '\r') || USING="unknown copy"
+if [ "$USING" != closed ]; then
+  echo "NOT INSTALLED: Railroader is running, $USING (installing now would crash it). Close that one, then: tools/build.sh --install"
   exit 0
 fi
 

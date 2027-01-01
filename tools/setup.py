@@ -135,6 +135,7 @@ if not a.check:
         if WINDOWS: run(['cmd', '/c', 'mklink', '/J', link, UW])
         else: os.symlink(UW, link)      # Wine follows Unix symlinks
         print('linked ModDev/UintahAndWestern to this clone')
+    elif os.path.exists(os.path.join(home, '.promoted', 'UintahAndWestern.json')): print('ModDev/UintahAndWestern is a copy made by mods/Hostler/tools/copies.py promote: left alone')
     elif not os.path.samefile(link, UW): sys.exit(f'{link} exists and is not this clone: look at what it holds, move it away, and run again')
     for m in OWN: print(f'building {m}'); build(os.path.join(MODS, m), os.path.join(dev, m))
     print('building UintahAndWestern'); build(UW, UW)
