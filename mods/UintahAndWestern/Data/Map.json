@@ -980712,16 +980712,7 @@
                 "carTypeFilter": "*",
                 "trackSpans": [
                   "eh1",
-                  "eh2"
-                ]
-              },
-              "engine-repair-coaches": {
-                "kind": "RepairTrack",
-                "name": "Wellington Coach Track",
-                "repairPartsLoadId": "rr/repair-parts",
-                "canOverhaul": false,
-                "carTypeFilter": "P*",
-                "trackSpans": [
+                  "eh2",
                   "coach"
                 ]
               },
@@ -980736,7 +980727,8 @@
                 "orderLoads": false,
                 "trackSpans": [
                   "eh1",
-                  "eh2"
+                  "eh2",
+                  "coach"
                 ]
               }
             }
@@ -980832,8 +980824,8 @@
             "usesContract": false,
             "trackSpans": {
               "wellington-coal": [
-                "S-yd-we-bbd4-0523|a|11.839",
-                "S-yd-we-bbd4-0523|b|8.428"
+                "S-yd-we-8138-0555|a|10.654",
+                "S-yd-we-8138-0555|b|16.212"
               ]
             },
             "components": {
@@ -981165,16 +981157,7 @@
                   "stall2",
                   "stall3",
                   "carshop1",
-                  "carshop2"
-                ]
-              },
-              "engine-repair-coaches": {
-                "kind": "RepairTrack",
-                "name": "Myton Coach Tracks",
-                "repairPartsLoadId": "rr/repair-parts",
-                "canOverhaul": false,
-                "carTypeFilter": "P*",
-                "trackSpans": [
+                  "carshop2",
                   "coach1",
                   "coach2"
                 ]
@@ -981194,7 +981177,9 @@
                   "stall2",
                   "stall3",
                   "carshop1",
-                  "carshop2"
+                  "carshop2",
+                  "coach1",
+                  "coach2"
                 ]
               }
             }
