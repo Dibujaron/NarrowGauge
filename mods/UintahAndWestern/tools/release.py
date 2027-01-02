@@ -28,8 +28,8 @@ TOP = "UintahAndWestern"
 BUILT_IN = ["WesternStructures", "RailroadHotel"]       # folders in ModDev
 
 # Every file at the top of the mod folder is one or the other, so a new one can't be forgotten.
-SHIP = {"0Harmony.dll", "0Harmony.LICENSE.txt", "climate.bin", "corridor.json", "Definitions.json", "desert.json", "Info.json",
-        "labels.json", "noroadbed.json", "railroad-hotel.json", "README.md", "teleports.json", "trees.bin", "UintahAndWestern.dll"}
+SHIP = {"0Harmony.dll", "0Harmony.LICENSE.txt", "climate.bin", "corridor.json", "Definitions.json", "desert.json", "fills.bin", "Info.json",
+        "labels.json", "landforms.bin", "noroadbed.json", "railroad-hotel.json", "README.md", "teleports.json", "trees.bin", "UintahAndWestern.dll"}
 SKIP = re.compile(r"^(\..*|nexus.*|playthrough.*|trace\..*|trim\.json|.*\.(csproj|user|pdb))$", re.I)
 SHIP_FOLDERS = {"Data": r"Map\.json", "Terrain": r"Terrain\.json|tile_.*\.riff", "Tutorial": r".*\.rl"}
 SKIP_FOLDERS = re.compile(r"^(\..*|bin|obj|build|src|tools|lore|reference|logo)$", re.I)

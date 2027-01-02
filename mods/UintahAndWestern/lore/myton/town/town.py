@@ -305,6 +305,23 @@ S.street_trees('shoprd', 'R', sz('shoprd', -420.0), S.streets['shoprd']['s'][-1]
 
 # ---- check, draw, write ------------------------------------------------------------------------------------------
 probs = S.check()
+# The game plants trees on a grid of about 4 m, so a 2.5 m row came up empty (2027-01-01, seen in game: 4.5 m gives a
+# few trees, 7 m a row). Each row is widened about its centreline, up to 7 m, as far as buildings and track allow. After
+# the check, which wants rows out of the streets: here the street's own dirt (a later stamp) covers the overlap.
+def sat_(A, B):                                                   # two convex outlines overlap
+    for P_ in (A, B):
+        for i_ in range(len(P_)):
+            e_ = P_[(i_ + 1) % len(P_)] - P_[i_]; m_ = np.array([-e_[1], e_[0]]); a_, b_ = A @ m_, B @ m_
+            if a_.max() <= b_.min() or b_.max() <= a_.min(): return False
+    return True
+for t in S.trees_:
+    if t['biome'] != 50: continue
+    for w_ in np.arange(7.0, t['width'], -0.5):
+        n_ = np.array([t['b'][1] - t['a'][1], t['a'][0] - t['b'][0]]) / t['L'] * w_ / 2
+        po_ = np.array([t['a'] - n_, t['b'] - n_, t['b'] + n_, t['a'] + n_])
+        ed_ = np.vstack([po_[i_] + (po_[(i_ + 1) % 4] - po_[i_]) * np.linspace(0, 1, 30)[:, None] for i_ in range(4)])
+        if S.track.dist(ed_)[0].min() >= t['clear'] and not any(sat_(po_, np.array(q['poly'])) for q in S.props):
+            t['width'] = float(w_); t['poly'] = po_; break
 from matplotlib.path import Path as MPath
 for nm_, poly_ in RESERVED:
     dp = MPath(poly_)

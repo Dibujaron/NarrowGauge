@@ -267,6 +267,24 @@ var chapter = {
 
                 You can check whether we have enough cars in the Company window (`I`). Find the Wellington Interchange in the "Locations" tab and look at "Fleet Status".
             """)
+            ctx.nextPageButton()
+        })
+
+        builder.page("passengers", (ctx) => {
+            clearArrow(ctx.ui)
+            // The Railroad Hotel mod's rules for this map (railroad-hotel.json): change the hours here if they change there.
+            ctx.say("""
+                ## Passengers and the Railroad Hotel
+
+                Passengers back east usually won't put up with a trip longer than four hours, but out here in the west, they're a bit more tolerant; they'll stay aboard for up to eight hours.
+
+                The railroad also has its own hotel, across the street from the depot at Myton, which helps on longer trips:
+
+                - Passengers who stay on the train while it stops at Myton get a meal, and that gives them up to four more hours.
+                - Passengers who change trains at Myton can stay the night. They'll wait up to 24 hours for their next train, so it can be the next day's.
+            """)
+            placeButton(ctx, "Show the hotel", Vector3(-68.6, 1549.8, -65.1), 75, 30, 290)
+
             ctx.endChapterButton()
         })
     }

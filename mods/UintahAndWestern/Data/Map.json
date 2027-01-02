@@ -278836,7 +278836,7 @@
     },
     "my-town-tr-000": {
       "kind": "RectangleMask",
-      "sizeX": 3.0,
+      "sizeX": 7.0,
       "sizeZ": 35.0,
       "order": 2,
       "radius": 0.5,
@@ -278862,7 +278862,7 @@
     },
     "my-town-tr-001": {
       "kind": "RectangleMask",
-      "sizeX": 3.0,
+      "sizeX": 7.0,
       "sizeZ": 30.0,
       "order": 2,
       "radius": 0.5,
@@ -283308,7 +283308,7 @@
     },
     "my-town-tr-172": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283334,7 +283334,7 @@
     },
     "my-town-tr-173": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283360,7 +283360,7 @@
     },
     "my-town-tr-174": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283386,7 +283386,7 @@
     },
     "my-town-tr-175": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283412,7 +283412,7 @@
     },
     "my-town-tr-176": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -283438,7 +283438,7 @@
     },
     "my-town-tr-177": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283464,7 +283464,7 @@
     },
     "my-town-tr-178": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283490,7 +283490,7 @@
     },
     "my-town-tr-179": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283516,7 +283516,7 @@
     },
     "my-town-tr-180": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283542,7 +283542,7 @@
     },
     "my-town-tr-181": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -283568,7 +283568,7 @@
     },
     "my-town-tr-182": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283594,7 +283594,7 @@
     },
     "my-town-tr-183": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283620,7 +283620,7 @@
     },
     "my-town-tr-184": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283646,7 +283646,7 @@
     },
     "my-town-tr-185": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283672,7 +283672,7 @@
     },
     "my-town-tr-186": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -283698,7 +283698,7 @@
     },
     "my-town-tr-187": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283724,7 +283724,7 @@
     },
     "my-town-tr-188": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283750,7 +283750,7 @@
     },
     "my-town-tr-189": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283776,7 +283776,7 @@
     },
     "my-town-tr-190": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283802,7 +283802,7 @@
     },
     "my-town-tr-191": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283828,7 +283828,7 @@
     },
     "my-town-tr-192": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283854,7 +283854,7 @@
     },
     "my-town-tr-193": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -283880,7 +283880,7 @@
     },
     "my-town-tr-194": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283906,7 +283906,7 @@
     },
     "my-town-tr-195": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283932,7 +283932,7 @@
     },
     "my-town-tr-196": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -283958,7 +283958,7 @@
     },
     "my-town-tr-197": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 16.0,
       "order": 2,
       "radius": 0.5,
@@ -283984,7 +283984,7 @@
     },
     "my-town-tr-198": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284010,7 +284010,7 @@
     },
     "my-town-tr-199": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284036,7 +284036,7 @@
     },
     "my-town-tr-200": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284062,7 +284062,7 @@
     },
     "my-town-tr-201": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284088,7 +284088,7 @@
     },
     "my-town-tr-202": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284114,7 +284114,7 @@
     },
     "my-town-tr-203": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -284140,7 +284140,7 @@
     },
     "my-town-tr-204": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284166,7 +284166,7 @@
     },
     "my-town-tr-205": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284192,7 +284192,7 @@
     },
     "my-town-tr-206": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284218,7 +284218,7 @@
     },
     "my-town-tr-207": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284244,7 +284244,7 @@
     },
     "my-town-tr-208": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284270,7 +284270,7 @@
     },
     "my-town-tr-209": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -284296,7 +284296,7 @@
     },
     "my-town-tr-210": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284322,7 +284322,7 @@
     },
     "my-town-tr-211": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284348,7 +284348,7 @@
     },
     "my-town-tr-212": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284374,7 +284374,7 @@
     },
     "my-town-tr-213": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284400,7 +284400,7 @@
     },
     "my-town-tr-214": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -284426,7 +284426,7 @@
     },
     "my-town-tr-215": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284452,7 +284452,7 @@
     },
     "my-town-tr-216": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284478,7 +284478,7 @@
     },
     "my-town-tr-217": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284504,7 +284504,7 @@
     },
     "my-town-tr-218": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284530,7 +284530,7 @@
     },
     "my-town-tr-219": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -284556,7 +284556,7 @@
     },
     "my-town-tr-220": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284582,7 +284582,7 @@
     },
     "my-town-tr-221": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284608,7 +284608,7 @@
     },
     "my-town-tr-222": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284634,7 +284634,7 @@
     },
     "my-town-tr-223": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284660,7 +284660,7 @@
     },
     "my-town-tr-224": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -284686,7 +284686,7 @@
     },
     "my-town-tr-225": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284712,7 +284712,7 @@
     },
     "my-town-tr-226": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284738,7 +284738,7 @@
     },
     "my-town-tr-227": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284764,7 +284764,7 @@
     },
     "my-town-tr-228": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284790,7 +284790,7 @@
     },
     "my-town-tr-229": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284816,7 +284816,7 @@
     },
     "my-town-tr-230": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284842,7 +284842,7 @@
     },
     "my-town-tr-231": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -284868,7 +284868,7 @@
     },
     "my-town-tr-232": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284894,7 +284894,7 @@
     },
     "my-town-tr-233": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284920,7 +284920,7 @@
     },
     "my-town-tr-234": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284946,7 +284946,7 @@
     },
     "my-town-tr-235": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 12.0,
       "order": 2,
       "radius": 0.5,
@@ -284972,7 +284972,7 @@
     },
     "my-town-tr-236": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -284998,7 +284998,7 @@
     },
     "my-town-tr-237": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285024,7 +285024,7 @@
     },
     "my-town-tr-238": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285050,7 +285050,7 @@
     },
     "my-town-tr-239": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285076,7 +285076,7 @@
     },
     "my-town-tr-240": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -285102,7 +285102,7 @@
     },
     "my-town-tr-241": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285128,7 +285128,7 @@
     },
     "my-town-tr-242": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285154,7 +285154,7 @@
     },
     "my-town-tr-243": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285180,7 +285180,7 @@
     },
     "my-town-tr-244": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285206,7 +285206,7 @@
     },
     "my-town-tr-245": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 20.0,
       "order": 2,
       "radius": 0.5,
@@ -285232,7 +285232,7 @@
     },
     "my-town-tr-246": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285258,7 +285258,7 @@
     },
     "my-town-tr-247": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285284,7 +285284,7 @@
     },
     "my-town-tr-248": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285310,7 +285310,7 @@
     },
     "my-town-tr-249": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285336,7 +285336,7 @@
     },
     "my-town-tr-250": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -285362,7 +285362,7 @@
     },
     "my-town-tr-251": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285388,7 +285388,7 @@
     },
     "my-town-tr-252": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285414,7 +285414,7 @@
     },
     "my-town-tr-253": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285440,7 +285440,7 @@
     },
     "my-town-tr-254": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285466,7 +285466,7 @@
     },
     "my-town-tr-255": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -285492,7 +285492,7 @@
     },
     "my-town-tr-256": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285518,7 +285518,7 @@
     },
     "my-town-tr-257": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285544,7 +285544,7 @@
     },
     "my-town-tr-258": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285570,7 +285570,7 @@
     },
     "my-town-tr-259": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285596,7 +285596,7 @@
     },
     "my-town-tr-260": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -285622,7 +285622,7 @@
     },
     "my-town-tr-261": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285648,7 +285648,7 @@
     },
     "my-town-tr-262": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285674,7 +285674,7 @@
     },
     "my-town-tr-263": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285700,7 +285700,7 @@
     },
     "my-town-tr-264": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285726,7 +285726,7 @@
     },
     "my-town-tr-265": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285752,7 +285752,7 @@
     },
     "my-town-tr-266": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285778,7 +285778,7 @@
     },
     "my-town-tr-267": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285804,7 +285804,7 @@
     },
     "my-town-tr-268": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285830,7 +285830,7 @@
     },
     "my-town-tr-269": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285856,7 +285856,7 @@
     },
     "my-town-tr-270": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285882,7 +285882,7 @@
     },
     "my-town-tr-271": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -285908,7 +285908,7 @@
     },
     "my-town-tr-272": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285934,7 +285934,7 @@
     },
     "my-town-tr-273": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285960,7 +285960,7 @@
     },
     "my-town-tr-274": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -285986,7 +285986,7 @@
     },
     "my-town-tr-275": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286012,7 +286012,7 @@
     },
     "my-town-tr-276": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -286038,7 +286038,7 @@
     },
     "my-town-tr-277": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286064,7 +286064,7 @@
     },
     "my-town-tr-278": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286090,7 +286090,7 @@
     },
     "my-town-tr-279": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286116,7 +286116,7 @@
     },
     "my-town-tr-280": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286142,7 +286142,7 @@
     },
     "my-town-tr-281": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -286168,7 +286168,7 @@
     },
     "my-town-tr-282": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286194,7 +286194,7 @@
     },
     "my-town-tr-283": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286220,7 +286220,7 @@
     },
     "my-town-tr-284": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286246,7 +286246,7 @@
     },
     "my-town-tr-285": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286272,7 +286272,7 @@
     },
     "my-town-tr-286": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286298,7 +286298,7 @@
     },
     "my-town-tr-287": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286324,7 +286324,7 @@
     },
     "my-town-tr-288": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286350,7 +286350,7 @@
     },
     "my-town-tr-289": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286376,7 +286376,7 @@
     },
     "my-town-tr-290": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286402,7 +286402,7 @@
     },
     "my-town-tr-291": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286428,7 +286428,7 @@
     },
     "my-town-tr-292": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286454,7 +286454,7 @@
     },
     "my-town-tr-293": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -286480,7 +286480,7 @@
     },
     "my-town-tr-294": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286506,7 +286506,7 @@
     },
     "my-town-tr-295": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286532,7 +286532,7 @@
     },
     "my-town-tr-296": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286558,7 +286558,7 @@
     },
     "my-town-tr-297": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286584,7 +286584,7 @@
     },
     "my-town-tr-298": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286610,7 +286610,7 @@
     },
     "my-town-tr-299": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -286636,7 +286636,7 @@
     },
     "my-town-tr-300": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286662,7 +286662,7 @@
     },
     "my-town-tr-301": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286688,7 +286688,7 @@
     },
     "my-town-tr-302": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286714,7 +286714,7 @@
     },
     "my-town-tr-303": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286740,7 +286740,7 @@
     },
     "my-town-tr-304": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286766,7 +286766,7 @@
     },
     "my-town-tr-305": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -286792,7 +286792,7 @@
     },
     "my-town-tr-306": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286818,7 +286818,7 @@
     },
     "my-town-tr-307": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286844,7 +286844,7 @@
     },
     "my-town-tr-308": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286870,7 +286870,7 @@
     },
     "my-town-tr-309": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286896,7 +286896,7 @@
     },
     "my-town-tr-310": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286922,7 +286922,7 @@
     },
     "my-town-tr-311": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -286948,7 +286948,7 @@
     },
     "my-town-tr-312": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -286974,7 +286974,7 @@
     },
     "my-town-tr-313": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287000,7 +287000,7 @@
     },
     "my-town-tr-314": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287026,7 +287026,7 @@
     },
     "my-town-tr-315": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287052,7 +287052,7 @@
     },
     "my-town-tr-316": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -287078,7 +287078,7 @@
     },
     "my-town-tr-317": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287104,7 +287104,7 @@
     },
     "my-town-tr-318": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287130,7 +287130,7 @@
     },
     "my-town-tr-319": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287156,7 +287156,7 @@
     },
     "my-town-tr-320": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287182,7 +287182,7 @@
     },
     "my-town-tr-321": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -287208,7 +287208,7 @@
     },
     "my-town-tr-322": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287234,7 +287234,7 @@
     },
     "my-town-tr-323": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287260,7 +287260,7 @@
     },
     "my-town-tr-324": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287286,7 +287286,7 @@
     },
     "my-town-tr-325": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287312,7 +287312,7 @@
     },
     "my-town-tr-326": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -287338,7 +287338,7 @@
     },
     "my-town-tr-327": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287364,7 +287364,7 @@
     },
     "my-town-tr-328": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287390,7 +287390,7 @@
     },
     "my-town-tr-329": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287416,7 +287416,7 @@
     },
     "my-town-tr-330": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287442,7 +287442,7 @@
     },
     "my-town-tr-331": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -287468,7 +287468,7 @@
     },
     "my-town-tr-332": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -287494,7 +287494,7 @@
     },
     "my-town-tr-333": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287520,7 +287520,7 @@
     },
     "my-town-tr-334": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287546,7 +287546,7 @@
     },
     "my-town-tr-335": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287572,7 +287572,7 @@
     },
     "my-town-tr-336": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287598,7 +287598,7 @@
     },
     "my-town-tr-337": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -287624,7 +287624,7 @@
     },
     "my-town-tr-338": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287650,7 +287650,7 @@
     },
     "my-town-tr-339": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287676,7 +287676,7 @@
     },
     "my-town-tr-340": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287702,7 +287702,7 @@
     },
     "my-town-tr-341": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 16.0,
       "order": 2,
       "radius": 0.5,
@@ -287728,7 +287728,7 @@
     },
     "my-town-tr-342": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287754,7 +287754,7 @@
     },
     "my-town-tr-343": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287780,7 +287780,7 @@
     },
     "my-town-tr-344": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287806,7 +287806,7 @@
     },
     "my-town-tr-345": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 16.0,
       "order": 2,
       "radius": 0.5,
@@ -287832,7 +287832,7 @@
     },
     "my-town-tr-346": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287858,7 +287858,7 @@
     },
     "my-town-tr-347": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287884,7 +287884,7 @@
     },
     "my-town-tr-348": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287910,7 +287910,7 @@
     },
     "my-town-tr-349": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287936,7 +287936,7 @@
     },
     "my-town-tr-350": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -287962,7 +287962,7 @@
     },
     "my-town-tr-351": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -287988,7 +287988,7 @@
     },
     "my-town-tr-352": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288014,7 +288014,7 @@
     },
     "my-town-tr-353": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288040,7 +288040,7 @@
     },
     "my-town-tr-354": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288066,7 +288066,7 @@
     },
     "my-town-tr-355": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -288092,7 +288092,7 @@
     },
     "my-town-tr-356": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288118,7 +288118,7 @@
     },
     "my-town-tr-357": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -288144,7 +288144,7 @@
     },
     "my-town-tr-358": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288170,7 +288170,7 @@
     },
     "my-town-tr-359": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288196,7 +288196,7 @@
     },
     "my-town-tr-360": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288222,7 +288222,7 @@
     },
     "my-town-tr-361": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -288248,7 +288248,7 @@
     },
     "my-town-tr-362": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288274,7 +288274,7 @@
     },
     "my-town-tr-363": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 5.0,
       "sizeZ": 2.0,
       "order": 2,
       "radius": 0.5,
@@ -288300,7 +288300,7 @@
     },
     "my-town-tr-364": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288326,7 +288326,7 @@
     },
     "my-town-tr-365": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288352,7 +288352,7 @@
     },
     "my-town-tr-366": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 20.0,
       "order": 2,
       "radius": 0.5,
@@ -288378,7 +288378,7 @@
     },
     "my-town-tr-367": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288404,7 +288404,7 @@
     },
     "my-town-tr-368": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288430,7 +288430,7 @@
     },
     "my-town-tr-369": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288456,7 +288456,7 @@
     },
     "my-town-tr-370": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -288482,7 +288482,7 @@
     },
     "my-town-tr-371": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288508,7 +288508,7 @@
     },
     "my-town-tr-372": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288534,7 +288534,7 @@
     },
     "my-town-tr-373": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288560,7 +288560,7 @@
     },
     "my-town-tr-374": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288586,7 +288586,7 @@
     },
     "my-town-tr-375": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -288612,7 +288612,7 @@
     },
     "my-town-tr-376": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288638,7 +288638,7 @@
     },
     "my-town-tr-377": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288664,7 +288664,7 @@
     },
     "my-town-tr-378": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288690,7 +288690,7 @@
     },
     "my-town-tr-379": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288716,7 +288716,7 @@
     },
     "my-town-tr-380": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -288742,7 +288742,7 @@
     },
     "my-town-tr-381": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288768,7 +288768,7 @@
     },
     "my-town-tr-382": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288794,7 +288794,7 @@
     },
     "my-town-tr-383": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288820,7 +288820,7 @@
     },
     "my-town-tr-384": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288846,7 +288846,7 @@
     },
     "my-town-tr-385": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -288872,7 +288872,7 @@
     },
     "my-town-tr-386": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288898,7 +288898,7 @@
     },
     "my-town-tr-387": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288924,7 +288924,7 @@
     },
     "my-town-tr-388": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288950,7 +288950,7 @@
     },
     "my-town-tr-389": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -288976,7 +288976,7 @@
     },
     "my-town-tr-390": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -289002,7 +289002,7 @@
     },
     "my-town-tr-391": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289028,7 +289028,7 @@
     },
     "my-town-tr-392": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289054,7 +289054,7 @@
     },
     "my-town-tr-393": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289080,7 +289080,7 @@
     },
     "my-town-tr-394": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289106,7 +289106,7 @@
     },
     "my-town-tr-395": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -289132,7 +289132,7 @@
     },
     "my-town-tr-396": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289158,7 +289158,7 @@
     },
     "my-town-tr-397": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289184,7 +289184,7 @@
     },
     "my-town-tr-398": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289210,7 +289210,7 @@
     },
     "my-town-tr-399": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289236,7 +289236,7 @@
     },
     "my-town-tr-400": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -289262,7 +289262,7 @@
     },
     "my-town-tr-401": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289288,7 +289288,7 @@
     },
     "my-town-tr-402": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289314,7 +289314,7 @@
     },
     "my-town-tr-403": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289340,7 +289340,7 @@
     },
     "my-town-tr-404": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289366,7 +289366,7 @@
     },
     "my-town-tr-405": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -289392,7 +289392,7 @@
     },
     "my-town-tr-406": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289418,7 +289418,7 @@
     },
     "my-town-tr-407": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289444,7 +289444,7 @@
     },
     "my-town-tr-408": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289470,7 +289470,7 @@
     },
     "my-town-tr-409": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289496,7 +289496,7 @@
     },
     "my-town-tr-410": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -289522,7 +289522,7 @@
     },
     "my-town-tr-411": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289548,7 +289548,7 @@
     },
     "my-town-tr-412": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289574,7 +289574,7 @@
     },
     "my-town-tr-413": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289600,7 +289600,7 @@
     },
     "my-town-tr-414": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289626,7 +289626,7 @@
     },
     "my-town-tr-415": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -289652,7 +289652,7 @@
     },
     "my-town-tr-416": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289678,7 +289678,7 @@
     },
     "my-town-tr-417": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289704,7 +289704,7 @@
     },
     "my-town-tr-418": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289730,7 +289730,7 @@
     },
     "my-town-tr-419": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289756,7 +289756,7 @@
     },
     "my-town-tr-420": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -289782,7 +289782,7 @@
     },
     "my-town-tr-421": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289808,7 +289808,7 @@
     },
     "my-town-tr-422": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289834,7 +289834,7 @@
     },
     "my-town-tr-423": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 16.0,
       "order": 2,
       "radius": 0.5,
@@ -289860,7 +289860,7 @@
     },
     "my-town-tr-424": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289886,7 +289886,7 @@
     },
     "my-town-tr-425": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289912,7 +289912,7 @@
     },
     "my-town-tr-426": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289938,7 +289938,7 @@
     },
     "my-town-tr-427": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -289964,7 +289964,7 @@
     },
     "my-town-tr-428": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -289990,7 +289990,7 @@
     },
     "my-town-tr-429": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290016,7 +290016,7 @@
     },
     "my-town-tr-430": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290042,7 +290042,7 @@
     },
     "my-town-tr-431": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290068,7 +290068,7 @@
     },
     "my-town-tr-432": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290094,7 +290094,7 @@
     },
     "my-town-tr-433": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -290120,7 +290120,7 @@
     },
     "my-town-tr-434": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290146,7 +290146,7 @@
     },
     "my-town-tr-435": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290172,7 +290172,7 @@
     },
     "my-town-tr-436": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290198,7 +290198,7 @@
     },
     "my-town-tr-437": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290224,7 +290224,7 @@
     },
     "my-town-tr-438": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -290250,7 +290250,7 @@
     },
     "my-town-tr-439": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290276,7 +290276,7 @@
     },
     "my-town-tr-440": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290302,7 +290302,7 @@
     },
     "my-town-tr-441": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290328,7 +290328,7 @@
     },
     "my-town-tr-442": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290354,7 +290354,7 @@
     },
     "my-town-tr-443": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -290380,7 +290380,7 @@
     },
     "my-town-tr-444": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290406,7 +290406,7 @@
     },
     "my-town-tr-445": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290432,7 +290432,7 @@
     },
     "my-town-tr-446": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -290458,7 +290458,7 @@
     },
     "my-town-tr-447": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290484,7 +290484,7 @@
     },
     "my-town-tr-448": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290510,7 +290510,7 @@
     },
     "my-town-tr-449": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290536,7 +290536,7 @@
     },
     "my-town-tr-450": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290562,7 +290562,7 @@
     },
     "my-town-tr-451": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -290588,7 +290588,7 @@
     },
     "my-town-tr-452": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290614,7 +290614,7 @@
     },
     "my-town-tr-453": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290640,7 +290640,7 @@
     },
     "my-town-tr-454": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290666,7 +290666,7 @@
     },
     "my-town-tr-455": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290692,7 +290692,7 @@
     },
     "my-town-tr-456": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -290718,7 +290718,7 @@
     },
     "my-town-tr-457": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290744,7 +290744,7 @@
     },
     "my-town-tr-458": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290770,7 +290770,7 @@
     },
     "my-town-tr-459": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290796,7 +290796,7 @@
     },
     "my-town-tr-460": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290822,7 +290822,7 @@
     },
     "my-town-tr-461": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -290848,7 +290848,7 @@
     },
     "my-town-tr-462": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290874,7 +290874,7 @@
     },
     "my-town-tr-463": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290900,7 +290900,7 @@
     },
     "my-town-tr-464": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290926,7 +290926,7 @@
     },
     "my-town-tr-465": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -290952,7 +290952,7 @@
     },
     "my-town-tr-466": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -290978,7 +290978,7 @@
     },
     "my-town-tr-467": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291004,7 +291004,7 @@
     },
     "my-town-tr-468": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291030,7 +291030,7 @@
     },
     "my-town-tr-469": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291056,7 +291056,7 @@
     },
     "my-town-tr-470": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -291082,7 +291082,7 @@
     },
     "my-town-tr-471": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291108,7 +291108,7 @@
     },
     "my-town-tr-472": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -291134,7 +291134,7 @@
     },
     "my-town-tr-473": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291160,7 +291160,7 @@
     },
     "my-town-tr-474": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291186,7 +291186,7 @@
     },
     "my-town-tr-475": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291212,7 +291212,7 @@
     },
     "my-town-tr-476": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291238,7 +291238,7 @@
     },
     "my-town-tr-477": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -291264,7 +291264,7 @@
     },
     "my-town-tr-478": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291290,7 +291290,7 @@
     },
     "my-town-tr-479": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291316,7 +291316,7 @@
     },
     "my-town-tr-480": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291342,7 +291342,7 @@
     },
     "my-town-tr-481": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291368,7 +291368,7 @@
     },
     "my-town-tr-482": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -291394,7 +291394,7 @@
     },
     "my-town-tr-483": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291420,7 +291420,7 @@
     },
     "my-town-tr-484": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291446,7 +291446,7 @@
     },
     "my-town-tr-485": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291472,7 +291472,7 @@
     },
     "my-town-tr-486": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -291498,7 +291498,7 @@
     },
     "my-town-tr-487": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291524,7 +291524,7 @@
     },
     "my-town-tr-488": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 20.0,
       "order": 2,
       "radius": 0.5,
@@ -291550,7 +291550,7 @@
     },
     "my-town-tr-489": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -291576,7 +291576,7 @@
     },
     "my-town-tr-490": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291602,7 +291602,7 @@
     },
     "my-town-tr-491": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291628,7 +291628,7 @@
     },
     "my-town-tr-492": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -291654,7 +291654,7 @@
     },
     "my-town-tr-493": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291680,7 +291680,7 @@
     },
     "my-town-tr-494": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291706,7 +291706,7 @@
     },
     "my-town-tr-495": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291732,7 +291732,7 @@
     },
     "my-town-tr-496": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291758,7 +291758,7 @@
     },
     "my-town-tr-497": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -291784,7 +291784,7 @@
     },
     "my-town-tr-498": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291810,7 +291810,7 @@
     },
     "my-town-tr-499": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291836,7 +291836,7 @@
     },
     "my-town-tr-500": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291862,7 +291862,7 @@
     },
     "my-town-tr-501": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291888,7 +291888,7 @@
     },
     "my-town-tr-502": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 2.0,
       "order": 2,
       "radius": 0.5,
@@ -291914,7 +291914,7 @@
     },
     "my-town-tr-503": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291940,7 +291940,7 @@
     },
     "my-town-tr-504": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291966,7 +291966,7 @@
     },
     "my-town-tr-505": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -291992,7 +291992,7 @@
     },
     "my-town-tr-506": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -292018,7 +292018,7 @@
     },
     "my-town-tr-507": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292044,7 +292044,7 @@
     },
     "my-town-tr-508": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292070,7 +292070,7 @@
     },
     "my-town-tr-509": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292096,7 +292096,7 @@
     },
     "my-town-tr-510": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -292122,7 +292122,7 @@
     },
     "my-town-tr-511": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292148,7 +292148,7 @@
     },
     "my-town-tr-512": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292174,7 +292174,7 @@
     },
     "my-town-tr-513": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292200,7 +292200,7 @@
     },
     "my-town-tr-514": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292226,7 +292226,7 @@
     },
     "my-town-tr-515": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -292252,7 +292252,7 @@
     },
     "my-town-tr-516": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292278,7 +292278,7 @@
     },
     "my-town-tr-517": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292304,7 +292304,7 @@
     },
     "my-town-tr-518": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292330,7 +292330,7 @@
     },
     "my-town-tr-519": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292356,7 +292356,7 @@
     },
     "my-town-tr-520": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 2.0,
       "order": 2,
       "radius": 0.5,
@@ -292382,7 +292382,7 @@
     },
     "my-town-tr-521": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292408,7 +292408,7 @@
     },
     "my-town-tr-522": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292434,7 +292434,7 @@
     },
     "my-town-tr-523": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292460,7 +292460,7 @@
     },
     "my-town-tr-524": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292486,7 +292486,7 @@
     },
     "my-town-tr-525": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -292512,7 +292512,7 @@
     },
     "my-town-tr-526": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292538,7 +292538,7 @@
     },
     "my-town-tr-527": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292564,7 +292564,7 @@
     },
     "my-town-tr-528": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292590,7 +292590,7 @@
     },
     "my-town-tr-529": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292616,7 +292616,7 @@
     },
     "my-town-tr-530": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -292642,7 +292642,7 @@
     },
     "my-town-tr-531": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292668,7 +292668,7 @@
     },
     "my-town-tr-532": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292694,7 +292694,7 @@
     },
     "my-town-tr-533": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292720,7 +292720,7 @@
     },
     "my-town-tr-534": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292746,7 +292746,7 @@
     },
     "my-town-tr-535": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -292772,7 +292772,7 @@
     },
     "my-town-tr-536": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292798,7 +292798,7 @@
     },
     "my-town-tr-537": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292824,7 +292824,7 @@
     },
     "my-town-tr-538": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292850,7 +292850,7 @@
     },
     "my-town-tr-539": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292876,7 +292876,7 @@
     },
     "my-town-tr-540": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 2.0,
       "order": 2,
       "radius": 0.5,
@@ -292902,7 +292902,7 @@
     },
     "my-town-tr-541": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292928,7 +292928,7 @@
     },
     "my-town-tr-542": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292954,7 +292954,7 @@
     },
     "my-town-tr-543": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -292980,7 +292980,7 @@
     },
     "my-town-tr-544": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293006,7 +293006,7 @@
     },
     "my-town-tr-545": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -293032,7 +293032,7 @@
     },
     "my-town-tr-546": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293058,7 +293058,7 @@
     },
     "my-town-tr-547": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293084,7 +293084,7 @@
     },
     "my-town-tr-548": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293110,7 +293110,7 @@
     },
     "my-town-tr-549": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293136,7 +293136,7 @@
     },
     "my-town-tr-550": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -293162,7 +293162,7 @@
     },
     "my-town-tr-551": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293188,7 +293188,7 @@
     },
     "my-town-tr-552": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293214,7 +293214,7 @@
     },
     "my-town-tr-553": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293240,7 +293240,7 @@
     },
     "my-town-tr-554": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293266,7 +293266,7 @@
     },
     "my-town-tr-555": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -293292,7 +293292,7 @@
     },
     "my-town-tr-556": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293318,7 +293318,7 @@
     },
     "my-town-tr-557": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293344,7 +293344,7 @@
     },
     "my-town-tr-558": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293370,7 +293370,7 @@
     },
     "my-town-tr-559": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293396,7 +293396,7 @@
     },
     "my-town-tr-560": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -293422,7 +293422,7 @@
     },
     "my-town-tr-561": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293448,7 +293448,7 @@
     },
     "my-town-tr-562": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -293474,7 +293474,7 @@
     },
     "my-town-tr-563": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293500,7 +293500,7 @@
     },
     "my-town-tr-564": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293526,7 +293526,7 @@
     },
     "my-town-tr-565": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293552,7 +293552,7 @@
     },
     "my-town-tr-566": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293578,7 +293578,7 @@
     },
     "my-town-tr-567": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293604,7 +293604,7 @@
     },
     "my-town-tr-568": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -293630,7 +293630,7 @@
     },
     "my-town-tr-569": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293656,7 +293656,7 @@
     },
     "my-town-tr-570": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293682,7 +293682,7 @@
     },
     "my-town-tr-571": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293708,7 +293708,7 @@
     },
     "my-town-tr-572": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293734,7 +293734,7 @@
     },
     "my-town-tr-573": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293760,7 +293760,7 @@
     },
     "my-town-tr-574": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -293786,7 +293786,7 @@
     },
     "my-town-tr-575": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293812,7 +293812,7 @@
     },
     "my-town-tr-576": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293838,7 +293838,7 @@
     },
     "my-town-tr-577": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293864,7 +293864,7 @@
     },
     "my-town-tr-578": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293890,7 +293890,7 @@
     },
     "my-town-tr-579": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -293916,7 +293916,7 @@
     },
     "my-town-tr-580": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293942,7 +293942,7 @@
     },
     "my-town-tr-581": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293968,7 +293968,7 @@
     },
     "my-town-tr-582": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -293994,7 +293994,7 @@
     },
     "my-town-tr-583": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294020,7 +294020,7 @@
     },
     "my-town-tr-584": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294046,7 +294046,7 @@
     },
     "my-town-tr-585": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -294072,7 +294072,7 @@
     },
     "my-town-tr-586": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294098,7 +294098,7 @@
     },
     "my-town-tr-587": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294124,7 +294124,7 @@
     },
     "my-town-tr-588": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294150,7 +294150,7 @@
     },
     "my-town-tr-589": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294176,7 +294176,7 @@
     },
     "my-town-tr-590": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -294202,7 +294202,7 @@
     },
     "my-town-tr-591": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294228,7 +294228,7 @@
     },
     "my-town-tr-592": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294254,7 +294254,7 @@
     },
     "my-town-tr-593": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294280,7 +294280,7 @@
     },
     "my-town-tr-594": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294306,7 +294306,7 @@
     },
     "my-town-tr-595": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294332,7 +294332,7 @@
     },
     "my-town-tr-596": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -294358,7 +294358,7 @@
     },
     "my-town-tr-597": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294384,7 +294384,7 @@
     },
     "my-town-tr-598": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294410,7 +294410,7 @@
     },
     "my-town-tr-599": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294436,7 +294436,7 @@
     },
     "my-town-tr-600": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294462,7 +294462,7 @@
     },
     "my-town-tr-601": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294488,7 +294488,7 @@
     },
     "my-town-tr-602": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 4.0,
       "order": 2,
       "radius": 0.5,
@@ -294514,7 +294514,7 @@
     },
     "my-town-tr-603": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294540,7 +294540,7 @@
     },
     "my-town-tr-604": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294566,7 +294566,7 @@
     },
     "my-town-tr-605": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294592,7 +294592,7 @@
     },
     "my-town-tr-606": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294618,7 +294618,7 @@
     },
     "my-town-tr-607": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294644,7 +294644,7 @@
     },
     "my-town-tr-608": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294670,7 +294670,7 @@
     },
     "my-town-tr-609": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -294696,7 +294696,7 @@
     },
     "my-town-tr-610": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294722,7 +294722,7 @@
     },
     "my-town-tr-611": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 5.5,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294748,7 +294748,7 @@
     },
     "my-town-tr-612": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294774,7 +294774,7 @@
     },
     "my-town-tr-613": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -294800,7 +294800,7 @@
     },
     "my-town-tr-614": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 6.0,
       "order": 2,
       "radius": 0.5,
@@ -294826,7 +294826,7 @@
     },
     "my-town-tr-615": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294852,7 +294852,7 @@
     },
     "my-town-tr-616": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294878,7 +294878,7 @@
     },
     "my-town-tr-617": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294904,7 +294904,7 @@
     },
     "my-town-tr-618": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294930,7 +294930,7 @@
     },
     "my-town-tr-619": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294956,7 +294956,7 @@
     },
     "my-town-tr-620": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -294982,7 +294982,7 @@
     },
     "my-town-tr-621": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295008,7 +295008,7 @@
     },
     "my-town-tr-622": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295034,7 +295034,7 @@
     },
     "my-town-tr-623": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295060,7 +295060,7 @@
     },
     "my-town-tr-624": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295086,7 +295086,7 @@
     },
     "my-town-tr-625": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -295112,7 +295112,7 @@
     },
     "my-town-tr-626": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -295138,7 +295138,7 @@
     },
     "my-town-tr-627": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295164,7 +295164,7 @@
     },
     "my-town-tr-628": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295190,7 +295190,7 @@
     },
     "my-town-tr-629": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -295216,7 +295216,7 @@
     },
     "my-town-tr-630": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 2.36,
       "order": 2,
       "radius": 0.5,
@@ -295242,7 +295242,7 @@
     },
     "my-town-tr-631": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295268,7 +295268,7 @@
     },
     "my-town-tr-632": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295294,7 +295294,7 @@
     },
     "my-town-tr-633": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295320,7 +295320,7 @@
     },
     "my-town-tr-634": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -295346,7 +295346,7 @@
     },
     "my-town-tr-635": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295372,7 +295372,7 @@
     },
     "my-town-tr-636": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295398,7 +295398,7 @@
     },
     "my-town-tr-637": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295424,7 +295424,7 @@
     },
     "my-town-tr-638": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295450,7 +295450,7 @@
     },
     "my-town-tr-639": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295476,7 +295476,7 @@
     },
     "my-town-tr-640": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295502,7 +295502,7 @@
     },
     "my-town-tr-641": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295528,7 +295528,7 @@
     },
     "my-town-tr-642": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -295554,7 +295554,7 @@
     },
     "my-town-tr-643": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295580,7 +295580,7 @@
     },
     "my-town-tr-644": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295606,7 +295606,7 @@
     },
     "my-town-tr-645": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295632,7 +295632,7 @@
     },
     "my-town-tr-646": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 20.0,
       "order": 2,
       "radius": 0.5,
@@ -295658,7 +295658,7 @@
     },
     "my-town-tr-647": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295684,7 +295684,7 @@
     },
     "my-town-tr-648": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295710,7 +295710,7 @@
     },
     "my-town-tr-649": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295736,7 +295736,7 @@
     },
     "my-town-tr-650": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295762,7 +295762,7 @@
     },
     "my-town-tr-651": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 14.0,
       "order": 2,
       "radius": 0.5,
@@ -295788,7 +295788,7 @@
     },
     "my-town-tr-652": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295814,7 +295814,7 @@
     },
     "my-town-tr-653": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -295840,7 +295840,7 @@
     },
     "my-town-tr-654": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295866,7 +295866,7 @@
     },
     "my-town-tr-655": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295892,7 +295892,7 @@
     },
     "my-town-tr-656": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295918,7 +295918,7 @@
     },
     "my-town-tr-657": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295944,7 +295944,7 @@
     },
     "my-town-tr-658": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 10.0,
       "order": 2,
       "radius": 0.5,
@@ -295970,7 +295970,7 @@
     },
     "my-town-tr-659": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -295996,7 +295996,7 @@
     },
     "my-town-tr-660": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296022,7 +296022,7 @@
     },
     "my-town-tr-661": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296048,7 +296048,7 @@
     },
     "my-town-tr-662": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296074,7 +296074,7 @@
     },
     "my-town-tr-663": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296100,7 +296100,7 @@
     },
     "my-town-tr-664": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -296126,7 +296126,7 @@
     },
     "my-town-tr-665": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296152,7 +296152,7 @@
     },
     "my-town-tr-666": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296178,7 +296178,7 @@
     },
     "my-town-tr-667": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296204,7 +296204,7 @@
     },
     "my-town-tr-668": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296230,7 +296230,7 @@
     },
     "my-town-tr-669": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.5,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -296256,7 +296256,7 @@
     },
     "my-town-tr-670": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296282,7 +296282,7 @@
     },
     "my-town-tr-671": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296308,7 +296308,7 @@
     },
     "my-town-tr-672": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -296334,7 +296334,7 @@
     },
     "my-town-tr-673": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296360,7 +296360,7 @@
     },
     "my-town-tr-674": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296386,7 +296386,7 @@
     },
     "my-town-tr-675": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296412,7 +296412,7 @@
     },
     "my-town-tr-676": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296438,7 +296438,7 @@
     },
     "my-town-tr-677": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296464,7 +296464,7 @@
     },
     "my-town-tr-678": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 8.0,
       "order": 2,
       "radius": 0.5,
@@ -296490,7 +296490,7 @@
     },
     "my-town-tr-679": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296516,7 +296516,7 @@
     },
     "my-town-tr-680": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296542,7 +296542,7 @@
     },
     "my-town-tr-681": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296568,7 +296568,7 @@
     },
     "my-town-tr-682": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296594,7 +296594,7 @@
     },
     "my-town-tr-683": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 24.0,
       "order": 2,
       "radius": 0.5,
@@ -296620,7 +296620,7 @@
     },
     "my-town-tr-684": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296646,7 +296646,7 @@
     },
     "my-town-tr-685": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296672,7 +296672,7 @@
     },
     "my-town-tr-686": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,
@@ -296698,7 +296698,7 @@
     },
     "my-town-tr-687": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296724,7 +296724,7 @@
     },
     "my-town-tr-688": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296750,7 +296750,7 @@
     },
     "my-town-tr-689": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296776,7 +296776,7 @@
     },
     "my-town-tr-690": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296802,7 +296802,7 @@
     },
     "my-town-tr-691": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 6.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296828,7 +296828,7 @@
     },
     "my-town-tr-692": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296854,7 +296854,7 @@
     },
     "my-town-tr-693": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296880,7 +296880,7 @@
     },
     "my-town-tr-694": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296906,7 +296906,7 @@
     },
     "my-town-tr-695": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296932,7 +296932,7 @@
     },
     "my-town-tr-696": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296958,7 +296958,7 @@
     },
     "my-town-tr-697": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 26.0,
       "order": 2,
       "radius": 0.5,
@@ -296984,7 +296984,7 @@
     },
     "my-town-tr-698": {
       "kind": "RectangleMask",
-      "sizeX": 2.5,
+      "sizeX": 7.0,
       "sizeZ": 22.0,
       "order": 2,
       "radius": 0.5,

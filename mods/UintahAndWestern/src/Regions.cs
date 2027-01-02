@@ -18,7 +18,7 @@ namespace UintahAndWestern
     ///
     /// desert.json "regions": each has a 'line' through its country (world x, z), ground 'colors', and how much of each
     /// 'field' it has (badland, strata, pj, aspen, meadow...). A place belongs to the nearest lines, blending over
-    /// "regionBlend" m. climate.bin (tools/climate.py) adds two more fields, moisture and wind.
+    /// "regionBlend" m. climate.bin (tools/climate.py) adds two more fields, moisture and wind, and fills.bin (tools/fills.py) the railroad's fills.
     ///
     /// The game's plant and ground programs can read land-cover weights, and nothing else of ours. So each field takes a
     /// land-cover code no tile ever holds (200 and up), and after the game has built a tile's weight slices we draw the field
@@ -51,7 +51,7 @@ namespace UintahAndWestern
         }
 
         internal static List<Region> All = new List<Region>();
-        internal static float Blend = 900f;
+        internal static float Blend = 900f, ColorBlend = 3500f;
         private static string[] _names = new string[0];         // field names; the code is FirstCode + index
         internal static bool On => All.Count > 0 && Desert.Active && !Desert.Settings.StockVegetation;
 
@@ -77,7 +77,10 @@ namespace UintahAndWestern
             }
             All = list;
             Blend = (float?)o["regionBlend"] ?? 900f;
-            _names = new[] { "moisture", "wind", "shore", "riverside" }.Concat(list.SelectMany(r => r.Fields.Keys).Distinct().OrderBy(n => n, StringComparer.Ordinal)).ToArray();
+            ColorBlend = (float?)o["colorBlend"] ?? 3500f;
+            _shows = new Dictionary<int, Where>();
+            if (o["colorShows"] is JObject cs) foreach (var p in cs.Properties()) _shows[int.Parse(p.Name)] = ParseWhere(new JObject { ["where"] = p.Value });
+            _names = new[] { "moisture", "wind", "shore", "riverside", "fill", "draws", "ledges" }.Concat(list.SelectMany(r => r.Fields.Keys).Distinct().OrderBy(n => n, StringComparer.Ordinal)).ToArray();
             _stale = true;
         }
 
@@ -151,7 +154,7 @@ namespace UintahAndWestern
             var n = g.AddNode<T>(); g.Connect(a.id, 0, n.id, 0); g.Connect(b.id, 0, n.id, 1); return n;
         }
 
-        private static DensityNode Field(DensityGraph g, string name)
+        internal static DensityNode Field(DensityGraph g, string name)
         {
             int code = CodeOf(name);
             if (code < 0) return Const(g, 0f);
@@ -172,14 +175,16 @@ namespace UintahAndWestern
             public float X0, Z0, W, H;                  // world corner and size
         }
 
-        private const int Shore = 2, Own = 4;           // fields 0-1 climate, 2-3 rivers (drawn per tile), then the regions'
+        private const int Shore = 2, Banks = 4, Lay = 5, Own = 7;   // fields 0-1 climate, 2-3 rivers 4 fills, 5-6 the land's patterns (drawn per tile), then the regions'
         private static bool _stale = true;
         private static Field2D[] _fields = new Field2D[0];
         private static bool _flip;
         private static byte[] _windLow; private static int _lowW, _lowH; private static float _lowCell, _lowX0, _lowZ0;
         private static (Texture2D moist, Texture2D wind, float x0, float z0, float w, float h)? _climate;
 
-        private static float[] Weights(Vector2 at)
+        private static Dictionary<int, Where> _shows = new Dictionary<int, Where>();   // how much of a ground layer a region shows, by its fields
+
+        private static float[] Weights(Vector2 at, float blend = 0f, float least = 0.01f)
         {
             var d = new float[All.Count]; float min = float.MaxValue;
             for (int i = 0; i < d.Length; i++)
@@ -194,21 +199,34 @@ namespace UintahAndWestern
                 d[i] = best; min = Mathf.Min(min, best);
             }
             float sum = 0f;
-            for (int i = 0; i < d.Length; i++) { d[i] = Mathf.Exp(-(d[i] - min) / Blend); if (d[i] < 0.01f) d[i] = 0f; sum += d[i]; }
+            for (int i = 0; i < d.Length; i++) { d[i] = Mathf.Exp(-(d[i] - min) / (blend > 0f ? blend : Blend)); if (d[i] < least) d[i] = 0f; sum += d[i]; }
             for (int i = 0; i < d.Length; i++) d[i] /= sum;
             return d;
         }
 
-        /// <summary>Ground tints for a tile: the regions' at its middle, a region without one for a layer counting as the map's own.</summary>
+        /// <summary>
+        /// Ground tints for a tile. A tile's material has one tint per layer, so the colour steps at every tile edge; the steps
+        /// are kept under what the eye makes out (author, 2027-01-01: "the borders between eco-regions appear very stark") by
+        /// blending over colorBlend m, much wider than the fields, and each layer only between the regions that show it
+        /// (colorShows): the gilsonite country's red thins out in patches instead of turning tan on the way.
+        /// A region without a colour for a layer has the map's own.
+        /// </summary>
         internal static Dictionary<int, Color> TintsAt(Vector2 middle, Func<int, Color> own)
         {
-            var w = Weights(middle); var tints = new Dictionary<int, Color>();
+            var w = Weights(middle, ColorBlend, 0.0005f); var tints = new Dictionary<int, Color>();
             foreach (int layer in All.SelectMany(r => r.Tints.Keys).Distinct())
             {
-                Color c = Color.clear;
+                _shows.TryGetValue(layer, out var shows);
+                Color c = Color.clear; float sum = 0f;
                 for (int i = 0; i < w.Length; i++)
-                    if (w[i] > 0f) c += w[i] * (All[i].Tints.TryGetValue(layer, out var t) ? t : own(layer));
-                tints[layer] = c;
+                {
+                    if (w[i] <= 0f) continue;
+                    float v = w[i];
+                    if (shows != null)
+                        v *= Mathf.Max(0.02f, shows.Base + shows.Terms.Sum(t => All[i].Fields.TryGetValue(t.field, out float a) ? t.k * a : 0f));
+                    c += v * (All[i].Tints.TryGetValue(layer, out var t2) ? t2 : own(layer)); sum += v;
+                }
+                tints[layer] = c / sum;
             }
             return tints;
         }
@@ -320,8 +338,18 @@ namespace UintahAndWestern
                 for (int i = 0; i < _names.Length; i++)
                 {
                     var f = _fields[i];
-                    if (i >= Shore && i < Own && river.HasValue)
+                    if (i >= Shore && i < Banks && river.HasValue)
                         f = new Field2D { Tex = Gray(resolution, resolution, i == Shore ? river.Value.shore : river.Value.side, "U&W river"), X0 = _origin.x - edge, Z0 = _origin.y - edge, W = step * resolution, H = step * resolution };
+                    if (i == Banks && Fills.Tile(_origin, _size, out int fn) is byte[] fills)
+                    {
+                        float fc = _size / (fn - 2);
+                        f = new Field2D { Tex = Gray(fn, fn, fills, "U&W fills"), X0 = _origin.x - fc, Z0 = _origin.y - fc, W = fc * fn, H = fc * fn };
+                    }
+                    if (i >= Lay && i < Own && Landforms.Tile(i - Lay, _origin, _size, out int ln) is byte[] lay)
+                    {
+                        float lc = _size / (ln - 2);
+                        f = new Field2D { Tex = Gray(ln, ln, lay, "U&W landforms"), X0 = _origin.x - lc, Z0 = _origin.y - lc, W = lc * ln, H = lc * ln };
+                    }
                     if (!table.TryGetSlice(new BiomeCode((byte)(FirstCode + i)), out int slice) || f == null) continue;
                     if (tmp == null)
                     {

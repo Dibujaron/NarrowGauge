@@ -65,6 +65,7 @@ namespace UintahAndWestern
             public int Slice = -1, Donor = -1;
             public Map.Runtime.Biome.BiomeWeightChannel? Channel;   // weight from a channel (Trees) instead of one code
             public float[] Ramp;                    // [lo, hi]: smoothstep on the weight
+            public string Flow = "draws";          // the land pattern a patch follows: draws (downhill, hollows) or ledges (contours, crests)
             public float[] Patch;                   // [scale m, share, floor]: thinned to 'floor' over about 'share' of the ground (noise)
             public Regions.Where Where;             // only where: region fields, moisture, wind (src/Regions.cs)
             public float[] Slope;                   // [from, to] smoothstep on the slope
@@ -75,7 +76,7 @@ namespace UintahAndWestern
             public int[] Under = new int[0];        // layers that stay on top of this one (ballast, rock): they don't give way
             public int[] Over = new int[0];         // our own layers this one breaks up: they give way under it (sage and bare patches in a meadow)
             internal string Key => $"{(Channel.HasValue ? Channel.Value.ToString() : Code.ToString())}:{Slice}<{Donor}"
-                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "")
+                + (Ramp != null ? $"~{string.Join("/", Ramp)}" : "") + (Patch != null ? $"%{string.Join("/", Patch)}{Flow}" : "") + (Under.Length > 0 ? $"^{string.Join("/", Under)}" : "")
                 + (Over.Length > 0 ? $"v{string.Join("/", Over)}" : "") + (Where != null ? "@" + Where.Key : "") + (Slope != null ? $"/{string.Join("/", Slope)}" : "") + $"x{Weight}{Gate}" + (Bands != null ? "=" + string.Join(",", Bands.Select(b => $"{b[0]}-{b[1]}")) : "");
         }
 
@@ -169,6 +170,7 @@ namespace UintahAndWestern
                             Slice = (int?)k["slice"] ?? -1,
                             Donor = (int?)k["donor"] ?? -1,
                             Ramp = Floats(k["ramp"]),
+                            Flow = (string)k["flow"] ?? "draws",
                             Patch = Floats(k["patch"]),
                             Where = Regions.ParseWhere(k),
                             Slope = Floats(k["slope"]),
@@ -701,11 +703,13 @@ namespace UintahAndWestern
                 }
                 if (k.Patch != null && k.Patch.Length == 3)
                 {
-                    var no = g.AddNode<SampleNoiseNode>(); no.scale = Mathf.Max(1f, k.Patch[0]); no.offsetX = 311f; no.offsetY = 127f;
-                    var ps = g.AddNode<SmoothstepNode>();
-                    ps.edge0 = DensitySubgraphLibrary.NoiseQuantile(Mathf.Clamp(k.Patch[1] - 0.15f, 0.01f, 0.98f));
-                    ps.edge1 = DensitySubgraphLibrary.NoiseQuantile(Mathf.Clamp(k.Patch[1] + 0.15f, 0.02f, 0.99f));
-                    g.Connect(no.id, 0, ps.id, 0);
+                    // part the land's own pattern, in many sizes, part the game's noise at the rule's size, moved for each rule
+                    int nth = crops.IndexOf(k);
+                    var no = g.AddNode<SampleNoiseNode>(); no.scale = Mathf.Max(1f, k.Patch[0]); no.offsetX = 311f + 97f * nth; no.offsetY = 127f + 61f * nth;
+                    var even = Regions.Ramp(g, no, new[] { DensitySubgraphLibrary.NoiseQuantile(0.03f), DensitySubgraphLibrary.NoiseQuantile(0.97f) });
+                    DensityNode mix = Regions.Two<AddNode>(g, Regions.Two<MultiplyNode>(g, Regions.Field(g, k.Flow), Regions.Const(g, Landforms.Land)),
+                                                              Regions.Two<MultiplyNode>(g, even, Regions.Const(g, 1f - Landforms.Land)));
+                    var ps = Regions.Ramp(g, mix, new[] { Landforms.Quantile(Mathf.Clamp(k.Patch[1] - 0.12f, 0.01f, 0.98f)), Landforms.Quantile(Mathf.Clamp(k.Patch[1] + 0.12f, 0.02f, 0.99f)) });
                     var fl = g.AddNode<MaxNode>(); g.Connect(ps.id, 0, fl.id, 0); fl.SetInputDefault(1, k.Patch[2]);
                     var pm = g.AddNode<MultiplyNode>(); g.Connect(w.id, 0, pm.id, 0); g.Connect(fl.id, 0, pm.id, 1); w = pm;
                 }
