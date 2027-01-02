@@ -2686,6 +2686,20 @@
    ]
   }
  ],
+ "_youngTrees": "Trees inside 'box' [x0, z0, x1, z1] (world m) at 'height' and 'width' of their size: street trees a few years old in a young town (author, 2027-01-01: full-grown cottonwoods looked too grand for frontier Myton).",
+ "youngTrees": [
+  {
+   "name": "Myton",
+   "box": [
+    -760,
+    -780,
+    520,
+    460
+   ],
+   "height": 0.45,
+   "width": 0.35
+  }
+ ],
  "_windStunt": "[from, to, factor]: trees shrink toward 'factor' of their height as the wind exposure (climate.bin) rises from 'from' to 'to', keeping most of their spread: flagged, squat trees on the crests.",
  "windStunt": [
   0.6,

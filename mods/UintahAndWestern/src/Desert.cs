@@ -48,6 +48,7 @@ namespace UintahAndWestern
             public Cliffs.Settings Cliffs;          // "cliffs" (src/Cliffs.cs); absent: none
             public float[] WindStunt;               // [from, to, factor]: trees shorter by wind exposure
             public float[] TreeJitter;              // [min, max]: per-tree size factor, so no two stands are one height
+            public List<YoungTrees> Young = new List<YoungTrees>();   // "youngTrees": towns whose planted trees are still small
         }
 
         /// <summary>Ground kept free of ground cover: within 'half' m of the line a-b (a platform's deck).</summary>
@@ -91,6 +92,8 @@ namespace UintahAndWestern
             public float Density = 0.1f;            // the woodland's density (a forest is about 1)
             public float[] Patch;                   // [scale m, edge]: the groves it stands in
         }
+
+        internal sealed class YoungTrees { public float[] Box; public float Height, Width; }
 
         internal sealed class DetailRule
         {
@@ -198,6 +201,13 @@ namespace UintahAndWestern
             c.ForestGaps = Floats(o["forestGaps"]);
             c.ForestThin = Floats(o["forestThin"]);
             c.TreeJitter = Floats(o["treeJitter"]);
+            if (o["youngTrees"] is JArray yt)
+                foreach (var y in yt.OfType<JObject>())
+                {
+                    var box = Floats(y["box"]);
+                    if (box == null || box.Length != 4) { Loader.LogError($"desert.json youngTrees {y["name"]}: box wants [x0, z0, x1, z1]"); continue; }
+                    c.Young.Add(new YoungTrees { Box = box, Height = (float?)y["height"] ?? 1f, Width = (float?)y["width"] ?? 1f });
+                }
             foreach (var rules in new[] { c.Trees, c.Details })
                 if (rules != null)
                     foreach (var r in rules)
@@ -967,6 +977,13 @@ namespace UintahAndWestern
                         float wind = Regions.WindAt((tile.TilePosition.x + p.x) * size.x, (tile.TilePosition.y + p.z) * size.z);
                         float f = Mathf.Lerp(1f, cfg.WindStunt[2], Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(cfg.WindStunt[0], cfg.WindStunt[1], wind)));
                         h *= f; w *= Mathf.Lerp(f, 1f, 0.6f);
+                    }
+                    if (r != null && cfg.Young.Count > 0)
+                    {
+                        Vector3 p = trees[i].position;
+                        float x = (tile.TilePosition.x + p.x) * size.x, z = (tile.TilePosition.y + p.z) * size.z;
+                        foreach (var y in cfg.Young)
+                            if (x >= y.Box[0] && z >= y.Box[1] && x <= y.Box[2] && z <= y.Box[3]) { h *= y.Height; w *= y.Width; break; }
                     }
                     if (jit != null)
                     {

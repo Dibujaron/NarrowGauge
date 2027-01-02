@@ -177,7 +177,7 @@
    "km": 0,
    "toward": "up",
    "train": ["6", "601-604"],
-   "standing": [{"line": [41741.4, 60580.0, 167], "km": 0, "toward": "up", "train": ["51", "605-608"], "load": {"605-608": "empty"}}],
+   "standing": [{"line": [41767.6, 60484.8, 167], "km": 0, "toward": "up", "train": ["51", "605-608"], "load": {"605-608": "empty"}}],
    "load": {"601-604": "rr/copper-ore"},
    "time": "10:00",
    "weather": "clear",
